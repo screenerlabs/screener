@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+سكرينر البورصة المصرية (EGX)
+- القائمة والأسعار والقوائم المالية: TradingView (scanner.egypt) — طلب واحد يرجّع كل السوق.
+- تاريخ الأسعار (شموع) للمستويات والمحاكاة: Yahoo Finance برمز .CA (COMI.CA).
+- مؤشر EGX30: TradingView.
+مصادر البورصة المصرية نفسها ومباشر وInvesting وأراب فاينانس محجوبة عن السيرفر
+(الموقع بيحمي نفسه بـ JS/bot protection، وبيقفل الطلبات الآلية)، فبنستخدم مصدر يقرأ فعلاً.
+أي حقل مش متاح بنرجّعه null، والصفحة بتعرضه "—".
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import time
+
+import numpy as np
+import pandas as pd
+import requests
+import yfinance as yf
+
+from us_screener import (CONFIG, clean, forecast_ranges, log, monte_carlo_touch, num,
+                         r2, rebound_block, score_metrics, stamp, support_resistance,
+                         write_json, _bars, _support_history)
+
+CAIRO = dt.timezone(dt.timedelta(hours=2))
+TV = "https://scanner.tradingview.com/egypt/scan"
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
+      "Content-Type": "application/json"}
+TV_COLS = ["name", "description", "close", "change", "volume", "Value.Traded", "market_cap_basic", "sector",
+           "price_earnings_ttm", "return_on_equity", "debt_to_equity", "gross_margin", "net_margin",
+           "operating_margin", "revenue_growth_yoy", "earnings_growth_yoy", "current_ratio",
+           "free_cash_flow", "total_revenue", "Recommend.All", "beta_1_year"]
+
+
+def tv_scan(limit=300):
+    body = {"filter": [{"left": "exchange", "operation": "equal", "right": "EGX"},
+                       {"left": "type", "operation": "equal", "right": "stock"}],
+            "options": {"lang": "en"}, "markets": ["egypt"], "columns": TV_COLS,
+            "sort": {"sortBy": "Value.Traded", "sortOrder": "desc"}, "range": [0, limit]}
+    r = requests.post(TV, headers=UA, json=body, timeout=25)
+    r.raise_for_status()
+    out = []
+    for row in r.json().get("data", []):
+        d = dict(zip(TV_COLS, row["d"]))
+        d["sym"] = row["s"].split(":")[-1]
+        out.append(d)
+    return out
+
+
+def tv_index():
+    body = {"symbols": {"tickers": ["EGX:EGX30"]}, "options": {"lang": "en"},
+            "columns": ["name", "description", "close", "change", "Perf.5D", "Perf.1M", "volume"]}
+    try:
+        r = requests.post(TV, headers=UA, json=body, timeout=20)
+        d = r.json()["data"][0]["d"]
+        return {"name": "EGX30", "desc": d[1], "close": num(d[2]), "chg": num(d[3]),
+                "chg5": num(d[4]), "chg1m": num(d[5])}
+    except Exception as e:
+        log(f"  مؤشر EGX30 مش متاح: {e}")
+        return {"name": "EGX30", "close": None, "chg": None, "chg1m": None}
+
+
+def session_state(now):
+    """الأحد للخميس 10:00-14:30 بتوقيت القاهرة."""
+    if now.weekday() == 4:  # الجمعة
+        return "closed", "البورصة المصرية مقفولة (الجمعة)"
+    if now.weekday() == 5:  # السبت
+        return "closed", "البورصة المصرية مقفولة (السبت)"
+    t = now.time()
+    if dt.time(9, 30) <= t < dt.time(10, 0):
+        return "pre", "قبل الافتتاح — البورصة المصرية بتفتح 10:00"
+    if dt.time(10, 0) <= t < dt.time(14, 30):
+        return "open", "البورصة المصرية مفتوحة — بيانات لحظية قد تتأخر دقايق"
+    return "closed", "البورصة المصرية مقفولة — الأرقام من آخر جلسة"
+
+
+def bars(sym, period, interval):
+    try:
+        h = yf.Ticker(sym + ".CA").history(period=period, interval=interval, auto_adjust=False)
+        return h if h is not None and not h.empty else pd.DataFrame()
+    except Exception:
+        return pd.DataFrame()
+
+
+def tech_block(daily, price):
+    out = {"dma50": None, "dma200": None, "trend": None, "atr": None, "atrPct": None,
+           "rs20": None, "rsi14": None, "vwap": None}
+    if daily is None or daily.empty or len(daily) < 15:
+        return out
+    close = daily["Close"]
+    if len(close) >= 50:
+        out["dma50"] = r2(float(close.tail(50).mean()))
+    if len(close) >= 200:
+        out["dma200"] = r2(float(close.tail(200).mean()))
+    hi, lo, cl = daily["High"], daily["Low"], daily["Close"]
+    tr = pd.concat([(hi - lo), (hi - cl.shift()).abs(), (lo - cl.shift()).abs()], axis=1).max(axis=1)
+    if len(tr) >= 14:
+        atr = float(tr.tail(14).mean())
+        out["atr"] = r2(atr)
+        last = float(cl.iloc[-1])
+        if last:
+            out["atrPct"] = r2(atr / last * 100, 1)
+    if len(close) >= 21:
+        out["rs20"] = r2((float(close.iloc[-1]) / float(close.iloc[-21]) - 1) * 100, 1)
+    d = close.diff()
+    up = d.clip(lower=0).rolling(14).mean()
+    dn = (-d.clip(upper=0)).rolling(14).mean()
+    lu, ld = float(up.iloc[-1]), float(dn.iloc[-1])
+    out["rsi14"] = 100.0 if ld == 0 and lu > 0 else (50.0 if ld == 0 else r2(100 - 100 / (1 + lu / ld), 1))
+    if out["dma50"] and out["dma200"] and price:
+        above = (price > out["dma50"]) + (price > out["dma200"])
+        out["trend"] = "صاعد" if above == 2 else "هابط" if above == 0 else "عرضي"
+    return out
+
+
+def metrics(tv, tech, idx_chg1m):
+    """تحويل بيانات TradingView لأرقام درجة القوة المالية (نفس بنود السكرينر)."""
+    def frac(v):
+        v = num(v)
+        return None if v is None else v / 100.0
+
+    rec = num(tv.get("Recommend.All"))  # -1 بيع ... +1 شراء
+    m = {
+        "pm": frac(tv.get("net_margin")),
+        "rg": frac(tv.get("revenue_growth_yoy")),
+        "eg": frac(tv.get("earnings_growth_yoy")),
+        "de": num(tv.get("debt_to_equity")),
+        "cr": num(tv.get("current_ratio")),
+        "fcf": num(tv.get("free_cash_flow")),
+        "ocf": None,
+        "cash": None,
+        "egFwd": None,
+        "rec": None if rec is None else (1.0 if rec >= 0.3 else 2.0 if rec >= 0.05 else 3.0 if rec > -0.05 else 4.0),
+        "above": None,
+        "rsSpy": None,
+        "dilution": None,  # إفصاحات البورصة/الرقابة مش متاحة من مصدر مجاني
+    }
+    if tech.get("dma50") and tech.get("dma200") and tv.get("close"):
+        m["above"] = int(tv["close"] > tech["dma50"]) + int(tv["close"] > tech["dma200"])
+    if tech.get("rs20") is not None and idx_chg1m is not None:
+        m["rsSpy"] = r2(tech["rs20"] - idx_chg1m, 1)
+    return m
+
+
+def egx_row(tv, cfg, idx):
+    sym = tv["sym"]
+    price = num(tv.get("close"))
+    daily = bars(sym, "6mo", "1d")
+    weekly = bars(sym, "3y", "1wk")
+    year = bars(sym, "1y", "1d")
+    if price is None and not daily.empty:
+        price = r2(float(daily["Close"].iloc[-1]))
+    tech = tech_block(year if not year.empty else daily, price)
+    levels = {"dS": [], "dR": [], "wS": [], "wR": []}
+    if price:
+        levels["dS"], levels["dR"] = support_resistance(daily, price, 3, 0.02, cfg["LEVELS_PER_SIDE"])
+        levels["wS"], levels["wR"] = support_resistance(weekly, price, 2, 0.035, cfg["LEVELS_PER_SIDE"])
+    h52 = l52 = pos = None
+    src = year if not year.empty else daily
+    if not src.empty:
+        h52, l52 = r2(float(src["High"].max())), r2(float(src["Low"].min()))
+        if price and h52 and l52 and h52 > l52:
+            pos = r2((price - l52) / (h52 - l52) * 100, 1)
+    avg = None
+    if not daily.empty and len(daily) >= 20:
+        avg = float(daily["Volume"].tail(20).mean())
+    vol = num(tv.get("volume"))
+    rel = r2(vol / avg) if (vol and avg) else None
+    day_h = day_l = None
+    if not daily.empty:
+        day_h, day_l = r2(float(daily["High"].iloc[-1])), r2(float(daily["Low"].iloc[-1]))
+    m = metrics(tv, tech, (idx or {}).get("chg1m"))
+    score, items, got_w, total_w = score_metrics(m)
+    hist = year if not year.empty else daily
+    forecast = forecast_ranges(price, hist)
+    mc = monte_carlo_touch(price, hist, levels)
+    rebound = rebound_block(price, daily, {"dS": levels.get("wS") or []}, levels, tech,
+                            tech.get("atr"), pos, cfg)
+    sup0 = (levels.get("dS") or [[None]])[0][0]
+    sup_hist = _support_history(daily, sup0, tech.get("atr"))
+    value = num(tv.get("Value.Traded"))
+    if value is None and price and vol:
+        value = price * vol
+    return {
+        "t": sym, "name": tv.get("description") or sym, "sector": tv.get("sector"), "exchange": "EGX",
+        "price": r2(price), "chg": r2(tv.get("change")), "vol": vol, "avg": r2(avg, 0), "rel": rel,
+        "mcap": num(tv.get("market_cap_basic")), "dollar": r2(value, 0),
+        "pmH": None, "pmL": None, "dayH": day_h, "dayL": day_l, "h52": h52, "l52": l52, "pos": pos,
+        "score": score, "cat": None, "catKey": None, "items": [[n, s, w] for n, s, w in items],
+        "weightAvail": r2(got_w, 1), "weightTotal": r2(total_w, 1),
+        "m": m, "news": [], "levels": levels, "bars40": _bars(hist, 40), "supportHistory": sup_hist,
+        "sectorEtf20d": None, "rebound": (rebound or {}).get("score"), "reboundDetail": rebound,
+        "forecast": forecast, "mc": mc, "tech": tech, "filings": [], "offeringForms": [],
+        "earnings": {}, "reverseSplit": None, "halt": None, "dual": None,
+        "floatShares": None, "shortPct": None, "shortRatio": None, "borrow": None, "badges": [],
+        "pe": num(tv.get("price_earnings_ttm")), "roe": num(tv.get("return_on_equity")),
+        "sources": [{"label": "TradingView", "url": f"https://www.tradingview.com/symbols/EGX-{sym}/"}],
+    }
+
+
+def api_scan(rows, idx, now):
+    state, note = session_state(now)
+    return {
+        "asOf": now.strftime("%Y-%m-%d %H:%M") + " القاهرة — " + note,
+        "spy20d": None,
+        "index": idx,
+        "session": state,
+        "stocks": [{"ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
+                    "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"],
+                    "marketCap": r["mcap"], "valueTraded": r["dollar"],
+                    "headline": "", "newsUrl": None} for r in rows],
+        "sources": [{"title": "TradingView (EGX)", "url": "https://www.tradingview.com/markets/stocks-egypt/"},
+                    {"title": "Yahoo Finance (history)", "url": "https://finance.yahoo.com/quote/COMI.CA"}],
+    }
+
+
+def api_fund(row):
+    m, tech, lv = row.get("m") or {}, row.get("tech") or {}, row.get("levels") or {}
+    return {
+        "name": row.get("name"),
+        "priceA": {"value": row.get("price"), "source": "TradingView (EGX)"},
+        "priceB": {"value": None, "source": ""},
+        "changePct": row.get("chg"), "volume": row.get("vol"), "avgVolume": row.get("avg"),
+        "dayHigh": row.get("dayH"), "dayLow": row.get("dayL"),
+        "premarketHigh": None, "premarketLow": None,
+        "week52High": row.get("h52"), "week52Low": row.get("l52"), "marketCap": row.get("mcap"),
+        "float": None, "shortInterestPct": None,
+        "fundamentals": {"profitMargin": m.get("pm"), "revenueGrowth": m.get("rg"), "earningsGrowth": m.get("eg"),
+                         "debtToEquity": m.get("de"), "currentRatio": m.get("cr"), "freeCashFlow": m.get("fcf"),
+                         "operatingCashFlow": None, "cash": None, "forwardEpsGrowth": None,
+                         "analystRating": ({1.0: "buy", 2.0: "buy", 3.0: "hold", 4.0: "sell"}.get(m.get("rec")))},
+        "sec": {"dilution": None, "reverseSplit12m": None, "haltedToday": None, "filings": []},
+        "nextEarnings": None,
+        "borrow": {"available": None, "feePct": None, "source": ""},
+        "fundamentalNotes": "إفصاحات البورصة والرقابة المالية مش متاحة من مصدر مجاني للسيرفر، فخطر زيادة الأسهم وتجميع الأسهم وإيقاف التداول بيظهروا — .",
+        "news": [], "newsVerdict": "none", "newsImpactFinancials": "", "newsImpactPrice": "",
+        "levels": {"dailySupport": [p for p, _ in (lv.get("dS") or [])],
+                   "dailyResistance": [p for p, _ in (lv.get("dR") or [])],
+                   "weeklySupport": [p for p, _ in (lv.get("wS") or [])],
+                   "weeklyResistance": [p for p, _ in (lv.get("wR") or [])]},
+        "levelsBasis": "قمم وقيعان حقيقية من تاريخ السهم: يومي آخر 6 شهور، أسبوعي آخر 3 سنين",
+        "supportHistory": row.get("supportHistory"),
+        "pe": row.get("pe"), "roe": row.get("roe"),
+        "sources": row.get("sources") or [],
+    }
+
+
+def api_tech(row, idx):
+    tech = row.get("tech") or {}
+    return {
+        "bars": row.get("bars40") or [], "ma50": tech.get("dma50"), "ma200": tech.get("dma200"),
+        "vwapToday": None, "atr14": tech.get("atr"), "rsi14": tech.get("rsi14"),
+        "sectorEtf": "", "sectorEtf20d": None, "spy20d": None,
+        "indexChg1m": (idx or {}).get("chg1m"), "impliedVol": None,
+        "sources": [{"title": "Yahoo Finance historical", "url": f"https://finance.yahoo.com/quote/{row['t']}.CA/history"}],
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description="سكرينر البورصة المصرية")
+    ap.add_argument("--site", default="site")
+    ap.add_argument("--top", type=int, default=60, help="أقصى عدد أسهم بعد الفلترة")
+    ap.add_argument("--deep", type=int, default=12, help="عدد الأسهم اللي بيتحلل لها التاريخ")
+    ap.add_argument("--max-price", type=float, default=50.0)
+    ap.add_argument("--min-value", type=float, default=5e6, help="أقل قيمة تداول بالجنيه")
+    args = ap.parse_args()
+
+    cfg = dict(CONFIG)
+    now = dt.datetime.now(CAIRO)
+    log("سكرينر EGX: قراءة قائمة السوق من TradingView ...")
+    try:
+        raw = tv_scan()
+    except Exception as e:
+        log(f"فشل قراءة قائمة EGX: {e}")
+        return
+    log(f"  {len(raw)} سهم في السوق")
+    idx = tv_index()
+    rows = []
+    for tv in raw:
+        p, v = num(tv.get("close")), num(tv.get("Value.Traded"))
+        if p is None or p <= 0 or p > args.max_price:
+            continue
+        if v is None or v < args.min_value:
+            continue
+        rows.append({"tv": tv, "value": v})
+    rows.sort(key=lambda r: -r["value"])
+    rows = rows[: args.top]
+    log(f"  {len(rows)} سهم مطابق للفلتر: سعر ≤ {args.max_price} ج.م وقيمة تداول ≥ {args.min_value/1e6:.0f} مليون")
+    if not rows:
+        write_json(os.path.join(args.site, "data", "api", "egx", "scan.json"),
+                   {"asOf": now.strftime("%Y-%m-%d %H:%M") + " القاهرة", "spy20d": None, "index": idx,
+                    "stocks": [], "sources": [], "stamp": stamp()})
+        return
+
+    deep = [r["tv"] for r in rows[: args.deep]]
+    out_rows = []
+    for i, tv in enumerate(deep, 1):
+        try:
+            out_rows.append(egx_row(tv, cfg, idx))
+            log(f"  ({i}/{len(deep)}) {tv['sym']} ✓")
+        except Exception as e:
+            log(f"  ({i}/{len(deep)}) {tv['sym']} ✗ {e}")
+        time.sleep(0.2)
+
+    base = os.path.join(args.site, "data", "api", "egx")
+    os.makedirs(os.path.join(base, "fund"), exist_ok=True)
+    os.makedirs(os.path.join(base, "tech"), exist_ok=True)
+    for r in out_rows:
+        write_json(os.path.join(base, "fund", f"{r['t']}.json"), api_fund(r))
+        write_json(os.path.join(base, "tech", f"{r['t']}.json"), api_tech(r, idx))
+    write_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now), "stamp": stamp()})
+    write_json(os.path.join(base, "full.json"), {**stamp(), "asOf": now.strftime("%Y-%m-%d %H:%M"),
+                                                 "index": idx, "rows": out_rows})
+    log(f"تم: {len(out_rows)} سهم محلَّل، القائمة {len(out_rows)}، EGX30 {idx.get('close')} ({idx.get('chg')}%)")
+
+
+if __name__ == "__main__":
+    main()

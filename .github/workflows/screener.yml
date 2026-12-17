@@ -5,6 +5,7 @@ on:
     # التوقيت بتوقيت UTC. 12:00-21:55 UTC = من 2 الظهر لحد 12 بالليل بتوقيت القاهرة، من الاثنين للجمعة
     - cron: "*/5 12-21 * * 1-5"    # فحص سريع كل 5 دقايق
     - cron: "7,37 12-21 * * 1-5"   # تحليل كامل كل 30 دقيقة
+    - cron: "*/10 8-12 * * 0-4"    # البورصة المصرية: الأحد-الخميس، 10:00-14:30 القاهرة
   workflow_dispatch:
     inputs:
       mode:
@@ -46,6 +47,9 @@ jobs:
           elif [ "${{ github.event.schedule }}" = "7,37 12-21 * * 1-5" ]; then
             echo "mode=full" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "*/10 8-12 * * 0-4" ]; then
+            echo "mode=egx" >> "$GITHUB_OUTPUT"
+            echo "ticker=" >> "$GITHUB_OUTPUT"
           else
             echo "mode=quick" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
@@ -70,6 +74,17 @@ jobs:
           for f in $(curl -fsSL "$BASE/data/one/index.txt" 2>/dev/null || true); do
             curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || true
           done
+          mkdir -p site/data/api/egx/fund site/data/api/egx/tech
+          curl -fsSL "$BASE/data/api/egx/scan.json" -o site/data/api/egx/scan.json || rm -f site/data/api/egx/scan.json
+          if [ -f site/data/api/egx/scan.json ]; then
+            for t in $(python3 -c "import json;print(' '.join(s['ticker'] for s in json.load(open('site/data/api/egx/scan.json')).get('stocks',[])))"); do
+              curl -fsSL "$BASE/data/api/egx/fund/$t.json" -o "site/data/api/egx/fund/$t.json" || true
+              curl -fsSL "$BASE/data/api/egx/tech/$t.json" -o "site/data/api/egx/tech/$t.json" || true
+            done
+          fi
+          for m in US EGX; do for k in pre post; do
+            curl -fsSL "$BASE/data/api/report_${k}_${m}.json" -o "site/data/api/report_${k}_${m}.json" || rm -f "site/data/api/report_${k}_${m}.json"
+          done; done
 
       - name: Run screener
         env:
@@ -77,9 +92,17 @@ jobs:
         run: |
           if [ -n "${{ steps.m.outputs.ticker }}" ]; then
             python us_screener.py --ticker "${{ steps.m.outputs.ticker }}" --site site
+          elif [ "${{ steps.m.outputs.mode }}" = "egx" ]; then
+            python egx_screener.py --site site
+          elif [ "${{ steps.m.outputs.mode }}" = "full" ]; then
+            python us_screener.py --mode full --site site
+            python egx_screener.py --site site
           else
-            python us_screener.py --mode ${{ steps.m.outputs.mode }} --site site
+            python us_screener.py --mode quick --site site
           fi
+
+      - name: Build the reports
+        run: python make_reports.py --site site
 
       - name: Add app files
         run: |
