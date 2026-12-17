@@ -81,6 +81,14 @@ def build(market, kind, site):
              "value": s.get("valueTraded") if market == "EGX" else ((s.get("price") or 0) * (s.get("volume") or 0) or None),
              "vol": s.get("volume"),
              "pmH": f.get("premarketHigh"), "pmL": f.get("premarketLow")}
+        w = []
+        if market == "US":
+            sec = f.get("sec") or {}
+            if sec.get("dilution"): w.append("dilution")
+            if sec.get("haltedToday"): w.append("halt")
+            ne = f.get("nextEarnings")
+            if ne and ne <= (dt.date.today() + dt.timedelta(days=2)).strftime("%Y-%m-%d"): w.append("earnings")
+        d["warn"] = w
         nw = f.get("news") or []
         d["headline"] = (nw[0].get("title") if nw else "") or s.get("headline") or ""
         return d

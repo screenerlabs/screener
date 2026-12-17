@@ -901,7 +901,7 @@ function renderAlerts() {
   const box = $("alerts");
   if (!box) return;
   const lines = alertLines();
-  if (!lines.length || state.tab === "acc" || state.tab === "wl") { box.innerHTML = ""; return; }
+  if (!lines.length || state.tab === "acc") { box.innerHTML = ""; return; }
   box.innerHTML = `<div class="albox"><b>${L("تنبيهات قايمتك", "Your watchlist alerts")}</b><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>`;
 }
 
@@ -943,7 +943,7 @@ function renderReport() {
   const li = [];
   if (ix.close != null) li.push(`${L("إقفال المؤشر", "Index close")}: ${esc(ix.name || mk().benchName)} <span class="num">${f2(ix.close)}</span> (${pct(ix.chg)})${ix.pre != null ? ` · ${L("ما قبل الفتح", "premarket")} ${pct(ix.pre)}` : ""}${ix.chg20 != null ? ` · ${L("شهر", "1 month")} ${pct(ix.chg20)}` : ""}`);
   if (br.n != null) li.push(`${L("العرض", "Breadth")}: <span class="num">${br.up}</span> ${L("صاعد", "up")} · <span class="num">${br.down}</span> ${L("هابط", "down")} ${L("من", "of")} <span class="num">${br.n}</span>`);
-  const mvLine = z => `${esc(z.t)} <span class="num">${f2(z.price)}</span> (${pct(z.chg)})${z.value != null ? ` · ${L("قيمة", "value")} ${bigMoney(z.value)}` : ""}${z.headline ? " — " + esc(z.headline) : ""}`;
+  const mvLine = z => `${esc(z.t)} <span class="num">${f2(z.price)}</span> (${pct(z.chg)})${z.value != null ? ` · ${L("قيمة", "value")} ${bigMoney(z.value)}` : ""}${z.headline ? " — " + esc(z.headline) : ""}${(z.warn || []).length ? " ⚠ " + z.warn.map(w => esc(L({ dilution: "طرح أسهم", halt: "إيقاف تداول", earnings: "نتايج قريبة" }[w] || w, { dilution: "share offering", halt: "trading halt", earnings: "earnings soon" }[w] || w))).join(" · ") : ""}`;
   if (mv.length) li.push((r.kind === "pre" ? L("أسهم بتتحرك قبل الفتح", "Stocks moving premarket") : L("أهم المتحركين", "Top movers")) + ":");
   const evLine = z => `${esc(z.t)} — ${esc(z.what)}${z.when ? " (" + esc(z.when) + ")" : ""}`;
   const wl = watchRows().filter(z => z.lastPrice != null);
@@ -1251,7 +1251,7 @@ function setMarket(m) {
 $("mkt").addEventListener("change", () => setMarket($("mkt").value));
 
 /* ---------- اللغة ---------- */
-const readyMsg = () => state.stocks.some(s => s.m === MK) ? L("آخر نتائج محفوظة. اضغط «ابدأ الفحص» للتحديث.", "Last saved results. Tap “Start scan” to refresh.") : L("جاهز. حدد الشروط واضغط «ابدأ الفحص».", "Ready. Set your filters and tap “Start scan”.");
+const readyMsg = () => (state.stocks.some(s => s.m === MK) ? L("آخر نتائج محفوظة. اضغط «ابدأ الفحص» للتحديث.", "Last saved results. Tap “Start scan” to refresh.") : L("جاهز. حدد الشروط واضغط «ابدأ الفحص».", "Ready. Set your filters and tap “Start scan”.")) + " · " + L(...mk().hours);
 const OPTS = { sort: [["الحجم النسبي", "Relative volume"], ["الدرجة المالية", "Financial score"], ["درجة الارتداد", "Bounce score"], ["القرب من الدعم", "Closeness to support"]], hideNA: [["لا، اعرضها", "No, show them"], ["أيوه، اخفيها", "Yes, hide them"]] };
 function applyStatic() {
   const h = document.documentElement; h.lang = LANG; h.dir = LANG === "en" ? "ltr" : "rtl";
