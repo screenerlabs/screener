@@ -649,6 +649,195 @@ def rebound_score(rsi, price, support, pos52):
 
 
 # ============================================================
+# 8) التوقعات والارتداد (الجزء الثاني)
+# ============================================================
+import random
+
+SIM_PATHS = 1000
+HORIZONS = (1, 5, 20)
+
+
+def _ret_series(daily):
+    """عوائد يومية بسيطة من الإغلاق."""
+    if daily is None or daily.empty or len(daily) < 25:
+        return None
+    c = daily["Close"].astype(float)
+    return c.pct_change().dropna()
+
+
+def forecast_ranges(price, daily):
+    """نطاق متوقع لبكرة وللأسبوع من ATR وتذبذب آخر 20 يوم.
+    يفترض التوزيع الطبيعي القياسي: 68% داخل ±1σ و95% داخل ±2σ."""
+    out = {"d1": None, "w1": None, "sigma1": None, "sigma5": None, "basis": "تذبذب 20 يوم و ATR14", "iv": None}
+    if not price:
+        return out
+    r = _ret_series(daily)
+    if r is None or len(r) < 20:
+        return out
+    sigma = float(r.tail(20).std())
+    out["sigma1"] = r2(sigma * 100, 2)
+    out["sigma5"] = r2(sigma * (5 ** 0.5) * 100, 2)
+    s1, s5 = sigma, sigma * (5 ** 0.5)
+    clamp = lambda v: max(0.01, v)
+    out["d1"] = {"lo68": r2(clamp(price * (1 - s1))), "hi68": r2(price * (1 + s1)),
+                 "lo95": r2(clamp(price * (1 - 2 * s1))), "hi95": r2(price * (1 + 2 * s1))}
+    out["w1"] = {"lo68": r2(clamp(price * (1 - s5))), "hi68": r2(price * (1 + s5)),
+                 "lo95": r2(clamp(price * (1 - 2 * s5))), "hi95": r2(price * (1 + 2 * s5))}
+    return out
+
+
+def monte_carlo_touch(price, daily, levels, paths=SIM_PATHS, seed=7):
+    """احتمال لمس كل دعم/مقاومة خلال 5 و20 يوم بمحاكاة مسارات من التذبذب التاريخي."""
+    res = {"paths": 0, "s": [], "r": []}
+    r = _ret_series(daily)
+    if not price or r is None or len(r) < 40:
+        return res
+    mu = float(r.tail(60).mean())
+    sigma = float(r.tail(60).std())
+    if sigma <= 0:
+        return res
+    rng = random.Random(seed)
+    sup = [lv[0] for lv in (levels.get("dS") or [])][:3]
+    rst = [lv[0] for lv in (levels.get("dR") or [])][:3]
+    hit_s = {lv: {5: 0, 20: 0} for lv in sup}
+    hit_r = {lv: {5: 0, 20: 0} for lv in rst}
+    done = 0
+    for _ in range(paths):
+        p = price
+        touched_s = {}
+        touched_r = {}
+        for d in range(1, 21):
+            p *= (1 + rng.gauss(mu, sigma))
+            for lv in sup:
+                if lv not in touched_s and p <= lv:
+                    touched_s[lv] = d
+            for lv in rst:
+                if lv not in touched_r and p >= lv:
+                    touched_r[lv] = d
+        done += 1
+        for lv, d in touched_s.items():
+            for h in (5, 20):
+                if d <= h:
+                    hit_s[lv][h] += 1
+        for lv, d in touched_r.items():
+            for h in (5, 20):
+                if d <= h:
+                    hit_r[lv][h] += 1
+    if not done:
+        return res
+    res["paths"] = done
+    res["s"] = [{"level": lv, "p5": round(hit_s[lv][5] / done * 100), "p20": round(hit_s[lv][20] / done * 100)} for lv in sup]
+    res["r"] = [{"level": lv, "p5": round(hit_r[lv][5] / done * 100), "p20": round(hit_r[lv][20] / done * 100)} for lv in rst]
+    return res
+
+
+def _bounce_stats(daily, level, atr, lookback=120):
+    """من تاريخ السهم نفسه: كم مرة قرب من المستوى وارتد 1 ATR قبل ما يكسره 0.5 ATR."""
+    if daily is None or daily.empty or not atr or level is None:
+        return None
+    d = daily.tail(lookback)
+    if len(d) < 30:
+        return None
+    hi = d["High"].to_numpy()
+    lo = d["Low"].to_numpy()
+    cl = d["Close"].to_numpy()
+    near = abs(cl - level) <= atr
+    bounces = breaks = 0
+    i = 0
+    n = len(cl)
+    while i < n:
+        if near[i]:
+            j = i
+            up = dn = False
+            while j < n and abs(cl[j] - level) <= atr:
+                if cl[j] >= level + atr:
+                    up = True
+                    break
+                if cl[j] <= level - 0.5 * atr:
+                    dn = True
+                    break
+                j += 1
+            if up:
+                bounces += 1
+            elif dn:
+                breaks += 1
+            i = j + 1
+        else:
+            i += 1
+    total = bounces + breaks
+    return {"bounces": bounces, "breaks": breaks, "total": total,
+            "rate": round(bounces / total * 100) if total else None}
+
+
+def rebound_block(price, daily, weekly, levels, tech, atr, pos52, cfg):
+    """ترتيب الارتداد من الدعم: المسافة بـ ATR، قوة الدعم، احتمال الارتداد، الهدف والإلغاء."""
+    out = {"nearest": None, "distAtr": None, "distPct": None, "strength": None,
+           "prob": None, "probOwn": None, "probOwnN": None, "target": None, "invalidate": None,
+           "rr": None, "state": None, "signals": [], "score": None}
+    sup = (levels or {}).get("dS") or []
+    res = (levels or {}).get("dR") or []
+    if not price or not sup or not atr:
+        return out
+    lv, touches = sup[0][0], sup[0][1]
+    out["nearest"] = lv
+    out["distAtr"] = r2((price - lv) / atr, 2)
+    out["distPct"] = r2((price - lv) / price * 100, 2)
+    out["target"] = res[0][0] if res else None
+    out["invalidate"] = r2(lv - 0.5 * atr)
+    if out["target"]:
+        risk = price - out["invalidate"]
+        out["rr"] = r2((out["target"] - price) / risk, 2) if risk > 0 else None
+
+    # الحالة
+    if out["distAtr"] is not None and out["distAtr"] < -0.5:
+        out["state"] = "دعم مكسور"
+    elif out["distAtr"] is not None and out["distAtr"] < 1:
+        out["state"] = "قريب من الدعم"
+    else:
+        out["state"] = "بعيد عن الدعم"
+
+    # قوة الدعم 0-100
+    strength = 0.0
+    strength += min(touches, 4) / 4 * 40                      # عدد اللمسات
+    if tech.get("dma50") and abs(lv - tech["dma50"]) / lv < 0.02:
+        strength += 15
+    if tech.get("dma200") and abs(lv - tech["dma200"]) / lv < 0.02:
+        strength += 15
+    if abs(lv - round(lv)) / lv < 0.01:
+        strength += 10                                        # رقم صحيح
+    wl = (weekly.get("dS") if isinstance(weekly, dict) else None)
+    if wl:
+        strength += 20                                        # اتفاق اليومي والأسبوعي
+    out["strength"] = round(min(strength, 100))
+
+    # احتمال الارتداد من تاريخ السهم
+    own = _bounce_stats(daily, lv, atr)
+    if own and own["rate"] is not None:
+        out["probOwn"] = own["rate"]
+        out["probOwnN"] = own["total"]
+        out["prob"] = own["rate"]
+
+    # إشارات التأكيد
+    sig = []
+    rsi = tech.get("rsi14")
+    if rsi is not None and rsi < 30:
+        sig.append({"k": "up", "label": "RSI تحت 30"})
+    if tech.get("vwap") and price > tech["vwap"]:
+        sig.append({"k": "up", "label": "السعر فوق VWAP"})
+    if tech.get("trend") == "هابط":
+        sig.append({"k": "down", "label": "اتجاه هابط تحت المتوسطات"})
+    out["signals"] = sig
+
+    # درجة الارتداد = احتمال × قرب × قوة، معدّلة بالإشارات
+    if out["prob"] is not None and out["distAtr"] is not None and (out.get("probOwnN") or 0) >= 30:
+        prox = max(0.0, min(1.0, 1 - out["distAtr"])) if out["distAtr"] >= 0 else 0.0
+        base = (out["prob"] / 100) * prox * (out["strength"] / 100)
+        adj = base * (1 + 0.1 * sum(1 if s["k"] == "up" else -1 for s in sig))
+        out["score"] = round(max(0.0, min(1.0, adj)) * 100)
+    return out
+
+
+# ============================================================
 # 5) تحليل سهم واحد
 # ============================================================
 def session_state(now_et):
@@ -775,6 +964,12 @@ def analyze(sym, cfg, base=None):
     if earnings.get("daysToEarnings") is not None and 0 <= earnings["daysToEarnings"] < 7:
         badges.append({"k": "earn", "label": "نتايج قريبة"})
 
+    hist = year if not year.empty else daily
+    forecast = forecast_ranges(price, hist)
+    mc = monte_carlo_touch(price, hist, levels)
+    rebound = rebound_block(price, daily, {"dS": levels.get("wS") or []}, levels, tech,
+                            tech.get("atr"), pos, cfg)
+
     now_et = dt.datetime.now(ET)
     state, note = session_state(now_et)
     as_of = None
@@ -804,8 +999,10 @@ def analyze(sym, cfg, base=None):
                   "verdict": n["verdict"], "fin": n["fin"], "prc": n["prc"]} for n in news],
         "dilutionHits": dil_hits,
         "levels": levels,
-        "rebound": rebound_score(tech.get("rsi14"), price,
-                                 (levels["dS"][0][0] if levels.get("dS") else None), pos),
+        "rebound": (rebound or {}).get("score"),
+        "reboundDetail": rebound,
+        "forecast": forecast,
+        "mc": mc,
         "tech": tech, "filings": filings or [], "offeringForms": [f["form"] for f in offering_forms],
         "earnings": earnings, "reverseSplit": splits, "halt": halt, "dual": conflict,
         "floatShares": flt, "shortPct": short_pct, "shortRatio": short_ratio,

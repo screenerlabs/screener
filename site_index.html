@@ -131,6 +131,14 @@ footer a{font-weight:700;color:var(--ink)}
       </label>
     </div>
     <div class="frow one">
+      <label class="f">إخفاء البيانات الناقصة
+        <select id="hideNA">
+          <option value="0" selected>لا، اعرضها</option>
+          <option value="1">أيوه، اخفيها</option>
+        </select>
+      </label>
+    </div>
+    <div class="frow one">
       <label class="f">رتّب حسب
         <select id="sortBy">
           <option value="rel" selected>الحجم النسبي</option>
@@ -164,7 +172,7 @@ footer a{font-weight:700;color:var(--ink)}
 <footer><div class="wrap">
   <a href="screener.xlsx" id="xl">تحميل آخر تحليل كامل (Excel)</a><br><br>
   البيانات من Yahoo Finance وقد تتأخر حوالي 15 دقيقة. الجدولة كل 5 دقائق للفحص السريع وكل 30 دقيقة للتحليل الكامل، وقد يتأخر تنفيذها على GitHub.<br><br>
-  <b>أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.</b>
+  <b>أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً.</b>
 </div></footer>
 <script>
 {
@@ -172,7 +180,7 @@ const $ = id => document.getElementById(id);
 let Q = null, F = null, PF = null, ONE = {}, tab = "all", deleted = new Set(), oneCard = null;
 const CAT = { long: "استثمار طويل الأجل", watch: "مراقبة", short: "بيع على المكشوف", na: "بيانات ناقصة" };
 const VER = { positive: "إيجابي", negative: "سلبي", neutral: "محايد" };
-const TABS = [["all","الكل"],["up","صاعدة"],["down","هابطة"],["long","طويل الأجل"],["watch","مراقبة"],["short","بيع على المكشوف"],["perf","دقة السكرينر"]];
+const TABS = [["all","الكل"],["up","صاعدة"],["down","هابطة"],["long","طويل الأجل"],["watch","مراقبة"],["short","بيع على المكشوف"],["near","قرب الدعم"],["perf","دقة السكرينر"]];
 const LS = { get(k, d) { try { const v = localStorage.getItem("scr." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
              set(k, v) { try { localStorage.setItem("scr." + k, JSON.stringify(v)); } catch (e) {} } };
 
@@ -189,7 +197,7 @@ const ago = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new
 function filters() {
   return { minP: +$("minP").value, maxP: +$("maxP").value, cnt: +$("cnt").value,
            minRel: +$("relSel").value, minD: +$("minD").value, sort: $("sortBy").value,
-           longT: +$("longT").value, shortT: +$("shortT").value };
+           longT: +$("longT").value, shortT: +$("shortT").value, hideNA: $("hideNA").value };
 }
 function saveFilters() { const f = filters(); LS.set("f", f); }
 function loadFilters() {
@@ -199,6 +207,7 @@ function loadFilters() {
   if (f.cnt) $("cnt").value = String(f.cnt);
   if (f.minRel) $("relSel").value = String(f.minRel);
   if (f.sort) $("sortBy").value = f.sort;
+  if (f.hideNA === "0" || f.hideNA === "1") $("hideNA").value = f.hideNA;
   if (isFinite(f.minD)) $("minD").value = f.minD;
   if (isFinite(f.longT)) $("longT").value = f.longT;
   if (isFinite(f.shortT)) $("shortT").value = f.shortT;
@@ -261,8 +270,12 @@ function sortFn(key) {
   return (a, b) => (n(b.rel) ?? 0) - (n(a.rel) ?? 0);
 }
 
+function hideNA() { const e = $("hideNA"); return !!e && e.value === "1"; }
+
 function inTab(s, k) {
   if (k === "perf") return false;
+  if (hideNA() && s.catKey === "na") return false;
+  if (k === "near") return !!(s.full && s.full.reboundDetail && s.full.reboundDetail.state === "قريب من الدعم");
   if (k === "all") return true;
   if (k === "up") return (s.chg ?? 0) >= 0;
   if (k === "down") return (s.chg ?? 0) < 0;
@@ -279,6 +292,13 @@ function render() {
   $("tabs").innerHTML = TABS.map(([k, l]) =>
     `<button class="tab" role="tab" data-k="${k}" aria-selected="${tab === k}">${l}<span class="num">${all.filter(s => inTab(s, k)).length}</span></button>`).join("");
   const list = all.filter(s => inTab(s, tab));
+  if (tab === "near") list.sort((a, b) => {
+    const ra = (b.full && b.full.rebound) || 0, rb2 = (a.full && a.full.rebound) || 0;
+    if (ra !== rb2) return ra - rb2;
+    const da = a.full && a.full.reboundDetail ? a.full.reboundDetail.distAtr : null;
+    const db = b.full && b.full.reboundDetail ? b.full.reboundDetail.distAtr : null;
+    return (da == null ? 99 : da) - (db == null ? 99 : db);
+  });
   const oneHtml = oneCard ? `<h3 style="font-size:14px;color:var(--mute);margin:14px 0 0">نتيجة «حلّل سهم»</h3><details class="card" open>${card(oneCard)}</details>` : "";
   if (!Q && !F) {
     $("list").innerHTML = oneHtml + `<div class="empty"><b>لا توجد نتائج بعد</b>أول تشغيل لم يكتمل. اضغط «ابدأ الفحص» أو شغّل الفحص من تبويب Actions في GitHub.</div>`;
@@ -316,6 +336,8 @@ function card(s) {
   if (f) chips += `<span class="chip ${catKey === "na" ? "wait" : catKey}">${CAT[catKey]}${f.score != null ? " · " + f.score : ""}</span>`;
   else chips += `<span class="chip wait">التحليل الكامل في التحديث القادم</span>`;
   (f && f.badges ? f.badges : []).forEach(b => { chips += `<span class="chip warnb">${esc(b.label)}</span>`; });
+  if (f && f.reboundDetail && f.reboundDetail.prob != null && f.reboundDetail.prob >= 60 && n(f.reboundDetail.rr) != null && f.reboundDetail.rr >= 2)
+    chips += `<span class="chip long">ارتداد محتمل · ع/م ${f.reboundDetail.rr}</span>`;
   if (n(s.rel) != null) chips += `<span class="chip">الحجم <span class="num">${s.rel.toFixed(1)}</span>× المعتاد</span>`;
   if (n(s.vol) != null) chips += `<span class="chip"><span class="num">${big(s.vol)}</span> سهم</span>`;
   if (f) {
@@ -362,6 +384,36 @@ function card(s) {
       <div><small>نتائج الأعمال القادمة</small><span class="num">${esc(E.nextEarnings || "—")}${n(E.daysToEarnings) != null ? ` (${E.daysToEarnings} يوم)` : ""}</span></div>
       <div><small>حجم التداول بالدولار</small><span class="num">${big(f.dollar)}</span></div>
     </div>`;
+    const FC = f.forecast || {}, MC = f.mc || {}, RB = f.reboundDetail || {};
+    if (FC.d1) {
+      body += `<h3>التوقعات</h3><div class="kv">
+        <div><small>بكرة — غالباً (68%)</small><span class="num">${f2(FC.d1.lo68)} – ${f2(FC.d1.hi68)}</span></div>
+        <div><small>بكرة — نادراً (95%)</small><span class="num">${f2(FC.d1.lo95)} – ${f2(FC.d1.hi95)}</span></div>
+        <div><small>الأسبوع — غالباً (68%)</small><span class="num">${f2(FC.w1.lo68)} – ${f2(FC.w1.hi68)}</span></div>
+        <div><small>الأسبوع — نادراً (95%)</small><span class="num">${f2(FC.w1.lo95)} – ${f2(FC.w1.hi95)}</span></div></div>
+        <p class="note" style="color:var(--mute);font-size:12px">من تذبذب آخر 20 جلسة (σ يومي ${FC.sigma1}% ، σ أسبوعي ${FC.sigma5}%)، وليس تنبؤاً مؤكداً.</p>`;
+    }
+    if (MC.paths) {
+      const row = (x, cls, lab) => `<li><span>${lab} <span class="num">${f2(x.level)}</span></span><span class="num">5 يوم ${x.p5}% · 20 يوم ${x.p20}%</span></li>`;
+      body += `<h3>احتمال لمس المستويات</h3><ul class="facts">${(MC.s || []).map(x => row(x, "s", "دعم")).join("")}${(MC.r || []).map(x => row(x, "r", "مقاومة")).join("")}</ul>
+        <p class="note" style="color:var(--mute);font-size:12px">محاكاة ${MC.paths} مسار من متوسط وتذبذب آخر 60 جلسة للسهم.</p>`;
+    }
+    if (RB.nearest != null) {
+      body += `<h3>الارتداد</h3><div class="kv">
+        <div><small>أقرب دعم</small><span class="num">${f2(RB.nearest)}</span></div>
+        <div><small>المسافة</small><span class="num">${RB.distAtr == null ? "—" : RB.distAtr + " ATR"} (${RB.distPct == null ? "—" : RB.distPct + "%"})</span></div>
+        <div><small>قوة الدعم</small><span class="num">${RB.strength == null ? "—" : RB.strength + " / 100"}</span></div>
+        <div><small>حالة السعر</small><span>${esc(RB.state || "—")}</span></div>
+        <div><small>احتمال الارتداد</small><span class="num">${RB.prob == null ? "—" : RB.prob + "%"}${RB.probOwnN != null ? ` <sub style="font-size:10px">(${RB.probOwnN} حالة)</sub>` : ""}</span></div>
+        <div><small>درجة الارتداد</small><span class="num">${f.rebound == null ? "—" : f.rebound}</span></div>
+        <div><small>الهدف (أقرب مقاومة)</small><span class="num">${f2(RB.target)}</span></div>
+        <div><small>مستوى الإلغاء</small><span class="num">${f2(RB.invalidate)}</span></div>
+        <div><small>العائد / المخاطرة</small><span class="num">${RB.rr == null ? "—" : RB.rr}</span></div>
+      </div>`;
+      if ((RB.signals || []).length) body += `<div class="chips" style="margin-top:8px">${RB.signals.map(x => `<span class="chip ${x.k === "up" ? "long" : "short"}">${esc(x.label)}</span>`).join("")}</div>`;
+      if (RB.prob != null && RB.probOwnN != null && RB.probOwnN < 30) body += `<p class="note" style="color:var(--warn)">عينة صغيرة، الثقة ضعيفة (${RB.probOwnN} حالة).</p>`;
+      if (RB.state === "دعم مكسور") body += `<p class="note" style="color:var(--down)">دعم مكسور: السهم تحت الدعم بأكثر من نصف ATR، فلا يُحسب في ترتيب الارتداد.</p>`;
+    }
     if (f.dual) body += `<div class="impact"><b>مقارنة مصدرين</b>السعر من المصدر الثاني (${esc(f.dual.source)}): <span class="num">${f2(f.dual.otherPrice)}</span> — الفرق <span class="num">${f.dual.diffPct}%</span>${f.dual.diffPct > 3 ? " — بيانات متضاربة" : ""}</div>`;
     if ((f.filings || []).length) body += `<div class="impact"><b>مستندات SEC (آخر 90 يوم)</b>${f.filings.slice(0, 6).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.form)}</a> <span class="num">${esc(x.date)}</span>`).join(" · ")}</div>`;
     if (f.reverseSplit) body += `<div class="impact"><b>Reverse split</b><span class="num">${esc(f.reverseSplit.date)}</span> بنسبة <span class="num">${f.reverseSplit.ratio}</span></div>`;
@@ -423,6 +475,7 @@ $("scan").addEventListener("click", async () => {
 });
 $("refresh").addEventListener("click", () => load(true));
 ["minP","maxP","longT","shortT"].forEach(id => $(id).addEventListener("change", () => { saveFilters(); if (validate()) render(); }));
+$("hideNA").addEventListener("change", () => { saveFilters(); render(); });
 ["cnt","relSel","sortBy"].forEach(id => $(id).addEventListener("change", () => { saveFilters(); render(); }));
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; LS.set("tab", tab); render(); });
 
