@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سكرينر الأسهم الأمريكية</title>
+<meta name="theme-color" content="#ff4a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سكرينر">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111,#f4ece8);--mute:light-dark(#5d5753,#b3a7a1);--line:light-dark(#e6e1de,#2f2522);--card:light-dark(#fff,#1a1310);--acc:#ff4a1c;--up:light-dark(#0a7d44,#37c27a);--down:light-dark(#d8330f,#ff6b47);--warn:light-dark(#9a6b00,#f0b73c);--soft:light-dark(#f6f3f1,#211915)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+.num{direction:ltr;unicode-bidi:isolate}
+.num,.tk{font-family:"Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit}button{font:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--acc);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 18px}
+.hero .wrap{display:flex;align-items:center;gap:12px}
+.hero h1{margin:0;font:800 30px/1.05 "Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;flex:1}
+.hero button{height:44px;border-radius:12px;border:0;background:#111;color:#fff;padding:0 16px;font-weight:700;cursor:pointer}
+.upd{background:#111;color:#e9e1dd;font-size:13.5px;padding:10px 0}
+.upd b{color:#fff}.upd .old{color:#ffb39f}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .num{opacity:.7}
+.tab:focus-visible,summary:focus-visible,.hero button:focus-visible{outline:3px solid #ffd2c4;outline-offset:2px}
+.empty{padding:40px 8px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:14px 14px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.card summary::-webkit-details-marker{display:none}
+.tk{font-size:28px;font-weight:800;line-height:1}
+.nm{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px{text-align:end}.px .num{font-size:24px;font-weight:800;line-height:1;display:block}
+.chg{font-weight:700;font-size:15px}
+.up{color:var(--up)}.down{color:var(--down)}
+.chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--soft);white-space:nowrap}
+.chip.long{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up);font-weight:700}
+.chip.short{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down);font-weight:700}
+.chip.watch{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-weight:700}
+.chip.news{background:var(--ink);color:var(--bg)}
+.chip.wait{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.body{padding:0 14px 16px;border-top:1px solid var(--line)}
+.body h3{font-size:14px;margin:16px 0 8px;color:var(--mute);font-weight:700}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kv div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.kv small{display:block;font-size:12px;color:var(--mute)}
+.kv .num{font-size:18px;font-weight:700}
+.range{position:relative;height:10px;border-radius:9px;background:linear-gradient(270deg,var(--down),var(--warn),var(--up));margin:26px 4px 6px}
+.range i{position:absolute;top:-7px;width:4px;height:24px;background:var(--ink);border-radius:2px;transform:translateX(50%)}
+.range b{position:absolute;top:-26px;transform:translateX(50%);font-size:12px;white-space:nowrap}
+.rl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.lv div{border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+.lv small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.lv .r{color:var(--down)}.lv .s{color:var(--up)}
+.lv span{display:inline-block;margin-inline-end:10px;font-size:16px;font-weight:700}
+.lv sub{font-size:11px;color:var(--mute);font-weight:400}
+.score{display:flex;align-items:center;gap:10px}
+.score .num{font-size:34px;font-weight:800}
+.meter{flex:1;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%}
+.facts{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.facts li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.facts li span:last-child{font-weight:700}
+.note{font-size:14px;margin:8px 0 0}
+.news{margin:0;padding:0;list-style:none}
+.news li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.news small{color:var(--mute)}
+.impact{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.impact b{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 34px;font-size:13px;color:var(--mute)}
+footer a{font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><h1>سكرينر الأسهم الأمريكية</h1><button id="refresh">تحديث</button></div></header>
+<div class="upd"><div class="wrap" id="upd">جاري تحميل النتائج…</div></div>
+<main class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="list"></div>
+</main>
+<footer><div class="wrap">
+  <a href="screener.xlsx" id="xl">تحميل آخر تحليل كامل (Excel)</a><br><br>
+  الفحص السريع (الأسهم ذات الحجم العالي والأسعار) يتحدث كل 5 دقائق تقريباً، والتحليل الكامل (القوائم المالية والأخبار والدعوم والمقاومات) كل 30 دقيقة، في أيام التداول من 2 الظهر لحد 12 بالليل بتوقيت القاهرة. البيانات من Yahoo Finance وقد تتأخر حوالي 15 دقيقة.<br><br>
+  أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+let Q = null, F = null, tab = "all";
+try { tab = localStorage.getItem("scr.tab") || "all"; } catch (e) {}
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const n = v => typeof v === "number" && isFinite(v) ? v : null;
+const f2 = v => n(v) == null ? "—" : v.toFixed(2);
+const big = v => { v = n(v); if (v == null) return "—"; const a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toFixed(2) + "B" : a >= 1e6 ? (v / 1e6).toFixed(1) + "M" : a >= 1e3 ? (v / 1e3).toFixed(0) + "K" : v.toFixed(0); };
+const pct = v => n(v) == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+const fr = v => n(v) == null ? "—" : (v * 100).toFixed(1) + "%";
+const safeUrl = u => typeof u === "string" && /^https:\/\//i.test(u) ? u : null;
+const CAT = { long: "استثمار طويل الأجل", watch: "مراقبة", short: "بيع على المكشوف", na: "بيانات ناقصة" };
+const VER = { positive: "إيجابي", negative: "سلبي", neutral: "محايد" };
+
+function ago(iso) {
+  if (!iso) return "";
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  return m < 1 ? "الآن" : m < 60 ? `منذ ${m} دقيقة` : m < 1440 ? `منذ ${Math.round(m / 60)} ساعة` : `منذ ${Math.round(m / 1440)} يوم`;
+}
+
+async function getJSON(p) {
+  try { const r = await fetch(p + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+
+async function load() {
+  $("refresh").disabled = true;
+  const [q, f] = await Promise.all([getJSON("data/quick.json"), getJSON("data/full.json")]);
+  if (q) Q = q; if (f) F = f;
+  $("refresh").disabled = false;
+  render();
+}
+
+function rows() {
+  const full = new Map((F?.rows || []).map(r => [r.t, r]));
+  const out = [], seen = new Set();
+  for (const q of Q?.rows || []) { const f = full.get(q.t); out.push({ ...(f || {}), ...q, full: f || null }); seen.add(q.t); }
+  for (const f of F?.rows || []) if (!seen.has(f.t)) out.push({ ...f, full: f, stale: true });
+  return out;
+}
+
+const TABS = [["all", "الكل"], ["up", "صاعدة"], ["down", "هابطة"], ["long", "طويل الأجل"], ["watch", "مراقبة"], ["short", "بيع على المكشوف"]];
+const inTab = (s, k) => k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : s.full?.cat === k;
+
+function render() {
+  const all = rows();
+  const qa = Q ? `فحص سريع: <b>${esc(ago(Q.updated))}</b>` : "فحص سريع: لم يتم بعد";
+  const fa = F ? `تحليل كامل: <b>${esc(ago(F.updated))}</b>` : "تحليل كامل: لم يتم بعد";
+  const old = Q && Date.now() - new Date(Q.updated).getTime() > 3 * 3600e3;
+  $("upd").innerHTML = `${qa} · ${fa}${old ? ' <span class="old">· السوق مغلق أو التحديث متوقف</span>' : ""}`;
+  $("tabs").innerHTML = TABS.map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${tab === k}">${l}<span class="num">${all.filter(s => inTab(s, k)).length}</span></button>`).join("");
+  const list = all.filter(s => inTab(s, tab));
+  const open = new Set([...document.querySelectorAll(".card[open]")].map(e => e.dataset.t));
+  if (!Q && !F) { $("list").innerHTML = `<div class="empty"><b>لا توجد نتائج بعد</b>أول تشغيل لم يكتمل. افتح تبويب Actions في GitHub وشغّل الفحص يدوياً.</div>`; return; }
+  $("list").innerHTML = list.length ? list.map(s => `<details class="card" data-t="${esc(s.t)}"${open.has(s.t) ? " open" : ""}>${card(s)}</details>`).join("") : `<div class="empty"><b>لا أسهم في هذا التبويب</b></div>`;
+}
+
+function lv(a, c) {
+  return Array.isArray(a) && a.length ? a.map(([p, k]) => `<span class="num ${c}">${f2(p)}<sub> ×${k}</sub></span>`).join("") : `<span class="num">—</span>`;
+}
+
+function card(s) {
+  const f = s.full, up = (s.chg ?? 0) >= 0;
+  let chips = "";
+  if (f) chips += `<span class="chip ${f.cat === "na" ? "wait" : f.cat}">${CAT[f.cat] || ""}${f.score != null ? " · " + f.score : ""}</span>`;
+  else chips += `<span class="chip wait">التحليل الكامل في التحديث القادم</span>`;
+  if (n(s.rel) != null) chips += `<span class="chip">الحجم <span class="num">${s.rel.toFixed(1)}</span> ضعف المعتاد</span>`;
+  if (n(s.vol) != null) chips += `<span class="chip"><span class="num">${big(s.vol)}</span> سهم</span>`;
+  if (f && f.verdict && f.verdict !== "none") chips += `<span class="chip news">خبر ${VER[f.verdict] || ""}</span>`;
+  else if (f) chips += `<span class="chip">بدون خبر</span>`;
+  if (s.stale) chips += `<span class="chip wait">خرج من قائمة الحجم العالي</span>`;
+
+  let body = `<h3>الأسعار</h3><div class="kv">
+    <div><small>أعلى ما قبل الافتتاح</small><span class="num">${f2(f?.pmH)}</span></div>
+    <div><small>أقل ما قبل الافتتاح</small><span class="num">${f2(f?.pmL)}</span></div>
+    <div><small>أعلى اليوم</small><span class="num">${f2(s.hi ?? f?.dayH)}</span></div>
+    <div><small>أقل اليوم</small><span class="num">${f2(s.lo ?? f?.dayL)}</span></div></div>`;
+  if (f) {
+    const hi = n(f.h52), lo = n(f.l52), p = n(s.price);
+    if (hi != null && lo != null && p != null && hi > lo) {
+      const pos = Math.max(0, Math.min(100, (p - lo) / (hi - lo) * 100));
+      body += `<h3>موقع السعر في نطاق السنة</h3><div class="range"><b class="num" style="right:${pos}%">${pos.toFixed(0)}%</b><i style="right:${pos}%"></i></div>
+      <div class="rl"><span>قاع السنة <span class="num">${f2(lo)}</span></span><span>قمة السنة <span class="num">${f2(hi)}</span></span></div>
+      <div class="rl" style="margin-top:4px"><span>عن القاع <span class="num">${pct((p / lo - 1) * 100)}</span></span><span>عن القمة <span class="num">${pct((p / hi - 1) * 100)}</span></span></div>`;
+    }
+    const L = f.levels || {};
+    body += `<h3>الدعوم والمقاومات <small style="font-weight:400">(×عدد مرات اللمس)</small></h3><div class="lv">
+      <div><small>مقاومات يومي</small>${lv(L.dR, "r")}</div><div><small>مقاومات أسبوعي</small>${lv(L.wR, "r")}</div>
+      <div><small>دعوم يومي</small>${lv(L.dS, "s")}</div><div><small>دعوم أسبوعي</small>${lv(L.wS, "s")}</div></div>`;
+    const m = f.m || {}, col = f.cat === "long" ? "var(--up)" : f.cat === "short" ? "var(--down)" : "var(--warn)";
+    body += `<h3>القوة المالية</h3>
+      <div class="score"><span class="num">${f.score ?? "—"}</span><div class="meter"><i style="width:${f.score ?? 0}%;background:${col}"></i></div><span>${CAT[f.cat] || ""}</span></div>
+      <ul class="facts">
+        <li><span>مؤشر بيوتروسكي</span><span class="num">${f.fscore ?? "—"} / 9</span></li>
+        <li><span>هامش الربح</span><span class="num">${fr(m.pm)}</span></li>
+        <li><span>نمو الإيرادات</span><span class="num">${fr(m.rg)}</span></li>
+        <li><span>نمو الأرباح</span><span class="num">${fr(m.eg)}</span></li>
+        <li><span>الدين / حقوق الملكية</span><span class="num">${n(m.de) == null ? "—" : (m.de / 100).toFixed(2)}</span></li>
+        <li><span>نسبة التداول</span><span class="num">${n(m.cr) == null ? "—" : m.cr.toFixed(2)}</span></li>
+        <li><span>التدفق النقدي الحر</span><span class="num">${big(m.fcf)}</span></li>
+        <li><span>النقدية</span><span class="num">${big(m.cash)}</span></li>
+        <li><span>السعر المستهدف للمحللين</span><span class="num">${f2(m.target)}</span></li>
+      </ul>${f.notes ? `<p class="note">${esc(f.notes)}</p>` : ""}`;
+    const news = f.news || [];
+    body += `<h3>الأخبار (آخر 3 أيام)</h3>` + (news.length ? `<ul class="news">${news.map(x => `<li>${safeUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)} <small>${esc(x.provider || "")} · ${esc(x.when || "")}</small></li>`).join("")}</ul>` : `<p class="note">لا يوجد خبر حديث.</p>`);
+    if (news.length) {
+      if (f.impactFin) body += `<div class="impact"><b>الأثر على القوائم المالية</b>${esc(f.impactFin)}</div>`;
+      if (f.impactPrice) body += `<div class="impact"><b>الأثر على السعر</b>${esc(f.impactPrice)}</div>`;
+      if (f.summary) body += `<p class="note" style="color:var(--mute);font-size:13px">${esc(f.summary)}</p>`;
+    }
+  }
+  return `<summary><div><div class="tk">${esc(s.t)}</div><div class="nm">${esc(s.name || "")}</div></div>
+    <div class="px"><span class="num">${n(s.price) != null ? "$" + f2(s.price) : "—"}</span><span class="chg num ${up ? "up" : "down"}">${pct(s.chg)}</span></div>
+    <div class="chips">${chips}</div></summary><div class="body">${body}</div>`;
+}
+
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { localStorage.setItem("scr.tab", tab); } catch (x) {} render(); });
+$("refresh").addEventListener("click", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 60000);
+load();
+}
+</script>
+</body>
+</html>
