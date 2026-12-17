@@ -1,0 +1,77 @@
+name: Stock Screener
+
+on:
+  schedule:
+    # التوقيت بتوقيت UTC. 12:00-21:55 UTC = من 2 الظهر لحد 12 بالليل بتوقيت القاهرة، من الاثنين للجمعة
+    - cron: "*/5 12-21 * * 1-5"    # فحص سريع كل 5 دقايق
+    - cron: "7,37 12-21 * * 1-5"   # تحليل كامل كل 30 دقيقة
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = تحليل كامل ، quick = فحص سريع"
+        default: full
+        type: choice
+        options: [full, quick]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: screener
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick mode
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "7,37 12-21 * * 1-5" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=quick" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Keep last full analysis
+        run: |
+          mkdir -p site/data
+          OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
+          REPO="${GITHUB_REPOSITORY#*/}"
+          if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
+          curl -fsSL "$BASE/data/full.json" -o site/data/full.json || rm -f site/data/full.json
+          curl -fsSL "$BASE/screener.xlsx" -o site/screener.xlsx || rm -f site/screener.xlsx
+
+      - name: Run screener
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # اختياري لتحليل الأخبار بالذكاء الاصطناعي
+        run: python us_screener.py --mode ${{ steps.m.outputs.mode }} --site site
+
+      - name: Add app files
+        run: |
+          cp site_index.html site/index.html
+          cp manifest.webmanifest icon.png site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
