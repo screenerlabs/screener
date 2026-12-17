@@ -131,6 +131,16 @@ footer a{font-weight:700;color:var(--ink)}
       </label>
     </div>
     <div class="frow one">
+      <label class="f">رتّب حسب
+        <select id="sortBy">
+          <option value="rel" selected>الحجم النسبي</option>
+          <option value="score">الدرجة المالية</option>
+          <option value="rebound">درجة الارتداد</option>
+          <option value="support">القرب من الدعم</option>
+        </select>
+      </label>
+    </div>
+    <div class="frow one">
       <label class="f">أقل حجم تداول بالدولار $<input id="minD" type="number" inputmode="numeric" step="100000" value="2000000"></label>
     </div>
     <div class="frow">
@@ -178,7 +188,7 @@ const ago = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new
 
 function filters() {
   return { minP: +$("minP").value, maxP: +$("maxP").value, cnt: +$("cnt").value,
-           minRel: +$("relSel").value, minD: +$("minD").value,
+           minRel: +$("relSel").value, minD: +$("minD").value, sort: $("sortBy").value,
            longT: +$("longT").value, shortT: +$("shortT").value };
 }
 function saveFilters() { const f = filters(); LS.set("f", f); }
@@ -188,6 +198,7 @@ function loadFilters() {
   if (isFinite(f.maxP)) $("maxP").value = f.maxP;
   if (f.cnt) $("cnt").value = String(f.cnt);
   if (f.minRel) $("relSel").value = String(f.minRel);
+  if (f.sort) $("sortBy").value = f.sort;
   if (isFinite(f.minD)) $("minD").value = f.minD;
   if (isFinite(f.longT)) $("longT").value = f.longT;
   if (isFinite(f.shortT)) $("shortT").value = f.shortT;
@@ -232,9 +243,22 @@ function selected() {
     .filter(r => n(r.rel) == null || r.rel >= f.minRel)
     .filter(r => n(r.dollar) == null || r.dollar >= f.minD)
     .filter(r => !deleted.has(r.t))
-    .sort((a, b) => (n(b.rel) ?? 0) - (n(a.rel) ?? 0))
+    .map(r => { const full = ONE[r.t] || null; return Object.assign({}, full || {}, r, { full, catKey: full ? catOf(full) : "na" }); })
+    .sort(sortFn(f.sort))
     .slice(0, f.cnt)
-    .map(r => { const full = ONE[r.t] || null; return Object.assign({}, full || {}, r, { full, catKey: full ? catOf(full) : "na" }); });
+}
+
+function distSupport(s) {
+  const f = s.full;
+  if (!f || !f.levels || !f.levels.dS || !f.levels.dS.length || n(s.price) == null) return null;
+  return (s.price - f.levels.dS[0][0]) / s.price * 100;
+}
+function sortFn(key) {
+  const desc = (v) => v == null ? -Infinity : v;
+  if (key === "score") return (a, b) => desc(b.full ? b.full.score : null) - desc(a.full ? a.full.score : null) || (n(b.rel) ?? 0) - (n(a.rel) ?? 0);
+  if (key === "rebound") return (a, b) => desc(b.full ? b.full.rebound : null) - desc(a.full ? a.full.rebound : null) || (n(b.rel) ?? 0) - (n(a.rel) ?? 0);
+  if (key === "support") return (a, b) => { const x = distSupport(a), y = distSupport(b); return (x == null ? Infinity : x) - (y == null ? Infinity : y) || (n(b.rel) ?? 0) - (n(a.rel) ?? 0); };
+  return (a, b) => (n(b.rel) ?? 0) - (n(a.rel) ?? 0);
 }
 
 function inTab(s, k) {
@@ -326,6 +350,8 @@ function card(s) {
       <div><small>اتجاه السعر</small><span>${esc(T.trend || "—")}</span></div>
       <div><small>VWAP اليوم</small><span class="num">${f2(T.vwap)}</span></div>
       <div><small>ATR 14 يوم</small><span class="num">${f2(T.atr)}${n(T.atrPct) != null ? ` (${T.atrPct}%)` : ""}</span></div>
+      <div><small>RSI 14</small><span class="num">${f2(T.rsi14)}</span></div>
+      <div><small>درجة الارتداد</small><span class="num">${f.rebound == null ? "—" : f.rebound}</span></div>
       <div><small>أداء 20 يوم</small><span class="num">${pct(T.rs20)}</span></div>
       <div><small>مقابل SPY</small><span class="num">${n(T.rsSpy) != null ? pct(T.rsSpy) : "—"}</span></div>
       <div><small>مقابل قطاعه ${esc(T.sectorEtf || "")}</small><span class="num">${n(T.rsSector) != null ? pct(T.rsSector) : "—"}</span></div>
@@ -397,7 +423,7 @@ $("scan").addEventListener("click", async () => {
 });
 $("refresh").addEventListener("click", () => load(true));
 ["minP","maxP","longT","shortT"].forEach(id => $(id).addEventListener("change", () => { saveFilters(); if (validate()) render(); }));
-["cnt","relSel"].forEach(id => $(id).addEventListener("change", () => { saveFilters(); render(); }));
+["cnt","relSel","sortBy"].forEach(id => $(id).addEventListener("change", () => { saveFilters(); render(); }));
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; LS.set("tab", tab); render(); });
 
 $("list").addEventListener("click", async e => {

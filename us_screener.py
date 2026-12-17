@@ -491,7 +491,7 @@ def second_source(sym):
 def tech_block(t, daily, sym, cfg):
     """متوسطات 50/200، ATR(14)، VWAP اليوم، القوة النسبية مقابل SPY وقطاعه."""
     out = {"dma50": None, "dma200": None, "trend": None, "atr": None, "atrPct": None,
-           "vwap": None, "rs20": None, "rsSpy": None, "rsSector": None, "sectorEtf": None}
+           "vwap": None, "rs20": None, "rsSpy": None, "rsSector": None, "sectorEtf": None, "rsi14": None}
     if daily is not None and not daily.empty and len(daily) >= 50:
         close = daily["Close"]
         if len(close) >= 50:
@@ -508,6 +508,15 @@ def tech_block(t, daily, sym, cfg):
                 out["atrPct"] = r2(atr / last * 100, 1)
         if len(close) >= 21:
             out["rs20"] = r2((float(close.iloc[-1]) / float(close.iloc[-21]) - 1) * 100, 1)
+        if len(close) >= 15:
+            d = close.diff()
+            up = d.clip(lower=0).rolling(14).mean()
+            dn = (-d.clip(upper=0)).rolling(14).mean()
+            last_up, last_dn = float(up.iloc[-1]), float(dn.iloc[-1])
+            if last_dn == 0:
+                out["rsi14"] = 100.0 if last_up > 0 else 50.0
+            else:
+                out["rsi14"] = r2(100 - 100 / (1 + last_up / last_dn), 1)
     p = None
     try:
         info = t.info or {}
@@ -618,6 +627,26 @@ def halt_block(sym):
         if (r.get("symbol") or "").upper() == sym.upper() and str(r.get("haltDate", "")).startswith(today):
             return {"reason": r.get("reasonCode") or "", "time": r.get("haltTime") or ""}
     return None
+
+def rebound_score(rsi, price, support, pos52):
+    """درجة الارتداد 0-100: تشبع بيعي + قرب السعر من دعم حقيقي + قربه من قاع السنة.
+    البند الناقص يُستبعد ويعاد توزين الباقي (نفس قاعدة الدرجة المالية)."""
+    parts = []
+    if rsi is not None:
+        v = 100.0 if rsi <= 25 else 0.0 if rsi >= 60 else (60 - rsi) / 35 * 100
+        parts.append((v, 0.40))
+    if price and support:
+        dist = (price - support) / price * 100
+        v = 100.0 if dist <= 1 else 0.0 if dist >= 10 else (10 - dist) / 9 * 100
+        parts.append((v, 0.35))
+    if pos52 is not None:
+        v = 100.0 if pos52 <= 5 else 0.0 if pos52 >= 40 else (40 - pos52) / 35 * 100
+        parts.append((v, 0.25))
+    if not parts:
+        return None
+    w = sum(x[1] for x in parts)
+    return round(sum(v * ww for v, ww in parts) / w)
+
 
 # ============================================================
 # 5) تحليل سهم واحد
@@ -775,6 +804,8 @@ def analyze(sym, cfg, base=None):
                   "verdict": n["verdict"], "fin": n["fin"], "prc": n["prc"]} for n in news],
         "dilutionHits": dil_hits,
         "levels": levels,
+        "rebound": rebound_score(tech.get("rsi14"), price,
+                                 (levels["dS"][0][0] if levels.get("dS") else None), pos),
         "tech": tech, "filings": filings or [], "offeringForms": [f["form"] for f in offering_forms],
         "earnings": earnings, "reverseSplit": splits, "halt": halt, "dual": conflict,
         "floatShares": flt, "shortPct": short_pct, "shortRatio": short_ratio,
