@@ -838,6 +838,156 @@ def rebound_block(price, daily, weekly, levels, tech, atr, pos52, cfg):
 
 
 # ============================================================
+# 9) مُصدِّر الواجهة الجديدة (نفس شكل JSON اللي بيطلبه كود Claude)
+# ============================================================
+def _bars(daily, n=40):
+    if daily is None or daily.empty:
+        return []
+    out = []
+    for idx, r in daily.tail(n).iterrows():
+        try:
+            out.append([idx.strftime("%Y-%m-%d"), r2(float(r["Open"])), r2(float(r["High"])),
+                        r2(float(r["Low"])), r2(float(r["Close"])), int(r["Volume"]) if num(r["Volume"]) else None])
+        except Exception:
+            continue
+    return out
+
+
+def _support_history(daily, level, atr):
+    """touches / holds / breaks / lastTouch لمستوى دعم واحد."""
+    if daily is None or daily.empty or not atr or level is None:
+        return None
+    d = daily.tail(130)
+    hi, lo, cl = d["High"].to_numpy(), d["Low"].to_numpy(), d["Close"].to_numpy()
+    dates = [x.strftime("%Y-%m-%d") for x in d.index]
+    touches = holds = breaks = 0
+    last = None
+    i = 0
+    while i < len(cl):
+        if abs(cl[i] - level) <= 0.5 * atr:
+            touches += 1
+            last = dates[i]
+            j, done = i, None
+            while j < len(cl) and abs(cl[j] - level) <= atr:
+                if cl[j] >= level + 0.5 * atr:
+                    done = "hold"
+                    break
+                if cl[j] <= level - 0.5 * atr:
+                    done = "break"
+                    break
+                j += 1
+            if done == "hold":
+                holds += 1
+            elif done == "break":
+                breaks += 1
+            i = max(j, i) + 1
+        else:
+            i += 1
+    return {"level": r2(level), "touches": touches, "holds": holds, "breaks": breaks, "lastTouch": last}
+
+
+def _etf20(sector_etf):
+    if not sector_etf:
+        return None, None
+    try:
+        h = yf.download(sector_etf, period="2mo", interval="1d", progress=False, auto_adjust=True)["Close"]
+        if len(h) >= 21:
+            v = float(h.iloc[-1] / h.iloc[-21] - 1) * 100
+            return r2(v, 1), r2(float(h.iloc[-1]))
+    except Exception:
+        pass
+    return None, None
+
+
+def _spy20():
+    try:
+        h = yf.download("SPY", period="2mo", interval="1d", progress=False, auto_adjust=True)["Close"]
+        if len(h) >= 21:
+            return r2(float(h.iloc[-1] / h.iloc[-21] - 1) * 100, 1)
+    except Exception:
+        pass
+    return None
+
+
+def api_scan(rows, spy20):
+    """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
+    now = dt.datetime.now(ET)
+    state, note = session_state(now)
+    return {
+        "asOf": now.strftime("%Y-%m-%d %H:%M") + " ET — " + note,
+        "spy20d": spy20,
+        "stocks": [{
+            "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
+            "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
+            "headline": "", "newsUrl": None,
+        } for r in rows],
+        "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
+    }
+
+
+def api_fund(row):
+    """شكل fundPrompt لسهم واحد من بياناتنا الحقيقية."""
+    m = row.get("m") or {}
+    tech = row.get("tech") or {}
+    lv = row.get("levels") or {}
+    news = row.get("news") or []
+    verdict = "none"
+    if news:
+        vs = [x.get("verdict") for x in news]
+        verdict = "negative" if "negative" in vs else "positive" if "positive" in vs else "neutral"
+    rating = None
+    rec = m.get("rec")
+    if rec is not None:
+        rating = "buy" if rec <= 2 else "hold" if rec <= 3.5 else "sell"
+    sh = row.get("supportHistory")
+    return {
+        "name": row.get("name"),
+        "priceA": {"value": row.get("price"), "source": "Yahoo Finance (quote)"},
+        "priceB": {"value": (row.get("dual") or {}).get("otherPrice"), "source": "Yahoo Finance (fast_info)"},
+        "changePct": row.get("chg"), "volume": row.get("vol"), "avgVolume": row.get("avg"),
+        "dayHigh": row.get("dayH"), "dayLow": row.get("dayL"),
+        "premarketHigh": row.get("pmH"), "premarketLow": row.get("pmL"),
+        "week52High": row.get("h52"), "week52Low": row.get("l52"), "marketCap": row.get("mcap"),
+        "float": row.get("floatShares"), "shortInterestPct": (row.get("shortPct") or None),
+        "fundamentals": {
+            "profitMargin": m.get("pm"), "revenueGrowth": m.get("rg"), "earningsGrowth": m.get("eg"),
+            "debtToEquity": m.get("de"), "currentRatio": m.get("cr"), "freeCashFlow": m.get("fcf"),
+            "operatingCashFlow": m.get("ocf"), "cash": m.get("cash"),
+            "forwardEpsGrowth": m.get("egFwd"), "analystRating": rating,
+        },
+        "sec": {"dilution": bool(m.get("dilution")), "reverseSplit12m": bool(row.get("reverseSplit")),
+                "haltedToday": bool(row.get("halt")),
+                "filings": [{"form": f["form"], "date": f["date"], "url": f["url"], "note": ""} for f in (row.get("filings") or [])]},
+        "nextEarnings": (row.get("earnings") or {}).get("nextEarnings"),
+        "borrow": {"available": None, "feePct": None, "source": ""},
+        "fundamentalNotes": "",
+        "news": [{"title": x.get("title"), "date": (x.get("when") or "")[:10], "hoursAgo": x.get("hoursAgo"),
+                  "url": x.get("url"), "sentiment": x.get("verdict"),
+                  "impactFinancials": x.get("fin"), "impactPrice": x.get("prc")} for x in news],
+        "newsVerdict": verdict,
+        "newsImpactFinancials": " | ".join(sorted({x.get("fin") for x in news if x.get("fin")}))[:300],
+        "newsImpactPrice": " | ".join(sorted({x.get("prc") for x in news if x.get("prc")}))[:300],
+        "levels": {"dailySupport": [p for p, _ in (lv.get("dS") or [])],
+                   "dailyResistance": [p for p, _ in (lv.get("dR") or [])],
+                   "weeklySupport": [p for p, _ in (lv.get("wS") or [])],
+                   "weeklyResistance": [p for p, _ in (lv.get("wR") or [])]},
+        "levelsBasis": "قمم وقيعان حقيقية: يومي من آخر 6 شهور، أسبوعي من آخر 3 سنين",
+        "supportHistory": sh,
+        "sources": [{"title": "Yahoo Finance", "url": f"https://finance.yahoo.com/quote/{row.get('t')}"}],
+    }
+
+
+def api_tech(row, bars, spy20, etf, etf20):
+    tech = row.get("tech") or {}
+    return {
+        "bars": bars, "ma50": tech.get("dma50"), "ma200": tech.get("dma200"),
+        "vwapToday": tech.get("vwap"), "atr14": tech.get("atr"),
+        "sectorEtf": etf or "", "sectorEtf20d": etf20, "spy20d": spy20, "impliedVol": None,
+        "sources": [{"title": "Yahoo Finance historical", "url": f"https://finance.yahoo.com/quote/{row.get('t')}/history"}],
+    }
+
+
+# ============================================================
 # 5) تحليل سهم واحد
 # ============================================================
 def session_state(now_et):
@@ -969,6 +1119,10 @@ def analyze(sym, cfg, base=None):
     mc = monte_carlo_touch(price, hist, levels)
     rebound = rebound_block(price, daily, {"dS": levels.get("wS") or []}, levels, tech,
                             tech.get("atr"), pos, cfg)
+    bars40 = _bars(hist, 40)
+    sup0 = (levels.get("dS") or [[None]])[0][0]
+    sup_hist = _support_history(daily, sup0, tech.get("atr"))
+    etf20, _ = _etf20(tech.get("sectorEtf"))
 
     now_et = dt.datetime.now(ET)
     state, note = session_state(now_et)
@@ -999,6 +1153,7 @@ def analyze(sym, cfg, base=None):
                   "verdict": n["verdict"], "fin": n["fin"], "prc": n["prc"]} for n in news],
         "dilutionHits": dil_hits,
         "levels": levels,
+        "bars40": bars40, "supportHistory": sup_hist, "sectorEtf20d": etf20,
         "rebound": (rebound or {}).get("score"),
         "reboundDetail": rebound,
         "forecast": forecast,
@@ -1263,6 +1418,9 @@ def main():
         row = analyze(sym, cfg)
         if args.site:
             write_json(os.path.join(args.site, "data", "one", f"{sym}.json"), {**stamp(), "row": row})
+            write_json(os.path.join(args.site, "data", "api", "fund", f"{sym}.json"), api_fund(row))
+            write_json(os.path.join(args.site, "data", "api", "tech", f"{sym}.json"),
+                       api_tech(row, row.get("bars40") or [], _spy20(), (row.get("tech") or {}).get("sectorEtf"), row.get("sectorEtf20d")))
             refresh_one_index(args.site)
         print(json.dumps(clean(row), ensure_ascii=False)[:1500])
         return
@@ -1309,6 +1467,12 @@ def main():
                                         "longT": cfg["LONG_SCORE"], "shortT": cfg["SHORT_SCORE"]},
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
+        spy20 = _spy20()
+        write_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20))
+        for r in results:
+            write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
+            write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
+                       api_tech(r, r.get("bars40") or [], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
     if args.site:
         store = load_perf(args.site)
         perf_log(store, results)
