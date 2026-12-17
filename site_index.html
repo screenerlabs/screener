@@ -318,12 +318,18 @@ function lv(a, cls) {
 
 function perfHtml() {
   if (!PF) return `<div class="empty"><b>سجل الأداء غير متاح بعد</b>يتحدث مع أول تحليل كامل منشور.</div>`;
-  const st = PF.stats || [], rows = (PF.rows || []).slice(-40).reverse();
+  const st = PF.stats || {}, cats = st.cats || [], rows = (PF.rows || []).slice(-40).reverse();
+  const small = n => n != null && n < 30 ? ' <span style="color:var(--warn);font-size:11.5px">عينة صغيرة، الثقة ضعيفة</span>' : '';
   let h = `<div class="panel"><h2>دقة السكرينر</h2>`;
-  if (!st.length) {
-    h += `<p class="note">تم تسجيل <b class="num">${(PF.rows || []).length}</b> سهم حتى الآن. أداء كل تصنيف بعد أسبوع وبعد شهر يظهر تلقائياً بعد مرور الوقت.</p>`;
+  if (!cats.length && !(st.inside68 || {}).n) {
+    h += `<p class="note">تم تسجيل <b class="num">${st.totalForecasts || (PF.rows || []).length}</b> توقع حتى الآن. النتائج تظهر تلقائياً بعد مرور يوم وخمسة وعشرين يوماً على التوقع.</p>`;
   } else {
-    h += `<ul class="facts">${st.map(x => `<li><span>${esc(x.name)} <small style="color:var(--mute)">(${x.n} سهم)</small></span><span class="num">أسبوع ${x.avg7 == null ? "—" : pct(x.avg7)} · شهر ${x.avg30 == null ? "—" : pct(x.avg30)} · اتجاه صحيح ${x.hit}%</span></li>`).join("")}</ul>`;
+    if (cats.length) h += `<h3 style="font-size:13px;color:var(--mute);margin:6px 0">متوسط أداء كل تصنيف</h3><ul class="facts">${cats.map(x => `<li><span>${esc(x.name)} <small style="color:var(--mute)">(${x.n} سهم)</small></span><span class="num">5 يوم ${x.avg5 == null ? "—" : pct(x.avg5)} · 20 يوم ${x.avg20 == null ? "—" : pct(x.avg20)} · اتجاه صحيح ${x.hit}%</span></li>`).join("")}</ul>`;
+    const i68 = st.inside68 || {};
+    if (i68.n) h += `<h3 style="font-size:13px;color:var(--mute);margin:12px 0 6px">بقاء السعر داخل النطاق المتوقع لبكرة</h3><p class="note"><b class="num">${i68.pct}%</b> من ${i68.n} توقع (المفروض يقرب من 68%).${small(i68.n)}</p>`;
+    const rb = st.rebound || {};
+    if (rb.n) h += `<h3 style="font-size:13px;color:var(--mute);margin:12px 0 6px">نجاح الارتداد (الهدف قبل الإلغاء)</h3><p class="note"><b class="num">${rb.pct}%</b> من ${rb.n} حالة.${small(rb.n)}</p>`;
+    if ((st.calibration || []).length) h += `<h3 style="font-size:13px;color:var(--mute);margin:12px 0 6px">المعايرة: الاحتمال مقابل النتيجة</h3><ul class="facts">${st.calibration.map(c => `<li><span class="num">${c.bucket}–${c.bucket + 20}%</span><span class="num">تحقق ${c.pct}% من ${c.n} حالة</span></li>`).join("")}</ul>`;
   }
   h += `</div><div class="panel"><h2>آخر ما تم تسجيله</h2><ul class="facts">${rows.map(r => `<li><span class="num">${esc(r.d)}</span><span><b>${esc(r.t)}</b> · <span class="num">$${f2(r.p)}</span> · ${esc(CAT[r.c] || "")}${r.s != null ? " · " + r.s : ""}</span></li>`).join("") || "<li>—</li>"}</ul></div>`;
   return h;

@@ -1107,51 +1107,115 @@ def perf_log(store, results):
             continue
         if (today, r["t"]) in have:
             continue
-        store["rows"].append({"d": today, "t": r["t"], "p": r["price"],
-                              "s": r.get("score"), "c": r.get("catKey") or "na"})
+        fc = r.get("forecast") or {}
+        rb = r.get("reboundDetail") or {}
+        store["rows"].append({
+            "d": today, "t": r["t"], "p": r["price"],
+            "s": r.get("score"), "c": r.get("catKey") or "na",
+            "f68lo": (fc.get("d1") or {}).get("lo68"), "f68hi": (fc.get("d1") or {}).get("hi68"),
+            "w68lo": (fc.get("w1") or {}).get("lo68"), "w68hi": (fc.get("w1") or {}).get("hi68"),
+            "prb": rb.get("prob"), "prbN": rb.get("probOwnN"), "rb": r.get("rebound"),
+            "tgt": rb.get("target"), "inv": rb.get("invalidate"), "rr": rb.get("rr"),
+        })
     cutoff = (dt.datetime.now(ET).date() - dt.timedelta(days=180)).isoformat()
     store["rows"] = [r for r in store["rows"] if r["d"] >= cutoff]
 
 
+def _series(store):
+    """سلسلة سعرية لكل سهم من السجل نفسه."""
+    out = {}
+    for r in store["rows"]:
+        out.setdefault(r["t"], []).append((r["d"], r.get("p")))
+    for t in out:
+        out[t].sort(key=lambda x: x[0])
+    return out
+
+
+def _price_after(series, ticker, day, days):
+    """أول سعر مسجل في هذا اليوم أو بعده."""
+    target = (dt.date.fromisoformat(day) + dt.timedelta(days=days)).isoformat()
+    for d, p in series.get(ticker, []):
+        if d >= target and p:
+            return p
+    return None
+
+
 def perf_stats(store):
-    """يحسب أداء كل تصنيف بعد أسبوع وبعد شهر، ونسبة الاتجاه المتوقع."""
+    """أداء كل تصنيف، ونسبة بقاء السعر داخل النطاق المتوقع، ومعايرة احتمال الارتداد."""
     rows = store["rows"]
-    latest = {}
-    for r in rows:
-        if r["t"] not in latest or r["d"] > latest[r["t"]]["d"]:
-            latest[r["t"]] = r
+    series = _series(store)
     today = dt.datetime.now(ET).date()
+    names = {"long": "استثمار طويل الأجل", "watch": "مراقبة", "short": "بيع على المكشوف", "na": "بيانات ناقصة"}
     buckets = {}
+    inside = [0, 0]          # داخل النطاق المتوقع لبكرة
+    cal = {}                 # شريحة الاحتمال → [نجاح، إجمالي]
+    rb_hits = [0, 0]
     for r in rows:
         try:
             d0 = dt.date.fromisoformat(r["d"])
         except Exception:
             continue
         age = (today - d0).days
-        cur = latest.get(r["t"])
-        if not cur or not r.get("p") or not cur.get("p"):
+        if age < 1:
             continue
-        ret = (cur["p"] / r["p"] - 1) * 100
-        b = buckets.setdefault(r["c"], {"r7": [], "r30": [], "hit": 0, "n": 0})
-        if age >= 7:
-            b["r7"].append(ret)
-        if age >= 30:
-            b["r30"].append(ret)
-        if age >= 7:
-            b["n"] += 1
-            if (r["c"] == "long" and ret > 0) or (r["c"] == "short" and ret < 0):
-                b["hit"] += 1
-    names = {"long": "استثمار طويل الأجل", "watch": "مراقبة", "short": "بيع على المكشوف", "na": "بيانات ناقصة"}
+        p1 = _price_after(series, r["t"], r["d"], 1)
+        p5 = _price_after(series, r["t"], r["d"], 5)
+        p20 = _price_after(series, r["t"], r["d"], 20)
+        b = buckets.setdefault(r["c"], {"r5": [], "r20": [], "hit": 0, "n": 0})
+        if r.get("p"):
+            if p5:
+                b["r5"].append((p5 / r["p"] - 1) * 100)
+            if p20:
+                b["r20"].append((p20 / r["p"] - 1) * 100)
+            if p5:
+                b["n"] += 1
+                if (r["c"] == "long" and p5 > r["p"]) or (r["c"] == "short" and p5 < r["p"]):
+                    b["hit"] += 1
+        # داخل النطاق المتوقع لبكرة
+        if p1 and r.get("f68lo") is not None and r.get("f68hi") is not None:
+            inside[1] += 1
+            if r["f68lo"] <= p1 <= r["f68hi"]:
+                inside[0] += 1
+        # معايرة احتمال الارتداد: هل وصل الهدف قبل الإلغاء؟
+        if r.get("prb") is not None and r.get("tgt") and r.get("inv") and r.get("p"):
+            seq = [(d, p) for d, p in series.get(r["t"], []) if r["d"] < d <= (d0 + dt.timedelta(days=5)).isoformat()]
+            if seq:
+                hit = None
+                for d, p in seq:
+                    if p is None:
+                        continue
+                    if p >= r["tgt"]:
+                        hit = True
+                        break
+                    if p <= r["inv"]:
+                        hit = False
+                        break
+                if hit is not None:
+                    k = int(min(90, (r["prb"] // 20) * 20))
+                    cal.setdefault(k, [0, 0])
+                    cal[k][1] += 1
+                    if hit:
+                        cal[k][0] += 1
+                    rb_hits[1] += 1
+                    if hit:
+                        rb_hits[0] += 1
     out = []
     for k, b in buckets.items():
         if not b["n"]:
             continue
         out.append({"cat": k, "name": names.get(k, k), "n": b["n"],
-                    "avg7": r2(sum(b["r7"]) / len(b["r7"]), 1) if b["r7"] else None,
-                    "avg30": r2(sum(b["r30"]) / len(b["r30"]), 1) if b["r30"] else None,
+                    "avg5": r2(sum(b["r5"]) / len(b["r5"]), 1) if b["r5"] else None,
+                    "avg20": r2(sum(b["r20"]) / len(b["r20"]), 1) if b["r20"] else None,
                     "hit": r2(b["hit"] / b["n"] * 100, 0)})
     out.sort(key=lambda x: -x["n"])
-    return out
+    return {
+        "cats": out,
+        "inside68": {"hit": inside[0], "n": inside[1], "pct": r2(inside[0] / inside[1] * 100, 0) if inside[1] else None},
+        "rebound": {"hit": rb_hits[0], "n": rb_hits[1], "pct": r2(rb_hits[0] / rb_hits[1] * 100, 0) if rb_hits[1] else None},
+        "calibration": [{"bucket": k, "hit": v[0], "n": v[1], "pct": r2(v[0] / v[1] * 100, 0)} for k, v in sorted(cal.items())],
+        "totalForecasts": len(rows),
+        "resolved": inside[1],
+    }
 
 
 def supabase_push(store):
