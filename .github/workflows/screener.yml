@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 25
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -86,9 +86,42 @@ jobs:
           cp site_index.html site/index.html
           cp manifest.webmanifest icon.png site/
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Check the site folder before publishing
+        run: |
+          set -e
+          test -f site/index.html || { echo "::error::site/index.html is missing - refusing to publish"; exit 1; }
+          test -f site/data/quick.json || { echo "::error::site/data/quick.json is missing - refusing to publish"; exit 1; }
+          echo "files to publish:"
+          find site -type f | sort
+          du -sh site
+
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          retention-days: 1
 
-      - id: deploy
+      - name: Wait for the artifact to settle
+        run: sleep 5
+
+      - id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - name: Pause before retrying the deploy
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 15
+
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - name: Report the deploy
+        if: always()
+        run: |
+          if [ "${{ steps.deploy1.outcome }}" = "success" ] || [ "${{ steps.deploy2.outcome }}" = "success" ]; then
+            echo "published: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}"
+          else
+            echo "::error::deploy failed on both attempts - the previously published site is still serving"
+            exit 1
+          fi
