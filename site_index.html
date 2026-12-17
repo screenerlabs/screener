@@ -68,6 +68,9 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
       <div><label for="longT">طويل الأجل من درجة</label><input id="longT" type="number" inputmode="numeric" min="0" max="100" value="65"></div>
       <div><label for="shortT">بيع على المكشوف حتى درجة</label><input id="shortT" type="number" inputmode="numeric" min="0" max="100" value="35"></div>
       <div><label for="sort">رتّب حسب</label><select id="sort"><option value="rel">الحجم النسبي</option><option value="score">الدرجة المالية</option><option value="bounce">درجة الارتداد</option><option value="dist">القرب من الدعم</option></select></div>
+      <div><label for="minGrade">أقل تقدير</label><select id="minGrade"><option value="all">الكل</option><option value="B">B فأعلى</option><option value="A">A بس</option></select></div>
+      <div><label for="cap">رأس مالك</label><input id="cap" type="number" inputmode="decimal" min="0" step="100" value="10000"></div>
+      <div><label for="risk">المخاطرة في الصفقة %</label><input id="risk" type="number" inputmode="decimal" min="0.1" step="0.1" value="1"></div>
       <div><label for="hideNA">إخفاء البيانات الناقصة</label><select id="hideNA"><option value="0">لا، اعرضها</option><option value="1">أيوه، اخفيها</option></select></div>
     </div>
     <div class="row">
@@ -95,6 +98,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
 </style>
 <main class="wrap">
+  <div id="mkbox"></div>
   <div id="alerts"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="meta" id="meta"></div>
@@ -215,6 +219,16 @@ footer b{color:var(--ink)}
 .statchip.stop,.statchip.broken{color:var(--down);border-color:var(--down)}
 .statchip.near{color:var(--warn);border-color:var(--warn)}
 .dbn{font-size:12px;color:var(--mute);margin:6px 0 0}
+.mkbox{border:1px solid var(--line);border-radius:14px;padding:9px 12px;background:var(--card);margin:0 0 12px;font-size:14px}
+.mkbox .st{padding:1px 8px;border-radius:8px;border:1px solid var(--line);font-size:12px;margin-inline-start:6px}
+.mkbox .st.positive{color:var(--up);border-color:var(--up)}
+.mkbox .st.negative{color:var(--down);border-color:var(--down)}
+.mkbox .st.neutral{color:var(--warn);border-color:var(--warn)}
+.grade{font-weight:700;border-radius:9px;padding:2px 9px;font-size:13px;border:1px solid}
+.grade.A{color:#0a7d44;border-color:#0a7d44;background:rgba(10,125,68,.08)}
+.grade.B{color:#9a6b00;border-color:#9a6b00;background:rgba(154,107,0,.08)}
+.grade.C{color:var(--mute);border-color:var(--line)}
+.facts .yes{color:var(--up)}.facts .no{color:var(--down)}.facts .unk{color:var(--mute)}
 </style>
 
 <script>
@@ -247,13 +261,16 @@ const MKT = {
 const mk = () => MKT[MK];
 
 let sample = true, busy = false, stopAll = false;
-let state = { stocks: [], asOf: "", sources: [], tab: "all", spy20: null, index: null, session: null, rep: null };
+let state = { stocks: [], asOf: "", sources: [], tab: "all", spy20: null, index: null, session: null, rep: null, mk: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.stocks)) state = Object.assign(state, s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
-const DEFW = { rsi: 1.10, vol: 1.05, candle: 1.10, vwap: 1.05, neg: 0.85, dil: 0.80, earn: 0.70, down: 0.90 };
-const SIGN_AR = { rsi: "RSI تحت 30", vol: "الحجم بيقل وهو نازل", candle: "شمعة انعكاس", vwap: "فوق VWAP", neg: "خبر سلبي جديد", dil: "طرح أسهم", earn: "نتايج قريبة", down: "اتجاه هابط" };
-const SIGN_EN = { rsi: "RSI below 30", vol: "Volume fading on the way down", candle: "Reversal candle", vwap: "Above VWAP", neg: "Fresh negative news", dil: "Share offering", earn: "Earnings soon", down: "Downtrend" };
+const DEFW = { rsi: 1.10, vol: 1.05, candle: 1.10, vwap: 1.05, neg: 0.85, dil: 0.80, earn: 0.70, down: 0.90,
+  mktPos: 1.05, mktNeg: 0.85, secStrong: 1.05, secWeak: 0.95, insBuy: 1.10, promoRun: 0.85, bankrupt: 0.80 };
+const SIGN_AR = { rsi: "RSI تحت 30", vol: "الحجم بيقل وهو نازل", candle: "شمعة انعكاس", vwap: "فوق VWAP", neg: "خبر سلبي جديد", dil: "طرح أسهم", earn: "نتايج قريبة", down: "اتجاه هابط",
+  mktPos: "السوق إيجابي", mktNeg: "السوق سلبي", secStrong: "القطاع أقوى من السوق", secWeak: "القطاع أضعف من السوق", insBuy: "المطّلعين بيشتروا", promoRun: "طلوع على خبر دعائي", bankrupt: "خطر إفلاس" };
+const SIGN_EN = { rsi: "RSI below 30", vol: "Volume fading on the way down", candle: "Reversal candle", vwap: "Above VWAP", neg: "Fresh negative news", dil: "Share offering", earn: "Earnings soon", down: "Downtrend",
+  mktPos: "Market positive", mktNeg: "Market negative", secStrong: "Sector stronger than the market", secWeak: "Sector weaker than the market", insBuy: "Insiders buying", promoRun: "Rising on promotional news", bankrupt: "Bankruptcy risk" };
 const SIGN = new Proxy({}, { get: (o, k) => (LANG === "en" ? SIGN_EN : SIGN_AR)[k], ownKeys: () => Reflect.ownKeys(SIGN_AR), getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) });
 let Wmap = { US: Object.assign({}, DEFW), EGX: Object.assign({}, DEFW) };
 let Wmeta = { US: null, EGX: null };
@@ -273,7 +290,8 @@ const today = () => ymd(new Date());
 const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
 const money = v => n(v) == null ? "—" : MK === "EGX" ? f2(v) + " ج.م" : "$" + f2(v);
 const bigMoney = v => n(v) == null ? "—" : MK === "EGX" ? big(v) + " ج.م" : "$" + big(v);
-const cfg = () => ({ m: MK, min: n($("minP").value) ?? mk().minP, max: n($("maxP").value) ?? mk().maxP, cnt: +$("cnt").value, rel: n($("minRel").value) ?? 1.5, dv: (n($("minDV").value) ?? mk().dv) * 1e6, longT: n($("longT").value) ?? 65, shortT: n($("shortT").value) ?? 35, sort: $("sort").value });
+const cfg = () => ({ m: MK, min: n($("minP").value) ?? mk().minP, max: n($("maxP").value) ?? mk().maxP, cnt: +$("cnt").value, rel: n($("minRel").value) ?? 1.5, dv: (n($("minDV").value) ?? mk().dv) * 1e6, longT: n($("longT").value) ?? 65, shortT: n($("shortT").value) ?? 35, sort: $("sort").value, grade: $("minGrade") ? $("minGrade").value : "all",
+  cap: n($("cap") ? $("cap").value : null), risk: n($("risk") ? $("risk").value : null) });
 
 function setStatus(html, prog) {
   $("status").innerHTML = html;
@@ -286,7 +304,8 @@ const API = {
   scan: m => `data/api/${m === "EGX" ? "egx/" : ""}scan.json`,
   fund: (m, t) => `data/api/${m === "EGX" ? "egx/" : ""}fund/${encodeURIComponent(t)}.json`,
   tech: (m, t) => `data/api/${m === "EGX" ? "egx/" : ""}tech/${encodeURIComponent(t)}.json`,
-  report: (m, k) => `data/api/report_${k}_${m}.json`
+  report: (m, k) => `data/api/report_${k}_${m}.json`,
+  market: m => `data/api/market_${m}.json`
 };
 async function jget(u) {
   const r = await fetch(u + (u.indexOf("?") < 0 ? "?v=" + Math.floor(Date.now() / 60000) : ""), { cache: "no-store" });
@@ -368,6 +387,9 @@ function scoreOf(f, x) {
     ["رأي المحللين", rating, .5],
     ["اتجاه السعر", x.trendPts ?? null, 1],
     ["القوة النسبية", x.rsPts ?? null, .5],
+    ["Piotroski F", x.f == null ? null : (x.f >= 7 ? 1 : x.f >= 4 ? .5 : 0), 1.5],
+    ["Altman Z", x.z == null ? null : (x.z > 2.99 ? 1 : x.z >= 1.81 ? .5 : 0), 1],
+    ["قوة القطاع", x.sectorStrong == null ? null : (x.sectorStrong ? 1 : 0), .5],
   ];
   if (x.dilution) parts.push(["خطر زيادة الأسهم", 0, 1]);
   const tot = parts.reduce((a, p) => a + p[2], 0), got = parts.filter(p => p[1] != null);
@@ -486,6 +508,17 @@ function analyze(s) {
   x.earnDays = ne; x.earnSoon = ne != null && ne >= 0 && ne < 7;
   const vw = n(t.vwapToday); x.vwap = vw; x.aboveVwap = vw != null && P != null ? P > vw : null;
 
+  /* أدوات دقة الاختيار: F و Z وقوة القطاع والمطّلعين وجودة الخبر */
+  x.f = n(d.piotroski?.value);
+  x.z = n(d.altman?.value);
+  const ss = d.sectorStrength || {};
+  x.sectorStrength = n(ss.value);
+  x.sectorStrong = x.sectorStrength == null ? null : x.sectorStrength > 0;
+  x.ins = d.insiders || {};
+  x.newsQuality = d.newsQuality || "none";
+  const ms = mkState(s.m || MK);
+  x.mkt = ms ? ms.state : null;
+
   const sc = scoreOf(d.fundamentals, x); s.score = sc.score; s.cat = s.st === "done" ? catOf(sc.score) : s.cat;
 
   /* المستويات */
@@ -536,7 +569,11 @@ function analyze(s) {
   }
   const news = Array.isArray(d.news) ? d.news : [];
   const neg = d.newsVerdict === "negative" || news.some(z => z.sentiment === "negative" && n(z.hoursAgo) != null && n(z.hoursAgo) <= 48);
-  x.sig = { rsi: x.rsi != null && x.rsi < 30, vol: volDec, candle, vwap: x.aboveVwap === true, neg, dil: x.dilution === true, earn: x.earnSoon, down: ma200 != null && P != null && P < ma200 };
+  const promoRun = (n(s.chg) != null && Math.abs(n(s.chg)) >= 15) && x.newsQuality === "promotional";
+  x.sig = { rsi: x.rsi != null && x.rsi < 30, vol: volDec, candle, vwap: x.aboveVwap === true, neg, dil: x.dilution === true, earn: x.earnSoon, down: ma200 != null && P != null && P < ma200,
+    mktPos: x.mkt === "positive", mktNeg: x.mkt === "negative",
+    secStrong: x.sectorStrong === true, secWeak: x.sectorStrong === false,
+    insBuy: x.ins.netBuying === true, promoRun, bankrupt: x.z != null && x.z < 1.81 };
 
   /* احتمال الارتداد ودرجته — بأوزان سوق السهم */
   const W = Wmap[s.m || MK] || DEFW;
@@ -561,8 +598,44 @@ function analyze(s) {
     c -= Math.min(30, 10 * [x.dilution === true, x.earnSoon, x.conflict, x.revSplit, x.halted].filter(Boolean).length);
     x.conf = Math.round(clamp(c, 0, 100));
   }
+  /* التقدير A/B/C من 6 عوامل وتحذيرات */
+  const v = d.newsVerdict;
+  const factors = [
+    { k: "mkt", ok: x.mkt == null ? null : x.mkt === "positive" },
+    { k: "sec", ok: x.sectorStrong },
+    { k: "score", ok: s.score == null ? null : s.score >= 50 },
+    { k: "near", ok: x.sup == null ? null : (!!x.near && (x.pBounce ?? 0) >= .5) },
+    { k: "news", ok: x.newsQuality === "none" && v !== "positive" && v !== "negative" ? null : (x.newsQuality === "promotional" || v === "negative") ? false : (v === "positive" && x.newsQuality === "material") ? true : null },
+    { k: "ins", ok: x.ins.netBuying === true ? true : (x.ins.netBuying === false ? false : null) },
+  ];
+  const warns = [];
+  if (x.dilution === true) warns.push("dil");
+  if (x.z != null && x.z < 1.81) warns.push("bankrupt");
+  if (x.earnSoon) warns.push("earn");
+  if (x.halted) warns.push("halt");
+  if (x.conflict) warns.push("conflict");
+  if (x.broken) warns.push("broken");
+  const yes = factors.filter(f => f.ok === true).length, no = factors.filter(f => f.ok === false).length;
+  x.factors = factors; x.warns = warns;
+  x.grade = (yes >= 4 && no === 0 && warns.length === 0) ? "A"
+    : (yes >= 3 && no <= 1 && warns.length <= 1) ? "B" : "C";
+  s.grade = s.st === "done" ? x.grade : s.grade;
+  s.warns = warns;
+
   s.x = x;
   return x;
+}
+
+/* حالة السوق للسوق المختار (من ملف المؤشر) */
+function mkState(m) {
+  const d = (state.mk || {})[m];
+  if (!d || !d.index || n(d.index.close) == null) return null;
+  const ix = d.index, vix = n((d.vix || {}).level);
+  let st = (n(ix.close) > n(ix.ma50) && n(ix.close) > n(ix.ma200)) ? "positive"
+    : (n(ix.close) < n(ix.ma50) && n(ix.close) < n(ix.ma200)) ? "negative" : "neutral";
+  if (vix != null && vix > 25 && st === "positive") st = "neutral";
+  if (vix != null && vix > 30 && st === "neutral") st = "negative";
+  return { state: st, d, vix, ix };
 }
 
 /* ---------- الفحص ---------- */
@@ -598,6 +671,7 @@ async function scan() {
     state.stocks = keep.concat(list);
     state.asOf = r && r.asOf || ""; state.sources = (r && r.sources) || [];
     state.spy20 = n(r && r.spy20d); state.index = (r && r.index) || null; state.session = (r && r.session) || null;
+    try { const md = await jget(API.market(MK)); state.mk = Object.assign({}, state.mk, { [MK]: md }); } catch (e) {}
     state.tab = "all";
     save(); render();
     if (!list.length) { setStatus(L("<b>مفيش أسهم مطابقة للشروط دلوقتي.</b> وسّع نطاق السعر أو قلّل الحجم النسبي أو حد التداول.", "<b>No stocks match right now.</b> Try a wider price range, a lower relative volume or a lower volume floor.")); return; }
@@ -973,6 +1047,11 @@ const hideNA = () => $("hideNA").value === "1";
 const inTab = (s, k) => {
   if ((s.m || "US") !== MK) return false;
   if (hideNA() && s.cat === "na") return false;
+  const g = $("minGrade") ? $("minGrade").value : "all", gr = s.grade || s.x?.grade;
+  if (k !== "wl") {
+    if (g === "A" && gr !== "A") return false;
+    if (g === "B" && !(gr === "A" || gr === "B")) return false;
+  }
   if (k === "all") return true;
   if (k === "up") return (s.chg ?? 0) >= 0;
   if (k === "down") return (s.chg ?? 0) < 0;
@@ -980,7 +1059,8 @@ const inTab = (s, k) => {
   if (k === "wl") return inWatch(MK, s.t);
   return s.cat === k;
 };
-const SORTS = { rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9 };
+const SORTS = { rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9,
+  grade: s => ({ A: 3, B: 2, C: 1 }[s.grade] || 0) * 1000 + (s.score ?? 0) };
 
 function renderTabs() {
   $("tabs").innerHTML = tabList().map(([k, l]) => {
@@ -989,8 +1069,25 @@ function renderTabs() {
   }).join("");
 }
 
+function renderMarketBox() {
+  const box = $("mkbox");
+  if (!box) return;
+  const ms = mkState(MK);
+  if (!ms) { box.innerHTML = ""; return; }
+  const d = ms.d, ix = d.index, st = ms.state;
+  const nm = { positive: L("إيجابي", "Positive"), negative: L("سلبي", "Negative"), neutral: L("محايد", "Neutral") }[st];
+  const bench = MK === "EGX" ? (n(ix.chg1m) != null ? L("شهر", "1 month") + " " + pct(ix.chg1m) : "") : (d.chg20 != null ? L("20 جلسة", "20 sessions") + " " + pct(d.chg20) : "");
+  const l = (d.leaders || [])[0];
+  const why = l ? L(`أكبر محرك: ${l.t} ${pct(l.chg)}${l.headline ? " — " + l.headline : ""}`, `Biggest mover: ${l.t} ${pct(l.chg)}${l.headline ? " — " + l.headline : ""}`) : "";
+  box.innerHTML = `<div class="mkbox"><b>${L("حالة السوق", "Market state")}: ${esc(ix.name || mk().benchName)}</b>
+    <span class="st ${st}">${nm}</span>
+    <div class="small">${L("المستوى", "Level")} <span class="num">${f2(ix.close)}</span> · MA50 <span class="num">${f2(ix.ma50)}</span> · MA200 <span class="num">${f2(ix.ma200)}</span>${bench ? " · " + bench : ""}${ms.vix != null ? ` · VIX <span class="num">${f2(ms.vix)}</span>` : ""}</div>
+    <div class="small">${L("العرض", "Breadth")}: <span class="num">${(d.breadth || {}).up ?? "—"}</span> ${L("صاعد", "up")} · <span class="num">${(d.breadth || {}).down ?? "—"}</span> ${L("هابط", "down")}${why ? " · " + esc(why) : ""}</div></div>`;
+}
+
 function render() {
   renderTabs();
+  renderMarketBox();
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); renderAlerts(); return; }
   const c = cfg(), key = state.tab === "near" ? SORTS.bounce : SORTS[c.sort] || SORTS.rel;
   const rows = state.stocks.filter(s => inTab(s, state.tab)).slice().sort((a, b) => key(b) - key(a));
@@ -1026,10 +1123,31 @@ const ST_AR = { target: "وصل الهدف", stop: "كسر الإلغاء", near
 const ST_EN = { target: "Hit target", stop: "Broke stop", near: "Near support", broken: "Broke support" };
 const stName = k => (LANG === "en" ? ST_EN : ST_AR)[k] || "";
 
+const GRADE_F = {
+  mkt: ["السوق إيجابي", "Market positive"], sec: ["القطاع أقوى من السوق", "Sector stronger than the market"],
+  score: ["الدرجة المالية 50+", "Financial score 50+"], near: ["قريب من الدعم واحتمال الارتداد 50%+", "Near support with bounce odds 50%+"],
+  news: ["خبر حقيقي إيجابي", "Real positive news"], ins: ["المطّلعين بيشتروا", "Insiders buying"]
+};
+const WARN_L = {
+  dil: ["طرح أسهم", "Share offering"], bankrupt: ["خطر إفلاس (Z تحت 1.81)", "Bankruptcy risk (Z below 1.81)"],
+  earn: ["نتايج قريبة", "Earnings soon"], halt: ["إيقاف تداول", "Trading halt"],
+  conflict: ["بيانات متضاربة", "Conflicting data"], broken: ["دعم مكسور", "Broken support"]
+};
+function posRow(s, x) {
+  const cap = n($("cap") ? $("cap").value : null), risk = n($("risk") ? $("risk").value : null);
+  const P = n(s.price), st = n(x.stop);
+  if (cap == null || risk == null || P == null || st == null || P <= st) return "";
+  const byRisk = Math.floor((cap * risk / 100) / (P - st)), byCap = Math.floor(cap / P);
+  const sh = Math.max(0, Math.min(byRisk, byCap));
+  const val = sh * P, loss = sh * (P - st);
+  return `<li><span>${L("حجم الصفقة", "Position size")}</span><span>${L("عدد الأسهم", "Shares")} <span class="num">${sh}</span> · ${L("قيمة الصفقة", "Value")} <span class="num">${money(val)}</span> · ${L("الخسارة لو ضرب الإلغاء", "Loss at the stop")} <span class="num">${money(loss)}</span></span></li>`;
+}
+
 function cardHTML(s) {
   const d = s.d || {}, t = s.b || {}, x = s.x || {}, up = (s.chg ?? 0) >= 0;
   const M = MKT[s.m || MK], wr = watch[wId(s.m || MK, s.t)];
   let chips = "";
+  if (x.grade && s.st === "done") chips += `<span class="grade ${x.grade}">${x.grade}</span>`;
   if (s.st === "load") chips += `<span class="chip load"><span class="spin"></span>${L("جاري التحليل", "Analyzing")}</span>`;
   else if (s.st === "wait") chips += `<span class="chip load">${L("في الانتظار", "Queued")}</span>`;
   else if (s.st === "err") chips += `<span class="chip short">${L("فشل التحليل", "Analysis failed")}</span>`;
@@ -1076,6 +1194,14 @@ function cardHTML(s) {
     const sim = x.sim;
     const wline = wr ? `<p class="wline">${L("اتضاف", "Added")} ${esc(wr.added || "")} ${L("بسعر", "at")} ${money(wr.addedPrice)}${wr.addedPrice && wr.lastPrice ? ` · ${L("من ساعتها", "since")} <span class="num">${pct((wr.lastPrice / wr.addedPrice - 1) * 100)}</span>` : ""} · ${L("الهدف", "Target")} <span class="num">${f2(wr.target)}</span> · ${L("الإلغاء", "Stop")} <span class="num">${f2(wr.stop)}</span></p>` : "";
     body += `${wline}
+      <h3>${L("التقدير", "Grade")}</h3>
+      <div class="score"><span class="grade ${x.grade || "C"}">${x.grade || "—"}</span>
+        <span class="small">${L("A = 4 عوامل ✓ على الأقل ومفيش ✗ ولا تحذير · B = 3 ✓ و✗ واحد بالكتير وتحذير واحد بالكتير · C = الباقي", "A = at least 4 ✓ with no ✗ and no warnings · B = at least 3 ✓, at most one ✗ and one warning · C = the rest")}</span></div>
+      <ul class="facts">
+        ${(x.factors || []).map(f => `<li><span>${GRADE_F[f.k] ? L(...GRADE_F[f.k]) : f.k}</span><span class="${f.ok === true ? "yes" : f.ok === false ? "no" : "unk"}">${f.ok === true ? "✓" : f.ok === false ? "✗" : L("مش معروف", "unknown")}</span></li>`).join("")}
+      </ul>
+      ${(x.warns || []).length ? `<div class="chips">${x.warns.map(w => `<span class="chip bad">${WARN_L[w] ? L(...WARN_L[w]) : w}</span>`).join("")}</div>` : `<p class="small">${L("مفيش تحذيرات.", "No warnings.")}</p>`}
+
       <h3>${L("الأسعار", "Prices")}</h3>
       <div class="kv">
         ${M.pre ? `<div><small>${L("أعلى ما قبل الافتتاح", "Premarket high")}</small><span class="num">${f2(d.premarketHigh)}</span></div>
@@ -1107,6 +1233,7 @@ function cardHTML(s) {
         <li><span>${L("مستوى الإلغاء", "Stop level")}</span><span class="num">${f2(x.stop)}</span></li>
         <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? x.rr.toFixed(2) + "×" : "—"}</span></li>
         <li><span>${L("درجة الارتداد", "Bounce score")}</span><span class="num">${x.bounce ?? "—"}</span></li>
+        ${posRow(s, x)}
       </ul>
       <div class="chips" style="margin-top:8px">${Object.keys(SIGN).map(k => x.sig?.[k] ? `<span class="chip ${["rsi", "vol", "candle", "vwap"].includes(k) ? "good" : "bad"}">${SIGN[k]}</span>` : "").join("") || `<span class="chip">${L("لا إشارات تأكيد", "No confirmation signals")}</span>`}</div>
       <p class="small">${L("قوة الدعم: ", "Support strength: ")}${x.agree ? L("يومي وأسبوعي متفقين · ", "daily and weekly agree · ") : ""}${x.round ? L("رقم صحيح · ", "round number · ") : ""}${x.nearMA ? L("قريب من متوسط · ", "near a moving average · ") : ""}${L("الاحتمال = محاكاة (وزن 10) + تاريخ المستوى (وزن عدد اللمسات)، معدّل بإشارات التأكيد.", "Probability = simulation (weight 10) + level history (weight = touches), adjusted by signals.")}</p>`
@@ -1193,6 +1320,15 @@ function accHTML() {
       <div><small>${L("نجاح الارتداد (الهدف قبل الإلغاء)", "Bounce success (target before stop)")}</small><span class="num">${pp(st.base)}</span><small>${st.B} ${L("توقع اتحسم", "resolved")}</small></div>
       <div><small>${L("تعديل الأوزان", "Weight tuning")}</small><span class="num">${st.B >= 100 ? L("جاهز", "Ready") : `${st.B}/100`}</span><small>${wm?.at ? L("آخر تعديل ", "Last tuned ") + esc(wm.at) : L("الأوزان الافتراضية", "Default weights")}</small></div>
     </div>
+    <h3>${L("أداء كل تقدير", "Performance by grade")}</h3>
+    <ul class="facts">${["A", "B", "C"].map(g => {
+      const a = logRows.filter(r => (r.m || "US") === MK && r.grade === g);
+      const r5 = a.map(r => r.ev?.c5 != null && r.price ? r.ev.c5 / r.price - 1 : null).filter(v => v != null);
+      const avg = r5.length ? r5.reduce((x, y) => x + y, 0) / r5.length : null;
+      const B = a.filter(r => r.ev?.first === "target" || r.ev?.first === "stop");
+      const hit = B.length ? B.filter(r => r.ev.first === "target").length / B.length : null;
+      return `<li><span><span class="grade ${g}">${g}</span> ${a.length} ${L("توقع", "predictions")}</span><span>${L("بعد أسبوع", "1 week")} <span class="num">${avg == null ? "—" : pct(avg * 100)}</span> · ${L("نجاح الارتداد", "bounce success")} <span class="num">${pp(hit)}</span> (${B.length})</span></li>`;
+    }).join("")}</ul>
     <h3>${L("أداء كل تصنيف", "Performance by category")}</h3>
     <ul class="facts">${st.cats.map(c => `<li><span>${catName(c.c)}</span><span>${L("بعد أسبوع", "1 week")} <span class="num">${ret(c.a5)}</span> · ${L("بعد شهر", "1 month")} <span class="num">${ret(c.a20)}</span> · ${L("في الاتجاه المتوقع", "right direction")} <span class="num">${pp(c.hit)}</span> (${c.n5})</span></li>`).join("")}</ul>
     <h3>${L("المعايرة: احتمال الارتداد المتوقع مقابل الفعلي", "Calibration: predicted vs actual bounce rate")}</h3>
@@ -1236,6 +1372,10 @@ $("list").addEventListener("click", async e => {
 $("sort").addEventListener("change", render);
 $("hideNA").addEventListener("change", () => { try { localStorage.setItem(KEY + ".hideNA", $("hideNA").value); } catch (e) {} render(); });
 try { const v = localStorage.getItem(KEY + ".hideNA"); if (v === "1" || v === "0") $("hideNA").value = v; } catch (e) {}
+["cap", "risk", "minGrade"].forEach(id => {
+  try { const v = localStorage.getItem(KEY + "." + id); if (v != null && $(id)) $(id).value = v; } catch (e) {}
+  $(id).addEventListener("change", () => { try { localStorage.setItem(KEY + "." + id, $(id).value); } catch (e) {} render(); });
+});
 $("repPre").addEventListener("click", () => openReport("pre"));
 $("repPost").addEventListener("click", () => openReport("post"));
 
@@ -1252,7 +1392,9 @@ $("mkt").addEventListener("change", () => setMarket($("mkt").value));
 
 /* ---------- اللغة ---------- */
 const readyMsg = () => (state.stocks.some(s => s.m === MK) ? L("آخر نتائج محفوظة. اضغط «ابدأ الفحص» للتحديث.", "Last saved results. Tap “Start scan” to refresh.") : L("جاهز. حدد الشروط واضغط «ابدأ الفحص».", "Ready. Set your filters and tap “Start scan”.")) + " · " + L(...mk().hours);
-const OPTS = { sort: [["الحجم النسبي", "Relative volume"], ["الدرجة المالية", "Financial score"], ["درجة الارتداد", "Bounce score"], ["القرب من الدعم", "Closeness to support"]], hideNA: [["لا، اعرضها", "No, show them"], ["أيوه، اخفيها", "Yes, hide them"]] };
+const OPTS = { sort: [["الحجم النسبي", "Relative volume"], ["الدرجة المالية", "Financial score"], ["درجة الارتداد", "Bounce score"], ["القرب من الدعم", "Closeness to support"], ["التقدير A/B/C", "Grade A/B/C"]],
+  hideNA: [["لا، اعرضها", "No, show them"], ["أيوه، اخفيها", "Yes, hide them"]],
+  minGrade: [["الكل", "All"], ["B فأعلى", "B and above"], ["A بس", "A only"]] };
 function applyStatic() {
   const h = document.documentElement; h.lang = LANG; h.dir = LANG === "en" ? "ltr" : "rtl";
   const c = mk();
@@ -1265,7 +1407,9 @@ function applyStatic() {
     minDV: [L(...c.dvLabel), ""],
     longT: [L("طويل الأجل من درجة", "Long-term from score"), ""],
     shortT: [MK === "EGX" ? L("تجنّب حتى درجة", "Avoid up to score") : L("بيع على المكشوف حتى درجة", "Short sell up to score"), ""],
-    sort: [L("رتّب حسب", "Sort by"), ""], hideNA: [L("إخفاء البيانات الناقصة", "Hide incomplete data"), ""]
+    sort: [L("رتّب حسب", "Sort by"), ""], hideNA: [L("إخفاء البيانات الناقصة", "Hide incomplete data"), ""],
+    minGrade: [L("أقل تقدير", "Minimum grade"), ""], cap: [L("رأس مالك", "Your capital"), ""],
+    risk: [L("المخاطرة في الصفقة %", "Risk per trade %"), ""]
   };
   for (const id in LBL) { const l = document.querySelector(`label[for="${id}"]`); if (l) l.textContent = LBL[id][0]; }
   for (const id in OPTS) [...$(id).options].forEach((o, i) => { if (OPTS[id][i]) o.textContent = L(...OPTS[id][i]); });
@@ -1301,6 +1445,7 @@ renderReport();
 lock();
 setStatus(readyMsg());
 (async () => {
+  try { const md = await jget(API.market(MK)); state.mk = Object.assign({}, state.mk, { [MK]: md }); render(); } catch (e) {}
   await loadWatch();
   await loadLog();
   renderReport();
