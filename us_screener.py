@@ -43,6 +43,7 @@ CONFIG = {
     "LONG_SCORE": 65,
     "SHORT_SCORE": 35,
     "MIN_MCAP": 1_000_000,
+    "MIN_DOLLAR_VOLUME": 2_000_000,   # حجم التداول بالدولار
     "NEWS_DAYS": 3,
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
@@ -150,13 +151,16 @@ def build_table(quotes, cfg):
         rel = vol / avg
         if rel < cfg["MIN_REL_VOLUME"]:
             continue
+        dollar = price * vol
+        if dollar < cfg.get("MIN_DOLLAR_VOLUME", 0):
+            continue
         rows.append({
             "t": q.get("symbol").upper(),
             "name": q.get("longName") or q.get("shortName") or q.get("symbol"),
             "price": r2(price), "chg": r2(q.get("regularMarketChangePercent")),
             "vol": int(vol), "avg": int(avg), "rel": r2(rel),
             "hi": r2(q.get("regularMarketDayHigh")), "lo": r2(q.get("regularMarketDayLow")),
-            "mcap": mcap,
+            "mcap": mcap, "dollar": dollar,
         })
     df = pd.DataFrame(rows)
     if df.empty:
@@ -199,6 +203,10 @@ def score_metrics(m):
     rec = m.get("rec")  # 1 شراء ... 5 بيع
     items.append(("رأي المحللين",
                   None if rec is None else (1.0 if rec <= 2.0 else .5 if rec <= 3.5 else 0.0), 0.5))
+    above = m.get("above")  # عدد المتوسطات (50/200) اللي السعر فوقها
+    items.append(("اتجاه السعر", None if above is None else (1.0 if above == 2 else .5 if above == 1 else 0.0), 1.0))
+    rs = m.get("rsSpy")
+    items.append(("القوة النسبية مقابل SPY", None if rs is None else (1.0 if rs > 0 else 0.0), 0.5))
     if m.get("dilution"):
         items.append(("خطر زيادة عدد الأسهم", 0.0, 1.0))
 
@@ -401,6 +409,216 @@ def premarket_range(t):
     return r2(pm["High"].max()), r2(pm["Low"].min())
 
 
+
+# ============================================================
+# 4ب) فحوصات إضافية: SEC EDGAR، مصدر ثانٍ، متوسطات، ATR، VWAP، قوة نسبية، نتائج، splits
+# ============================================================
+import urllib.request
+
+UA = {"User-Agent": "screener research screener@example.com", "Accept-Encoding": "gzip, deflate"}
+SEC_FORMS = {"S-1", "S-1/A", "S-3", "S-3/A", "424B3", "424B4", "424B5", "F-3", "F-3/A", "8-K", "10-Q", "10-K"}
+
+
+def _http_json(url, headers=None, timeout=12):
+    try:
+        req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read()
+            try:
+                import gzip
+                data = gzip.decompress(data)
+            except Exception:
+                pass
+            return json.loads(data.decode("utf-8", "replace"))
+    except Exception:
+        return None
+
+
+_CIK_CACHE = {}
+
+
+def cik_for(sym):
+    global _CIK_CACHE
+    if not _CIK_CACHE:
+        d = _http_json("https://www.sec.gov/files/company_tickers.json")
+        if isinstance(d, dict):
+            for v in d.values():
+                if isinstance(v, dict) and v.get("ticker"):
+                    _CIK_CACHE[v["ticker"].upper()] = str(v["cik_str"]).zfill(10)
+    return _CIK_CACHE.get(sym.upper())
+
+
+def sec_filings(sym, days=90):
+    """مستندات EDGAR في آخر 90 يوم: طرح أو shelf أو ATM أو 8-K."""
+    cik = cik_for(sym)
+    if not cik:
+        return None
+    d = _http_json(f"https://data.sec.gov/submissions/CIK{cik}.json")
+    if not d:
+        return None
+    rec = d.get("filings", {}).get("recent", {}) or {}
+    forms = rec.get("form", []) or []
+    dates = rec.get("filingDate", []) or []
+    accs = rec.get("accessionNumber", []) or []
+    docs = rec.get("primaryDocument", []) or []
+    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).date()
+    out = []
+    for i, form in enumerate(forms):
+        try:
+            fd = dt.date.fromisoformat(dates[i])
+        except Exception:
+            continue
+        if fd < cutoff:
+            continue
+        if form not in SEC_FORMS:
+            continue
+        acc = (accs[i] or "").replace("-", "")
+        url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc}/{docs[i]}" if acc and i < len(docs) else \
+              f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type={form}"
+        out.append({"form": form, "date": fd.isoformat(), "url": url})
+    return out
+
+
+def second_source(sym):
+    """قراءة ثانية للسعر والحجم من نقطة نهاية مختلفة عند Yahoo (لرصد التضارب)."""
+    try:
+        fi = yf.Ticker(sym).fast_info
+        return {"price": num(fi.get("lastPrice")), "vol": num(fi.get("lastVolume")), "source": "Yahoo fast_info"}
+    except Exception:
+        return None
+
+
+def tech_block(t, daily, sym, cfg):
+    """متوسطات 50/200، ATR(14)، VWAP اليوم، القوة النسبية مقابل SPY وقطاعه."""
+    out = {"dma50": None, "dma200": None, "trend": None, "atr": None, "atrPct": None,
+           "vwap": None, "rs20": None, "rsSpy": None, "rsSector": None, "sectorEtf": None}
+    if daily is not None and not daily.empty and len(daily) >= 50:
+        close = daily["Close"]
+        if len(close) >= 50:
+            out["dma50"] = r2(float(close.tail(50).mean()))
+        if len(close) >= 200:
+            out["dma200"] = r2(float(close.tail(200).mean()))
+        hi, lo, cl = daily["High"], daily["Low"], daily["Close"]
+        tr = pd.concat([(hi - lo), (hi - cl.shift()).abs(), (lo - cl.shift()).abs()], axis=1).max(axis=1)
+        if len(tr) >= 14:
+            atr = float(tr.tail(14).mean())
+            out["atr"] = r2(atr)
+            last = float(cl.iloc[-1])
+            if last:
+                out["atrPct"] = r2(atr / last * 100, 1)
+        if len(close) >= 21:
+            out["rs20"] = r2((float(close.iloc[-1]) / float(close.iloc[-21]) - 1) * 100, 1)
+    p = None
+    try:
+        info = t.info or {}
+        p = num(info.get("currentPrice")) or num(info.get("regularMarketPrice"))
+    except Exception:
+        pass
+    if out["dma50"] and out["dma200"] and p:
+        above = (p > out["dma50"]) + (p > out["dma200"])
+        out["trend"] = "صاعد" if above == 2 else "هابط" if above == 0 else "عرضي"
+    # VWAP اليوم من بيانات 5 دقائق
+    try:
+        intr = t.history(period="1d", interval="5m", prepost=False)
+        if intr is not None and not intr.empty:
+            tp = (intr["High"] + intr["Low"] + intr["Close"]) / 3
+            v = intr["Volume"].replace(0, np.nan)
+            if v.notna().any():
+                out["vwap"] = r2(float((tp * v).sum() / v.sum()))
+    except Exception:
+        pass
+    # القوة النسبية مقابل SPY والقطاع
+    try:
+        etf = sector_etf((t.info or {}).get("sector"))
+        out["sectorEtf"] = etf
+        tick = [sym, "SPY"] + ([etf] if etf else [])
+        hist = yf.download(tick, period="2mo", interval="1d", progress=False, auto_adjust=True)["Close"]
+        if not hist.empty and len(hist) >= 21:
+            def ret(c):
+                try:
+                    return float(c.iloc[-1] / c.iloc[-21] - 1) * 100
+                except Exception:
+                    return None
+            r_sym = ret(hist[sym]) if sym in hist else None
+            r_spy = ret(hist["SPY"]) if "SPY" in hist else None
+            r_sec = ret(hist[etf]) if etf and etf in hist else None
+            if r_sym is not None and r_spy is not None:
+                out["rsSpy"] = r2(r_sym - r_spy, 1)
+            if r_sym is not None and r_sec is not None:
+                out["rsSector"] = r2(r_sym - r_sec, 1)
+    except Exception:
+        pass
+    return out
+
+
+SECTOR_ETF = {"Technology": "XLK", "Healthcare": "XLV", "Financial Services": "XLF", "Consumer Cyclical": "XLY",
+              "Consumer Defensive": "XLP", "Energy": "XLE", "Industrials": "XLI", "Basic Materials": "XLB",
+              "Utilities": "XLU", "Real Estate": "XLRE", "Communication Services": "XLC"}
+
+
+def sector_etf(sector):
+    return SECTOR_ETF.get(sector or "")
+
+
+def earnings_block(t, info):
+    out = {"nextEarnings": None, "daysToEarnings": None}
+    ts = None
+    for k in ("earningsTimestampStart", "earningsTimestamp"):
+        v = info.get(k)
+        if isinstance(v, (int, float)) and v > 0:
+            ts = v
+            break
+    if ts is None:
+        try:
+            cal = t.calendar
+            ed = None
+            if isinstance(cal, dict):
+                ed = cal.get("Earnings Date")
+            if isinstance(ed, list) and ed:
+                ed = ed[0]
+            if ed is not None:
+                d = pd.to_datetime(ed).date()
+                out["nextEarnings"] = d.isoformat()
+                out["daysToEarnings"] = (d - dt.datetime.now(ET).date()).days
+                return out
+        except Exception:
+            pass
+    if ts:
+        d = dt.datetime.fromtimestamp(ts, dt.timezone.utc).astimezone(ET).date()
+        out["nextEarnings"] = d.isoformat()
+        out["daysToEarnings"] = (d - dt.datetime.now(ET).date()).days
+    return out
+
+
+def splits_block(t):
+    """Reverse split في آخر 12 شهر."""
+    try:
+        s = t.splits
+    except Exception:
+        return None
+    if s is None or len(s) == 0:
+        return None
+    cutoff = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=365)
+    recent = s[s.index >= cutoff]
+    for idx, ratio in recent.items():
+        if ratio and float(ratio) < 1:
+            return {"date": idx.strftime("%Y-%m-%d"), "ratio": float(ratio)}
+    return None
+
+
+def halt_block(sym):
+    """إيقاف تداول اليوم (حسب ما يوفره مصدر مجاني). None لو غير متاح."""
+    d = _http_json("https://api.nasdaq.com/api/market-info/trade-halts",
+                   headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    if not d:
+        return None
+    rows = (((d or {}).get("data") or {}).get("tradeHalts") or {}).get("rows") or []
+    today = dt.datetime.now(ET).date().isoformat()
+    for r in rows:
+        if (r.get("symbol") or "").upper() == sym.upper() and str(r.get("haltDate", "")).startswith(today):
+            return {"reason": r.get("reasonCode") or "", "time": r.get("haltTime") or ""}
+    return None
+
 # ============================================================
 # 5) تحليل سهم واحد
 # ============================================================
@@ -457,9 +675,6 @@ def analyze(sym, cfg, base=None):
     dil, dil_hits = dilution_risk(news)
     m["dilution"] = dil
 
-    score, items, got_w, total_w = score_metrics(m)
-    cat, cat_key = classify(score, cfg["LONG_SCORE"], cfg["SHORT_SCORE"])
-
     # الأسعار والمستويات
     try:
         daily = t.history(period="6mo", interval="1d", auto_adjust=False)
@@ -492,6 +707,45 @@ def analyze(sym, cfg, base=None):
         day_h, day_l = r2(daily["High"].iloc[-1]), r2(daily["Low"].iloc[-1])
     pm_h, pm_l = premarket_range(t)
 
+    # فحوصات إضافية تلقائية
+    tech = tech_block(t, year if not year.empty else daily, sym, cfg)
+    m["above"] = None
+    if tech["dma50"] and tech["dma200"] and price:
+        m["above"] = int(price > tech["dma50"]) + int(price > tech["dma200"])
+    m["rsSpy"] = tech["rsSpy"]
+    filings = sec_filings(sym, 90)
+    offering_forms = [f for f in (filings or []) if f["form"].startswith(("S-1", "S-3", "424B", "F-3"))]
+    if offering_forms:
+        m["dilution"] = True
+    earnings = earnings_block(t, info)
+    splits = splits_block(t)
+    halt = halt_block(sym)
+    dual = second_source(sym)
+    conflict = None
+    if dual and price and dual.get("price"):
+        diff = abs(dual["price"] - price) / price * 100
+        conflict = {"otherPrice": r2(dual["price"]), "diffPct": r2(diff, 1), "source": dual.get("source", "Yahoo fast_info")}
+    flt = num(info.get("floatShares"))
+    short_pct = num(info.get("shortPercentOfFloat"))
+    short_ratio = num(info.get("shortRatio"))
+
+    score, items, got_w, total_w = score_metrics(m)
+    cat, cat_key = classify(score, cfg["LONG_SCORE"], cfg["SHORT_SCORE"])
+
+    badges = []
+    if conflict and conflict["diffPct"] is not None and conflict["diffPct"] > 3:
+        badges.append({"k": "conflict", "label": "بيانات متضاربة"})
+    if flt is not None and flt < 20_000_000:
+        badges.append({"k": "float", "label": "Float صغير"})
+    if offering_forms:
+        badges.append({"k": "sec", "label": "طرح/مستند SEC"})
+    if splits:
+        badges.append({"k": "split", "label": "Reverse split"})
+    if halt:
+        badges.append({"k": "halt", "label": "إيقاف تداول"})
+    if earnings.get("daysToEarnings") is not None and 0 <= earnings["daysToEarnings"] < 7:
+        badges.append({"k": "earn", "label": "نتايج قريبة"})
+
     now_et = dt.datetime.now(ET)
     state, note = session_state(now_et)
     as_of = None
@@ -517,9 +771,14 @@ def analyze(sym, cfg, base=None):
         "m": m,
         "news": [{"title": n["title"], "url": n["url"], "provider": n["provider"],
                   "when": n["when"].astimezone(ET).strftime("%Y-%m-%d %H:%M") if n["when"] else "",
+                  "hoursAgo": r2((dt.datetime.now(dt.timezone.utc) - n["when"]).total_seconds() / 3600, 1) if n["when"] else None,
                   "verdict": n["verdict"], "fin": n["fin"], "prc": n["prc"]} for n in news],
         "dilutionHits": dil_hits,
         "levels": levels,
+        "tech": tech, "filings": filings or [], "offeringForms": [f["form"] for f in offering_forms],
+        "earnings": earnings, "reverseSplit": splits, "halt": halt, "dual": conflict,
+        "floatShares": flt, "shortPct": short_pct, "shortRatio": short_ratio,
+        "borrow": None, "badges": badges, "dollar": base.get("dollar"),
         "asOf": as_of, "session": state, "sessionNote": note,
         "sources": [{"label": "Yahoo Finance", "url": f"https://finance.yahoo.com/quote/{sym.upper()}"}],
     }
@@ -593,6 +852,97 @@ def stamp():
             "session": state, "sessionNote": note}
 
 
+
+# ============================================================
+# 7) سجل الأداء
+# ============================================================
+def load_perf(site):
+    path = os.path.join(site, "data", "perf_store.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) and isinstance(d.get("rows"), list) else {"rows": []}
+    except Exception:
+        return {"rows": []}
+
+
+def save_perf(site, store):
+    write_json(os.path.join(site, "data", "perf_store.json"), store)
+
+
+def perf_log(store, results):
+    """يسجل كل سهم ظهر في الفحص: التاريخ والسعر والدرجة والتصنيف."""
+    today = dt.datetime.now(ET).date().isoformat()
+    have = {(r["d"], r["t"]) for r in store["rows"]}
+    for r in results:
+        if not r.get("price"):
+            continue
+        if (today, r["t"]) in have:
+            continue
+        store["rows"].append({"d": today, "t": r["t"], "p": r["price"],
+                              "s": r.get("score"), "c": r.get("catKey") or "na"})
+    cutoff = (dt.datetime.now(ET).date() - dt.timedelta(days=180)).isoformat()
+    store["rows"] = [r for r in store["rows"] if r["d"] >= cutoff]
+
+
+def perf_stats(store):
+    """يحسب أداء كل تصنيف بعد أسبوع وبعد شهر، ونسبة الاتجاه المتوقع."""
+    rows = store["rows"]
+    latest = {}
+    for r in rows:
+        if r["t"] not in latest or r["d"] > latest[r["t"]]["d"]:
+            latest[r["t"]] = r
+    today = dt.datetime.now(ET).date()
+    buckets = {}
+    for r in rows:
+        try:
+            d0 = dt.date.fromisoformat(r["d"])
+        except Exception:
+            continue
+        age = (today - d0).days
+        cur = latest.get(r["t"])
+        if not cur or not r.get("p") or not cur.get("p"):
+            continue
+        ret = (cur["p"] / r["p"] - 1) * 100
+        b = buckets.setdefault(r["c"], {"r7": [], "r30": [], "hit": 0, "n": 0})
+        if age >= 7:
+            b["r7"].append(ret)
+        if age >= 30:
+            b["r30"].append(ret)
+        if age >= 7:
+            b["n"] += 1
+            if (r["c"] == "long" and ret > 0) or (r["c"] == "short" and ret < 0):
+                b["hit"] += 1
+    names = {"long": "استثمار طويل الأجل", "watch": "مراقبة", "short": "بيع على المكشوف", "na": "بيانات ناقصة"}
+    out = []
+    for k, b in buckets.items():
+        if not b["n"]:
+            continue
+        out.append({"cat": k, "name": names.get(k, k), "n": b["n"],
+                    "avg7": r2(sum(b["r7"]) / len(b["r7"]), 1) if b["r7"] else None,
+                    "avg30": r2(sum(b["r30"]) / len(b["r30"]), 1) if b["r30"] else None,
+                    "hit": r2(b["hit"] / b["n"] * 100, 0)})
+    out.sort(key=lambda x: -x["n"])
+    return out
+
+
+def supabase_push(store):
+    """يحفظ السجل في Supabase لو المفاتيح موجودة في أسرار المستودع."""
+    url = os.environ.get("SUPABASE_URL")
+    key = os.environ.get("SUPABASE_SERVICE_KEY")
+    if not url or not key:
+        return
+    try:
+        body = json.dumps(store["rows"]).encode("utf-8")
+        req = urllib.request.Request(f"{url.rstrip('/')}/rest/v1/perf", data=body, method="POST",
+                                     headers={"apikey": key, "Authorization": f"Bearer {key}",
+                                              "Content-Type": "application/json",
+                                              "Prefer": "resolution=merge-duplicates,return=minimal"})
+        urllib.request.urlopen(req, timeout=20).read()
+        log("تم حفظ سجل الأداء في Supabase")
+    except Exception as e:
+        log(f"تعذر الحفظ في Supabase ({e})")
+
 # ============================================================
 # 6) التشغيل
 # ============================================================
@@ -641,7 +991,7 @@ def main():
         write_json(os.path.join(args.site, "data", "quick.json"),
                    {**stamp(), "rows": [{"t": r["t"], "name": r["name"], "price": r["price"], "chg": r["chg"],
                                           "vol": r["vol"], "avg": r["avg"], "rel": r["rel"],
-                                          "hi": r["hi"], "lo": r["lo"], "mcap": r["mcap"]} for r in rows]})
+                                          "hi": r["hi"], "lo": r["lo"], "mcap": r["mcap"], "dollar": r.get("dollar")} for r in rows]})
     if args.mode == "quick":
         return
 
@@ -668,6 +1018,12 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
     if args.site:
+        store = load_perf(args.site)
+        perf_log(store, results)
+        save_perf(args.site, store)
+        write_json(os.path.join(args.site, "data", "perf.json"),
+                   {**stamp(), "stats": perf_stats(store), "rows": store["rows"][-400:]})
+        supabase_push(store)
         refresh_one_index(args.site)
     print("\n" + "=" * 50)
     for r in results:

@@ -68,6 +68,7 @@ label.f input,label.f select{width:100%;height:40px;margin-top:3px;border-radius
 .chip.watch{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-weight:700}
 .chip.news{background:var(--ink);color:var(--bg)}
 .chip.wait{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.chip.warnb{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn);font-weight:700}
 .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:9px}
 .acts button{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
 .body{padding:0 13px 15px;border-top:1px solid var(--line)}
@@ -129,6 +130,9 @@ footer a{font-weight:700;color:var(--ink)}
         <select id="relSel"><option value="1">1×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
       </label>
     </div>
+    <div class="frow one">
+      <label class="f">أقل حجم تداول بالدولار $<input id="minD" type="number" inputmode="numeric" step="100000" value="2000000"></label>
+    </div>
     <div class="frow">
       <label class="f">طويل الأجل من درجة<input id="longT" type="number" inputmode="numeric" step="1" value="65"></label>
       <label class="f">بيع على المكشوف حتى درجة<input id="shortT" type="number" inputmode="numeric" step="1" value="35"></label>
@@ -155,10 +159,10 @@ footer a{font-weight:700;color:var(--ink)}
 <script>
 {
 const $ = id => document.getElementById(id);
-let Q = null, F = null, ONE = {}, tab = "all", deleted = new Set(), oneCard = null;
+let Q = null, F = null, PF = null, ONE = {}, tab = "all", deleted = new Set(), oneCard = null;
 const CAT = { long: "استثمار طويل الأجل", watch: "مراقبة", short: "بيع على المكشوف", na: "بيانات ناقصة" };
 const VER = { positive: "إيجابي", negative: "سلبي", neutral: "محايد" };
-const TABS = [["all","الكل"],["up","صاعدة"],["down","هابطة"],["long","طويل الأجل"],["watch","مراقبة"],["short","بيع على المكشوف"]];
+const TABS = [["all","الكل"],["up","صاعدة"],["down","هابطة"],["long","طويل الأجل"],["watch","مراقبة"],["short","بيع على المكشوف"],["perf","دقة السكرينر"]];
 const LS = { get(k, d) { try { const v = localStorage.getItem("scr." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
              set(k, v) { try { localStorage.setItem("scr." + k, JSON.stringify(v)); } catch (e) {} } };
 
@@ -174,7 +178,8 @@ const ago = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new
 
 function filters() {
   return { minP: +$("minP").value, maxP: +$("maxP").value, cnt: +$("cnt").value,
-           minRel: +$("relSel").value, longT: +$("longT").value, shortT: +$("shortT").value };
+           minRel: +$("relSel").value, minD: +$("minD").value,
+           longT: +$("longT").value, shortT: +$("shortT").value };
 }
 function saveFilters() { const f = filters(); LS.set("f", f); }
 function loadFilters() {
@@ -183,6 +188,7 @@ function loadFilters() {
   if (isFinite(f.maxP)) $("maxP").value = f.maxP;
   if (f.cnt) $("cnt").value = String(f.cnt);
   if (f.minRel) $("relSel").value = String(f.minRel);
+  if (isFinite(f.minD)) $("minD").value = f.minD;
   if (isFinite(f.longT)) $("longT").value = f.longT;
   if (isFinite(f.shortT)) $("shortT").value = f.shortT;
 }
@@ -208,7 +214,8 @@ function progress(on, pctv) {
 async function load(showProgress) {
   $("refresh").disabled = true;
   if (showProgress) { progress(true, 10); setTimeout(() => progress(true, 55), 300); }
-  const [q, f] = await Promise.all([getJSON("data/quick.json"), getJSON("data/full.json")]);
+  const [q, f, pf] = await Promise.all([getJSON("data/quick.json"), getJSON("data/full.json"), getJSON("data/perf.json")]);
+  if (pf) PF = pf;
   if (q) Q = q;
   if (f) { F = f; F.rows.forEach(r => { ONE[r.t] = r; }); }
   if (showProgress) progress(true, 100);
@@ -223,6 +230,7 @@ function selected() {
   return Q.rows
     .filter(r => n(r.price) != null && r.price >= f.minP && r.price <= f.maxP)
     .filter(r => n(r.rel) == null || r.rel >= f.minRel)
+    .filter(r => n(r.dollar) == null || r.dollar >= f.minD)
     .filter(r => !deleted.has(r.t))
     .sort((a, b) => (n(b.rel) ?? 0) - (n(a.rel) ?? 0))
     .slice(0, f.cnt)
@@ -230,6 +238,7 @@ function selected() {
 }
 
 function inTab(s, k) {
+  if (k === "perf") return false;
   if (k === "all") return true;
   if (k === "up") return (s.chg ?? 0) >= 0;
   if (k === "down") return (s.chg ?? 0) < 0;
@@ -251,6 +260,7 @@ function render() {
     $("list").innerHTML = oneHtml + `<div class="empty"><b>لا توجد نتائج بعد</b>أول تشغيل لم يكتمل. اضغط «ابدأ الفحص» أو شغّل الفحص من تبويب Actions في GitHub.</div>`;
     return;
   }
+  if (tab === "perf") { $("list").innerHTML = oneHtml + perfHtml(); return; }
   $("list").innerHTML = oneHtml + (list.length
     ? list.map(s => `<details class="card" data-t="${esc(s.t)}">${card(s)}</details>`).join("")
     : `<div class="empty"><b>لا أسهم في هذا التبويب</b>جرّب توسيع نطاق السعر أو تقليل الحجم النسبي ثم اضغط «ابدأ الفحص».</div>`);
@@ -262,12 +272,26 @@ function lv(a, cls) {
     : `<span class="num">—</span>`;
 }
 
+function perfHtml() {
+  if (!PF) return `<div class="empty"><b>سجل الأداء غير متاح بعد</b>يتحدث مع أول تحليل كامل منشور.</div>`;
+  const st = PF.stats || [], rows = (PF.rows || []).slice(-40).reverse();
+  let h = `<div class="panel"><h2>دقة السكرينر</h2>`;
+  if (!st.length) {
+    h += `<p class="note">تم تسجيل <b class="num">${(PF.rows || []).length}</b> سهم حتى الآن. أداء كل تصنيف بعد أسبوع وبعد شهر يظهر تلقائياً بعد مرور الوقت.</p>`;
+  } else {
+    h += `<ul class="facts">${st.map(x => `<li><span>${esc(x.name)} <small style="color:var(--mute)">(${x.n} سهم)</small></span><span class="num">أسبوع ${x.avg7 == null ? "—" : pct(x.avg7)} · شهر ${x.avg30 == null ? "—" : pct(x.avg30)} · اتجاه صحيح ${x.hit}%</span></li>`).join("")}</ul>`;
+  }
+  h += `</div><div class="panel"><h2>آخر ما تم تسجيله</h2><ul class="facts">${rows.map(r => `<li><span class="num">${esc(r.d)}</span><span><b>${esc(r.t)}</b> · <span class="num">$${f2(r.p)}</span> · ${esc(CAT[r.c] || "")}${r.s != null ? " · " + r.s : ""}</span></li>`).join("") || "<li>—</li>"}</ul></div>`;
+  return h;
+}
+
 function card(s) {
   const f = s.full, up = (s.chg ?? 0) >= 0, m = (f && f.m) || {}, L = (f && f.levels) || {};
   const catKey = f ? (s.catKey || catOf(f)) : "na";
   let chips = "";
   if (f) chips += `<span class="chip ${catKey === "na" ? "wait" : catKey}">${CAT[catKey]}${f.score != null ? " · " + f.score : ""}</span>`;
   else chips += `<span class="chip wait">التحليل الكامل في التحديث القادم</span>`;
+  (f && f.badges ? f.badges : []).forEach(b => { chips += `<span class="chip warnb">${esc(b.label)}</span>`; });
   if (n(s.rel) != null) chips += `<span class="chip">الحجم <span class="num">${s.rel.toFixed(1)}</span>× المعتاد</span>`;
   if (n(s.vol) != null) chips += `<span class="chip"><span class="num">${big(s.vol)}</span> سهم</span>`;
   if (f) {
@@ -295,6 +319,28 @@ function card(s) {
       <div class="rl" style="margin-top:4px"><span>عن القاع <span class="num">${pct((p/lo-1)*100)}</span></span><span>عن القمة <span class="num">${pct((p/hi-1)*100)}</span></span></div>`;
     }
 
+    const T = f.tech || {}, E = f.earnings || {}, FL = f.floatShares, SP = f.shortPct, SR = f.shortRatio;
+    body += `<h3>فحوصات إضافية</h3><div class="kv">
+      <div><small>المتوسط 50 يوم</small><span class="num">${f2(T.dma50)}</span></div>
+      <div><small>المتوسط 200 يوم</small><span class="num">${f2(T.dma200)}</span></div>
+      <div><small>اتجاه السعر</small><span>${esc(T.trend || "—")}</span></div>
+      <div><small>VWAP اليوم</small><span class="num">${f2(T.vwap)}</span></div>
+      <div><small>ATR 14 يوم</small><span class="num">${f2(T.atr)}${n(T.atrPct) != null ? ` (${T.atrPct}%)` : ""}</span></div>
+      <div><small>أداء 20 يوم</small><span class="num">${pct(T.rs20)}</span></div>
+      <div><small>مقابل SPY</small><span class="num">${n(T.rsSpy) != null ? pct(T.rsSpy) : "—"}</span></div>
+      <div><small>مقابل قطاعه ${esc(T.sectorEtf || "")}</small><span class="num">${n(T.rsSector) != null ? pct(T.rsSector) : "—"}</span></div>
+      <div><small>الأسهم الحرة (Float)</small><span class="num">${big(FL)}</span></div>
+      <div><small>Short Interest</small><span class="num">${n(SP) != null ? (SP * 100).toFixed(1) + "%" : "—"}</span></div>
+      <div><small>نسبة الأيام للغطاء</small><span class="num">${f2(SR)}</span></div>
+      <div><small>الاقتراض</small><span>راجع وسيطك</span></div>
+      <div><small>نتائج الأعمال القادمة</small><span class="num">${esc(E.nextEarnings || "—")}${n(E.daysToEarnings) != null ? ` (${E.daysToEarnings} يوم)` : ""}</span></div>
+      <div><small>حجم التداول بالدولار</small><span class="num">${big(f.dollar)}</span></div>
+    </div>`;
+    if (f.dual) body += `<div class="impact"><b>مقارنة مصدرين</b>السعر من المصدر الثاني (${esc(f.dual.source)}): <span class="num">${f2(f.dual.otherPrice)}</span> — الفرق <span class="num">${f.dual.diffPct}%</span>${f.dual.diffPct > 3 ? " — بيانات متضاربة" : ""}</div>`;
+    if ((f.filings || []).length) body += `<div class="impact"><b>مستندات SEC (آخر 90 يوم)</b>${f.filings.slice(0, 6).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.form)}</a> <span class="num">${esc(x.date)}</span>`).join(" · ")}</div>`;
+    if (f.reverseSplit) body += `<div class="impact"><b>Reverse split</b><span class="num">${esc(f.reverseSplit.date)}</span> بنسبة <span class="num">${f.reverseSplit.ratio}</span></div>`;
+    if (f.halt) body += `<div class="impact"><b>إيقاف تداول</b>${esc(f.halt.reason || "")} ${esc(f.halt.time || "")}</div>`;
+
     body += `<h3>الدعوم والمقاومات <small style="font-weight:400">(×عدد مرات اللمس)</small></h3><div class="lv">
       <div><small>مقاومات يومي (6 شهور)</small>${lv(L.dR, "r")}</div><div><small>دعوم يومي (6 شهور)</small>${lv(L.dS, "s")}</div>
       <div><small>مقاومات أسبوعي (3 سنين)</small>${lv(L.wR, "r")}</div><div><small>دعوم أسبوعي (3 سنين)</small>${lv(L.wS, "s")}</div></div>`;
@@ -319,7 +365,7 @@ function card(s) {
 
     const news = f.news || [];
     body += `<h3>الأخبار (آخر 3 أيام)</h3>` + (news.length
-      ? `<ul class="news">${news.map(x => `<li>${safeUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<span class="v ${x.verdict}">${VER[x.verdict]}</span><small>${esc(x.provider || "")} · ${esc(x.when || "")}</small>
+      ? `<ul class="news">${news.map(x => `<li>${safeUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<span class="v ${x.verdict}">${VER[x.verdict]}</span><small>${esc(x.provider || "")} · ${esc(x.when || "")}${n(x.hoursAgo) != null ? ` · منذ ${x.hoursAgo} ساعة` : ""}</small>
         ${x.fin ? `<div class="impact"><b>الأثر على القوائم المالية</b>${esc(x.fin)}</div>` : ""}
         ${x.prc ? `<div class="impact"><b>الأثر على السعر</b>${esc(x.prc)}</div>` : ""}</li>`).join("")}</ul>`
       : `<p class="note">لا يوجد خبر في آخر 3 أيام.</p>`);
