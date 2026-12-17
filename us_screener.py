@@ -1,24 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-سكرينر الأسهم الأمريكية
-=======================
-1) يلتقط الأسهم ذات أحجام التداول العالية (بسعر من 1 إلى 20$) ويفصل الصاعدة عن الهابطة.
-2) يفحص القوائم المالية ويعطي كل شركة درجة قوة مالية (0-100) ثم يصنّفها:
-   استثمار طويل الأجل / مراقبة / مرشح للبيع على المكشوف.
-3) يفحص أخبار الشركة: هل يوجد خبر؟ هل هو في صالحها أم ضدها؟ وأثره على القوائم المالية والسعر.
-4) يحدد الدعوم والمقاومات على الفريم الأسبوعي واليومي، وأعلى/أقل سعر في جلسة ما قبل الافتتاح،
-   وأعلى/أقل سعر خلال 52 أسبوع، وموقع السعر الحالي داخل نطاق السنة.
+سكرينر الأسهم الأمريكية — النسخة 2
+===================================
+فحص أسهم NYSE و NASDAQ فقط، داخل نطاق سعر وحجم نسبي، ثم تحليل مالي وأخبار ودعوم ومقاومات.
+المصدر: Yahoo Finance عبر yfinance. لا يحتاج مفتاح API.
 
 التشغيل:
-    pip install -r requirements.txt
-    python us_screener.py
-    python us_screener.py --min-price 1 --max-price 20 --top 40
-    python us_screener.py --tickers-file my_list.txt      (قائمة أسهم خاصة بك، سهم في كل سطر)
-    python us_screener.py --mode quick --site site        (يستخدمه GitHub تلقائياً لتحديث صفحة التطبيق)
-
-تحليل الأخبار بالذكاء الاصطناعي (اختياري): ضع مفتاح Anthropic API في المتغير ANTHROPIC_API_KEY.
-بدونه يستخدم السكرينر تحليلاً آلياً بالكلمات المفتاحية.
+    python us_screener.py --mode quick --site site
+    python us_screener.py --mode full  --site site
+    python us_screener.py --mode full --site site --ticker AAPL   (تحليل سهم واحد)
 
 تنبيه: أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.
 """
@@ -29,7 +20,6 @@ import json
 import math
 import os
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from zoneinfo import ZoneInfo
 
@@ -44,31 +34,29 @@ except Exception:
 
 ET = ZoneInfo("America/New_York")
 
-# ============================================================
-# الإعدادات — عدّلها كما تريد
-# ============================================================
 CONFIG = {
-    "MIN_PRICE": 1.0,          # أقل سعر للسهم
-    "MAX_PRICE": 20.0,         # أعلى سعر للسهم
-    "MIN_DAY_VOLUME": 500_000,  # أقل حجم تداول اليوم
-    "MIN_AVG_VOLUME": 300_000,  # أقل متوسط حجم تداول (3 شهور) — لاستبعاد الأسهم عديمة السيولة
-    "MIN_REL_VOLUME": 1.5,     # حجم اليوم ÷ المتوسط (1.5 = أعلى من المعتاد بـ 50%)
-    "UNIVERSE_SIZE": 250,      # عدد الأسهم المسحوبة من ياهو في الخطوة الأولى
-    "TOP_N_DEEP": 40,          # عدد الأسهم التي تُحلَّل بالكامل (الأعلى سيولة نسبية)
-    "NEWS_DAYS": 3,            # الأخبار خلال آخر كم يوم
-    "LONG_SCORE": 65,          # درجة مالية >= هذا الرقم ← استثمار طويل الأجل
-    "SHORT_SCORE": 35,         # درجة مالية <= هذا الرقم ← مرشح للبيع على المكشوف
-    "LEVELS_PER_SIDE": 3,      # عدد مستويات الدعم/المقاومة لكل جهة
-    "WORKERS": 4,              # عدد الأسهم التي تُفحص بالتوازي (لا ترفعه كثيراً لتجنب حظر ياهو)
+    "MIN_PRICE": 0.3,        # نطاق واسع في الخادم؛ الفلترة الدقيقة في الصفحة
+    "MAX_PRICE": 100.0,
+    "TOP_N": 60,             # عدد الأسهم المنشورة في quick.json (لوحة الفلاتر تختار منها)
+    "DEEP_N": 12,            # عدد الأسهم ذات التحليل الكامل (أقصى اختيار في اللوحة)
+    "MIN_REL_VOLUME": 1.0,   # حجم اليوم ÷ المتوسط (الفلترة الدقيقة في الصفحة)
+    "LONG_SCORE": 65,
+    "SHORT_SCORE": 35,
+    "MIN_MCAP": 1_000_000,
+    "NEWS_DAYS": 3,
+    "LEVELS_PER_SIDE": 3,
+    "WORKERS": 4,
+    "UNIVERSE_SIZE": 250,
     "CLAUDE_MODEL": os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"),
 }
 
+ALLOWED_EXCHANGES = {"NYQ", "NMS", "NGM", "NCM", "ASE"}   # NYSE و NASDAQ
+# أي رمز/اسم فيه إشارة إلى ETF أو ETN أو warrant أو right أو unit أو OTC → مستبعد
+BAD_WORDS = ("etf", "e.t.f", "etn", "warrant", "right", "unit", "fund", "trust", "index",
+             "notes due", "preferred", "depositary", "adr", "otc")
 
-# ============================================================
-# أدوات مساعدة
-# ============================================================
+
 def num(x):
-    """يحوّل القيمة إلى رقم أو None."""
     try:
         if x is None:
             return None
@@ -88,10 +76,9 @@ def log(msg):
 
 
 # ============================================================
-# الخطوة 1: الأسهم ذات أحجام التداول العالية
+# 1) اختيار الأسهم
 # ============================================================
 def _screen_call(query, size, **kw):
-    """yf.screen يختلف اسم معامل العدد بين الإصدارات."""
     for key in ("size", "count"):
         try:
             return yf.screen(query, **{key: size}, **kw)
@@ -100,163 +87,90 @@ def _screen_call(query, size, **kw):
     return yf.screen(query, **kw)
 
 
-def fetch_universe_yahoo(cfg):
+def fetch_universe(cfg):
+    """أسهم أمريكية من NYSE/NASDAQ داخل نطاق السعر، مرتبة بحجم التداول."""
     quotes = {}
-    # استعلام مخصص: أسهم أمريكية، سعر ضمن النطاق، حجم تداول عالٍ، مرتبة بحجم التداول
     try:
         from yfinance import EquityQuery as EQ
         q = EQ("and", [
             EQ("eq", ["region", "us"]),
             EQ("btwn", ["intradayprice", cfg["MIN_PRICE"], cfg["MAX_PRICE"]]),
-            EQ("gt", ["dayvolume", cfg["MIN_DAY_VOLUME"]]),
+            EQ("gt", ["dayvolume", 100000]),
         ])
         res = _screen_call(q, min(cfg["UNIVERSE_SIZE"], 250), sortField="dayvolume", sortAsc=False)
         for qt in (res or {}).get("quotes", []):
-            quotes[qt.get("symbol")] = qt
-        log(f"الاستعلام المخصص أعاد {len(quotes)} سهم")
+            if qt.get("symbol"):
+                quotes[qt["symbol"]] = qt
+        log(f"الاستعلام أعاد {len(quotes)} سهم")
     except Exception as e:
-        log(f"تعذر الاستعلام المخصص ({e}) — سأستخدم القوائم الجاهزة")
+        log(f"تعذر الاستعلام المخصص ({e})")
 
-    # قوائم ياهو الجاهزة كمصدر إضافي
-    for name in ("most_actives", "day_gainers", "day_losers", "small_cap_gainers"):
-        try:
-            res = _screen_call(name, 100)
-            for qt in (res or {}).get("quotes", []):
-                quotes.setdefault(qt.get("symbol"), qt)
-        except Exception as e:
-            log(f"تعذر جلب قائمة {name}: {e}")
+    if len(quotes) < 40:
+        for name in ("most_actives", "day_gainers", "day_losers", "small_cap_gainers"):
+            try:
+                res = _screen_call(name, 100)
+                for qt in (res or {}).get("quotes", []):
+                    quotes.setdefault(qt.get("symbol"), qt)
+            except Exception as e:
+                log(f"تعذر جلب قائمة {name}: {e}")
     return list(quotes.values())
 
 
-def fetch_universe_from_file(path):
-    with open(path, encoding="utf-8") as f:
-        symbols = [s.strip().upper() for s in f if s.strip() and not s.startswith("#")]
-    out = []
-    for s in symbols:
-        try:
-            fi = yf.Ticker(s).fast_info
-            last, prev = num(fi.get("lastPrice")), num(fi.get("previousClose"))
-            out.append({
-                "symbol": s, "shortName": s, "quoteType": "EQUITY",
-                "regularMarketPrice": last,
-                "regularMarketChangePercent": (last / prev - 1) * 100 if last and prev else None,
-                "regularMarketVolume": num(fi.get("lastVolume")),
-                "averageDailyVolume3Month": num(fi.get("threeMonthAverageVolume")),
-                "marketCap": num(fi.get("marketCap")),
-            })
-        except Exception as e:
-            log(f"{s}: تعذر جلب البيانات ({e})")
-    return out
+def is_plain_equity(q):
+    """يرفض ETF و ETN و warrants و rights و units و OTC."""
+    if (q.get("quoteType") or "EQUITY").upper() != "EQUITY":
+        return False
+    if (q.get("exchange") or "").upper() not in ALLOWED_EXCHANGES:
+        return False
+    sym = (q.get("symbol") or "").upper()
+    if not sym or len(sym) > 5:
+        return False
+    if any(ch in sym for ch in ".-^="):
+        return False
+    name = (q.get("longName") or q.get("shortName") or "").lower()
+    return not any(w in name for w in BAD_WORDS)
 
 
-def build_volume_table(quotes, cfg):
+def build_table(quotes, cfg):
+    """يطبق الفلاتر ويرتب حسب الحجم النسبي ويعيد العدد المطلوب فقط."""
     rows = []
     for q in quotes:
-        if not q or q.get("quoteType", "EQUITY") != "EQUITY":
+        if not is_plain_equity(q):
             continue
         price = num(q.get("regularMarketPrice"))
         vol = num(q.get("regularMarketVolume"))
         avg = num(q.get("averageDailyVolume3Month")) or num(q.get("averageDailyVolume10Day"))
+        mcap = num(q.get("marketCap"))
         if price is None or not (cfg["MIN_PRICE"] <= price <= cfg["MAX_PRICE"]):
             continue
-        if vol is None or vol < cfg["MIN_DAY_VOLUME"]:
+        if vol is None or vol <= 0 or not avg:
             continue
-        if avg is not None and avg < cfg["MIN_AVG_VOLUME"]:
+        if mcap is not None and mcap < cfg["MIN_MCAP"]:
             continue
-        rel = vol / avg if avg else None
+        rel = vol / avg
+        if rel < cfg["MIN_REL_VOLUME"]:
+            continue
         rows.append({
-            "السهم": q.get("symbol"),
-            "الشركة": q.get("longName") or q.get("shortName") or q.get("symbol"),
-            "السعر": r2(price),
-            "التغير %": r2(q.get("regularMarketChangePercent")),
-            "حجم اليوم": int(vol),
-            "متوسط الحجم 3 شهور": int(avg) if avg else None,
-            "الحجم النسبي": r2(rel),
-            "أعلى اليوم": r2(q.get("regularMarketDayHigh")),
-            "أقل اليوم": r2(q.get("regularMarketDayLow")),
-            "القيمة السوقية": num(q.get("marketCap")),
+            "t": q.get("symbol").upper(),
+            "name": q.get("longName") or q.get("shortName") or q.get("symbol"),
+            "price": r2(price), "chg": r2(q.get("regularMarketChangePercent")),
+            "vol": int(vol), "avg": int(avg), "rel": r2(rel),
+            "hi": r2(q.get("regularMarketDayHigh")), "lo": r2(q.get("regularMarketDayLow")),
+            "mcap": mcap,
         })
     df = pd.DataFrame(rows)
     if df.empty:
         return df
-    df = df.drop_duplicates("السهم")
-    df["_sort"] = df["الحجم النسبي"].fillna(0)
-    df = df.sort_values(["_sort", "حجم اليوم"], ascending=False).drop(columns="_sort")
-    df["الاتجاه"] = np.where(df["التغير %"].fillna(0) >= 0, "صاعد", "هابط")
-    return df.reset_index(drop=True)
+    df = df.drop_duplicates("t")
+    df = df.sort_values(["rel", "vol"], ascending=False)
+    return df.head(int(cfg["TOP_N"])).reset_index(drop=True)
 
 
 # ============================================================
-# الخطوة 2: القوة المالية
+# 2) الدرجة المالية — قواعد محددة، والبند الناقص يُستبعد ولا يُحسب صفراً
 # ============================================================
-def _get(df, names, col):
-    if df is None or df.empty or col >= df.shape[1]:
-        return None
-    for n in names:
-        if n in df.index:
-            v = num(df.loc[n].iloc[col])
-            if v is not None:
-                return v
-    return None
-
-
-def piotroski(t):
-    """مؤشر بيوتروسكي (0-9) من القوائم السنوية. يرجع (الدرجة، عدد الاختبارات المتاحة)."""
-    try:
-        fin, bs, cf = t.financials, t.balance_sheet, t.cashflow
-    except Exception:
-        return None, 0
-    if fin is None or bs is None or fin.empty or bs.empty or fin.shape[1] < 2 or bs.shape[1] < 2:
-        return None, 0
-
-    NI = ["Net Income", "Net Income Common Stockholders"]
-    TA = ["Total Assets"]
-    CFO = ["Operating Cash Flow", "Total Cash From Operating Activities", "Cash Flow From Continuing Operating Activities"]
-    LTD = ["Long Term Debt", "Long Term Debt And Capital Lease Obligation"]
-    CA = ["Current Assets", "Total Current Assets"]
-    CL = ["Current Liabilities", "Total Current Liabilities"]
-    SH = ["Ordinary Shares Number", "Share Issued"]
-    GP = ["Gross Profit"]
-    REV = ["Total Revenue", "Operating Revenue"]
-
-    ni0, ni1 = _get(fin, NI, 0), _get(fin, NI, 1)
-    ta0, ta1 = _get(bs, TA, 0), _get(bs, TA, 1)
-    cfo0 = _get(cf, CFO, 0)
-    tests = []
-
-    def add(cond):
-        if cond is not None:
-            tests.append(bool(cond))
-
-    roa0 = ni0 / ta0 if ni0 is not None and ta0 else None
-    roa1 = ni1 / ta1 if ni1 is not None and ta1 else None
-    add(roa0 > 0 if roa0 is not None else None)
-    add(cfo0 > 0 if cfo0 is not None else None)
-    add(roa0 > roa1 if roa0 is not None and roa1 is not None else None)
-    add(cfo0 > ni0 if cfo0 is not None and ni0 is not None else None)
-
-    l0, l1 = _get(bs, LTD, 0), _get(bs, LTD, 1)
-    if ta0 and ta1:
-        add((l0 or 0) / ta0 <= (l1 or 0) / ta1)
-    ca0, ca1, cl0, cl1 = _get(bs, CA, 0), _get(bs, CA, 1), _get(bs, CL, 0), _get(bs, CL, 1)
-    if ca0 and ca1 and cl0 and cl1:
-        add(ca0 / cl0 > ca1 / cl1)
-    s0, s1 = _get(bs, SH, 0), _get(bs, SH, 1)
-    if s0 and s1:
-        add(s0 <= s1)
-    gp0, gp1, rv0, rv1 = _get(fin, GP, 0), _get(fin, GP, 1), _get(fin, REV, 0), _get(fin, REV, 1)
-    if gp0 is not None and gp1 is not None and rv0 and rv1:
-        add(gp0 / rv0 > gp1 / rv1)
-    if rv0 and rv1 and ta0 and ta1:
-        add(rv0 / ta0 > rv1 / ta1)
-
-    if len(tests) < 5:
-        return None, len(tests)
-    return round(sum(tests) / len(tests) * 9, 1), len(tests)
-
-
-def _tier(v, steps):
-    """steps: قائمة (حد، درجة) مرتبة تنازلياً. يرجع درجة 0..1."""
+def tier(v, steps):
+    """steps: [(حد, درجة)] تنازلياً؛ يطبق «>». يعيد None لو القيمة ناقصة."""
     if v is None:
         return None
     for th, sc in steps:
@@ -265,118 +179,79 @@ def _tier(v, steps):
     return 0.0
 
 
-def financial_strength(t, info, price):
-    parts = []  # (درجة 0..1, وزن)
-    notes = []
+def score_metrics(m):
+    """m: قيم خام. يعيد (الدرجة أو None، البنود المستخدمة، إجمالي الأوزان المتاحة)."""
+    items = []  # (الاسم، الدرجة 0..1 أو None، الوزن)
+    items.append(("هامش الربح", tier(m.get("pm"), [(0.15, 1), (0.05, .7), (0, .4)]), 1.5))
+    items.append(("نمو الإيرادات", tier(m.get("rg"), [(0.15, 1), (0.05, .7), (0, .4)]), 1.5))
+    items.append(("نمو الأرباح", tier(m.get("eg"), [(0.15, 1), (0.05, .7), (0, .4)]), 1.0))
+    de = m.get("de")
+    items.append(("الدين/حقوق الملكية",
+                  None if de is None else (1 if de < 0.5 else .7 if de < 1 else .4 if de < 2 else 0.0), 1.5))
+    items.append(("نسبة التداول", tier(m.get("cr"), [(2, 1), (1.5, .8), (1, .5)]), 1.0))
+    fcf = m.get("fcf")
+    items.append(("التدفق النقدي الحر", None if fcf is None else (1.0 if fcf > 0 else 0.0), 1.5))
+    ocf = m.get("ocf")
+    items.append(("التدفق التشغيلي", None if ocf is None else (1.0 if ocf > 0 else 0.0), 1.0))
+    eg_f = m.get("egFwd")
+    items.append(("نمو الأرباح المتوقع",
+                  None if eg_f is None else (1 if eg_f > 0.10 else .6 if eg_f > 0 else .2), 1.5))
+    rec = m.get("rec")  # 1 شراء ... 5 بيع
+    items.append(("رأي المحللين",
+                  None if rec is None else (1.0 if rec <= 2.0 else .5 if rec <= 3.5 else 0.0), 0.5))
+    if m.get("dilution"):
+        items.append(("خطر زيادة عدد الأسهم", 0.0, 1.0))
 
-    pm = num(info.get("profitMargins"))
-    roe = num(info.get("returnOnEquity"))
-    rg = num(info.get("revenueGrowth"))
-    eg = num(info.get("earningsGrowth"))
-    de = num(info.get("debtToEquity"))           # ياهو يعطيها كنسبة مئوية (50 = 0.5)
-    cr = num(info.get("currentRatio"))
-    fcf = num(info.get("freeCashflow"))
-    ocf = num(info.get("operatingCashflow"))
-    cash = num(info.get("totalCash"))
-    fwd, trl = num(info.get("forwardEps")), num(info.get("trailingEps"))
-    target = num(info.get("targetMeanPrice"))
-    rec = num(info.get("recommendationMean"))  # 1 شراء قوي ... 5 بيع
-
-    parts += [
-        (_tier(pm, [(0.15, 1), (0.05, .7), (0, .4)]), 1.5),
-        (_tier(roe, [(0.15, 1), (0.08, .7), (0, .4)]), 1.0),
-        (_tier(rg, [(0.15, 1), (0.05, .7), (0, .4)]), 1.5),
-        (_tier(eg, [(0.15, 1), (0.05, .7), (0, .4)]), 1.0),
-        (None if de is None else (1 if de < 50 else .7 if de < 100 else .4 if de < 200 else 0), 1.5),
-        (_tier(cr, [(2, 1), (1.5, .8), (1, .5)]), 1.0),
-        (None if fcf is None else (1.0 if fcf > 0 else 0.0), 1.5),
-        (None if ocf is None else (1.0 if ocf > 0 else 0.0), 1.0),
-    ]
-    # توقعات النمو
-    if fwd is not None and trl is not None:
-        if trl > 0:
-            g = fwd / trl - 1
-            parts.append((1 if g > .1 else .6 if g > 0 else .2, 1.5))
-        else:
-            parts.append((.6 if fwd > trl else .1, 1.5))
-    if target and price:
-        up = target / price - 1
-        parts.append((1 if up > .25 else .7 if up > .1 else .4 if up > 0 else 0, 0.5))
-    if rec is not None:
-        parts.append((max(0.0, min(1.0, (5 - rec) / 4)), 0.5))
-
-    f_score, n_tests = piotroski(t)
-    if f_score is not None:
-        parts.append((f_score / 9, 2.5))
-
-    avail = [(s, w) for s, w in parts if s is not None]
-    total_w = sum(w for _, w in parts)
-    got_w = sum(w for _, w in avail)
-    metrics = {"pm": pm, "roe": roe, "rg": rg, "eg": eg, "de": de, "cr": cr, "fcf": fcf, "ocf": ocf, "cash": cash,
-               "fwdEps": fwd, "trlEps": trl, "target": target, "rec": rec}
-    if got_w < 0.4 * total_w:
-        return None, f_score, "بيانات مالية غير كافية", metrics
-
-    score = round(sum(s * w for s, w in avail) / got_w * 100)
-
-    if fcf is not None and fcf < 0 and cash is not None and cash > 0:
-        runway = cash / abs(fcf)
-        if runway < 1:
-            notes.append(f"السيولة تكفي ~{runway*12:.0f} شهر فقط (خطر زيادة رأس المال)")
-    if de is not None and de > 200:
-        notes.append("ديون مرتفعة")
-    if rg is not None and rg > 0.15:
-        notes.append("نمو إيرادات قوي")
-    if pm is not None and pm < 0:
-        notes.append("الشركة تخسر")
-    return score, f_score, "، ".join(notes), metrics
+    total_w = sum(w for _, _, w in items)
+    avail = [(n, s, w) for n, s, w in items if s is not None]
+    got_w = sum(w for _, _, w in avail)
+    if not avail or got_w < 0.4 * total_w:
+        return None, items, got_w, total_w
+    score = round(sum(s * w for _, s, w in avail) / got_w * 100)
+    return score, items, got_w, total_w
 
 
-def classify(score, cfg):
+def classify(score, long_t, short_t):
     if score is None:
-        return "غير مصنّف (بيانات ناقصة)"
-    if score >= cfg["LONG_SCORE"]:
-        return "استثمار طويل الأجل"
-    if score <= cfg["SHORT_SCORE"]:
-        return "مرشح للبيع على المكشوف"
-    return "مراقبة"
+        return "بيانات ناقصة", "na"
+    if score >= long_t:
+        return "استثمار طويل الأجل", "long"
+    if score <= short_t:
+        return "بيع على المكشوف", "short"
+    return "مراقبة", "watch"
 
 
 # ============================================================
-# الخطوة 3: الأخبار
+# 3) الأخبار
 # ============================================================
-KEYWORDS = [
-    # (كلمات, اتجاه, أثر مالي, أثر على السعر)
-    (["bankruptcy", "chapter 11", "insolven"], -2,
-     "خطر على استمرار الشركة، وقد تُمحى حقوق المساهمين", "ضغط هبوطي شديد مع تذبذب عنيف"),
-    (["delist"], -2, "خطر الشطب من البورصة يقلل السيولة والثقة", "ضغط هبوطي"),
-    (["offering", "dilut", "private placement", "warrants", "at-the-market", "shelf"], -1,
-     "زيادة عدد الأسهم = تخفيف ملكية المساهمين، لكنها تضيف سيولة للشركة", "ضغط هبوطي عادةً"),
-    (["reverse split", "reverse stock split"], -1,
-     "لا يغيّر قيمة الشركة، وغالباً علامة ضعف السعر", "ضغط هبوطي بعد التنفيذ غالباً"),
-    (["downgrade"], -1, "—", "ضغط على السعر بعد خفض تقييم المحللين"),
-    (["miss", "below estimates", "cuts guidance", "lowers guidance", "lowered guidance", "guidance cut", "weak outlook"], -1,
-     "أرباح/إيرادات أو توقعات أضعف من المنتظر تضعف الصورة المالية القادمة", "ضغط هبوطي"),
-    (["lawsuit", "investigation", "probe", "subpoena", "recall", "class action", "fraud"], -1,
+NEG = [
+    (["bankruptcy", "chapter 11", "insolven"], "خطر على استمرار الشركة وقد تُمحى حقوق المساهمين", "ضغط هبوطي شديد مع تذبذب عنيف"),
+    (["delist"], "خطر الشطب يقلل السيولة والثقة", "ضغط هبوطي"),
+    (["offering", "dilut", "private placement", "warrant", "at-the-market", "shelf registration", "registered direct"],
+     "زيادة عدد الأسهم = تخفيف ملكية المساهمين مع إضافة سيولة للشركة", "ضغط هبوطي عادةً"),
+    (["reverse split", "reverse stock split"], "لا يغيّر قيمة الشركة وغالباً علامة ضعف السعر", "ضغط هبوطي بعد التنفيذ"),
+    (["going concern"], "شك في قدرة الشركة على الاستمرار", "ضغط هبوطي حاد"),
+    (["downgrade", "cuts price target", "lowers price target"], "خفض توقعات المحللين يضعف صورة الأرباح القادمة", "ضغط على السعر"),
+    (["miss", "below estimates", "cuts guidance", "lowers guidance", "weak outlook", "shortfall"],
+     "أرباح أو توقعات أضعف من المنتظر", "ضغط هبوطي"),
+    (["lawsuit", "investigation", "probe", "subpoena", "recall", "class action", "fraud", "sec charges"],
      "مخاطر قانونية وتكاليف محتملة", "ضغط هبوطي وعدم يقين"),
-    (["going concern", "default", "layoff", "restructuring"], -1,
-     "إشارة ضعف تشغيلي أو مالي", "ضغط هبوطي"),
-    (["beat", "tops estimates", "above estimates", "raises guidance", "raised guidance", "record revenue", "record quarter"], 1,
+    (["layoff", "restructuring", "default", "impairment"], "إشارة ضعف تشغيلي أو مالي", "ضغط هبوطي"),
+]
+POS = [
+    (["beat", "tops estimates", "above estimates", "raises guidance", "record revenue", "record quarter", "surges past"],
      "نتائج أو توقعات أفضل من المنتظر تحسن الربحية المتوقعة", "دعم صعودي"),
-    (["upgrade", "price target raised", "raises price target"], 1, "—", "دعم صعودي بعد رفع التقييم"),
-    (["to be acquired", "acquired by", "takeover", "buyout", "merger agreement", "definitive agreement"], 1,
-     "صفقة استحواذ: إن كانت الشركة هي المستحوَذ عليها يقترب السعر من سعر الصفقة", "قفزة سعرية غالباً ثم ثبات قرب سعر الصفقة"),
-    (["acquire", "acquisition"], 0,
-     "استحواذ قد يضيف إيرادات لكنه قد يزيد الديون أو عدد الأسهم", "حسب شروط الصفقة"),
-    (["contract", "order", "partnership", "collaboration", "agreement", "deal"], 1,
-     "إيرادات مستقبلية محتملة وتحسن في وضع الشركة", "دعم صعودي"),
-    (["fda approval", "approved", "approval", "clearance", "met primary endpoint", "positive data"], 1,
+    (["upgrade", "raises price target", "initiates coverage with buy"], "رفع تقييم المحللين", "دعم صعودي"),
+    (["to be acquired", "acquired by", "takeover", "buyout", "merger agreement", "definitive agreement"],
+     "صفقة استحواذ قد تقرّب السعر من سعر الصفقة", "قفزة سعرية غالباً ثم ثبات"),
+    (["fda approval", "fda approves", "met primary endpoint", "positive data", "clearance", "approval"],
      "فتح باب إيرادات جديدة لمنتج", "دعم صعودي قوي غالباً"),
-    (["buyback", "repurchase"], 1, "تقليل عدد الأسهم يرفع ربحية السهم", "دعم صعودي"),
-    (["dividend"], 1, "توزيعات تعكس ثقة في التدفقات النقدية", "دعم صعودي محدود"),
-    (["sale of", "divest", "sells its", "to sell"], 1,
-     "بيع أصل يوفر سيولة قد تُستخدم لسداد الديون", "إيجابي غالباً إذا خُصصت الحصيلة لخفض الديون"),
-    (["repay", "debt reduction", "refinanc", "pay down"], 1, "خفض الديون أو تكلفتها يحسن الميزانية", "دعم صعودي"),
+    (["contract", "order", "partnership", "collaboration", "agreement", "deal", "award"],
+     "إيرادات مستقبلية محتملة", "دعم صعودي"),
+    (["buyback", "repurchase"], "تقليل عدد الأسهم يرفع ربحية السهم", "دعم صعودي"),
+    (["dividend"], "توزيعات تعكس ثقة في التدفقات النقدية", "دعم صعودي محدود"),
+    (["repay", "debt reduction", "refinanc", "pay down"], "خفض الديون أو تكلفتها يحسن الميزانية", "دعم صعودي"),
+    (["sale of", "divest", "sells its"], "بيع أصل يوفر سيولة", "إيجابي غالباً"),
 ]
 
 try:
@@ -406,104 +281,97 @@ def parse_news(t, days):
             when = None
         if when and when < cutoff:
             continue
-        provider = (c.get("provider") or {}).get("displayName") if isinstance(c.get("provider"), dict) else it.get("publisher")
-        url = ((c.get("canonicalUrl") or {}).get("url") or (c.get("clickThroughUrl") or {}).get("url") or it.get("link"))
+        prov = c.get("provider") or {}
+        provider = prov.get("displayName") if isinstance(prov, dict) else it.get("publisher")
+        url = ((c.get("canonicalUrl") or {}).get("url")
+               or (c.get("clickThroughUrl") or {}).get("url") or it.get("link"))
         out.append({"title": title, "summary": c.get("summary") or c.get("description") or "",
                     "when": when, "provider": provider, "url": url})
     return out
 
 
-def rule_based_analysis(news):
-    if not news:
-        return {"sentiment": "لا يوجد خبر", "impact_financials": "", "impact_price": "", "summary": ""}
-    total, fin, prc, hits = 0.0, [], [], []
-    for n in news:
-        text = f"{n['title']} {n['summary']}".lower()
-        for words, direction, f_imp, p_imp in KEYWORDS:
+def classify_news_item(n):
+    """يعيد (الاتجاه، أثر مالي، أثر سعري) لخبر واحد."""
+    text = f"{n.get('title','')} {n.get('summary','')}".lower()
+    fin, prc = [], []
+    polarity = 0
+    for words, f_imp, p_imp in NEG:
+        if any(w in text for w in words):
+            polarity = -1
+            fin.append(f_imp)
+            prc.append(p_imp)
+            break
+    if polarity == 0:
+        for words, f_imp, p_imp in POS:
             if any(w in text for w in words):
-                total += direction
-                hits.append(words[0])
-                if f_imp != "—" and f_imp not in fin:
-                    fin.append(f_imp)
-                if p_imp not in prc:
-                    prc.append(p_imp)
+                polarity = 1
+                fin.append(f_imp)
+                prc.append(p_imp)
                 break
-        if _VADER:
-            total += _VADER.polarity_scores(n["title"])["compound"]
-    avg = total / len(news)
-    sentiment = "إيجابي" if avg > 0.15 else "سلبي" if avg < -0.15 else "محايد"
-    return {
-        "sentiment": sentiment,
-        "impact_financials": " | ".join(fin[:3]) or "لا يظهر أثر مباشر على القوائم من العناوين",
-        "impact_price": " | ".join(prc[:3]) or "أثر غير واضح",
-        "summary": f"تحليل آلي بالكلمات المفتاحية ({', '.join(sorted(set(hits))) or 'بدون كلمات مفتاحية'})",
-    }
+    if polarity == 0 and _VADER:
+        c = _VADER.polarity_scores(n.get("title", ""))["compound"]
+        polarity = 1 if c > 0.15 else -1 if c < -0.15 else 0
+    verdict = "positive" if polarity > 0 else "negative" if polarity < 0 else "neutral"
+    return verdict, (" | ".join(fin[:2]) if fin else ""), (" | ".join(prc[:2]) if prc else "")
 
 
-_AI_CLIENT = None
+def dilution_risk(news):
+    text = " ".join(f"{n['title']} {n['summary']}" for n in news).lower()
+    hits = [w for w in ("offering", "dilut", "at-the-market", "warrant", "shelf registration",
+                        "private placement", "registered direct", "going concern", "reverse split")
+            if w in text]
+    return (len(hits) > 0), hits
 
 
-def ai_client():
-    global _AI_CLIENT
-    if _AI_CLIENT is None and os.environ.get("ANTHROPIC_API_KEY"):
-        try:
-            import anthropic
-            _AI_CLIENT = anthropic.Anthropic()
-        except Exception as e:
-            log(f"تعذر تشغيل تحليل الذكاء الاصطناعي ({e}) — سأستخدم التحليل الآلي")
-            _AI_CLIENT = False
-    return _AI_CLIENT or None
-
-
-def ai_analysis(sym, name, fin_context, news, cfg):
-    client = ai_client()
-    if not client or not news:
-        return None
-    headlines = "\n".join(f"- {n['title']}: {n['summary'][:300]}" for n in news[:8])
-    prompt = f"""أنت محلل مالي. هذه أخبار حديثة عن سهم {sym} ({name}).
-الوضع المالي المختصر: {fin_context}
-
-الأخبار:
-{headlines}
-
-حلّل الأخبار وأجب بصيغة JSON فقط، بالعربية، بهذه المفاتيح:
-{{"sentiment": "إيجابي" أو "سلبي" أو "محايد",
- "impact_financials": "أثر الخبر على القوائم المالية والوضع المالي في جملة أو جملتين",
- "impact_price": "الأثر المتوقع على سعر السهم في جملة",
- "summary": "ملخص أهم خبر في جملة"}}"""
+def find_more_news(sym, name, cfg):
+    """لما السهم يتحرك أكتر من 20% بحجم عالي: دور على خبر إضافي بالاسم والرمز."""
+    found = []
     try:
-        msg = client.messages.create(model=cfg["CLAUDE_MODEL"], max_tokens=600,
-                                     messages=[{"role": "user", "content": prompt}])
-        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-        data = json.loads(text[text.find("{"): text.rfind("}") + 1])
-        data["summary"] = "تحليل بالذكاء الاصطناعي: " + data.get("summary", "")
-        return data
-    except Exception as e:
-        log(f"{sym}: فشل تحليل الذكاء الاصطناعي ({e})")
-        return None
+        s = yf.Search(f"{name} {sym} stock", news_count=10)
+        for it in (getattr(s, "news", None) or []):
+            c = it.get("content", it) if isinstance(it, dict) else {}
+            title = c.get("title")
+            if not title:
+                continue
+            pub = c.get("pubDate") or c.get("displayTime") or it.get("providerPublishTime")
+            try:
+                when = (dt.datetime.fromtimestamp(pub, dt.timezone.utc) if isinstance(pub, (int, float))
+                        else pd.to_datetime(pub, utc=True).to_pydatetime())
+            except Exception:
+                when = None
+            if when and when < dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=cfg["NEWS_DAYS"]):
+                continue
+            found.append({"title": title, "summary": c.get("summary") or "",
+                          "when": when, "provider": (c.get("provider") or {}).get("displayName")
+                          if isinstance(c.get("provider"), dict) else it.get("publisher"),
+                          "url": ((c.get("canonicalUrl") or {}).get("url") or it.get("link"))})
+    except Exception:
+        pass
+    return found
 
 
 # ============================================================
-# الخطوة 4: الدعوم والمقاومات ونطاقات الأسعار
+# 4) الدعوم والمقاومات من القمم والقيعان الحقيقية
 # ============================================================
-def pivot_levels(df, window):
+def pivots(df, window):
     if df is None or len(df) < 2 * window + 1:
         return []
     h, l = df["High"].to_numpy(), df["Low"].to_numpy()
-    lv = []
+    out = []
     for i in range(window, len(df) - window):
-        if h[i] == h[i - window:i + window + 1].max():
-            lv.append(h[i])
-        if l[i] == l[i - window:i + window + 1].min():
-            lv.append(l[i])
-    return lv
+        seg_h = h[i - window:i + window + 1]
+        seg_l = l[i - window:i + window + 1]
+        if h[i] == seg_h.max():
+            out.append(h[i])
+        if l[i] == seg_l.min():
+            out.append(l[i])
+    return out
 
 
-def cluster_levels(levels, tol):
-    """يدمج المستويات المتقاربة (نسبة tol) في منطقة واحدة ويعدّ عدد اللمسات."""
+def cluster(levels, tol):
     groups = []
     for v in sorted(levels):
-        if groups and abs(v - np.mean(groups[-1])) / np.mean(groups[-1]) <= tol:
+        if groups and abs(v - np.mean(groups[-1])) / max(np.mean(groups[-1]), 1e-9) <= tol:
             groups[-1].append(v)
         else:
             groups.append([v])
@@ -511,14 +379,10 @@ def cluster_levels(levels, tol):
 
 
 def support_resistance(df, price, window, tol, n):
-    zones = cluster_levels(pivot_levels(df, window), tol)
+    zones = cluster(pivots(df, window), tol)
     sup = sorted([z for z in zones if z[0] < price], key=lambda z: -z[0])[:n]
     res = sorted([z for z in zones if z[0] > price], key=lambda z: z[0])[:n]
     return [(round(p, 2), c) for p, c in sup], [(round(p, 2), c) for p, c in res]
-
-
-def fmt_levels(zs):
-    return "  |  ".join(f"{p:.2f} (×{c})" for p, c in zs) or "—"
 
 
 def premarket_range(t):
@@ -530,8 +394,7 @@ def premarket_range(t):
         return None, None
     idx = intr.index.tz_convert(ET) if intr.index.tz is not None else intr.index.tz_localize(ET)
     intr = intr.set_axis(idx)
-    last_day = intr.index[-1].date()
-    day = intr[intr.index.date == last_day]
+    day = intr[intr.index.date == intr.index[-1].date()]
     pm = day.between_time("04:00", "09:29")
     if pm.empty:
         return None, None
@@ -539,210 +402,182 @@ def premarket_range(t):
 
 
 # ============================================================
-# تحليل سهم واحد
+# 5) تحليل سهم واحد
 # ============================================================
-def analyze(row, cfg):
-    sym = row["السهم"]
+def session_state(now_et):
+    t = now_et.time()
+    if dt.time(4, 0) <= t < dt.time(9, 30):
+        return "premarket", "بيانات جلسة ما قبل الافتتاح"
+    if dt.time(9, 30) <= t < dt.time(16, 0):
+        return "open", "السوق مفتوح — بيانات لحظية قد تتأخر ~15 دقيقة"
+    return "closed", "السوق مقفول — الأرقام من آخر جلسة"
+
+
+def analyze(sym, cfg, base=None):
+    base = dict(base or {})
     t = yf.Ticker(sym)
-    out = dict(row)
     try:
         info = t.info or {}
     except Exception:
         info = {}
-    price = num(row.get("السعر")) or num(info.get("currentPrice")) or num(info.get("regularMarketPrice"))
+    price = num(base.get("price")) or num(info.get("currentPrice")) or num(info.get("regularMarketPrice"))
 
-    # (2) القوة المالية
-    score, f_score, notes, metrics = financial_strength(t, info, price)
-    out["_metrics"] = metrics
-    out["القطاع"] = info.get("sector")
-    out["الدرجة المالية /100"] = score
-    out["بيوتروسكي /9"] = f_score
-    out["التصنيف"] = classify(score, cfg)
-    out["ملاحظات مالية"] = notes
+    m = {
+        "pm": num(info.get("profitMargins")),
+        "rg": num(info.get("revenueGrowth")),
+        "eg": num(info.get("earningsGrowth")),
+        "de": (num(info.get("debtToEquity")) / 100.0) if num(info.get("debtToEquity")) is not None else None,
+        "cr": num(info.get("currentRatio")),
+        "fcf": num(info.get("freeCashflow")),
+        "ocf": num(info.get("operatingCashflow")),
+        "cash": num(info.get("totalCash")),
+        "egFwd": num(info.get("earningsQuarterlyGrowth")) if num(info.get("earningsGrowth")) is None else None,
+        "rec": num(info.get("recommendationMean")),
+        "target": num(info.get("targetMeanPrice")),
+        "fwdEps": num(info.get("forwardEps")),
+        "trlEps": num(info.get("trailingEps")),
+    }
+    if m["egFwd"] is None:
+        fwd, trl = m["fwdEps"], m["trlEps"]
+        if fwd is not None and trl not in (None, 0):
+            m["egFwd"] = (fwd / trl - 1) if trl > 0 else None
 
-    # (3) الأخبار
+    # الأخبار
     news = parse_news(t, cfg["NEWS_DAYS"])
-    fin_ctx = (f"الدرجة المالية {score}/100، هامش الربح {info.get('profitMargins')}، "
-               f"نمو الإيرادات {info.get('revenueGrowth')}، الدين/حقوق الملكية {info.get('debtToEquity')}")
-    analysis = ai_analysis(sym, out["الشركة"], fin_ctx, news, cfg) or rule_based_analysis(news)
-    out["يوجد خبر"] = "نعم" if news else "لا"
-    out["عدد الأخبار"] = len(news)
-    out["أحدث خبر"] = news[0]["title"] if news else ""
-    out["رابط الخبر"] = news[0]["url"] if news else ""
-    out["اتجاه الخبر"] = analysis.get("sentiment")
-    out["أثر الخبر على القوائم المالية"] = analysis.get("impact_financials")
-    out["أثر الخبر على السعر"] = analysis.get("impact_price")
-    out["ملخص التحليل"] = analysis.get("summary")
-    out["_news"] = news
+    chg = num(base.get("chg"))
+    rel = num(base.get("rel"))
+    if (not news) and chg is not None and abs(chg) > 20 and (rel is None or rel >= cfg["MIN_REL_VOLUME"]):
+        extra = find_more_news(sym, info.get("longName") or info.get("shortName") or sym, cfg)
+        seen = {n["title"] for n in news}
+        news += [n for n in extra if n["title"] not in seen]
+    for n in news:
+        v, fi, pi = classify_news_item(n)
+        n["verdict"], n["fin"], n["prc"] = v, fi, pi
 
-    # (4) المستويات والنطاقات
+    dil, dil_hits = dilution_risk(news)
+    m["dilution"] = dil
+
+    score, items, got_w, total_w = score_metrics(m)
+    cat, cat_key = classify(score, cfg["LONG_SCORE"], cfg["SHORT_SCORE"])
+
+    # الأسعار والمستويات
     try:
-        daily = t.history(period="1y", interval="1d", auto_adjust=False)
+        daily = t.history(period="6mo", interval="1d", auto_adjust=False)
         weekly = t.history(period="3y", interval="1wk", auto_adjust=False)
     except Exception:
         daily = weekly = pd.DataFrame()
+    year = pd.DataFrame()
+    try:
+        year = t.history(period="1y", interval="1d", auto_adjust=False)
+    except Exception:
+        pass
     if price is None and not daily.empty:
         price = float(daily["Close"].iloc[-1])
-    n = cfg["LEVELS_PER_SIDE"]
+
+    levels = {"dS": [], "dR": [], "wS": [], "wR": []}
     if price:
-        dS, dR = support_resistance(daily.tail(130), price, 3, 0.02, n)
-        wS, wR = support_resistance(weekly, price, 2, 0.035, n)
-        out["_levels"] = {"dS": dS, "dR": dR, "wS": wS, "wR": wR}
-        out["دعوم يومي"], out["مقاومات يومي"] = fmt_levels(dS), fmt_levels(dR)
-        out["دعوم أسبوعي"], out["مقاومات أسبوعي"] = fmt_levels(wS), fmt_levels(wR)
+        levels["dS"], levels["dR"] = support_resistance(daily, price, 3, 0.02, cfg["LEVELS_PER_SIDE"])
+        levels["wS"], levels["wR"] = support_resistance(weekly, price, 2, 0.035, cfg["LEVELS_PER_SIDE"])
+
+    h52 = l52 = pos = None
+    src = year if not year.empty else daily
+    if not src.empty:
+        h52, l52 = r2(float(src["High"].max())), r2(float(src["Low"].min()))
+        if price and h52 and l52 and h52 > l52:
+            pos = r2((price - l52) / (h52 - l52) * 100, 1)
+
+    day_h = num(base.get("hi"))
+    day_l = num(base.get("lo"))
+    if day_h is None and not daily.empty:
+        day_h, day_l = r2(daily["High"].iloc[-1]), r2(daily["Low"].iloc[-1])
     pm_h, pm_l = premarket_range(t)
-    out["أعلى ما قبل الافتتاح"], out["أقل ما قبل الافتتاح"] = pm_h, pm_l
-    if not daily.empty:
-        hi, lo = float(daily["High"].max()), float(daily["Low"].min())
-        out["أعلى سعر 52 أسبوع"], out["أقل سعر 52 أسبوع"] = r2(hi), r2(lo)
-        if price and hi > lo:
-            out["موقع السعر في نطاق السنة %"] = r2((price - lo) / (hi - lo) * 100, 1)
-            out["البعد عن قمة السنة %"] = r2((price / hi - 1) * 100, 1)
-            out["البعد عن قاع السنة %"] = r2((price / lo - 1) * 100, 1)
-        if out.get("أعلى اليوم") is None:
-            out["أعلى اليوم"] = r2(daily["High"].iloc[-1])
-            out["أقل اليوم"] = r2(daily["Low"].iloc[-1])
-    return out
 
+    now_et = dt.datetime.now(ET)
+    state, note = session_state(now_et)
+    as_of = None
+    rt = info.get("regularMarketTime")
+    if isinstance(rt, (int, float)):
+        try:
+            as_of = dt.datetime.fromtimestamp(rt, ET).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            as_of = None
 
-# ============================================================
-# ملف Excel
-# ============================================================
-MAIN_COLS = ["السهم", "الشركة", "القطاع", "السعر", "التغير %", "الاتجاه", "حجم اليوم", "الحجم النسبي",
-             "التصنيف", "الدرجة المالية /100", "بيوتروسكي /9", "ملاحظات مالية",
-             "يوجد خبر", "اتجاه الخبر", "أحدث خبر", "أثر الخبر على القوائم المالية", "أثر الخبر على السعر",
-             "دعوم يومي", "مقاومات يومي", "دعوم أسبوعي", "مقاومات أسبوعي",
-             "أعلى ما قبل الافتتاح", "أقل ما قبل الافتتاح", "أعلى اليوم", "أقل اليوم",
-             "أعلى سعر 52 أسبوع", "أقل سعر 52 أسبوع", "موقع السعر في نطاق السنة %",
-             "البعد عن قمة السنة %", "البعد عن قاع السنة %", "ملخص التحليل", "رابط الخبر"]
-
-
-def style_sheet(ws, df):
-    from openpyxl.styles import Alignment, Font, PatternFill
-    from openpyxl.utils import get_column_letter
-    ws.sheet_view.rightToLeft = True
-    ws.freeze_panes = "C2"
-    head_fill = PatternFill("solid", fgColor="1F3864")
-    for c in ws[1]:
-        c.font = Font(bold=True, color="FFFFFF")
-        c.fill = head_fill
-        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-    ws.row_dimensions[1].height = 34
-    green, red = PatternFill("solid", fgColor="E2F0D9"), PatternFill("solid", fgColor="FBE2E2")
-    amber = PatternFill("solid", fgColor="FFF2CC")
-    cols = list(df.columns)
-    for i, col in enumerate(cols, start=1):
-        letter = get_column_letter(i)
-        longest = max([len(str(col))] + [len(str(v)) for v in df[col].head(200).tolist()])
-        ws.column_dimensions[letter].width = min(max(10, longest + 2), 55)
-        for r in range(2, len(df) + 2):
-            cell = ws.cell(row=r, column=i)
-            cell.alignment = Alignment(vertical="top", wrap_text=longest > 55)
-            v = cell.value
-            if col in ("التغير %",) and isinstance(v, (int, float)):
-                cell.fill = green if v >= 0 else red
-            if col in ("الاتجاه", "اتجاه الخبر", "التصنيف") and isinstance(v, str):
-                if v in ("صاعد", "إيجابي", "استثمار طويل الأجل"):
-                    cell.fill = green
-                elif v in ("هابط", "سلبي", "مرشح للبيع على المكشوف"):
-                    cell.fill = red
-                elif v in ("مراقبة", "محايد"):
-                    cell.fill = amber
-            if col == "حجم اليوم" and isinstance(v, (int, float)):
-                cell.number_format = "#,##0"
-
-
-def write_excel(vol_df, full_df, path, cfg):
-    news_rows = []
-    for _, r in full_df.iterrows():
-        for n in (r.get("_news") if isinstance(r.get("_news"), list) else []):
-            news_rows.append({"السهم": r["السهم"], "التاريخ": n["when"].astimezone(ET).strftime("%Y-%m-%d %H:%M") if n["when"] else "",
-                              "المصدر": n["provider"], "العنوان": n["title"], "الرابط": n["url"]})
-    full = full_df[[c for c in MAIN_COLS if c in full_df.columns]]
-    sheets = {
-        "الصاعدة": vol_df[vol_df["الاتجاه"] == "صاعد"],
-        "الهابطة": vol_df[vol_df["الاتجاه"] == "هابط"],
-        "التحليل الكامل": full,
-        "استثمار طويل الأجل": full[full["التصنيف"] == "استثمار طويل الأجل"],
-        "بيع على المكشوف": full[full["التصنيف"] == "مرشح للبيع على المكشوف"],
-        "مراقبة": full[full["التصنيف"].isin(["مراقبة", "غير مصنّف (بيانات ناقصة)"])],
-        "الأخبار": pd.DataFrame(news_rows, columns=["السهم", "التاريخ", "المصدر", "العنوان", "الرابط"]),
+    return {
+        "t": sym.upper(),
+        "name": info.get("longName") or info.get("shortName") or base.get("name") or sym,
+        "sector": info.get("sector"),
+        "exchange": info.get("exchange"),
+        "price": r2(price), "chg": r2(chg), "vol": base.get("vol"), "avg": base.get("avg"), "rel": r2(rel),
+        "mcap": base.get("mcap"),
+        "pmH": pm_h, "pmL": pm_l, "dayH": r2(day_h), "dayL": r2(day_l),
+        "h52": h52, "l52": l52, "pos": pos,
+        "score": score, "cat": cat, "catKey": cat_key,
+        "items": [[n, s, w] for n, s, w in items],
+        "weightAvail": r2(got_w, 1), "weightTotal": r2(total_w, 1),
+        "m": m,
+        "news": [{"title": n["title"], "url": n["url"], "provider": n["provider"],
+                  "when": n["when"].astimezone(ET).strftime("%Y-%m-%d %H:%M") if n["when"] else "",
+                  "verdict": n["verdict"], "fin": n["fin"], "prc": n["prc"]} for n in news],
+        "dilutionHits": dil_hits,
+        "levels": levels,
+        "asOf": as_of, "session": state, "sessionNote": note,
+        "sources": [{"label": "Yahoo Finance", "url": f"https://finance.yahoo.com/quote/{sym.upper()}"}],
     }
-    summary = pd.DataFrame([
-        ("وقت التشغيل (نيويورك)", dt.datetime.now(ET).strftime("%Y-%m-%d %H:%M")),
-        ("نطاق السعر", f"{cfg['MIN_PRICE']}$ - {cfg['MAX_PRICE']}$"),
-        ("أقل حجم تداول اليوم", f"{cfg['MIN_DAY_VOLUME']:,}"),
-        ("عدد الأسهم ذات الحجم العالي", len(vol_df)),
-        ("منها صاعدة", len(sheets["الصاعدة"])),
-        ("منها هابطة", len(sheets["الهابطة"])),
-        ("عدد الأسهم المحللة بالكامل", len(full)),
-        ("استثمار طويل الأجل", len(sheets["استثمار طويل الأجل"])),
-        ("مرشح للبيع على المكشوف", len(sheets["بيع على المكشوف"])),
-        ("مراقبة / بيانات ناقصة", len(sheets["مراقبة"])),
-        ("تحليل الأخبار", "ذكاء اصطناعي" if ai_client() else "آلي بالكلمات المفتاحية"),
-        ("تنبيه", "أداة فحص فقط وليست توصية. تأكد من إمكانية الاقتراض وتكلفته قبل أي بيع على المكشوف."),
-    ], columns=["البند", "القيمة"])
-
-    with pd.ExcelWriter(path, engine="openpyxl") as xw:
-        summary.to_excel(xw, sheet_name="ملخص", index=False)
-        style_sheet(xw.sheets["ملخص"], summary)
-        for name, df in sheets.items():
-            df.to_excel(xw, sheet_name=name, index=False)
-            style_sheet(xw.sheets[name], df)
 
 
-# ============================================================
-# ملفات JSON لصفحة التطبيق (GitHub Pages)
-# ============================================================
-CAT_KEY = {"استثمار طويل الأجل": "long", "مراقبة": "watch", "مرشح للبيع على المكشوف": "short"}
-SENT_KEY = {"إيجابي": "positive", "سلبي": "negative", "محايد": "neutral"}
+def write_excel(rows, path):
+    """ملف Excel للتحليل الكامل (اختياري)."""
+    try:
+        flat = []
+        for r in rows:
+            m = r.get("m") or {}
+            flat.append({
+                "السهم": r["t"], "الشركة": r["name"], "القطاع": r.get("sector"), "السعر": r.get("price"),
+                "التغير %": r.get("chg"), "الحجم النسبي": r.get("rel"), "الدرجة": r.get("score"),
+                "التصنيف": r.get("cat"), "هامش الربح": m.get("pm"), "نمو الإيرادات": m.get("rg"),
+                "نمو الأرباح": m.get("eg"), "الدين/حقوق الملكية": m.get("de"), "نسبة التداول": m.get("cr"),
+                "التدفق النقدي الحر": m.get("fcf"), "التدفق التشغيلي": m.get("ocf"), "النقدية": m.get("cash"),
+                "نمو الأرباح المتوقع": m.get("egFwd"), "رأي المحللين": m.get("rec"),
+                "أعلى 52 أسبوع": r.get("h52"), "أقل 52 أسبوع": r.get("l52"), "موقع السعر %": r.get("pos"),
+                "أعلى ما قبل الافتتاح": r.get("pmH"), "أقل ما قبل الافتتاح": r.get("pmL"),
+                "عدد الأخبار": len(r.get("news") or []),
+                "أحدث خبر": (r.get("news") or [{}])[0].get("title", "") if r.get("news") else "",
+            })
+        pd.DataFrame(flat).to_excel(path, index=False, sheet_name="التحليل الكامل")
+    except Exception as e:
+        log(f"تعذر كتابة ملف Excel ({e})")
+
+
+def refresh_one_index(site):
+    """يحافظ على ملفات الأسهم المحللة يدوياً بين التشغيلات (data/one/index.txt)."""
+    d = os.path.join(site, "data", "one")
+    os.makedirs(d, exist_ok=True)
+    files = [f for f in os.listdir(d) if f.endswith(".json")]
+    files.sort(key=lambda f: os.path.getmtime(os.path.join(d, f)), reverse=True)
+    keep = files[:40]
+    for f in files[40:]:
+        try:
+            os.remove(os.path.join(d, f))
+        except OSError:
+            pass
+    with open(os.path.join(d, "index.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(keep) + ("\n" if keep else ""))
 
 
 def clean(v):
-    """يجعل القيم صالحة لـ JSON."""
     if isinstance(v, dict):
         return {k: clean(x) for k, x in v.items()}
     if isinstance(v, (list, tuple)):
         return [clean(x) for x in v]
     if isinstance(v, (np.integer,)):
         return int(v)
-    if isinstance(v, (float, np.floating)):
+    if isinstance(v, (np.floating, float)):
         return None if (math.isnan(v) or math.isinf(v)) else round(float(v), 4)
     if isinstance(v, (dt.datetime, pd.Timestamp)):
         return v.isoformat()
+    if isinstance(v, (np.bool_, bool)):
+        return bool(v)
     return v
-
-
-def stamp():
-    now = dt.datetime.now(ET)
-    return {"updated": now.isoformat(), "updated_et": now.strftime("%Y-%m-%d %H:%M")}
-
-
-def quick_rows(vol_df):
-    return [{"t": r["السهم"], "name": r["الشركة"], "price": r["السعر"], "chg": r["التغير %"], "vol": r["حجم اليوم"],
-             "avg": r["متوسط الحجم 3 شهور"], "rel": r["الحجم النسبي"], "hi": r["أعلى اليوم"], "lo": r["أقل اليوم"],
-             "mcap": r["القيمة السوقية"]} for r in vol_df.to_dict("records")]
-
-
-def full_rows(full_df):
-    rows = []
-    for r in full_df.to_dict("records"):
-        news = [{"title": n["title"], "url": n["url"], "provider": n["provider"],
-                 "when": n["when"].astimezone(ET).strftime("%Y-%m-%d %H:%M") if n["when"] else ""} for n in (r.get("_news") if isinstance(r.get("_news"), list) else [])]
-        rows.append({
-            "t": r["السهم"], "name": r["الشركة"], "sector": r.get("القطاع"), "price": r.get("السعر"), "chg": r.get("التغير %"),
-            "vol": r.get("حجم اليوم"), "rel": r.get("الحجم النسبي"),
-            "score": r.get("الدرجة المالية /100"), "fscore": r.get("بيوتروسكي /9"),
-            "cat": CAT_KEY.get(r.get("التصنيف"), "na"), "notes": r.get("ملاحظات مالية"),
-            "m": r.get("_metrics") if isinstance(r.get("_metrics"), dict) else {},
-            "news": news, "verdict": SENT_KEY.get(r.get("اتجاه الخبر"), "none"),
-            "impactFin": r.get("أثر الخبر على القوائم المالية"), "impactPrice": r.get("أثر الخبر على السعر"),
-            "summary": r.get("ملخص التحليل"), "levels": r.get("_levels") if isinstance(r.get("_levels"), dict) else {},
-            "pmH": r.get("أعلى ما قبل الافتتاح"), "pmL": r.get("أقل ما قبل الافتتاح"),
-            "dayH": r.get("أعلى اليوم"), "dayL": r.get("أقل اليوم"),
-            "h52": r.get("أعلى سعر 52 أسبوع"), "l52": r.get("أقل سعر 52 أسبوع"),
-        })
-    return rows
 
 
 def write_json(path, payload):
@@ -751,51 +586,69 @@ def write_json(path, payload):
         json.dump(clean(payload), f, ensure_ascii=False)
 
 
+def stamp():
+    now = dt.datetime.now(ET)
+    state, note = session_state(now)
+    return {"updated": now.isoformat(), "updated_et": now.strftime("%Y-%m-%d %H:%M"),
+            "session": state, "sessionNote": note}
+
+
 # ============================================================
-# التشغيل
+# 6) التشغيل
 # ============================================================
 def main():
     ap = argparse.ArgumentParser(description="سكرينر الأسهم الأمريكية")
     ap.add_argument("--min-price", type=float, default=CONFIG["MIN_PRICE"])
     ap.add_argument("--max-price", type=float, default=CONFIG["MAX_PRICE"])
-    ap.add_argument("--min-volume", type=int, default=CONFIG["MIN_DAY_VOLUME"])
-    ap.add_argument("--top", type=int, default=CONFIG["TOP_N_DEEP"], help="عدد الأسهم للتحليل الكامل")
-    ap.add_argument("--tickers-file", help="ملف فيه رموز الأسهم (سهم في كل سطر) بدلاً من البحث التلقائي")
-    ap.add_argument("--out", default=None, help="اسم ملف Excel الناتج")
-    ap.add_argument("--mode", choices=["full", "quick"], default="full",
-                    help="quick = الأسهم ذات الحجم العالي فقط (سريع)، full = التحليل الكامل")
-    ap.add_argument("--site", default=None, help="مجلد صفحة التطبيق: يكتب فيه ملفات JSON و Excel")
+    ap.add_argument("--top", type=int, default=CONFIG["TOP_N"])
+    ap.add_argument("--deep", type=int, default=CONFIG["DEEP_N"])
+    ap.add_argument("--min-rel", type=float, default=CONFIG["MIN_REL_VOLUME"])
+    ap.add_argument("--long", type=float, default=CONFIG["LONG_SCORE"])
+    ap.add_argument("--short", type=float, default=CONFIG["SHORT_SCORE"])
+    ap.add_argument("--ticker", default=None, help="تحليل سهم واحد فقط")
+    ap.add_argument("--mode", choices=["full", "quick"], default="full")
+    ap.add_argument("--site", default=None)
     args = ap.parse_args()
 
     cfg = dict(CONFIG)
-    cfg.update(MIN_PRICE=args.min_price, MAX_PRICE=args.max_price, MIN_DAY_VOLUME=args.min_volume, TOP_N_DEEP=args.top)
-    out_path = args.out or (os.path.join(args.site, "screener.xlsx") if args.site
-                            else f"screener_{dt.datetime.now(ET).strftime('%Y-%m-%d_%H%M')}.xlsx")
-    cfg_pub = {"min": cfg["MIN_PRICE"], "max": cfg["MAX_PRICE"], "longT": cfg["LONG_SCORE"], "shortT": cfg["SHORT_SCORE"]}
+    cfg.update(MIN_PRICE=args.min_price, MAX_PRICE=args.max_price, TOP_N=args.top, DEEP_N=args.deep,
+               MIN_REL_VOLUME=args.min_rel, LONG_SCORE=args.long, SHORT_SCORE=args.short)
 
-    log(f"الخطوة 1: البحث عن الأسهم ذات الحجم العالي بسعر {cfg['MIN_PRICE']}$ - {cfg['MAX_PRICE']}$ ...")
-    quotes = fetch_universe_from_file(args.tickers_file) if args.tickers_file else fetch_universe_yahoo(cfg)
-    vol_df = build_volume_table(quotes, cfg)
-    if vol_df.empty:
-        log("لم أجد أسهماً تطابق الشروط. جرّب تقليل --min-volume أو تشغيله أثناء ساعات التداول.")
+    # سهم واحد
+    if args.ticker:
+        sym = args.ticker.strip().upper()
+        log(f"تحليل سهم واحد: {sym}")
+        row = analyze(sym, cfg)
+        if args.site:
+            write_json(os.path.join(args.site, "data", "one", f"{sym}.json"), {**stamp(), "row": row})
+            refresh_one_index(args.site)
+        print(json.dumps(clean(row), ensure_ascii=False)[:1500])
         return
-    log(f"وجدت {len(vol_df)} سهم: {(vol_df['الاتجاه']=='صاعد').sum()} صاعد و {(vol_df['الاتجاه']=='هابط').sum()} هابط")
+
+    log(f"الفحص: سعر {cfg['MIN_PRICE']}$-{cfg['MAX_PRICE']}$ ، حجم نسبي ≥ {cfg['MIN_REL_VOLUME']} ، عدد {cfg['TOP_N']}")
+    quotes = fetch_universe(cfg)
+    df = build_table(quotes, cfg)
+    if df.empty:
+        log("لا أسهم مطابقة للشروط الآن.")
+        if args.site:
+            write_json(os.path.join(args.site, "data", "quick.json"), {**stamp(), "rows": []})
+        return
+
+    rows = df.to_dict("records")
+    deep_rows = rows[:int(cfg["DEEP_N"])]
+    log(f"النتيجة: {len(rows)} سهم — {', '.join(r['t'] for r in rows)}")
     if args.site:
-        write_json(os.path.join(args.site, "data", "quick.json"), {**stamp(), "cfg": cfg_pub, "rows": quick_rows(vol_df)})
+        write_json(os.path.join(args.site, "data", "quick.json"),
+                   {**stamp(), "rows": [{"t": r["t"], "name": r["name"], "price": r["price"], "chg": r["chg"],
+                                          "vol": r["vol"], "avg": r["avg"], "rel": r["rel"],
+                                          "hi": r["hi"], "lo": r["lo"], "mcap": r["mcap"]} for r in rows]})
     if args.mode == "quick":
-        log("الوضع السريع: تم تحديث قائمة الأسهم ذات الحجم العالي.")
         return
 
-    # الأولوية للأسهم التي حجمها أعلى من المعتاد
-    deep = vol_df[vol_df["الحجم النسبي"].fillna(0) >= cfg["MIN_REL_VOLUME"]]
-    if len(deep) < cfg["TOP_N_DEEP"]:
-        deep = pd.concat([deep, vol_df.drop(deep.index)])
-    deep = deep.head(cfg["TOP_N_DEEP"])
-
-    log(f"الخطوات 2-4: تحليل {len(deep)} سهم (القوائم المالية، الأخبار، الدعوم والمقاومات) ...")
+    log("تحليل كل سهم: الأسعار، القوائم المالية، الأخبار، الدعوم والمقاومات ...")
     results = []
     with ThreadPoolExecutor(max_workers=cfg["WORKERS"]) as ex:
-        futs = {ex.submit(analyze, row.to_dict(), cfg): row["السهم"] for _, row in deep.iterrows()}
+        futs = {ex.submit(analyze, r["t"], cfg, r): r["t"] for r in deep_rows}
         for i, f in enumerate(as_completed(futs), 1):
             sym = futs[f]
             try:
@@ -804,26 +657,22 @@ def main():
             except Exception as e:
                 log(f"  ({i}/{len(futs)}) {sym} ✗ {e}")
     if not results:
-        log("فشل تحليل كل الأسهم — تحقق من اتصال الإنترنت.")
+        log("فشل تحليل كل الأسهم.")
         return
-    full = pd.DataFrame(results).sort_values("الحجم النسبي", ascending=False, na_position="last")
-
-    write_excel(vol_df, full, out_path, cfg)
+    order = {r["t"]: i for i, r in enumerate(deep_rows)}
+    results.sort(key=lambda x: order.get(x["t"], 999))
     if args.site:
-        write_json(os.path.join(args.site, "data", "full.json"), {**stamp(), "cfg": cfg_pub, "rows": full_rows(full)})
-
-    print("\n" + "=" * 60)
-    for cat in ("استثمار طويل الأجل", "مراقبة", "مرشح للبيع على المكشوف"):
-        sub = full[full["التصنيف"] == cat]
-        print(f"\n■ {cat} ({len(sub)})")
-        for _, r in sub.head(10).iterrows():
-            news = f" | خبر {r['اتجاه الخبر']}" if r["يوجد خبر"] == "نعم" else ""
-            chg = num(r["التغير %"])
-            chg_txt = f"{chg:+.1f}%" if chg is not None else "—"
-            print(f"  {r['السهم']:<6} {r['السعر']}$  {chg_txt}  حجم نسبي {r['الحجم النسبي']}  "
-                  f"درجة {r['الدرجة المالية /100']}{news}")
-    print("\n" + "=" * 60)
-    log(f"تم حفظ النتائج في: {os.path.abspath(out_path)}")
+        write_json(os.path.join(args.site, "data", "full.json"),
+                   {**stamp(), "cfg": {"min": cfg["MIN_PRICE"], "max": cfg["MAX_PRICE"],
+                                        "longT": cfg["LONG_SCORE"], "shortT": cfg["SHORT_SCORE"]},
+                    "rows": results})
+        write_excel(results, os.path.join(args.site, "screener.xlsx"))
+    if args.site:
+        refresh_one_index(args.site)
+    print("\n" + "=" * 50)
+    for r in results:
+        print(f"  {r['t']:<6} {r['price']}$  {r['chg']}%  ×{r['rel']}  {r['score']}  {r['cat']}")
+    log("تم.")
 
 
 if __name__ == "__main__":

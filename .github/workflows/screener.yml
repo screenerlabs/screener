@@ -12,6 +12,11 @@ on:
         default: full
         type: choice
         options: [full, quick]
+      ticker:
+        description: "رمز سهم لتحليله لوحده (اختياري) — مثال AAPL"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -37,10 +42,13 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "ticker=${{ inputs.ticker }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "7,37 12-21 * * 1-5" ]; then
             echo "mode=full" >> "$GITHUB_OUTPUT"
+            echo "ticker=" >> "$GITHUB_OUTPUT"
           else
             echo "mode=quick" >> "$GITHUB_OUTPUT"
+            echo "ticker=" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-python@v5
@@ -50,19 +58,28 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Keep last full analysis
+      - name: Keep last results
         run: |
-          mkdir -p site/data
+          mkdir -p site/data/one
           OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
           REPO="${GITHUB_REPOSITORY#*/}"
           if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
           curl -fsSL "$BASE/data/full.json" -o site/data/full.json || rm -f site/data/full.json
+          curl -fsSL "$BASE/data/quick.json" -o site/data/quick.json || rm -f site/data/quick.json
           curl -fsSL "$BASE/screener.xlsx" -o site/screener.xlsx || rm -f site/screener.xlsx
+          for f in $(curl -fsSL "$BASE/data/one/index.txt" 2>/dev/null || true); do
+            curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || true
+          done
 
       - name: Run screener
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # اختياري لتحليل الأخبار بالذكاء الاصطناعي
-        run: python us_screener.py --mode ${{ steps.m.outputs.mode }} --site site
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "${{ steps.m.outputs.ticker }}" ]; then
+            python us_screener.py --ticker "${{ steps.m.outputs.ticker }}" --site site
+          else
+            python us_screener.py --mode ${{ steps.m.outputs.mode }} --site site
+          fi
 
       - name: Add app files
         run: |

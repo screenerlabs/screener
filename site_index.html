@@ -15,211 +15,396 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111,#f4ece8);--mute:light-dark(#5d5753,#b3a7a1);--line:light-dark(#e6e1de,#2f2522);--card:light-dark(#fff,#1a1310);--acc:#ff4a1c;--up:light-dark(#0a7d44,#37c27a);--down:light-dark(#d8330f,#ff6b47);--warn:light-dark(#9a6b00,#f0b73c);--soft:light-dark(#f6f3f1,#211915)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4ece8);--mute:light-dark(#5d5753,#b3a7a1);--line:light-dark(#e6e1de,#2f2522);--card:light-dark(#fff,#1a1310);--acc:#ff4a1c;--up:light-dark(#0a7d44,#37c27a);--down:light-dark(#d8330f,#ff6b47);--warn:light-dark(#9a6b00,#f0b73c);--soft:light-dark(#f6f3f1,#211915)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 .num{direction:ltr;unicode-bidi:isolate}
 .num,.tk{font-family:"Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
-a{color:inherit}button{font:inherit}
+a{color:inherit}button,input,select{font:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.hero{background:var(--acc);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 18px}
+.hero{background:var(--acc);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 16px}
 .hero .wrap{display:flex;align-items:center;gap:12px}
-.hero h1{margin:0;font:800 30px/1.05 "Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;flex:1}
-.hero button{height:44px;border-radius:12px;border:0;background:#111;color:#fff;padding:0 16px;font-weight:700;cursor:pointer}
-.upd{background:#111;color:#e9e1dd;font-size:13.5px;padding:10px 0}
+.hero h1{margin:0;font:800 26px/1.05 "Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;flex:1}
+.hero button{height:42px;border-radius:12px;border:0;background:#111;color:#fff;padding:0 16px;font-weight:700;cursor:pointer}
+.upd{background:#111;color:#e9e1dd;font-size:13px;padding:9px 0}
 .upd b{color:#fff}.upd .old{color:#ffb39f}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
-.tab{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:12px 0 6px;padding:12px}
+.panel h2{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.frow.one{grid-template-columns:1fr}
+label.f{display:block;font-size:12.5px;color:var(--mute)}
+label.f input,label.f select{width:100%;height:40px;margin-top:3px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 10px}
+.btn{height:42px;border-radius:11px;border:0;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;padding:0 16px}
+.btn.alt{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.55;cursor:default}
+.err{background:color-mix(in srgb,var(--down) 14%,transparent);color:var(--down);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:8px}
+.prog{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px;display:none}
+.prog.on{display:block}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 13px;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tab .num{opacity:.7}
-.tab:focus-visible,summary:focus-visible,.hero button:focus-visible{outline:3px solid #ffd2c4;outline-offset:2px}
-.empty{padding:40px 8px;text-align:center;color:var(--mute)}
-.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.tab:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #ffd2c4;outline-offset:2px}
+.empty{padding:34px 8px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
 
 .card{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0;overflow:hidden}
-.card summary{list-style:none;cursor:pointer;padding:14px 14px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.card summary{list-style:none;cursor:pointer;padding:13px 13px 11px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
 .card summary::-webkit-details-marker{display:none}
-.tk{font-size:28px;font-weight:800;line-height:1}
-.nm{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.px{text-align:end}.px .num{font-size:24px;font-weight:800;line-height:1;display:block}
-.chg{font-weight:700;font-size:15px}
+.tk{font-size:26px;font-weight:800;line-height:1}
+.nm{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px{text-align:end}.px .num{font-size:23px;font-weight:800;line-height:1;display:block}
+.chg{font-weight:700;font-size:14.5px}
 .up{color:var(--up)}.down{color:var(--down)}
 .chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.chip{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--soft);white-space:nowrap}
+.chip{font-size:12px;border-radius:999px;padding:3px 9px;background:var(--soft);white-space:nowrap}
 .chip.long{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up);font-weight:700}
 .chip.short{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down);font-weight:700}
 .chip.watch{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-weight:700}
 .chip.news{background:var(--ink);color:var(--bg)}
 .chip.wait{background:transparent;border:1px dashed var(--line);color:var(--mute)}
-.body{padding:0 14px 16px;border-top:1px solid var(--line)}
-.body h3{font-size:14px;margin:16px 0 8px;color:var(--mute);font-weight:700}
-.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kv div{background:var(--soft);border-radius:10px;padding:8px 10px}
-.kv small{display:block;font-size:12px;color:var(--mute)}
-.kv .num{font-size:18px;font-weight:700}
-.range{position:relative;height:10px;border-radius:9px;background:linear-gradient(270deg,var(--down),var(--warn),var(--up));margin:26px 4px 6px}
+.acts{grid-column:1/-1;display:flex;gap:8px;margin-top:9px}
+.acts button{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
+.body{padding:0 13px 15px;border-top:1px solid var(--line)}
+.body h3{font-size:13.5px;margin:15px 0 7px;color:var(--mute);font-weight:700}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.kv div{background:var(--soft);border-radius:10px;padding:7px 9px}
+.kv small{display:block;font-size:11.5px;color:var(--mute)}
+.kv .num{font-size:17px;font-weight:700}
+.range{position:relative;height:10px;border-radius:9px;background:linear-gradient(270deg,var(--down),var(--warn),var(--up));margin:24px 4px 6px}
 .range i{position:absolute;top:-7px;width:4px;height:24px;background:var(--ink);border-radius:2px;transform:translateX(50%)}
-.range b{position:absolute;top:-26px;transform:translateX(50%);font-size:12px;white-space:nowrap}
-.rl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
-.lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.lv div{border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
-.lv small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.range b{position:absolute;top:-24px;transform:translateX(50%);font-size:11.5px;white-space:nowrap}
+.rl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
+.lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.lv div{border-radius:10px;padding:7px 9px;border:1px solid var(--line)}
+.lv small{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
 .lv .r{color:var(--down)}.lv .s{color:var(--up)}
-.lv span{display:inline-block;margin-inline-end:10px;font-size:16px;font-weight:700}
-.lv sub{font-size:11px;color:var(--mute);font-weight:400}
+.lv span{display:inline-block;margin-inline-end:9px;font-size:15px;font-weight:700}
+.lv sub{font-size:10.5px;color:var(--mute);font-weight:400}
 .score{display:flex;align-items:center;gap:10px}
-.score .num{font-size:34px;font-weight:800}
+.score .num{font-size:32px;font-weight:800}
 .meter{flex:1;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
 .meter i{display:block;height:100%}
-.facts{margin:8px 0 0;padding:0;list-style:none;font-size:14px}
-.facts li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.facts{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}
+.facts li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .facts li span:last-child{font-weight:700}
-.note{font-size:14px;margin:8px 0 0}
+.facts li.miss{color:var(--mute)}
+.note{font-size:13.5px;margin:7px 0 0}
 .news{margin:0;padding:0;list-style:none}
-.news li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.news small{color:var(--mute)}
-.impact{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
-.impact b{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
-footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 34px;font-size:13px;color:var(--mute)}
+.news li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.news small{color:var(--mute);display:block;margin-top:2px}
+.news .v{font-size:11.5px;border-radius:999px;padding:1px 7px;margin-inline-start:4px}
+.v.positive{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.v.negative{background:color-mix(in srgb,var(--down) 18%,transparent);color:var(--down)}
+.v.neutral{background:var(--soft);color:var(--mute)}
+.impact{background:var(--soft);border-radius:10px;padding:9px 11px;font-size:13px;margin-top:7px}
+.impact b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.src{font-size:12px;color:var(--mute);margin-top:8px}
+.src a{font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0 34px;font-size:12.5px;color:var(--mute)}
 footer a{font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap"><h1>سكرينر الأسهم الأمريكية</h1><button id="refresh">تحديث</button></div></header>
 <div class="upd"><div class="wrap" id="upd">جاري تحميل النتائج…</div></div>
+
 <main class="wrap">
+  <section class="panel" id="panel">
+    <h2>لوحة الفلاتر</h2>
+    <div class="frow">
+      <label class="f">أقل سعر $<input id="minP" type="number" inputmode="decimal" step="0.01" value="1"></label>
+      <label class="f">أعلى سعر $<input id="maxP" type="number" inputmode="decimal" step="0.01" value="20"></label>
+    </div>
+    <div class="frow">
+      <label class="f">عدد الأسهم
+        <select id="cnt"><option value="5">5</option><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select>
+      </label>
+      <label class="f">أقل حجم نسبي
+        <select id="relSel"><option value="1">1×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
+      </label>
+    </div>
+    <div class="frow">
+      <label class="f">طويل الأجل من درجة<input id="longT" type="number" inputmode="numeric" step="1" value="65"></label>
+      <label class="f">بيع على المكشوف حتى درجة<input id="shortT" type="number" inputmode="numeric" step="1" value="35"></label>
+    </div>
+    <div class="frow one"><button class="btn" id="scan">ابدأ الفحص</button></div>
+    <div class="frow one">
+      <label class="f">حلّل سهم<input id="oneT" type="text" placeholder="AAPL" autocapitalize="characters" autocomplete="off"></label>
+    </div>
+    <div class="frow one"><button class="btn alt" id="oneGo">حلّل</button></div>
+    <div class="err" id="err" hidden></div>
+    <div class="prog" id="prog"><i id="progBar"></i></div>
+    <div class="hint" id="hint">الفحص يقرأ آخر نتائج منشورة ويطبق الفلاتر والتصنيف فوراً. تغيير درجتي التصنيف يعيد التصنيف بدون فحص جديد.</div>
+  </section>
+
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="list"></div>
 </main>
+
 <footer><div class="wrap">
   <a href="screener.xlsx" id="xl">تحميل آخر تحليل كامل (Excel)</a><br><br>
-  الفحص السريع (الأسهم ذات الحجم العالي والأسعار) يتحدث كل 5 دقائق تقريباً، والتحليل الكامل (القوائم المالية والأخبار والدعوم والمقاومات) كل 30 دقيقة، في أيام التداول من 2 الظهر لحد 12 بالليل بتوقيت القاهرة. البيانات من Yahoo Finance وقد تتأخر حوالي 15 دقيقة.<br><br>
-  أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
+  البيانات من Yahoo Finance وقد تتأخر حوالي 15 دقيقة. الجدولة كل 5 دقائق للفحص السريع وكل 30 دقيقة للتحليل الكامل، وقد يتأخر تنفيذها على GitHub.<br><br>
+  <b>أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.</b>
 </div></footer>
-
 <script>
 {
 const $ = id => document.getElementById(id);
-let Q = null, F = null, tab = "all";
-try { tab = localStorage.getItem("scr.tab") || "all"; } catch (e) {}
+let Q = null, F = null, ONE = {}, tab = "all", deleted = new Set(), oneCard = null;
+const CAT = { long: "استثمار طويل الأجل", watch: "مراقبة", short: "بيع على المكشوف", na: "بيانات ناقصة" };
+const VER = { positive: "إيجابي", negative: "سلبي", neutral: "محايد" };
+const TABS = [["all","الكل"],["up","صاعدة"],["down","هابطة"],["long","طويل الأجل"],["watch","مراقبة"],["short","بيع على المكشوف"]];
+const LS = { get(k, d) { try { const v = localStorage.getItem("scr." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem("scr." + k, JSON.stringify(v)); } catch (e) {} } };
+
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const n = v => typeof v === "number" && isFinite(v) ? v : null;
 const f2 = v => n(v) == null ? "—" : v.toFixed(2);
-const big = v => { v = n(v); if (v == null) return "—"; const a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toFixed(2) + "B" : a >= 1e6 ? (v / 1e6).toFixed(1) + "M" : a >= 1e3 ? (v / 1e3).toFixed(0) + "K" : v.toFixed(0); };
+const big = v => { v = n(v); if (v == null) return "—"; const a = Math.abs(v); return a >= 1e9 ? (v/1e9).toFixed(2)+"B" : a >= 1e6 ? (v/1e6).toFixed(1)+"M" : a >= 1e3 ? (v/1e3).toFixed(0)+"K" : v.toFixed(0); };
 const pct = v => n(v) == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
 const fr = v => n(v) == null ? "—" : (v * 100).toFixed(1) + "%";
 const safeUrl = u => typeof u === "string" && /^https:\/\//i.test(u) ? u : null;
-const CAT = { long: "استثمار طويل الأجل", watch: "مراقبة", short: "بيع على المكشوف", na: "بيانات ناقصة" };
-const VER = { positive: "إيجابي", negative: "سلبي", neutral: "محايد" };
+const ago = iso => { if (!iso) return ""; const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  return m < 1 ? "الآن" : m < 60 ? `منذ ${m} دقيقة` : m < 1440 ? `منذ ${Math.round(m/60)} ساعة` : `منذ ${Math.round(m/1440)} يوم`; };
 
-function ago(iso) {
-  if (!iso) return "";
-  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  return m < 1 ? "الآن" : m < 60 ? `منذ ${m} دقيقة` : m < 1440 ? `منذ ${Math.round(m / 60)} ساعة` : `منذ ${Math.round(m / 1440)} يوم`;
+function filters() {
+  return { minP: +$("minP").value, maxP: +$("maxP").value, cnt: +$("cnt").value,
+           minRel: +$("relSel").value, longT: +$("longT").value, shortT: +$("shortT").value };
+}
+function saveFilters() { const f = filters(); LS.set("f", f); }
+function loadFilters() {
+  const f = LS.get("f", null); if (!f) return;
+  if (isFinite(f.minP)) $("minP").value = f.minP;
+  if (isFinite(f.maxP)) $("maxP").value = f.maxP;
+  if (f.cnt) $("cnt").value = String(f.cnt);
+  if (f.minRel) $("relSel").value = String(f.minRel);
+  if (isFinite(f.longT)) $("longT").value = f.longT;
+  if (isFinite(f.shortT)) $("shortT").value = f.shortT;
+}
+
+function catOf(row) {
+  const f = filters();
+  if (row.score == null) return "na";
+  if (row.score >= f.longT) return "long";
+  if (row.score <= f.shortT) return "short";
+  return "watch";
 }
 
 async function getJSON(p) {
-  try { const r = await fetch(p + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+  try { const r = await fetch(p + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; }
+  catch (e) { return null; }
 }
 
-async function load() {
+function progress(on, pctv) {
+  $("prog").classList.toggle("on", on);
+  $("progBar").style.width = (pctv || 0) + "%";
+}
+
+async function load(showProgress) {
   $("refresh").disabled = true;
+  if (showProgress) { progress(true, 10); setTimeout(() => progress(true, 55), 300); }
   const [q, f] = await Promise.all([getJSON("data/quick.json"), getJSON("data/full.json")]);
-  if (q) Q = q; if (f) F = f;
+  if (q) Q = q;
+  if (f) { F = f; F.rows.forEach(r => { ONE[r.t] = r; }); }
+  if (showProgress) progress(true, 100);
   $("refresh").disabled = false;
   render();
+  if (showProgress) setTimeout(() => progress(false, 0), 500);
 }
 
-function rows() {
-  const full = new Map((F?.rows || []).map(r => [r.t, r]));
-  const out = [], seen = new Set();
-  for (const q of Q?.rows || []) { const f = full.get(q.t); out.push({ ...(f || {}), ...q, full: f || null }); seen.add(q.t); }
-  for (const f of F?.rows || []) if (!seen.has(f.t)) out.push({ ...f, full: f, stale: true });
-  return out;
+function selected() {
+  const f = filters();
+  if (!Q || !Q.rows) return [];
+  return Q.rows
+    .filter(r => n(r.price) != null && r.price >= f.minP && r.price <= f.maxP)
+    .filter(r => n(r.rel) == null || r.rel >= f.minRel)
+    .filter(r => !deleted.has(r.t))
+    .sort((a, b) => (n(b.rel) ?? 0) - (n(a.rel) ?? 0))
+    .slice(0, f.cnt)
+    .map(r => { const full = ONE[r.t] || null; return Object.assign({}, full || {}, r, { full, catKey: full ? catOf(full) : "na" }); });
 }
 
-const TABS = [["all", "الكل"], ["up", "صاعدة"], ["down", "هابطة"], ["long", "طويل الأجل"], ["watch", "مراقبة"], ["short", "بيع على المكشوف"]];
-const inTab = (s, k) => k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : s.full?.cat === k;
+function inTab(s, k) {
+  if (k === "all") return true;
+  if (k === "up") return (s.chg ?? 0) >= 0;
+  if (k === "down") return (s.chg ?? 0) < 0;
+  return s.full ? s.catKey === k : false;
+}
 
 function render() {
-  const all = rows();
+  const all = selected();
   const qa = Q ? `فحص سريع: <b>${esc(ago(Q.updated))}</b>` : "فحص سريع: لم يتم بعد";
   const fa = F ? `تحليل كامل: <b>${esc(ago(F.updated))}</b>` : "تحليل كامل: لم يتم بعد";
   const old = Q && Date.now() - new Date(Q.updated).getTime() > 3 * 3600e3;
-  $("upd").innerHTML = `${qa} · ${fa}${old ? ' <span class="old">· السوق مغلق أو التحديث متوقف</span>' : ""}`;
-  $("tabs").innerHTML = TABS.map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${tab === k}">${l}<span class="num">${all.filter(s => inTab(s, k)).length}</span></button>`).join("");
+  const ses = (Q && Q.sessionNote) || (F && F.sessionNote) || "";
+  $("upd").innerHTML = `${qa} · ${fa}${old ? ' <span class="old">· التحديث متوقف</span>' : ""}${ses ? " · " + esc(ses) : ""}`;
+  $("tabs").innerHTML = TABS.map(([k, l]) =>
+    `<button class="tab" role="tab" data-k="${k}" aria-selected="${tab === k}">${l}<span class="num">${all.filter(s => inTab(s, k)).length}</span></button>`).join("");
   const list = all.filter(s => inTab(s, tab));
-  const open = new Set([...document.querySelectorAll(".card[open]")].map(e => e.dataset.t));
-  if (!Q && !F) { $("list").innerHTML = `<div class="empty"><b>لا توجد نتائج بعد</b>أول تشغيل لم يكتمل. افتح تبويب Actions في GitHub وشغّل الفحص يدوياً.</div>`; return; }
-  $("list").innerHTML = list.length ? list.map(s => `<details class="card" data-t="${esc(s.t)}"${open.has(s.t) ? " open" : ""}>${card(s)}</details>`).join("") : `<div class="empty"><b>لا أسهم في هذا التبويب</b></div>`;
+  const oneHtml = oneCard ? `<h3 style="font-size:14px;color:var(--mute);margin:14px 0 0">نتيجة «حلّل سهم»</h3><details class="card" open>${card(oneCard)}</details>` : "";
+  if (!Q && !F) {
+    $("list").innerHTML = oneHtml + `<div class="empty"><b>لا توجد نتائج بعد</b>أول تشغيل لم يكتمل. اضغط «ابدأ الفحص» أو شغّل الفحص من تبويب Actions في GitHub.</div>`;
+    return;
+  }
+  $("list").innerHTML = oneHtml + (list.length
+    ? list.map(s => `<details class="card" data-t="${esc(s.t)}">${card(s)}</details>`).join("")
+    : `<div class="empty"><b>لا أسهم في هذا التبويب</b>جرّب توسيع نطاق السعر أو تقليل الحجم النسبي ثم اضغط «ابدأ الفحص».</div>`);
 }
 
-function lv(a, c) {
-  return Array.isArray(a) && a.length ? a.map(([p, k]) => `<span class="num ${c}">${f2(p)}<sub> ×${k}</sub></span>`).join("") : `<span class="num">—</span>`;
+function lv(a, cls) {
+  return Array.isArray(a) && a.length
+    ? a.map(([p, k]) => `<span class="num ${cls}">${f2(p)}<sub> ×${k}</sub></span>`).join("")
+    : `<span class="num">—</span>`;
 }
 
 function card(s) {
-  const f = s.full, up = (s.chg ?? 0) >= 0;
+  const f = s.full, up = (s.chg ?? 0) >= 0, m = (f && f.m) || {}, L = (f && f.levels) || {};
+  const catKey = f ? (s.catKey || catOf(f)) : "na";
   let chips = "";
-  if (f) chips += `<span class="chip ${f.cat === "na" ? "wait" : f.cat}">${CAT[f.cat] || ""}${f.score != null ? " · " + f.score : ""}</span>`;
+  if (f) chips += `<span class="chip ${catKey === "na" ? "wait" : catKey}">${CAT[catKey]}${f.score != null ? " · " + f.score : ""}</span>`;
   else chips += `<span class="chip wait">التحليل الكامل في التحديث القادم</span>`;
-  if (n(s.rel) != null) chips += `<span class="chip">الحجم <span class="num">${s.rel.toFixed(1)}</span> ضعف المعتاد</span>`;
+  if (n(s.rel) != null) chips += `<span class="chip">الحجم <span class="num">${s.rel.toFixed(1)}</span>× المعتاد</span>`;
   if (n(s.vol) != null) chips += `<span class="chip"><span class="num">${big(s.vol)}</span> سهم</span>`;
-  if (f && f.verdict && f.verdict !== "none") chips += `<span class="chip news">خبر ${VER[f.verdict] || ""}</span>`;
-  else if (f) chips += `<span class="chip">بدون خبر</span>`;
-  if (s.stale) chips += `<span class="chip wait">خرج من قائمة الحجم العالي</span>`;
+  if (f) {
+    const vs = (f.news || []).map(x => x.verdict);
+    const v = vs.includes("positive") ? "positive" : vs.includes("negative") ? "negative" : vs.length ? "neutral" : null;
+    chips += v ? `<span class="chip news">خبر ${VER[v]}</span>` : `<span class="chip">بدون خبر</span>`;
+  }
+  const acts = `<div class="acts"><button class="refr" data-t="${esc(s.t)}">تحديث</button><button class="del" data-t="${esc(s.t)}">حذف</button></div>`;
 
   let body = `<h3>الأسعار</h3><div class="kv">
-    <div><small>أعلى ما قبل الافتتاح</small><span class="num">${f2(f?.pmH)}</span></div>
-    <div><small>أقل ما قبل الافتتاح</small><span class="num">${f2(f?.pmL)}</span></div>
     <div><small>أعلى اليوم</small><span class="num">${f2(s.hi ?? f?.dayH)}</span></div>
-    <div><small>أقل اليوم</small><span class="num">${f2(s.lo ?? f?.dayL)}</span></div></div>`;
+    <div><small>أقل اليوم</small><span class="num">${f2(s.lo ?? f?.dayL)}</span></div>
+    <div><small>أعلى ما قبل الافتتاح</small><span class="num">${f2(f?.pmH)}</span></div>
+    <div><small>أقل ما قبل الافتتاح</small><span class="num">${f2(f?.pmL)}</span></div></div>`;
+
   if (f) {
     const hi = n(f.h52), lo = n(f.l52), p = n(s.price);
+    body += `<h3>نطاق 52 أسبوع</h3><div class="kv">
+      <div><small>قمة السنة</small><span class="num">${f2(hi)}</span></div>
+      <div><small>قاع السنة</small><span class="num">${f2(lo)}</span></div></div>`;
     if (hi != null && lo != null && p != null && hi > lo) {
       const pos = Math.max(0, Math.min(100, (p - lo) / (hi - lo) * 100));
-      body += `<h3>موقع السعر في نطاق السنة</h3><div class="range"><b class="num" style="right:${pos}%">${pos.toFixed(0)}%</b><i style="right:${pos}%"></i></div>
+      body += `<div class="range"><b class="num" style="right:${pos}%">${pos.toFixed(0)}%</b><i style="right:${pos}%"></i></div>
       <div class="rl"><span>قاع السنة <span class="num">${f2(lo)}</span></span><span>قمة السنة <span class="num">${f2(hi)}</span></span></div>
-      <div class="rl" style="margin-top:4px"><span>عن القاع <span class="num">${pct((p / lo - 1) * 100)}</span></span><span>عن القمة <span class="num">${pct((p / hi - 1) * 100)}</span></span></div>`;
+      <div class="rl" style="margin-top:4px"><span>عن القاع <span class="num">${pct((p/lo-1)*100)}</span></span><span>عن القمة <span class="num">${pct((p/hi-1)*100)}</span></span></div>`;
     }
-    const L = f.levels || {};
+
     body += `<h3>الدعوم والمقاومات <small style="font-weight:400">(×عدد مرات اللمس)</small></h3><div class="lv">
-      <div><small>مقاومات يومي</small>${lv(L.dR, "r")}</div><div><small>مقاومات أسبوعي</small>${lv(L.wR, "r")}</div>
-      <div><small>دعوم يومي</small>${lv(L.dS, "s")}</div><div><small>دعوم أسبوعي</small>${lv(L.wS, "s")}</div></div>`;
-    const m = f.m || {}, col = f.cat === "long" ? "var(--up)" : f.cat === "short" ? "var(--down)" : "var(--warn)";
-    body += `<h3>القوة المالية</h3>
-      <div class="score"><span class="num">${f.score ?? "—"}</span><div class="meter"><i style="width:${f.score ?? 0}%;background:${col}"></i></div><span>${CAT[f.cat] || ""}</span></div>
-      <ul class="facts">
-        <li><span>مؤشر بيوتروسكي</span><span class="num">${f.fscore ?? "—"} / 9</span></li>
-        <li><span>هامش الربح</span><span class="num">${fr(m.pm)}</span></li>
-        <li><span>نمو الإيرادات</span><span class="num">${fr(m.rg)}</span></li>
-        <li><span>نمو الأرباح</span><span class="num">${fr(m.eg)}</span></li>
-        <li><span>الدين / حقوق الملكية</span><span class="num">${n(m.de) == null ? "—" : (m.de / 100).toFixed(2)}</span></li>
-        <li><span>نسبة التداول</span><span class="num">${n(m.cr) == null ? "—" : m.cr.toFixed(2)}</span></li>
-        <li><span>التدفق النقدي الحر</span><span class="num">${big(m.fcf)}</span></li>
-        <li><span>النقدية</span><span class="num">${big(m.cash)}</span></li>
-        <li><span>السعر المستهدف للمحللين</span><span class="num">${f2(m.target)}</span></li>
-      </ul>${f.notes ? `<p class="note">${esc(f.notes)}</p>` : ""}`;
+      <div><small>مقاومات يومي (6 شهور)</small>${lv(L.dR, "r")}</div><div><small>دعوم يومي (6 شهور)</small>${lv(L.dS, "s")}</div>
+      <div><small>مقاومات أسبوعي (3 سنين)</small>${lv(L.wR, "r")}</div><div><small>دعوم أسبوعي (3 سنين)</small>${lv(L.wS, "s")}</div></div>`;
+
+    const recTxt = m.rec == null ? "—" : m.rec <= 2 ? "شراء" : m.rec <= 3.5 ? "احتفاظ" : "بيع";
+    const facts = [
+      ["هامش الربح", fr(m.pm)], ["نمو الإيرادات", fr(m.rg)], ["نمو الأرباح", fr(m.eg)],
+      ["الدين/حقوق الملكية", n(m.de) == null ? "—" : m.de.toFixed(2)],
+      ["نسبة التداول", n(m.cr) == null ? "—" : m.cr.toFixed(2)],
+      ["التدفق النقدي الحر", big(m.fcf)], ["التدفق التشغيلي", big(m.ocf)], ["النقدية", big(m.cash)],
+      ["نمو الأرباح المتوقع", fr(m.egFwd)], ["رأي المحللين", recTxt],
+    ];
+    const col = catKey === "long" ? "var(--up)" : catKey === "short" ? "var(--down)" : "var(--warn)";
+    body += `<h3>القوة المالية</h3>` + (f.score == null
+      ? `<div class="score"><span class="num">—</span><span>بيانات ناقصة</span></div><p class="note">البنود المتاحة وزنها ${f.weightAvail} من ${f.weightTotal} فقط (أقل من 40%)، فلا تُحسب درجة.</p>`
+      : `<div class="score"><span class="num">${f.score}</span><div class="meter"><i style="width:${f.score}%;background:${col}"></i></div><span>${CAT[catKey]}</span></div>
+         <p class="note" style="color:var(--mute);font-size:12.5px">الدرجة من البنود المتاحة فقط (وزنها ${f.weightAvail} من ${f.weightTotal}). البند الناقص مستبعد ولم يُحسب صفراً.</p>`)
+      + `<ul class="facts">` + facts.map(([k, v]) =>
+        `<li class="${v === "—" ? "miss" : ""}"><span>${k}</span><span class="num">${esc(v)}</span></li>`).join("") + `</ul>`;
+    if (f.dilutionHits && f.dilutionHits.length)
+      body += `<div class="impact"><b>خطر زيادة عدد الأسهم</b>ظهرت إشارات: ${esc(f.dilutionHits.join("، "))} — أُضيف بند وزنه 1 ودرجته 0.</div>`;
+
     const news = f.news || [];
-    body += `<h3>الأخبار (آخر 3 أيام)</h3>` + (news.length ? `<ul class="news">${news.map(x => `<li>${safeUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)} <small>${esc(x.provider || "")} · ${esc(x.when || "")}</small></li>`).join("")}</ul>` : `<p class="note">لا يوجد خبر حديث.</p>`);
-    if (news.length) {
-      if (f.impactFin) body += `<div class="impact"><b>الأثر على القوائم المالية</b>${esc(f.impactFin)}</div>`;
-      if (f.impactPrice) body += `<div class="impact"><b>الأثر على السعر</b>${esc(f.impactPrice)}</div>`;
-      if (f.summary) body += `<p class="note" style="color:var(--mute);font-size:13px">${esc(f.summary)}</p>`;
-    }
+    body += `<h3>الأخبار (آخر 3 أيام)</h3>` + (news.length
+      ? `<ul class="news">${news.map(x => `<li>${safeUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}<span class="v ${x.verdict}">${VER[x.verdict]}</span><small>${esc(x.provider || "")} · ${esc(x.when || "")}</small>
+        ${x.fin ? `<div class="impact"><b>الأثر على القوائم المالية</b>${esc(x.fin)}</div>` : ""}
+        ${x.prc ? `<div class="impact"><b>الأثر على السعر</b>${esc(x.prc)}</div>` : ""}</li>`).join("")}</ul>`
+      : `<p class="note">لا يوجد خبر في آخر 3 أيام.</p>`);
+
+    const srcs = (f.sources || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(" · ");
+    body += `<div class="src">وقت البيانات: <span class="num">${esc(f.asOf || "—")}</span> · ${esc(f.sessionNote || "")}<br>المصادر: ${srcs}</div>`;
   }
   return `<summary><div><div class="tk">${esc(s.t)}</div><div class="nm">${esc(s.name || "")}</div></div>
     <div class="px"><span class="num">${n(s.price) != null ? "$" + f2(s.price) : "—"}</span><span class="chg num ${up ? "up" : "down"}">${pct(s.chg)}</span></div>
-    <div class="chips">${chips}</div></summary><div class="body">${body}</div>`;
+    <div class="chips">${chips}</div>${acts}</summary><div class="body">${body}</div>`;
 }
 
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; try { localStorage.setItem("scr.tab", tab); } catch (x) {} render(); });
-$("refresh").addEventListener("click", load);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-setInterval(() => { if (!document.hidden) load(); }, 60000);
-load();
+function showErr(msg) { const e = $("err"); if (msg) { e.textContent = msg; e.hidden = false; } else { e.hidden = true; } }
+
+function validate() {
+  const f = filters();
+  if (!isFinite(f.minP) || !isFinite(f.maxP)) { showErr("اكتب رقمين صحيحين لأقل وأعلى سعر."); return false; }
+  if (f.minP >= f.maxP) { showErr("أقل سعر لازم يكون أقل من أعلى سعر. عدّل النطاق وما تبدأش الفحص."); return false; }
+  if (f.longT <= f.shortT) { showErr("درجة «طويل الأجل» لازم تكون أكبر من درجة «بيع على المكشوف»."); return false; }
+  showErr(null); return true;
+}
+
+$("scan").addEventListener("click", async () => {
+  if (!validate()) return;
+  saveFilters();
+  $("scan").disabled = true;
+  await load(true);
+  $("scan").disabled = false;
+});
+$("refresh").addEventListener("click", () => load(true));
+["minP","maxP","longT","shortT"].forEach(id => $(id).addEventListener("change", () => { saveFilters(); if (validate()) render(); }));
+["cnt","relSel"].forEach(id => $(id).addEventListener("change", () => { saveFilters(); render(); }));
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; tab = b.dataset.k; LS.set("tab", tab); render(); });
+
+$("list").addEventListener("click", async e => {
+  const del = e.target.closest(".del"), ref = e.target.closest(".refr");
+  if (del) {
+    e.preventDefault(); e.stopPropagation();
+    deleted.add(del.dataset.t); LS.set("del", [...deleted]); render(); return;
+  }
+  if (ref) {
+    e.preventDefault(); e.stopPropagation();
+    const t = ref.dataset.t;
+    const one = await getJSON("data/one/" + encodeURIComponent(t) + ".json");
+    if (one && one.row) { ONE[t] = one.row; }
+    else { const f = await getJSON("data/full.json"); if (f) { F = f; f.rows.forEach(r => ONE[r.t] = r); } }
+    render();
+  }
+});
+
+function repoUrl() {
+  const h = location.hostname, p = location.pathname.split("/").filter(Boolean);
+  if (/\.github\.io$/.test(h)) return "https://github.com/" + h.replace(/\.github\.io$/, "") + (p.length ? "/" + p[0] : "");
+  return "";
+}
+
+$("oneGo").addEventListener("click", async () => {
+  const sym = ($("oneT").value || "").trim().toUpperCase();
+  if (!/^[A-Z.\-]{1,6}$/.test(sym)) { showErr("اكتب رمز سهم صحيح (حروف إنجليزية)."); return; }
+  showErr(null);
+  $("oneGo").disabled = true; progress(true, 30);
+  let row = ONE[sym] || null;
+  if (!row) { const one = await getJSON("data/one/" + encodeURIComponent(sym) + ".json"); if (one && one.row) row = one.row; }
+  progress(true, 100);
+  if (row) {
+    oneCard = Object.assign({}, row, { full: row, catKey: catOf(row) });
+    render();
+    const el = document.querySelector("#list .card"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    const r = repoUrl();
+    $("list").innerHTML = `<div class="empty"><b>${esc(sym)} مش في آخر فحص منشور</b>
+      التحليل الكامل بيتعمل على السيرفر من مصدر Yahoo نفسه. اضغط الرابط ده وشغّل «Stock Screener» مع كتابة ${esc(sym)} في خانة ticker، وهيظهر هنا خلال دقيقة تقريباً.
+      ${r ? `<br><br><a href="${esc(r)}/actions/workflows/screener.yml" target="_blank" rel="noopener">فتح صفحة التشغيل في GitHub</a>` : ""}</div>`;
+  }
+  $("oneGo").disabled = false;
+  setTimeout(() => progress(false, 0), 500);
+});
+
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(false); });
+setInterval(() => { if (!document.hidden) load(false); }, 120000);
+
+deleted = new Set(LS.get("del", []));
+tab = LS.get("tab", "all");
+loadFilters();
+load(false);
 }
 </script>
 </body>
