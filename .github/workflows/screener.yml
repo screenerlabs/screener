@@ -165,7 +165,7 @@ jobs:
         run: |
           cp site_index.html site/index.html
           cp manifest.webmanifest icon.png icon-180.png icon-192.png icon-512.png site/
-          cp lightweight-charts.js site/
+          cp bh_data.js site/
           # بصمة النسخة: تعرف من نظرة أي نسخة شغالة على الموبايل
           STAMP="$(echo ${GITHUB_SHA} | cut -c1-7) · $(date -u +%Y-%m-%dT%H:%MZ)"
           sed -i "s|__BUILD__|${STAMP}|g" site/index.html
