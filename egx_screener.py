@@ -21,8 +21,8 @@ import requests
 import yfinance as yf
 
 from us_screener import (CONFIG, clean, forecast_ranges, log, monte_carlo_touch, num,
-                         r2, rebound_block, score_metrics, stamp, support_resistance,
-                         write_json, _bars, _support_history)
+                         publish_json, r2, rebound_block, score_metrics, stamp,
+                         support_resistance, write_json, _bars, _support_history)
 
 CAIRO = dt.timezone(dt.timedelta(hours=2))
 TV = "https://scanner.tradingview.com/egypt/scan"
@@ -310,7 +310,7 @@ def main():
     for r in out_rows:
         write_json(os.path.join(base, "fund", f"{r['t']}.json"), api_fund(r))
         write_json(os.path.join(base, "tech", f"{r['t']}.json"), api_tech(r, idx))
-    write_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now), "stamp": stamp()})
+    publish_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now), "stamp": stamp()}, rows=out_rows)
     write_json(os.path.join(base, "full.json"), {**stamp(), "asOf": now.strftime("%Y-%m-%d %H:%M"),
                                                  "index": idx, "rows": out_rows})
     log(f"تم: {len(out_rows)} سهم محلَّل، القائمة {len(out_rows)}، EGX30 {idx.get('close')} ({idx.get('chg')}%)")

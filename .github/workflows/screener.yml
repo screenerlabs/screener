@@ -100,7 +100,18 @@ jobs:
           for f in $(curl -fsSL "$BASE/data/one/index.txt" 2>/dev/null || true); do
             curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || true
           done
-          mkdir -p site/data/api/egx/fund site/data/api/egx/tech
+          # ملفات الواجهة للسوق الأمريكي — لازم تتحفظ وإلا فحص سريع يمسحها
+          mkdir -p site/data/api/fund site/data/api/tech site/data/api/egx/fund site/data/api/egx/tech
+          curl -fsSL "$BASE/data/api/scan.json" -o site/data/api/scan.json || rm -f site/data/api/scan.json
+          if [ -f site/data/api/scan.json ]; then
+            for t in $(python3 -c "import json;print(' '.join(s['ticker'] for s in json.load(open('site/data/api/scan.json')).get('stocks',[])))"); do
+              curl -fsSL "$BASE/data/api/fund/$t.json" -o "site/data/api/fund/$t.json" || true
+              curl -fsSL "$BASE/data/api/tech/$t.json" -o "site/data/api/tech/$t.json" || true
+            done
+          fi
+          for m in US EGX; do
+            curl -fsSL "$BASE/data/api/market_$m.json" -o "site/data/api/market_$m.json" || rm -f "site/data/api/market_$m.json"
+          done
           curl -fsSL "$BASE/data/api/egx/scan.json" -o site/data/api/egx/scan.json || rm -f site/data/api/egx/scan.json
           if [ -f site/data/api/egx/scan.json ]; then
             for t in $(python3 -c "import json;print(' '.join(s['ticker'] for s in json.load(open('site/data/api/egx/scan.json')).get('stocks',[])))"); do
@@ -134,6 +145,13 @@ jobs:
 
       - name: Build the reports
         run: python make_reports.py --site site
+
+      - name: Alert if the published scan is stale
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_report.py --kind stale --site site --if-stale
 
       - name: Telegram report
         if: steps.m.outputs.tgkind != ''

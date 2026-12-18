@@ -915,6 +915,7 @@ def api_scan(rows, spy20):
     state, note = session_state(now)
     return {
         "asOf": now.strftime("%Y-%m-%d %H:%M") + " ET — " + note,
+        "session": state,
         "spy20d": spy20,
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
@@ -1222,6 +1223,26 @@ def clean(v):
     return v
 
 
+def publish_json(path, payload, rows=None, min_rows=1):
+    """نشر ذرّي: مفيش استبدال لملف منشور بملف فاضي أو بجلسة أقدم."""
+    try:
+        old = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        old = None
+    if rows is not None and len(rows) < min_rows:
+        log(f"  مش بنستبدل {os.path.basename(path)}: مفيش صفوف كفاية ({len(rows)})")
+        return False
+    new_d = str(payload.get("asOf") or "")[:10]
+    old_d = str((old or {}).get("asOf") or "")[:10]
+    if old and old_d and new_d and new_d < old_d:
+        log(f"  مش بنستبدل {os.path.basename(path)}: الجديد ({new_d}) أقدم من المنشور ({old_d})")
+        return False
+    tmp = path + ".tmp"
+    write_json(tmp, payload)
+    os.replace(tmp, path)
+    return True
+
+
 def write_json(path, payload):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -1468,7 +1489,7 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
-        write_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20))
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20), rows=rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),

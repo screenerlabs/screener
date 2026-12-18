@@ -165,11 +165,28 @@ def send(text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["pre", "post", "weekly"], required=True)
+    ap.add_argument("--kind", choices=["pre", "post", "weekly", "stale"], required=True)
     ap.add_argument("--market", default="US", choices=["US", "EGX", "both"])
     ap.add_argument("--site", default="site")
     ap.add_argument("--dry", action="store_true", help="اطبع الرسالة بس من غير إرسال")
+    ap.add_argument("--if-stale", action="store_true", help="ابعت تنبيه القديم بس لو الفحص الأمريكي مش من النهاردة")
     a = ap.parse_args()
+    if a.kind == "stale":
+        scan = load(os.path.join(a.site, "data", "api", "scan.json"), {}) or {}
+        if a.if_stale:
+            et_today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).strftime("%Y-%m-%d")
+            if str(scan.get("asOf") or "")[:10] >= et_today:
+                print("الفحص حديث — مفيش تنبيه.")
+                return
+        egx = load(os.path.join(a.site, "data", "api", "egx", "scan.json"), {}) or {}
+        text = ("⚠️ بيانات الصفحة قديمة — الفحص الجديد ما نجحش.\n"
+                f"آخر فحص أمريكي منشور: {scan.get('asOf') or 'مفيش'}\n"
+                f"آخر فحص مصري منشور: {egx.get('asOf') or 'مفيش'}\n"
+                "الأرقام اللي على الصفحة دلوقتي من الجلسة القديمة، مش من النهاردة.\n\n" + LAST)
+        print(text)
+        if not a.dry:
+            send(text)
+        return
     if a.kind == "weekly":
         text = weekly_text(a.site) + "\n\n" + LAST
     else:
