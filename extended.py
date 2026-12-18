@@ -54,6 +54,64 @@ def session_now(now_et):
     return "closed", "السوق مقفول"
 
 
+SEC_UA = os.environ.get("SEC_UA") or ""
+SEC_FORMS = {"S-1", "S-1/A", "F-1", "S-3", "S-3/A", "F-3", "424B2", "424B3", "424B4", "424B5", "424B7", "424B8"}
+_CIK = None
+
+
+def sec_cik_map():
+    global _CIK
+    if _CIK is not None:
+        return _CIK
+    _CIK = {}
+    if not SEC_UA:
+        return _CIK
+    req = urllib.request.Request("https://www.sec.gov/files/company_tickers.json",
+                                 headers={"User-Agent": SEC_UA, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            j = json.load(r)
+        for o in j.values():
+            _CIK[str(o["ticker"]).upper()] = str(o["cik_str"]).zfill(10)
+    except Exception as e:
+        print("SEC tickers:", e)
+    return _CIK
+
+
+def sec_dilution(sym, days=90):
+    """إيداعات طرح في آخر 90 يوم من SEC. بيرجع None لو المصدر مش متاح."""
+    if not SEC_UA:
+        return None
+    cik = sec_cik_map().get(sym.upper())
+    if not cik:
+        return None
+    req = urllib.request.Request("https://data.sec.gov/submissions/CIK%s.json" % cik,
+                                 headers={"User-Agent": SEC_UA, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            j = json.load(r)
+    except Exception as e:
+        print("SEC submissions", sym, e)
+        return None
+    rec = (j.get("filings") or {}).get("recent") or {}
+    forms = rec.get("form") or []
+    dates = rec.get("filingDate") or []
+    acc = rec.get("accessionNumber") or []
+    docs = rec.get("primaryDocument") or []
+    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    out = []
+    for i, f in enumerate(forms):
+        if i >= len(dates) or dates[i] < cutoff:
+            continue
+        if f not in SEC_FORMS:
+            continue
+        out.append({"form": f, "date": dates[i],
+                    "url": "https://www.sec.gov/Archives/edgar/data/%s/%s/%s" % (cik.lstrip("0"), str(acc[i]).replace("-", ""), docs[i] if i < len(docs) else "")})
+        if len(out) >= 10:
+            break
+    return out
+
+
 def yahoo_news(sym, n=5):
     url = "https://query1.finance.yahoo.com/v1/finance/search?q=%s&newsCount=%d&quotesCount=1" % (sym, n)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
@@ -151,9 +209,19 @@ def main():
                              "negative": "سلبي", "neutral": "عادي"}.get(cls["kind"], "عادي") if titles else "—",
                    "reason": "" if titles else "مفيش عناوين من Yahoo دلوقتي",
                    "titles": titles[:3]}
-        dilLeg = {"k": "التخفيف (SEC)", "status": "na", "value": "—",
-                  "reason": "SEC بيحجب سيرفراتنا (403) حتى مع User-Agent صحيح"}
-        if cls["offering"] or (cls["neg"] and not cls["real"]):
+        filings = sec_dilution(p["t"])
+        if filings is None:
+            dilLeg = {"k": "التخفيف (SEC)", "status": "na", "value": "—",
+                      "reason": "مفتاح SEC_UA مش متاح للسكربت، فمش بنقدر نسأل SEC"}
+        elif filings:
+            dilLeg = {"k": "التخفيف (SEC)", "status": "warn",
+                      "value": "%d إيداع طرح في 90 يوم (%s)" % (len(filings), filings[0]["form"]),
+                      "reason": "", "filings": filings[:5]}
+        else:
+            dilLeg = {"k": "التخفيف (SEC)", "status": "ok", "value": "مفيش إيداعات طرح في 90 يوم", "reason": ""}
+        if (filings or []) and not cls["real"]:
+            v, why = "red", "فيه إيداع طرح في آخر 90 يوم، غالباً هتتعكس"
+        elif cls["offering"] or (cls["neg"] and not cls["real"]):
             v, why = "red", "الحركة مربوطة بطرح أسهم أو خبر سلبي، غالباً هتتعكس"
         elif cls["real"] and strong:
             v, why = "green", "خبر حقيقي وشركة ماليتها قوية، تابعه عند الفتح"

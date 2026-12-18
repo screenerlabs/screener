@@ -154,6 +154,8 @@ jobs:
           python enrich.py --site site --market EGX || echo "::warning::EGX enrichment failed - the page shows — for those fields"
 
       - name: Pre/post market movers
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
         run: python extended.py site || echo "::warning::extended session data failed - the tab says البيانات مش متاحة"
 
       - name: Backtest (two years, technical grades vs SPY)

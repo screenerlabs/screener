@@ -17,6 +17,10 @@ async function extTab() {
       + ' <span class="small">' + esc(d.source || "") + ' · ' + esc(d.asOf || "") + '</span>'
       + ' <span class="small">' + L("قيمة التداول", "traded value") + ' ' + f2((z.vol || 0) * (z.price || 0) / 1e6) + 'M</span></div>'
       + '<div style="margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft);border-inline-start:4px solid ' + col(z.verdict) + '">' + esc(z.verdictWhy || "") + '</div>'
+      + (z.legs || []).map(function (g) {
+          return '<div class="small" style="margin:2px 0">' + esc(g.k) + ': ' + esc(String(g.value || "—"))
+            + (g.status === "na" ? ' <span style="opacity:.7">(' + esc(g.reason || "") + ')</span>' : '') + '</div>';
+        }).join("")
       + '<button type="button" class="btn2" data-extdetail="' + esc(z.t) + '">' + L("تحليل كامل بالدعوم", "Full analysis with supports") + '</button>'
       + '</div>';
   }).join("");
