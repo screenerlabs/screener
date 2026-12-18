@@ -148,8 +148,18 @@ def send(text):
         return False
     r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
                       data={"chat_id": chat, "text": text, "disable_web_page_preview": "true"}, timeout=25)
-    ok = r.status_code == 200 and (r.json() or {}).get("ok")
-    print("تليجرام:", "تم الإرسال" if ok else f"فشل {r.status_code} {r.text[:200]}")
+    j = {}
+    try:
+        j = r.json() or {}
+    except Exception:
+        j = {}
+    ok = r.status_code == 200 and j.get("ok")
+    if ok:
+        res = j.get("result") or {}
+        ch = res.get("chat") or {}
+        print(f"تليجرام: تم الإرسال · message_id={res.get('message_id')} · chat_id={ch.get('id')} · type={ch.get('type')}")
+    else:
+        print(f"تليجرام: فشل {r.status_code} {str(j)[:200]}")
     return bool(ok)
 
 

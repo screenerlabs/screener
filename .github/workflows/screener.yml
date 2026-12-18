@@ -19,6 +19,11 @@ on:
         default: full
         type: choice
         options: [full, quick]
+      telegram:
+        description: "تقرير تليجرام: none / pre-US / post-US / pre-EGX / post-EGX / weekly"
+        required: false
+        default: "none"
+        type: string
       ticker:
         description: "رمز سهم لتحليله لوحده (اختياري) — مثال AAPL"
         required: false
@@ -50,6 +55,11 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
             echo "ticker=${{ inputs.ticker }}" >> "$GITHUB_OUTPUT"
+            TG="${{ inputs.telegram }}"
+            if [ -n "$TG" ] && [ "$TG" != "none" ]; then
+              echo "tgkind=${TG%%-*}" >> "$GITHUB_OUTPUT"
+              echo "tgmarket=${TG##*-}" >> "$GITHUB_OUTPUT"
+            fi
           elif [ "${{ github.event.schedule }}" = "7,37 12-21 * * 1-5" ]; then
             echo "mode=full" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
