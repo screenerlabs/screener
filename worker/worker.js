@@ -367,7 +367,7 @@ export default {
       else if (path === "/sec") { body = await routeSec(sym); ttl = 3600; }
       else return json({ ok: false, reason: "unknown_route" }, 404);
     } catch (e) {
-      return json({ ok: false, reason: "unavailable", message: "Yahoo did not answer", price: null }, 200);
+      return json({ ok: false, reason: "unavailable", message: "upstream did not answer", detail: String((e && e.message) || e).slice(0, 120), price: null }, 200);
     }
 
     const res = new Response(JSON.stringify(body), {
