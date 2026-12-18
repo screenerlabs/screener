@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797601365"></script>
+<script src="bh_data.js?v=1797601739"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -1997,8 +1997,7 @@ db = window.BH_DB;
       var cur = "__BUILD__".split(" ")[0];
       var done = localStorage.getItem("bh.reloadedFor");
       if (v.v && v.v !== cur && done !== v.v) {
-        localStorage.setItem("bh.reloadedFor", v.v);
-        location.reload();
+        localStorage.setItem("bh.reloadedFor", v.v); location.replace(location.pathname + "?b=" + encodeURIComponent(v.v));
       }
     });
   } catch (e) {}
