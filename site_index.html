@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797601109"></script>
+<script src="bh_data.js?v=1797601365"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -2104,5 +2104,20 @@ setTimeout(function () {
 .keys small{font-size:11px;line-height:1.3}
 .keys .num{font-size:clamp(14px,4.2vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 </style>
-</body>
+<script>
+/* TDEL_STANDALONE */
+document.addEventListener("click", async function (e) {
+  const b = e.target.closest("[data-tdel]");
+  if (!b || !window.BH_DB) return;
+  e.stopPropagation(); e.preventDefault();
+  const id = b.getAttribute("data-tdel");
+  let ok = false;
+  try { await BH_DB.doc("trades/" + id).delete(); ok = true; } catch (er) { ok = false; }
+  try { const o = JSON.parse(localStorage.getItem("bh.db.trades") || "{}"); if (o[id]) { delete o[id]; localStorage.setItem("bh.db.trades", JSON.stringify(o)); } } catch (er) {}
+  if (typeof TR !== "undefined" && Array.isArray(TR)) { TR = TR.filter(function (y) { return y.id !== id; }); }
+  const st = document.getElementById("status");
+  if (st) st.innerHTML = ok ? "اتمسحت ✓" : "المسح من السحابة فشل، اتمسحت من الجهاز ✓";
+  try { render(); } catch (er) {}
+}, true);
+</script></body>
 </html>
