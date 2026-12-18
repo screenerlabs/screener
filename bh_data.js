@@ -7,6 +7,7 @@
   "use strict";
 
   var BASE = "data/api/";
+  var WORKER = "https://broad-truth-c7d2.mohmed-elbess2018.workers.dev";
 
   function jget(url) {
     return fetch(url + (url.indexOf("?") < 0 ? "?v=" + Math.floor(Date.now() / 60000) : ""), { cache: "no-store" })
@@ -30,6 +31,20 @@
   function tickerOf(p) {
     var m = p.match(/(?:stock|سهم)\s+([A-Z][A-Z0-9.\-]{0,9})/);
     return m ? m[1] : null;
+  }
+  /* تيكر مش في الفحص المنشور: بنسأل الـ Worker، ولو مش متاح بنقول الحقيقة */
+  function unavailable() {
+    var e = new Error("البيانات مش متاحة دلوقتي / Data is not available right now");
+    e.code = "unavailable";
+    return e;
+  }
+  function fromWorker(path, q) {
+    return fetch(WORKER + path + "?t=" + encodeURIComponent(q), { cache: "no-store" })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        if (!d || d.ok !== true) throw unavailable();
+        return d;
+      });
   }
   function notInScan(t) {
     var e = new Error(
@@ -104,7 +119,12 @@
         d.insider = d.insider || d.insiders || null;
         return d;
       }).catch(function (e) {
-        if (e && e.status === 404) throw notInScan(tf);
+        if (e && e.status === 404) {
+          return fromWorker("/fund", tf).then(function (d) {
+            d.fScore = null; d.altmanZ = null; d.insider = null;
+            return d;
+          });
+        }
         throw e;
       });
     }
@@ -113,7 +133,7 @@
       var tt = tickerOf(p);
       if (!tt) return Promise.reject(notInScan(tt));
       return jget(baseOf(mk) + "tech/" + encodeURIComponent(tt) + ".json").catch(function (e) {
-        if (e && e.status === 404) throw notInScan(tt);
+        if (e && e.status === 404) return fromWorker("/tech", tt);
         throw e;
       });
     }
