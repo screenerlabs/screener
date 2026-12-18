@@ -147,6 +147,7 @@
           level: ix.close != null ? ix.close : null,
           ma50: ix.ma50 != null ? ix.ma50 : null,
           ma200: ix.ma200 != null ? ix.ma200 : null,
+          chg: ix.chg != null ? ix.chg : null,
           chg20: m.chg20 != null ? m.chg20 : null,
           vix: (m.vix || {}).level != null ? m.vix.level : null,
           index: ix.name || (mk === "EGX" ? "EGX30" : "S&P 500"),
