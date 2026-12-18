@@ -7,7 +7,7 @@
   "use strict";
 
   var BASE = "data/api/";
-  var WORKER = "https://broad-truth-c7d2.mohmed-elbess2018.workers.dev";
+  var WORKER = "https://besshawk-data.mohmed-elbess2018.workers.dev";
 
   function jget(url) {
     return fetch(url + (url.indexOf("?") < 0 ? "?v=" + Math.floor(Date.now() / 60000) : ""), { cache: "no-store" })
