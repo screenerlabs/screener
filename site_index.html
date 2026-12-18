@@ -1591,7 +1591,7 @@ async function tradesClick(e) {
   }
 
   const db2 = e.target.closest("[data-tdel]");
-  if (db2) { const z = TR.find(y => y.id === db2.dataset.tdel); if (z) { try { await db.doc("trades/" + z.id).delete(); TR = TR.filter(y => y.id !== z.id); } catch (er) {} render(); } return true; }
+  if (db2) { const z = TR.find(y => y.id === db2.dataset.tdel); if (z) { let ok = false; try { await db.doc("trades/" + z.id).delete(); ok = true; } catch (er) { ok = false; } let still = null; try { const snap = await db.collection("trades").get(); still = snap.docs.map(d => d.data()).find(r => r && r.id === z.id) || null; } catch (er) {} TR = TR.filter(y => y.id !== z.id && !(still && y.id === still.id)); if (still) setStatus("<b>" + L("الصفقة لسه موجودة في المخزن، المسح مش نافع هنا. جرّب من تاب تاني أو امسح بيانات الجهاز.", "The trade is still in the store; delete did not stick. Try again or clear the device data.") + "</b>"); else setStatus(L("اتمسحت " + esc(z.t) + " ✓", "Deleted " + esc(z.t) + " ✓"), .6); render(); } return true; }
   if (e.target.closest("[data-trefresh]")) { trRefresh(); return true; }
   if (e.target.closest("[data-weekly]")) { state.weekly = weekly(); save(); render(); return true; }
   return false;

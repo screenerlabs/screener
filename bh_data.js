@@ -234,12 +234,14 @@
             });
         },
         delete: function () {
+          // نمسح من المخزنين: السحابة لو متاحة، والجهاز دايماً — عشان مفيش صف يرجع بعد إعادة التحميل
+          var localDel = function () {
+            var o = localAll(col); if (Object.prototype.hasOwnProperty.call(o, id)) { delete o[id]; localPut(col, o); }
+            return true;
+          };
           return remote("/db?c=" + encodeURIComponent(col) + "&id=" + encodeURIComponent(id), { method: "DELETE" })
-            .then(function () { window.BH_DB_STORE = "cloud"; return true; })
-            .catch(function () {
-              window.BH_DB_STORE = "device";
-              var o = localAll(col); delete o[id]; return localPut(col, o);
-            });
+            .then(function () { window.BH_DB_STORE = "cloud"; localDel(); return true; })
+            .catch(function () { window.BH_DB_STORE = "device"; return localDel(); });
         }
       };
     },
