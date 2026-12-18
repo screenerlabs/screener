@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797615746"></script>
+<script src="bh_data.js?v=1797615774"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -2159,13 +2159,13 @@ document.addEventListener("click", async function (e) {
 })();
 </script>
 <style>
-#filt > .grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-#filt > .grid > div{min-width:0;display:flex;flex-direction:column;gap:4px}
+#filt > .grid{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+#filt > .grid > div{flex:1 1 calc(50% - 10px);min-width:calc(50% - 10px);max-width:calc(50% - 10px);display:flex;flex-direction:column;gap:4px}
 #filt > .grid > div > label{font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #filt > .grid input,#filt > .grid select{width:100%;box-sizing:border-box;min-width:0}
-#filt > .grid > div:has(input[type="text"]),#filt > .grid > div:has(textarea),#filt > .grid > div:has(#one){grid-column:1/-1}
-@media(min-width:560px){#filt > .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media(max-width:359px){#filt > .grid{grid-template-columns:1fr!important}}
+#filt > .grid > div:has(input[type="text"]),#filt > .grid > div:has(textarea),#filt > .grid > div:has(#one){flex-basis:100%;max-width:100%}
+@media(min-width:560px){#filt > .grid > div{flex:1 1 calc(25% - 10px);min-width:calc(25% - 10px);max-width:calc(25% - 10px)}}
+@media(max-width:359px){#filt > .grid > div{flex-basis:100%;max-width:100%}}
 </style>
 </body>
 </html>
