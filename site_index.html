@@ -684,7 +684,7 @@ function analyze(s) {
   s.grade = s.st === "done" ? x.grade : s.grade;
   s.warns = warns;
 
-  try { x.short = shortOf(s); } catch (e) { x.short = null; }
+  try { x.short = shortOf(s, x); } catch (e) { x.short = null; x.shortErr = String((e && e.message) || e); }
   s.x = x;
   return x;
 }
@@ -805,7 +805,7 @@ const weightsDoc = m => m === "EGX" ? "weights-EGX" : "weights";
 async function logIt(s) {
   if (!s.x) return;
   const x = s.x, dt = today(), m = s.m || MK;
-  const row = { t: s.t, m, date: dt, ts: Date.now(), price: n(s.price), score: s.score ?? null, cat: s.cat || "na",
+  const row = { t: s.t, m, date: dt, ts: Date.now(), side: "long", price: n(s.price), score: s.score ?? null, cat: s.cat || "na",
     r1: x.sim ? x.sim.r1 : null, r5: x.sim ? x.sim.r5 : null, pBounce: x.pBounce ?? null, target: x.target ?? null, stop: x.stop ?? null,
     near: !!x.near, sig: x.sig || {}, ev: {} };
   const id = logId(row);
@@ -815,6 +815,20 @@ async function logIt(s) {
     await DB.set("log", id, row);
     const i = logRows.findIndex(r => logId(r) === id);
     if (i >= 0) logRows[i] = row; else logRows.push(row);
+    /* توقع مكشوف منفصل — بيتحسب لوحده لحد 100 توقع مكشوف */
+    if (x.short && x.short.T != null && x.short.stop != null) {
+      const srow = { t: s.t, m, date: dt, ts: Date.now(), side: "short", entry: x.short.R,
+        price: n(s.price), score: s.score ?? null, cat: s.cat || "na", target: x.short.T, stop: x.short.stop,
+        pBounce: x.short.pBreak ?? null, near: !!x.short.near, sig: x.short.sig || {}, ev: {}, grade: x.short.grade };
+      const sid = logId(srow) + "_S";
+      try {
+        const sold = await DB.get("log", sid);
+        if (sold && sold.ev && Object.keys(sold.ev).length) srow.ev = Object.assign({}, sold.ev);
+        await DB.set("log", sid, srow);
+        const j = logRows.findIndex(r => logId(r) + "_S" === sid);
+        if (j >= 0) logRows[j] = srow; else logRows.push(srow);
+      } catch (e) {}
+    }
   } catch (e) { console.warn("log", e); }
 }
 
@@ -862,10 +876,16 @@ async function evalRow(r) {
   if (ev.c5 == null && cl(5) != null) ev.c5 = cl(5);
   if (ev.c20 == null && cl(20) != null) ev.c20 = cl(20);
   if (r.target && r.stop && (ev.first == null || ev.first === "none")) {
+    const short = r.side === "short";
     let f = null;
     for (const b of bars.slice(0, 20)) {
-      if (r.stop && b.l <= r.stop) { f = "stop"; break; }
-      if (r.target && b.h >= r.target) { f = "target"; break; }
+      if (short) {
+        if (b.h >= r.stop) { f = "stop"; break; }      /* الستوب فوق */
+        if (b.l <= r.target) { f = "target"; break; }  /* الهدف تحت */
+      } else {
+        if (b.l <= r.stop) { f = "stop"; break; }
+        if (b.h >= r.target) { f = "target"; break; }
+      }
     }
     if (f) ev.first = f; else if (bars.length >= 20) ev.first = "none";
   }
@@ -902,16 +922,18 @@ function stats() {
     const dir = c === "short" ? -1 : 1, hit = r5.filter(v => v * dir > 0).length;
     return { c, n5: r5.length, a5: avg(r5), a20: avg(r20), n20: r20.length, hit: r5.length ? hit / r5.length : null };
   });
-  const in1 = R.filter(r => r.r1 && r.ev?.c1 != null), in5 = R.filter(r => r.r5 && r.ev?.c5 != null);
+  const in1 = R.filter(r => r.r1 && r.ev?.c1 != null && (r.side || "long") === "long"), in5 = R.filter(r => r.r5 && r.ev?.c5 != null && (r.side || "long") === "long");
   const inR = (a, rk, ck) => a.length ? a.filter(r => r.ev[ck] >= r[rk][0] && r.ev[ck] <= r[rk][1]).length / a.length : null;
-  const B = R.filter(r => r.pBounce != null && (r.ev?.first === "target" || r.ev?.first === "stop"));
+  /* التعلم على توقعات الشراء بس — توقعات المكشوف مالهاش أوزان متعلمة قبل 100 توقع */
+  const B = R.filter(r => (r.side || "long") === "long" && r.pBounce != null && (r.ev?.first === "target" || r.ev?.first === "stop"));
+  const SHORT_N = R.filter(r => r.side === "short").length;
   const buckets = [0, .2, .4, .6, .8].map(lo => {
     const a = B.filter(r => r.pBounce >= lo && r.pBounce < lo + .2 + (lo === .8 ? .01 : 0));
     return { lo, n: a.length, hit: a.length ? a.filter(r => r.ev.first === "target").length / a.length : null, exp: a.length ? a.reduce((x, r) => x + r.pBounce, 0) / a.length : null };
   });
   const base = B.length ? B.filter(r => r.ev.first === "target").length / B.length : null;
   const sig = Object.keys(DEFW).map(k => { const a = B.filter(r => r.sig?.[k]); return { k, n: a.length, hit: a.length ? a.filter(r => r.ev.first === "target").length / a.length : null }; });
-  return { total: R.length, cats, in1: inR(in1, "r1", "c1"), n1: in1.length, in5: inR(in5, "r5", "c5"), n5: in5.length, B: B.length, base, buckets, sig };
+  return { total: R.length, cats, in1: inR(in1, "r1", "c1"), n1: in1.length, in5: inR(in5, "r5", "c5"), n5: in5.length, B: B.length, base, buckets, sig, shortN: SHORT_N };
 }
 
 async function tuneWeights() {
@@ -946,6 +968,8 @@ const closedTrades = () => tradeList().filter(r => r.status === "closed");
 const REASONS = [
   ["bounce", "ارتداد من دعم", "Bounce off support"], ["news", "خبر", "News"], ["breakout", "اختراق مقاومة", "Resistance breakout"],
   ["gradeA", "تقدير A", "Grade A"], ["seasonal", "موسمي", "Seasonal"], ["catchup", "لحاق بسهم شبهه", "Catch-up with a peer"],
+  ["shortRejection", "مكشوف: رفض من مقاومة", "Short: rejection from resistance"],
+  ["shortPromo", "مكشوف: طلوع على خبر دعائي", "Short: rising on promotional news"],
   ["other", "سبب تاني", "Other reason"]
 ];
 const reasonName = k => { const r = REASONS.find(x => x[0] === k); return r ? L(r[1], r[2]) : (k || "—"); };
@@ -980,7 +1004,8 @@ async function newPaperTrade(s, side) {
   const row = { type: "paper", t: s.t, m: s.m || MK, name: s.name || "", opened: today(),
     entry: sh ? sh.R : P, side: sh ? "short" : "long",
     shares: posSizeFor(s), stop: sh ? sh.stop : (x.stop ?? null), target: sh ? sh.T : (x.target ?? null),
-    reason: sh ? "other" : autoReason(s), grade: sh ? sh.grade : (s.grade || x.grade || "C"),
+    reason: sh ? (x.sig?.promoRun ? "shortPromo" : "shortRejection") : autoReason(s),
+    grade: sh ? sh.grade : (s.grade || x.grade || "C"),
     status: "open", last: P, exit: null, closed: null, closeWhy: null, note: "" };
   const id = `paper_${row.m}_${row.t}_${row.opened}_${Date.now()}`;
   trades[id] = Object.assign({ id }, row);
@@ -1187,6 +1212,10 @@ function applyTheme() {
   document.dispatchEvent(new CustomEvent("bh:theme", { detail: { theme: t } }));
 }
 
+/* أوزان المكشوف الثابتة — مقفولة بالكود لحد ما يبقى فيه 100 توقع مكشوف متقيّم */
+const SHORT_W_FIXED = { mktNeg: 1.05, secWeak: 1.05, down: 1.05, promoRun: 1.05, bankrupt: 1.05,
+  dil: 1.05, belowVwap: 1.05, rsi: 1.05, mktPos: 0.85, secStrong: 0.95, insBuy: 0.85 };
+
 /* ---------- البيع على المكشوف: نفس دراسة الارتداد بالمقلوب ---------- */
 function simulateShort(b, P, iv, levels, T, S) {
   if (b.length < 15 || !P) return null;
@@ -1225,8 +1254,10 @@ function simulateShort(b, P, iv, levels, T, S) {
     pT: T ? tAny / N : null, pS: S ? sAny / N : null };
 }
 
-function shortOf(s) {
-  const d = s.d || {}, t = s.b || {}, x = s.x || {};
+function shortOf(s, xin) {
+  /* debug hook */
+  try { window.__shortOf = shortOf; } catch (e) {}
+  const d = s.d || {}, t = s.b || {}, x = xin || s.x || {};
   const bars = parseBars(t.bars), P = n(s.price);
   if (!P || !bars.length || !x.atr) return null;
   const L = d.levels || {}, arr = a => (Array.isArray(a) ? a : []).map(n).filter(v => v != null && v > 0);
@@ -1244,7 +1275,9 @@ function shortOf(s) {
   const dist = (R - P) / x.atr;
   const sim = simulateShort(bars, P, n(t.impliedVol), [...new Set([R, ...res.slice(1, 3), ...sup.slice(0, 3)])], T, stop);
   let pBase = sim && sim.pTfirst != null ? sim.pTfirst : null;
-  const W = Wmap[s.m || MK] || DEFW;
+  /* أوزان المكشوف مقفولة: مفيش تعديل تلقائي عليها قبل 100 توقع مكشوف متقيّم.
+     عشان كده مش بتقرا Wmap (اللي بيتعدل بالتعلم) — دي قيم ثابتة صريحة. */
+  const WS = SHORT_W_FIXED;
   const sig = {
     mktNeg: x.mkt === "negative", mktPos: x.mkt === "positive",
     secWeak: x.sectorStrong === false, secStrong: x.sectorStrong === true,
@@ -1255,8 +1288,8 @@ function shortOf(s) {
   let mult = 1;
   const up = ["mktNeg", "secWeak", "down", "promoRun", "bankrupt", "dil", "belowVwap", "rsi"];
   const downKeys = ["mktPos", "secStrong", "insBuy"];
-  up.forEach(k => { if (sig[k]) mult *= W[k] ?? 1.05; });
-  downKeys.forEach(k => { if (sig[k]) mult *= 1 / (W[k] ?? 1.05); });
+  up.forEach(k => { if (sig[k]) mult *= WS[k] ?? 1.05; });
+  downKeys.forEach(k => { if (sig[k]) mult *= WS[k] ?? 0.85; });
   const pBreak = pBase == null ? null : clamp(pBase * mult, 0, .95);
   const rr = T && stop > P ? (P - T) / (stop - P) : null;
   const near = dist < 1;
@@ -1380,6 +1413,42 @@ function falconHTML() {
 }
 window.__closePlan = () => { state.plan = null; save(); render(); };
 
+/* مستطيلات الدعوم والمقاومات — Series Primitives */
+function zonePrimitive(zones, series, chart) {
+  return {
+    paneViews() {
+      return [{
+        renderer() {
+          return {
+            draw(target) {
+              target.useBitmapCoordinateSpace(scope => {
+                const ctx = scope.context, xr = scope.horizontalPixelRatio, yr = scope.verticalPixelRatio;
+                zones.forEach(z => {
+                  const x1 = chart.timeScale().timeToCoordinate(z.t1), x2 = chart.timeScale().timeToCoordinate(z.t2);
+                  const y1 = series.priceToCoordinate(z.pHi), y2 = series.priceToCoordinate(z.pLo);
+                  if (x1 == null || x2 == null || y1 == null || y2 == null) return;
+                  const X = Math.min(x1, x2) * xr, W = Math.max(2, Math.abs(x2 - x1) * xr);
+                  const Y = Math.min(y1, y2) * yr, H = Math.max(2, Math.abs(y1 - y2) * yr);
+                  ctx.save();
+                  ctx.fillStyle = z.fill;
+                  ctx.fillRect(X, Y, W, H);
+                  ctx.strokeStyle = z.stroke;
+                  ctx.lineWidth = Math.max(1, xr);
+                  ctx.strokeRect(X, Y, W, H);
+                  ctx.fillStyle = z.text;
+                  ctx.font = Math.round(11 * yr) + 'px "IBM Plex Sans Arabic",sans-serif';
+                  ctx.fillText(z.label, X + 4 * xr, Y - 3 * yr);
+                  ctx.restore();
+                });
+              });
+            }
+          };
+        }
+      }];
+    }
+  };
+}
+
 /* ---------- الشارت: TradingView Lightweight Charts (مش الـ widget) ---------- */
 const CHARTS = {};
 function chartTheme() {
@@ -1409,10 +1478,27 @@ function drawCharts() {
     const x = s.x || {}, sh = x.short;
     const line = (price, color, title, style) => { if (price == null) return; try { series.createPriceLine({ price, color, lineWidth: 1, lineStyle: style || 2, axisLabelVisible: true, title }); } catch (e) {} };
     const L2 = (s.d || {}).levels || {};
-    (L2.dailySupport || []).slice(0, 3).forEach(v => line(v, th.up, L("دعم", "support"), 0));
-    (L2.weeklySupport || []).slice(0, 3).forEach(v => line(v, th.up, L("دعم أسبوعي", "weekly support"), 1));
-    (L2.dailyResistance || []).slice(0, 3).forEach(v => line(v, th.down, L("مقاومة", "resistance"), 0));
-    (L2.weeklyResistance || []).slice(0, 3).forEach(v => line(v, th.down, L("مقاومة أسبوعية", "weekly resistance"), 1));
+    /* مناطق: من أول لمسة لحد آخر شمعة، بنص ATR فوق وتحت المستوى */
+    const atr = n(x.atr) || (n(s.price) ? n(s.price) * 0.02 : 0.01);
+    const lastD = bars[bars.length - 1].d;
+    const firstTouch = lvl => {
+      const tol = .25 * atr;
+      for (const b of bars) if (b.l <= lvl + tol && b.h >= lvl - tol) return b.d;
+      return bars[0].d;
+    };
+    const zones = [];
+    const addZone = (lvl, up, label) => {
+      if (lvl == null) return;
+      zones.push({ t1: firstTouch(lvl), t2: lastD, pHi: lvl + atr / 2, pLo: lvl - atr / 2,
+        fill: up ? "rgba(10,125,68,.14)" : "rgba(216,51,15,.13)",
+        stroke: up ? th.up : th.down, text: up ? th.up : th.down,
+        label: label + " " + f2(lvl) });
+    };
+    (L2.dailySupport || []).slice(0, 3).forEach(v => addZone(v, true, L("دعم", "support")));
+    (L2.weeklySupport || []).slice(0, 3).forEach(v => addZone(v, true, L("دعم أسبوعي", "weekly support")));
+    (L2.dailyResistance || []).slice(0, 3).forEach(v => addZone(v, false, L("مقاومة", "resistance")));
+    (L2.weeklyResistance || []).slice(0, 3).forEach(v => addZone(v, false, L("مقاومة أسبوعية", "weekly resistance")));
+    if (zones.length) { try { series.attachPrimitive(zonePrimitive(zones, series, chart)); } catch (e) { console.warn("zones", e); } }
     if (sh) { line(sh.R, th.down, L("دخول مكشوف", "short entry"), 2); line(sh.stop, th.down, L("ستوب مكشوف", "short stop"), 3); line(sh.T, th.up, L("هدف مكشوف", "short target"), 3); }
     else { line(x.target, th.up, L("الهدف", "target"), 3); line(x.stop, th.down, L("الستوب", "stop"), 3); }
     line(n(s.price), "#ff4a1c", L("السعر الحالي", "current price"), 0);
@@ -1990,6 +2076,7 @@ function accHTML() {
   return `<section class="acc">
     <h2>${L("دقة السكرينر — ", "Screener accuracy — ")}${mName}</h2>
     <p class="small">${st.total ? L(`${st.total} توقع متسجّل في ${mName}`, `${st.total} predictions logged in ${mName}`) : L("السجل لسه فاضي", "The log is empty")} · ${esc(dbNote())}</p>
+    <p class="small">${L(`توقعات المكشوف المسجلة: ${st.shortN} — أوزانها مقفولة لحد 100 توقع مكشوف متقيّم.`, `Logged short predictions: ${st.shortN} — their weights stay locked until 100 resolved short predictions.`)}</p>
     <p class="small">${L("كل سهم بيتحلل بيتسجل تلقائي. التقييم بيقرأ الشموع المنشورة على الموقع (آخر 40 يوم تداول) وبيبدأ بعد يوم تداول من التوقع.", "Every analyzed stock is logged automatically. Evaluation reads the candles published on the site (last 40 trading days) and starts one trading day after a prediction.")}</p>
     <div class="accbtns"><button class="pri" data-accbtn="eval">${L("قيّم التوقعات القديمة", "Evaluate past predictions")}</button><button data-accbtn="tune">${L("عدّل الأوزان حسب الدقة", "Tune weights to accuracy")}</button><button data-accbtn="reset">${L("رجّع الأوزان القديمة", "Restore previous weights")}</button></div>
     <div class="big">
@@ -2001,7 +2088,7 @@ function accHTML() {
     <h3>${L("أداء كل تقدير", "Performance by grade")}</h3>
     <ul class="facts">${["A", "B", "C"].map(g => {
       const a = logRows.filter(r => (r.m || "US") === MK && r.grade === g);
-      const r5 = a.map(r => r.ev?.c5 != null && r.price ? r.ev.c5 / r.price - 1 : null).filter(v => v != null);
+      const r5 = a.map(r => r.ev?.c5 != null && r.price ? (r.ev.c5 / r.price - 1) * (r.side === "short" ? -1 : 1) : null).filter(v => v != null);
       const avg = r5.length ? r5.reduce((x, y) => x + y, 0) / r5.length : null;
       const B = a.filter(r => r.ev?.first === "target" || r.ev?.first === "stop");
       const hit = B.length ? B.filter(r => r.ev.first === "target").length / B.length : null;
