@@ -1413,40 +1413,42 @@ function falconHTML() {
 }
 window.__closePlan = () => { state.plan = null; save(); render(); };
 
-/* مستطيلات الدعوم والمقاومات — Series Primitives */
-function zonePrimitive(zones, series, chart) {
-  return {
-    paneViews() {
-      return [{
-        renderer() {
-          return {
-            draw(target) {
-              target.useBitmapCoordinateSpace(scope => {
-                const ctx = scope.context, xr = scope.horizontalPixelRatio, yr = scope.verticalPixelRatio;
-                zones.forEach(z => {
-                  const x1 = chart.timeScale().timeToCoordinate(z.t1), x2 = chart.timeScale().timeToCoordinate(z.t2);
-                  const y1 = series.priceToCoordinate(z.pHi), y2 = series.priceToCoordinate(z.pLo);
-                  if (x1 == null || x2 == null || y1 == null || y2 == null) return;
-                  const X = Math.min(x1, x2) * xr, W = Math.max(2, Math.abs(x2 - x1) * xr);
-                  const Y = Math.min(y1, y2) * yr, H = Math.max(2, Math.abs(y1 - y2) * yr);
-                  ctx.save();
-                  ctx.fillStyle = z.fill;
-                  ctx.fillRect(X, Y, W, H);
-                  ctx.strokeStyle = z.stroke;
-                  ctx.lineWidth = Math.max(1, xr);
-                  ctx.strokeRect(X, Y, W, H);
-                  ctx.fillStyle = z.text;
-                  ctx.font = Math.round(11 * yr) + 'px "IBM Plex Sans Arabic",sans-serif';
-                  ctx.fillText(z.label, X + 4 * xr, Y - 3 * yr);
-                  ctx.restore();
-                });
-              });
-            }
-          };
-        }
-      }];
-    }
-  };
+/* مستطيلات الدعوم والمقاومات — بنية Series Primitives الرسمية (v4.1) */
+class ZoneRenderer {
+  constructor(view) { this._v = view; }
+  draw(target) {
+    const v = this._v;
+    target.useBitmapCoordinateSpace(sc => {
+      if (v.a.x == null || v.b.x == null || v.a.y == null || v.b.y == null) return;
+      const ctx = sc.context, xr = sc.horizontalPixelRatio, yr = sc.verticalPixelRatio;
+      const X = Math.min(v.a.x, v.b.x) * xr, Y = Math.min(v.a.y, v.b.y) * yr;
+      const W = Math.max(2, Math.abs(v.b.x - v.a.x) * xr), H = Math.max(2, Math.abs(v.b.y - v.a.y) * yr);
+      ctx.fillStyle = v.zone.fill;
+      ctx.fillRect(X, Y, W, H);
+      ctx.strokeStyle = v.zone.stroke;
+      ctx.lineWidth = Math.max(1, xr);
+      ctx.strokeRect(X, Y, W, H);
+      ctx.fillStyle = v.zone.text;
+      ctx.font = Math.round(11 * yr) + 'px "IBM Plex Sans Arabic",sans-serif';
+      ctx.fillText(v.zone.label, X + 4 * xr, Y - 3 * yr);
+    });
+  }
+}
+class ZoneView {
+  constructor(src) { this._s = src; this.a = { x: null, y: null }; this.b = { x: null, y: null }; this.zone = src.zone; }
+  update() {
+    const s = this._s._series, c = this._s._chart;
+    if (!s || !c) return;
+    this.a = { x: c.timeScale().timeToCoordinate(this._s.zone.t1), y: s.priceToCoordinate(this._s.zone.pHi) };
+    this.b = { x: c.timeScale().timeToCoordinate(this._s.zone.t2), y: s.priceToCoordinate(this._s.zone.pLo) };
+  }
+  renderer() { return new ZoneRenderer(this); }
+}
+class ZonePrimitive {
+  constructor(zone) { this.zone = zone; this._views = [new ZoneView(this)]; }
+  paneViews() { return this._views; }
+  updateAllViews() { this._views.forEach(v => v.update()); }
+  attached({ chart, series }) { this._chart = chart; this._series = series; this._views.forEach(v => v.update()); }
 }
 
 /* ---------- الشارت: TradingView Lightweight Charts (مش الـ widget) ---------- */
@@ -1498,7 +1500,13 @@ function drawCharts() {
     (L2.weeklySupport || []).slice(0, 3).forEach(v => addZone(v, true, L("دعم أسبوعي", "weekly support")));
     (L2.dailyResistance || []).slice(0, 3).forEach(v => addZone(v, false, L("مقاومة", "resistance")));
     (L2.weeklyResistance || []).slice(0, 3).forEach(v => addZone(v, false, L("مقاومة أسبوعية", "weekly resistance")));
-    if (zones.length) { try { series.attachPrimitive(zonePrimitive(zones, series, chart)); } catch (e) { console.warn("zones", e); } }
+    if (zones.length) {
+      try {
+        zones.forEach(z => series.attachPrimitive(new ZonePrimitive(z)));
+        window.__zoneDiag = (window.__zoneDiag || []).concat([{ t: s.t, zones: zones.length,
+          a: zones[0] && { x: chart.timeScale().timeToCoordinate(zones[0].t1), y: series.priceToCoordinate(zones[0].pHi) } }]);
+      } catch (e) { console.warn("zones", e); }
+    }
     if (sh) { line(sh.R, th.down, L("دخول مكشوف", "short entry"), 2); line(sh.stop, th.down, L("ستوب مكشوف", "short stop"), 3); line(sh.T, th.up, L("هدف مكشوف", "short target"), 3); }
     else { line(x.target, th.up, L("الهدف", "target"), 3); line(x.stop, th.down, L("الستوب", "stop"), 3); }
     line(n(s.price), "#ff4a1c", L("السعر الحالي", "current price"), 0);
