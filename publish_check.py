@@ -31,6 +31,7 @@ def check_market(site, sub, mk):
         return ["%s: scan.json مفقود أو غير صالح" % mk], 0
     errs = []
     stocks = scan.get("stocks") or []
+    print("  %s: %d سهم مدرج" % (mk, len(stocks)))
     if len(stocks) < MIN_STOCKS[mk]:
         errs.append("%s: عدد الأسهم %d أقل من الحد الأدنى %d" % (mk, len(stocks), MIN_STOCKS[mk]))
     asof = scan.get("asOf")
@@ -52,9 +53,18 @@ def check_market(site, sub, mk):
         if len(bars) < 20:
             thin.append("%s(%d)" % (t, len(bars)))
     complete = len(stocks) - len(missing)
-    # صارم: أي سهم في scan.json لازم يكون له fund و tech — الصفحة ما تعرضش صفوف ناقصة
-    if missing:
-        errs.append("%s: %d سهم من %d في scan.json من غير ملفات تفاصيل: %s" % (mk, len(missing), len(stocks), ", ".join(missing[:8])))
+    coverage = 100.0 * complete / max(1, len(stocks))
+    # الشرط: 80% على الأقل من الأسهم المدرجة ليها ملفات تفاصيل
+    if stocks and coverage < 80.0:
+        errs.append("%s: التغطية %.1f%% أقل من 80%% — %d من %d سهم من غير ملفات: %s"
+                    % (mk, coverage, len(missing), len(stocks), ", ".join(missing[:8])))
+    elif missing:
+        print("  تحذير: %s التغطية %.1f%% (ناقص: %s)" % (mk, coverage, ", ".join(missing[:6])))
+    fails = scan.get("failed") or {}
+    if fails:
+        print("  %s: %d سهم فشل التحليل:" % (mk, len(fails)))
+        for t, why in list(fails.items())[:6]:
+            print("    - %s: %s" % (t, why))
     if stocks and complete < MIN_STOCKS[mk]:
         errs.append("%s: أسهم مكتملة %d أقل من الحد الأدنى %d" % (mk, complete, MIN_STOCKS[mk]))
     if thin:

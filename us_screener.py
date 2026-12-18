@@ -1470,12 +1470,14 @@ def main():
     results = []
     with ThreadPoolExecutor(max_workers=cfg["WORKERS"]) as ex:
         futs = {ex.submit(analyze, r["t"], cfg, r): r["t"] for r in deep_rows}
+        failed = {}
         for i, f in enumerate(as_completed(futs), 1):
             sym = futs[f]
             try:
                 results.append(f.result())
                 log(f"  ({i}/{len(futs)}) {sym} ✓")
             except Exception as e:
+                failed[sym] = str(e)[:180] or "فشل التحليل"
                 log(f"  ({i}/{len(futs)}) {sym} ✗ {e}")
     if not results:
         log("فشل تحليل كل الأسهم.")
@@ -1489,10 +1491,17 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
-        # scan.json لازم يغطي نفس الأسهم اللي ليها ملفات تفاصيل — مفيش صفوف ناقصة
-        done = {x["t"] for x in results}
-        scan_rows = [r for r in rows if r["t"] in done]
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(scan_rows, spy20), rows=scan_rows)
+        # scan.json = بالضبط الأسهم اللي الفحص الكامل بيحللها، والفاشل بيتسجل بسببه
+        scan = api_scan(deep_rows, spy20)
+        for st in scan.get("stocks", []):
+            if st["ticker"] in failed:
+                st["status"] = "failed"
+                st["error"] = failed[st["ticker"]]
+            else:
+                st["status"] = "ok"
+        scan["failed"] = failed
+        scan["coverage"] = round(100.0 * len(results) / max(1, len(deep_rows)), 1)
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), scan, rows=deep_rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
