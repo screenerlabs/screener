@@ -39,18 +39,31 @@ function originOk(req) {
   return false;
 }
 
-async function yget(url, ms) {
+const UA = "Mozilla/5.0 (compatible; BessHawk/1.0; +https://screenerlabs.github.io/screener/)";
+
+/* Yahoo بقت بتطلب كوكي وcrumb للـ quoteSummary — بنجيبهم مرة ونحتفظ بيهم */
+let YC = { cookie: null, crumb: null, at: 0 };
+async function yahooCrumb(force) {
+  const now = Date.now();
+  if (!force && YC.crumb && now - YC.at < 1800000) return YC;
+  try {
+    const r1 = await fetch("https://fc.yahoo.com", { headers: { "user-agent": UA }, redirect: "manual" });
+    const sc = r1.headers.get("set-cookie") || "";
+    const cookie = sc.split(";")[0];
+    const r2 = await fetch(YAHOO + "/v1/test/getcrumb", { headers: { "user-agent": UA, cookie } });
+    const crumb = (await r2.text()).trim();
+    if (cookie && crumb && crumb.length < 40) YC = { cookie, crumb, at: now };
+  } catch (e) { /* نسيب القيم القديمة */ }
+  return YC;
+}
+
+async function yget(url, ms, cookie) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms || 8000);
   try {
-    const r = await fetch(url, {
-      signal: ctl.signal,
-      headers: {
-        "user-agent": "Mozilla/5.0 (compatible; BessHawk/1.0; +https://screenerlabs.github.io/screener/)",
-        "accept": "application/json"
-      },
-      cf: { cacheTtl: 0 }
-    });
+    const h = { "user-agent": UA, "accept": "application/json" };
+    if (cookie) h.cookie = cookie;
+    const r = await fetch(url, { signal: ctl.signal, headers: h, cf: { cacheTtl: 0 } });
     if (!r.ok) throw new Error("yahoo " + r.status);
     return await r.json();
   } finally {
@@ -219,6 +232,44 @@ async function routeTech(sym) {
   };
 }
 
+/* ---------- SEC: هوية واضحة + طلبات قليلة ---------- */
+const SEC_UA = "BessHawk research screenerlabs@users.noreply.github.com";
+const SEC_FORMS = ["S-1", "S-1/A", "S-3", "S-3/A", "424B3", "424B5", "424B4", "424B2", "F-1", "F-3"];
+let SEC_CIK = null;
+
+async function secCik(sym) {
+  if (!SEC_CIK) {
+    const r = await fetch("https://www.sec.gov/files/company_tickers.json", { headers: { "user-agent": SEC_UA, "accept": "application/json" } });
+    if (!r.ok) throw new Error("sec tickers " + r.status);
+    const j = await r.json();
+    const map = {};
+    Object.values(j).forEach(o => { map[String(o.ticker).toUpperCase()] = String(o.cik_str).padStart(10, "0"); });
+    SEC_CIK = map;
+  }
+  return SEC_CIK[String(sym).toUpperCase()] || null;
+}
+
+async function routeSec(sym) {
+  const cik = await secCik(sym);
+  if (!cik) return { ok: true, symbol: sym, filings: [], note: "مش لاقي الشركة في SEC" };
+  const r = await fetch("https://data.sec.gov/submissions/CIK" + cik + ".json", { headers: { "user-agent": SEC_UA, "accept": "application/json" } });
+  if (!r.ok) throw new Error("sec submissions " + r.status);
+  const j = await r.json();
+  const rec = ((j.filings || {}).recent) || {};
+  const forms = rec.form || [], dates = rec.filingDate || [], acc = rec.accessionNumber || [], docs = rec.primaryDocument || [];
+  const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  const out = [];
+  for (let i = 0; i < forms.length && out.length < 40; i++) {
+    if (dates[i] < cutoff) continue;
+    if (SEC_FORMS.indexOf(forms[i]) < 0) continue;
+    out.push({ form: forms[i], date: dates[i],
+      url: "https://www.sec.gov/Archives/edgar/data/" + cik.replace(/^0+/, "") + "/" + String(acc[i]).replace(/-/g, "") + "/" + (docs[i] || "") });
+  }
+  const dilution = out.length > 0;
+  return { ok: true, symbol: sym, cik: cik, count: out.length, dilution: dilution, filings: out,
+    note: dilution ? "فيه إيداعات طرح في آخر 90 يوم" : "مفيش إيداعات طرح في آخر 90 يوم" };
+}
+
 async function routeFund(sym) {
   /* السعر والشموع متاحة دايماً. البيانات المالية من quoteSummary وبتفشل كتير،
      فبترجع null بأمانة بدل ما تخترع أرقام. */
@@ -253,8 +304,17 @@ async function routeFund(sym) {
     sources: ["Yahoo Finance chart API via BessHawk worker"]
   };
   try {
-    const sum = await yget(YAHOO + "/v10/finance/quoteSummary/" + encodeURIComponent(sym) +
-      "?modules=defaultKeyStatistics,financialData,summaryDetail,price", 6000);
+    let sum = null;
+    for (let attempt = 0; attempt < 2 && !sum; attempt++) {
+      const yc = await yahooCrumb(attempt === 1);
+      if (!yc.crumb) break;
+      try {
+        sum = await yget(YAHOO + "/v10/finance/quoteSummary/" + encodeURIComponent(sym) +
+          "?modules=defaultKeyStatistics,financialData,summaryDetail,price&crumb=" + encodeURIComponent(yc.crumb), 6000, yc.cookie);
+        if (!(((sum || {}).quoteSummary || {}).result || [])[0]) sum = null;
+      } catch (e) { sum = null; }
+    }
+    if (!sum) throw new Error("no quoteSummary");
     const r = (((sum || {}).quoteSummary || {}).result || [])[0] || {};
     const fd = r.financialData || {}, ks = r.defaultKeyStatistics || {}, sd = r.summaryDetail || {}, pr = r.price || {};
     const raw = v => (v && typeof v === "object" && "raw" in v) ? v.raw : (typeof v === "number" ? v : null);
@@ -304,6 +364,7 @@ export default {
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
       else if (path === "/tech") { body = await routeTech(sym); ttl = TTL.tech; }
       else if (path === "/fund") { body = await routeFund(sym); ttl = TTL.fund; }
+      else if (path === "/sec") { body = await routeSec(sym); ttl = 3600; }
       else return json({ ok: false, reason: "unknown_route" }, 404);
     } catch (e) {
       return json({ ok: false, reason: "unavailable", message: "Yahoo did not answer", price: null }, 200);
@@ -314,7 +375,7 @@ export default {
       headers: cors({ "cache-control": "public, max-age=" + ttl, "x-bh-cache": "miss" })
     });
     try {
-      await cache.put(cacheKey, new Response(JSON.stringify(body), {
+      if (body && body.ok === true) await cache.put(cacheKey, new Response(JSON.stringify(body), {
         status: 200,
         headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=" + ttl }
       }));
