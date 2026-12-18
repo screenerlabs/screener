@@ -1,14 +1,18 @@
 {
-  "name": "سكرينر الأسهم الأمريكية",
-  "short_name": "سكرينر",
+  "name": "BessHawk",
+  "short_name": "BessHawk",
+  "description": "سكرينر الأسهم الأمريكية والمصرية — US and Egyptian stock screener",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ff4a1c",
+  "orientation": "portrait",
+  "background_color": "#0a090a",
+  "theme_color": "#0a090a",
   "icons": [
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }
