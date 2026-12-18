@@ -110,7 +110,19 @@ def market_block(market):
                 chg20 = round(float(h.iloc[-1] / h.iloc[-21] - 1) * 100, 2)
         except Exception:
             pass
-    return {"market": market, "index": ix, "vix": vix, "chg20": chg20,
+    # حركة المؤشرات الحقيقية كل واحد لوحده: SPY و DIA و QQQ للأمريكي، EGX30 للمصري
+    idx = {}
+    if market == "EGX":
+        for nm, sym in (("EGX30", "EGX:EGX30"),):
+            d = tv_index(sym, "egypt")
+            if d:
+                idx[nm] = {"name": d.get("name"), "close": d.get("close"), "chg": d.get("chg")}
+    else:
+        for nm, sym in (("SPY", "AMEX:SPY"), ("DIA", "AMEX:DIA"), ("QQQ", "NASDAQ:QQQ")):
+            d = tv_index(sym, "america")
+            if d:
+                idx[nm] = {"name": d.get("name"), "close": d.get("close"), "chg": d.get("chg")}
+    return {"market": market, "index": ix, "indices": idx, "vix": vix, "chg20": chg20,
             "at": dt.datetime.now(CAIRO).strftime("%Y-%m-%d %H:%M")}
 
 
