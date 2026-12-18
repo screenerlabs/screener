@@ -128,6 +128,58 @@ async function candles(sym, range) {
   return { bars, meta };
 }
 
+
+/* ---------- /db: تخزين محمي ---------- */
+const DB_COLLECTIONS = ["log", "cfg", "watch", "trades"];
+
+async function sha256hex(txt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function dbAuthorised(req, env) {
+  const key = req.headers.get("x-bh-key") || "";
+  if (!key || !env.DB_KEY_HASH) return false;
+  return (await sha256hex(key)) === env.DB_KEY_HASH;
+}
+
+async function dbHandle(req, env, url) {
+  if (!(await dbAuthorised(req, env))) {
+    return json({ ok: false, reason: "unauthorised" }, 401);
+  }
+  if (!env.BESSHAWK_DB) return json({ ok: false, reason: "no_store" }, 503);
+  const col = url.searchParams.get("c") || "";
+  if (DB_COLLECTIONS.indexOf(col) < 0) return json({ ok: false, reason: "bad_collection" }, 400);
+  const id = url.searchParams.get("id") || "";
+
+  if (req.method === "GET") {
+    if (id) {
+      const v = await env.BESSHAWK_DB.get(col + "/" + id);
+      return json({ ok: true, exists: v != null, data: v ? JSON.parse(v) : null });
+    }
+    const list = await env.BESSHAWK_DB.list({ prefix: col + "/", limit: 1000 });
+    const out = [];
+    for (const k of list.keys) {
+      const v = await env.BESSHAWK_DB.get(k.name);
+      if (v) out.push({ id: k.name.slice(col.length + 1), data: JSON.parse(v) });
+    }
+    return json({ ok: true, docs: out });
+  }
+  if (req.method === "PUT" || req.method === "POST") {
+    if (!id) return json({ ok: false, reason: "no_id" }, 400);
+    const body = await req.text();
+    if (body.length > 100000) return json({ ok: false, reason: "too_big" }, 413);
+    await env.BESSHAWK_DB.put(col + "/" + id, body);
+    return json({ ok: true });
+  }
+  if (req.method === "DELETE") {
+    if (!id) return json({ ok: false, reason: "no_id" }, 400);
+    await env.BESSHAWK_DB.delete(col + "/" + id);
+    return json({ ok: true });
+  }
+  return json({ ok: false, reason: "method" }, 405);
+}
+
 /* ---------- المسارات ---------- */
 async function routeQuote(sym) {
   const { bars, meta } = await candles(sym, "5d");
@@ -228,12 +280,13 @@ async function routeFund(sym) {
 }
 
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const url = new URL(req.url);
-    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors() });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors({ "access-control-allow-headers": "content-type, x-bh-key", "access-control-allow-methods": "GET, PUT, POST, DELETE, OPTIONS" }) });
     if (!originOk(req)) return forbidden("origin");
 
     const path = url.pathname.replace(/\/+$/, "");
+    if (path === "/db") return await dbHandle(req, env, url);
     const sym = String(url.searchParams.get("t") || "").toUpperCase();
     if (!SYMBOL_RE.test(sym)) return json({ ok: false, reason: "bad_symbol" }, 400);
 

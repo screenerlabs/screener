@@ -175,13 +175,35 @@
     return Promise.reject(err);
   };
 
-  /* ---------- BH_DB: نفس الواجهة، تخزين على الجهاز ---------- */
+  /* ---------- BH_DB: كلاود محمي بكلمة سر، والجهاز كاحتياطي ---------- */
   var PREFIX = "bh.db.";
-  function all(col) {
+  var KEY_NAME = "bh.dbkey";
+  window.BH_DB_STORE = "device";
+
+  function localAll(col) {
     try { return JSON.parse(localStorage.getItem(PREFIX + col) || "{}"); } catch (e) { return {}; }
   }
-  function put(col, obj) {
+  function localPut(col, obj) {
     try { localStorage.setItem(PREFIX + col, JSON.stringify(obj)); return true; } catch (e) { return false; }
+  }
+  function dbKey() {
+    try { return localStorage.getItem(KEY_NAME) || ""; } catch (e) { return ""; }
+  }
+  function askKey() {
+    var k = window.prompt(L("رمز حفظ بياناتك (من الخزنة). سيبه فاضي عشان تخزّن على الجهاز بس.",
+      "Your data passcode (from your vault). Leave it empty to keep everything on this device only."));
+    if (k && k.trim()) { try { localStorage.setItem(KEY_NAME, k.trim()); } catch (e) {} return k.trim(); }
+    return "";
+  }
+  function remote(path, opt) {
+    var k = dbKey();
+    if (!k) return Promise.reject({ code: "no_key" });
+    var o = Object.assign({ headers: { "x-bh-key": k } }, opt || {});
+    return fetch(WORKER + path, o).then(function (r) {
+      if (r.status === 401) { try { localStorage.removeItem(KEY_NAME); } catch (e) {} throw { code: "bad_key" }; }
+      if (!r.ok) throw { code: "http" };
+      return r.json();
+    });
   }
 
   window.BH_DB = {
@@ -191,40 +213,52 @@
       var id = i < 0 ? "" : String(path).slice(i + 1);
       return {
         get: function () {
-          return Promise.resolve().then(function () {
-            var o = all(col);
-            return { exists: Object.prototype.hasOwnProperty.call(o, id), data: function () { return o[id]; } };
-          });
+          return remote("/db?c=" + encodeURIComponent(col) + "&id=" + encodeURIComponent(id))
+            .then(function (d) { window.BH_DB_STORE = "cloud"; return { exists: !!d.exists, data: function () { return d.data; } }; })
+            .catch(function () {
+              window.BH_DB_STORE = "device";
+              var o = localAll(col);
+              return { exists: Object.prototype.hasOwnProperty.call(o, id), data: function () { return o[id]; } };
+            });
         },
         set: function (obj) {
-          return Promise.resolve().then(function () {
-            var o = all(col);
-            o[id] = Object.assign({ id: id }, obj || {});
-            return put(col, o);
-          });
+          var row = Object.assign({ id: id }, obj || {});
+          return remote("/db?c=" + encodeURIComponent(col) + "&id=" + encodeURIComponent(id), {
+            method: "PUT", headers: { "x-bh-key": dbKey(), "content-type": "application/json" }, body: JSON.stringify(row)
+          }).then(function () { window.BH_DB_STORE = "cloud"; return true; })
+            .catch(function () {
+              window.BH_DB_STORE = "device";
+              var o = localAll(col); o[id] = row; return localPut(col, o);
+            });
         },
         delete: function () {
-          return Promise.resolve().then(function () {
-            var o = all(col);
-            delete o[id];
-            return put(col, o);
-          });
+          return remote("/db?c=" + encodeURIComponent(col) + "&id=" + encodeURIComponent(id), { method: "DELETE" })
+            .then(function () { window.BH_DB_STORE = "cloud"; return true; })
+            .catch(function () {
+              window.BH_DB_STORE = "device";
+              var o = localAll(col); delete o[id]; return localPut(col, o);
+            });
         }
       };
     },
     collection: function (name) {
       return {
         get: function () {
-          return Promise.resolve().then(function () {
-            var o = all(name);
-            return {
-              docs: Object.keys(o).map(function (k) {
-                return { id: k, data: function () { return o[k]; } };
-              })
-            };
-          });
+          return remote("/db?c=" + encodeURIComponent(name))
+            .then(function (d) {
+              window.BH_DB_STORE = "cloud";
+              return { docs: (d.docs || []).map(function (r) { return { id: r.id, data: function () { return r.data; } }; }) };
+            })
+            .catch(function () {
+              window.BH_DB_STORE = "device";
+              var o = localAll(name);
+              return { docs: Object.keys(o).map(function (k) { return { id: k, data: function () { return o[k]; } }; }) };
+            });
         }
       };
-    }
+    },
+    askKey: askKey,
+    hasKey: function () { return !!dbKey(); },
+    store: function () { return window.BH_DB_STORE; }
   };
 })();

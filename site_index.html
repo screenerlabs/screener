@@ -1930,12 +1930,26 @@ sample = Object.assign(function (p) { return window.BH_ASK(p); }, {
   limits: async function () { return { webSearch: true }; }
 });
 db = window.BH_DB;
+/* مرة واحدة: يطلب رمز الحفظ لو مش محفوظ على الجهاز */
+setTimeout(function () { try { if (db && db.hasKey && !db.hasKey()) db.askKey(); } catch (e) {} }, 1500);
 loadLog(); loadWL(); loadTR();
 lock();
 setStatus(readyMsg());
 setTimeout(function () {
   var f = document.getElementById("foot");
-  if (f) f.insertAdjacentHTML("beforeend", '<div class="small" style="margin-top:10px;opacity:.75">' + L("النسخة: ", "Build: ") + "__BUILD__" + '</div>');
+  if (f) {
+    f.insertAdjacentHTML("beforeend", '<div class="small" style="margin-top:10px;opacity:.75">' + L("النسخة: ", "Build: ") + "__BUILD__" + '</div>');
+    var sd = document.createElement("div");
+    sd.className = "small";
+    sd.style.cssText = "margin-top:4px;opacity:.75";
+    f.appendChild(sd);
+    setInterval(function () {
+      var st = (window.BH_DB && window.BH_DB.store) ? window.BH_DB.store() : "device";
+      sd.textContent = st === "cloud"
+        ? L("التخزين: كلاود محمي، متزامن على أجهزتك", "Storage: protected cloud, synced across your devices")
+        : L("التخزين: على الجهاز ده بس", "Storage: this device only");
+    }, 2500);
+  }
 }, 300);
 }
 </script>
