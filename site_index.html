@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797615609"></script>
+<script src="bh_data.js?v=1797615746"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -1098,7 +1098,7 @@ function render() {
   renderTabs(); renderRegime(); renderAlerts(); renderReport();
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
-  $("meta").textContent = state.stocks.length ? (state.asOf ? L("البيانات: ", "Data: ") + state.asOf : "") : "";
+  $("meta").textContent = state.stocks.length ? (state.asOf ? L("البيانات: ", "Data: ") + state.asOf + (function () { try { var m = String(state.asOf).match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/); if (!m) return ""; var t = new Date(m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":00-05:00").getTime(); var mins = Math.round((Date.now() - t) / 60000); if (mins > 25) return " · " + L("اللقطة قديمة (" + mins + " دقيقة) — اضغط «ابدأ الفحص» للتحديث", "snapshot is " + mins + " min old — press Scan to refresh"); } catch (e) {} return ""; })() : "") : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
   if (state.tab === "hawk") { $("meta").textContent = ""; $("list").innerHTML = hawkHTML(); return; }
   if (PRO && state.tab === "opps") state.tab = "all";
