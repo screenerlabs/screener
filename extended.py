@@ -54,6 +54,28 @@ def session_now(now_et):
     return "closed", "السوق مقفول"
 
 
+def yahoo_news(sym, n=5):
+    url = "https://query1.finance.yahoo.com/v1/finance/search?q=%s&newsCount=%d&quotesCount=1" % (sym, n)
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.load(r)
+        return [str(x.get("title") or "") for x in (d.get("news") or [])][:n]
+    except Exception:
+        return []
+
+
+def classify(titles):
+    """تصنيف عناوين الأخبار بقواعد الكلمات — مفيش نموذج لغة هنا."""
+    txt = " ".join(titles).lower()
+    promo = bool(re.search(r"surge|soar|rocket|skyrocket|jump|rally|moon|hype|viral|best.?performer|explode", txt))
+    real = bool(re.search(r"earnings|revenue|guidance|contract|partnership|approval|fda|merger|acquisition|results|beats|wins", txt))
+    offering = bool(re.search(r"offering|dilut|shelf|registered direct|private placement|\batm\b|warrant|stock sale", txt))
+    neg = bool(re.search(r"miss|cut|downgrade|lawsuit|probe|investigation|halt|delay|warns|slump|plunge", txt))
+    kind = "offering" if offering else ("negative" if neg and not real else ("real" if real else ("promotional" if promo else "neutral")))
+    return {"kind": kind, "promo": promo, "real": real, "offering": offering, "neg": neg, "n": len(titles)}
+
+
 def verdict(row, side):
     """حكم ملوّن من العناصر الثابتة: الخبر، المالية، التخفيف."""
     news = (row.get("news") or "").lower()
@@ -102,10 +124,47 @@ def main():
                        "regClose": px, "regChg": r.get("change")})
     picked.sort(key=lambda z: (-(z["dollar"]), -abs(z["chg"] or 0)))
     picked = picked[:TOP]
+    # أرجل الحكم: الخبر، المالية، التخفيف
+    scan = {}
+    try:
+        scan_path = os.path.join(site, "data", "api", "scan.json")
+        if os.path.exists(scan_path):
+            sd = json.load(open(scan_path, encoding="utf-8"))
+            scan = {x.get("ticker"): x for x in sd.get("stocks", [])}
+    except Exception:
+        scan = {}
     for p in picked:
-        v, why = verdict(p, state)
+        titles = yahoo_news(p["t"])
+        cls = classify(titles)
+        fin = scan.get(p["t"])
+        if fin:
+            finLeg = {"k": "المالية", "status": "ok",
+                      "value": "درجة %s · F %s · Z %s" % (fin.get("score", "—"), fin.get("fScore", "—"), fin.get("altmanZ", "—")),
+                      "reason": ""}
+            strong = (fin.get("score") or 0) >= 60
+        else:
+            finLeg = {"k": "المالية", "status": "na", "value": "—",
+                      "reason": "السهم مش في الفحص التفصيلي المنشور، فالدرجة و F و Z مش متاحين"}
+            strong = False
+        newsLeg = {"k": "الخبر", "status": "ok" if titles else "na",
+                   "value": {"real": "خبر حقيقي", "promotional": "دعائي", "offering": "طرح أسهم",
+                             "negative": "سلبي", "neutral": "عادي"}.get(cls["kind"], "عادي") if titles else "—",
+                   "reason": "" if titles else "مفيش عناوين من Yahoo دلوقتي",
+                   "titles": titles[:3]}
+        dilLeg = {"k": "التخفيف (SEC)", "status": "na", "value": "—",
+                  "reason": "SEC بيحجب سيرفراتنا (403) حتى مع User-Agent صحيح"}
+        if cls["offering"] or (cls["neg"] and not cls["real"]):
+            v, why = "red", "الحركة مربوطة بطرح أسهم أو خبر سلبي، غالباً هتتعكس"
+        elif cls["real"] and strong:
+            v, why = "green", "خبر حقيقي وشركة ماليتها قوية، تابعه عند الفتح"
+        elif cls["real"]:
+            v, why = "yellow", "خبر حقيقي بس المالية مش مؤكدة، محتاج تأكيد"
+        else:
+            v, why = "yellow", "محتاج تأكيد: مفيش خبر مادي واضح"
         p["verdict"] = v
         p["verdictWhy"] = why
+        p["legs"] = [newsLeg, finLeg, dilLeg]
+        p["newsKind"] = cls["kind"]
     out["stocks"] = picked
     out["count"] = len(picked)
     os.makedirs(os.path.join(site, "data", "api"), exist_ok=True)
