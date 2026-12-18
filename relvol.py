@@ -84,6 +84,48 @@ def rel_volume_intraday(sym, now_et=None):
             "avg": int(avg), "sessions": len(hist), "asof": now_et.strftime("%Y-%m-%d %H:%M ET")}
 
 
+def tv_premarket(tickers, exch_map=None):
+    """حجم ما قبل الافتتاح من TradingView scanner — طلب واحد لكل الأسهم.
+    بيرجع {ticker: {pm_vol, pm_close, pm_chg, pm_gap}}"""
+    import urllib.request as ur
+    syms = []
+    for t in tickers:
+        ex = (exch_map or {}).get(t, "NASDAQ")
+        syms.append("%s:%s" % (ex, t))
+    body = {"symbols": {"tickers": syms, "query": {"types": []}},
+            "columns": ["name", "close", "volume", "premarket_volume", "premarket_change", "premarket_close", "premarket_gap"]}
+    req = ur.Request("https://scanner.tradingview.com/america/scan", data=json.dumps(body).encode(),
+                     headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"})
+    out = {}
+    try:
+        with ur.urlopen(req, timeout=25) as r:
+            d = json.load(r)
+    except Exception as e:
+        return out
+    for row in d.get("data", []) or []:
+        v = row.get("d") or []
+        if len(v) < 7:
+            continue
+        out[str(v[0]).upper()] = {"pm_vol": v[3], "pm_chg": v[4], "pm_close": v[5], "pm_gap": v[6], "close": v[1], "volume": v[2]}
+    return out
+
+
+def nasdaq_premarket(sym):
+    """مصدر تاني للتأكيد: صفحة التداول الممتد على ناسداك (ممكن ترفض)."""
+    url = "https://www.nasdaq.com/market-activity/stocks/%s/extended-trading" % sym.lower()
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            html = r.read().decode("utf-8", "ignore")
+        import re
+        m = re.search(r'"preMarketVolume"[^0-9]{0,20}([0-9,]+)', html)
+        if m:
+            return int(m.group(1).replace(",", ""))
+    except Exception:
+        return None
+    return None
+
+
 if __name__ == "__main__":
     import sys
     for sym in (sys.argv[1:] or ["WIMI"]):

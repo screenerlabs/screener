@@ -206,6 +206,69 @@ def build_table(quotes, cfg):
         df = cand
     except Exception as e:
         log("تعذر حساب الحجم النسبي بالنافذة: %s" % e)
+    # ---- حجم ما قبل الافتتاح من TradingView (مصدر واحد لكل الأسهم) ----
+    try:
+        import relvol as _rv
+        now_et2 = dt.datetime.now(ET)
+        pm_source = None
+        if now_et2.time() < dt.time(9, 30):
+            exmap = {}
+            for q in quotes:
+                e = (q.get("exchange") or "").upper()
+                exmap[(q.get("symbol") or "").upper()] = "NASDAQ" if e in ("NMS", "NGM", "NCM") else ("NYSE" if e in ("NYQ", "NYS") else "AMEX")
+            pm = _rv.tv_premarket(list(df["t"]), exmap)
+            if pm:
+                pm_source = "TradingView"
+            # ملف تاريخ لبناء متوسط 10 جلسات
+            hist_path = os.path.join(cfg.get("SITE") or ".", "data", "api", "premarket_hist.json")
+            try:
+                hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
+            except Exception:
+                hist = {}
+            today_key = now_et2.strftime("%Y-%m-%d")
+            for i, r in df.iterrows():
+                g = pm.get(r["t"]) or {}
+                vol_pm = g.get("pm_vol")
+                if vol_pm in (None, 0):
+                    vol_pm = _rv.nasdaq_premarket(r["t"]) if pm_source is None else vol_pm
+                    if vol_pm:
+                        pm_source = "Nasdaq"
+                days = hist.get(r["t"], {})
+                if vol_pm:
+                    days[today_key] = vol_pm
+                    hist[r["t"]] = days
+                past = [v for d, v in sorted(days.items()) if d != today_key and v][-10:]
+                if vol_pm and len(past) >= 10:
+                    avg = sum(past) / len(past)
+                    df.at[i, "rel"] = round(vol_pm / avg, 2)
+                    df.at[i, "relBasis"] = "premarket_tv"
+                    df.at[i, "relWindow"] = "04:00–09:30 ET"
+                    df.at[i, "relToday"] = int(vol_pm)
+                    df.at[i, "relAvg"] = int(avg)
+                    df.at[i, "relSrc"] = pm_source
+                    df.at[i, "volAsOf"] = now_et2.strftime("%Y-%m-%d %H:%M ET")
+                else:
+                    df.at[i, "rel"] = None
+                    df.at[i, "relBasis"] = "premarket_building"
+                    df.at[i, "relToday"] = int(vol_pm) if vol_pm else None
+                    df.at[i, "relAvg"] = None
+                    df.at[i, "relSrc"] = pm_source
+                    df.at[i, "relWindow"] = "04:00–09:30 ET"
+                    df.at[i, "volAsOf"] = now_et2.strftime("%Y-%m-%d %H:%M ET")
+                    df.at[i, "pmDollar"] = (vol_pm or 0) * (g.get("pm_close") or r["price"] or 0)
+                    df.at[i, "pmChg"] = g.get("pm_chg")
+            try:
+                os.makedirs(os.path.dirname(hist_path), exist_ok=True)
+                json.dump(hist, open(hist_path, "w", encoding="utf-8"), ensure_ascii=False)
+            except Exception:
+                pass
+            if df["rel"].notna().any():
+                df = df.sort_values(["rel", "vol"], ascending=False, na_position="last")
+            else:
+                df = df.sort_values(["pmDollar", "pmChg"], ascending=False, na_position="last")
+            return df.head(int(cfg["TOP_N"])).reset_index(drop=True)
+    except Exception as e:
+        log("تعذر جلب حجم ما قبل الافتتاح: %s" % e)
     df = df.sort_values(["rel", "vol"], ascending=False, na_position="last")
     return df.head(int(cfg["TOP_N"])).reset_index(drop=True)
 
@@ -961,7 +1024,8 @@ def api_scan(rows, spy20):
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
             "relBasis": r.get("relBasis"), "volAsOf": r.get("volAsOf"), "relWindow": r.get("relWindow"),
-            "relToday": r.get("relToday"), "relAvg": r.get("relAvg"), "avgWindow": "3 شهور",
+            "relToday": r.get("relToday"), "relAvg": r.get("relAvg"), "relSrc": r.get("relSrc"),
+            "pmDollar": r.get("pmDollar"), "pmChg": r.get("pmChg"), "avgWindow": "3 شهور",
             "headline": "", "newsUrl": None,
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
@@ -1471,6 +1535,7 @@ def main():
     args = ap.parse_args()
 
     cfg = dict(CONFIG)
+    cfg["SITE"] = args.site or "."
     cfg.update(MIN_PRICE=args.min_price, MAX_PRICE=args.max_price, TOP_N=args.top, DEEP_N=args.deep,
                MIN_REL_VOLUME=args.min_rel, LONG_SCORE=args.long, SHORT_SCORE=args.short)
 
