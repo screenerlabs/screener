@@ -170,7 +170,10 @@ jobs:
         run: |
           set -e
           test -f site/index.html || { echo "::error::site/index.html is missing - refusing to publish"; exit 1; }
-          test -f site/data/quick.json || { echo "::error::site/data/quick.json is missing - refusing to publish"; exit 1; }
+          # الملف اللي الصفحة بتقراه فعلاً
+          if [ ! -f site/data/api/scan.json ] && [ ! -f site/data/api/egx/scan.json ]; then
+            echo "::error::no published scan.json for either market - refusing to publish"; exit 1
+          fi
           echo "files to publish:"
           find site -type f | sort
           du -sh site
