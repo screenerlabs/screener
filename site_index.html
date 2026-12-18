@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797616863"></script>
+<script src="bh_data.js?v=1797618186"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -822,12 +822,8 @@ async function fetchRegime(mk) {
     if (!r || typeof r !== "object") return;
     const lv = n(r.level), m50 = n(r.ma50), m200 = n(r.ma200), vix = n(r.vix);
     let st = null;
-    if (lv != null && m50 != null) {
-      const a50 = lv > m50, a200 = m200 == null ? a50 : lv > m200;
-      st = a50 && a200 ? "up" : !a50 && !a200 ? "down" : "side";
-      if (st === "up" && vix != null && vix > 25) st = "side";
-      if (st === "side" && vix != null && vix > 30) st = "down";
-    }
+    const chgIdx = n(r.chg);
+    if (chgIdx != null) { st = chgIdx >= 0.5 ? "up" : chgIdx <= -0.5 ? "down" : "side"; }
     state.regime = state.regime || {};
     state.regime[mk] = { date: today(), state: st, level: lv, chg: n(r.chg), ma50: m50, ma200: m200, chg20: n(r.chg20), vix, index: r.index || "", note: r.note || "" };
     save(); renderRegime();
@@ -836,11 +832,10 @@ async function fetchRegime(mk) {
 function renderRegime() {
   const g = state.regime?.[cfg().mkt], el = $("regime"); if (!el) return;
   if (!g || state.tab === "acc" || state.tab === "hawk") { el.innerHTML = ""; return; }
-  if (g.level == null || g.chg == null) { el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: ${L("بيانات المؤشر مش متاحة", "index data unavailable")}</b></div>`; return; }
-  const lab = { up: L("إيجابي", "Positive"), down: L("سلبي", "Negative"), side: L("محايد", "Neutral") }[g.state] || L("غير واضح", "Unclear");
+  if (g.level == null || g.chg == null) { el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: ${L("بيانات المؤشر مش متاحة", "index data unavailable")}</b></div>`; return; } const lab = { up: L("إيجابي", "Positive"), down: L("سلبي", "Negative"), side: L("محايد", "Neutral") }[g.state] || L("غير واضح", "Unclear");
   const cls = g.state === "up" ? "up" : g.state === "down" ? "down" : "";
   if (!PRO) { el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b>${g.note ? ` <span class="small" dir="auto">· ${esc(g.note)}</span>` : ""}</div>`; return; }
-  el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b> <span class="small">${esc(g.index)} <span class="num">${f2(g.level)}</span> <span class="num ${g.chg >= 0 ? "up" : "down"}">${pct2(g.chg)}</span> · MA50 <span class="num">${f2(g.ma50)}</span> · MA200 <span class="num">${f2(g.ma200)}</span>${g.vix != null ? ` · VIX <span class="num">${f2(g.vix)}</span>` : ""} · ${esc(g.date)}</span>${g.note ? `<div class="small" dir="auto">${esc(g.note)}</div>` : ""}</div>`;
+  el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b> <span class="small">${esc(g.index)} <span class="num">${f2(g.level)}</span> · MA50 <span class="num">${f2(g.ma50)}</span> · MA200 <span class="num">${f2(g.ma200)}</span>${g.vix != null ? ` · VIX <span class="num">${f2(g.vix)}</span>` : ""} · ${esc(g.date)}</span>${g.note ? `<div class="small" dir="auto">${esc(g.note)}</div>` : ""}</div>`;
 }
 
 function errMsg(e) {
