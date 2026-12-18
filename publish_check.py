@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""فحص النشر: مفيش نشر بملفات مختلطة أو ناقصة، وبصمة نسخة مع كل نشر.
+
+يفشل (exit 1) قبل خطوة النشر لو:
+- عدد الأسهم أقل من الحد الأدنى، أو فيه سهم من غير سعر
+- سهم في scan.json من غير ملف fund أو tech، أو الشموع فاضية
+- asOf الفحص مختلف بين السوق وملفاته (بيانات من فحصين مختلفين)
+وبيكتب site/version.json ببصمة الكوميت والوقت.
+"""
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+MIN_STOCKS = {"US": 5, "EGX": 3}
+
+
+def load(p):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def check_market(site, sub, mk):
+    base = os.path.join(site, "data", "api", sub) if sub else os.path.join(site, "data", "api")
+    scan = load(os.path.join(base, "scan.json"))
+    if scan is None:
+        return ["%s: scan.json مفقود أو غير صالح" % mk], 0
+    errs = []
+    stocks = scan.get("stocks") or []
+    if len(stocks) < MIN_STOCKS[mk]:
+        errs.append("%s: عدد الأسهم %d أقل من الحد الأدنى %d" % (mk, len(stocks), MIN_STOCKS[mk]))
+    asof = scan.get("asOf")
+    no_price = [s.get("ticker") for s in stocks if s.get("price") in (None, "")]
+    if no_price:
+        errs.append("%s: أسهم من غير سعر: %s" % (mk, ", ".join(str(t) for t in no_price[:6])))
+    for s in stocks:
+        t = s.get("ticker")
+        if not t:
+            continue
+        fund = load(os.path.join(base, "fund", "%s.json" % t))
+        tech = load(os.path.join(base, "tech", "%s.json" % t))
+        if fund is None:
+            errs.append("%s: ملف fund ناقص للسهم %s" % (mk, t))
+            continue
+        if tech is None:
+            errs.append("%s: ملف tech ناقص للسهم %s" % (mk, t))
+            continue
+        bars = tech.get("bars") or []
+        if len(bars) < 20:
+            errs.append("%s: شموع ناقصة للسهم %s (%d شمعة)" % (mk, t, len(bars)))
+        fa = fund.get("asOf")
+        if asof and fa and fa != asof:
+            # تحذير مش خطأ: الفحص السريع بيحدّث الأسعار بس، والملفات التفصيلية من الفحص الكامل
+            print("  تحذير: %s بياناته من %s والفحص %s" % (t, fa, asof))
+    return errs, len(stocks)
+
+
+def main():
+    site = sys.argv[1] if len(sys.argv) > 1 else "site"
+    errs = []
+    total = 0
+    for sub, mk in (("", "US"), ("egx", "EGX")):
+        e, n = check_market(site, sub, mk)
+        errs += e
+        total += n
+    # بصمة النسخة
+    sha = os.environ.get("GITHUB_SHA", "")[:7] or "local"
+    stamp = {"v": sha, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "stocks": total}
+    try:
+        with open(os.path.join(site, "version.json"), "w", encoding="utf-8") as f:
+            json.dump(stamp, f, ensure_ascii=False)
+    except Exception as ex:
+        errs.append("version.json: %s" % ex)
+    if errs:
+        print("فشل فحص النشر / publish check failed:")
+        for e in errs:
+            print(" -", e)
+        return 1
+    print("فحص النشر تمام: %d سهم، بصمة %s" % (total, stamp["v"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -123,7 +123,17 @@ jobs:
             curl -fsSL "$BASE/data/api/report_${k}_${m}.json" -o "site/data/api/report_${k}_${m}.json" || rm -f "site/data/api/report_${k}_${m}.json"
           done; done
 
+      - name: Trading calendar
+        id: cal
+        run: |
+          if [ "${{ steps.m.outputs.mode }}" = "egx" ]; then
+            python market_calendar.py EGX || echo "closed=1" >> "$GITHUB_OUTPUT"
+          else
+            python market_calendar.py US || echo "closed=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run screener
+        if: steps.cal.outputs.closed != '1' || github.event_name == 'workflow_dispatch' 
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
@@ -175,10 +185,8 @@ jobs:
         run: |
           set -e
           test -f site/index.html || { echo "::error::site/index.html is missing - refusing to publish"; exit 1; }
-          # الملف اللي الصفحة بتقراه فعلاً
-          if [ ! -f site/data/api/scan.json ] && [ ! -f site/data/api/egx/scan.json ]; then
-            echo "::error::no published scan.json for either market - refusing to publish"; exit 1
-          fi
+          # فحص كامل: عدد أدنى، أسعار موجودة، ملفات fund/tech لكل سهم، وبصمة نسخة
+          python publish_check.py site
           echo "files to publish:"
           find site -type f | sort
           du -sh site

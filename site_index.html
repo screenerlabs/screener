@@ -1930,8 +1930,20 @@ sample = Object.assign(function (p) { return window.BH_ASK(p); }, {
   limits: async function () { return { webSearch: true }; }
 });
 db = window.BH_DB;
-/* مرة واحدة: يطلب رمز الحفظ لو مش محفوظ على الجهاز */
-setTimeout(function () { try { if (db && db.hasKey && !db.hasKey()) db.askKey(); } catch (e) {} }, 1500);
+/* نسخة أحدث على السيرفر؟ نعيد التحميل مرة واحدة (بدل ما آيفون يعرض نسخة قديمة) */
+(function () {
+  try {
+    fetch("version.json?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+      if (!v || !v.v) return;
+      var cur = "__BUILD__".split(" ")[0];
+      var done = localStorage.getItem("bh.reloadedFor");
+      if (v.v && v.v !== cur && done !== v.v) {
+        localStorage.setItem("bh.reloadedFor", v.v);
+        location.reload();
+      }
+    });
+  } catch (e) {}
+})();
 loadLog(); loadWL(); loadTR();
 lock();
 setStatus(readyMsg());
@@ -1947,8 +1959,60 @@ setTimeout(function () {
       var st = (window.BH_DB && window.BH_DB.store) ? window.BH_DB.store() : "device";
       sd.textContent = st === "cloud"
         ? L("التخزين: كلاود محمي، متزامن على أجهزتك", "Storage: protected cloud, synced across your devices")
-        : L("التخزين: على الجهاز ده بس", "Storage: this device only");
+        : L("التخزين: على الجهاز ده بس — صدّر نسخة احتياطية", "Storage: this device only — export a backup");
     }, 2500);
+    /* تصدير واستيراد: السجل والقايمة والصفقات في ملف JSON */
+    var bar = document.createElement("div");
+    bar.style.cssText = "margin-top:8px;display:flex;gap:8px;flex-wrap:wrap";
+    var ex = document.createElement("button");
+    ex.type = "button";
+    ex.className = "btn2";
+    ex.textContent = L("صدّر بياناتي", "Export my data");
+    var im = document.createElement("button");
+    im.type = "button";
+    im.className = "btn2";
+    im.textContent = L("استورد نسخة", "Import a backup");
+    var file = document.createElement("input");
+    file.type = "file";
+    file.accept = "application/json,.json";
+    file.style.display = "none";
+    ex.addEventListener("click", function () {
+      var out = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("bh.db.") === 0) out[k] = localStorage.getItem(k);
+      }
+      var blob = new Blob([JSON.stringify({ app: "BessHawk", at: new Date().toISOString(), data: out }, null, 1)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "besshawk-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    });
+    im.addEventListener("click", function () { file.click(); });
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var j = JSON.parse(String(rd.result));
+          var d = (j && j.data) || j || {};
+          var n = 0;
+          Object.keys(d).forEach(function (k) {
+            if (k.indexOf("bh.db.") === 0) { localStorage.setItem(k, d[k]); n++; }
+          });
+          setStatus(L("تم استيراد " + n + " مجموعة ✓ إعادة تحميل…", "Imported " + n + " collections ✓ reloading…"));
+          setTimeout(function () { location.reload(); }, 800);
+        } catch (e) { setStatus("<b>" + esc(L("الملف مش صالح", "That file is not valid")) + "</b>"); }
+      };
+      rd.readAsText(f);
+    });
+    bar.appendChild(ex);
+    bar.appendChild(im);
+    bar.appendChild(file);
+    f.appendChild(bar);
   }
 }, 300);
 }
