@@ -1493,9 +1493,9 @@ function tradesHTML() {
   const open = list.filter(z => z.status === "open").sort((a, b) => a.opened < b.opened ? 1 : -1);
   const closed = list.filter(z => z.status === "closed").sort((a, b) => (a.closed || "") < (b.closed || "") ? 1 : -1).slice(0, 20);
   const st = trStats(list);
-  const bar = (label, v, nn, avg) => `<div class="brow"><span>${label}</span><span class="tr"><i style="width:${v == null ? 0 : Math.round(v * 100)}%"></i></span><span class="num">${pp(v)} · ${pct(avg)} · ${nn}</span></div>`;
-  const row = z => { const pl = trPL(z); return `<div class="trow"><div class="top"><span><span class="tk">${esc(z.t)}</span> <span class="small">${z.side === "short" ? `<span class="chip shside">${L("مكشوف", "Short")}</span> ` : ""}${rsn(z.reason)}${z.grade ? ` · <span class="grade ${esc(z.grade)}">${esc(z.grade)}</span>` : ""}</span></span><span class="num ${pl && pl.pct >= 0 ? "up" : "down"}" style="font-weight:800">${pl ? pct(pl.pct) : "—"}</span></div>
-    <div class="meta2">${L("دخول", "Entry")} <span class="num">${cur}${f2(z.entry)}</span> · <span class="num">${z.shares || 0}</span> ${L("سهم", "shares")} · ${esc(z.opened)}${z.status === "open" ? ` · ${L("آخر سعر", "last")} <span class="num">${z.last != null ? f2(z.last) : "—"}</span> <span class="small">${z.lastTs ? new Date(z.lastTs).toLocaleTimeString(LANG === "en" ? "en-GB" : "ar-EG", { hour: "2-digit", minute: "2-digit" }) : L("لسه ما اتحدّثش", "not updated yet")}</span> <span class="num">${f2(z.last)}</span>` : ` · ${L("خروج", "exit")} <span class="num">${f2(z.exit)}</span> ${esc(z.closed || "")}${z.closeWhy ? " · " + esc({ target: L("وصل الهدف", "hit target"), stop: L("ضرب الإلغاء", "stopped out"), manual: L("قفلتها", "closed by you") }[z.closeWhy] || "") : ""}`}${z.stop ? ` · ${L("الإلغاء", "stop")} <span class="num">${f2(z.stop)}</span>` : ""}${z.target ? ` · ${L("الهدف", "target")} <span class="num">${f2(z.target)}</span>` : ""}${pl && pl.amt ? ` · <span class="num">${cur}${f2(pl.amt)}</span>` : ""}</div>
+  const bar = (label, v, nn, avg) => `<div class="brow"><span>${label}</span><span class="tr"><i style="width:${v == null ? 0 : Math.round(v * 100)}%"></i></span><span class="num">${pp(v)} · ${pct2(avg)} · ${nn}</span></div>`;
+  const row = z => { const pl = trPL(z); return `<div class="trow"><div class="top"><span><span class="tk">${esc(z.t)}</span> <span class="small">${z.side === "short" ? `<span class="chip shside">${L("مكشوف", "Short")}</span> ` : ""}${rsn(z.reason)}${z.grade ? ` · <span class="grade ${esc(z.grade)}">${esc(z.grade)}</span>` : ""}</span></span><span class="num ${pl && pl.pct >= 0 ? "up" : "down"}" style="font-weight:800">${pl ? pct2(pl.pct) : "—"}${pl && pl.amt ? ` <small class="num">${pl.amt >= 0 ? "+" : "−"}${cur}${f2(Math.abs(pl.amt))}</small>` : ""}</span></div>
+    <div class="meta2">${L("دخول", "Entry")} <span class="num">${cur}${f2(z.entry)}</span> · <span class="num">${z.shares || 0}</span> ${L("سهم", "shares")} · ${esc(z.opened)}${z.status === "open" ? ` · ${L("آخر سعر", "last")} <span class="num">${z.last != null ? f2(z.last) : "—"}</span> <span class="small">${z.lastAt ? new Date(z.lastAt).toLocaleTimeString(LANG === "en" ? "en-GB" : "ar-EG", { hour: "2-digit", minute: "2-digit" }) : L("لسه ما اتحدّثش", "not updated yet")}</span> <span class="num">${f2(z.last)}</span>` : ` · ${L("خروج", "exit")} <span class="num">${f2(z.exit)}</span> ${esc(z.closed || "")}${z.closeWhy ? " · " + esc({ target: L("وصل الهدف", "hit target"), stop: L("ضرب الإلغاء", "stopped out"), manual: L("قفلتها", "closed by you") }[z.closeWhy] || "") : ""}`}${z.stop ? ` · ${L("الإلغاء", "stop")} <span class="num">${f2(z.stop)}</span>` : ""}${z.target ? ` · ${L("الهدف", "target")} <span class="num">${f2(z.target)}</span>` : ""}${pl && pl.amt ? ` · <span class="num">${cur}${f2(pl.amt)}</span>` : ""}</div>
     ${trBar(z)}
     ${z.note ? `<div class="meta2" dir="auto">${esc(z.note)}</div>` : ""}
     ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
@@ -1518,7 +1518,7 @@ function tradesHTML() {
     <div class="big">
       <div><small>${L("صفقات مقفولة", "Closed trades")}</small><span class="num">${st.n}</span></div>
       <div><small>${L("نسبة الكسب", "Win rate")}</small><span class="num">${pp(st.win)}</span></div>
-      <div><small>${L("الربح / الخسارة", "Profit / loss")}</small><span class="num ${st.sum >= 0 ? "up" : "down"}">${cur}${f2(st.sum)}</span></div>
+      <div><small>${L("الربح / الخسارة", "Profit / loss")}</small><span class="num ${st.sum > 0 ? "up" : st.sum < 0 ? "down" : ""}">${st.sum < 0 ? "−" : ""}${cur}${f2(Math.abs(st.sum))}</span></div>
       <div><small>${L("متوسط R", "Average R")}</small><span class="num">${st.avgR != null ? st.avgR.toFixed(2) : "—"}</span></div>
     </div>
     ${st.byReason.length ? `<h3>${L("حسب السبب (نسبة الكسب · متوسط الربح · العدد)", "By reason (win rate · avg return · count)")}</h3>${st.byReason.map(b => bar(rsn(b.k), b.win, b.n, b.avg)).join("")}` : ""}
@@ -1566,6 +1566,8 @@ document.addEventListener("click", function (e) {
   setTimeout(function () { try { state.tab = "all"; state.focus = t; save(); render(); } catch (er) {} }, 400);
 });
 
+
+const pct2 = v => n(v) == null ? "—" : (n(v) > 0 ? "+" : "") + n(v).toFixed(Math.abs(n(v)) < 1 && n(v) !== 0 ? 2 : 1) + "%";
 async function tradesClick(e) {
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
   const cb = e.target.closest("[data-tclose]");
@@ -1597,7 +1599,7 @@ Return ONLY JSON: {"results":[{"id":"","last":null,"high":null,"low":null}]}`;
     const r = await ask(p); let k = 0;
     for (const q of (Array.isArray(r?.results) ? r.results : [])) {
       const z = TR.find(y => y.id === q.id); if (!z) continue;
-      const nz = Object.assign({}, z, { last: n(q.last) ?? z.last, lastTs: n(q.last) != null ? Date.now() : z.lastTs });
+      const nz = Object.assign({}, z, { last: n(q.last) ?? z.last, lastAt: n(q.last) != null ? Date.now() : z.lastAt });
       const hi = n(q.high), lo = n(q.low);
       if (z.type === "paper" && z.side === "short") {
         if (z.stop && hi != null && hi >= z.stop) Object.assign(nz, { status: "closed", exit: z.stop, closed: today(), closeWhy: "stop" });
@@ -2072,6 +2074,17 @@ setTimeout(function () {
 .brow span{white-space:nowrap}
 .brow .num{font-size:12.5px!important}
 .num{font-family:"Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;font-size:max(13px,1em)}
+</style>
+
+<style>
+.acc .big{display:flex!important;flex-wrap:nowrap;gap:6px}
+.acc .big>div{flex:1 1 0;width:0;padding:8px 6px;text-align:center;min-width:0}
+.acc .big .num{font-size:clamp(15px,4.6vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc .big small{display:block;font-size:11px;line-height:1.3;min-height:2.6em}
+.keys{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+.keys div{padding:6px 6px;text-align:center;min-width:0}
+.keys small{font-size:11px;line-height:1.3}
+.keys .num{font-size:clamp(14px,4.2vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 </style>
 </body>
 </html>
