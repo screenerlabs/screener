@@ -148,6 +148,7 @@
           ma50: ix.ma50 != null ? ix.ma50 : null,
           ma200: ix.ma200 != null ? ix.ma200 : null,
           chg: ix.chg != null ? ix.chg : null,
+          chg5: m.chg5 != null ? m.chg5 : (m.index && m.index.chg1w != null ? m.index.chg1w : null),
           chg20: m.chg20 != null ? m.chg20 : null,
           vix: (m.vix || {}).level != null ? m.vix.level : null,
           index: ix.name || (mk === "EGX" ? "EGX30" : "S&P 500"),
