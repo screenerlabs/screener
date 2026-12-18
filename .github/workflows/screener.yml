@@ -6,6 +6,12 @@ on:
     - cron: "*/5 12-21 * * 1-5"    # فحص سريع كل 5 دقايق
     - cron: "7,37 12-21 * * 1-5"   # تحليل كامل كل 30 دقيقة
     - cron: "*/10 8-12 * * 0-4"    # البورصة المصرية: الأحد-الخميس، 10:00-14:30 القاهرة
+    # تقارير تليجرام (UTC): القاهرة = UTC+2
+    - cron: "20 13 * * 1-5"        # أمريكي قبل الفتح
+    - cron: "20 21 * * 1-5"        # أمريكي بعد الإغلاق
+    - cron: "20 7 * * 0-4"         # مصري قبل الفتح
+    - cron: "50 12 * * 0-4"        # مصري بعد الإغلاق
+    - cron: "0 14 * * 5"           # ملخص الأسبوع (الجمعة)
   workflow_dispatch:
     inputs:
       mode:
@@ -50,6 +56,16 @@ jobs:
           elif [ "${{ github.event.schedule }}" = "*/10 8-12 * * 0-4" ]; then
             echo "mode=egx" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "20 13 * * 1-5" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=pre" >> "$GITHUB_OUTPUT"; echo "tgmarket=US" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "20 21 * * 1-5" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=post" >> "$GITHUB_OUTPUT"; echo "tgmarket=US" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "20 7 * * 0-4" ]; then
+            echo "mode=egx" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=pre" >> "$GITHUB_OUTPUT"; echo "tgmarket=EGX" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "50 12 * * 0-4" ]; then
+            echo "mode=egx" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=post" >> "$GITHUB_OUTPUT"; echo "tgmarket=EGX" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 14 * * 5" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=weekly" >> "$GITHUB_OUTPUT"; echo "tgmarket=both" >> "$GITHUB_OUTPUT"
           else
             echo "mode=quick" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
@@ -108,6 +124,14 @@ jobs:
 
       - name: Build the reports
         run: python make_reports.py --site site
+
+      - name: Telegram report
+        if: steps.m.outputs.tgkind != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_WATCHLIST: ${{ secrets.TELEGRAM_WATCHLIST }}
+        run: python telegram_report.py --kind "${{ steps.m.outputs.tgkind }}" --market "${{ steps.m.outputs.tgmarket }}" --site site
 
       - name: Add app files
         run: |
