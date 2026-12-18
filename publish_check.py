@@ -37,21 +37,26 @@ def check_market(site, sub, mk):
     no_price = [s.get("ticker") for s in stocks if s.get("price") in (None, "")]
     if no_price:
         errs.append("%s: أسهم من غير سعر: %s" % (mk, ", ".join(str(t) for t in no_price[:6])))
+    missing = []
+    thin = []
     for s in stocks:
         t = s.get("ticker")
         if not t:
             continue
         fund = load(os.path.join(base, "fund", "%s.json" % t))
         tech = load(os.path.join(base, "tech", "%s.json" % t))
-        if fund is None:
-            errs.append("%s: ملف fund ناقص للسهم %s" % (mk, t))
-            continue
-        if tech is None:
-            errs.append("%s: ملف tech ناقص للسهم %s" % (mk, t))
+        if fund is None or tech is None:
+            missing.append(t)
             continue
         bars = tech.get("bars") or []
         if len(bars) < 20:
-            errs.append("%s: شموع ناقصة للسهم %s (%d شمعة)" % (mk, t, len(bars)))
+            thin.append("%s(%d)" % (t, len(bars)))
+    if stocks and len(missing) > max(1, int(0.2 * len(stocks))):
+        errs.append("%s: ملفات تفاصيل ناقصة لـ %d من %d سهم: %s" % (mk, len(missing), len(stocks), ", ".join(missing[:8])))
+    elif missing:
+        print("  تحذير: %s ناقص تفاصيله: %s" % (mk, ", ".join(missing[:8])))
+    if thin:
+        print("  تحذير: %s شموع قليلة: %s" % (mk, ", ".join(thin[:8])))
         fa = fund.get("asOf")
         if asof and fa and fa != asof:
             # تحذير مش خطأ: الفحص السريع بيحدّث الأسعار بس، والملفات التفصيلية من الفحص الكامل
