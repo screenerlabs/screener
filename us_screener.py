@@ -132,6 +132,19 @@ def is_plain_equity(q):
     return not any(w in name for w in BAD_WORDS)
 
 
+def rel_volume(vol, avg, now_et):
+    """الحجم النسبي بشكل أمين: نقارن زيه بزيه.
+    - داخل الجلسة: الحجم لحد دلوقتي ÷ (المتوسط اليومي × نسبة الوقت اللي عدّى).
+    - بره الجلسة: حجم آخر جلسة كاملة ÷ المتوسط اليومي، ومعلّم إنه آخر جلسة.
+    """
+    t = now_et.time()
+    if dt.time(9, 30) <= t < dt.time(16, 0):
+        elapsed = (t.hour * 60 + t.minute) - (9 * 60 + 30)
+        frac = max(0.02, min(1.0, elapsed / 390.0))
+        return round(vol / (avg * frac), 2), "time_adjusted", now_et.strftime("%Y-%m-%d")
+    return round(vol / avg, 2), "last_session", (now_et - dt.timedelta(days=1)).strftime("%Y-%m-%d")
+
+
 def build_table(quotes, cfg):
     """يطبق الفلاتر ويرتب حسب الحجم النسبي ويعيد العدد المطلوب فقط."""
     rows = []
@@ -148,7 +161,8 @@ def build_table(quotes, cfg):
             continue
         if mcap is not None and mcap < cfg["MIN_MCAP"]:
             continue
-        rel = vol / avg
+        now_et = dt.datetime.now(ET)
+        rel, rel_basis, rel_asof = rel_volume(vol, avg, now_et)
         if rel < cfg["MIN_REL_VOLUME"]:
             continue
         dollar = price * vol
@@ -159,6 +173,7 @@ def build_table(quotes, cfg):
             "name": q.get("longName") or q.get("shortName") or q.get("symbol"),
             "price": r2(price), "chg": r2(q.get("regularMarketChangePercent")),
             "vol": int(vol), "avg": int(avg), "rel": r2(rel),
+            "relBasis": rel_basis, "volAsOf": rel_asof,
             "hi": r2(q.get("regularMarketDayHigh")), "lo": r2(q.get("regularMarketDayLow")),
             "mcap": mcap, "dollar": dollar,
         })
@@ -920,6 +935,7 @@ def api_scan(rows, spy20):
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
+            "relBasis": r.get("relBasis"), "volAsOf": r.get("volAsOf"), "avgWindow": "3 شهور",
             "headline": "", "newsUrl": None,
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],

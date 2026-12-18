@@ -862,7 +862,7 @@ async function scan() {
     let list = (r && Array.isArray(r.stocks) ? r.stocks : []).map(s => ({
       t: String(s.ticker || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8), name: s.name || "",
       price: n(s.price), chg: n(s.changePct), vol: n(s.volume), avg: n(s.avgVolume), mcap: n(s.marketCap),
-      rel: n(s.relVolume) ?? (n(s.volume) && n(s.avgVolume) ? n(s.volume) / n(s.avgVolume) : null),
+      rel: n(s.relVolume) ?? (n(s.volume) && n(s.avgVolume) ? n(s.volume) / n(s.avgVolume) : null), relBasis: s.relBasis || null, volAsOf: s.volAsOf || null,
       headline: s.headline || "", newsUrl: safeUrl(s.newsUrl), d: null, b: null, st: "wait", m: c.mkt
     })).filter(s => s.t && (s.price == null || (s.price >= c.min && s.price <= c.max))
       && (s.rel == null || s.rel >= c.rel)
@@ -1140,7 +1140,7 @@ function cardHTML(s) {
   if (s.cat) chips += `<span class="chip ${s.cat === "na" ? "load" : s.cat}">${catLabel(s.cat, mOf(s))}${s.score != null ? " · " + s.score : ""}</span>`;
   if (x.bounce != null) chips += `<span class="chip ${x.near ? "good" : ""}">${L("ارتداد", "Bounce")} <span class="num">${x.bounce}</span></span>`;
   if (x.broken) chips += `<span class="chip bad">${L("دعم مكسور", "Broken support")}</span>`;
-  if (s.rel != null) chips += `<span class="chip">${L("الحجم", "Vol")} <span class="num">${n(s.rel).toFixed(1)}</span>×</span>`;
+  if (s.rel != null) { const rb = s.relBasis === "time_adjusted" ? L("حجم الجلسة لحد دلوقتي، معدّل بالوقت", "session so far, time-adjusted") : L("حجم آخر جلسة", "last session") + (s.volAsOf ? " · " + s.volAsOf : ""); chips += `<span class="chip" title="${esc(rb)}">${L("الحجم", "Vol")} <span class="num">${n(s.rel).toFixed(1)}</span>× <span style="opacity:.7">${esc(rb)}</span></span>`; };
   if (s.vol != null) chips += `<span class="chip"><span class="num">${big(s.vol)}</span> ${L("سهم", "shares")}</span>`;
   const verdict = d.newsVerdict;
   if (verdict && verdict !== "none") chips += `<span class="chip news">${LANG === "en" ? ({ positive: "Positive", negative: "Negative", neutral: "Neutral" }[verdict] || "") + " news" : "خبر " + ({ positive: "إيجابي", negative: "سلبي", neutral: "محايد" }[verdict] || "")}</span>`;
