@@ -1436,16 +1436,28 @@ class ZoneRenderer {
 }
 class ZoneView {
   constructor(src) { this._s = src; this.a = { x: null, y: null }; this.b = { x: null, y: null }; this.zone = src.zone; }
+  /* نلزق التاريخ على أقرب شمعة موجودة — timeToCoordinate بيرجع null للتواريخ اللي مش في الشموع */
+  _snap(t) {
+    const times = this._s._times || [];
+    if (!times.length) return t;
+    if (times.indexOf(t) >= 0) return t;
+    const i = times.findIndex(x => x >= t);
+    return i >= 0 ? times[i] : times[times.length - 1];
+  }
   update() {
     const s = this._s._series, c = this._s._chart;
     if (!s || !c) return;
-    this.a = { x: c.timeScale().timeToCoordinate(this._s.zone.t1), y: s.priceToCoordinate(this._s.zone.pHi) };
-    this.b = { x: c.timeScale().timeToCoordinate(this._s.zone.t2), y: s.priceToCoordinate(this._s.zone.pLo) };
+    let x1 = c.timeScale().timeToCoordinate(this._snap(this._s.zone.t1));
+    let x2 = c.timeScale().timeToCoordinate(this._snap(this._s.zone.t2));
+    if (x1 == null && x2 == null) return;
+    if (x1 == null) x1 = x2; if (x2 == null) x2 = x1;
+    this.a = { x: x1, y: s.priceToCoordinate(this._s.zone.pHi) };
+    this.b = { x: x2, y: s.priceToCoordinate(this._s.zone.pLo) };
   }
   renderer() { return new ZoneRenderer(this); }
 }
 class ZonePrimitive {
-  constructor(zone) { this.zone = zone; this._views = [new ZoneView(this)]; }
+  constructor(zone, times) { this.zone = zone; this._times = times; this._views = [new ZoneView(this)]; }
   paneViews() { return this._views; }
   updateAllViews() { this._views.forEach(v => v.update()); }
   attached({ chart, series }) { this._chart = chart; this._series = series; this._views.forEach(v => v.update()); }
@@ -1465,7 +1477,8 @@ function drawCharts() {
     const s = state.stocks.find(z => z.t === t && z.m === m);
     if (!s) return;
     if (!lib) { if (!el.dataset.warned) { el.innerHTML = `<div class="fallback">${L("الشارت مش متاح — مكتبة الرسم ما اتحملتش.", "Chart unavailable — the charting library did not load.")}</div>`; el.dataset.warned = "1"; } return; }
-    if (CHARTS[el.id]) { try { CHARTS[el.id].chart.applyOptions({}); } catch (e) {} return; }
+    if (el.clientWidth < 60) { el.dataset.pending = "1"; return; }   /* الكارت مقفول — نستنى الفتح */
+    if (CHARTS[el.id]) { try { CHARTS[el.id].prims.forEach(p => p.updateAllViews()); CHARTS[el.id].chart.timeScale().fitContent(); } catch (e) {} return; }
     const bars = parseBars((s.b || {}).bars);
     if (!bars.length) { el.innerHTML = `<div class="fallback">${L("مفيش شموع منشورة للسهم ده.", "No published candles for this stock.")}</div>`; return; }
     const th = chartTheme();
@@ -1502,7 +1515,9 @@ function drawCharts() {
     (L2.weeklyResistance || []).slice(0, 3).forEach(v => addZone(v, false, L("مقاومة أسبوعية", "weekly resistance")));
     if (zones.length) {
       try {
-        zones.forEach(z => series.attachPrimitive(new ZonePrimitive(z)));
+        const times = bars.map(b => b.d);
+        const prims = zones.map(z => { const pr = new ZonePrimitive(z, times); series.attachPrimitive(pr); return pr; });
+        window.__zonePrims = prims;
         window.__zoneDiag = (window.__zoneDiag || []).concat([{ t: s.t, zones: zones.length,
           a: zones[0] && { x: chart.timeScale().timeToCoordinate(zones[0].t1), y: series.priceToCoordinate(zones[0].pHi) } }]);
       } catch (e) { console.warn("zones", e); }
@@ -1511,9 +1526,22 @@ function drawCharts() {
     else { line(x.target, th.up, L("الهدف", "target"), 3); line(x.stop, th.down, L("الستوب", "stop"), 3); }
     line(n(s.price), "#ff4a1c", L("السعر الحالي", "current price"), 0);
     chart.timeScale().fitContent();
-    CHARTS[el.id] = { chart, series };
+    const prims = window.__zonePrims || [];
+    CHARTS[el.id] = { chart, series, prims };
+    /* تحديث المستطيلات مع أي تغيير في المدى أو الحجم أو الثيم */
+    try {
+      chart.timeScale().subscribeVisibleLogicalRangeChange(() => prims.forEach(p => p.updateAllViews()));
+      chart.timeScale().subscribeVisibleTimeRangeChange(() => prims.forEach(p => p.updateAllViews()));
+      if (window.ResizeObserver) new ResizeObserver(() => {
+        try { chart.applyOptions({ width: el.clientWidth }); prims.forEach(p => p.updateAllViews()); } catch (e) {}
+      }).observe(el);
+    } catch (e) {}
   });
 }
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (d && d.tagName === "DETAILS" && d.open) setTimeout(drawCharts, 120);
+}, true);
 document.addEventListener("bh:theme", () => {
   Object.keys(CHARTS).forEach(k => { try { CHARTS[k].chart.remove(); } catch (e) {} delete CHARTS[k]; });
   setTimeout(drawCharts, 80);
@@ -2236,6 +2264,8 @@ function applyStatic() {
   $("foot").innerHTML = L(
     "<b>كيف يعمل؟</b> الصفحة بتقرا ملفات البيانات اللي بيبنيها الفحص الدوري (كل 5 و30 دقيقة للسوق الأمريكي، وكل 10 دقايق للبورصة المصرية في مواعيدها) — أسعار حقيقية من مصدر السوق، والأسهم المصرية سعرها وقيمتها بالجنيه ومؤشرها EGX30. الدرجة المالية والاتجاه والـ ATR والـ RSI والمحاكاة تُحسب داخل التطبيق. المحاكاة تعيد سحب حركة آخر 40 يوماً للسهم نفسه (1000 مسار، بعد إلغاء اتجاه الفترة حتى لا يُفترض استمراره). احتمال الارتداد = متوسط مرجّح بين المحاكاة (وزنها 10 حالات) وتاريخ لمسات الدعم (وزنها عدد اللمسات)، ثم يُعدَّل بإشارات التأكيد. أي حقل مش متاح من المصدر بيظهر — مش صفر ولا تخمين.<br><br>أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً.",
     "<b>How it works</b> The page reads the data files the scheduled scan publishes (every 5 and 30 minutes for the US market, every 10 minutes for the Egyptian market during its session) — real market prices, and Egyptian stocks in EGP against EGX30. The financial score, trend, ATR, RSI and simulation are computed in the app. The simulation resamples the stock's own last 40 days (1000 paths, with the period's drift removed so it isn't assumed to continue). Bounce probability = a weighted average of the simulation (weight 10) and the support's touch history (weight = number of touches), then adjusted by confirmation signals. Any field the source doesn't provide shows — , never a zero or a guess.<br><br>A screening and filtering tool only, not a recommendation to buy or sell. Probabilities come from history, and the market can behave differently. Always use a stop.");
+  const bstamp = (typeof BUILD !== "undefined" && BUILD) ? BUILD : "__BUILD__";
+  if ($("foot")) $("foot").innerHTML += `<div class="small" style="margin-top:10px;opacity:.75">${L("النسخة: ", "Build: ")}${esc(bstamp)}</div>`;
   document.title = "BessHawk";
 }
 $("langBtn").addEventListener("click", () => {
