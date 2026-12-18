@@ -153,6 +153,9 @@ jobs:
           python enrich.py --site site --market US || echo "::warning::US enrichment failed - the page shows — for those fields"
           python enrich.py --site site --market EGX || echo "::warning::EGX enrichment failed - the page shows — for those fields"
 
+      - name: Pre/post market movers
+        run: python extended.py site || echo "::warning::extended session data failed - the tab says البيانات مش متاحة"
+
       - name: Backtest (two years, technical grades vs SPY)
         run: python backtest.py site/data/api/backtest.json || echo "::warning::backtest failed - the page keeps saying تقدير"
 

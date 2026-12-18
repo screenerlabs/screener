@@ -1081,10 +1081,10 @@ async function resetWeights() {
 }
 
 /* ---------- العرض ---------- */
-const TABS_AR = [["hawk", "لوحة الصقر"], ["all", "الكل"], ["up", "صاعدة"], ["down", "هابطة"], ["near", "قرب الدعم"], ["long", "طويل الأجل"], ["watch", "مراقبة"], ["short", "بيع على المكشوف"], ["wl", "قايمتي"], ["trades", "صفقاتي"], ["acc", "دقة السكرينر"]];
+const TABS_AR = [["hawk", "لوحة الصقر"], ["ext", "قبل/بعد السوق"], ["all", "الكل"], ["up", "صاعدة"], ["down", "هابطة"], ["near", "قرب الدعم"], ["long", "طويل الأجل"], ["watch", "مراقبة"], ["short", "بيع على المكشوف"], ["wl", "قايمتي"], ["trades", "صفقاتي"], ["acc", "دقة السكرينر"]];
 const STABS_AR = [["hawk", "لوحة الصقر"], ["opps", "الفرص"], ["wl", "قايمتي"], ["trades", "صفقاتي"]];
 const STABS_EN = [["hawk", "Hawk board"], ["opps", "Opportunities"], ["wl", "Watchlist"], ["trades", "My trades"]];
-const TABS_EN = [["hawk", "Hawk board"], ["all", "All"], ["up", "Gainers"], ["down", "Losers"], ["near", "Near support"], ["long", "Long-term"], ["watch", "Watch"], ["short", "Short sell"], ["wl", "Watchlist"], ["trades", "My trades"], ["acc", "Screener accuracy"]];
+const TABS_EN = [["hawk", "Hawk board"], ["ext", "Pre/post market"], ["all", "All"], ["up", "Gainers"], ["down", "Losers"], ["near", "Near support"], ["long", "Long-term"], ["watch", "Watch"], ["short", "Short sell"], ["wl", "Watchlist"], ["trades", "My trades"], ["acc", "Screener accuracy"]];
 const hideNA = () => $("hideNA").value === "1";
 const GR = { A: 3, B: 2, C: 1 };
 const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
@@ -1527,6 +1527,31 @@ function tradesHTML() {
     <h3>${L("صفقات مفتوحة", "Open trades")} (${open.length})</h3>${open.map(row).join("") || `<p class="small">${L("مفيش صفقات مفتوحة.", "No open trades.")}</p>`}
     <h3>${L("آخر الصفقات المقفولة", "Recently closed")}</h3>${closed.map(row).join("") || `<p class="small">${L("لسه مفيش.", "None yet.")}</p>`}</section>`;
 }
+async function extTab() {
+  const host = $("list");
+  host.innerHTML = '<div class="empty"><span class="spin"></span> ' + L("بجيب حركة ما قبل/بعد السوق…", "Loading pre/post market movers…") + '</div>';
+  let d = null;
+  try { d = await fetch("data/api/extended.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null); } catch (e) {}
+  if (!d || !d.stocks || !d.stocks.length) {
+    host.innerHTML = '<div class="empty"><b>' + L("البيانات مش متاحة دلوقتي", "Data is not available right now") + '</b>' + esc((d && d.note) || "") + '</div>';
+    return;
+  }
+  const col = v => v === "green" ? "var(--up)" : v === "red" ? "var(--down)" : "#d99a00";
+  const head = '<div class="small" style="margin-bottom:8px">' + esc(d.sessionLabel || "") + ' · ' + esc(d.asOf || "") + ' · ' + esc(d.source || "") + '</div>';
+  const rows = d.stocks.map(function (z) {
+    return '<div class="card" style="display:block">'
+      + '<div class="top"><span class="tk">' + esc(z.t) + '</span> <span class="small">' + esc(z.name || "") + '</span>'
+      + ' <span class="num">' + f2(z.price) + '</span> <span class="num ' + (z.chg >= 0 ? "up" : "down") + '">' + pct(z.chg) + '</span></div>'
+      + '<div class="meta2"><span class="chip">' + esc(d.sessionLabel || "") + ' · ' + L("حجم قليل", "thin volume") + '</span>'
+      + ' <span class="small">' + esc(d.source || "") + ' · ' + esc(d.asOf || "") + '</span>'
+      + ' <span class="small">' + L("قيمة التداول", "traded value") + ' ' + f2((z.vol || 0) * (z.price || 0) / 1e6) + 'M</span></div>'
+      + '<div style="margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft);border-inline-start:4px solid ' + col(z.verdict) + '">' + esc(z.verdictWhy || "") + '</div>'
+      + '<button type="button" class="btn2" data-extdetail="' + esc(z.t) + '">' + L("تحليل كامل بالدعوم", "Full analysis with supports") + '</button>'
+      + '</div>';
+  }).join("");
+  host.innerHTML = head + rows;
+}
+
 async function tradesClick(e) {
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
   const cb = e.target.closest("[data-tclose]");
