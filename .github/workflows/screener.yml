@@ -165,6 +165,7 @@ jobs:
         run: |
           cp site_index.html site/index.html
           cp manifest.webmanifest icon.png icon-180.png icon-192.png icon-512.png site/
+          cp lightweight-charts.js site/
 
       - name: Check the site folder before publishing
         run: |
