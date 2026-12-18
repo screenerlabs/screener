@@ -1772,11 +1772,11 @@ function chartHTML(s) {
   const plan = useSh ? { e: P, t: x.sh.target, st: x.sh.stop } : { e: P, t: x.target, st: x.stop };
   const _cl = b.map(z => z.c).filter(v => v > 0).sort((x, y) => x - y); const _q = f => _cl.length ? _cl[Math.min(_cl.length - 1, Math.max(0, Math.round((_cl.length - 1) * f)))] : P; let lo = Math.min(_q(.05), P), hi = Math.max(_q(.95), P);
   [plan.t, plan.st].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); const near = v => v > 0 && v >= P * 0.6 && v <= P * 1.5; [...sup, ...res].filter(near).forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
-  const _rb = b.slice(-20); const _rlo = Math.min(..._rb.map(z => z.l)), _rhi = Math.max(..._rb.map(z => z.h)); const _clo = Math.max(_rlo, P * 0.65), _chi = Math.min(_rhi, P * 1.45); if (_chi > _clo) { lo = _clo; hi = _chi; } const pad = (hi - lo) * .08 || P * .02; lo -= pad; hi += pad;
-  const W = 600, Hh = 280, pr = 64, cw = (W - pr - 8) / b.length, Y = v => 10 + (hi - v) / (hi - lo) * (Hh - 30);
+  const pad = (hi - lo) * .08 || P * .02; lo -= pad; hi += pad;
+  lo = Math.max(lo, 1e-4); hi = Math.max(hi, lo * 1.02); const W = 600, Hh = 280, pr = 64, cw = (W - pr - 8) / b.length, L0 = Math.log(lo), L1 = Math.log(hi), Y = v => 10 + (L1 - Math.log(Math.max(v, 1e-4))) / (L1 - L0) * (Hh - 30);
   const zh = (x.atr ? x.atr * .25 : P * .004);
   let g = "";
-  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W - pr + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
+  for (let k = 0; k <= 4; k++) { const v = Math.exp(L0 + (L1 - L0) * k / 4), y = Y(v); g += `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W - pr + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
   const _zl = []; const zone = (v, col, lab) => { if (v - zh > hi || v + zh < lo) return ""; const y1 = Y(v + zh), y2 = Y(v - zh); _zl.push({ y: y1 + 13, v: v, col: col, lab: lab }); return `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(3, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-opacity=".55"/>`; };
   sup.forEach(v => g += zone(v, "var(--up)", L("دعم", "Support")));
   res.forEach(v => g += zone(v, "var(--down)", L("مقاومة", "Resistance"))); { const _s = _zl.slice().sort((a, b2) => a.y - b2.y); let _last = -99; const _lab = []; _s.forEach(o => { const y = Math.max(o.y, _last + 15); _lab.push({ y: y, o: o }); _last = y; }); _lab.forEach(it => { const o = it.o; g += (Math.abs(it.y - o.y) > 1 ? `<line x1="3" x2="12" y1="${(o.y - 4).toFixed(1)}" y2="${(it.y - 4).toFixed(1)}" stroke="${o.col}" stroke-opacity=".7"/>` : "") + `<text x="14" y="${it.y.toFixed(1)}" font-size="12" font-weight="700" fill="${o.col}">${o.lab} ${f2(o.v)}</text>`; }); }
@@ -1786,7 +1786,7 @@ function chartHTML(s) {
   { const y = Y(P); g += `<rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="var(--acc)"/><text x="${W - pr + 5}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" fill="#fff">${f2(P)}</text>`; }
   return `<div class="chart"><svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("شارت الشموع اليومي مع مناطق الدعم والمقاومة", "Daily candle chart with support and resistance zones")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
     <div class="lg"><span><i style="background:var(--up);opacity:.5"></i>${L("منطقة دعم", "Support zone")}</span><span><i style="background:var(--down);opacity:.5"></i>${L("منطقة مقاومة", "Resistance zone")}</span><span class="up">- - ${L("الهدف", "Target")}</span><span class="down">- - ${L("الستوب", "Stop")}</span>${useSh ? `<span class="down">${L("خطة مكشوف", "Short plan")}</span>` : ""}</div>
-    <p class="small">${L(`شموع يومي · آخر ${b.length} جلسة · السعر بيتحدث مع كل «تحديث» للسهم.`, `Daily candles · last ${b.length} sessions · price updates on every “Refresh”.`)}</p></div>`;
+    <p class="small">${L(`شموع يومي · محور لوغاريتمي · آخر ${b.length} جلسة · السعر بيتحدث مع كل «تحديث» للسهم.`, `Daily candles · last ${b.length} sessions · price updates on every “Refresh”.`)}</p></div>`;
 }
 
 /* ---------- التفاصيل كنقط: كل قسم سطر ملخص يفتح على تفاصيله ---------- */
