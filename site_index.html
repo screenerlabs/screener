@@ -1477,7 +1477,7 @@ async function paperOpen(s) {
   renderTabs();
 }
 function trStats(list) {
-  const cl = list.filter(z => z.status === "closed" && z.exit != null && z.entry);
+  const cl = list.filter(z => z.status === "closed" && z.exit != null && z.entry && !z.suspicious);
   const res = cl.map(z => trPL(z));
   const wins = res.filter(p => p.pct > 0).length;
   const sum = res.reduce((a, p) => a + p.amt, 0);
@@ -1495,7 +1495,7 @@ function tradesHTML() {
   const st = trStats(list);
   const bar = (label, v, nn, avg) => `<div class="brow"><span>${label}</span><span class="tr"><i style="width:${v == null ? 0 : Math.round(v * 100)}%"></i></span><span class="num">${pp(v)} · ${pct(avg)} · ${nn}</span></div>`;
   const row = z => { const pl = trPL(z); return `<div class="trow"><div class="top"><span><span class="tk">${esc(z.t)}</span> <span class="small">${z.side === "short" ? `<span class="chip shside">${L("مكشوف", "Short")}</span> ` : ""}${rsn(z.reason)}${z.grade ? ` · <span class="grade ${esc(z.grade)}">${esc(z.grade)}</span>` : ""}</span></span><span class="num ${pl && pl.pct >= 0 ? "up" : "down"}" style="font-weight:800">${pl ? pct(pl.pct) : "—"}</span></div>
-    <div class="meta2">${L("دخول", "Entry")} <span class="num">${cur}${f2(z.entry)}</span> · <span class="num">${z.shares || 0}</span> ${L("سهم", "shares")} · ${esc(z.opened)}${z.status === "open" ? ` · ${L("آخر سعر", "last")} <span class="num">${f2(z.last)}</span>` : ` · ${L("خروج", "exit")} <span class="num">${f2(z.exit)}</span> ${esc(z.closed || "")}${z.closeWhy ? " · " + esc({ target: L("وصل الهدف", "hit target"), stop: L("ضرب الإلغاء", "stopped out"), manual: L("قفلتها", "closed by you") }[z.closeWhy] || "") : ""}`}${z.stop ? ` · ${L("الإلغاء", "stop")} <span class="num">${f2(z.stop)}</span>` : ""}${z.target ? ` · ${L("الهدف", "target")} <span class="num">${f2(z.target)}</span>` : ""}${pl && pl.amt ? ` · <span class="num">${cur}${f2(pl.amt)}</span>` : ""}</div>
+    <div class="meta2">${L("دخول", "Entry")} <span class="num">${cur}${f2(z.entry)}</span> · <span class="num">${z.shares || 0}</span> ${L("سهم", "shares")} · ${esc(z.opened)}${z.status === "open" ? ` · ${L("آخر سعر", "last")} <span class="num">${z.last != null ? f2(z.last) : "—"}</span> <span class="small">${z.lastTs ? new Date(z.lastTs).toLocaleTimeString(LANG === "en" ? "en-GB" : "ar-EG", { hour: "2-digit", minute: "2-digit" }) : L("لسه ما اتحدّثش", "not updated yet")}</span> <span class="num">${f2(z.last)}</span>` : ` · ${L("خروج", "exit")} <span class="num">${f2(z.exit)}</span> ${esc(z.closed || "")}${z.closeWhy ? " · " + esc({ target: L("وصل الهدف", "hit target"), stop: L("ضرب الإلغاء", "stopped out"), manual: L("قفلتها", "closed by you") }[z.closeWhy] || "") : ""}`}${z.stop ? ` · ${L("الإلغاء", "stop")} <span class="num">${f2(z.stop)}</span>` : ""}${z.target ? ` · ${L("الهدف", "target")} <span class="num">${f2(z.target)}</span>` : ""}${pl && pl.amt ? ` · <span class="num">${cur}${f2(pl.amt)}</span>` : ""}</div>
     ${trBar(z)}
     ${z.note ? `<div class="meta2" dir="auto">${esc(z.note)}</div>` : ""}
     ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
@@ -1530,7 +1530,7 @@ function tradesHTML() {
 async function tradesClick(e) {
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
   const cb = e.target.closest("[data-tclose]");
-  if (cb) { const z = TR.find(y => y.id === cb.dataset.tclose); const px = n($("ex-" + z?.id)?.value); if (z && px) { await trSave(Object.assign({}, z, { status: "closed", exit: px, closed: today(), closeWhy: "manual" })); render(); } return true; }
+  if (cb) { const z = TR.find(y => y.id === cb.dataset.tclose); const typed = n($("ex-" + z?.id)?.value); if (z) { let px = null, src = "typed"; const sameAsEntry = typed != null && z.entry != null && Math.abs(typed - z.entry) < 1e-9; if (typed != null && !sameAsEntry) { px = typed; } else { try { const q = await fetch((window.BH_WORKER || "") + "/quote?t=" + encodeURIComponent(z.t), { cache: "no-store" }).then(r => r.json()); if (q && q.ok && q.price != null) { px = q.price; src = "quote"; } } catch (er) {} if (px == null) { setStatus("<b>" + L("السعر مش متاح، حدّث وجرّب تاني", "Price unavailable — refresh and try again") + "</b>"); return true; } } const openedTs = z.openedTs || 0; const suspicious = (z.entry != null && Math.abs(px - z.entry) < 1e-9) || (openedTs && (Date.now() - openedTs) < 60000); if (z && px) { await trSave(Object.assign({}, z, { status: "closed", exit: px, exitSrc: src, closedTs: Date.now(), suspicious: suspicious, closed: today(), closeWhy: "manual" })); render(); } return true; } }
   const db2 = e.target.closest("[data-tdel]");
   if (db2) { const z = TR.find(y => y.id === db2.dataset.tdel); if (z) { try { await db.doc("trades/" + z.id).delete(); TR = TR.filter(y => y.id !== z.id); } catch (er) {} render(); } return true; }
   if (e.target.closest("[data-trefresh]")) { trRefresh(); return true; }
@@ -1558,7 +1558,7 @@ Return ONLY JSON: {"results":[{"id":"","last":null,"high":null,"low":null}]}`;
     const r = await ask(p); let k = 0;
     for (const q of (Array.isArray(r?.results) ? r.results : [])) {
       const z = TR.find(y => y.id === q.id); if (!z) continue;
-      const nz = Object.assign({}, z, { last: n(q.last) ?? z.last });
+      const nz = Object.assign({}, z, { last: n(q.last) ?? z.last, lastTs: n(q.last) != null ? Date.now() : z.lastTs });
       const hi = n(q.high), lo = n(q.low);
       if (z.type === "paper" && z.side === "short") {
         if (z.stop && hi != null && hi >= z.stop) Object.assign(nz, { status: "closed", exit: z.stop, closed: today(), closeWhy: "stop" });

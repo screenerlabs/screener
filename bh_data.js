@@ -103,6 +103,8 @@
   }
 
   /* ---------- BH_ASK ---------- */
+  window.BH_WORKER = WORKER;
+
   window.BH_ASK = function (prompt) {
     var p = String(prompt || "");
     var mk = marketOf(p);
