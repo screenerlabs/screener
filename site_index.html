@@ -1853,7 +1853,7 @@ $("filtClose").addEventListener("click", () => { $("filt").open = false; $("filt
 $("scan").addEventListener("click", scan);
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render(); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render(); if (b.dataset.k === "ext") extTab(); });
 $("list").addEventListener("click", async e => {
   const ab = e.target.closest("[data-accbtn]");
   const asd = e.target.closest("[data-accside]");
