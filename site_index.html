@@ -1363,7 +1363,7 @@ async function wlToggle(s) {
   try {
     if (WL[k]) { await ref.delete(); delete WL[k]; setStatus(L(`شلت ${esc(s.t)} من قايمتك`, `Removed ${esc(s.t)} from your watchlist`)); }
     else {
-      const x = s.x || {};
+      const x = s.x || {}; let _pmPrice = null, _pmSrc = null, _pmAsOf = null; try { const _d = await fetch("data/api/extended.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null); const _hit = _d && (_d.stocks || []).find(function (q) { return q.t === s.t; }); if (_hit && _hit.price) { _pmPrice = n(_hit.price); _pmSrc = _d.session; _pmAsOf = _d.asOf; } } catch (er) {} 
       const w = { t: s.t, m: mOf(s), name: s.name || "", added: today(), addedPrice: n(s.price), sup: x.sup ?? null, target: x.target ?? null, stop: x.stop ?? null, lastPrice: n(s.price), lastCheck: today(), near: !!x.near, pBounce: x.pBounce ?? null, status: "" };
       await ref.set(w); WL[k] = w; setStatus(L(`ضفت ${esc(s.t)} لقايمتك ✓`, `Added ${esc(s.t)} to your watchlist ✓`));
     }
@@ -1471,7 +1471,7 @@ function trBar(z) {
 async function paperOpen(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {};
-  const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: n(s.price), shares: x.size?.shares || 100, stop: x.stop ?? null, target: x.target ?? null, reason: x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
+  const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: (_pmPrice != null ? _pmPrice : n(s.price)), entrySrc: (_pmPrice != null ? "premarket" : "regular"), entryAsOf: _pmAsOf, openedTs: Date.now(), shares: x.size?.shares || 100, stop: x.stop ?? null, target: x.target ?? null, reason: x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
@@ -1559,7 +1559,7 @@ async function extTab() {
 async function tradesClick(e) {
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
   const cb = e.target.closest("[data-tclose]");
-  if (cb) { const z = TR.find(y => y.id === cb.dataset.tclose); const typed = n($("ex-" + z?.id)?.value); if (z) { let px = null, src = "typed"; const sameAsEntry = typed != null && z.entry != null && Math.abs(typed - z.entry) < 1e-9; if (typed != null && !sameAsEntry) { px = typed; } else { try { const q = await fetch((window.BH_WORKER || "") + "/quote?t=" + encodeURIComponent(z.t), { cache: "no-store" }).then(r => r.json()); if (q && q.ok && q.price != null) { px = q.price; src = "quote"; } } catch (er) {} if (px == null) { setStatus("<b>" + L("السعر مش متاح، حدّث وجرّب تاني", "Price unavailable — refresh and try again") + "</b>"); return true; } } const openedTs = z.openedTs || 0; const suspicious = (z.entry != null && Math.abs(px - z.entry) < 1e-9) || (openedTs && (Date.now() - openedTs) < 60000); if (z && px) { await trSave(Object.assign({}, z, { status: "closed", exit: px, exitSrc: src, closedTs: Date.now(), suspicious: suspicious, closed: today(), closeWhy: "manual" })); render(); } return true; } }
+  if (cb) { const z = TR.find(y => y.id === cb.dataset.tclose); const typed = n($("ex-" + z?.id)?.value); if (z) { let px = null, src = "typed"; const sameAsEntry = typed != null && z.entry != null && Math.abs(typed - z.entry) < 1e-9; if (typed != null && !sameAsEntry) { px = typed; } else { try { const q = await fetch((window.BH_WORKER || "") + "/quote?t=" + encodeURIComponent(z.t), { cache: "no-store" }).then(r => r.json()); if (q && q.ok && q.price != null) { px = q.price; src = "quote"; } } catch (er) {} if (px == null) { setStatus("<b>" + L("السعر مش متاح، حدّث وجرّب تاني", "Price unavailable — refresh and try again") + "</b>"); return true; } } const openedTs = z.openedTs || 0; const suspicious = (z.entry != null && z.entry !== 0 && Math.abs(px - z.entry) / Math.abs(z.entry) < 1e-6) || (openedTs && (Date.now() - openedTs) < 60000); if (z && px) { await trSave(Object.assign({}, z, { status: "closed", exit: px, exitSrc: src, closedTs: Date.now(), suspicious: suspicious, closed: today(), closeWhy: "manual" })); render(); } return true; } }
   const db2 = e.target.closest("[data-tdel]");
   if (db2) { const z = TR.find(y => y.id === db2.dataset.tdel); if (z) { try { await db.doc("trades/" + z.id).delete(); TR = TR.filter(y => y.id !== z.id); } catch (er) {} render(); } return true; }
   if (e.target.closest("[data-trefresh]")) { trRefresh(); return true; }
