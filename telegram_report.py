@@ -84,6 +84,17 @@ def market_text(site, market, kind):
         lines.append("أقل 5: " + " · ".join(f"{s['ticker']} {pct(s['changePct'])}" for s in dn))
     if stocks:
         lines.append(f"القائمة المنشورة: {len(stocks)} سهم · سعر وقيمة بال{'جنيه' if market == 'EGX' else 'دولار'}")
+    if market == "US" and kind == "pre":
+        ext = load(os.path.join(site, "data", "api", "extended.json"), {}) or {}
+        top = (ext.get("stocks") or [])[:3]
+        if top:
+            lines.append("")
+            lines.append(f"🌅 {ext.get('sessionLabel') or 'قبل الافتتاح'} — أكبر 3 حركة (TradingView · {ext.get('asOf')})")
+            for z in top:
+                lines.append(f"• {z.get('t')} {f2(z.get('price'))} ({pct(z.get('chg'))}) — {z.get('verdictWhy') or ''}")
+        else:
+            lines.append("")
+            lines.append("🌅 قبل الافتتاح: البيانات مش متاحة دلوقتي")
     return "\n".join(lines)
 
 

@@ -26,3 +26,13 @@ async function extTab() {
   }).join("");
   host.innerHTML = head + rows;
 }
+
+document.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-extdetail]");
+  if (!b) return;
+  const t = b.getAttribute("data-extdetail");
+  const inp = document.getElementById("one");
+  if (inp) inp.value = t;
+  try { analyzeOne(); } catch (er) {}
+  setTimeout(function () { try { state.tab = "all"; state.focus = t; save(); render(); } catch (er) {} }, 400);
+});

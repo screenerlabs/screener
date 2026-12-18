@@ -1556,6 +1556,16 @@ async function extTab() {
   host.innerHTML = head + rows;
 }
 
+document.addEventListener("click", function (e) {
+  const b = e.target.closest("[data-extdetail]");
+  if (!b) return;
+  const t = b.getAttribute("data-extdetail");
+  const inp = document.getElementById("one");
+  if (inp) inp.value = t;
+  try { analyzeOne(); } catch (er) {}
+  setTimeout(function () { try { state.tab = "all"; state.focus = t; save(); render(); } catch (er) {} }, 400);
+});
+
 async function tradesClick(e) {
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
   const cb = e.target.closest("[data-tclose]");
@@ -1741,7 +1751,7 @@ function chartHTML(s) {
   const useSh = !!(x.sh && x.sh.grade && x.sh.grade !== "C" && !(x.grade === "A" || x.grade === "B"));
   const plan = useSh ? { e: P, t: x.sh.target, st: x.sh.stop } : { e: P, t: x.target, st: x.stop };
   let lo = Math.min(...b.map(z => z.l)), hi = Math.max(...b.map(z => z.h));
-  [plan.t, plan.st].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+  [plan.t, plan.st].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); const near = v => v > 0 && v >= P * 0.6 && v <= P * 1.5; [...sup, ...res].filter(near).forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
   const pad = (hi - lo) * .08 || P * .02; lo -= pad; hi += pad;
   const W = 600, Hh = 280, pr = 64, cw = (W - pr - 8) / b.length, Y = v => 10 + (hi - v) / (hi - lo) * (Hh - 30);
   const zh = (x.atr ? x.atr * .25 : P * .004);
