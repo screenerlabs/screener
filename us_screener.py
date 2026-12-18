@@ -1489,7 +1489,10 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20), rows=rows)
+        # scan.json لازم يغطي نفس الأسهم اللي ليها ملفات تفاصيل — مفيش صفوف ناقصة
+        done = {x["t"] for x in results}
+        scan_rows = [r for r in rows if r["t"] in done]
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(scan_rows, spy20), rows=scan_rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
