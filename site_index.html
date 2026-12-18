@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797602121"></script>
+<script src="bh_data.js?v=1797604477"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -871,7 +871,7 @@ async function scan() {
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
     list.sort((a, b) => (b.rel ?? 0) - (a.rel ?? 0) || (b.vol ?? 0) - (a.vol ?? 0));
     list = list.slice(0, c.cnt);
-    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); list = list.filter(x => !keep.some(k => k.t === x.t && mOf(k) === mOf(x))); state.stocks = keep.concat(list); state.asOf = r && r.asOf || ""; state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.tab = "hawk"; state.focus = null;
+    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.tab = "hawk"; state.focus = null;
     save(); render();
     if (!list.length) { setStatus(L("<b>لم أجد أسهماً تطابق الشروط الآن.</b> جرّب توسيع نطاق السعر أو تقليل الحجم النسبي أو حد التداول بالدولار.", "<b>No stocks match right now.</b> Try a wider price range, a lower relative volume or a lower dollar-volume floor.")); return; }
     await runDetails(list);

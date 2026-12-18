@@ -109,7 +109,7 @@
     var p = String(prompt || "");
     var mk = marketOf(p);
 
-    if (isScan(p)) return jget(baseOf(mk) + "scan.json");
+    if (isScan(p)) return jget(baseOf(mk) + "scan.json?v=" + Date.now());
 
     if (isFund(p)) {
       var tf = tickerOf(p);
