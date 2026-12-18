@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797601855"></script>
+<script src="bh_data.js?v=1797602121"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -2120,36 +2120,42 @@ document.addEventListener("click", async function (e) {
 }, true);
 </script><script>
 /* TCLOSE_STANDALONE */
-document.addEventListener("click", async function (e) {
-  const b = e.target.closest("[data-tclose]");
-  if (!b || !window.BH_DB) return;
-  e.stopPropagation(); e.preventDefault();
-  const id = b.getAttribute("data-tclose");
-  const z = (typeof TR !== "undefined" ? TR : []).find(function (y) { return y.id === id; });
-  const st = document.getElementById("status");
-  const say = function (h) { if (st) st.innerHTML = h; };
-  if (!z) { say("مش لاقي الصفقة"); return; }
-  const inp = document.getElementById("ex-" + id);
-  let px = inp ? n(inp.value) : null;
-  let src = "typed";
-  const sameAsEntry = px != null && z.entry != null && Math.abs(px - z.entry) / Math.abs(z.entry) < 1e-6;
-  if (px == null || sameAsEntry) {
+(function () {
+  var KEY = "bh.db.trades";
+  function readStore() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+  function writeStore(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function f2(v) { return v == null ? "—" : Number(v).toFixed(Number(v) < 1000 ? 2 : 0); }
+  function pctTxt(v) { return v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(Math.abs(v) < 1 && v !== 0 ? 2 : 1) + "%"; }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tclose]");
+    if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    var id = b.getAttribute("data-tclose");
+    var store = readStore(), z = store[id];
+    var st = document.getElementById("status");
+    var say = function (h) { if (st) st.innerHTML = h; };
+    if (!z) { say("<b>مش لاقي الصفقة في المخزن</b>"); return; }
+    var inp = document.getElementById("ex-" + id);
+    var px = inp && inp.value !== "" ? parseFloat(inp.value) : null;
+    var same = px != null && z.entry ? Math.abs(px - z.entry) / Math.abs(z.entry) < 1e-6 : false;
+    var go = function (price, src) {
+      var exit = price;
+      var row = Object.assign({}, z, { status: "closed", exit: exit, exitSrc: src, closed: new Date().toISOString().slice(0, 10),
+        closedTs: Date.now(), closeWhy: "manual", last: exit, lastAt: Date.now(),
+        suspicious: (z.entry && Math.abs(exit - z.entry) / Math.abs(z.entry) < 1e-6) || (z.openedTs && Date.now() - z.openedTs < 60000) ? 1 : 0 });
+      var all = readStore(); all[id] = row; writeStore(all);
+      if (window.BH_DB) { try { window.BH_DB.doc("trades/" + id).set(row); } catch (er) {} }
+      var pct = z.entry ? (z.side === "short" ? (z.entry - exit) / z.entry * 100 : (exit / z.entry - 1) * 100) : null;
+      say("قفلت " + z.t + " على " + f2(exit) + " · " + pctTxt(pct) + (src === "quote" ? " (سعر لحظي)" : ""));
+      setTimeout(function () { location.replace(location.pathname + "?b=" + Date.now()); }, 900);
+    };
+    if (px != null && !same) { go(px, "typed"); return; }
     say('<span class="spin"></span> بجيب السعر الحالي…');
-    try {
-      const q = await fetch((window.BH_WORKER || "") + "/quote?t=" + encodeURIComponent(z.t), { cache: "no-store" }).then(function (r) { return r.json(); });
-      if (q && q.ok && q.price != null) { px = q.price; src = "quote"; }
-    } catch (er) {}
-    if (px == null) { say("<b>السعر مش متاح، حدّث وجرّب تاني</b>"); return; }
-  }
-  const openedTs = z.openedTs || 0;
-  const suspicious = (z.entry != null && Math.abs(px - z.entry) / Math.abs(z.entry) < 1e-6) || (openedTs && Date.now() - openedTs < 60000);
-  try {
-    await BH_DB.doc("trades/" + z.id).set(Object.assign({}, z, { status: "closed", exit: px, exitSrc: src, closed: today(), closedTs: Date.now(), closeWhy: "manual", last: px, lastAt: Date.now(), suspicious: suspicious }));
-  } catch (er) { say("<b>تعذر حفظ الإغلاق</b>"); return; }
-  if (typeof TR !== "undefined") { const i = TR.findIndex(function (y) { return y.id === z.id; }); if (i >= 0) TR[i] = Object.assign({}, z, { status: "closed", exit: px }); }
-  const pl = trPL(Object.assign({}, z, { exit: px }));
-  say("قفلت " + esc(z.t) + " على " + f2(px) + (pl ? " · " + pct2(pl.pct) : "") + (src === "quote" ? " (سعر لحظي)" : ""));
-  try { render(); } catch (er) {}
-}, true);
+    fetch((window.BH_WORKER || "") + "/quote?t=" + encodeURIComponent(z.t), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (q) { if (q && q.ok && q.price != null) { go(q.price, "quote"); } else { say("<b>السعر مش متاح، جرّب تاني</b>"); } })
+      .catch(function () { say("<b>السعر مش متاح، جرّب تاني</b>"); });
+  }, true);
+})();
 </script></body>
 </html>
