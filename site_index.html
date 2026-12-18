@@ -1570,9 +1570,27 @@ document.addEventListener("click", function (e) {
 const pct2 = v => n(v) == null ? "—" : (n(v) > 0 ? "+" : "") + n(v).toFixed(Math.abs(n(v)) < 1 && n(v) !== 0 ? 2 : 1) + "%";
 async function tradesClick(e) {
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
-  const cb = e.target.closest("[data-tclose]");
-  if (cb) { const z = TR.find(y => y.id === cb.dataset.tclose); const typed = n($("ex-" + z?.id)?.value); if (z) { let px = null, src = "typed"; const sameAsEntry = typed != null && z.entry != null && Math.abs(typed - z.entry) < 1e-9; if (typed != null && !sameAsEntry) { px = typed; } else { try { const q = await fetch((window.BH_WORKER || "") + "/quote?t=" + encodeURIComponent(z.t), { cache: "no-store" }).then(r => r.json()); if (q && q.ok && q.price != null) { px = q.price; src = "quote"; } } catch (er) {} if (px == null) { setStatus("<b>" + L("السعر مش متاح، حدّث وجرّب تاني", "Price unavailable — refresh and try again") + "</b>"); return true; } } const openedTs = z.openedTs || 0; const suspicious = (z.entry != null && z.entry !== 0 && Math.abs(px - z.entry) / Math.abs(z.entry) < 1e-6) || (openedTs && (Date.now() - openedTs) < 60000); if (z && px) { await trSave(Object.assign({}, z, { status: "closed", exit: px, exitSrc: src, closedTs: Date.now(), suspicious: suspicious, closed: today(), closeWhy: "manual" })); render(); } return true; } }
-  const db2 = e.target.closest("[data-tdel]");
+  if (cb) {
+    const z = TR.find(y => y.id === cb.dataset.tclose); if (!z) return true;
+    let px = n($("ex-" + z.id)?.value);
+    if ((px == null || px === z.entry) && !(z.lastAt && Date.now() - z.lastAt < 15 * 60e3)) {
+      if (busy || !sample) { setStatus("<b>" + L("اكتب سعر الخروج الحقيقي، أو دوس «حدّث الأسعار» الأول.", "Type the real exit price, or tap “Refresh prices” first.") + "</b>"); return true; }
+      busy = true; lock(); setStatus(`<span class="spin"></span> ${L(`بجيب سعر ${esc(z.t)} الحالي عشان أقفل عليه…`, `Getting the current ${esc(z.t)} price to close at…`)}`, .5);
+      try { const r = await ask(`Today is ${today()}. Use web search for the latest traded price of ${z.m === "EGX" ? "Egyptian Exchange (EGX) stock" : "US stock"} ${z.t} right now (include pre-market or after-hours if that is the latest trade). Only a real number from a source; null if unknown.\nReturn ONLY JSON: {"price":null,"asOf":""}`); px = n(r?.price); } catch (er) { px = null; }
+      busy = false; lock();
+      if (px == null) { setStatus("<b>" + L("ماقدرتش أجيب السعر الحالي. اكتب سعر الخروج بإيدك.", "Could not get the current price. Type the exit price yourself.") + "</b>"); return true; }
+    }
+    if (px) {
+      await trSave(Object.assign({}, z, { status: "closed", exit: px, closed: today(), closeWhy: "manual", last: px, lastAt: Date.now() }));
+      const pl = trPL(Object.assign({}, z, { exit: px }));
+      setStatus(L(`قفلت ${esc(z.t)} على ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`, `Closed ${esc(z.t)} at ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`)
+        + (pl && Math.abs(pl.pct) < .5 ? "<br>" + L("السعر تقريباً ما اتحركش من وقت ما فتحت، عشان كده الربح أو الخسارة قريبين من صفر.", "The price barely moved since you opened, so the result is close to zero.") : ""));
+      render();
+    }
+    return true;
+  }
+
+  const db2 = e.target.closest("[data-tdel]");
   if (db2) { const z = TR.find(y => y.id === db2.dataset.tdel); if (z) { try { await db.doc("trades/" + z.id).delete(); TR = TR.filter(y => y.id !== z.id); } catch (er) {} render(); } return true; }
   if (e.target.closest("[data-trefresh]")) { trRefresh(); return true; }
   if (e.target.closest("[data-weekly]")) { state.weekly = weekly(); save(); render(); return true; }
