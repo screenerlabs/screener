@@ -51,10 +51,11 @@ def check_market(site, sub, mk):
         bars = tech.get("bars") or []
         if len(bars) < 20:
             thin.append("%s(%d)" % (t, len(bars)))
-    if stocks and len(missing) > max(1, int(0.2 * len(stocks))):
-        errs.append("%s: ملفات تفاصيل ناقصة لـ %d من %d سهم: %s" % (mk, len(missing), len(stocks), ", ".join(missing[:8])))
+    complete = len(stocks) - len(missing)
+    if stocks and complete < MIN_STOCKS[mk]:
+        errs.append("%s: أسهم مكتملة التفاصيل %d فقط (الحد الأدنى %d) من %d" % (mk, complete, MIN_STOCKS[mk], len(stocks)))
     elif missing:
-        print("  تحذير: %s ناقص تفاصيله: %s" % (mk, ", ".join(missing[:8])))
+        print("  تحذير: %s تفاصيل ناقصة لـ %d من %d سهم (الصفحة بتعرضهم بيانات ناقصة): %s" % (mk, len(missing), len(stocks), ", ".join(missing[:6])))
     if thin:
         print("  تحذير: %s شموع قليلة: %s" % (mk, ", ".join(thin[:8])))
         fa = fund.get("asOf")
