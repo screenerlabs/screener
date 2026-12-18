@@ -2018,5 +2018,21 @@ setTimeout(function () {
 }
 </script>
 
+
+<style>
+/* تخطيط الموبايل: أرقام في صف واحد بدل شبكة */
+.big{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.kv{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.kv div{padding:6px 8px!important}
+.kv small{font-size:11.5px!important;line-height:1.25}
+.lv{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+.lv div{padding:5px 8px!important}
+@media(max-width:359px){.big,.kv{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:600px){.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}}
+.brow{font-size:12.5px!important}
+.brow span{white-space:nowrap}
+.brow .num{font-size:12.5px!important}
+.num{font-family:"Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;font-size:max(13px,1em)}
+</style>
 </body>
 </html>
