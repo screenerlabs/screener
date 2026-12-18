@@ -163,7 +163,7 @@ def build_table(quotes, cfg):
             continue
         now_et = dt.datetime.now(ET)
         rel, rel_basis, rel_asof = rel_volume(vol, avg, now_et)
-        if rel < cfg["MIN_REL_VOLUME"]:
+        if rel is not None and rel < cfg["MIN_REL_VOLUME"]:
             continue
         dollar = price * vol
         if dollar < cfg.get("MIN_DOLLAR_VOLUME", 0):
@@ -181,7 +181,32 @@ def build_table(quotes, cfg):
     if df.empty:
         return df
     df = df.drop_duplicates("t")
-    df = df.sort_values(["rel", "vol"], ascending=False)
+    df = df.sort_values(["vol"], ascending=False)
+    # الحجم النسبي الحقيقي: نفس النافذة الزمنية على آخر 10 جلسات (شموع 5 دقائق)
+    try:
+        import relvol
+        now_et = dt.datetime.now(ET)
+        cand = df.head(int(cfg["TOP_N"]) * 3).copy()
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            futs = {ex.submit(relvol.rel_volume_intraday, t, now_et): t for t in cand["t"]}
+            got = {}
+            for f in as_completed(futs):
+                try:
+                    got[futs[f]] = f.result()
+                except Exception:
+                    got[futs[f]] = None
+        for i, r in cand.iterrows():
+            g = got.get(r["t"]) or {}
+            cand.at[i, "rel"] = g.get("rel")
+            cand.at[i, "relBasis"] = g.get("basis")
+            cand.at[i, "volAsOf"] = g.get("asof")
+            cand.at[i, "relWindow"] = g.get("window")
+            cand.at[i, "relAvg"] = g.get("avg")
+            cand.at[i, "relToday"] = g.get("today")
+        df = cand
+    except Exception as e:
+        log("تعذر حساب الحجم النسبي بالنافذة: %s" % e)
+    df = df.sort_values(["rel", "vol"], ascending=False, na_position="last")
     return df.head(int(cfg["TOP_N"])).reset_index(drop=True)
 
 
@@ -935,7 +960,8 @@ def api_scan(rows, spy20):
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
-            "relBasis": r.get("relBasis"), "volAsOf": r.get("volAsOf"), "avgWindow": "3 شهور",
+            "relBasis": r.get("relBasis"), "volAsOf": r.get("volAsOf"), "relWindow": r.get("relWindow"),
+            "relToday": r.get("relToday"), "relAvg": r.get("relAvg"), "avgWindow": "3 شهور",
             "headline": "", "newsUrl": None,
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
