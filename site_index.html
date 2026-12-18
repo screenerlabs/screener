@@ -1218,8 +1218,8 @@ function cardHTML(s) {
         <li><span>${L("المسافة", "Distance")}</span><span><span class="num">${x.dist.toFixed(2)}</span> ATR · <span class="num">${x.distPct.toFixed(1)}%</span>${x.broken ? " · " + L("دعم مكسور", "broken support") : x.near ? " · " + L("قريب", "near") : ""}</span></li>
         <li><span>${L("قوة الدعم", "Support strength")}</span><span class="num">${x.strength}/100</span></li>
         <li><span>${L("تاريخ المستوى", "Level history")}</span><span>${x.hist ? L(`ارتد <span class="num">${Math.round(x.hist.hr * 100)}%</span> من <span class="num">${x.hist.nn}</span> لمسة`, `held <span class="num">${Math.round(x.hist.hr * 100)}%</span> of <span class="num">${x.hist.nn}</span> touches`) : L("غير متاح", "Not available")}</span></li>
-        <li><span>${L("احتمال الوصول للهدف قبل الإلغاء (محاكاة)", "Chance of target before stop (simulation)")}</span><span>${pp(sim?.pTfirst)}</span></li>
-        <li><span>${L("احتمال الارتداد النهائي", "Final bounce probability")}</span><span>${pp(x.pBounce)}</span></li>
+        <li><span>${L("احتمال تقديري للوصول للهدف قبل الإلغاء (محاكاة)", "Estimated chance of target before stop (simulation)")}</span><span>${pp(sim?.pTfirst)}</span></li>
+        <li><span>${L("احتمال تقديري للارتداد النهائي", "Estimated final bounce probability")}</span><span>${pp(x.pBounce)}</span></li>
         <li><span>${L("الهدف (أقرب مقاومة)", "Target (nearest resistance)")}</span><span class="num">${f2(x.target)}</span></li>
         <li><span>${L("مستوى الإلغاء", "Stop level")}</span><span class="num">${f2(x.stop)}</span></li>
         ${x.size ? `<li><span>${L("حجم الصفقة المقترح", "Suggested position")}</span><span><span class="num">${x.size.shares}</span> ${L("سهم", "shares")} · <span class="num">${CUR(mOf(s))}${big(x.size.value)}</span></span></li>
@@ -1238,9 +1238,9 @@ function cardHTML(s) {
         <div><small>${L("الأسبوع · غالباً (68%)", "This week · likely (68%)")}</small><span class="num">${f2(sim.r5[0])} – ${f2(sim.r5[1])}</span></div>
         <div><small>${L("الأسبوع · نادراً (95%)", "This week · rare (95%)")}</small><span class="num">${f2(sim.r5w[0])} – ${f2(sim.r5w[1])}</span></div>
       </div>
-      <ul class="facts">${sim.levels.map(l => `<li><span>${L("احتمال يلمس", "Chance to touch")} <span class="num">${f2(l.v)}</span></span><span>${L("5 أيام", "5 days")} <span class="num">${pp(l.p5)}</span> · ${L("20 يوم", "20 days")} <span class="num">${pp(l.p20)}</span></span></li>`).join("")}</ul>
+      <ul class="facts">${sim.levels.map(l => `<li><span>${L("احتمال تقديري يلمس", "Estimated chance to touch")} <span class="num">${f2(l.v)}</span></span><span>${L("5 أيام", "5 days")} <span class="num">${pp(l.p5)}</span> · ${L("20 يوم", "20 days")} <span class="num">${pp(l.p20)}</span></span></li>`).join("")}</ul>
       <div class="scen" style="margin-top:10px">
-        <div><b class="up">${L("سيناريو إيجابي", "Bull case")}</b>${L("الهدف", "Target")} <span class="num">${f2(x.target)}</span><br>${L("احتمال يلمسه خلال 20 يوم:", "Chance to touch within 20 days:")} ${pp(sim.pT)}</div>
+        <div><b class="up">${L("سيناريو إيجابي", "Bull case")}</b>${L("الهدف", "Target")} <span class="num">${f2(x.target)}</span><br>${L("احتمال تقديري يلمسه خلال 20 يوم:", "Estimated chance to touch within 20 days:")} ${pp(sim.pT)}</div>
         <div><b class="down">${L("سيناريو سلبي", "Bear case")}</b>${L("الهدف", "Target")} <span class="num">${f2(x.sup)}</span><br>${L("الإلغاء تحت", "Stop below")} <span class="num">${f2(x.stop)}</span>: ${pp(sim.pS)}</div>
       </div>
       <p class="small">${L(`محاكاة 1000 مسار من <span class="num">${sim.bars}</span> يوم من تاريخ السهم${sim.usedIV ? " بتذبذب الـ options الضمني" : ""}. احتمالات مبنية على التاريخ مش ضمان.`, `1000-path simulation from <span class="num">${sim.bars}</span> days of the stock's history${sim.usedIV ? " using options implied volatility" : ""}. Probabilities from history, not a guarantee.`)}</p>`
@@ -1740,8 +1740,8 @@ function shortPointHTML(s) {
       <li><span>${L("أقرب مقاومة", "Nearest resistance")}</span><span class="num">${f2(sh.res)}</span></li>
       <li><span>${L("المسافة", "Distance")}</span><span><span class="num">${sh.dist.toFixed(2)}</span> ATR · <span class="num">${sh.distPct.toFixed(1)}%</span>${sh.near ? " · " + L("قريب", "near") : ""}</span></li>
       <li><span>${L("قوة المقاومة", "Resistance strength")}</span><span class="num">${sh.strength}/100</span></li>
-      <li><span>${L("احتمال الوصول للهدف قبل الستوب (محاكاة)", "Chance of target before stop (simulation)")}</span><span>${pp(sh.sim?.pTfirst)}</span></li>
-      <li><span>${L("احتمال النزول النهائي", "Final fall probability")}</span><span>${pp(sh.p)}</span></li>
+      <li><span>${L("احتمال تقديري للوصول للهدف قبل الستوب (محاكاة)", "Estimated chance of target before stop (simulation)")}</span><span>${pp(sh.sim?.pTfirst)}</span></li>
+      <li><span>${L("احتمال تقديري للنزول النهائي", "Estimated final fall probability")}</span><span>${pp(sh.p)}</span></li>
       <li><span>${L("بيع على المكشوف عند", "Short at")}</span><span class="num">${cur}${f2(s.price)}</span></li>
       <li><span>${L("الهدف (أقرب دعم تحت)", "Target (nearest support below)")}</span><span class="num up">${f2(sh.target)}</span></li>
       <li><span>${L("الستوب (فوق المقاومة)", "Stop (above resistance)")}</span><span class="num down">${f2(sh.stop)}</span></li>
@@ -1864,7 +1864,7 @@ $("minGrade").addEventListener("change", render);
 try { ["capital", "riskPct"].forEach(id => { const v = localStorage.getItem(KEY + "." + id); if (v) $(id).value = v; }); } catch (e) {}
 $("hideNA").addEventListener("change", () => { try { localStorage.setItem(KEY + ".hideNA", $("hideNA").value); } catch (e) {} render(); });
 try { const v = localStorage.getItem(KEY + ".hideNA"); if (v === "1" || v === "0") $("hideNA").value = v; } catch (e) {}
-addEventListener("claude:export", e => e.detail.setRows("#list", state.stocks.map(s => ({ [L("السهم", "Ticker")]: s.t, [L("الشركة", "Company")]: s.name, [L("السعر", "Price")]: f2(s.price), [L("التغير", "Change")]: pct(s.chg), [L("الحجم النسبي", "Rel. volume")]: s.rel == null ? "" : n(s.rel).toFixed(1), [L("التصنيف", "Category")]: CAT[s.cat] || "", [L("الدرجة", "Score")]: s.score ?? "", [L("أقرب دعم", "Nearest support")]: f2(s.x?.sup), [L("احتمال الارتداد", "Bounce probability")]: pp(s.x?.pBounce), [L("العائد للمخاطرة", "Reward to risk")]: s.x?.rr != null ? s.x.rr.toFixed(2) : "", [L("درجة الارتداد", "Bounce score")]: s.x?.bounce ?? "", [L("الخبر", "News")]: s.d?.newsVerdict || "" }))));
+addEventListener("claude:export", e => e.detail.setRows("#list", state.stocks.map(s => ({ [L("السهم", "Ticker")]: s.t, [L("الشركة", "Company")]: s.name, [L("السعر", "Price")]: f2(s.price), [L("التغير", "Change")]: pct(s.chg), [L("الحجم النسبي", "Rel. volume")]: s.rel == null ? "" : n(s.rel).toFixed(1), [L("التصنيف", "Category")]: CAT[s.cat] || "", [L("الدرجة", "Score")]: s.score ?? "", [L("أقرب دعم", "Nearest support")]: f2(s.x?.sup), [L("احتمال تقديري للارتداد", "Estimated bounce probability")]: pp(s.x?.pBounce), [L("العائد للمخاطرة", "Reward to risk")]: s.x?.rr != null ? s.x.rr.toFixed(2) : "", [L("درجة الارتداد", "Bounce score")]: s.x?.bounce ?? "", [L("الخبر", "News")]: s.d?.newsVerdict || "" }))));
 
 state.stocks.forEach(s => { if (s.st === "load") s.st = s.d ? "done" : "wait"; if (s.st === "done") { try { analyze(s); } catch (e) {} } });
 /* ---------- اللغة ---------- */
