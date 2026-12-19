@@ -1873,7 +1873,7 @@ function hawkHTML() {
         var _done = _all.filter(function (s) { return s.st === "done"; }).length;
         var _when = state.lastScan || ""; var _today = _when.slice(0, 10) === today();
         h += `<div class="small" style="margin:6px 0 10px${_today ? "" : ";color:var(--down);font-weight:700"}">`
-          + L("آخر فحص: ", "Last scan: ") + esc(_when || L("مش مسجل", "not recorded"))
+          + L("آخر فحص ناجح: ", "Last successful scan: ") + esc(_when || L("مش مسجل", "not recorded"))
           + (state.asOf ? " · " + L("وقت البيانات ", "data time ") + esc(state.asOf) : "")
           + " · " + L(_done + " من " + _all.length + " سهم بياناتهم كاملة", _done + " of " + _all.length + " with complete data")
           + (_today ? "" : " · " + L("ده فحص قديم، اعمل فحص جديد", "this is an old scan, run a new one")) + `</div>`;
