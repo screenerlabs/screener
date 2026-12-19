@@ -635,7 +635,9 @@ async function fadeScanDate(date, syms, mind) {
 /* فحص شرط التغطية على حجم الجلسة الحقيقية بعد الفتح (قبل الفتح الحجم مش منشور) */
 async function fadeCheckRoute(t) {
   const bars = await dayChart(t, "5m", "1d", true);
-  const sess = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }); return m >= "09:30" && m <= "16:00"; });
+  const todayNy = dayNy(Date.now() / 1000);
+  /* شموع جلسة النهارده بس: قبل الفتح مفيش شموع، فالشرط ما بيتحققش على شموع جلسة قديمة */
+  const sess = bars.filter(b => dayNy(b[0]) === todayNy).filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }); return m >= "09:30" && m <= "16:00"; });
   const daily = await dayDaily(t);
   const last10 = daily.slice(-10), avgVol10d = last10.length ? last10.reduce((a, r) => a + (r[5] || 0), 0) / last10.length : null;
   const last = sess.slice(-3), avgBar = avgVol10d ? avgVol10d / 78 : null;
