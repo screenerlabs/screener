@@ -1062,7 +1062,7 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
     let sh = num(o.shares) || shares(entry, o.size);
     let stop = num(o.stop), target = num(o.target);
     if (side === "long") {
-      if (stop == null) stop = entry * (1 - BHDay.RULES.long.stopPct);
+      if (stop == null) stop = entry * (1 - RULES.long.stopPct);
       if (target == null) target = entry * (1 + RULES.long.targetPct);
       if (!(stop < entry && target > entry)) return null;
     } else {
