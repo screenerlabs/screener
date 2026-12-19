@@ -4071,6 +4071,7 @@ function fadeCover(s) {
   const ok = rvol != null && rvol >= FADE.rvol && turn != null && turn >= FADE.turnPct && rising;
   return { ok, rvol, turn, rising, avgBar };
 }
+let fadeBoardFin = null;
 async function fadeRows(list) {
   const rows = [];
   for (const s of list) {
@@ -4084,8 +4085,18 @@ async function fadeRows(list) {
     } catch (e) {}
     /* ملف الأصول مش منشور لكل الأسهم: بنرجع لدرجة القوة المالية اللي في لوحة الفحص نفسها */
     if (!fin || fin.score == null) {
-      const bd = state.stocks.find(x => x.t === dayTk(s.ticker));
-      const bs = bd && bd.srv && bd.srv.fin != null ? bd.srv.fin : null;
+      const tk = dayTk(s.ticker);
+      let bs = null;
+      const bd = (state.stocks || []).find(x => x.t === tk);
+      if (bd && bd.srv && bd.srv.fin != null) bs = bd.srv.fin;
+      if (bs == null) {
+        if (!fadeBoardFin) {
+          try { const r0 = await fetch("data/api/scan.json?v=" + Date.now()); if (r0.ok) { const j0 = await r0.json(); fadeBoardFin = new Map((j0.stocks || []).map(x => [String(x.ticker || "").toUpperCase(), n(x.fin)])); } } catch (e) {}
+          if (!fadeBoardFin) fadeBoardFin = new Map();
+        }
+        const bv = fadeBoardFin.get(tk);
+        if (bv != null) bs = bv;
+      }
       if (bs != null) fin = { score: bs, src: "board" };
     }
     const entry = (z.best && z.best.top) || n(s.preLow) || px, stop = (z.best && z.best.bot ? z.best.bot * 0.995 : entry * 0.95);
