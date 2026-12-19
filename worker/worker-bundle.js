@@ -777,23 +777,35 @@ async function shortScanRoute() {
 
 /* ---------- pre-market watchlist ---------- */
 let CRUMB = null;
-async function crumb() {
-  if (CRUMB) return CRUMB;
-  const r = await fetch("https://fc.yahoo.com", { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
+function cookiesOf(r) {
   const raw = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : [];
   if (!raw.length) { const sc = r.headers.get("set-cookie"); if (sc) raw.push(sc); }
-  const cookie = raw.map(c => String(c).split(";")[0]).filter(Boolean).join("; ");
-  if (!cookie) throw new Error("no Yahoo cookie (status " + r.status + ")");
-  const c = await (await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: { "User-Agent": "Mozilla/5.0", Cookie: cookie } })).text();
-  if (!c || c.length > 40 || /</.test(c)) throw new Error("no Yahoo crumb");
-  CRUMB = { c, cookie }; return CRUMB;
+  return raw.map(c => String(c).split(";")[0]).filter(Boolean).join("; ");
+}
+async function crumb() {
+  if (CRUMB) return CRUMB;
+  const UA = { "User-Agent": "Mozilla/5.0", Accept: "application/json" };
+  let cookie = "";
+  try {
+    const a = await fetch("https://fc.yahoo.com", { headers: UA, redirect: "manual" });
+    cookie = cookiesOf(a);
+  } catch (e) {}
+  if (!cookie) {
+    /* the crumb endpoint hands out its own cookies on the first call */
+    try { const b = await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: UA }); cookie = cookiesOf(b); } catch (e) {}
+  }
+  if (!cookie) throw new Error("no Yahoo cookie");
+  const c = await (await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: Object.assign({ Cookie: cookie }, UA) })).text();
+  if (!c || c.length > 40 || /</.test(c)) throw new Error("no Yahoo crumb: " + String(c).slice(0, 40));
+  CRUMB = { c, cookie };
+  return CRUMB;
 }
 async function yq(url, body) {
   const k = await crumb(), sep = url.includes("?") ? "&" : "?";
   const r = await fetch(url + sep + "crumb=" + encodeURIComponent(k.c), { method: body ? "POST" : "GET",
     headers: { "User-Agent": "Mozilla/5.0", Cookie: k.cookie, "Content-Type": "application/json", Accept: "application/json" },
     body: body ? JSON.stringify(body) : undefined });
-  if (!r.ok) throw new Error(url + " " + r.status);
+  if (!r.ok) throw new Error(url.split("?")[0] + " " + r.status);
   return r.json();
 }
 async function dayUniverse() {
@@ -876,6 +888,8 @@ export default {
       else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w); ttl = 60; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
+      else if (path === "/_diag") { let k = null, err = null; try { k = await crumb(); } catch (e) { err = String(e.message || e).slice(0, 80); }
+        body = { ok: !!k, err, cookieLen: k ? k.cookie.length : 0, cookieParts: k ? k.cookie.split("; ").length : 0, crumbLen: k ? k.c.length : 0 }; ttl = 1; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
       else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
