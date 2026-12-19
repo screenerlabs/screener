@@ -280,6 +280,105 @@ def light_score(sym, above=None):
     return sc
 
 
+SEC_TICKERS = {}
+
+
+def sec_cik(sym):
+    """CIK من ملف SEC الرسمي (مرة واحدة في الجلسة)."""
+    global SEC_TICKERS
+    if not SEC_TICKERS:
+        try:
+            req = urllib.request.Request("https://www.sec.gov/files/company_tickers.json",
+                                         headers={"User-Agent": SEC_UA_HEADER})
+            data = json.load(urllib.request.urlopen(req, timeout=25))
+            SEC_TICKERS = {v["ticker"].upper(): int(v["cik_str"]) for v in data.values()}
+        except Exception as e:
+            log(f"  تعذر تحميل قائمة CIK من SEC: {e}")
+            return None
+    return SEC_TICKERS.get(sym.upper())
+
+
+def _xbrl_last(facts, ns, tags, unit="USD", annual_only=True):
+    """آخر قيمة سنوية لوسم من companyfacts."""
+    for t in tags:
+        node = facts.get(ns, {}).get(t)
+        if not node:
+            continue
+        for u, rows in (node.get("units") or {}).items():
+            if u != unit:
+                continue
+            best = None
+            for r in rows:
+                if annual_only and not (r.get("form") in ("10-K", "20-F", "40-F")):
+                    continue
+                if annual_only and r.get("fp") not in ("FY", None):
+                    continue
+                d = r.get("end") or ""
+                if not best or d > best[0]:
+                    best = (d, r.get("val"))
+            if best and best[1] is not None:
+                return float(best[1]), best[0]
+    return None, None
+
+
+def sec_fundamentals(sym):
+    """الأرقام اللي نقدر نستخرجها بالحرف من XBRL بتاع 20-F/10-K — بدون أي تخمين."""
+    cik = sec_cik(sym)
+    if not cik:
+        return None
+    try:
+        req = urllib.request.Request("https://data.sec.gov/api/xbrl/companyfacts/CIK%010d.json" % cik,
+                                     headers={"User-Agent": SEC_UA_HEADER})
+        facts = json.load(urllib.request.urlopen(req, timeout=30)).get("facts", {})
+    except Exception:
+        return None
+    out = {}
+    rev, _ = _xbrl_last(facts, "us-gaap", ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"])
+    if rev is None:
+        rev, _ = _xbrl_last(facts, "ifrs-full", ["Revenue"])
+    ni, _ = _xbrl_last(facts, "us-gaap", ["NetIncomeLoss"])
+    if ni is None:
+        ni, _ = _xbrl_last(facts, "ifrs-full", ["ProfitLoss"])
+    eq, _ = _xbrl_last(facts, "us-gaap", ["StockholdersEquity"])
+    if eq is None:
+        eq, _ = _xbrl_last(facts, "ifrs-full", ["Equity"])
+    ca, _ = _xbrl_last(facts, "us-gaap", ["AssetsCurrent"])
+    if ca is None:
+        ca, _ = _xbrl_last(facts, "ifrs-full", ["CurrentAssets"])
+    cl, _ = _xbrl_last(facts, "us-gaap", ["LiabilitiesCurrent"])
+    if cl is None:
+        cl, _ = _xbrl_last(facts, "ifrs-full", ["CurrentLiabilities"])
+    ocf, _ = _xbrl_last(facts, "us-gaap", ["NetCashProvidedByUsedInOperatingActivities"])
+    if ocf is None:
+        ocf, _ = _xbrl_last(facts, "ifrs-full", ["CashFlowsFromUsedInOperatingActivities"])
+    capex, _ = _xbrl_last(facts, "us-gaap", ["PaymentsToAcquirePropertyPlantAndEquipment"])
+    if capex is None:
+        capex, _ = _xbrl_last(facts, "ifrs-full", ["PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"])
+    if rev and ni is not None:
+        out["pm"] = ni / rev
+    if ca and cl:
+        out["cr"] = ca / cl
+    if ocf is not None:
+        out["ocf"] = ocf
+        out["fcf"] = ocf - (capex or 0.0)
+    # نمو الإيرادات: سنتين متتاليتين من نفس الوسم
+    for ns, tags in (("us-gaap", ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]), ("ifrs-full", ["Revenue"])):
+        node = facts.get(ns, {})
+        for t in tags:
+            rows = (node.get(t) or {}).get("units", {}).get("USD") or []
+            ann = sorted({(r.get("end"), r.get("val")) for r in rows
+                          if r.get("form") in ("10-K", "20-F", "40-F") and r.get("fp") in ("FY", None) and r.get("val")},
+                         key=lambda z: z[0] or "")
+            if len(ann) >= 2:
+                last, prev = ann[-1][1], ann[-2][1]
+                if prev and prev > 0:
+                    out["rg"] = last / prev - 1
+                break
+        if "rg" in out:
+            break
+    return out or None
+
+
 def rank_pool(rows, cfg):
     """يرتّب كل أسهم القائمة بـ newScore: الدرجة المالية + التذبذب (ATR%) + القرب من أعلى 52 أسبوع."""
     syms = [r["t"] for r in rows]
@@ -301,6 +400,25 @@ def rank_pool(rows, cfg):
         st = stats.get(r["t"]) or {}
         if scores.get(r["t"]) is None and st.get("above") is not None:
             scores[r["t"]] = light_score(r["t"], st.get("above"))
+    # تمريرة تالتة: اللي لسه من غير درجة مالية وبيقدّم 20-F/10-K — الأرقام من XBRL بتاع SEC بالحرف
+    still = [r for r in rows if scores.get(r["t"]) is None]
+    if still:
+        log(f"  محاولة SEC XBRL لـ {len(still)} سهم من غير درجة مالية")
+        def _sec(r):
+            f = sec_fundamentals(r["t"])
+            if not f:
+                return r["t"], None
+            m = {"pm": f.get("pm"), "rg": f.get("rg"), "eg": None, "de": None, "cr": f.get("cr"),
+                 "fcf": f.get("fcf"), "ocf": f.get("ocf"), "egFwd": None, "rec": None,
+                 "above": (stats.get(r["t"]) or {}).get("above"), "rsSpy": None}
+            sc, _i, _g, _t = score_metrics(m)
+            return r["t"], sc
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for t, sc in ex.map(_sec, still):
+                if sc is not None:
+                    scores[t] = sc
+        got = sum(1 for r in still if scores.get(r["t"]) is not None)
+        log(f"  SEC XBRL رجّع درجة مالية لـ {got} من {len(still)}")
     for r in rows:
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
@@ -579,6 +697,7 @@ def premarket_range(t):
 import urllib.request
 
 UA = {"User-Agent": "screener research screener@example.com", "Accept-Encoding": "gzip, deflate"}
+SEC_UA_HEADER = os.environ.get("SEC_UA") or "screener research screener@example.com"
 SEC_FORMS = {"S-1", "S-1/A", "S-3", "S-3/A", "424B3", "424B4", "424B5", "F-3", "F-3/A", "8-K", "10-Q", "10-K"}
 
 
