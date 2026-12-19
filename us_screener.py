@@ -1743,7 +1743,8 @@ def publish_json(path, payload, rows=None, min_rows=1):
     return True
 
 
-def top5_log(site, rows):
+def top5_log(site, rows, cfg=None):
+    cfg = cfg or {}
     """سجل ورقي لأعلى 5 أسهم كل جلسة بالسيرفر — يتكتب مرة واحدة لكل جلسة، بعد الإغلاق بس."""
     now = dt.datetime.now(ET)
     state, _ = session_state(now)
@@ -1780,7 +1781,7 @@ def top5_log(site, rows):
                            "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
                                    "charged": "entry and exit", "slippage_bps_each_side": 10,
                                    "broker": "IBKR Tiered cash"}},
-                 "cost_caveat": cfg["COST_NOTE"],
+                 "cost_caveat": cfg.get("COST_NOTE", ""),
                  "caveats": ["only names whose news was actually checked are eligible"],
                  "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
                             "newScore": r.get("newScore"), "newRank": r.get("newRank"),
@@ -1816,7 +1817,7 @@ def top5_log(site, rows):
                             "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
                                     "charged": "entry and exit", "slippage_bps_each_side": 10,
                                     "broker": "IBKR Tiered cash"}},
-                  "cost_caveat": cfg["COST_NOTE"],
+                  "cost_caveat": cfg.get("COST_NOTE", ""),
                   "caveats": ["364 of 1409 ranked names have no financial data, so the A list is biased toward names with complete data",
                               "entries are the signal close; the executable fill is the next open plus slippage"],
                   "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
@@ -2087,8 +2088,21 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
+        # بوابة: لو الدرجة المالية رجعت فاضية للدنيا كلها، مننشرش لوحة كلها C — الموقع يفضل على آخر نسخة سليمة
+        _ranked = sum(1 for r in rows if r.get("newScore") is not None)
+        _picks = sum(1 for r in rows if r.get("grade") in ("A", "B"))
+        _status = {"at": dt.datetime.now(ET).isoformat(), "ranked": _ranked, "picks": _picks,
+                   "universe": len(rows), "ok": True, "reason": ""}
+        if _ranked < 200:
+            _status.update({"ok": False, "reason": f"financials came back for only {_ranked} of {len(rows)} names — nothing published, the previous board stays"})
+        elif _picks == 0 and _ranked >= 200:
+            _status.update({"ok": False, "reason": f"{_ranked} names ranked but not one reached A or B — treated as a data failure, nothing published"})
+        write_json(os.path.join(args.site, "data", "api", "run_status.json"), _status)
+        if not _status["ok"]:
+            log("  ⛔ " + _status["reason"])
+            raise SystemExit(1)
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows)
-        top5_log(args.site, rows)
+        top5_log(args.site, rows, cfg)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
