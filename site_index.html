@@ -180,6 +180,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
       <div class="one"><input id="one" placeholder="أو حلّل سهم: MEI" autocomplete="off" maxlength="8"><button class="btn ghost" id="oneBtn" disabled>حلّل</button></div>
     </div>
     <div class="status" id="status">جاري التحميل…</div>
+    <p class="small autonote" id="autoLine"></p>
     <div class="bar" id="bar"><i></i></div>
   </div>
 </section>
@@ -2440,7 +2441,7 @@ function render() {
   applyStrat();
   if (STRAT === "advanced" && !["dlong", "dshort", "trades"].includes(state.tab)) state.tab = "dlong";
   if (STRAT !== "advanced" && ["adv", "dlong", "dshort"].includes(state.tab)) state.tab = "hawk";
-  renderTabs(); renderRegime(); renderAlerts(); renderReport();
+  renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = dayLongHTML(); lock(); return; }
   if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = fadeHTML(); lock(); return; }
   if (STRAT === "advanced" && state.tab === "dshort") { $("meta").textContent = ""; $("list").innerHTML = dayShortHTML(); lock(); return; }
@@ -3947,7 +3948,7 @@ function dayLongHTML() {
       <li>${L("الدخول في أول 90 دقيقة بس (لحد 11 الصبح نيويورك = 6 المغرب القاهرة): لو السهم فاتح +10%، اشتري عند كسر قمة أول شمعة 5 دقايق والستوب تحت قاعها. غير كده، اشتري على الرجوع للـ VWAP والستوب 3% تحته. الهدف أول مقاومة فوق الدخول (أو 4 أضعاف لو مفيش مقاومة) والخسارة 25$ بالكتير.", "Enter in the first 90 minutes only (until 11:00 New York): if it opened +10%, buy the break of the first 5-minute high with the stop under its low; otherwise buy the pullback to VWAP with a 3% stop. Target 4x the risk, $25 max loss.")}</li>
       <li>${L("الترتيب: اللي عليه طرح أسهم أو إفلاس في الآخر، والاتجاه الصاعد الأول، وبعدين الأقرب لسعر الدخول. الشارت فيه كمان مستطيلات الدعوم على 5 فريمات.", "Order: offerings or bankruptcy last, uptrend first, then the closest to its entry. The chart also shows support rectangles on 5 timeframes.")}</li></ul>
     ${dayBarHTML()}
-    <p class="small"><label><input type="checkbox" id="dayAuto" ${state.dayAuto ? "checked" : ""}> ${L("حدّث الفحص لوحده كل 5 دقايق وانا فاتح الصفحة", "Re-scan by itself every 5 minutes while this page is open")}</label>${a ? ` · ${L("آخر فحص", "Last scan")}: ${new Date(a.at).toLocaleTimeString()}` : ""}</p></section>`;
+    <p class="small"><label><input type="checkbox" id="dayAuto" ${state.dayAuto !== false ? "checked" : ""}> ${L("فحص تلقائي كل 5 دقايق وقت الجلسة (Long و Gainers و Losers)", "Auto-check every 5 minutes during the session (Long, Gainers and Losers)open")}</label>${a ? ` · ${L("آخر فحص", "Last scan")}: ${new Date(a.at).toLocaleTimeString()}` : ""}</p></section>`;
   const pre = dayPreHTML();
   if (!a) return head + pre + `<div class="empty"><b>${L("دوس «افحص الأسهم الطايرة»", "Tap “Scan flying stocks”")}</b>${L("الفحص بيشتغل كل ما تدوس، وقت السوق الأمريكي (4:30 العصر لـ 11 بالليل بتوقيت القاهرة).", "The scan runs each time you tap it, during US market hours.")}</div>`;
   const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok);
@@ -4045,7 +4046,47 @@ function dayInput(e) {
   const au = e.target.closest("#dayAuto");
   if (au) { state.dayAuto = au.checked; save(); }
 }
-setInterval(() => { if (state.dayAuto && STRAT === "advanced" && state.tab === "dlong" && !busy && sample && document.visibilityState === "visible") dayScan("long"); }, 5 * 60e3);
+/* ---------- فحص تلقائي كل 5 دقايق، وقت الجلسة بس (9:30-16:00 نيويورك) ---------- */
+const AUTO_MS = 5 * 60e3;
+let autoLast = 0, autoNext = 0, autoErr = "", autoTimer = null;
+const autoOn = () => state.dayAuto !== false;
+const autoHHMM = ms => ms ? new Date(ms).toLocaleTimeString("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit" }) : "—";
+function autoRender() {
+  const el = $("autoLine"); if (!el) return;
+  el.innerHTML = !autoOn() ? L("الفحص التلقائي: مقفول من الإعداد تحت.", "Auto-check: switched off in the setting below.")
+    : nySession() !== "regular" ? L("الفحص التلقائي: واقف — السوق مقفول (بيشتغل 9:30–4:00 بتوقيت نيويورك).", "Auto-check: paused — market closed (runs 09:30–16:00 New York).")
+    : autoErr ? L(`<b class="down">الفحص التلقائي: محاولة ${autoHHMM(autoLast)} فشلت (${esc(autoErr)}) — الجاي ${autoHHMM(autoNext)}.</b>`, `<b class="down">Auto-check: the try at ${autoHHMM(autoLast)} failed (${esc(autoErr)}) — next ${autoHHMM(autoNext)}.</b>`)
+    : L(`الفحص التلقائي كل 5 دقايق: آخر فحص ${autoHHMM(autoLast)} · الجاي ${autoHHMM(autoNext)}.`, `Auto-check every 5 minutes: last ${autoHHMM(autoLast)} · next ${autoHHMM(autoNext)}.`);
+}
+/* Long: نفس اللوحة المنشورة، بنحدّث الأسعار وسطر آخر فحص من غير ما نمسح أي حاجة */
+async function autoBoard() {
+  const r = await fetch("data/api/scan.json?v=" + Date.now());
+  if (!r.ok) throw new Error("scan.json " + r.status);
+  const j = await r.json();
+  const map = new Map((j.stocks || []).map(x => [String(x.ticker || "").toUpperCase(), x]));
+  for (const st of state.stocks) {
+    const x = map.get(st.t); if (!x) continue;
+    if (n(x.price) != null) st.price = n(x.price);
+    if (n(x.changePct) != null) st.chg = n(x.changePct);
+    if (n(x.volume) != null) st.vol = n(x.volume);
+    if (n(x.relVolume) != null) st.rel = n(x.relVolume);
+  }
+  if (j.asOf) state.asOf = j.asOf;
+  save(); render();
+}
+async function autoStep() {
+  autoNext = Date.now() + AUTO_MS;
+  if (!autoOn() || nySession() !== "regular" || busy || document.visibilityState !== "visible") { autoRender(); return; }
+  autoLast = Date.now(); autoErr = "";
+  try {
+    if (STRAT === "fade") await fadeCheck({ quiet: true });
+    else if (STRAT === "advanced") { if (sample) await dayScan("long"); else throw new Error("no model link"); }
+    else await autoBoard();
+  } catch (e) { autoErr = String((e && e.message) || e).slice(0, 60); }
+  autoRender();
+}
+function autoStart() { if (autoTimer) clearInterval(autoTimer); autoNext = Date.now() + AUTO_MS; autoTimer = setInterval(autoStep, AUTO_MS); autoRender(); }
+autoStart();
 
 
 /* ---------- FADE: أسهم نازلة قبل الفتح، الهدف ارتداد المكشوف ---------- */
@@ -4118,12 +4159,13 @@ async function fadeRows(list) {
 window.__fadeRows = fadeRows;
 
 /* شرط التغطية بيتقاس على حجم الجلسة بعد الفتح: قبل الفتح مفيش حجم منشور، فالبطاقة بتفضل «بانتظار السيولة» ومش صفقة. */
-async function fadeCheck() {
+async function fadeCheck(o) {
   const a = state.dayfade;
+  const quiet = !!(o && o.quiet);
   if (!a || !Array.isArray(a.rows) || !a.rows.length) return;
   const base = (typeof window !== "undefined" && window.BH_WORKER) || "";
   if (!base) return;
-  setStatus('<span class="spin"></span> ' + L("بفحص السيولة على حجم الجلسة…", "Checking the cover trigger on session volume…"));
+  if (!quiet) setStatus('<span class="spin"></span> ' + L("بفحص السيولة على حجم الجلسة…", "Checking the cover trigger on session volume…"));
   for (const r of a.rows) {
     try {
       const j = await fetch(base + "/fadeCheck?t=" + encodeURIComponent(r.t), { cache: "no-store" }).then(x => x.json());
@@ -4137,8 +4179,8 @@ async function fadeCheck() {
     } catch (e) {}
   }
   a.checkedAt = Date.now();
-  save(); render();
-  setStatus(dayStatusLine("fade"));
+  save(); render(); autoRender();
+  if (!quiet) setStatus(dayStatusLine("fade"));
 }
 
 async function fadeScan() {
