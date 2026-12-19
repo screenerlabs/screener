@@ -35,19 +35,19 @@ except Exception:
 ET = ZoneInfo("America/New_York")
 
 CONFIG = {
-    "MIN_PRICE": 0.3,        # نطاق واسع في الخادم؛ الفلترة الدقيقة في الصفحة
-    "MAX_PRICE": 100.0,
-    "TOP_N": 60,             # عدد الأسهم المنشورة في quick.json (لوحة الفلاتر تختار منها)
-    "DEEP_N": 12,            # عدد الأسهم ذات التحليل الكامل (أقصى اختيار في اللوحة)
-    "MIN_REL_VOLUME": 1.0,   # حجم اليوم ÷ المتوسط (الفلترة الدقيقة في الصفحة)
+    "MIN_PRICE": 2.0,        # قاعدة المستخدم: السعر ≥ 2 دولار
+    "MAX_PRICE": 1000.0,     # مفيش سقف سعري في قاعدة المستخدم؛ ده مجرد أمان
+    "TOP_N": 300,            # عدد الأسهم المنشورة في القائمة (قاعدة المستخدم: 300 على الأقل)
+    "DEEP_N": 12,            # عدد الأسهم ذات التحليل الكامل
+    "MIN_REL_VOLUME": 0.0,   # مفيش شرط حجم نسبي في الخادم (الصفحة بتفلتر بنفسها)
     "LONG_SCORE": 65,
     "SHORT_SCORE": 35,
     "MIN_MCAP": 1_000_000,
-    "MIN_DOLLAR_VOLUME": 2_000_000,   # حجم التداول بالدولار
+    "MIN_DOLLAR_VOLUME": 5_000_000,   # متوسط حجم التداول بالدولار على 20 جلسة
     "NEWS_DAYS": 3,
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
-    "UNIVERSE_SIZE": 250,
+    "UNIVERSE_SIZE": 900,   # حجم بركة المرشحين قبل الترتيب بحجم الدولار
     "CLAUDE_MODEL": os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"),
 }
 
@@ -89,20 +89,35 @@ def _screen_call(query, size, **kw):
 
 
 def fetch_universe(cfg):
-    """أسهم أمريكية من NYSE/NASDAQ داخل نطاق السعر، مرتبة بحجم التداول."""
+    """أسهم أمريكية من NYSE/NASDAQ فوق الحد السعري، ببركة كبيرة من المرشحين."""
     quotes = {}
     try:
         from yfinance import EquityQuery as EQ
         q = EQ("and", [
             EQ("eq", ["region", "us"]),
-            EQ("btwn", ["intradayprice", cfg["MIN_PRICE"], cfg["MAX_PRICE"]]),
+            EQ("gte", ["intradayprice", cfg["MIN_PRICE"]]),
+            EQ("lte", ["intradayprice", cfg["MAX_PRICE"]]),
             EQ("gt", ["dayvolume", 100000]),
         ])
-        res = _screen_call(q, min(cfg["UNIVERSE_SIZE"], 250), sortField="dayvolume", sortAsc=False)
-        for qt in (res or {}).get("quotes", []):
-            if qt.get("symbol"):
-                quotes[qt["symbol"]] = qt
-        log(f"الاستعلام أعاد {len(quotes)} سهم")
+        want = int(cfg["UNIVERSE_SIZE"])
+        got = 0
+        while got < want:
+            page = min(250, want - got)
+            try:
+                res = _screen_call(q, page, offset=got, sortField="dayvolume", sortAsc=False)
+            except TypeError:
+                res = _screen_call(q, page, sortField="dayvolume", sortAsc=False)
+            qs = (res or {}).get("quotes", [])
+            if not qs:
+                break
+            before = len(quotes)
+            for qt in qs:
+                if qt.get("symbol"):
+                    quotes[qt["symbol"]] = qt
+            got += len(qs)
+            if len(quotes) == before:
+                break
+        log(f"الاستعلام أعاد {len(quotes)} سهم مرشح")
     except Exception as e:
         log(f"تعذر الاستعلام المخصص ({e})")
 
@@ -115,6 +130,40 @@ def fetch_universe(cfg):
             except Exception as e:
                 log(f"تعذر جلب قائمة {name}: {e}")
     return list(quotes.values())
+
+
+def avg_dollar_20(quotes, cfg):
+    """متوسط حجم التداول بالدولار على آخر 20 جلسة لكل مرشح — القاعدة اللي المستخدم طلبها."""
+    syms = [q.get("symbol") for q in quotes if q.get("symbol")]
+    out = {}
+    if not syms:
+        return out
+    step = 150
+    for i in range(0, len(syms), step):
+        chunk = syms[i:i + step]
+        try:
+            df = yf.download(chunk, period="2mo", interval="1d", progress=False,
+                             auto_adjust=False, threads=True, group_by="column")
+            if df is None or len(df) == 0:
+                continue
+            vol = df["Volume"] if "Volume" in df.columns.get_level_values(0) else None
+            if vol is None:
+                continue
+            if hasattr(vol, "columns"):
+                cols = list(vol.columns)
+                for sym in cols:
+                    ser = vol[sym].dropna()
+                    if len(ser) < 5:
+                        continue
+                    out[sym] = float(ser.tail(20).mean())
+            else:
+                ser = vol.dropna()
+                if len(ser) >= 5 and len(chunk) == 1:
+                    out[chunk[0]] = float(ser.tail(20).mean())
+        except Exception as e:
+            log(f"تعذر حساب متوسط الحجم لمجموعة ({len(chunk)} سهم): {e}")
+        log(f"  متوسط الحجم: {min(i + step, len(syms))}/{len(syms)}")
+    return out
 
 
 def is_plain_equity(q):
@@ -132,8 +181,9 @@ def is_plain_equity(q):
     return not any(w in name for w in BAD_WORDS)
 
 
-def build_table(quotes, cfg):
-    """يطبق الفلاتر ويرتب حسب الحجم النسبي ويعيد العدد المطلوب فقط."""
+def build_table(quotes, cfg, avgvol20=None):
+    """قاعدة المستخدم: السعر ≥ 2$ ومتوسط حجم الدولار على 20 جلسة ≥ 5 مليون، والترتيب بحجم الدولار."""
+    avgvol20 = avgvol20 or {}
     rows = []
     for q in quotes:
         if not is_plain_equity(q):
@@ -144,30 +194,39 @@ def build_table(quotes, cfg):
         mcap = num(q.get("marketCap"))
         if price is None or not (cfg["MIN_PRICE"] <= price <= cfg["MAX_PRICE"]):
             continue
-        if vol is None or vol <= 0 or not avg:
+        if vol is None or vol <= 0:
             continue
         if mcap is not None and mcap < cfg["MIN_MCAP"]:
             continue
-        rel = vol / avg
-        if rel < cfg["MIN_REL_VOLUME"]:
+        v20 = num(avgvol20.get(q.get("symbol")))
+        basis = "20d"
+        if not v20:
+            v20 = avg
+            basis = "avg3m"
+        if not v20 or v20 <= 0:
             continue
-        dollar = price * vol
-        if dollar < cfg.get("MIN_DOLLAR_VOLUME", 0):
+        dollar20 = price * v20
+        if dollar20 < cfg.get("MIN_DOLLAR_VOLUME", 0):
             continue
+        rel = (vol / avg) if avg else None
         rows.append({
             "t": q.get("symbol").upper(),
             "name": q.get("longName") or q.get("shortName") or q.get("symbol"),
             "price": r2(price), "chg": r2(q.get("regularMarketChangePercent")),
-            "vol": int(vol), "avg": int(avg), "rel": r2(rel),
+            "vol": int(vol), "avg": int(v20), "rel": r2(rel) if rel else None,
             "hi": r2(q.get("regularMarketDayHigh")), "lo": r2(q.get("regularMarketDayLow")),
-            "mcap": mcap, "dollar": dollar,
+            "mcap": mcap, "dollar": dollar20, "dollarBasis": basis,
+            "dollarToday": price * vol,
         })
     df = pd.DataFrame(rows)
     if df.empty:
         return df
     df = df.drop_duplicates("t")
-    df = df.sort_values(["rel", "vol"], ascending=False)
-    return df.head(int(cfg["TOP_N"])).reset_index(drop=True)
+    df = df.sort_values(["dollar", "vol"], ascending=False)
+    total = len(df)
+    out = df.head(int(cfg["TOP_N"])).reset_index(drop=True)
+    out.attrs["universe_total"] = total
+    return out
 
 
 # ============================================================
@@ -909,7 +968,7 @@ def _spy20():
     return None
 
 
-def api_scan(rows, spy20):
+def api_scan(rows, spy20, universe_total=None, detailed=None):
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
     state, note = session_state(now)
@@ -917,6 +976,9 @@ def api_scan(rows, spy20):
         "asOf": now.strftime("%Y-%m-%d %H:%M") + " ET — " + note,
         "session": state,
         "spy20d": spy20,
+        "universe": universe_total if universe_total is not None else len(rows),
+        "published": len(rows),
+        "detailed": detailed,
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
@@ -982,7 +1044,7 @@ def api_tech(row, bars, spy20, etf, etf20):
     tech = row.get("tech") or {}
     return {
         "bars": bars, "ma50": tech.get("dma50"), "ma200": tech.get("dma200"),
-        "vwapToday": tech.get("vwap"), "atr14": tech.get("atr"), "high52w": row.get("h52"),
+        "vwapToday": tech.get("vwap"), "atr14": tech.get("atr"),
         "sectorEtf": etf or "", "sectorEtf20d": etf20, "spy20d": spy20, "impliedVol": None,
         "sources": [{"title": "Yahoo Finance historical", "url": f"https://finance.yahoo.com/quote/{row.get('t')}/history"}],
     }
@@ -1448,7 +1510,12 @@ def main():
 
     log(f"الفحص: سعر {cfg['MIN_PRICE']}$-{cfg['MAX_PRICE']}$ ، حجم نسبي ≥ {cfg['MIN_REL_VOLUME']} ، عدد {cfg['TOP_N']}")
     quotes = fetch_universe(cfg)
-    df = build_table(quotes, cfg)
+    log("حساب متوسط حجم التداول بالدولار على 20 جلسة ...")
+    av20 = avg_dollar_20(quotes, cfg)
+    log(f"  عندنا متوسط 20 جلسة لـ {len(av20)} سهم")
+    df = build_table(quotes, cfg, av20)
+    universe_total = int(df.attrs.get("universe_total") or len(df))
+    log(f"قاعدة المستخدم: {universe_total} سهم مطابق — بننشر {len(df)} منهم")
     if df.empty:
         log("لا أسهم مطابقة للشروط الآن.")
         if args.site:
@@ -1488,32 +1555,8 @@ def main():
                                         "longT": cfg["LONG_SCORE"], "shortT": cfg["SHORT_SCORE"]},
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
-        # أعلى 52 أسبوع من TradingView في طلب واحد لكل الأسهم المحللة
-        try:
-            import requests as _rq
-            _tk = ["NASDAQ:" + r["t"] if (r.get("exchange") in (None, "", "NMS", "NGM", "NCM")) else "NYSE:" + r["t"] for r in results]
-            _body = {"symbols": {"tickers": _tk, "query": {"types": []}},
-                     "columns": ["name", "price_52_week_high", "price_52_week_low", "close"]}
-            _rr = _rq.post("https://scanner.tradingview.com/america/scan", json=_body, timeout=25,
-                           headers={"User-Agent": "BessHawk/1.0", "Content-Type": "application/json"})
-            _map = {}
-            for _row in (_rr.json().get("data") or []):
-                _v = _row.get("d") or []
-                if len(_v) >= 4 and _v[1]:
-                    _map[str(_v[0]).upper()] = (_v[1], _v[2], _v[3])
-            for r in results:
-                _hit = _map.get(str(r["t"]).upper())
-                if _hit:
-                    r["h52"] = r2(float(_hit[0]))
-                    r["l52"] = r2(float(_hit[1])) if _hit[1] else r.get("l52")
-                    if r.get("priceA") and r["priceA"].get("value") and r["h52"] and r["l52"] and r["h52"] > r["l52"]:
-                        r["pos"] = r2((r["priceA"]["value"] - r["l52"]) / (r["h52"] - r["l52"]) * 100, 1)
-                    log("52أسبوع %s: %s" % (r["t"], r["h52"]))
-        except Exception as e:
-            log("تعذر جلب أعلى 52 أسبوع: %s" % e)
-
         spy20 = _spy20()
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(results, spy20), rows=results)
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results)), rows=rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
