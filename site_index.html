@@ -857,15 +857,17 @@ async function scan() {
     const regP = fetchRegime(c.mkt);
     const r = await ask(scanPrompt(c));
     await regP;
+    /* لو السيرفر رتّب القائمة بـ newScore، الصفحة تاخد أول cnt سهم بترتيبه */
+    const SERVER_RANKED = !!(r && Array.isArray(r.stocks) && r.stocks.some(function(x){ return n(x.newScore) != null; }));
     let list = (r && Array.isArray(r.stocks) ? r.stocks : []).map(s => ({
       t: String(s.ticker || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8), name: s.name || "",
       price: n(s.price), chg: n(s.changePct), vol: n(s.volume), avg: n(s.avgVolume), mcap: n(s.marketCap),
       rel: n(s.relVolume) ?? (n(s.volume) && n(s.avgVolume) ? n(s.volume) / n(s.avgVolume) : null), relBasis: s.relBasis || null, volAsOf: s.volAsOf || null,
       headline: s.headline || "", newsUrl: safeUrl(s.newsUrl), ns: n(s.newScore), nk: n(s.newRank), d: null, b: null, st: "wait", m: c.mkt
     })).filter(s => s.t && (s.price == null || (s.price >= c.min && s.price <= c.max))
-      && (s.rel == null || s.rel >= c.rel)
-      && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
-      && (s.mcap == null || s.mcap >= 1e6));
+      && (SERVER_RANKED ? true : ((s.rel == null || s.rel >= c.rel)
+        && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
+        && (s.mcap == null || s.mcap >= 1e6))));
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
     if (list.some(s2 => s2.ns != null)) {
       list.sort((a, b) => (b.ns ?? -1) - (a.ns ?? -1) || (b.rel ?? 0) - (a.rel ?? 0));
