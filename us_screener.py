@@ -1845,6 +1845,8 @@ def top5_log(site, rows, cfg=None):
     logd = _book_open(site, path, day, "paper_top5.json")
     days = logd.get("days") or []
     if any(d.get("date") == day for d in days):
+        write_json(path, logd)      # الجلسة مسجلة بالفعل — بننشر السجل زي ما هو، مش بنسيب الموقع من غيره
+        log(f"  سجل الورق: جلسة {day} مسجلة بالفعل ({len(days)} جلسة)")
         return
     top = sorted([r for r in rows if r.get("grade") in ("A", "B") and r.get("newsChecked")],
                  key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))[:5]
@@ -1879,6 +1881,8 @@ def top5_log(site, rows, cfg=None):
     log2 = _book_open(site, path2, day, "paper_allA.json")
     days2 = log2.get("days") or []
     if any(d.get("date") == day for d in days2):
+        write_json(path2, log2)
+        log(f"  سجل الورق: كل A لجلسة {day} مسجل بالفعل ({len(days2)} جلسة)")
         return
     allA = sorted([r for r in rows if r.get("grade") == "A"],
                   key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))
