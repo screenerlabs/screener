@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797658069"></script>
+<script src="bh_data.js?v=1797658531"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -1166,7 +1166,8 @@ function cardHTML(s) {
   if (s.st === "load") chips += `<span class="chip load"><span class="spin"></span>${L("جاري التحليل", "Analyzing")}</span>`;
   else if (s.st === "wait") chips += `<span class="chip load">${L("في الانتظار", "Queued")}</span>`;
   else if (s.st === "err") chips += `<span class="chip short">${L("فشل التحليل", "Analysis failed")}</span>`;
-  if (s.cat === "short" && x.sh && x.sh.grade) { chips += `<span class="grade ${x.sh.grade}" title="${L("تقدير البيع (فحوصات جانب البيع)", "Short grade (sell-side checks)")}">${L("بيع", "Short")} ${x.sh.grade}</span><span class="chip" title="${L("الدرجة المرجحة", "Weighted score")}">${L("درجة", "score")} ${Math.round(s.score ?? 0)}</span>`; } else if (x.grade) chips += `<span class="grade ${x.grade}" title="${L("التقدير", "Grade")}">${x.grade}</span>`;
+  if (x.newScore != null) chips += `<span class="chip" title="${L("درجة القاعدة الجديدة (0-100)", "new-rule score (0-100)")}">${L("درجة جديدة", "new")} ${x.newScore}</span>`;
+  if (s.cat === "short" && x.sh && x.sh.grade) { chips += `<span class="grade ${x.sh.grade}" title="${L("تقدير البيع (فحوصات جانب البيع)", "Short grade (sell-side checks)")}">${L("بيع", "Short")} ${x.sh.grade}</span><span class="chip" title="${L("الدرجة المرجحة", "Weighted score")}">${L("درجة", "score")} ${Math.round(s.score ?? 0)}</span>`; } else if (x.grade) chips += `<span class="grade ${x.grade}" title="${L("التقدير", "Grade")}">${x.grade}</span>`;
   if (isW(s)) chips += `<span class="chip star">${L("في قايمتي", "Watchlist")}</span>`;
   if (x.star) chips += `<span class="chip star">${L("ارتداد محتمل · عائد", "Likely bounce · reward")} ${x.rr.toFixed(1)}×</span>`;
   if (s.cat) chips += `<span class="chip ${s.cat === "na" ? "load" : s.cat}">${catLabel(s.cat, mOf(s))}${s.score != null ? " · " + s.score : ""}</span>`;
