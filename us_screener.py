@@ -257,7 +257,7 @@ def one_year_stats(sym):
         return None
 
 
-def light_score(sym):
+def light_score(sym, above=None):
     """الدرجة المالية من نفس بنود الصفحة، بدون الأخبار ولا الـ SEC."""
     try:
         info = yf.Ticker(sym).info or {}
@@ -271,7 +271,7 @@ def light_score(sym):
         "ocf": num(info.get("operatingCashflow")),
         "egFwd": num(info.get("earningsQuarterlyGrowth")) if num(info.get("earningsGrowth")) is None else None,
         "rec": num(info.get("recommendationMean")),
-        "above": None, "rsSpy": None,
+        "above": above, "rsSpy": None,
     }
     fwd, trl = num(info.get("forwardEps")), num(info.get("trailingEps"))
     if m["egFwd"] is None and fwd is not None and trl not in (None, 0) and trl > 0:
@@ -296,6 +296,11 @@ def rank_pool(rows, cfg):
             (stats if kind == "s" else scores)[t] = v
             if i % 50 == 0:
                 log(f"  ترتيب: {i}/{len(fs)}")
+    # تمريرة تانية: اللي درجته المالية رجعت None بسبب نقص التغطية، نعيدها واتجاه السعر محسوب من الشموع
+    for r in rows:
+        st = stats.get(r["t"]) or {}
+        if scores.get(r["t"]) is None and st.get("above") is not None:
+            scores[r["t"]] = light_score(r["t"], st.get("above"))
     for r in rows:
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
