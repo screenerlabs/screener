@@ -584,7 +584,57 @@ async function preScanRoute() {
 /* ---------- fade mode: pre-market losers for a short-cover bounce ---------- */
 const FADE_CHART = 20;      /* names charted per scan: the free plan allows ~50 subrequests a request */
 const FADE_DETAIL = 6;
-async function fadeScanRoute() {
+/* نفس الفحص بس على جلسة قديمة (date=YYYY-MM-DD) وكون من الأسماء اللي بنبعتها (symbols=A,B,C).
+   ده للمراجعة على جلسة عدّت، ومش بيغيّر أي حاجة في المسار الحقيقي. */
+async function fadeScanDate(date, syms) {
+  const rows = [], near = [];
+  let preCount = 0;
+  for (const t0 of syms) {
+    try {
+      const daily = await dayDaily(t0);
+      const hist = daily.filter(r => r[0] < date);
+      if (hist.length < 5) continue;
+      const prev = hist[hist.length - 1][4];
+      if (!(prev > 0)) continue;
+      const last10 = hist.slice(-10);
+      const avgVol10d = last10.reduce((a, r) => a + (r[5] || 0), 0) / last10.length;
+      const all = (await dayChart(t0, "5m", "1mo", true)).filter(b => dayNy(b[0]) === date);
+      if (!all.length) continue;
+      const pre = all.filter(b => new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }) < "09:30");
+      const ext = pre.length ? pre : all;
+      if (pre.length) preCount++;
+      const last = ext[ext.length - 1], price = last[4];
+      if (!(price > 0)) continue;
+      const chg = (price / prev - 1) * 100;
+      const base = { ticker: t0, name: "", price: price, prevClose: prev, changePct: chg, avgVol10d: avgVol10d };
+      if (price < 5 || price > 20) continue;
+      if (chg > -5) continue;
+      if (chg > -10) { near.push({ ticker: t0, name: "", prevClose: prev, prePrice: price, preChgPct: chg, session: pre.length ? "pre" : "close" }); continue; }
+      rows.push(Object.assign({}, base, { prePrice: price, preChgPct: chg, preTime: new Date(last[0] * 1000).toISOString(),
+        preHigh: Math.max(...ext.map(b => b[2])), preLow: Math.min(...ext.map(b => b[3])), preVol: ext.reduce((a, b) => a + (b[5] || 0), 0),
+        session: pre.length ? "pre" : "close", bars5m: ext.slice(-80), barsAll: all }));
+    } catch (e) { /* skip one name */ }
+  }
+  rows.sort((a, b) => a.preChgPct - b.preChgPct);
+  const stocks = [];
+  const endOfDay = Math.floor(new Date(date + "T23:59:59Z").getTime() / 1000);
+  for (const s1 of rows.slice(0, FADE_DETAIL)) {
+    try {
+      const [d1, nw] = await Promise.all([dayDaily(s1.ticker), dayNews(s1.ticker)]);
+      const news = (nw || []).filter(n => !n.time || new Date(n.time).getTime() / 1000 <= endOfDay);
+      stocks.push(Object.assign({}, s1, { daily: d1.filter(r => r[0] < date).slice(-60), news: news, filings: [] }));
+    } catch (e) { stocks.push(Object.assign({}, s1, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+  }
+  near.sort((a, b) => a.preChgPct - b.preChgPct);
+  return { ok: true, asOf: date + "T09:29:00-05:00", session: preCount ? "pre" : "close", retro: true, date: date,
+    universe: syms.length, matches: rows.length, checked: syms.length, capped: FADE_DETAIL, preMarket: preCount,
+    stocks: stocks, near: near.slice(0, 5) };
+}
+
+async function fadeScanRoute(url) {
+  const _d = String((url && url.searchParams.get("date")) || "").trim();
+  const _s = String((url && url.searchParams.get("symbols")) || "").toUpperCase().split(",").map(x => x.trim()).filter(Boolean);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(_d) && _s.length) return await fadeScanDate(_d, _s);
   const ids = ["day_losers", "most_actives", "small_cap_gainers"];
   const pool = new Map();
   for (const id of ids) {
@@ -664,7 +714,7 @@ export default {
       else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w); ttl = 60; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
-      else if (path === "/fadeScan") { body = await fadeScanRoute(); ttl = 60; }
+      else if (path === "/fadeScan") { body = await fadeScanRoute(url); ttl = 60; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
       else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
