@@ -172,7 +172,8 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
     </div>
     </details>
     <div class="row">
-      <button class="btn main" id="scan" disabled>ابدأ الفحص</button>
+      <div class="seg" role="group" aria-label="وضع الشغل" id="stratSeg"><button type="button" data-strat="simple" aria-pressed="true">Simple mode</button><button type="button" data-strat="advanced" aria-pressed="false">Advanced mode</button></div>
+<button class="btn main" id="scan" disabled>ابدأ الفحص</button>
       <div class="one"><input id="one" placeholder="أو حلّل سهم: MEI" autocomplete="off" maxlength="8"><button class="btn ghost" id="oneBtn" disabled>حلّل</button></div>
     </div>
     <div class="row rep">
@@ -329,6 +330,7 @@ footer b{color:var(--ink)}
 </div></footer>
 
 <script src="bh-rules.js"></script>
+<script src="bh-adv.js"></script>
 <script src="bh_data.js?v=1797660562"></script>
 <script>
 {
@@ -336,6 +338,7 @@ const $ = id => document.getElementById(id);
 const KEY = "us-screener.v1";
 let sample = null, db = null, busy = false, stopAll = false;
 const PRO = true; /* الوضع المتقدم دايماً */
+let STRAT = "simple"; try { if (localStorage.getItem("bh.strat") === "advanced") STRAT = "advanced"; } catch (e) {}
 let LANG = "ar"; try { if (localStorage.getItem("bh.lang") === "en") LANG = "en"; } catch (e) {}
 const L = (a, e) => LANG === "en" ? e : a;
 let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null };
@@ -883,7 +886,74 @@ function errMsg(e) {
   return L("تعذر جلب البيانات: ", "Could not fetch data: ") + (e && e.message ? e.message : L("خطأ غير معروف", "unknown error"));
 }
 
+
+/* ---------- Advanced mode (bh-adv.js): أسهم 1-20$ بعد خبر حقيقي ---------- */
+async function advScan() {
+  if (busy || !window.BHAdv) return;
+  busy = true; stopAll = false; lock();
+  setStatus('<span class="spin"></span> ' + L("Advanced: بنجيب نتايج الأرباح وإيداعات المطّلعين…", "Advanced: fetching earnings and insider filings…"), .08);
+  try {
+    const r = await ask("[BH:advScan]");
+    if (!r || r.ok === false) throw new Error((r && (r.reason || r.error)) || L("مفيش بيانات من السيرفر", "no data from the server"));
+    const cands = [].concat(r.earnings || [], r.insiders || []);
+    const uniq = []; const seen = new Set();
+    for (const c of cands) {
+      const t = String(c.ticker || c.t || "").toUpperCase();
+      if (!t || seen.has(t)) continue;
+      seen.add(t); uniq.push({ t, name: c.name || "" });
+    }
+    const cap = Math.min(uniq.length, 60), rows = [];
+    for (let i = 0; i < cap; i++) {
+      const c = uniq[i];
+      setStatus(`<span class="spin"></span> ${L("بنحمّل", "Loading")} ${esc(c.t)}… <span class="num">${i + 1}/${cap}</span>`, .08 + .8 * (i + 1) / cap);
+      let d = null;
+      try { d = await ask("[BH:advStock " + c.t + "]"); } catch (e) { d = null; }
+      if (!d || d.ok === false) continue;
+      const stock = { t: c.t, bars: d.bars || [], earnFilings: d.earnFilings || [], offerings: d.offerings || [], insiderBuys: d.insiderBuys || [] };
+      const diag = window.BHAdv.diagnose(stock);
+      rows.push({ t: c.t, name: c.name || "", stock, diag, price: diag.sig ? diag.sig.price : (stock.bars.length ? n(stock.bars[stock.bars.length - 1][4]) : null) });
+    }
+    state.adv = rows;
+    const sigs = window.BHAdv.rank(rows.filter(x => x.diag.sig).map(x => Object.assign({}, x.diag.sig, { name: x.name })));
+    let opened = 0;
+    let free = window.BHAdv.freeSlots(TR);
+    for (const sg of sigs) {
+      if (opened >= free) break;
+      const id = "adv_" + sg.t + "_" + sg.date;
+      if (TR.some(z => z.id === id)) continue;
+      const z = window.BHAdv.paperFromSignal(sg);
+      z.m = "US"; z.strat = "advanced"; z.name = sg.name || "";
+      await trSave(z); opened++;
+    }
+    state.tab = "adv"; save(); render();
+    setStatus(L(`تم ✓ Advanced: ${sigs.length} إشارة · فتحت ${opened} صفقة ورقية · شفت ${rows.length} سهم`,
+                `Done ✓ Advanced: ${sigs.length} signals · opened ${opened} paper trades · checked ${rows.length} stocks`));
+  } catch (e) {
+    setStatus("<b>" + esc(errMsg(e)) + "</b>");
+  } finally { busy = false; lock(); }
+}
+
+function advHTML() {
+  const rows = state.adv || [];
+  if (!rows.length) return `<div class="empty"><b>${L("لسه مفيش فحص Advanced", "No Advanced scan yet")}</b>${L("اضغط «ابدأ فحص Advanced». بيدور على نتايج أرباح حديثة وإيداعات شراء من المطّلعين في أسهم 1-20$.", "Press “Start Advanced scan”. It looks for recent earnings releases and open-market insider buying in $1-20 stocks.")}</div>`;
+  const sig = rows.filter(x => x.diag.sig), rest = rows.filter(x => !x.diag.sig);
+  const why = { noBars: "مفيش شموع", under1: "أرخص من 1$", over20: "أغلى من 20$", lowLiq: "تداول قليل", offering: "طرح أسهم", jumpSmall: "الطلوع أقل من 10%", earnTomorrow: "النتايج لسه", earnPassed: "الإشارة فاتت", oneInsider: "مطّلّع واحد بس", insSmall: "شراء المطّلعين أقل من 100 ألف", spike: "طالع جامد", insOld: "الشراء قديم", noCatalyst: "مفيش محفّز" };
+  const card = x => {
+    const p = x.price != null ? CUR("US") + f2(x.price) : "—";
+    const plan = x.diag.sig ? window.BHAdv.plan(x.price) : null;
+    const tag = x.diag.sig ? (x.diag.sig.type === "earn" ? L("نتايج · +" + Math.round((x.diag.sig.r2 || 0) * 100) + "% في يومين", "Earnings · +" + Math.round((x.diag.sig.r2 || 0) * 100) + "% in 2 sessions") : L(`${x.diag.sig.owners} مطّلعين · $${Math.round((x.diag.sig.value || 0) / 1000)}k`, `${x.diag.sig.owners} insiders · $${Math.round((x.diag.sig.value || 0) / 1000)}k`)) : L((x.diag.why || []).map(w => why[w] || w).join(" · "), (x.diag.why || []).join(" · "));
+    return `<article class="pick"><div class="top"><div><div class="tk"><i></i><span class="tk">${esc(x.t)}</span></div><div class="nm">${esc(x.name || "")}</div></div><div class="px"><div class="num">${p}</div></div></div>
+      <p class="say" dir="auto">${esc(tag)}</p>
+      ${plan && x.diag.sig ? `<div class="chips"><span class="chip long">${L(`${plan.shares} سهم · ستوب ${CUR("US")}${f2(plan.stop)} · ${plan.maxDays} جلسة`, `${plan.shares} shares · stop ${CUR("US")}${f2(plan.stop)} · ${plan.maxDays} sessions`)}</span></div>` : ""}
+    </article>`;
+  };
+  return `<h2>${L("صيد Advanced", "Advanced hunt")}<small>${L(`${sig.length} إشارة من ${rows.length} سهم`, `${sig.length} signals of ${rows.length} stocks`)}</small></h2>` +
+    (sig.length ? sig.map(card).join("") : `<div class="empty"><b>${L("مفيش إشارة النهارده", "No signal today")}</b>${L("ده طبيعي: الشرط نتايج جديدة أو تجميع مطّلعين، مش كل يوم.", "That is normal: it needs fresh results or an insider cluster, not every day.")}</div>`) +
+    (rest.length ? `<details class="plan"><summary>${L(`شوف الباقي (${rest.length})`, `See the rest (${rest.length})`)}</summary>${rest.map(card).join("")}</details>` : "");
+}
+
 async function scan() {
+  if (STRAT === "advanced") return advScan();
   if (busy || !sample) return;
   const c = cfg();
   if (c.min >= c.max) { setStatus("<b>" + L("أقل سعر لازم يكون أصغر من أعلى سعر.", "Min price must be lower than max price.") + "</b>"); return; }
@@ -1206,7 +1276,26 @@ const GR = { A: 3, B: 2, C: 1 };
 const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
 const SORTS = { newscore: s => (s.x && s.x.newScore != null ? s.x.newScore : (s.ns != null ? s.ns : -1)), grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + (s.score ?? 0) / 100, rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9 };
 
+
+function applyStrat() {
+  document.querySelectorAll("[data-strat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.strat === STRAT)));
+  const adv = STRAT === "advanced";
+  const filt = $("filt"); if (filt) { filt.style.display = adv ? "none" : ""; if (adv) filt.open = false; }
+  document.querySelectorAll(".rep").forEach(el => { el.style.display = adv ? "none" : ""; });
+  const one = document.querySelector(".one"); if (one) one.style.display = adv ? "none" : "";
+  const sc = $("scan"); if (sc) sc.textContent = adv ? L("ابدأ فحص Advanced", "Start Advanced scan") : L("ابدأ الفحص", "Start scan");
+  if (adv && state.tab !== "trades") state.tab = "adv";
+  if (!adv && state.tab === "adv") state.tab = "hawk";
+  renderTabs();
+}
+
 function renderTabs() {
+  if (STRAT === "advanced") {
+    const advN = (state.adv || []).filter(x => x.diag && x.diag.sig).length;
+    $("tabs").innerHTML = `<button class="tab" role="tab" data-k="adv" aria-selected="${state.tab === "adv"}">${L("صيد Advanced", "Advanced hunt")}<span class="num">${advN}</span></button>` +
+      `<button class="tab" role="tab" data-k="trades" aria-selected="${state.tab === "trades"}">${L("صفاتي", "My trades")}<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt && (z.strat || "simple") === "advanced").length}</span></button>`;
+    return;
+  }
   $("tabs").innerHTML = (PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR)).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join("");
 }
 
@@ -1214,7 +1303,8 @@ function render() {
   refreshStatus();
   renderTabs(); renderRegime(); renderAlerts(); renderReport();
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
-  if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
+  if (state.tab === "adv") { $("meta").textContent = ""; $("list").innerHTML = advHTML(); lock(); return; }
+  if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   $("meta").textContent = state.stocks.length ? (state.asOf ? L("البيانات: ", "Data: ") + state.asOf + (function () { try { var m = String(state.asOf).match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/); if (!m) return ""; var t = new Date(m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":00-05:00").getTime(); var mins = Math.round((Date.now() - t) / 60000); if (state.session === "open" && mins > 25) return " · " + L("اللقطة قديمة (" + mins + " دقيقة) — اضغط «ابدأ الفحص» للتحديث", "snapshot is " + mins + " min old — press Scan to refresh"); } catch (e) {} return ""; })() : "") : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
   if (state.tab === "hawk") { $("meta").textContent = ""; $("list").innerHTML = hawkHTML(); return; }
@@ -1570,7 +1660,7 @@ const trPL = (z, px) => { const p = px ?? z.exit ?? z.last; if (p == null || !z.
 async function paperShort(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {}, sh = x.sh; if (!sh) return;
-  const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: n(s.price), shares: sh.size?.shares || 100, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: n(s.price), note: "" };
+  const z = { id: "p_" + Date.now().toString(36), type: "paper", strat: "simple", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: n(s.price), shares: sh.size?.shares || 100, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: n(s.price), note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
@@ -1589,7 +1679,7 @@ function trBar(z) {
 async function paperOpen(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {};
-  const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: (_pmPrice != null ? _pmPrice : n(s.price)), entrySrc: (_pmPrice != null ? "premarket" : "regular"), entryAsOf: _pmAsOf, openedTs: Date.now(), shares: x.size?.shares || 100, stop: x.stop ?? null, target: (x.target3 != null ? x.target3 : (x.target ?? null)), reason: x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
+  const z = { id: "p_" + Date.now().toString(36), type: "paper", strat: "simple", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: (_pmPrice != null ? _pmPrice : n(s.price)), entrySrc: (_pmPrice != null ? "premarket" : "regular"), entryAsOf: _pmAsOf, openedTs: Date.now(), shares: x.size?.shares || 100, stop: x.stop ?? null, target: (x.target3 != null ? x.target3 : (x.target ?? null)), reason: x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
@@ -1607,7 +1697,7 @@ function tradesHTML() {
   if (!db) return `<div class="empty"><b>${L("صفقاتي مش متاحة", "Trades not available")}</b>${L("الصفقات بتتحفظ في حسابك على Claude، فافتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades are saved to your Claude account, so open this page inside Claude while signed in.")}</div>`;
   if (!trLoaded) return `<div class="empty"><span class="spin"></span> ${L("تحميل الصفقات…", "Loading trades…")}</div>`;
   const mode = state.trMode === "real" ? "real" : "paper", mk = cfg().mkt, cur = CUR(mk);
-  const list = TR.filter(z => z.type === mode && z.m === mk);
+  const list = TR.filter(z => z.type === mode && z.m === mk && (z.strat || "simple") === STRAT);
   const open = list.filter(z => z.status === "open").sort((a, b) => a.opened < b.opened ? 1 : -1);
   const closed = list.filter(z => z.status === "closed").sort((a, b) => (a.closed || "") < (b.closed || "") ? 1 : -1).slice(0, 20);
   const st = trStats(list);
@@ -2038,6 +2128,13 @@ $("filtClose").addEventListener("click", () => { $("filt").open = false; $("filt
 
 /* ---------- الأحداث ---------- */
 $("scan").addEventListener("click", scan);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-strat]");
+  if (!b) return;
+  STRAT = b.dataset.strat === "advanced" ? "advanced" : "simple";
+  try { localStorage.setItem("bh.strat", STRAT); } catch (er) {}
+  applyStrat(); save(); render();
+});
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render(); if (b.dataset.k === "ext") extTab(); });
@@ -2125,8 +2222,8 @@ $("langBtn").addEventListener("click", () => {
 });
 applyStatic();
 
+try { applyStrat(); } catch (e) {}
 render();
-
 /* برة Claude: الحفظ في المتصفح، ومصدر البيانات من window.BH_ASK */
 function localDB() {
   const K = "bh.db.";

@@ -7,6 +7,8 @@
  * - لو Yahoo رفض أو وقع: بيرجع {ok:false, reason:"unavailable"} والحقول null.
  */
 
+import "./bh-adv.js";
+
 const ALLOWED_ORIGIN = "https://screenerlabs.github.io";
 const SYMBOL_RE = /^[A-Z0-9.\-]{1,12}$/;
 const TTL = { quote: 120, candles: 300, fund: 1800, tech: 300 };
@@ -339,6 +341,105 @@ async function routeFund(sym) {
   return out;
 }
 
+
+/* ---------- Advanced mode (bh-adv.js): SEC EDGAR + Yahoo chart ---------- */
+const ADV_UA = "BessHawk screener mohmed.elbess2018@gmail.com";
+const A = () => globalThis.BHAdv;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let lastCall = 0;
+async function sec(url, ua, as = "json") {
+  const wait = 120 - (Date.now() - lastCall); if (wait > 0) await sleep(wait); lastCall = Date.now();   // ~8 requests/second
+  const r = await fetch(url, { headers: { "User-Agent": ua, "Accept-Encoding": "gzip, deflate" } });
+  if (!r.ok) throw new Error("SEC " + r.status + " " + url);
+  return as === "json" ? r.json() : r.text();
+}
+const iso = d => d.toISOString().slice(0, 10);
+const daysAgo = k => { const d = new Date(); d.setUTCDate(d.getUTCDate() - k); return iso(d); };
+
+/* daily bars from Yahoo's chart API, oldest first: [[date, o, h, l, c, v]] */
+async function yahooBars(t, range = "6mo") {
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?range=${range}&interval=1d`, { headers: { "User-Agent": "Mozilla/5.0" } });
+  const j = await r.json(), x = j?.chart?.result?.[0]; if (!x) return [];
+  const q = x.indicators.quote[0], tz = x.meta.gmtoffset || 0;
+  const out = x.timestamp.map((s, i) => [new Date((s + tz) * 1000).toISOString().slice(0, 10), q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(b => b.slice(1).every(v => v != null));
+  // drop today's unfinished bar while the US market is open (signals use completed sessions only)
+  const now = new Date(), ny = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  if (out.length && out[out.length - 1][0] === iso(ny) && (ny.getHours() < 16)) out.pop();
+  return out;
+}
+
+/* everything bh-adv.js needs for one stock */
+async function advStock(t, cik, ua) {
+  const cik10 = String(cik).padStart(10, "0");
+  const sub = await sec(`https://data.sec.gov/submissions/CIK${cik10}.json`, ua);
+  const p = A.parseSubmissions(sub, daysAgo(180));
+  const insiderBuys = [];
+  for (const f of p.form4.filter(f => f.filed >= daysAgo(30))) {
+    try {
+      const xml = await sec(`https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${String(f.accession).replace(/-/g, "")}/${String(f.primaryDocument).split("/").pop()}`, ua, "text");
+      const row = A.parseForm4(xml, f.filed); if (row) insiderBuys.push(row);
+    } catch (e) {}
+  }
+  return { t, bars: await yahooBars(t), earnFilings: p.earnFilings, offerings: p.offerings, insiderBuys };
+}
+
+/* which stocks of the universe filed an 8-K (last 5 days) or a Form 4 (last 14 days): SEC daily form index */
+async function advCandidates(universe, ua) {
+  const byCik = new Map(universe.map(u => [Number(u.cik), u])), hit = new Map();
+  for (let k = 0; k <= 20; k++) {
+    const d = new Date(); d.setUTCDate(d.getUTCDate() - k); if ([0, 6].includes(d.getUTCDay())) continue;
+    const ymd = iso(d).replace(/-/g, ""), qtr = Math.floor(d.getUTCMonth() / 3) + 1;
+    let txt = ""; try { txt = await sec(`https://www.sec.gov/Archives/edgar/daily-index/${d.getUTCFullYear()}/QTR${qtr}/form.${ymd}.idx`, ua, "text"); } catch (e) { continue; }
+    for (const line of txt.split("\n")) {
+      const m = line.match(/^(8-K|4)\s+.*?\s(\d{3,10})\s+(\d{8})\s+edgar\//); if (!m) continue;
+      const u = byCik.get(Number(m[2])); if (!u) continue;
+      if (m[1] === "8-K" && k > 7) continue;
+      hit.set(u.t, u);
+    }
+  }
+  return [...hit.values()];
+}
+
+
+let UNIV = { at: 0, list: [] };
+async function advUniverse() {
+  const now = Date.now();
+  if (now - UNIV.at < 3600000 && UNIV.list.length) return UNIV.list;
+  const scan = await fetch(ALLOWED_ORIGIN + "/screener/data/api/scan.json", { cf: { cacheTtl: 300 } }).then(r => r.json()).catch(() => null);
+  const rows = ((scan || {}).stocks || []).filter(s => s.price >= 1 && s.price <= 20 && (s.dollar20 || 0) >= 1e6);
+  let map = {};
+  try {
+    const j = await sec("https://www.sec.gov/files/company_tickers.json", ADV_UA);
+    for (const k in j) map[String(j[k].ticker).toUpperCase()] = { cik: j[k].cik_str, name: j[k].title };
+  } catch (e) { map = {}; }
+  UNIV = { at: now, list: rows.map(s => ({ t: String(s.ticker).toUpperCase(), name: s.name || (map[String(s.ticker).toUpperCase()] || {}).name || "", cik: (map[String(s.ticker).toUpperCase()] || {}).cik })).filter(u => u.cik) };
+  return UNIV.list;
+}
+
+async function advScanRoute() {
+  const universe = await advUniverse();
+  const earnings = [], insiders = [];
+  const cands = await advCandidates(universe, ADV_UA);
+  for (const u of cands.slice(0, 40)) {
+    let s = null;
+    try { s = await advStock(u.t, u.cik, ADV_UA); } catch (e) { continue; }
+    let g = null; try { g = A().diagnose(s); } catch (e) { continue; }
+    if (!g || !g.sig) continue;
+    const price = s.bars.length ? s.bars[s.bars.length - 1][4] : null;
+    if (g.sig.type === "earn") earnings.push({ ticker: u.t, name: u.name || "", price, resultsDate: s.earnFilings[s.earnFilings.length - 1], move2d: g.sig.r2 * 100 });
+    else insiders.push({ ticker: u.t, name: u.name || "", price, buys: (s.insiderBuys || []).map(b => ({ owner: b.owner, title: b.officerOrDirector ? "officer/director" : "10% owner", filed: b.filed, value: b.value })) });
+  }
+  return { ok: true, asOf: new Date().toISOString(), universe: universe.length, candidates: cands.length, earnings, insiders, sources: [{ title: "SEC EDGAR", url: "https://www.sec.gov/" }] };
+}
+
+async function advStockRoute(t) {
+  const universe = await advUniverse();
+  const u = universe.find(x => x.t === t);
+  if (!u) return { ok: false, reason: "not_in_universe" };
+  const s = await advStock(t, u.cik, ADV_UA);
+  return Object.assign({ ok: true, t }, s);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -360,7 +461,9 @@ export default {
 
     let body, ttl = 300;
     try {
-      if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
+      if (path === "/advScan") { body = await advScanRoute(); ttl = 900; }
+      else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
+      else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
       else if (path === "/tech") { body = await routeTech(sym); ttl = TTL.tech; }
       else if (path === "/fund") { body = await routeFund(sym); ttl = TTL.fund; }

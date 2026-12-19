@@ -109,6 +109,17 @@
     var p = String(prompt || "");
     var mk = marketOf(p);
 
+    /* ---------- Advanced mode: طلبات الـ Worker مباشرة ---------- */
+    var mAdv = p.match(/^\[BH:advScan\]/i);
+    if (mAdv) {
+      return fetch(WORKER + "/advScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+    }
+    var mAdvT = p.match(/^\[BH:advStock\s+([A-Za-z0-9.\-]{1,12})\]/i);
+    if (mAdvT) {
+      var at = mAdvT[1].toUpperCase();
+      return fetch(WORKER + "/advStock?t=" + encodeURIComponent(at), { cache: "no-store" }).then(function (r) { return r.json(); });
+    }
+
     if (isScan(p)) return jget(baseOf(mk) + "scan.json?v=" + Date.now());
 
     if (isFund(p)) {
