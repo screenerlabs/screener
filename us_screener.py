@@ -252,8 +252,12 @@ def one_year_stats(sym):
         above = None
         if ma50 is not None and ma200 is not None:
             above = int(last > ma50) + int(last > ma200)
-        bars = [[str(h.index[i])[:10], float(h["Open"].iloc[i]), highs[i], lows[i], closes[i], float(h["Volume"].iloc[i])]
-                for i in range(len(closes))]
+        bars = []
+        for i in range(len(closes)):
+            o_, c_, v_ = float(h["Open"].iloc[i]), closes[i], float(h["Volume"].iloc[i])
+            if any(math.isnan(z) or math.isinf(z) for z in (o_, highs[i], lows[i], c_)):
+                continue
+            bars.append([str(h.index[i])[:10], o_, highs[i], lows[i], c_, (None if math.isnan(v_) else v_)])
         return {"high52": max(highs[-252:]), "atr": atr, "above": above, "bars": bars[-260:]}
     except Exception:
         return None
@@ -389,7 +393,16 @@ def rules_bridge(stocks, spy20d, top_n=12):
     if not os.path.exists(script):
         return None
     try:
-        p = subprocess.run(["node", script], input=json.dumps({"spy20d": spy20d, "stocks": stocks, "top": top_n}),
+        def _clean(o):
+            if isinstance(o, dict):
+                return {k: _clean(v) for k, v in o.items()}
+            if isinstance(o, (list, tuple)):
+                return [_clean(v) for v in o]
+            if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+                return None
+            return o
+        payload = json.dumps({"spy20d": spy20d, "stocks": _clean(stocks), "top": top_n}, allow_nan=False)
+        p = subprocess.run(["node", script], input=payload,
                            capture_output=True, text=True, timeout=600)
         if p.returncode != 0:
             log(f"  rules_bridge فشل: {(p.stderr or '')[:200]}")
