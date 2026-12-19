@@ -264,8 +264,8 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .px .num{font-size:24px;font-weight:800;line-height:1}
 .chg{font-weight:700;font-size:15px}
 .up{color:var(--up)}.down{color:var(--down)}
-.chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.chip{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--soft);white-space:nowrap}
+.chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;min-width:0}
+.chip{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--soft);white-space:nowrap;flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .chip.long,.chip.good{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up);font-weight:700}
 .chip.short,.chip.bad{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down);font-weight:700}
 .chip.watch,.chip.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-weight:700}
@@ -2129,6 +2129,9 @@ const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function applyTheme() {
   const dark = THEME ? THEME === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.body.style.background = dark ? "#120d0b" : "#ffffff";
+  document.body.style.color = dark ? "#f4ece8" : "#111";
+  void document.body.offsetHeight;
   syncControls();
   
 }
