@@ -1925,6 +1925,7 @@ def top5_log(site, rows, cfg=None):
 SEC_UA = os.environ.get("SEC_UA") or "BessHawk screener mohmed.elbess2018@gmail.com"
 _ADV_LOCK = None
 _ADV_LAST = [0.0]
+_ADV_ERRS = []
 ADV_OFFER_FORMS = ("424B1", "424B2", "424B3", "424B4", "424B5", "424B7", "424B8", "S-1", "S-3", "F-1", "F-3")
 
 
@@ -1960,7 +1961,14 @@ def _adv_one(t, cik):
     cik10 = str(cik).zfill(10)
     try:
         sub = _sec_get(f"https://data.sec.gov/submissions/CIK{cik10}.json")
-    except Exception:
+    except Exception as e:
+        global _ADV_ERRS
+        try:
+            if len(_ADV_ERRS) < 3:
+                _ADV_ERRS.append(f"{t}: {type(e).__name__}: {str(e)[:120]}")
+                log(f"  Advanced: فشل {t} — {type(e).__name__}: {str(e)[:120]}")
+        except Exception:
+            pass
         return None
     rec = sub.get("filings", {}).get("recent", {}) or {}
     forms = rec.get("form", []) or []
