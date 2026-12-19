@@ -87,6 +87,9 @@ jobs:
           cp bh-rules.js site/
           cp manifest.webmanifest icon.png site/
 
+      - name: Publish check
+        run: python publish_check.py site
+
       - name: Check the site folder before publishing
         run: |
           set -e
