@@ -634,7 +634,7 @@ function analyze(s) {
     x.pBase = p2 != null ? (p1 * w1 + p2 * w2) / (w1 + w2) : p1;
     let m = 1; const W = WM[mOf(s)]; for (const k in x.sig) if (x.sig[k]) m *= W[k] ?? 1;
     x.pBounce = clamp(x.pBase * m, 0, .95);
-    x.rr = x.target && x.stop < P ? (x.target - P) / (P - x.stop) : null;
+    x.rr = (x.target3 != null && x.stop != null && x.stop < P) ? (x.target3 - P) / (P - x.stop) : (x.target && x.stop < P ? (x.target - P) / (P - x.stop) : null);
     const prox = clamp(1 - x.dist / 2, 0, 1);
     x.bounce = x.broken ? null : Math.round(x.pBounce * prox * (x.strength / 100) * 100);
     x.near = !x.broken && x.dist < 1;
@@ -1267,11 +1267,11 @@ function cardHTML(s) {
         <li><span>${L("تاريخ المستوى", "Level history")}</span><span>${x.hist ? L(`ارتد <span class="num">${Math.round(x.hist.hr * 100)}%</span> من <span class="num">${x.hist.nn}</span> لمسة`, `held <span class="num">${Math.round(x.hist.hr * 100)}%</span> of <span class="num">${x.hist.nn}</span> touches`) : L("غير متاح", "Not available")}</span></li>
         <li><span>${L("احتمال تقديري للوصول للهدف قبل الإلغاء (محاكاة)", "Estimated chance of target before stop (simulation)")}</span><span>${pp(sim?.pTfirst)}</span></li>
         <li><span>${L("احتمال تقديري للارتداد النهائي", "Estimated final bounce probability")}</span><span>${pp(x.pBounce)}</span></li>
-        <li><span>${L("الهدف (أقرب مقاومة)", "Target (nearest resistance)")}</span><span class="num">${f2(x.target)}</span></li>
+        <li><span>${L("الهدف (دخول + 3 ATR)", "Target (entry + 3 ATR)")}</span><span class="num">${f2(x.target3 != null ? x.target3 : x.target)}</span></li><li><span>${L("أقرب مقاومة", "Nearest resistance")}</span><span class="num">${f2(x.target)}</span></li>
         <li><span>${L("مستوى الإلغاء", "Stop level")}</span><span class="num">${f2(x.stop)}</span></li>
         ${x.size ? `<li><span>${L("حجم الصفقة المقترح", "Suggested position")}</span><span><span class="num">${x.size.shares}</span> ${L("سهم", "shares")} · <span class="num">${CUR(mOf(s))}${big(x.size.value)}</span></span></li>
         <li><span>${L("خسارتك لو ضرب الإلغاء", "Your loss if stopped")}</span><span class="num">${CUR(mOf(s))}${f2(x.size.risk)}</span></li>` : `<li><span>${L("حجم الصفقة", "Position size")}</span><span class="small">${L("اكتب رأس مالك في الفلاتر", "Enter your capital in the filters")}</span></li>`}
-        <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? x.rr.toFixed(2) + "×" : "—"}</span></li>
+        <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? (Math.abs(x.rr - 1) < 0.005 ? "1:1" : x.rr.toFixed(2) + "×") : "—"}</span></li>
         <li><span>${L("درجة الارتداد", "Bounce score")}</span><span class="num">${x.bounce ?? "—"}</span></li>
       </ul>
       <div class="chips" style="margin-top:8px">${Object.keys(SIGN).map(k => x.sig?.[k] ? `<span class="chip ${["rsi", "vol", "candle", "vwap"].includes(k) ? "good" : "bad"}">${SIGN[k]}</span>` : "").join("") || `<span class="chip">${L("لا إشارات تأكيد", "No confirmation signals")}</span>`}</div>
@@ -1518,7 +1518,7 @@ function trBar(z) {
 async function paperOpen(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {};
-  const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: (_pmPrice != null ? _pmPrice : n(s.price)), entrySrc: (_pmPrice != null ? "premarket" : "regular"), entryAsOf: _pmAsOf, openedTs: Date.now(), shares: x.size?.shares || 100, stop: x.stop ?? null, target: x.target ?? null, reason: x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
+  const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: (_pmPrice != null ? _pmPrice : n(s.price)), entrySrc: (_pmPrice != null ? "premarket" : "regular"), entryAsOf: _pmAsOf, openedTs: Date.now(), shares: x.size?.shares || 100, stop: x.stop ?? null, target: (x.target3 != null ? x.target3 : (x.target ?? null)), reason: x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
