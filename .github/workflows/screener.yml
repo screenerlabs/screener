@@ -75,7 +75,6 @@ jobs:
       - name: Keep last results
         if: steps.m.outputs.mode != 'restore'
         run: |
-        run: |
           mkdir -p site/data/one
           OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
           REPO="${GITHUB_REPOSITORY#*/}"
