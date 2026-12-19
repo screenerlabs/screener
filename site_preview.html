@@ -4097,7 +4097,7 @@ async function fadeScan() {
     }
     rows.sort((a, b) => (a.sev.lvl - b.sev.lvl) || (b.chg - a.chg));
     state.dayfade = { at: Date.now(), date: today(), asOf: r?.asOf || "", session: r?.session || "pre", rows,
-      scanned: list.length, universe: (r && r.universe != null) ? r.universe : null };
+      scanned: list.length, universe: (r && r.universe != null) ? r.universe : null, near: Array.isArray(r?.near) ? r.near : [] };
     state.tab = "dfade"; save(); render();
     setStatus(dayStatusLine("fade"));
   } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
@@ -4134,7 +4134,10 @@ function fadeHTML() {
     <button type="button" class="btn main" data-fadescan>${L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")}</button></section>`;
   if (!a) return head + `<div class="empty"><b>${L("دوس الفحص", "Tap scan")}</b>${L("هجيب الأسهم النازلة قبل الفتح وأرتبها بخطر الخبر.", "I'll fetch the pre-market losers and rank them by how dangerous the news is.")}</div>`;
   const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok);
-  return head + (ok.length ? ok.map((r, i) => fadeCard(r, a.rows.indexOf(r))).join("") : `<div class="empty"><b>${L("مفيش سهم مطابق دلوقتي", "Nothing matches right now")}</b></div>`)
+  const near = Array.isArray(a.near) ? a.near : [];
+  return head + (ok.length ? ok.map((r, i) => fadeCard(r, a.rows.indexOf(r))).join("")
+      : `<div class="empty"><b>${L("مفيش سهم نازل 10% أو أكتر في النطاق 5–20$ دلوقتي", "No $5–20 stock is down 10%+ right now")}</b>${L(`اتفحص ${a.scanned || 0} سهم من ${a.universe != null ? a.universe : "—"} في النطاق.`, `Checked ${a.scanned || 0} of ${a.universe != null ? a.universe : "—"} names in the band.`)}</div>`
+        + (near.length ? `<h3>${L("أقرب النازلين (أقل من 10% — مش مطابقين)", "Closest drops (under 10%, not qualifying)")}</h3><ul class="facts">${near.map(x => `<li><span>${esc(x.ticker)} <span class="small">${esc(x.name || "")}</span></span><span class="num down">${f2(x.preChgPct)}% · $${f2(x.prePrice)}</span></li>`).join("")}</ul>` : ""))
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا واستبعدوا", "Checked, excluded")}</small><em>${rest.length}</em></span><b></b></summary><div class="ptb">${rest.map((r, i) => fadeCard(r, a.rows.indexOf(r))).join("")}</div></details>` : "");
 }
 

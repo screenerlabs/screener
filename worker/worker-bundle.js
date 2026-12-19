@@ -794,7 +794,7 @@ async function preScanRoute() {
   }
   const cands = [...pool.values()].filter(x => x.price != null && x.price >= 0.8 && x.price <= 20);
   const charted = cands.slice(0, PRE_CHART);
-  const rows = [];
+  const rows = [], near = [];
   let session = "none";
   for (const s0 of charted) {
     try {
@@ -862,7 +862,9 @@ async function fadeScanRoute() {
       const last = ext[ext.length - 1], price = last[4], prev = s0.prevClose;
       if (!(price > 0) || !(prev > 0)) continue;
       const chg = (price / prev - 1) * 100;
-      if (chg > -10 || price < 5 || price > 20) continue;
+      if (price < 5 || price > 20) continue;
+      if (chg > -5) continue;
+      if (chg > -10) { near.push({ ticker: s0.ticker, name: s0.name, prevClose: prev, prePrice: price, preChgPct: chg, session: isPre ? "pre" : atClose ? "close" : "post" }); continue; }
       rows.push(Object.assign({}, s0, { prePrice: price, preChgPct: chg, preTime: new Date(last[0] * 1000).toISOString(),
         preHigh: Math.max(...ext.map(b => b[2])), preLow: Math.min(...ext.map(b => b[3])), preVol: ext.reduce((a, b) => a + (b[5] || 0), 0),
         session: isPre ? "pre" : atClose ? "close" : "post", bars5m: ext.slice(-80) }));
@@ -876,7 +878,8 @@ async function fadeScanRoute() {
       stocks.push(Object.assign({}, s1, { daily: d1.slice(-60), news: nw, filings: fl }));
     } catch (e) { stocks.push(Object.assign({}, s1, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
-  return { ok: true, asOf: new Date().toISOString(), session, universe: cands.length, matches: rows.length, checked: charted.length, capped: FADE_DETAIL, stocks };
+  near.sort((a, b) => a.preChgPct - b.preChgPct);
+  return { ok: true, asOf: new Date().toISOString(), session, universe: cands.length, matches: rows.length, checked: charted.length, capped: FADE_DETAIL, stocks, near: near.slice(0, 5) };
 }
 
 export default {
