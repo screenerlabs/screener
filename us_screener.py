@@ -487,6 +487,7 @@ def rank_pool(rows, cfg):
             r["newRank"] = z.get("newRank")
             r["grade"] = z.get("grade")
             r["gradeWhy"] = z.get("gradeWhy") or []
+            r["plan"] = z.get("plan")
             r["rulesFin"] = z.get("fin")
             if z.get("atr") is not None:
                 r["atr"] = z.get("atr")
@@ -1273,6 +1274,14 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         "detailedTickers": detailed_tickers or [],
         "ranked": ranked,
         "unranked": unranked or [],
+        "picks": [{
+            "t": r["t"], "name": r.get("name") or "", "price": r.get("price"), "chg": r.get("chg"),
+            "grade": r.get("grade"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),
+            "atr": (r.get("plan") or {}).get("riskPerShare", 0) / 2 if r.get("plan") else r.get("atr"),
+            "stop": (r.get("plan") or {}).get("stop"), "target": (r.get("plan") or {}).get("target"),
+            "rr": (r.get("plan") or {}).get("rr"), "horizon": (r.get("plan") or {}).get("maxDays"),
+            "size": (r.get("plan") or {}).get("size"), "rel": r.get("rel"), "dollar20": r.get("dollar"),
+        } for r in rows if r.get("grade") in ("A", "B")],
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
