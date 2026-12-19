@@ -3708,7 +3708,7 @@ function dayPreRow(s) {
   const px = n(s.preHigh) || n(s.prePrice);
   const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: dly, price: px });
   return Object.assign({ t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), prevClose: n(s.prevClose), session: s.session === "post" ? "post" : "pre", preTime: s.preTime || null,
-    trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) } }, c);
+    trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) }, resM: dayMonthlyRes(dly, px) }, c);
 }
 function shortScanPrompt() {
   return `[BH:shortScan] Today is ${today()} (user is in Cairo). US stocks only (NYSE/NASDAQ common stocks). Use web search (finance.yahoo.com/gainers, stockanalysis.com/markets/premarket/gainers) to list stocks that OPENED today 10% or more above yesterday's close, with an opening price of $3 or more. Up to 12.
@@ -3739,7 +3739,7 @@ function dayLongRow(s) {
   const orb = BHDay.orbSetup({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg }), vw = BHDay.vwapSetup({ bars: tb, flagAt }), trend = BHDay.trendUp(dly);
   const row = { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
     bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, pats: BHDay.patterns(tb),
-    zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) },
+    zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, resM: dayMonthlyRes(dly, price),
     cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
   row.main = BHDay.mainSetup(row);
   return row;
@@ -3984,26 +3984,59 @@ function dayShortHTML() {
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش (أو بعد أول اتنين)", "Checked, no match (or after the first two)")}</small><em>${rest.length} ${L("سهم", "stocks")}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> <span class="num">+${f2(r.gap)}%</span>: ${r.ok ? L("مطابق بس بعد أكبر فجوتين", "Matches, after the two biggest gaps") : r.why.map(dayWhy).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : "")
     + `<p class="small" style="margin-top:12px">${L("الاختبار 2019–2026 (شموع يومي، أسوأ حالة، بعد العمولات، خسارة 25$ بالكتير): +2.9$ في الصفقة 2019–2022 و+0.4$ بس في 2023–2026 (قريب من التعادل)، و6 من 8 سنين كسبانة. أكبر نزول −1,320$. الاختبار ما يقدرش يشوف إذا السهم كان متاح للاقتراض. جرّبه على الورق الأول. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "Test 2019–2026 (daily bars, worst case, after commissions, $25 max loss): +$2.9 a trade 2019–22 and only +$0.4 in 2023–26 (about break-even), 6 of 8 years positive. Max drawdown −$1,320. The test can't see whether shares could be borrowed. Paper-trade it first. A screening tool only, not a buy or sell recommendation.")}</p>`;
 }
-function dayResTop(r, entry) {
-  /* أعلى أول مقاومة فوق سعر الدخول من مستطيلات الفريمات المحسوبة للشارت */
+/* أقرب مقاومة على الشهري: بنجمّع اليومي لشهور ونستخدم نفس محرك المستطيلات */
+function dayMonthlyRes(daily, price) {
+  const b = Array.isArray(daily) ? daily.filter(x => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(String(x[0]))) : [];
+  const e = n(price);
+  if (!(e > 0) || b.length < 40) return null;
+  const map = new Map();
+  for (const r of b) {
+    const k = String(r[0]).slice(0, 7);
+    const o = n(r[1]), h = n(r[2]), l = n(r[3]), c = n(r[4]), v = n(r[5]) || 0;
+    if (o == null || h == null || l == null || c == null) continue;
+    const g = map.get(k);
+    if (!g) map.set(k, { d: k + "-01", o, h, l, c, v });
+    else { g.h = Math.max(g.h, h); g.l = Math.min(g.l, l); g.c = c; g.v += v; }
+  }
+  const mb = [...map.values()];
+  if (mb.length < 4) return null;
+  try {
+    const Z = BHDay.mtfZones({ bars5m: [], daily: mb, price: e });
+    const res = ((Z.zones || {}).D || {}).res || [];
+    const tops = res.filter(z => n(z.lo) > e * 1.001).map(z => n(z.lo));
+    return tops.length ? Math.min.apply(null, tops) : null;
+  } catch (err) { return null; }
+}
+function dayResPick(r, entry) {
+  /* الترتيب: مقاومة اليومي، وبعدها الأسبوعي، وبعدها الشهري. مفيش في التلاتة → مفيش هدف. */
   const near = (r && r.zone && r.zone.near) || [], e = n(entry);
-  if (!(e > 0)) return null;
-  const tops = near.filter(z => z.kind === "res" && n(z.hi) > e * 1.001).map(z => n(z.hi));
-  return tops.length ? Math.min.apply(null, tops) : null;
+  if (!(e > 0)) return { res: null, tf: null };
+  const pick = tf => {
+    const tops = near.filter(z => z.kind === "res" && z.tf === tf && n(z.lo) > e * 1.001).map(z => n(z.lo));
+    return tops.length ? Math.min.apply(null, tops) : null;
+  };
+  const d = pick("D"); if (d != null) return { res: d, tf: "D" };
+  const w = pick("W"); if (w != null) return { res: w, tf: "W" };
+  const m = n(r && r.resM);
+  if (m != null && m > e * 1.001) return { res: m, tf: "M" };
+  return { res: null, tf: null };
+}
+function dayResTop(r, entry) {
+  return dayResPick(r, entry).res;
 }
 function dayPlanTarget(r, entry, stop) {
   /* الهدف = أول مقاومة فوق الدخول. مفيش مقاومة → 4 أضعاف المخاطرة.
      مقاومة قريبة أوي (صافي العائد أقل من المخاطرة) → مفيش خطة، والكارت بيقول السبب. */
-  if (!(entry > 0) || !(stop > 0) || stop >= entry) return { plan: null, src: "none", res: null };
-  const res = dayResTop(r, entry);
-  if (res == null) return { plan: null, src: "nores", res: null };
-  const p = BHDay.plan({ side: "long", entry, stop, target: res });
-  if (!p || p.rr == null || p.rr < 1) return { plan: null, src: "tight", res };
-  return { plan: p, src: "res", res };
+  if (!(entry > 0) || !(stop > 0) || stop >= entry) return { plan: null, src: "none", res: null, tf: null };
+  const rp = dayResPick(r, entry);
+  if (rp.res == null) return { plan: null, src: "nores", res: null, tf: null };
+  const p = BHDay.plan({ side: "long", entry, stop, target: rp.res });
+  if (!p || p.rr == null || p.rr < 1) return { plan: null, src: "tight", res: rp.res, tf: rp.tf };
+  return { plan: p, src: "res", res: rp.res, tf: rp.tf };
 }
 function dayTargetLabel(t) {
   if (!t) return "";
-  if (t.src === "res") return L(`الهدف: أول مقاومة $${f2(t.res)}`, `Target: first resistance $${f2(t.res)}`);
+  if (t.src === "res") { const tf = t.tf === "W" ? L("أسبوعي", "weekly") : t.tf === "M" ? L("شهري", "monthly") : L("يومي", "daily"); return L(`الهدف: أول مقاومة (${tf}) $${f2(t.res)}`, `Target: first resistance (${tf}) $${f2(t.res)}`); }
   if (t.src === "nores") return L("مفيش مقاومة فوق — مفيش هدف محدد", "No resistance above — no target set");
   if (t.src === "4x") return L("الهدف: 4 أضعاف المخاطرة (مفيش مقاومة فوق)", "Target: 4x the risk (no resistance above)");
   return "";
@@ -4148,7 +4181,7 @@ async function fadeRows(list) {
     const row = { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.prePrice), prevClose: n(s.prevClose), chg: n(s.preChgPct),
       preHigh: n(s.preHigh), preLow: n(s.preLow), preVol: n(s.preVol), session: s.session === "post" ? "post" : "pre", at: s.preTime || null,
       sev, cov, fin, bars: Array.isArray(s.bars5m) ? s.bars5m : [], news: Array.isArray(s.news) ? s.news : [],
-      zone: { status: z.status, best: z.best, near: dayZonesNear(z.zones, px) }, entry, stop };
+      zone: { status: z.status, best: z.best, near: dayZonesNear(z.zones, px) }, entry, stop, resM: dayMonthlyRes(Array.isArray(s.daily) ? s.daily : [], px) };
     const tp = dayPlanTarget(row, entry, stop);
     row.tp = tp; row.plan = tp.plan;
     row.ok = !!(fin && fin.score != null && fin.score >= FADE.minFin && cov.ok);
