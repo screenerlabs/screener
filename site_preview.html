@@ -367,6 +367,10 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
 #filt .grid > div:has(textarea),#filt .grid > div:has(#one){grid-column:1/-1}
 @media(min-width:560px){#filt .grid{grid-template-columns:repeat(4,1fr)!important}}
 @media(max-width:359px){#filt .grid{grid-template-columns:1fr!important}}
+.prov{margin:8px 0;padding:10px;border:1px dashed #b07a3a;border-radius:12px;background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.pvtag{font-weight:700;font-size:12.5px;color:var(--warn);margin-bottom:6px}
+.prov .keys{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+.prov .keys small{font-size:11.5px;color:var(--mute)}
 </style>
 <footer><div class="wrap" id="foot">
   <b>كيف يعمل؟</b> البيانات تُجمع بالبحث على الويب لحظة الفحص، وقد تتأخر عن السوق دقائق. الدرجة المالية والاتجاه والـ ATR والـ RSI والمحاكاة تُحسب داخل التطبيق. المحاكاة تعيد سحب حركة آخر 40 يوماً للسهم نفسه (1000 مسار، بعد إلغاء اتجاه الفترة حتى لا يُفترض استمراره)، وتستخدم التذبذب الضمني من الـ options عند توفره. احتمال الارتداد = متوسط مرجّح بين المحاكاة (وزنها 10 حالات) وتاريخ لمسات الدعم (وزنها عدد اللمسات)، ثم يُعدَّل بإشارات التأكيد. مقارنة الحالات المشابهة عبر السوق كله غير متاحة هنا لأنها تحتاج قاعدة بيانات تاريخية للسوق.<br><br>
@@ -3876,11 +3880,40 @@ function dayLongCard(r, i) {
       <button type="button" data-daylog="long:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="long:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
       <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
+function dayPreProvPlan(r) {
+  /* خطة مبدئية لحد ما أول شمعة 5 دقايق تظهر: الدخول عند أعلى سعر قبل الفتح،
+     والستوب تحت أقل سعر قبل الفتح (نفس فكرة قاعدة أول شمعة)، والهدف 4 أضعاف المخاطرة. */
+  const entry = n(r.preHigh);
+  if (!(entry > 0)) return null;
+  const dly = Array.isArray(r.daily) ? r.daily : [], atr = BHDay.atr14(dly);
+  let stop = n(r.preLow);
+  if (!(stop > 0) || stop >= entry) stop = (atr > 0 && atr < entry * 0.5) ? entry - 2 * atr : entry * (1 - RULES.long.stopPct);
+  const target = entry + 4 * (entry - stop);
+  if (!(stop < entry && target > entry)) return null;
+  return BHDay.plan({ side: "long", entry, stop, target });
+}
+function dayPreProvHTML(r) {
+  const p = dayPreProvPlan(r);
+  if (!p) return `<p class="small"><b>${L("الخطة المبدئية: مش متاحة", "Provisional plan: not available")}</b> ${L("محتاج أعلى سعر قبل الفتح عشان أحسبها.", "It needs a pre-market high to size it.")}</p>`;
+  const cur = CUR("US");
+  return `<div class="prov"><div class="pvtag">${L("مبدئي — يتأكد بعد أول شمعة 5 دقايق", "Provisional — confirmed after the first 5-minute candle")}</div>
+    <div class="keys"><div><small>${L("الدخول", "Entry")}</small><span class="num">${cur}${f2(p.entry)}</span></div>
+      <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(p.stop)}</span></div>
+      <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(p.target)}</span></div>
+      <div><small>${L("عدد الأسهم", "Shares")}</small><span class="num">${p.shares}</span></div></div>
+    <div class="keys"><div><small>${L("الخسارة لو ضرب الستوب", "Loss if stopped")}</small><span class="num down">${cur}${f2(p.loss)}</span></div>
+      <div><small>${L("المكسب لو وصل الهدف", "Profit at target")}</small><span class="num up">${cur}${f2(p.profit)}</span></div>
+      <div><small>${L("عمولة الدخول والخروج", "Commission in and out")}</small><span class="num">${cur}${f2(p.feeIn + p.feeStop)}</span></div>
+      <div><small>${L("مخاطرة : مكسب", "Risk : reward")}</small><span class="num">1 : ${p.rr != null ? f2(p.rr) : "—"}</span></div></div>
+    <p class="small">${L("دي خطة مبدئية على أعلى سعر قبل الفتح، مش صفقة ومش بتتسجل في الدفتر. أول ما الجلسة تفتح وتظهر أول شمعة 5 دقايق، الكارت بياخد الخطة الحقيقية (كسر قمتها أو رجوع للـ VWAP) والرقم ده بيتشال.",
+      "This is a provisional plan on the pre-market high, not a trade, and it is not journalled. Once the session opens and the first 5-minute candle exists, the card switches to the real plan (its high break or a VWAP pullback) and this block goes away.")}</p></div>`;
+}
 function dayPreCard(r) {
   const tr = r.trend || {};
   return `<div class="pick pre"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">+${f2(r.gap)}%</small></span></div>
     <p>${tr.known ? (tr.ok ? `<span class="chip good">${L("اتجاه يومي صاعد ✓", "Daily uptrend ✓")}</span>` : `<span class="chip bad">${L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span>`) : ""} ${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     <p class="small">${L(`إقفال امبارح ${f2(r.prevClose)}`, `Yesterday's close ${f2(r.prevClose)}`)}${r.preHigh ? ` · ${L(r.session === "post" ? "أعلى سعر بعد الإقفال" : "أعلى سعر قبل الفتح", r.session === "post" ? "After-hours high" : "Pre-market high")} ${f2(r.preHigh)}` : ""}${r.preVol ? ` · ${L("الحجم", "Volume")} ${Math.round(r.preVol).toLocaleString("en-US")}${r.preVolPct != null ? ` (${f2(r.preVolPct)}% ${L("من يوم عادي", "of a normal day")})` : ""}` : ""}${r.float ? ` · ${L("الفلوت", "Float")} ${(r.float / 1e6).toFixed(1)}M` : ""}</p>
+    ${dayPreProvHTML(r)}
     <p class="small"><b>${L("عند الفتح: استنى أول شمعة 5 دقايق (9:30–9:35 نيويورك = 4:30–4:35 القاهرة). لو السهم فتح +10% واتكسرت قمتها، ادخل والستوب تحت قاعها. لو ما اتكسرتش لحد 11 نيويورك، سيبه.", "At the open: wait for the first 5-minute candle (9:30–9:35 New York). If it opened +10% and its high breaks, enter with the stop under its low. If it doesn't break by 11:00 New York, skip it.")}</b></p>
     <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div>`;
 }
