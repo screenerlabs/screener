@@ -1750,6 +1750,13 @@ def top5_log(site, rows):
     if state != "closed":
         return
     day = last_session_date(now).isoformat()
+    # سجل فلتر التكلفة اتشال بقرار المستخدم — بنمسح الملف القديم لو موجود
+    try:
+        _old3 = os.path.join(site, "data", "api", "paper_costfilter.json")
+        if os.path.exists(_old3):
+            os.remove(_old3)
+    except Exception:
+        pass
     path = os.path.join(site, "data", "api", "paper_top5.json")
     try:
         with open(path, encoding="utf-8") as f:
@@ -1764,6 +1771,9 @@ def top5_log(site, rows):
     if not top:
         return
     days.append({"date": day, "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
+                 "freeze": {"start": "2026-12-18", "end": "2027-02-18", "note": "two months with no change to the universe, the ranking, the filters, the exits or the sizing; only bug fixes that cannot change which names are selected or how they are graded are allowed"},
+                 "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
+                                  "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                  "costs": {"gross": "no cost applied",
@@ -1797,6 +1807,9 @@ def top5_log(site, rows):
     if not allA:
         return
     days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
+                  "freeze": {"start": "2026-12-18", "end": "2027-02-18", "note": "two months with no change to the universe, the ranking, the filters, the exits or the sizing; only bug fixes that cannot change which names are selected or how they are graded are allowed"},
+                 "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
+                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                   "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
                                    "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                   "costs": {"gross": "no cost applied",
@@ -1817,49 +1830,6 @@ def top5_log(site, rows):
     write_json(path2, log2)
     log(f"  سجل الورق: كل A لجلسة {day} — {len(allA)} سهم")
 
-    # السجل التالت: A بس اللي هدفه على الأقل 10 أضعاف تكلفة الرحلة الكاملة
-    path3 = os.path.join(site, "data", "api", "paper_costfilter.json")
-    try:
-        with open(path3, encoding="utf-8") as f:
-            log3 = json.load(f)
-    except Exception:
-        log3 = {"days": []}
-    days3 = log3.get("days") or []
-    if any(d.get("date") == day for d in days3):
-        return
-    kept = []
-    for r in allA:
-        pl = r.get("plan") or {}
-        sz = pl.get("size") or {}
-        tg = num(pl.get("target"))
-        P = num(r.get("price"))
-        cp = num(sz.get("est_cost_pct"))
-        if tg and P and cp:
-            ratio = abs(tg - P) / P * 100 / cp
-            if ratio >= 10:
-                kept.append(dict(r, _ratio=round(ratio, 1)))
-    if not kept:
-        return
-    days3.append({"date": day, "basis": "every published A name whose target distance is at least 10x the round-trip cost",
-                  "why_10x": ("at 3x the filter keeps all 38 names and measures nothing: targets run 4-13% against a ~0.5% round-trip cost, "
-                              "a ratio of 8-25x. At 10x it keeps 36 of 38, so it only drops the names where cost eats the target"),
-                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
-                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
-                  "costs": {"gross": "no cost applied",
-                            "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
-                                    "charged": "entry and exit", "slippage_bps_each_side": 10,
-                                    "broker": "IBKR Tiered cash"}},
-                  "cost_caveat": cfg["COST_NOTE"],
-                  "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
-                             "newScore": r.get("newScore"), "newRank": r.get("newRank"),
-                             "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
-                             "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
-                             "size": (r.get("plan") or {}).get("size"), "target_to_cost": r["_ratio"],
-                             "newsChecked": bool(r.get("newsChecked"))} for r in kept]})
-    log3["days"] = days3[-260:]
-    log3["updated"] = now.isoformat()
-    write_json(path3, log3)
-    log(f"  سجل الورق: فلتر التكلفة 10× لجلسة {day} — {len(kept)} من {len(allA)}")
 
 
 def write_json(path, payload):
