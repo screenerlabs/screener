@@ -86,7 +86,7 @@ jobs:
       - name: Add app files
         run: |
           cp site_index.html site/index.html
-          cp bh-rules.js site/
+          cp bh-rules.js bh_data.js site/
           cp manifest.webmanifest icon.png site/
 
       - name: Publish check
