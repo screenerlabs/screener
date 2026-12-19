@@ -44,8 +44,9 @@ CONFIG = {
     "MIN_DOLLAR_VOLUME": 5_000_000,   # متوسط حجم التداول بالدولار على 20 جلسة
     "NEWS_DAYS": 3,
     # الورق: مخاطرة ثابتة لكل سهم، وسقف لعدد المراكز، وتكاليف معلنة
-    "BOOK_CAPITAL": 2000.0, "RISK_PER_NAME": 20.0, "MAX_OPEN_ALLA": 8,
+    "BOOK_CAPITAL": 2000.0, "RISK_PER_NAME": 20.0, "MAX_OPEN_ALLA": 4,
     "COMMISSION_PER_TRADE": 1.0, "SLIPPAGE_BPS": 10,
+    "COST_NOTE": "at $20 risk the median position is $399 and $1 per side plus 10bps slippage is 0.70% of it (max 1.13%); the edge measured on the A list is +0.51% per trade, so with $1 commissions the book loses",
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
     "UNIVERSE_SIZE": 1500,  # حجم بركة المرشحين قبل الترتيب بحجم الدولار
@@ -1746,7 +1747,10 @@ def top5_log(site, rows):
     if not top:
         return
     days.append({"date": day, "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
-                 "costs": {"commission_per_trade": 1.0, "slippage_bps_each_side": 10},
+                 "costs": {"gross": "no cost applied",
+                           "net_a": {"commission_per_side": 0.0, "slippage_bps_each_side": 10},
+                           "net_b": {"commission_per_side": 1.0, "slippage_bps_each_side": 10}},
+                 "cost_caveat": cfg["COST_NOTE"],
                  "caveats": ["only names whose news was actually checked are eligible"],
                  "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
                             "newScore": r.get("newScore"), "newRank": r.get("newRank"),
@@ -1773,8 +1777,11 @@ def top5_log(site, rows):
     if not allA:
         return
     days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
-                  "capital_rule": {"book_capital": 2000.0, "max_concurrent_positions": 8, "selection": "first come by the server's rank", "risk_per_name": 20.0},
-                  "costs": {"commission_per_trade": 1.0, "slippage_bps_each_side": 10},
+                  "capital_rule": {"book_capital": 2000.0, "max_concurrent_positions": 4, "selection": "first come by the server's rank", "risk_per_name": 20.0},
+                  "costs": {"gross": "no cost applied",
+                            "net_a": {"commission_per_side": 0.0, "slippage_bps_each_side": 10},
+                            "net_b": {"commission_per_side": 1.0, "slippage_bps_each_side": 10}},
+                  "cost_caveat": cfg["COST_NOTE"],
                   "caveats": ["364 of 1409 ranked names have no financial data, so the A list is biased toward names with complete data",
                               "entries are the signal close; the executable fill is the next open plus slippage"],
                   "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
