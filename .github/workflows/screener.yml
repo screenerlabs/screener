@@ -8,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full = تحليل كامل ، quick = فحص سريع"
+        description: "full = تحليل كامل ، quick = فحص سريع ، preview = نشر الصفحة بالبيانات المنشورة بدون فحص"
         default: full
         type: choice
-        options: [full, quick]
+        options: [full, quick, preview]
       ticker:
         description: "رمز سهم لتحليله لوحده (اختياري) — مثال AAPL"
         required: false
@@ -77,6 +77,10 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          if [ "${{ steps.m.outputs.mode }}" = "preview" ]; then
+            echo "preview mode: publishing the page with the data already live, no scan of any kind"
+            exit 0
+          fi
           if [ -n "${{ steps.m.outputs.ticker }}" ]; then
             python us_screener.py --ticker "${{ steps.m.outputs.ticker }}" --site site
           else
