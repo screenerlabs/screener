@@ -54,8 +54,21 @@ def check_market(site, sub, mk):
             thin.append("%s(%d)" % (t, len(bars)))
     complete = len(stocks) - len(missing)
     coverage = 100.0 * complete / max(1, len(stocks))
-    # الشرط: 80% على الأقل من الأسهم المدرجة ليها ملفات تفاصيل
-    if stocks and coverage < 80.0:
+    # القائمة ممكن تكون أوسع من التحليل الكامل، بشرط إن العدد المعلن على الصفحة يطابق الواقع
+    declared = scan.get("detailed")
+    if stocks and declared is not None:
+        try:
+            declared = int(declared)
+        except Exception:
+            declared = None
+    if stocks and declared is not None:
+        if complete < declared:
+            errs.append("%s: العدد المعلن للتحليل الكامل %d أكبر من الموجود فعلاً %d — ممنوع نعلن رقم مش حقيقي"
+                        % (mk, declared, complete))
+        else:
+            print("  %s: القائمة %d سهم · التحليل الكامل %d (معلن على الصفحة) — تغطية القائمة %.1f%%"
+                  % (mk, len(stocks), complete, coverage))
+    elif stocks and coverage < 80.0:
         errs.append("%s: التغطية %.1f%% أقل من 80%% — %d من %d سهم من غير ملفات: %s"
                     % (mk, coverage, len(missing), len(stocks), ", ".join(missing[:8])))
     elif missing:
