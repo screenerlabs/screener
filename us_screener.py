@@ -982,7 +982,7 @@ def api_tech(row, bars, spy20, etf, etf20):
     tech = row.get("tech") or {}
     return {
         "bars": bars, "ma50": tech.get("dma50"), "ma200": tech.get("dma200"),
-        "vwapToday": tech.get("vwap"), "atr14": tech.get("atr"),
+        "vwapToday": tech.get("vwap"), "atr14": tech.get("atr"), "high52w": r.get("h52"),
         "sectorEtf": etf or "", "sectorEtf20d": etf20, "spy20d": spy20, "impliedVol": None,
         "sources": [{"title": "Yahoo Finance historical", "url": f"https://finance.yahoo.com/quote/{row.get('t')}/history"}],
     }
@@ -1488,6 +1488,30 @@ def main():
                                         "longT": cfg["LONG_SCORE"], "shortT": cfg["SHORT_SCORE"]},
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
+        # أعلى 52 أسبوع من TradingView في طلب واحد لكل الأسهم المحللة
+        try:
+            import requests as _rq
+            _tk = ["NASDAQ:" + r["t"] if (r.get("exchange") in (None, "", "NMS", "NGM", "NCM")) else "NYSE:" + r["t"] for r in results]
+            _body = {"symbols": {"tickers": _tk, "query": {"types": []}},
+                     "columns": ["name", "price_52_week_high", "price_52_week_low", "close"]}
+            _rr = _rq.post("https://scanner.tradingview.com/america/scan", json=_body, timeout=25,
+                           headers={"User-Agent": "BessHawk/1.0", "Content-Type": "application/json"})
+            _map = {}
+            for _row in (_rr.json().get("data") or []):
+                _v = _row.get("d") or []
+                if len(_v) >= 4 and _v[1]:
+                    _map[str(_v[0]).upper()] = (_v[1], _v[2], _v[3])
+            for r in results:
+                _hit = _map.get(str(r["t"]).upper())
+                if _hit:
+                    r["h52"] = r2(float(_hit[0]))
+                    r["l52"] = r2(float(_hit[1])) if _hit[1] else r.get("l52")
+                    if r.get("priceA") and r["priceA"].get("value") and r["h52"] and r["l52"] and r["h52"] > r["l52"]:
+                        r["pos"] = r2((r["priceA"]["value"] - r["l52"]) / (r["h52"] - r["l52"]) * 100, 1)
+                    log("52أسبوع %s: %s" % (r["t"], r["h52"]))
+        except Exception as e:
+            log("تعذر جلب أعلى 52 أسبوع: %s" % e)
+
         spy20 = _spy20()
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(results, spy20), rows=results)
         for r in results:
