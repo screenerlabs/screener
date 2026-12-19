@@ -114,6 +114,10 @@
     if (mAdv) {
       return fetch(WORKER + "/advScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     }
+    var mMom = p.match(/^\[BH:momScan\]/i);
+    if (mMom) return fetch(WORKER + "/momScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+    var mSh = p.match(/^\[BH:shortScan\]/i);
+    if (mSh) return fetch(WORKER + "/shortScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mAdvT = p.match(/^\[BH:advStock\s+([A-Za-z0-9.\-]{1,12})\]/i);
     if (mAdvT) {
       var at = mAdvT[1].toUpperCase();

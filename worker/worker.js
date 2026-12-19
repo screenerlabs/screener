@@ -235,7 +235,7 @@ async function routeTech(sym) {
 }
 
 /* ---------- SEC: هوية واضحة + طلبات قليلة ---------- */
-const SEC_UA = "BessHawk research screenerlabs@users.noreply.github.com";
+let SEC_UA = "BessHawk research screenerlabs@users.noreply.github.com";   /* override with the SEC_UA binding: a real contact address */
 const SEC_FORMS = ["S-1", "S-1/A", "S-3", "S-3/A", "424B3", "424B5", "424B4", "424B2", "F-1", "F-3"];
 let SEC_CIK = null;
 
@@ -441,8 +441,85 @@ async function advStockRoute(t) {
   return Object.assign({ ok: true, t }, s);
 }
 
+
+/* ---------- Advanced day trading (bh-day.js): his two scans ---------- */
+const DAY_UA = { "User-Agent": "Mozilla/5.0", Accept: "application/json" };
+const dayJ = async (url, headers) => { const r = await fetch(url, { headers: headers || DAY_UA }); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); };
+const daySleep = ms => new Promise(r => setTimeout(r, ms));
+const DAY_MAX = 8;   /* subrequest budget on the free plan: 8 names x 4 fetches + the three gainer lists */
+
+async function dayGainers() {
+  const out = new Map();
+  for (const id of ["day_gainers", "small_cap_gainers", "most_actives"]) {
+    try {
+      const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
+      for (const q of r.finance.result[0].quotes || []) {
+        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+        out.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "", price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null,
+          open: q.regularMarketOpen ?? null, changePct: q.regularMarketChangePercent ?? null, exchange: q.fullExchangeName || "" });
+      }
+    } catch (e) {}
+  }
+  return [...out.values()];
+}
+async function dayChart(t, interval, range) {
+  const r = await dayJ(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=false`);
+  const c = r.chart.result[0], q = c.indicators.quote[0], ts = c.timestamp || [];
+  return ts.map((x, i) => [x, q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(r => r[1] != null && r[2] != null && r[3] != null && r[4] != null);
+}
+const dayNy = sec => new Date(sec * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+async function dayDaily(t) {
+  const rows = await dayChart(t, "1d", "1y"), today = dayNy(Date.now() / 1000);
+  return rows.map(r => [dayNy(r[0]), r[1], r[2], r[3], r[4], r[5] ?? 0]).filter(r => r[0] < today);
+}
+async function dayNews(t) {
+  try {
+    const r = await dayJ(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(t)}&newsCount=8&quotesCount=0`);
+    return (r.news || []).filter(n => !n.relatedTickers || n.relatedTickers.includes(t))
+      .filter(n => Date.now() / 1000 - (n.providerPublishTime || 0) < 4 * 86400)
+      .slice(0, 6).map(n => ({ title: n.title, time: n.providerPublishTime ? new Date(n.providerPublishTime * 1000).toISOString() : null, publisher: n.publisher || null, url: n.link || null }));
+  } catch (e) { return []; }
+}
+let DAY_CIKS = null;
+async function dayCik(t) {
+  const ua = SEC_UA;
+  if (!DAY_CIKS) { const r = await dayJ("https://www.sec.gov/files/company_tickers.json", { "User-Agent": ua }); DAY_CIKS = new Map(Object.values(r).map(x => [String(x.ticker).toUpperCase(), x.cik_str])); }
+  return DAY_CIKS.get(t.toUpperCase().replace("-", ".")) || DAY_CIKS.get(t.toUpperCase()) || null;
+}
+async function dayFilings(t) {
+  try {
+    const cik = await dayCik(t); if (!cik) return [];
+    await daySleep(150);
+    const r = await dayJ(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, "0")}.json`, { "User-Agent": SEC_UA, "Accept-Encoding": "gzip" });
+    const f = r.filings.recent, from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), out = [];
+    for (let i = 0; i < f.form.length && f.filingDate[i] >= from; i++) out.push({ form: f.form[i], filed: f.filingDate[i], accepted: f.acceptanceDateTime[i] || null, items: f.items ? f.items[i] : "" });
+    return out;
+  } catch (e) { return []; }
+}
+async function momScanRoute() {
+  const g = (await dayGainers()).filter(x => x.price >= 1 && x.price <= 20 && x.changePct >= 10).sort((a, b) => b.changePct - a.changePct).slice(0, DAY_MAX);
+  const stocks = [];
+  for (const s of g) {
+    try {
+      const [b5, d1, nw, fl] = await Promise.all([dayChart(s.ticker, "5m", "15d"), dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]);
+      stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-170), news: nw, filings: fl }));
+    } catch (e) { stocks.push(Object.assign({}, s, { bars5m: [], daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+  }
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: g.length, capped: DAY_MAX };
+}
+async function shortScanRoute() {
+  const g = (await dayGainers()).filter(x => x.open && x.prevClose && x.open / x.prevClose - 1 >= 0.10 && x.open >= 3).sort((a, b) => b.open / b.prevClose - a.open / a.prevClose).slice(0, DAY_MAX);
+  const stocks = [];
+  for (const s of g) {
+    try { const [d1, nw, fl] = await Promise.all([dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]); stocks.push(Object.assign({}, s, { daily: d1.slice(-170), news: nw, filings: fl })); }
+    catch (e) { stocks.push(Object.assign({}, s, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+  }
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: g.length, capped: DAY_MAX };
+}
+
 export default {
   async fetch(req, env) {
+    try { if (env && env.SEC_UA) SEC_UA = env.SEC_UA; } catch (e) {}
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors({ "access-control-allow-headers": "content-type, x-bh-key", "access-control-allow-methods": "GET, PUT, POST, DELETE, OPTIONS" }) });
     if (!originOk(req)) return forbidden("origin");
@@ -463,6 +540,8 @@ export default {
     let body, ttl = 300;
     try {
       if (path === "/advScan") { body = await advScanRoute(); ttl = 900; }
+      else if (path === "/momScan") { body = await momScanRoute(); ttl = 60; }
+      else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
       else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
