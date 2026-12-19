@@ -451,6 +451,29 @@ def rank_pool(rows, cfg):
             if isinstance(got, tuple):
                 scores[r["t"]] = got[0]
                 finm[r["t"]] = got[1]
+    # SEC هو المصدر الأساسي للدرجة المالية (نفس مصدر الباكتست، وحدود معدله أوسع بكتير من ياهو).
+    # بنجيب SEC لكل القايمة، واللي SEC ماردش عليه بيفضل على أرقام ياهو.
+    def _sec_row(r):
+        f = sec_fundamentals(r["t"])
+        if not f:
+            return r["t"], None, None
+        m = {"pm": f.get("pm"), "rg": f.get("rg"), "eg": None, "de": None, "cr": f.get("cr"),
+             "fcf": f.get("fcf"), "ocf": f.get("ocf"), "egFwd": None, "rec": None,
+             "above": (stats.get(r["t"]) or {}).get("above"), "rsSpy": None}
+        sc, _i, _g, _t = score_metrics(m)
+        return r["t"], sc, m
+    sec_hits = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for t, sc, m in ex.map(_sec_row, rows):
+            if sc is not None:
+                sec_hits[t] = (sc, m)
+    for t, (sc, m) in sec_hits.items():
+        scores[t] = sc
+        finm[t] = m
+    log(f"  SEC (أساسي): درجة مالية لـ {len(sec_hits)} من {len(rows)}")
+    for r in rows:
+        r["finSource"] = "sec" if r["t"] in sec_hits else ("yahoo" if scores.get(r["t"]) is not None else None)
+
     # تمريرة تالتة: اللي لسه من غير درجة مالية وبيقدّم 20-F/10-K — الأرقام من XBRL بتاع SEC بالحرف
     still = [r for r in rows if scores.get(r["t"]) is None]
     if still:
@@ -1744,6 +1767,46 @@ def publish_json(path, payload, rows=None, min_rows=1):
     return True
 
 
+def _plus_months(d, n=2):
+    y = d.year + (d.month - 1 + n) // 12
+    m = (d.month - 1 + n) % 12 + 1
+    leap = (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0))
+    last = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
+    return dt.date(y, m, min(d.day, last))
+
+
+def _freeze(day):
+    d0 = dt.date.fromisoformat(day)
+    return {"start": day, "end": _plus_months(d0).isoformat(), "baseline": "SEC primary financials",
+            "note": ("two months with no change to the universe, the ranking, the filters, the exits or the sizing; only bug fixes "
+                     "that cannot change which names are selected or how they are graded are allowed. The clock was restarted on the "
+                     "switch to SEC as the primary financials source, because the backtest the rules came from was built on SEC data. "
+                     "The earlier start date 2026-12-18 under Yahoo-primary grading is kept in data/api/paper_history.json")}
+
+
+def _book_open(site, path, day):
+    """بيفتح سجل ورقي: لو السجل القديم اتحسب بمصدر مالي تاني (ياهو)، بيتأرشف في paper_history.json والسجل يبدأ من جديد."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            logd = json.load(f)
+    except Exception:
+        logd = {"days": []}
+    if logd.get("days") and logd.get("baseline") != "sec":
+        hist_path = os.path.join(site, "data", "api", "paper_history.json")
+        try:
+            with open(hist_path, encoding="utf-8") as f:
+                hist = json.load(f)
+        except Exception:
+            hist = {"archives": []}
+        hist.setdefault("archives", []).append({"file": os.path.basename(path), "archived_at": dt.datetime.now(ET).isoformat(),
+                                                "why": "produced while Yahoo was the primary financials source", "log": logd})
+        write_json(hist_path, hist)
+        logd = {"days": []}
+    logd["baseline"] = "sec"
+    logd["freeze"] = _freeze(day)
+    return logd
+
+
 def top5_log(site, rows, cfg=None):
     cfg = cfg or {}
     """سجل ورقي لأعلى 5 أسهم كل جلسة بالسيرفر — يتكتب مرة واحدة لكل جلسة، بعد الإغلاق بس."""
@@ -1760,11 +1823,7 @@ def top5_log(site, rows, cfg=None):
     except Exception:
         pass
     path = os.path.join(site, "data", "api", "paper_top5.json")
-    try:
-        with open(path, encoding="utf-8") as f:
-            logd = json.load(f)
-    except Exception:
-        logd = {"days": []}
+    logd = _book_open(site, path, day)
     days = logd.get("days") or []
     if any(d.get("date") == day for d in days):
         return
@@ -1773,7 +1832,6 @@ def top5_log(site, rows, cfg=None):
     if not top:
         return
     days.append({"date": day, "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
-                 "freeze": {"start": "2026-12-18", "end": "2027-02-18", "note": "two months with no change to the universe, the ranking, the filters, the exits or the sizing; only bug fixes that cannot change which names are selected or how they are graded are allowed"},
                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
@@ -1796,11 +1854,7 @@ def top5_log(site, rows, cfg=None):
 
     # سجل تاني بالتوازي: كل أسهم A المنشورة في الجلسة، نفس المخاطرة لكل سهم
     path2 = os.path.join(site, "data", "api", "paper_allA.json")
-    try:
-        with open(path2, encoding="utf-8") as f:
-            log2 = json.load(f)
-    except Exception:
-        log2 = {"days": []}
+    log2 = _book_open(site, path2, day)
     days2 = log2.get("days") or []
     if any(d.get("date") == day for d in days2):
         return
@@ -1809,8 +1863,7 @@ def top5_log(site, rows, cfg=None):
     if not allA:
         return
     days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
-                  "freeze": {"start": "2026-12-18", "end": "2027-02-18", "note": "two months with no change to the universe, the ranking, the filters, the exits or the sizing; only bug fixes that cannot change which names are selected or how they are graded are allowed"},
-                 "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
+                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
                                    "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                   "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
                                    "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
