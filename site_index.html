@@ -417,10 +417,12 @@ function scoreOf(f, x) {
   if (gw < .4 * tot) return { score: null, parts };
   return { score: Math.round(got.reduce((a, p) => a + p[1] * p[2], 0) / gw * 100), parts };
 }
-function catOf(score) {
+function catOf(score, sx) {
   const c = cfg();
   if (score == null) return "na";
-  if (score != null && score <= c.shortT) return "watch"; if (n(x.chg) != null && n(x.chg) >= 15) { x.shortPaperOnly = true; return "short"; } return score >= c.longT ? "long" : "watch";
+  if (score <= c.shortT) return "watch";
+  if (sx && n(sx.chg) != null && n(sx.chg) >= 15) { sx.shortPaperOnly = true; return "short"; }
+  return score >= c.longT ? "long" : "watch";
 }
 const CAT_AR = { long: "استثمار طويل الأجل", watch: "مراقبة", short: "بيع على المكشوف", na: "بيانات ناقصة" };
 const CAT_EN = { long: "Long-term investment", watch: "Watch", short: "Short sell", na: "Incomplete data" };
@@ -558,7 +560,7 @@ function analyze(s) {
   x.peers = (Array.isArray(t.peers) ? t.peers : []).filter(p => p && p.ticker).map(p => ({ t: String(p.ticker).slice(0, 10), corr: n(p.corr), r5: n(p.ret5d) }));
   const lead = x.peers.filter(p => p.corr != null && p.corr >= .7 && p.r5 != null && p.r5 >= 5).sort((a, b) => b.r5 - a.r5)[0];
   x.lag = lead && r5 != null && r5 < 1 ? lead : null;
-  const sc = scoreOf(d.fundamentals, x); s.score = sc.score; s.dq = { got: sc.parts.filter(p => p[1] != null).length, tot: sc.parts.length || 14 }; s.cat = s.st === "done" ? catOf(sc.score) : s.cat;
+  const sc = scoreOf(d.fundamentals, x); s.score = sc.score; s.dq = { got: sc.parts.filter(p => p[1] != null).length, tot: sc.parts.length || 14 }; s.cat = s.st === "done" ? catOf(sc.score, s) : s.cat;
 
   /* المستويات */
   const L = d.levels || {}, arr = a => (Array.isArray(a) ? a : []).map(n).filter(v => v != null && v > 0);
