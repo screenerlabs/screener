@@ -11,7 +11,7 @@ on:
         description: "full = تحليل كامل ، quick = فحص سريع ، preview = نشر الصفحة بالبيانات المنشورة بدون فحص"
         default: full
         type: choice
-        options: [full, quick, preview, restore]
+        options: [full, quick, preview, restore, book]
       ticker:
         description: "رمز سهم لتحليله لوحده (اختياري) — مثال AAPL"
         required: false
@@ -60,7 +60,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Restore a saved payload
-        if: steps.m.outputs.mode == 'restore'
+        if: steps.m.outputs.mode == 'restore' || steps.m.outputs.mode == 'book'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -77,8 +77,12 @@ jobs:
           rm -rf site && mkdir -p site && cp -a "$SRC"/. site/
           python -c "import json;s=json.load(open('site/data/api/scan.json'));print('restored scan:',s.get('asOf'),'stocks',len(s.get('stocks') or []),'picks',sum(1 for x in (s.get('stocks') or []) if x.get('grade') in ('A','B')))"
 
+      - name: Rebuild the all-A book
+        if: steps.m.outputs.mode == 'book'
+        run: python rebuild_allA.py site
+
       - name: Keep last results
-        if: steps.m.outputs.mode != 'restore'
+        if: steps.m.outputs.mode != 'restore' && steps.m.outputs.mode != 'book'
         run: |
           mkdir -p site/data/one
           OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
@@ -97,8 +101,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          if [ "${{ steps.m.outputs.mode }}" = "restore" ]; then
-            echo "restore mode: deploying the saved payload as it was published, no scan"
+          if [ "${{ steps.m.outputs.mode }}" = "restore" ] || [ "${{ steps.m.outputs.mode }}" = "book" ]; then
+            echo "${{ steps.m.outputs.mode }} mode: deploying the saved payload, no scan"
             exit 0
           fi
           if [ "${{ steps.m.outputs.mode }}" = "preview" ]; then
@@ -112,7 +116,7 @@ jobs:
           fi
 
       - name: Add app files
-        if: steps.m.outputs.mode != 'restore'
+        if: steps.m.outputs.mode != 'restore' && steps.m.outputs.mode != 'book'
         run: |
           cp site_index.html site/index.html
           if [ -f site_preview.html ]; then cp site_preview.html site/preview.html; fi
