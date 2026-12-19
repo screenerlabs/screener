@@ -69,6 +69,7 @@ def check_market(site, sub, mk):
         errs.append("%s: أسهم مكتملة %d أقل من الحد الأدنى %d" % (mk, complete, MIN_STOCKS[mk]))
     if thin:
         print("  تحذير: %s شموع قليلة: %s" % (mk, ", ".join(thin[:8])))
+        fund = fund or {}
         fa = fund.get("asOf")
         if asof and fa and fa != asof:
             # تحذير مش خطأ: الفحص السريع بيحدّث الأسعار بس، والملفات التفصيلية من الفحص الكامل
