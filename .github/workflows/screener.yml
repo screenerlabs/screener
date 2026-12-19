@@ -87,6 +87,9 @@ jobs:
         run: |
           cp site_index.html site/index.html
           cp bh-rules.js bh_data.js site/
+          SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
+          sed -i "s/__BUILD__/${SHA}/g" site/index.html
+          grep -o "النسخة: [^<]*" site/index.html | head -1
           cp manifest.webmanifest icon.png site/
 
       - name: Publish check
