@@ -43,6 +43,9 @@ CONFIG = {
     "SHORT_SCORE": 35,
     "MIN_DOLLAR_VOLUME": 5_000_000,   # متوسط حجم التداول بالدولار على 20 جلسة
     "NEWS_DAYS": 3,
+    # الورق: مخاطرة ثابتة لكل سهم، وسقف لعدد المراكز، وتكاليف معلنة
+    "BOOK_CAPITAL": 2000.0, "RISK_PER_NAME": 20.0, "MAX_OPEN_ALLA": 8,
+    "COMMISSION_PER_TRADE": 1.0, "SLIPPAGE_BPS": 10,
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
     "UNIVERSE_SIZE": 1500,  # حجم بركة المرشحين قبل الترتيب بحجم الدولار
@@ -518,6 +521,18 @@ def rank_pool(rows, cfg):
         r["atrPct"] = (r["atr"] / P * 100) if (r["atr"] and P) else None
         r["hi52"] = (P / r["high52"]) if (r["high52"] and P) else None
         r["score"] = scores.get(r["t"])
+        # الخطة: الستوب = الأكبر بين 2 ATR و2.5% من السعر (أرضية ضد الستوبات الضيقة)، الهدف ضعف المخاطرة
+        A = num(r.get("atr"))
+        if P and A and P > 0:
+            dist = max(2 * A, 0.025 * P)
+            base = dict(r.get("plan") or {})
+            base.update({"entry": P, "stop": P - dist, "target": P + 2 * dist, "riskPerShare": dist,
+                         "rr": 2.0, "maxDays": base.get("maxDays") or 20,
+                         "stopFloor": "2.5% of price" if 0.025 * P > 2 * A else "2 ATR",
+                         "riskBudget": cfg["RISK_PER_NAME"]})
+            sh = int(cfg["RISK_PER_NAME"] // dist) if dist > 0 else 0
+            base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": round(sh * P, 2)} if sh > 0 else None
+            r["plan"] = base
     fin = [r["score"] for r in rows]
     atrp = [(-r["atrPct"] if r["atrPct"] is not None else None) for r in rows]
     hi = [r["hi52"] for r in rows]
@@ -1731,10 +1746,13 @@ def top5_log(site, rows):
     if not top:
         return
     days.append({"date": day, "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
+                 "costs": {"commission_per_trade": 1.0, "slippage_bps_each_side": 10},
+                 "caveats": ["only names whose news was actually checked are eligible"],
                  "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
                             "newScore": r.get("newScore"), "newRank": r.get("newRank"),
                             "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
-                            "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr")} for r in top]})
+                            "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
+                            "size": (r.get("plan") or {}).get("size")} for r in top]})
     logd["days"] = days[-260:]
     logd["updated"] = now.isoformat()
     write_json(path, logd)
@@ -1754,11 +1772,16 @@ def top5_log(site, rows):
                   key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))
     if not allA:
         return
-    days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same 2 ATR risk per name as the top-5 plan",
+    days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
+                  "capital_rule": {"book_capital": 2000.0, "max_concurrent_positions": 8, "selection": "first come by the server's rank", "risk_per_name": 20.0},
+                  "costs": {"commission_per_trade": 1.0, "slippage_bps_each_side": 10},
+                  "caveats": ["364 of 1409 ranked names have no financial data, so the A list is biased toward names with complete data",
+                              "entries are the signal close; the executable fill is the next open plus slippage"],
                   "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
                              "newScore": r.get("newScore"), "newRank": r.get("newRank"),
                              "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
                              "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
+                             "size": (r.get("plan") or {}).get("size"),
                              "newsChecked": bool(r.get("newsChecked"))} for r in allA]})
     log2["days"] = days2[-260:]
     log2["updated"] = now.isoformat()
