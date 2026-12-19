@@ -3567,9 +3567,10 @@ function syncControls() {
   } catch (e) {}
 }
 function applyStrat() {
-  document.body.classList.toggle("strat-adv", STRAT === "advanced");
+  document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
   if ($("stratSel")) $("stratSel").value = STRAT;
-  $("stratNote").textContent = STRAT === "advanced" ? L("Advanced: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. شورت: فجوة الافتتاح. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
+  $("stratNote").textContent = STRAT === "fade" ? L("ارتداد المكشوف: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Short-cover bounce: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven.")
+    : STRAT === "advanced" ? L("Advanced: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. شورت: فجوة الافتتاح. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
     : L("Simple: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Simple: A/B grades for stocks near support with good financials.");
 }
 const ADV_WHY = { noBars: ["مفيش بيانات أسعار كفاية", "Not enough price data"], under1: ["سعره أقل من 1$", "Price under $1"], over20: ["سعره أكتر من 20$", "Price over $20"], lowLiq: ["تداوله أقل من مليون$ في اليوم", "Trades under $1M a day"],
@@ -4042,6 +4043,100 @@ function dayInput(e) {
   if (au) { state.dayAuto = au.checked; save(); }
 }
 setInterval(() => { if (state.dayAuto && STRAT === "advanced" && state.tab === "dlong" && !busy && sample && document.visibilityState === "visible") dayScan("long"); }, 5 * 60e3);
+
+
+/* ---------- FADE: أسهم نازلة قبل الفتح، الهدف ارتداد المكشوف ---------- */
+const FADE = { minPrice: 5, maxPrice: 20, dropPct: 10, rvol: 1.5, turnPct: 0.4, minFin: 50, bars: 3 };
+const FADE_BAD = /(guidance|cut|cuts|lower|slashes|warns?|investigat|probe|subpoena|going concern|dilut|offering|shelf|lawsuit|sue[sd]?|litigation|recall|halt|delist|resign|fraud|miss(es)?|plunge|short seller|class action|bankrupt)/i;
+function fadeSeverity(s) {
+  const news = Array.isArray(s.news) ? s.news : [];
+  if (!news.length) return { lvl: 0, label: L("مفيش خبر", "No news"), at: null, src: null, title: null };
+  const bad = news.find(n => FADE_BAD.test(String(n.title || "")));
+  if (bad) return { lvl: 2, label: L("خبر شركة ضار", "Company-damaging news"), at: bad.time || null, src: bad.publisher || null, url: bad.url || null, title: bad.title };
+  const v = news[0];
+  return { lvl: 1, label: L("خبر عام أو قطاع", "Vague or sector news"), at: v.time || null, src: v.publisher || null, url: v.url || null, title: v.title };
+}
+function fadeCover(s) {
+  const bars = Array.isArray(s.bars5m) ? s.bars5m : [], n = FADE.bars, last = bars.slice(-n);
+  const avgBar = n(s.avgVol10d) ? n(s.avgVol10d) / 78 : null;          // 78 شمعة 5 دقايق في الجلسة
+  const v3 = last.reduce((a, b) => a + (b[5] || 0), 0);
+  const rvol = avgBar ? v3 / (avgBar * n) : null;
+  const low = last.length ? Math.min.apply(null, last.map(b => b[3])) : null;
+  const lastC = last.length ? last[last.length - 1][4] : null;
+  const turn = low > 0 && lastC != null ? (lastC / low - 1) * 100 : null;
+  const rising = last.length === n && last.every((b, i) => i === 0 || (b[5] || 0) >= (last[i - 1][5] || 0));
+  const ok = rvol != null && rvol >= FADE.rvol && turn != null && turn >= FADE.turnPct && rising;
+  return { ok, rvol, turn, rising, avgBar };
+}
+async function fadeScan() {
+  if (busy || !sample) return;
+  busy = true; lock(); setStatus('<span class="spin"></span> ' + L("بدوّر على أسهم نازلة 10%+ قبل الفتح…", "Looking for stocks down 10%+ pre-market…"));
+  try {
+    const r = await ask(`[BH:fadeScan] Today is ${today()} (user is in Cairo). US stocks only.`);
+    const list = (Array.isArray(r?.stocks) ? r.stocks : []).filter(s => dayTk(s.ticker));
+    const rows = [];
+    for (const s of list) {
+      const sev = fadeSeverity(s), cov = fadeCover(s);
+      const px = n(s.preHigh) || n(s.prePrice);
+      const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: Array.isArray(s.daily) ? s.daily : [], price: px });
+      let fin = null;
+      try {
+        const fr = await fetch("data/api/fund/" + encodeURIComponent(dayTk(s.ticker)) + ".json?v=" + Date.now());
+        if (fr.ok) { const fd = await fr.json(); const sc = scoreOf(fd.fundamentals, {}); fin = { score: sc && sc.score != null ? sc.score : null }; }
+      } catch (e) {}
+      const entry = (z.best && z.best.top) || n(s.preLow) || px, stop = (z.best && z.best.bot ? z.best.bot * 0.995 : entry * 0.95);
+      const row = { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.prePrice), prevClose: n(s.prevClose), chg: n(s.preChgPct),
+        preHigh: n(s.preHigh), preLow: n(s.preLow), preVol: n(s.preVol), session: s.session === "post" ? "post" : "pre", at: s.preTime || null,
+        sev, cov, fin, bars: Array.isArray(s.bars5m) ? s.bars5m : [], news: Array.isArray(s.news) ? s.news : [],
+        zone: { status: z.status, best: z.best, near: dayZonesNear(z.zones, px) }, entry, stop };
+      const tp = dayPlanTarget(row, entry, stop);
+      row.tp = tp; row.plan = tp.plan;
+      row.ok = !!(fin && fin.score != null && fin.score >= FADE.minFin && cov.ok);
+      row.why = !fin || fin.score == null ? L("مفيش قوة مالية محسوبة", "No financial score") : fin.score < FADE.minFin ? L(`القوة المالية ${fin.score} أقل من ${FADE.minFin}`, `Financial score ${fin.score} below ${FADE.minFin}`) : !cov.ok ? L("مفيش إشارة تغطية (حجم/ارتداد من القاع)", "No cover trigger (volume/turn off the low)") : "";
+      rows.push(row);
+    }
+    rows.sort((a, b) => (a.sev.lvl - b.sev.lvl) || (b.chg - a.chg));
+    state.dayfade = { at: Date.now(), date: today(), asOf: r?.asOf || "", session: r?.session || "pre", rows,
+      scanned: list.length, universe: (r && r.universe != null) ? r.universe : null };
+    state.tab = "dfade"; save(); render();
+    setStatus(dayStatusLine("fade"));
+  } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
+  finally { busy = false; lock(); }
+}
+function fadeCard(r, i) {
+  const p = r.plan, sev = r.sev, cov = r.cov, cur = CUR("US");
+  const sevTxt = sev.lvl === 2 ? `<span class="chip bad">${sev.label}</span>` : sev.lvl === 1 ? `<span class="chip warn">${sev.label}</span>` : `<span class="chip good">${sev.label}</span>`;
+  return `<div class="pick" data-faderow="${i}"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div>
+    <span class="num">$${f2(r.price)} <small class="down">${f2(r.chg)}%</small></span></div>
+    <p class="say">${L(`إقفال امبارح ${f2(r.prevClose)} · نازل ${f2(Math.abs(r.chg))}% ${r.session === "post" ? "بعد الإقفال" : "قبل الفتح"} · أعلى ${f2(r.preHigh)} · أقل ${f2(r.preLow)}`,
+      `Yesterday's close ${f2(r.prevClose)} · down ${f2(Math.abs(r.chg))}% ${r.session === "post" ? "after hours" : "pre-market"} · high ${f2(r.preHigh)} · low ${f2(r.preLow)}`)}</p>
+    <p>${sevTxt} ${r.fin && r.fin.score != null ? `<span class="chip ${r.fin.score >= FADE.minFin ? "good" : "bad"}">${L(`القوة المالية ${r.fin.score}`, `Financial strength ${r.fin.score}`)}</span>` : `<span class="chip bad">${L("مفيش قوة مالية", "No financial score")}</span>`}
+      <span class="chip ${cov.ok ? "good" : "warn"}">${L(`تغطية ${cov.rvol != null ? cov.rvol.toFixed(1) + "×" : "—"} · ارتداد ${cov.turn != null ? cov.turn.toFixed(2) + "%" : "—"}`, `Cover ${cov.rvol != null ? cov.rvol.toFixed(1) + "x" : "—"} · turn ${cov.turn != null ? cov.turn.toFixed(2) + "%" : "—"}`)}</span></p>
+    ${sev.title ? `<p class="small">${esc(sev.title)}${sev.src ? ` · ${esc(sev.src)}` : ""}${sev.at ? ` · ${esc(String(sev.at).slice(0, 16).replace("T", " "))}` : ""}</p>` : ""}
+    <p class="small">${L(`شرط التغطية: آخر ${FADE.bars} شموع 5 دقايق بحجم ${FADE.rvol}× متوسط 20 يوم، والسعر طالع ${FADE.turnPct}% من قاعها على الأقل، والحجم بيزيد.`, `Cover trigger: the last ${FADE.bars} five-minute bars at ${FADE.rvol}x the 20-day average, price up at least ${FADE.turnPct}% off their low, volume rising.`)}</p>
+    ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(r.tp)}</b> · ${L("الدخول عند الدعم المشترك، والستوب تحته:", "Entry at the shared support, stop under it:")}</p>${dayKeys(p, "long")}`
+      : `<p class="small"><b class="down">${r.tp && r.tp.src === "tight" ? L(`الهدف عند أول مقاومة $${f2(r.tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(r.tp.res)} is too close — the risk is bigger than the reward.`) : L("مفيش خطة: محتاج دعم مشترك تحت السعر ومقاومة فوقه.", "No plan: needs shared support under the price and a resistance above it.")}</b></p>`}
+    ${!r.ok && r.why ? `<p class="small down"><b>${esc(r.why)}</b></p>` : ""}
+    <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div>`;
+}
+function fadeHTML() {
+  const a = state.dayfade;
+  const head = `<section class="advbox"><h2>${L("ارتداد المكشوف", "Short-cover bounce")}<small>${L("أسهم 5–20$ نازلة 10%+ قبل الفتح، بمالية قوية، والهدف ارتداد بعد ما المكشوف يغطي", "$5–20 stocks down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover")}</small></h2>
+    <ul class="rules small">
+      <li>${L("الكون: أسهم أمريكية 5–20$ نازلة 10% أو أكتر في جلسة ما قبل الفتح (الرقم ظاهر على الكارت).", "Universe: US names $5–20 down 10%+ in the pre-market session (the number is on the card).")}</li>
+      <li>${L("بوابة المالية: نفس إشارة القوة المالية بتاعة Simple، ولازم 50 أو أكتر، والسهم اللي مالياً ضعيف بيستبعد.", "Financial gate: the same strength signal Simple uses, 50 or better; a weak company is excluded.")}</li>
+      <li>${L("الخبر: مفيش خبر أخف، وبعده الخبر العام أو القطاع، وأشدهم الخبر الضار بالشركة (تخفيض توقعات، تحقيق، استمرارية، تخفيف أسهم، قضايا). الترتيب بالأخف الأول.", "News: no news is mildest, then vague or sector news, and company-damaging news is the worst (guidance cut, investigation, going concern, dilution, litigation). Ranked mildest first.")}</li>
+      <li>${L("الفني: نفس مستطيلات الدعم والمقاومة على الفريمات، والدخول عند الدعم المشترك، والستوب تحته، والهدف أول مقاومة فوقه.", "Technical: the same multi-timeframe support and resistance rectangles, entry at the shared support, stop under it, target at the first resistance above.")}</li>
+      <li>${L("شرط التغطية قبل الدخول: حجم آخر 3 شموع 5 دقايق 1.5× متوسط 20 يوم، والسعر طالع 0.4% من قاعها على الأقل، والحجم بيزيد.", "Cover trigger before entry: the last three 5-minute bars at 1.5x the 20-day average, price up at least 0.4% off their low, volume rising.")}</li>
+      <li>${L("500$ للصفقة، وأقصى خسارة 25$، وعمولات IBKR Tiered زي باقي الصفحة. الفكرة ارتداد تغطية، والعينة مش مثبتة.", "$500 a trade, max $25 risk, IBKR Tiered costs as everywhere else. The thesis is a short-cover bounce, and the sample is not proven.")}</li>
+    </ul>
+    ${dayBarHTML()}
+    <button type="button" class="btn main" data-fadescan>${L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")}</button></section>`;
+  if (!a) return head + `<div class="empty"><b>${L("دوس الفحص", "Tap scan")}</b>${L("هجيب الأسهم النازلة قبل الفتح وأرتبها بخطر الخبر.", "I'll fetch the pre-market losers and rank them by how dangerous the news is.")}</div>`;
+  const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok);
+  return head + (ok.length ? ok.map((r, i) => fadeCard(r, a.rows.indexOf(r))).join("") : `<div class="empty"><b>${L("مفيش سهم مطابق دلوقتي", "Nothing matches right now")}</b></div>`)
+    + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا واستبعدوا", "Checked, excluded")}</small><em>${rest.length}</em></span><b></b></summary><div class="ptb">${rest.map((r, i) => fadeCard(r, a.rows.indexOf(r))).join("")}</div></details>` : "");
+}
 
 /* ---------- الأحداث ---------- */
 $("scan").addEventListener("click", () => (STRAT === "advanced" ? dayScan(state.tab === "dshort" ? "short" : dayPreTime() ? "pre" : "long") : scan()));

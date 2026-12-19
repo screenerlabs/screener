@@ -122,6 +122,8 @@
     }
     var mPre = p.match(/^\[BH:preScan\]/i);
     if (mPre) return fetch(WORKER + "/preScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+    var mFade = p.match(/^\[BH:fadeScan\]/i);
+    if (mFade) return fetch(WORKER + "/fadeScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mSh = p.match(/^\[BH:shortScan\]/i);
     if (mSh) return fetch(WORKER + "/shortScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mAdvT = p.match(/^\[BH:advStock\s+([A-Za-z0-9.\-]{1,12})\]/i);

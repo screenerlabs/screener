@@ -580,6 +580,56 @@ async function preScanRoute() {
   }
   return { ok: true, asOf: new Date().toISOString(), session, universe: cands.length, matches: rows.length, checked: charted.length, capped: PRE_DETAIL, stocks };
 }
+
+/* ---------- fade mode: pre-market losers for a short-cover bounce ---------- */
+const FADE_CHART = 20;      /* names charted per scan: the free plan allows ~50 subrequests a request */
+const FADE_DETAIL = 6;
+async function fadeScanRoute() {
+  const ids = ["day_losers", "most_actives", "small_cap_gainers"];
+  const pool = new Map();
+  for (const id of ids) {
+    try {
+      const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
+      for (const q of r.finance.result[0].quotes || []) {
+        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+        if (!pool.has(q.symbol)) pool.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "",
+          price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null, changePct: q.regularMarketChangePercent ?? null,
+          avgVol10d: q.averageDailyVolume10Day ?? null, floatShares: q.floatShares ?? null });
+      }
+    } catch (e) { /* one list failing is fine */ }
+  }
+  const cands = [...pool.values()].filter(x => x.prevClose != null && x.prevClose >= 5 && x.prevClose <= 24);
+  const charted = cands.slice(0, FADE_CHART);
+  const rows = [];
+  let session = "none";
+  for (const s0 of charted) {
+    try {
+      const bars = await dayChart(s0.ticker, "5m", "1d", true);
+      const ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+        return m < "09:30" || m > "16:00"; });
+      if (!ext.length) continue;
+      const isPre = new Date(ext[0][0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }) < "09:30";
+      if (session === "none") session = isPre ? "pre" : "post";
+      const last = ext[ext.length - 1], price = last[4], prev = s0.prevClose;
+      if (!(price > 0) || !(prev > 0)) continue;
+      const chg = (price / prev - 1) * 100;
+      if (chg > -10 || price < 5 || price > 20) continue;
+      rows.push(Object.assign({}, s0, { prePrice: price, preChgPct: chg, preTime: new Date(last[0] * 1000).toISOString(),
+        preHigh: Math.max(...ext.map(b => b[2])), preLow: Math.min(...ext.map(b => b[3])), preVol: ext.reduce((a, b) => a + (b[5] || 0), 0),
+        session: isPre ? "pre" : "post", bars5m: ext.slice(-80) }));
+    } catch (e) { /* skip one name */ }
+  }
+  rows.sort((a, b) => a.preChgPct - b.preChgPct);
+  const stocks = [];
+  for (const s1 of rows.slice(0, FADE_DETAIL)) {
+    try {
+      const [d1, nw, fl] = await Promise.all([dayDaily(s1.ticker), dayNews(s1.ticker), dayFilings(s1.ticker)]);
+      stocks.push(Object.assign({}, s1, { daily: d1.slice(-60), news: nw, filings: fl }));
+    } catch (e) { stocks.push(Object.assign({}, s1, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+  }
+  return { ok: true, asOf: new Date().toISOString(), session, universe: cands.length, matches: rows.length, checked: charted.length, capped: FADE_DETAIL, stocks };
+}
+
 export default {
   async fetch(req, env) {
     try { if (env && env.SEC_UA) SEC_UA = env.SEC_UA; } catch (e) {}
@@ -606,6 +656,7 @@ export default {
       else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w); ttl = 60; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
+      else if (path === "/fadeScan") { body = await fadeScanRoute(); ttl = 60; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
       else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
