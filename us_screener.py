@@ -48,10 +48,10 @@ CONFIG = {
     "STOP_FLOOR_PCT": 0.02,
     # IBKR Tiered cash: 0.0035/share with a 0.35 minimum per order, charged on entry and exit; 10 bps slippage each side
     "COMMISSION_PER_SHARE": 0.0035, "COMMISSION_MIN": 0.35, "SLIPPAGE_BPS": 10,
-    "COST_NOTE": ("today's 38 picks under these rules: 31 usable, 7 excluded because one share exceeds the $250 cap; "
-                  "median position $216 (range $102-247), median actual risk $8.10; cost drag median 0.52% (range 0.48-0.89%), "
-                  "dominated by the $0.35 order minimum on any position under $350. Against the +0.51% gross edge that is roughly "
-                  "breakeven, not profit. It stops being breakeven at about $4,000 of capital: median position ~$860, drag ~0.28%, net ~+0.23%"),
+    "COST_NOTE": ("today's 38 picks under these rules: all 38 usable with fractional shares, position $150-250 (median $222, 14 at the cap), "
+                  "risk a flat $10, cost drag median 0.52% (range 0.48-0.67%), dominated by the $0.35 order minimum on any position under $350. "
+                  "Gross edge on the A list is 0.71% per trade (the 0.51% figure already nets 0.2% of costs), so net is about +0.19% per trade: "
+                  "positive but thin. It stops being breakeven at about $4,000 of capital: median position ~$860, drag ~0.28%, net ~+0.43%"),
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
     "UNIVERSE_SIZE": 1500,  # حجم بركة المرشحين قبل الترتيب بحجم الدولار
@@ -536,21 +536,20 @@ def rank_pool(rows, cfg):
                          "rr": 2.0, "maxDays": base.get("maxDays") or 20,
                          "stopFloor": "2% of price" if cfg["STOP_FLOOR_PCT"] * P > 2 * A else "2 ATR",
                          "riskBudget": cfg["RISK_PER_NAME"]})
-            sh = int(cfg["RISK_PER_NAME"] // dist) if dist > 0 else 0
-            cap = int(cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"] // P) if P > 0 else 0
-            if cap < sh:
-                sh = cap
-            if sh < 1:
-                base["size"] = None
-                base["excluded"] = "one share costs more than the 25% position cap at this capital"
-            else:
-                pos = sh * P
+            # IBKR بيسمح بأسهم كسرية: الحجم على مخاطرة ثابتة، والمركز مسقوف عند 25% من رأس المال
+            stop_pct = dist / P if P else None
+            if stop_pct:
+                pos = min(cfg["RISK_PER_NAME"] / stop_pct, cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"])
+                sh = round(pos / P, 4)
+                pos = round(sh * P, 2)
                 comm = 2 * max(cfg["COMMISSION_MIN"], cfg["COMMISSION_PER_SHARE"] * sh)
                 slip = pos * (2 * cfg["SLIPPAGE_BPS"] / 10000.0)
                 cost = comm + slip
-                base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": round(pos, 2),
+                base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": pos,
                                 "est_round_trip_cost": round(cost, 2), "est_cost_pct": round(cost / pos * 100, 2) if pos else None}
                 base.pop("excluded", None)
+            else:
+                base["size"] = None
             r["plan"] = base
     fin = [r["score"] for r in rows]
     atrp = [(-r["atrPct"] if r["atrPct"] is not None else None) for r in rows]
@@ -1817,6 +1816,50 @@ def top5_log(site, rows):
     log2["updated"] = now.isoformat()
     write_json(path2, log2)
     log(f"  سجل الورق: كل A لجلسة {day} — {len(allA)} سهم")
+
+    # السجل التالت: A بس اللي هدفه على الأقل 10 أضعاف تكلفة الرحلة الكاملة
+    path3 = os.path.join(site, "data", "api", "paper_costfilter.json")
+    try:
+        with open(path3, encoding="utf-8") as f:
+            log3 = json.load(f)
+    except Exception:
+        log3 = {"days": []}
+    days3 = log3.get("days") or []
+    if any(d.get("date") == day for d in days3):
+        return
+    kept = []
+    for r in allA:
+        pl = r.get("plan") or {}
+        sz = pl.get("size") or {}
+        tg = num(pl.get("target"))
+        P = num(r.get("price"))
+        cp = num(sz.get("est_cost_pct"))
+        if tg and P and cp:
+            ratio = abs(tg - P) / P * 100 / cp
+            if ratio >= 10:
+                kept.append(dict(r, _ratio=round(ratio, 1)))
+    if not kept:
+        return
+    days3.append({"date": day, "basis": "every published A name whose target distance is at least 10x the round-trip cost",
+                  "why_10x": ("at 3x the filter keeps all 38 names and measures nothing: targets run 4-13% against a ~0.5% round-trip cost, "
+                              "a ratio of 8-25x. At 10x it keeps 36 of 38, so it only drops the names where cost eats the target"),
+                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
+                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
+                  "costs": {"gross": "no cost applied",
+                            "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
+                                    "charged": "entry and exit", "slippage_bps_each_side": 10,
+                                    "broker": "IBKR Tiered cash"}},
+                  "cost_caveat": cfg["COST_NOTE"],
+                  "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
+                             "newScore": r.get("newScore"), "newRank": r.get("newRank"),
+                             "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
+                             "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
+                             "size": (r.get("plan") or {}).get("size"), "target_to_cost": r["_ratio"],
+                             "newsChecked": bool(r.get("newsChecked"))} for r in kept]})
+    log3["days"] = days3[-260:]
+    log3["updated"] = now.isoformat()
+    write_json(path3, log3)
+    log(f"  سجل الورق: فلتر التكلفة 10× لجلسة {day} — {len(kept)} من {len(allA)}")
 
 
 def write_json(path, payload):
