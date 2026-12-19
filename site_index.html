@@ -861,13 +861,17 @@ async function scan() {
       t: String(s.ticker || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8), name: s.name || "",
       price: n(s.price), chg: n(s.changePct), vol: n(s.volume), avg: n(s.avgVolume), mcap: n(s.marketCap),
       rel: n(s.relVolume) ?? (n(s.volume) && n(s.avgVolume) ? n(s.volume) / n(s.avgVolume) : null), relBasis: s.relBasis || null, volAsOf: s.volAsOf || null,
-      headline: s.headline || "", newsUrl: safeUrl(s.newsUrl), d: null, b: null, st: "wait", m: c.mkt
+      headline: s.headline || "", newsUrl: safeUrl(s.newsUrl), ns: n(s.newScore), nk: n(s.newRank), d: null, b: null, st: "wait", m: c.mkt
     })).filter(s => s.t && (s.price == null || (s.price >= c.min && s.price <= c.max))
       && (s.rel == null || s.rel >= c.rel)
       && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
       && (s.mcap == null || s.mcap >= 1e6));
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
-    list.sort((a, b) => (b.rel ?? 0) - (a.rel ?? 0) || (b.vol ?? 0) - (a.vol ?? 0));
+    if (list.some(s2 => s2.ns != null)) {
+      list.sort((a, b) => (b.ns ?? -1) - (a.ns ?? -1) || (b.rel ?? 0) - (a.rel ?? 0));
+    } else {
+      list.sort((a, b) => (b.rel ?? 0) - (a.rel ?? 0) || (b.vol ?? 0) - (a.vol ?? 0));
+    }
     list = list.slice(0, c.cnt);
     const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.tab = "hawk"; state.focus = null;
     save(); render();
