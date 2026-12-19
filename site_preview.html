@@ -32,6 +32,11 @@ button,input,select{font:inherit}
 .pacts.two .go,.pacts.two .go2{width:100%;justify-content:center}
 .pacts.two .go2{background:#2a221f;color:#fff;border:1px solid #3a302c}
 .more{display:block;width:100%;margin-top:8px;background:transparent;border:1px dashed #3a302c;color:inherit;border-radius:12px;padding:10px;font:600 13px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
+.card .body{columns:1}
+@media(min-width:480px){.card .body{columns:2;column-gap:16px}}
+.card .body h3{break-after:avoid;margin-top:10px}
+.card .body > *{break-inside:avoid}
+.card .body .kv,.card .body ul,.card .body .newslist{break-inside:avoid}
 </style>
 </head>
 <body>
