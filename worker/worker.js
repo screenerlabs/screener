@@ -536,8 +536,10 @@ let CRUMB = null;
 async function crumb() {
   if (CRUMB) return CRUMB;
   const r = await fetch("https://fc.yahoo.com", { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
-  const raw = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : [r.headers.get("set-cookie") || ""];
+  const raw = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : [];
+  if (!raw.length) { const sc = r.headers.get("set-cookie"); if (sc) raw.push(sc); }
   const cookie = raw.map(c => String(c).split(";")[0]).filter(Boolean).join("; ");
+  if (!cookie) throw new Error("no Yahoo cookie (status " + r.status + ")");
   const c = await (await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: { "User-Agent": "Mozilla/5.0", Cookie: cookie } })).text();
   if (!c || c.length > 40 || /</.test(c)) throw new Error("no Yahoo crumb");
   CRUMB = { c, cookie }; return CRUMB;
@@ -552,6 +554,7 @@ async function yq(url, body) {
 }
 async function dayUniverse() {
   const out = [];
+  let lastErr = null;
   for (let page = 0; page < PRE_PAGES; page++) {
     try {
       const r = await yq("https://query1.finance.yahoo.com/v1/finance/screener?lang=en-US&region=US", { size: 250, offset: page * 250, sortField: "dayvolume", sortType: "DESC",
@@ -559,13 +562,14 @@ async function dayUniverse() {
       const q = (r.finance && r.finance.result && r.finance.result[0] && r.finance.result[0].quotes) || [];
       q.forEach(x => { if (x.symbol && !/[^A-Z.\-]/.test(x.symbol)) out.push(x.symbol); });
       if (q.length < 250) break;
-    } catch (e) { break; }
+    } catch (e) { lastErr = String(e.message || e).slice(0, 120); break; }
   }
+  if (!out.length && lastErr) throw new Error(lastErr);
   return [...new Set(out)];
 }
 async function preScanRoute() {
   let syms = [];
-  try { syms = await dayUniverse(); } catch (e) { return { ok: false, reason: "universe_unavailable", detail: String(e.message || e).slice(0, 80), stocks: [] }; }
+  try { syms = await dayUniverse(); } catch (e) { return { ok: false, reason: "universe_unavailable", detail: String(e.message || e).slice(0, 140), stocks: [] }; }
   const rows = [];
   let session = "none";
   for (let i = 0; i < syms.length; i += 150) {
