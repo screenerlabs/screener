@@ -929,7 +929,7 @@ function computeNewGrades(listIn) {
       const x = s.x;
       x.fin = (s.score != null ? s.score : (x.fin != null ? x.fin : null));
       x.univ = x.univ !== false;
-      x.atrPct = (x.atrPct != null && Math.abs(x.atrPct) > 1) ? x.atrPct / 100 : x.atrPct;
+      if (x.atrPct != null && !x._atrFrac) { x.atrPct = x.atrPct / 100; x._atrFrac = true; }
       x.spike = (n(s.chg) != null && n(s.chg) >= 15) || (n(x.ret5) != null && n(x.ret5) >= 25);
       x.newsNegative = !!x.negNews;
     });
