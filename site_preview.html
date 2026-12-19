@@ -3700,8 +3700,10 @@ Return ONLY JSON: {"asOf":"","session":"pre","stocks":[{"ticker":"","name":"","p
 function dayPreTime() { const p = BHDay.nyParts(Date.now()), wd = new Date(p.day + "T12:00:00Z").getUTCDay(); return wd === 0 || wd === 6 || p.min < 570 || p.min >= 960; }
 function dayPreRow(s) {
   const c = BHDay.preCheck(s), dly = Array.isArray(s.daily) ? s.daily : [];
+  const px = n(s.preHigh) || n(s.prePrice);
+  const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: dly, price: px });
   return Object.assign({ t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), prevClose: n(s.prevClose), session: s.session === "post" ? "post" : "pre", preTime: s.preTime || null,
-    trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s) }, c);
+    trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) } }, c);
 }
 function shortScanPrompt() {
   return `[BH:shortScan] Today is ${today()} (user is in Cairo). US stocks only (NYSE/NASDAQ common stocks). Use web search (finance.yahoo.com/gainers, stockanalysis.com/markets/premarket/gainers) to list stocks that OPENED today 10% or more above yesterday's close, with an opening price of $3 or more. Up to 12.
@@ -3862,7 +3864,7 @@ function daySetupHTML(r) {
   return `<p>${trend}</p>${orbTxt ? `<p class="small">${orbTxt}</p>` : ""}${vwTxt ? `<p class="small">${vwTxt}</p>` : ""}<p class="small"><b>${which}</b>${tr.known && !tr.ok && r.main ? ` <b class="down">${L("الاتجاه اليومي مش صاعد، والاختبار من غيره خسران.", "The daily trend isn't up; without it the test lost.")}</b>` : ""}</p>`;
 }
 function dayLongCard(r, i) {
-  const z = r.zone || {}, p = dayMainPlan(r), now = BHDay.plan({ side: "long", entry: r.price });
+  const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, now = BHDay.plan({ side: "long", entry: r.price });
   const zoneTxt = z.status === "ok" ? L(`الدعم المشترك ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.map(tfName).join(" + ")}) · تحت السعر بـ ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}%`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.join(" + ")}) · ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}% below the price`)
     : z.status === "stopTooWide" ? L(`فيه دعم مشترك ${f2(z.best.bot)}–${f2(z.best.top)}، بس الستوب تحته ${z.riskPct}% (أكتر من 5%). مش مناسب.`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)}, but the stop under it is ${z.riskPct}% (over 5%). Doesn't fit.`)
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
@@ -3873,27 +3875,29 @@ function dayLongCard(r, i) {
     ${dayChartHTML(r)}
     <p class="small">${zoneTxt}</p>
     ${r.pats && r.pats.length ? `<p class="small">${L("أشكال على الشارت (مساعدة في القراءة، مش إشارة متجربة):", "Chart shapes (reading aids, not tested signals):")} ${dayPatHTML(r.pats)}</p>` : ""}
-    ${p ? `<p class="small" style="margin:10px 0 0"><b>${r.main === "orb" ? L("أمر شراء عند كسر قمة أول 5 دقايق، الستوب تحت قاعها، والهدف 4 أضعاف المخاطرة:", "Buy-stop over the first 5-minute high, stop under its low, target 4x the risk:") : L("أمر شراء محدد عند الـ VWAP، الستوب تحته 3%، والهدف 4 أضعاف المخاطرة:", "Buy limit at VWAP, stop 3% under, target 4x the risk:")}</b></p>${dayKeys(p, "long")}`
+    ${_tp.src === "tight" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`الهدف عند أول مقاومة $${f2(_tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(_tp.res)} is too close — the risk is bigger than the reward.`)}</b> ${L("مفيش خطة معروضة للسهم ده دلوقتي.", "No plan is shown for this stock right now.")}</p>` : ""}
+    ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${r.main === "orb" ? L("أمر شراء عند كسر قمة أول 5 دقايق، والستوب تحت قاعها، والهدف أول مقاومة فوق الدخول (أو 4 أضعاف لو مفيش مقاومة):", "Buy-stop over the first 5-minute high, stop under its low, target 4x the risk:") : L("أمر شراء محدد عند الـ VWAP، الستوب تحته 3%، والهدف 4 أضعاف المخاطرة:", "Buy limit at VWAP, stop 3% under, target 4x the risk:")}</b></p>${dayKeys(p, "long")}`
       : now ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("لو دخلت دلوقتي على السعر الحالي (مطاردة، الاختبار خسران −6$ لـ −11$ في الصفقة):", "If you buy now at the current price (chasing; tested at −$6 to −$11 a trade):")}</b></p>${dayKeys(now, "long")}` : ""}
     <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="long:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
       <span class="small" data-dayout="long:${i}"></span>
       <button type="button" data-daylog="long:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="long:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
       <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
-function dayPreProvPlan(r) {
+function dayPreProvParts(r) {
   /* خطة مبدئية لحد ما أول شمعة 5 دقايق تظهر: الدخول عند أعلى سعر قبل الفتح،
-     والستوب تحت أقل سعر قبل الفتح (نفس فكرة قاعدة أول شمعة)، والهدف 4 أضعاف المخاطرة. */
+     والستوب تحت أقل سعر قبل الفتح (نفس فكرة قاعدة أول شمعة)،
+     والهدف أول مقاومة فوق الدخول من فريمات نفس السهم، ولو مفيش مقاومة 4 أضعاف المخاطرة. */
   const entry = n(r.preHigh);
-  if (!(entry > 0)) return null;
+  if (!(entry > 0)) return { plan: null, src: "none", res: null };
   const dly = Array.isArray(r.daily) ? r.daily : [], atr = BHDay.atr14(dly);
   let stop = n(r.preLow);
   if (!(stop > 0) || stop >= entry) stop = (atr > 0 && atr < entry * 0.5) ? entry - 2 * atr : entry * (1 - RULES.long.stopPct);
-  const target = entry + 4 * (entry - stop);
-  if (!(stop < entry && target > entry)) return null;
-  return BHDay.plan({ side: "long", entry, stop, target });
+  return dayPlanTarget(r, entry, stop);
 }
+function dayPreProvPlan(r) { return dayPreProvParts(r).plan; }
 function dayPreProvHTML(r) {
-  const p = dayPreProvPlan(r);
+  const t = dayPreProvParts(r), p = t.plan;
+  if (t.src === "tight") return `<p class="small"><b class="down">${L(`الهدف عند أول مقاومة $${f2(t.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(t.res)} is too close — the risk is bigger than the reward.`)}</b> ${L("مفيش خطة مبدئية معروضة للسهم ده.", "No provisional plan is shown for this stock.")}</p>`;
   if (!p) return `<p class="small"><b>${L("الخطة المبدئية: مش متاحة", "Provisional plan: not available")}</b> ${L("محتاج أعلى سعر قبل الفتح عشان أحسبها.", "It needs a pre-market high to size it.")}</p>`;
   const cur = CUR("US");
   return `<div class="prov"><div class="pvtag">${L("مبدئي — يتأكد بعد أول شمعة 5 دقايق", "Provisional — confirmed after the first 5-minute candle")}</div>
@@ -3905,6 +3909,7 @@ function dayPreProvHTML(r) {
       <div><small>${L("المكسب لو وصل الهدف", "Profit at target")}</small><span class="num up">${cur}${f2(p.profit)}</span></div>
       <div><small>${L("عمولة الدخول والخروج", "Commission in and out")}</small><span class="num">${cur}${f2(p.feeIn + p.feeStop)}</span></div>
       <div><small>${L("مخاطرة : مكسب", "Risk : reward")}</small><span class="num">1 : ${p.rr != null ? f2(p.rr) : "—"}</span></div></div>
+    <div class="pvtag" style="color:var(--ink);font-weight:600">${dayTargetLabel(t)}</div>
     <p class="small">${L("دي خطة مبدئية على أعلى سعر قبل الفتح، مش صفقة ومش بتتسجل في الدفتر. أول ما الجلسة تفتح وتظهر أول شمعة 5 دقايق، الكارت بياخد الخطة الحقيقية (كسر قمتها أو رجوع للـ VWAP) والرقم ده بيتشال.",
       "This is a provisional plan on the pre-market high, not a trade, and it is not journalled. Once the session opens and the first 5-minute candle exists, the card switches to the real plan (its high break or a VWAP pullback) and this block goes away.")}</p></div>`;
 }
@@ -3973,15 +3978,44 @@ function dayShortHTML() {
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش (أو بعد أول اتنين)", "Checked, no match (or after the first two)")}</small><em>${rest.length} ${L("سهم", "stocks")}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> <span class="num">+${f2(r.gap)}%</span>: ${r.ok ? L("مطابق بس بعد أكبر فجوتين", "Matches, after the two biggest gaps") : r.why.map(dayWhy).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : "")
     + `<p class="small" style="margin-top:12px">${L("الاختبار 2019–2026 (شموع يومي، أسوأ حالة، بعد العمولات، خسارة 25$ بالكتير): +2.9$ في الصفقة 2019–2022 و+0.4$ بس في 2023–2026 (قريب من التعادل)، و6 من 8 سنين كسبانة. أكبر نزول −1,320$. الاختبار ما يقدرش يشوف إذا السهم كان متاح للاقتراض. جرّبه على الورق الأول. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "Test 2019–2026 (daily bars, worst case, after commissions, $25 max loss): +$2.9 a trade 2019–22 and only +$0.4 in 2023–26 (about break-even), 6 of 8 years positive. Max drawdown −$1,320. The test can't see whether shares could be borrowed. Paper-trade it first. A screening tool only, not a buy or sell recommendation.")}</p>`;
 }
+function dayResTop(r, entry) {
+  /* أعلى أول مقاومة فوق سعر الدخول من مستطيلات الفريمات المحسوبة للشارت */
+  const near = (r && r.zone && r.zone.near) || [], e = n(entry);
+  if (!(e > 0)) return null;
+  const tops = near.filter(z => z.kind === "res" && n(z.hi) > e * 1.001).map(z => n(z.hi));
+  return tops.length ? Math.min.apply(null, tops) : null;
+}
+function dayPlanTarget(r, entry, stop) {
+  /* الهدف = أول مقاومة فوق الدخول. مفيش مقاومة → 4 أضعاف المخاطرة.
+     مقاومة قريبة أوي (صافي العائد أقل من المخاطرة) → مفيش خطة، والكارت بيقول السبب. */
+  if (!(entry > 0) || !(stop > 0) || stop >= entry) return { plan: null, src: "none", res: null };
+  const res = dayResTop(r, entry);
+  if (res == null) return { plan: BHDay.plan({ side: "long", entry, stop, target: entry + 4 * (entry - stop) }), src: "4x", res: null };
+  const p = BHDay.plan({ side: "long", entry, stop, target: res });
+  if (!p || p.rr == null || p.rr < 1) return { plan: null, src: "tight", res };
+  return { plan: p, src: "res", res };
+}
+function dayTargetLabel(t) {
+  if (!t) return "";
+  if (t.src === "res") return L(`الهدف: أول مقاومة $${f2(t.res)}`, `Target: first resistance $${f2(t.res)}`);
+  if (t.src === "4x") return L("الهدف: 4 أضعاف المخاطرة (مفيش مقاومة فوق)", "Target: 4x the risk (no resistance above)");
+  return "";
+}
+function dayLongPlanParts(r, entryOverride) {
+  const base = dayMainPlan(r) || r.zone?.plan;
+  let entry = entryOverride != null && n(entryOverride) > 0 ? n(entryOverride) : (base ? base.entry : n(r.price));
+  let stop = base && n(base.stop) > 0 && n(base.stop) < entry ? n(base.stop) : null;
+  if (stop == null || (entry - stop) / entry > 0.15) stop = entry * (1 - RULES.long.stopPct);
+  return dayPlanTarget(r, entry, stop);
+}
 function dayPlanFor(kind, i, entryOverride) {
   const r = state["day" + kind]?.rows?.[i]; if (!r) return null;
   if (kind === "short") return BHDay.plan({ side: "short", entry: entryOverride ?? r.open, atr: r.atr, borrow: n(state.dayBorrow?.[r.t]) || 0 });
-  const z = dayMainPlan(r) || r.zone?.plan;
-  if (entryOverride != null && entryOverride > 0) {
-    const st = z && z.stop < entryOverride && (entryOverride - z.stop) / entryOverride <= 0.15 ? z.stop : null;   // keep the plan's stop (first 5-min low / under VWAP); shares shrink so the loss stays $25
-    return st != null ? BHDay.plan({ side: "long", entry: entryOverride, stop: st, target: entryOverride + 4 * (entryOverride - st) }) : BHDay.plan({ side: "long", entry: entryOverride });
-  }
-  return z || BHDay.plan({ side: "long", entry: entryOverride ?? r.price });
+  const t = dayLongPlanParts(r, entryOverride);
+  if (t.plan) return t.plan;
+  /* مقاومة قريبة أوي: بنسيب الخطة فاضية والكارت بيشرح ليه */
+  if (t.src === "tight") return null;
+  return BHDay.plan({ side: "long", entry: entryOverride != null && entryOverride > 0 ? entryOverride : (dayMainPlan(r) || r.zone?.plan || {}).entry || r.price });
 }
 async function dayClick(e) {
   if (e.target.closest("[data-dayprescan]")) { dayScan("pre"); return true; }
