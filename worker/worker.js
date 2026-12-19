@@ -632,6 +632,24 @@ async function fadeScanDate(date, syms, mind) {
     stocks: stocks, near: near.slice(0, 5) };
 }
 
+/* فحص شرط التغطية على حجم الجلسة الحقيقية بعد الفتح (قبل الفتح الحجم مش منشور) */
+async function fadeCheckRoute(t) {
+  const bars = await dayChart(t, "5m", "1d", true);
+  const sess = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }); return m >= "09:30" && m <= "16:00"; });
+  const daily = await dayDaily(t);
+  const last10 = daily.slice(-10), avgVol10d = last10.length ? last10.reduce((a, r) => a + (r[5] || 0), 0) / last10.length : null;
+  const last = sess.slice(-3), avgBar = avgVol10d ? avgVol10d / 78 : null;
+  const v3 = last.reduce((a, b) => a + (b[5] || 0), 0);
+  const rvol = avgBar ? v3 / (avgBar * 3) : null;
+  const low = last.length ? Math.min(...last.map(b => b[3])) : null;
+  const lastC = last.length ? last[last.length - 1][4] : null;
+  const turn = low > 0 && lastC != null ? (lastC / low - 1) * 100 : null;
+  const rising = last.length === 3 && last.every((b, i) => i === 0 || (b[5] || 0) >= (last[i - 1][5] || 0));
+  return { ok: true, ticker: t, at: new Date().toISOString(), sessionBars: sess.length, price: lastC,
+    rvol: rvol != null ? Math.round(rvol * 1000) / 1000 : null, turn: turn != null ? Math.round(turn * 100) / 100 : null, rising: rising,
+    fired: !!(rvol != null && rvol >= 1.5 && turn != null && turn >= 0.4 && rising) };
+}
+
 async function fadeScanRoute(url) {
   const _d = String((url && url.searchParams.get("date")) || "").trim();
   const _s = String((url && url.searchParams.get("symbols")) || "").toUpperCase().split(",").map(x => x.trim()).filter(Boolean);
@@ -655,7 +673,9 @@ async function fadeScanRoute(url) {
   let session = "none";
   for (const s0 of charted) {
     try {
-      const bars = await dayChart(s0.ticker, "5m", "1d", true);
+      const [bars, bars5d] = await Promise.all([dayChart(s0.ticker, "5m", "1d", true), dayChart(s0.ticker, "5m", "5d", true)]);
+      const today0 = dayNy(Date.now() / 1000);
+      const barsPrev = bars5d.filter(b => dayNy(b[0]) < today0).slice(-200);
       let ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
         return m < "09:30" || m > "16:00"; });
       /* مفيش تداول خارج الجلسة (زي الويكند): بنستخدم إقفال آخر جلسة ونقول ده على الكارت */
@@ -674,7 +694,7 @@ async function fadeScanRoute(url) {
       if (chg > -10) { near.push({ ticker: s0.ticker, name: s0.name, prevClose: prev, prePrice: price, preChgPct: chg, session: isPre ? "pre" : atClose ? "close" : "post" }); continue; }
       rows.push(Object.assign({}, s0, { prePrice: price, preChgPct: chg, preTime: new Date(last[0] * 1000).toISOString(),
         preHigh: Math.max(...ext.map(b => b[2])), preLow: Math.min(...ext.map(b => b[3])), preVol: ext.reduce((a, b) => a + (b[5] || 0), 0),
-        session: isPre ? "pre" : atClose ? "close" : "post", bars5m: ext.slice(-80) }));
+        session: isPre ? "pre" : atClose ? "close" : "post", bars5m: ext.slice(-80), barsPrev: barsPrev }));
     } catch (e) { /* skip one name */ }
   }
   rows.sort((a, b) => a.preChgPct - b.preChgPct);
@@ -716,6 +736,7 @@ export default {
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
       else if (path === "/fadeScan") { body = await fadeScanRoute(url); ttl = 60; }
+      else if (path === "/fadeCheck") { body = await fadeCheckRoute(sym); ttl = 0; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
       else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }

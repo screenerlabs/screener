@@ -4077,7 +4077,9 @@ async function fadeRows(list) {
   for (const s of list) {
     const sev = fadeSeverity(s), cov = fadeCover(s);
     const px = n(s.preHigh) || n(s.prePrice);
-    const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: Array.isArray(s.daily) ? s.daily : [], price: px });
+    /* الدعم والمقاومة من شموع الجلسات اللي فاتت واليومي، مش من شموع قبل الفتح (قليلة ومفيش عليها حجم) */
+    const zBars = Array.isArray(s.barsPrev) && s.barsPrev.length ? s.barsPrev : (Array.isArray(s.bars5m) ? s.bars5m : []);
+    const z = BHDay.mtfZones({ bars5m: zBars, daily: Array.isArray(s.daily) ? s.daily : [], price: px });
     let fin = null;
     try {
       const fr = await fetch("data/api/fund/" + encodeURIComponent(dayTk(s.ticker)) + ".json?v=" + Date.now());
@@ -4115,6 +4117,30 @@ async function fadeRows(list) {
 }
 window.__fadeRows = fadeRows;
 
+/* شرط التغطية بيتقاس على حجم الجلسة بعد الفتح: قبل الفتح مفيش حجم منشور، فالبطاقة بتفضل «بانتظار السيولة» ومش صفقة. */
+async function fadeCheck() {
+  const a = state.dayfade;
+  if (!a || !Array.isArray(a.rows) || !a.rows.length) return;
+  const base = (typeof window !== "undefined" && window.BH_WORKER) || "";
+  if (!base) return;
+  setStatus('<span class="spin"></span> ' + L("بفحص السيولة على حجم الجلسة…", "Checking the cover trigger on session volume…"));
+  for (const r of a.rows) {
+    try {
+      const j = await fetch(base + "/fadeCheck?t=" + encodeURIComponent(r.t), { cache: "no-store" }).then(x => x.json());
+      if (j && j.ok) {
+        r.cov = { ok: !!j.fired, rvol: j.rvol, turn: j.turn, rising: !!j.rising, sessionBars: j.sessionBars, at: j.at };
+        r.ok = !!(r.fin && r.fin.score != null && r.fin.score >= FADE.minFin && r.cov.ok);
+        r.why = !r.fin || r.fin.score == null ? L("مفيش قوة مالية محسوبة", "No financial score")
+          : r.fin.score < FADE.minFin ? L(`القوة المالية ${r.fin.score} أقل من ${FADE.minFin}`, `Financial strength ${r.fin.score} below ${FADE.minFin}`)
+          : L("بانتظار السيولة", "Waiting for liquidity");
+      }
+    } catch (e) {}
+  }
+  a.checkedAt = Date.now();
+  save(); render();
+  setStatus(dayStatusLine("fade"));
+}
+
 async function fadeScan() {
   if (busy || !sample) return;
   busy = true; lock(); setStatus('<span class="spin"></span> ' + L("بدوّر على أسهم نازلة 10%+ قبل الفتح…", "Looking for stocks down 10%+ pre-market…"));
@@ -4140,8 +4166,8 @@ function fadeCard(r, i) {
       <span class="chip ${cov.ok ? "good" : "warn"}">${L(`تغطية ${cov.rvol != null ? cov.rvol.toFixed(1) + "×" : "—"} · ارتداد ${cov.turn != null ? cov.turn.toFixed(2) + "%" : "—"}`, `Cover ${cov.rvol != null ? cov.rvol.toFixed(1) + "x" : "—"} · turn ${cov.turn != null ? cov.turn.toFixed(2) + "%" : "—"}`)}</span></p>
     ${sev.title ? `<p class="small">${esc(sev.title)}${sev.src ? ` · ${esc(sev.src)}` : ""}${sev.at ? ` · ${esc(String(sev.at).slice(0, 16).replace("T", " "))}` : ""}</p>` : ""}
     <p class="small">${L(`شرط التغطية: آخر ${FADE.bars} شموع 5 دقايق بحجم ${FADE.rvol}× متوسط 20 يوم، والسعر طالع ${FADE.turnPct}% من قاعها على الأقل، والحجم بيزيد.`, `Cover trigger: the last ${FADE.bars} five-minute bars at ${FADE.rvol}x the 20-day average, price up at least ${FADE.turnPct}% off their low, volume rising.`)}</p>
-    ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(r.tp)}</b> · ${L("الدخول عند الدعم المشترك، والستوب تحته:", "Entry at the shared support, stop under it:")}</p>${dayKeys(p, "long")}`
-      : `<p class="small"><b class="down">${r.tp && r.tp.src === "tight" ? L(`الهدف عند أول مقاومة $${f2(r.tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(r.tp.res)} is too close — the risk is bigger than the reward.`) : L("مفيش خطة: محتاج دعم مشترك تحت السعر ومقاومة فوقه.", "No plan: needs shared support under the price and a resistance above it.")}</b></p>`}
+    ${r.ok ? (p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(r.tp)}</b> · ${L("الدخول عند الدعم المشترك، والستوب تحته:", "Entry at the shared support, stop under it:")}</p>${dayKeys(p, "long")}`
+      : `<p class="small"><b class="down">${r.tp && r.tp.src === "tight" ? L(`الهدف عند أول مقاومة $${f2(r.tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(r.tp.res)} is too close — the risk is bigger than the reward.`) : L("مفيش خطة: محتاج دعم مشترك تحت السعر ومقاومة فوقه.", "No plan: needs shared support under the price and a resistance above it.")}</b></p>`) : `<p class="small"><b class="warn">${L("بانتظار السيولة — الشرط بيتقاس بعد الفتح على حجم الجلسة، ومش صفقة قبل ما يتحقق.","Waiting for liquidity — the trigger is checked after the open on session volume, and it is not a trade until it fires.")}</b></p>`}
     ${!r.ok && r.why ? `<p class="small down"><b>${esc(r.why)}</b></p>` : ""}
     <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="fade:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
       <span class="small" data-dayout="fade:${i}"></span>
@@ -4160,6 +4186,7 @@ function fadeHTML() {
       <li>${L("500$ للصفقة، وأقصى خسارة 25$، وعمولات IBKR Tiered زي باقي الصفحة. الفكرة ارتداد تغطية، والعينة مش مثبتة.", "$500 a trade, max $25 risk, IBKR Tiered costs as everywhere else. The thesis is a short-cover bounce, and the sample is not proven.")}</li>
     </ul>
     ${dayBarHTML()}
+    <button type="button" class="btn" data-fadecheck>${L("افحص السيولة دلوقتي", "Check liquidity now")}</button>
     <button type="button" class="btn main" data-fadescan>${L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")}</button></section>`;
   if (!a) return head + `<div class="empty"><b>${L("دوس الفحص", "Tap scan")}</b>${L("هجيب الأسهم النازلة قبل الفتح وأرتبها بخطر الخبر.", "I'll fetch the pre-market losers and rank them by how dangerous the news is.")}</div>`;
   const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok);
@@ -4182,6 +4209,7 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); i
 $("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
 $("list").addEventListener("click", async e => {
+  if (e.target.closest("[data-fadecheck]")) { fadeCheck(); return; }
   if (e.target.closest("[data-fadescan]")) { fadeScan(); return; }
   const xb = e.target.closest("[data-exit]"); if (xb) { state.tab = "trades"; state.trMode = "paper"; render(); return; }
   if (STRAT === "advanced" && await dayClick(e)) return;
