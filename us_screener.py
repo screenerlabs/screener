@@ -473,12 +473,13 @@ def rank_pool(rows, cfg):
                     "cr": m.get("cr"), "fcf": m.get("fcf"), "ocf": m.get("ocf"),
                     "F": None, "Z": None},
             "week52High": st.get("high52"),
-            "dilution": bool((r.get("m") or {}).get("dilution")),
-            "newsNegative": False,
+            "dilution": bool(r.get("dilution")) or bool((r.get("m") or {}).get("dilution")),
+            "newsNegative": bool(r.get("newsNegative")),
         })
-    bridge = rules_bridge(payload, _spy20(), int(cfg["DEEP_N"]))
-    if bridge and bridge.get("stocks"):
-        bymap = {z["t"]: z for z in bridge["stocks"]}
+    def _apply_bridge(br):
+        if not (br and br.get("stocks")):
+            return
+        bymap = {z["t"]: z for z in br["stocks"]}
         for r in rows:
             z = bymap.get(r["t"])
             if not z:
@@ -493,7 +494,22 @@ def rank_pool(rows, cfg):
                 r["atr"] = z.get("atr")
             if z.get("hi52") is not None:
                 r["hi52"] = z.get("hi52")
+    bridge = rules_bridge(payload, _spy20(), int(cfg["DEEP_N"]))
+    _apply_bridge(bridge)
+    if bridge and bridge.get("stocks"):
         log(f"  bh-rules: اترتب {sum(1 for r in rows if r.get('newScore') is not None)} سهم · أفضل 12: {', '.join(bridge.get('top') or [])}")
+    # فحص الطرح (زيادة الأسهم) والخبر السلبي لكل سهم اتقيّم A أو B، وبعدها إعادة التقييم بنفس الملف
+    _chk = check_picks(rows, cfg)
+    if _chk:
+        _by = {p["t"]: p for p in payload}
+        for r in rows:
+            p = _by.get(r["t"])
+            if p is None:
+                continue
+            p["dilution"] = bool(r.get("dilution")) or bool((r.get("m") or {}).get("dilution"))
+            p["newsNegative"] = bool(r.get("newsNegative"))
+        _apply_bridge(rules_bridge(payload, _spy20(), int(cfg["DEEP_N"])))
+        log(f"  فحص الطرح/الخبر لـ {_chk} سهم من قايمة A/B — التقييم اتحسب تاني بنفس الملف")
     for r in rows:
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
@@ -679,6 +695,40 @@ def dilution_risk(news):
                         "private placement", "registered direct", "going concern", "reverse split")
             if w in text]
     return (len(hits) > 0), hits
+
+
+def check_picks(rows, cfg):
+    """فحص الطرح (زيادة الأسهم) والخبر السلبي لكل سهم في قايمة A/B — مش للـ 12 العميقة بس.
+    اللي مفيش له أخبار خالص بياخد newsChecked=False، ومش بنقول عليه نضيف."""
+    cand = [r for r in rows if r.get("grade") in ("A", "B")]
+    if not cand:
+        return 0
+    def one(r):
+        try:
+            news = parse_news(yf.Ticker(r["t"]), cfg["NEWS_DAYS"])
+        except Exception:
+            return r["t"], None
+        if not news:
+            return r["t"], None
+        dil, hits = dilution_risk(news)
+        neg = any(classify_news_item(n)[0] == "negative" for n in news)
+        return r["t"], {"dil": dil, "hits": hits, "neg": neg, "n": len(news)}
+    got = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for t, v in ex.map(one, cand):
+            got[t] = v
+    k = 0
+    for r in cand:
+        v = got.get(r["t"])
+        r["newsChecked"] = v is not None
+        if v is None:
+            continue
+        r["dilution"] = bool(v["dil"])
+        r["dilutionHits"] = v["hits"]
+        r["newsNegative"] = bool(v["neg"])
+        r["newsCount"] = v["n"]
+        k += 1
+    return k
 
 
 def find_more_news(sym, name, cfg):
@@ -1284,14 +1334,23 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "stop": (r.get("plan") or {}).get("stop"), "target": (r.get("plan") or {}).get("target"),
             "rr": (r.get("plan") or {}).get("rr"), "horizon": (r.get("plan") or {}).get("maxDays"),
             "size": (r.get("plan") or {}).get("size"), "rel": r.get("rel"), "dollar20": r.get("dollar"),
+            "noData": r.get("rulesFin") is None, "newsChecked": bool(r.get("newsChecked")),
+            "dilution": bool(r.get("dilution")), "newsNegative": bool(r.get("newsNegative")),
         } for r in rows if r.get("grade") in ("A", "B")],
+        "top5": [{
+            "t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
+            "newScore": r.get("newScore"), "newRank": r.get("newRank"),
+            "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
+            "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
+        } for r in sorted([x for x in rows if x.get("grade") in ("A", "B")],
+                          key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))[:5]],
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
             "headline": "", "newsUrl": None,
             "newScore": r.get("newScore"), "newRank": r.get("newRank"), "score": r.get("score"),
             "grade": r.get("grade"), "fin": (r.get("rulesFin") if r.get("rulesFin") is not None else r.get("score")),
-            "gradeWhy": r.get("gradeWhy") or [],
+            "gradeWhy": r.get("gradeWhy") or [], "noData": r.get("rulesFin") is None,
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
@@ -1651,6 +1710,37 @@ def publish_json(path, payload, rows=None, min_rows=1):
     return True
 
 
+def top5_log(site, rows):
+    """سجل ورقي لأعلى 5 أسهم كل جلسة بالسيرفر — يتكتب مرة واحدة لكل جلسة، بعد الإغلاق بس."""
+    now = dt.datetime.now(ET)
+    state, _ = session_state(now)
+    if state != "closed":
+        return
+    day = last_session_date(now).isoformat()
+    path = os.path.join(site, "data", "api", "paper_top5.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            logd = json.load(f)
+    except Exception:
+        logd = {"days": []}
+    days = logd.get("days") or []
+    if any(d.get("date") == day for d in days):
+        return
+    top = sorted([r for r in rows if r.get("grade") in ("A", "B")],
+                 key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))[:5]
+    if not top:
+        return
+    days.append({"date": day, "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
+                 "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
+                            "newScore": r.get("newScore"), "newRank": r.get("newRank"),
+                            "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
+                            "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr")} for r in top]})
+    logd["days"] = days[-260:]
+    logd["updated"] = now.isoformat()
+    write_json(path, logd)
+    log(f"  سجل الورق: أعلى 5 لجلسة {day} — {', '.join(p['t'] for p in days[-1]['picks'])}")
+
+
 def write_json(path, payload):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -1907,6 +1997,7 @@ def main():
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows)
+        top5_log(args.site, rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),

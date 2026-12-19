@@ -701,7 +701,7 @@ function analyze(s) {
     const red = [x.dilution && "dil", x.distress && "distress", x.earnSoon && "earn", x.halted && "halt", x.conflict && "conflict", x.broken && "broken"].filter(Boolean);
     const pos = F.filter(f => f[1] === true).length, neg = F.filter(f => f[1] === false).length;
     x.factors = F; x.red = red;
-    x.grade = s.st !== "done" ? null : pos >= 4 && neg === 0 && !red.length ? "A" : pos >= 3 && neg <= 1 && red.length <= 1 ? "B" : "C";
+    x.grade = (s.pick && s.serverGrade) ? s.serverGrade : s.st !== "done" ? null : pos >= 4 && neg === 0 && !red.length ? "A" : pos >= 3 && neg <= 1 && red.length <= 1 ? "B" : "C";
   }
 
   /* حجم الصفقة */
@@ -910,7 +910,7 @@ async function scan() {
       /* السيرفر قال بالحرف أي 12 سهم عنده ملفاتهم كاملة — الصفحة بتحللهم هم، مش بتعيد الاختيار */
       const _all = (r.stocks || []).map(s2 => ({ t: String(s2.ticker || "").toUpperCase(), name: s2.name || "", price: n(s2.price), chg: n(s2.changePct),
         vol: n(s2.volume), avg: n(s2.avgVolume), rel: n(s2.relVolume), ns: n(s2.newScore), nk: n(s2.newRank),
-        mcap: n(s2.marketCap), headline: s2.headline || "", newsUrl: safeUrl(s2.newsUrl), d: null, b: null, st: "wait", m: c.mkt }));
+        mcap: n(s2.marketCap), noData: !!s2.noData, headline: s2.headline || "", newsUrl: safeUrl(s2.newsUrl), d: null, b: null, st: "wait", m: c.mkt }));
       const _byAll = {}; _all.forEach(s2 => { _byAll[s2.t] = s2; });
       list = _det.map(t2 => _byAll[t2]).filter(Boolean);
     }
@@ -921,7 +921,7 @@ async function scan() {
     }
     list = list.filter(s2 => !(n(s2.chg) != null && n(s2.chg) >= 15));
     list = list.slice(0, c.cnt);
-    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.session = (r && r.session) || ""; state.picks = (r && r.picks) || []; state.saved = false; if (state.picks.length) { state.stocks = keep.concat(state.picks.map(function (pk) { return { t: pk.t, name: pk.name || "", price: n(pk.price), chg: n(pk.chg), vol: null, avg: null, rel: n(pk.rel), mcap: null, headline: "", newsUrl: null, d: null, b: null, st: "done", m: c.mkt, pick: true, score: pk.fin != null ? pk.fin : null, x: { grade: pk.grade, gradeNew: pk.grade, newScore: pk.newScore, newRank: pk.newRank, atr: n(pk.atr), stop: n(pk.stop), target3: n(pk.target), rr: n(pk.rr), horizon: n(pk.horizon), near: true, dist: 0, sup: null, pBounce: null, planSize: pk.size || null } }; })); } state.tab = "hawk"; state.focus = null;
+    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.session = (r && r.session) || ""; state.picks = (r && r.picks) || []; state.saved = false; if (state.picks.length) { state.stocks = keep.concat(state.picks.map(function (pk) { return { t: pk.t, name: pk.name || "", price: n(pk.price), chg: n(pk.chg), vol: null, avg: null, rel: n(pk.rel), mcap: null, headline: "", newsUrl: null, d: null, b: null, st: "done", m: c.mkt, pick: true, serverGrade: pk.grade || null, serverNoData: !!pk.noData, score: pk.fin != null ? pk.fin : null, x: { grade: pk.grade, gradeNew: pk.grade, newScore: pk.newScore, newRank: pk.newRank, atr: n(pk.atr), stop: n(pk.stop), target3: n(pk.target), rr: n(pk.rr), horizon: n(pk.horizon), near: true, dist: 0, sup: null, pBounce: null, planSize: pk.size || null } }; })); } state.tab = "hawk"; state.focus = null;
     save(); render();
     if (!list.length) { setStatus(L("<b>لم أجد أسهماً تطابق الشروط الآن.</b> جرّب توسيع نطاق السعر أو تقليل الحجم النسبي أو حد التداول بالدولار.", "<b>No stocks match right now.</b> Try a wider price range, a lower relative volume or a lower dollar-volume floor.")); return; }
     await runDetails(list);
@@ -957,7 +957,7 @@ function gradeBuy(o) {
 
 function computeNewGrades(listIn) {
   const mk = cfg().mkt;
-  const L = (listIn && listIn.length ? listIn : state.stocks).filter(s => mOf(s) === mk && s.st === "done" && s.x);
+  const L = (listIn && listIn.length ? listIn : state.stocks).filter(s => mOf(s) === mk && s.st === "done" && s.x && !((state.picks || []).length && s.pick));
   if (!L.length) return;
   if (window.BHRules) {
     L.forEach(s => {
@@ -969,7 +969,7 @@ function computeNewGrades(listIn) {
       x.newsNegative = !!x.negNews;
     });
     window.BHRules.rankList(L);
-    L.forEach(s => { s.x.grade = window.BHRules.gradeBuy(s); s.x.gradeNew = s.x.grade; });
+    L.forEach(s => { s.x.grade = window.BHRules.gradeBuy(s); s.x.gradeNew = s.x.grade; }); (state.stocks || []).forEach(s => { if (s.pick && s.serverGrade && s.x) { s.x.grade = s.serverGrade; s.x.gradeNew = s.serverGrade; } });
     return;
   }
   const fin = L.map(s => s.score);
@@ -1247,7 +1247,7 @@ const yn = v => v == null ? "—" : v ? L("نعم", "Yes") : L("لا", "No");
 
 function cardHTML(s) {
   const d = s.d || {}, t = s.b || {}, x = s.x || {}, up = (s.chg ?? 0) >= 0;
-  let chips = "";
+  let chips = s.noData ? `<span class="chip" title="${esc(L("مفيش بيانات مالية للسهم ده — مبيتقيّمش A أو B على بيانات ناقصة", "No financial data for this stock — it is never graded A or B on missing data"))}">${L("NO_DATA · بيانات مالية ناقصة", "NO_DATA · no financials")}</span>` : "";
   if (s.st === "load") chips += `<span class="chip load"><span class="spin"></span>${L("جاري التحليل", "Analyzing")}</span>`;
   else if (s.st === "wait") chips += `<span class="chip load">${L("في الانتظار", "Queued")}</span>`;
   else if (s.st === "err") chips += `<span class="chip short">${L("فشل التحليل", "Analysis failed")}</span>`;
