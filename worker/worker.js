@@ -372,12 +372,12 @@ async function yahooBars(t, range = "6mo") {
 async function advStock(t, cik, ua) {
   const cik10 = String(cik).padStart(10, "0");
   const sub = await sec(`https://data.sec.gov/submissions/CIK${cik10}.json`, ua);
-  const p = A.parseSubmissions(sub, daysAgo(180));
+  const p = A().parseSubmissions(sub, daysAgo(180));
   const insiderBuys = [];
   for (const f of p.form4.filter(f => f.filed >= daysAgo(30))) {
     try {
       const xml = await sec(`https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${String(f.accession).replace(/-/g, "")}/${String(f.primaryDocument).split("/").pop()}`, ua, "text");
-      const row = A.parseForm4(xml, f.filed); if (row) insiderBuys.push(row);
+      const row = A().parseForm4(xml, f.filed); if (row) insiderBuys.push(row);
     } catch (e) {}
   }
   return { t, bars: await yahooBars(t), earnFilings: p.earnFilings, offerings: p.offerings, insiderBuys };
@@ -435,7 +435,7 @@ async function advScanRoute() {
 async function advStockRoute(t) {
   const universe = await advUniverse();
   const u = universe.find(x => x.t === t);
-  if (!u) return { ok: false, reason: "not_in_universe" };
+  if (!u) return { ok: false, reason: "not_in_universe", universe: universe.length, sample: universe.slice(0, 5).map(x => x.t) };
   const s = await advStock(t, u.cik, ADV_UA);
   return Object.assign({ ok: true, t }, s);
 }

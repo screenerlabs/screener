@@ -891,32 +891,20 @@ function errMsg(e) {
 async function advScan() {
   if (busy || !window.BHAdv) return;
   busy = true; stopAll = false; lock();
-  setStatus('<span class="spin"></span> ' + L("Advanced: بنجيب نتايج الأرباح وإيداعات المطّلعين…", "Advanced: fetching earnings and insider filings…"), .08);
+  setStatus('<span class="spin"></span> ' + L("Advanced: بنجيب نتايج الأرباح وإيداعات المطّلعين…", "Advanced: fetching earnings and insider filings…"), .15);
   try {
     const r = await ask("[BH:advScan]");
     if (!r || r.ok === false) throw new Error((r && (r.reason || r.error)) || L("مفيش بيانات من السيرفر", "no data from the server"));
-    const cands = [].concat(r.earnings || [], r.insiders || []);
-    const uniq = []; const seen = new Set();
-    for (const c of cands) {
-      const t = String(c.ticker || c.t || "").toUpperCase();
-      if (!t || seen.has(t)) continue;
-      seen.add(t); uniq.push({ t, name: c.name || "" });
-    }
-    const cap = Math.min(uniq.length, 60), rows = [];
-    for (let i = 0; i < cap; i++) {
-      const c = uniq[i];
-      setStatus(`<span class="spin"></span> ${L("بنحمّل", "Loading")} ${esc(c.t)}… <span class="num">${i + 1}/${cap}</span>`, .08 + .8 * (i + 1) / cap);
-      let d = null;
-      try { d = await ask("[BH:advStock " + c.t + "]"); } catch (e) { d = null; }
-      if (!d || d.ok === false) continue;
-      const stock = { t: c.t, bars: d.bars || [], earnFilings: d.earnFilings || [], offerings: d.offerings || [], insiderBuys: d.insiderBuys || [] };
-      const diag = window.BHAdv.diagnose(stock);
-      rows.push({ t: c.t, name: c.name || "", stock, diag, price: diag.sig ? diag.sig.price : (stock.bars.length ? n(stock.bars[stock.bars.length - 1][4]) : null) });
+    const lastSess = (String(state.asOf || "").match(/\d{4}-\d{2}-\d{2}/) || [today()])[0];
+    const rows = [];
+    for (const e of r.earnings || []) rows.push({ t: String(e.ticker || "").toUpperCase(), name: e.name || "", price: n(e.price), type: "earn", r2: (n(e.move2d) || 0) / 100, date: lastSess, resultsDate: e.resultsDate || null });
+    for (const i of r.insiders || []) {
+      const buys = i.buys || [];
+      rows.push({ t: String(i.ticker || "").toUpperCase(), name: i.name || "", price: n(i.price), type: "insider", owners: new Set(buys.map(b => b.owner)).size, value: buys.reduce((a, b) => a + (n(b.value) || 0), 0), date: lastSess, buys });
     }
     state.adv = rows;
-    const sigs = window.BHAdv.rank(rows.filter(x => x.diag.sig).map(x => Object.assign({}, x.diag.sig, { name: x.name })));
-    let opened = 0;
-    let free = window.BHAdv.freeSlots(TR);
+    const sigs = rows.slice().sort((a, z) => (a.type === z.type ? 0 : a.type === "earn" ? -1 : 1) || (a.type === "earn" ? (z.r2 - a.r2) : 0) || (a.t < z.t ? -1 : a.t > z.t ? 1 : 0));
+    let opened = 0; const free = window.BHAdv.freeSlots(TR);
     for (const sg of sigs) {
       if (opened >= free) break;
       const id = "adv_" + sg.t + "_" + sg.date;
@@ -926,8 +914,8 @@ async function advScan() {
       await trSave(z); opened++;
     }
     state.tab = "adv"; save(); render();
-    setStatus(L(`تم ✓ Advanced: ${sigs.length} إشارة · فتحت ${opened} صفقة ورقية · شفت ${rows.length} سهم`,
-                `Done ✓ Advanced: ${sigs.length} signals · opened ${opened} paper trades · checked ${rows.length} stocks`));
+    setStatus(L(`تم ✓ Advanced: ${rows.length} إشارة · فتحت ${opened} صفقة ورقية · اتشيك ${r.candidates || 0} سهم من ${r.universe || 0}`,
+                `Done ✓ Advanced: ${rows.length} signals · opened ${opened} paper trades · checked ${r.candidates || 0} of ${r.universe || 0}`));
   } catch (e) {
     setStatus("<b>" + esc(errMsg(e)) + "</b>");
   } finally { busy = false; lock(); }
@@ -935,21 +923,18 @@ async function advScan() {
 
 function advHTML() {
   const rows = state.adv || [];
-  if (!rows.length) return `<div class="empty"><b>${L("لسه مفيش فحص Advanced", "No Advanced scan yet")}</b>${L("اضغط «ابدأ فحص Advanced». بيدور على نتايج أرباح حديثة وإيداعات شراء من المطّلعين في أسهم 1-20$.", "Press “Start Advanced scan”. It looks for recent earnings releases and open-market insider buying in $1-20 stocks.")}</div>`;
-  const sig = rows.filter(x => x.diag.sig), rest = rows.filter(x => !x.diag.sig);
-  const why = { noBars: "مفيش شموع", under1: "أرخص من 1$", over20: "أغلى من 20$", lowLiq: "تداول قليل", offering: "طرح أسهم", jumpSmall: "الطلوع أقل من 10%", earnTomorrow: "النتايج لسه", earnPassed: "الإشارة فاتت", oneInsider: "مطّلّع واحد بس", insSmall: "شراء المطّلعين أقل من 100 ألف", spike: "طالع جامد", insOld: "الشراء قديم", noCatalyst: "مفيش محفّز" };
+  if (!rows.length) return `<div class="empty"><b>${L("مفيش إشارة Advanced دلوقتي", "No Advanced signal right now")}</b>${L("ده طبيعي: الشرط نتايج جديدة مع طلوع 10% في يومين، أو تجميع من مطّلعين بـ100 ألف$+. اضغط «ابدأ فحص Advanced» تاني بعد الإغلاق.", "That is normal: it needs fresh results with a 10% two-session jump, or an insider cluster of $100k+. Run the Advanced scan again after the close.")}</div>`;
   const card = x => {
-    const p = x.price != null ? CUR("US") + f2(x.price) : "—";
-    const plan = x.diag.sig ? window.BHAdv.plan(x.price) : null;
-    const tag = x.diag.sig ? (x.diag.sig.type === "earn" ? L("نتايج · +" + Math.round((x.diag.sig.r2 || 0) * 100) + "% في يومين", "Earnings · +" + Math.round((x.diag.sig.r2 || 0) * 100) + "% in 2 sessions") : L(`${x.diag.sig.owners} مطّلعين · $${Math.round((x.diag.sig.value || 0) / 1000)}k`, `${x.diag.sig.owners} insiders · $${Math.round((x.diag.sig.value || 0) / 1000)}k`)) : L((x.diag.why || []).map(w => why[w] || w).join(" · "), (x.diag.why || []).join(" · "));
-    return `<article class="pick"><div class="top"><div><div class="tk"><i></i><span class="tk">${esc(x.t)}</span></div><div class="nm">${esc(x.name || "")}</div></div><div class="px"><div class="num">${p}</div></div></div>
+    const plan = window.BHAdv.plan(x.price);
+    const tag = x.type === "earn"
+      ? L(`نتايج أرباح · +${Math.round((x.r2 || 0) * 100)}% في يومين`, `Earnings · +${Math.round((x.r2 || 0) * 100)}% in 2 sessions`)
+      : L(`${x.owners} مطّلعين · $${Math.round((x.value || 0) / 1000)}k شراء من السوق`, `${x.owners} insiders · $${Math.round((x.value || 0) / 1000)}k open-market buys`);
+    return `<article class="pick"><div class="top"><div><div class="tk"><i></i><span class="tk">${esc(x.t)}</span></div><div class="nm">${esc(x.name || "")}</div></div><div class="px"><div class="num">${x.price != null ? CUR("US") + f2(x.price) : "—"}</div></div></div>
       <p class="say" dir="auto">${esc(tag)}</p>
-      ${plan && x.diag.sig ? `<div class="chips"><span class="chip long">${L(`${plan.shares} سهم · ستوب ${CUR("US")}${f2(plan.stop)} · ${plan.maxDays} جلسة`, `${plan.shares} shares · stop ${CUR("US")}${f2(plan.stop)} · ${plan.maxDays} sessions`)}</span></div>` : ""}
+      ${plan ? `<div class="chips"><span class="chip long">${L(`${plan.shares} سهم · $500 · ستوب ${CUR("US")}${f2(plan.stop)} · ${plan.maxDays} جلسة`, `${plan.shares} shares · $500 · stop ${CUR("US")}${f2(plan.stop)} · ${plan.maxDays} sessions`)}</span></div>` : ""}
     </article>`;
   };
-  return `<h2>${L("صيد Advanced", "Advanced hunt")}<small>${L(`${sig.length} إشارة من ${rows.length} سهم`, `${sig.length} signals of ${rows.length} stocks`)}</small></h2>` +
-    (sig.length ? sig.map(card).join("") : `<div class="empty"><b>${L("مفيش إشارة النهارده", "No signal today")}</b>${L("ده طبيعي: الشرط نتايج جديدة أو تجميع مطّلعين، مش كل يوم.", "That is normal: it needs fresh results or an insider cluster, not every day.")}</div>`) +
-    (rest.length ? `<details class="plan"><summary>${L(`شوف الباقي (${rest.length})`, `See the rest (${rest.length})`)}</summary>${rest.map(card).join("")}</details>` : "");
+  return `<h2>${L("صيد Advanced", "Advanced hunt")}<small>${L(`${rows.length} إشارة`, `${rows.length} signals`)}</small></h2>` + rows.map(card).join("");
 }
 
 async function scan() {
@@ -1301,6 +1286,7 @@ function renderTabs() {
 
 function render() {
   refreshStatus();
+  try { applyStrat(); } catch (e) {}
   renderTabs(); renderRegime(); renderAlerts(); renderReport();
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "adv") { $("meta").textContent = ""; $("list").innerHTML = advHTML(); lock(); return; }
