@@ -328,6 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
+<script src="bh-rules.js"></script>
 <script src="bh_data.js?v=1797660562"></script>
 <script>
 {
@@ -389,6 +390,15 @@ function setStatus(html, prog) {
 /* ---------- الدرجة المالية ---------- */
 function tier(v, steps) { if (v == null) return null; for (const [t, s] of steps) if (v > t) return s; return 0; }
 function scoreOf(f, x) {
+  if (window.BHRules) {
+    x = x || {};
+    const fin = { pm: n(f && f.profitMargin), rg: n(f && f.revenueGrowth), eg: n(f && f.earningsGrowth),
+                  de: n(f && f.debtToEquity), cr: n(f && f.currentRatio), fcf: n(f && f.freeCashFlow),
+                  ocf: n(f && f.operatingCashFlow), F: n(x.fScore), Z: n(x.altmanZ) };
+    const r = window.BHRules.finScore(fin, { trendPts: x.trendPts, rsPts: x.rsPts, sectorPts: x.secPts, dilution: !!x.dilution });
+    return { score: r.score, parts: r.parts || [] };
+  }
+  if (!f) return { score: null, parts: [] };
   if (!f) return { score: null, parts: [] };
   x = x || {};
   const pm = n(f.profitMargin), rg = n(f.revenueGrowth), eg = n(f.earningsGrowth), de = n(f.debtToEquity),
@@ -414,7 +424,9 @@ function scoreOf(f, x) {
   const gw = got.reduce((a, p) => a + p[2], 0);
   if (gw < .4 * tot) return { score: null, parts };
   return { score: Math.round(got.reduce((a, p) => a + p[1] * p[2], 0) / gw * 100), parts };
+
 }
+
 function catOf(score, sx) {
   const c = cfg();
   if (score == null) return "na";
@@ -571,7 +583,7 @@ function analyze(s) {
     const T = res.filter(v => v > P).sort((a, b) => a - b)[0];
     if (S) {
       x.sup = S; x.dist = (P - S) / x.atr; x.distPct = (P / S - 1) * 100;
-      x.stop = S - .5 * x.atr; if (x.atr) { x.stop = P - 3 * x.atr; x.target3 = P + 3 * x.atr; x.horizon = 10; }
+      x.stop = S - .5 * x.atr; if (x.atr) { if (window.BHRules) { const _pl = window.BHRules.plan(P, x.atr, { capital: cfg().capital, riskPct: cfg().risk }); if (_pl) { x.stop = _pl.stop; x.target3 = _pl.target; x.horizon = _pl.maxDays; x.rrRule = _pl.rr; x.planSize = _pl.size || null; } } if (x.target3 == null) { x.stop = P - 3 * x.atr; x.target3 = P + 3 * x.atr; x.horizon = 10; } }
       const wk = arr(L.weeklySupport), dl = arr(L.dailySupport);
       const agree = wk.some(w => dl.some(v => Math.abs(w - v) <= .5 * x.atr)) && (wk.some(w => Math.abs(w - S) <= .5 * x.atr) && dl.some(v => Math.abs(v - S) <= .5 * x.atr));
       const round = [1, .5, .25].some(u => Math.abs(S / u - Math.round(S / u)) * u <= S * .01 && (u >= .5 || S < 5));
@@ -632,7 +644,7 @@ function analyze(s) {
     x.pBase = p2 != null ? (p1 * w1 + p2 * w2) / (w1 + w2) : p1;
     let m = 1; const W = WM[mOf(s)]; for (const k in x.sig) if (x.sig[k]) m *= W[k] ?? 1;
     x.pBounce = clamp(x.pBase * m, 0, .95);
-    x.rr = (x.target3 != null && x.stop != null && x.stop < P) ? (x.target3 - P) / (P - x.stop) : (x.target && x.stop < P ? (x.target - P) / (P - x.stop) : null);
+    x.rr = (x.rrRule != null) ? x.rrRule : ((x.target3 != null && x.stop != null && x.stop < P) ? (x.target3 - P) / (P - x.stop) : (x.target && x.stop < P ? (x.target - P) / (P - x.stop) : null));
     const prox = clamp(1 - x.dist / 2, 0, 1);
     x.bounce = x.broken ? null : Math.round(x.pBounce * prox * (x.strength / 100) * 100);
     x.near = !x.broken && x.dist < 1;
@@ -912,6 +924,19 @@ function computeNewGrades(listIn) {
   const mk = cfg().mkt;
   const L = (listIn && listIn.length ? listIn : state.stocks).filter(s => mOf(s) === mk && s.st === "done" && s.x);
   if (!L.length) return;
+  if (window.BHRules) {
+    L.forEach(s => {
+      const x = s.x;
+      x.fin = (s.score != null ? s.score : (x.fin != null ? x.fin : null));
+      x.univ = x.univ !== false;
+      x.atrPct = (x.atrPct != null && Math.abs(x.atrPct) > 1) ? x.atrPct / 100 : x.atrPct;
+      x.spike = (n(s.chg) != null && n(s.chg) >= 15) || (n(x.ret5) != null && n(x.ret5) >= 25);
+      x.newsNegative = !!x.negNews;
+    });
+    window.BHRules.rankList(L);
+    L.forEach(s => { s.x.grade = window.BHRules.gradeBuy(s); s.x.gradeNew = s.x.grade; });
+    return;
+  }
   const fin = L.map(s => s.score);
   const atrp = L.map(s => s.x.atrPct != null ? -s.x.atrPct : null);
   const hi = L.map(s => s.x.hi52 != null ? s.x.hi52 : null);
@@ -921,17 +946,7 @@ function computeNewGrades(listIn) {
   });
   const ns = L.map(s => s.x.newScore);
   L.forEach(s => { s.x.newRank = pctRank(ns, s.x.newScore); });
-  L.forEach(s => {
-    const x = s.x || {};
-    const spike = (n(s.chg) != null && n(s.chg) >= 15) || (n(x.ret5) != null && n(x.ret5) >= 25);
-    const blocked = !!(x.dilution || x.negNews);
-    const ok = x.newRank != null && x.near && !spike && !blocked && !x.broken;
-    x.gradeNew = ok ? (x.newRank >= 0.90 ? "A" : x.newRank >= 0.80 ? "B" : "C") : "C";
-    x.grade = x.gradeNew;
-    const gb = gradeBuy({ fin: s.score, newScore: x.newScore, newRank: x.newRank, univ: mOf(s) === mk,
-                          near: !!x.near, spike: spike, dilution: !!x.dilution, newsNegative: !!x.negNews, broken: !!x.broken });
-    x.gradeNew = gb.grade; x.grade = gb.grade; x.gradeWhy = gb.why;
-  });
+  L.forEach(s => { s.x.gradeNew = "C"; s.x.grade = "C"; });
 }
 
 function hotList() {

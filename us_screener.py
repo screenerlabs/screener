@@ -252,7 +252,9 @@ def one_year_stats(sym):
         above = None
         if ma50 is not None and ma200 is not None:
             above = int(last > ma50) + int(last > ma200)
-        return {"high52": max(highs[-252:]), "atr": atr, "above": above}
+        bars = [[str(h.index[i])[:10], float(h["Open"].iloc[i]), highs[i], lows[i], closes[i], float(h["Volume"].iloc[i])]
+                for i in range(len(closes))]
+        return {"high52": max(highs[-252:]), "atr": atr, "above": above, "bars": bars[-260:]}
     except Exception:
         return None
 
@@ -277,7 +279,7 @@ def light_score(sym, above=None):
     if m["egFwd"] is None and fwd is not None and trl not in (None, 0) and trl > 0:
         m["egFwd"] = fwd / trl - 1
     sc, _items, _got, _tot = score_metrics(m)
-    return sc
+    return sc, m
 
 
 SEC_TICKERS = {}
@@ -379,6 +381,25 @@ def sec_fundamentals(sym):
     return out or None
 
 
+def rules_bridge(stocks, spy20d, top_n=12):
+    """يشغّل bh-rules.js نفسه (نفس الملف اللي في الصفحة) عبر node، ويرجّع النتيجة."""
+    import subprocess, tempfile
+    here = os.path.dirname(os.path.abspath(__file__))
+    script = os.path.join(here, "rules_bridge.js")
+    if not os.path.exists(script):
+        return None
+    try:
+        p = subprocess.run(["node", script], input=json.dumps({"spy20d": spy20d, "stocks": stocks, "top": top_n}),
+                           capture_output=True, text=True, timeout=600)
+        if p.returncode != 0:
+            log(f"  rules_bridge فشل: {(p.stderr or '')[:200]}")
+            return None
+        return json.loads(p.stdout)
+    except Exception as e:
+        log(f"  rules_bridge استثناء: {e}")
+        return None
+
+
 def rank_pool(rows, cfg):
     """يرتّب كل أسهم القائمة بـ newScore: الدرجة المالية + التذبذب (ATR%) + القرب من أعلى 52 أسبوع."""
     syms = [r["t"] for r in rows]
@@ -396,10 +417,18 @@ def rank_pool(rows, cfg):
             if i % 50 == 0:
                 log(f"  ترتيب: {i}/{len(fs)}")
     # تمريرة تانية: اللي درجته المالية رجعت None بسبب نقص التغطية، نعيدها واتجاه السعر محسوب من الشموع
+    finm = {}
+    for t, v in list(scores.items()):
+        if isinstance(v, tuple):
+            scores[t] = v[0]
+            finm[t] = v[1]
     for r in rows:
         st = stats.get(r["t"]) or {}
         if scores.get(r["t"]) is None and st.get("above") is not None:
-            scores[r["t"]] = light_score(r["t"], st.get("above"))
+            got = light_score(r["t"], st.get("above"))
+            if isinstance(got, tuple):
+                scores[r["t"]] = got[0]
+                finm[r["t"]] = got[1]
     # تمريرة تالتة: اللي لسه من غير درجة مالية وبيقدّم 20-F/10-K — الأرقام من XBRL بتاع SEC بالحرف
     still = [r for r in rows if scores.get(r["t"]) is None]
     if still:
@@ -419,6 +448,38 @@ def rank_pool(rows, cfg):
                     scores[t] = sc
         got = sum(1 for r in still if scores.get(r["t"]) is not None)
         log(f"  SEC XBRL رجّع درجة مالية لـ {got} من {len(still)}")
+    # الترتيب والتقدير من bh-rules.js نفسه (نفس الملف اللي الصفحة بتحمّله)
+    payload = []
+    for r in rows:
+        st = stats.get(r["t"]) or {}
+        m = finm.get(r["t"]) or {}
+        payload.append({
+            "t": r["t"], "price": num(r["price"]), "chg": num(r["chg"]),
+            "bars": st.get("bars") or [],
+            "fin": {"pm": m.get("pm"), "rg": m.get("rg"), "eg": m.get("eg"), "de": m.get("de"),
+                    "cr": m.get("cr"), "fcf": m.get("fcf"), "ocf": m.get("ocf"),
+                    "F": None, "Z": None},
+            "week52High": st.get("high52"),
+            "dilution": bool((r.get("m") or {}).get("dilution")),
+            "newsNegative": False,
+        })
+    bridge = rules_bridge(payload, _spy20(), int(cfg["DEEP_N"]))
+    if bridge and bridge.get("stocks"):
+        bymap = {z["t"]: z for z in bridge["stocks"]}
+        for r in rows:
+            z = bymap.get(r["t"])
+            if not z:
+                continue
+            r["newScore"] = z.get("newScore")
+            r["newRank"] = z.get("newRank")
+            r["grade"] = z.get("grade")
+            r["gradeWhy"] = z.get("gradeWhy") or []
+            r["rulesFin"] = z.get("fin")
+            if z.get("atr") is not None:
+                r["atr"] = z.get("atr")
+            if z.get("hi52") is not None:
+                r["hi52"] = z.get("hi52")
+        log(f"  bh-rules: اترتب {sum(1 for r in rows if r.get('newScore') is not None)} سهم · أفضل 12: {', '.join(bridge.get('top') or [])}")
     for r in rows:
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
@@ -448,7 +509,7 @@ def rank_pool(rows, cfg):
     ranked = [r for r in rows if r["newScore"] is not None]
     ranked.sort(key=lambda r: -(r["newScore"] or 0))
     unranked = [{"t": r["t"], "missing": r["missing"]} for r in rows if r["newScore"] is None]
-    return ranked, unranked
+    return ranked, unranked, (bridge.get("top") if bridge else None)
 
 
 # ============================================================
@@ -1203,6 +1264,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
             "headline": "", "newsUrl": None,
             "newScore": r.get("newScore"), "newRank": r.get("newRank"), "score": r.get("score"),
+            "grade": r.get("grade"), "fin": (r.get("rulesFin") if r.get("rulesFin") is not None else r.get("score")),
+            "gradeWhy": r.get("gradeWhy") or [],
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
@@ -1744,10 +1807,10 @@ def main():
 
     rows = df.to_dict("records")
     log("ترتيب القائمة: شموع سنة + الدرجة المالية لكل سهم، وبعدين newScore زي الصفحة بالحرف ...")
-    ranked, unranked = rank_pool(rows, cfg)
+    ranked, unranked, top_list = rank_pool(rows, cfg)
     log(f"  اترتبوا {len(ranked)} سهم · مش قادرين نرتبهم {len(unranked)}")
     rows = ranked + [r for r in rows if r.get("newScore") is None]
-    deep_rows = ranked[:int(cfg["DEEP_N"])]
+    deep_rows = ([r for t in (top_list or []) for r in rows if r["t"] == t][:int(cfg["DEEP_N"])]) or ranked[:int(cfg["DEEP_N"])]
     log("الـ 12 الأعمق بالترتيب: " + ", ".join(r["t"] for r in deep_rows))
     log(f"النتيجة: {len(rows)} سهم — {', '.join(r['t'] for r in rows)}")
     if args.site:

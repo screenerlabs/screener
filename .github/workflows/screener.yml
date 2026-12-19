@@ -5,13 +5,6 @@ on:
     # التوقيت بتوقيت UTC. 12:00-21:55 UTC = من 2 الظهر لحد 12 بالليل بتوقيت القاهرة، من الاثنين للجمعة
     - cron: "*/5 12-21 * * 1-5"    # فحص سريع كل 5 دقايق
     - cron: "7,37 12-21 * * 1-5"   # تحليل كامل كل 30 دقيقة
-    - cron: "*/10 8-12 * * 0-4"    # البورصة المصرية: الأحد-الخميس، 10:00-14:30 القاهرة
-    # تقارير تليجرام (UTC): القاهرة = UTC+2
-    - cron: "20 13 * * 1-5"        # أمريكي قبل الفتح
-    - cron: "20 21 * * 1-5"        # أمريكي بعد الإغلاق
-    - cron: "20 7 * * 0-4"         # مصري قبل الفتح
-    - cron: "50 12 * * 0-4"        # مصري بعد الإغلاق
-    - cron: "0 14 * * 5"           # ملخص الأسبوع (الجمعة)
   workflow_dispatch:
     inputs:
       mode:
@@ -19,11 +12,6 @@ on:
         default: full
         type: choice
         options: [full, quick]
-      telegram:
-        description: "تقرير تليجرام: none / pre-US / post-US / pre-EGX / post-EGX / weekly"
-        required: false
-        default: "none"
-        type: string
       ticker:
         description: "رمز سهم لتحليله لوحده (اختياري) — مثال AAPL"
         required: false
@@ -55,27 +43,9 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
             echo "ticker=${{ inputs.ticker }}" >> "$GITHUB_OUTPUT"
-            TG="${{ inputs.telegram }}"
-            if [ -n "$TG" ] && [ "$TG" != "none" ]; then
-              echo "tgkind=${TG%%-*}" >> "$GITHUB_OUTPUT"
-              echo "tgmarket=${TG##*-}" >> "$GITHUB_OUTPUT"
-            fi
           elif [ "${{ github.event.schedule }}" = "7,37 12-21 * * 1-5" ]; then
             echo "mode=full" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "*/10 8-12 * * 0-4" ]; then
-            echo "mode=egx" >> "$GITHUB_OUTPUT"
-            echo "ticker=" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "20 13 * * 1-5" ]; then
-            echo "mode=full" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=pre" >> "$GITHUB_OUTPUT"; echo "tgmarket=US" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "20 21 * * 1-5" ]; then
-            echo "mode=full" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=post" >> "$GITHUB_OUTPUT"; echo "tgmarket=US" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "20 7 * * 0-4" ]; then
-            echo "mode=egx" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=pre" >> "$GITHUB_OUTPUT"; echo "tgmarket=EGX" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "50 12 * * 0-4" ]; then
-            echo "mode=egx" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=post" >> "$GITHUB_OUTPUT"; echo "tgmarket=EGX" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "0 14 * * 5" ]; then
-            echo "mode=full" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"; echo "tgkind=weekly" >> "$GITHUB_OUTPUT"; echo "tgmarket=both" >> "$GITHUB_OUTPUT"
           else
             echo "mode=quick" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
@@ -100,101 +70,28 @@ jobs:
           for f in $(curl -fsSL "$BASE/data/one/index.txt" 2>/dev/null || true); do
             curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || true
           done
-          # ملفات الواجهة للسوق الأمريكي — لازم تتحفظ وإلا فحص سريع يمسحها
-          mkdir -p site/data/api/fund site/data/api/tech site/data/api/egx/fund site/data/api/egx/tech
-          curl -fsSL "$BASE/data/api/scan.json" -o site/data/api/scan.json || rm -f site/data/api/scan.json
-          if [ -f site/data/api/scan.json ]; then
-            for t in $(python3 -c "import json;print(' '.join(s['ticker'] for s in json.load(open('site/data/api/scan.json')).get('stocks',[])))"); do
-              curl -fsSL "$BASE/data/api/fund/$t.json" -o "site/data/api/fund/$t.json" || true
-              curl -fsSL "$BASE/data/api/tech/$t.json" -o "site/data/api/tech/$t.json" || true
-            done
-          fi
-          for m in US EGX; do
-            curl -fsSL "$BASE/data/api/market_$m.json" -o "site/data/api/market_$m.json" || rm -f "site/data/api/market_$m.json"
-          done
-          curl -fsSL "$BASE/data/api/egx/scan.json" -o site/data/api/egx/scan.json || rm -f site/data/api/egx/scan.json
-          if [ -f site/data/api/egx/scan.json ]; then
-            for t in $(python3 -c "import json;print(' '.join(s['ticker'] for s in json.load(open('site/data/api/egx/scan.json')).get('stocks',[])))"); do
-              curl -fsSL "$BASE/data/api/egx/fund/$t.json" -o "site/data/api/egx/fund/$t.json" || true
-              curl -fsSL "$BASE/data/api/egx/tech/$t.json" -o "site/data/api/egx/tech/$t.json" || true
-            done
-          fi
-          for m in US EGX; do for k in pre post; do
-            curl -fsSL "$BASE/data/api/report_${k}_${m}.json" -o "site/data/api/report_${k}_${m}.json" || rm -f "site/data/api/report_${k}_${m}.json"
-          done; done
-
-      - name: Trading calendar
-        id: cal
-        run: |
-          if [ "${{ steps.m.outputs.mode }}" = "egx" ]; then
-            python market_calendar.py EGX || echo "closed=1" >> "$GITHUB_OUTPUT"
-          else
-            python market_calendar.py US || echo "closed=1" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Run screener
-        if: steps.cal.outputs.closed != '1' || github.event_name == 'workflow_dispatch' 
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -n "${{ steps.m.outputs.ticker }}" ]; then
             python us_screener.py --ticker "${{ steps.m.outputs.ticker }}" --site site
-          elif [ "${{ steps.m.outputs.mode }}" = "egx" ]; then
-            python egx_screener.py --site site
-          elif [ "${{ steps.m.outputs.mode }}" = "full" ]; then
-            python us_screener.py --mode full --site site
-            python egx_screener.py --site site
           else
-            python us_screener.py --mode quick --site site
+            python us_screener.py --mode ${{ steps.m.outputs.mode }} --site site
           fi
-
-      - name: Enrich (market state, F and Z scores, insiders, news quality, seasonality, peers)
-        run: |
-          python enrich.py --site site --market US || echo "::warning::US enrichment failed - the page shows — for those fields"
-          python enrich.py --site site --market EGX || echo "::warning::EGX enrichment failed - the page shows — for those fields"
-
-      - name: Pre/post market movers
-        env:
-          SEC_UA: ${{ secrets.SEC_UA }}
-        run: python extended.py site || echo "::warning::extended session data failed - the tab says البيانات مش متاحة"
-
-      - name: Backtest (two years, technical grades vs SPY)
-        run: python backtest.py site/data/api/backtest.json || echo "::warning::backtest failed - the page keeps saying تقدير"
-
-      - name: Build the reports
-        run: python make_reports.py --site site
-
-      - name: Alert if the published scan is stale
-        if: always()
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python telegram_report.py --kind stale --site site --if-stale
-
-      - name: Telegram report
-        if: steps.m.outputs.tgkind != ''
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_WATCHLIST: ${{ secrets.TELEGRAM_WATCHLIST }}
-        run: python telegram_report.py --kind "${{ steps.m.outputs.tgkind }}" --market "${{ steps.m.outputs.tgmarket }}" --site site
 
       - name: Add app files
         run: |
           cp site_index.html site/index.html
-          cp manifest.webmanifest icon.png icon-180.png icon-192.png icon-512.png site/
-          cp bh_data.js site/
-          # بصمة النسخة: تعرف من نظرة أي نسخة شغالة على الموبايل
-          STAMP="$(echo ${GITHUB_SHA} | cut -c1-7) · $(date -u +%Y-%m-%dT%H:%MZ)"
-          sed -i "s|__BUILD__|${STAMP}|g" site/index.html
-          grep -o "النسخة: [^<]*" site/index.html | head -1 || true
+          cp bh-rules.js site/
+          cp manifest.webmanifest icon.png site/
 
       - name: Check the site folder before publishing
         run: |
           set -e
           test -f site/index.html || { echo "::error::site/index.html is missing - refusing to publish"; exit 1; }
-          # فحص كامل: عدد أدنى، أسعار موجودة، ملفات fund/tech لكل سهم، وبصمة نسخة
-          python publish_check.py site
+          test -f site/data/quick.json || { echo "::error::site/data/quick.json is missing - refusing to publish"; exit 1; }
           echo "files to publish:"
           find site -type f | sort
           du -sh site
