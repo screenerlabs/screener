@@ -3634,12 +3634,23 @@ async function dayScan(kind) {
     DAYRAW[kind] = list;
     const rows = list.map(s => { try { return kind === "short" ? dayShortRow(s) : dayLongRow(s); } catch (e) { return null; } }).filter(Boolean);
     const ranked = kind === "short" ? rows.filter(x => x.ok).sort((a, b) => b.gap - a.gap).concat(rows.filter(x => !x.ok)) : BHDay.zoneRank(rows);
-    state["day" + kind] = { at: Date.now(), date: today(), asOf: r?.asOf || "", rows: ranked };
+    state["day" + kind] = { at: Date.now(), date: today(), asOf: r?.asOf || "", rows: ranked,
+      scanned: list.length, universe: (r && r.universe != null) ? r.universe : null };
     state.tab = kind === "short" ? "dshort" : "dlong"; save(); render();
-    const okN = ranked.filter(x => x.ok).length;
-    setStatus(okN ? L(`لقيت ${okN} سهم ✓`, `Found ${okN} stock(s) ✓`) : L(`اتفحص ${ranked.length} سهم ومفيش حاجة مطابقة دلوقتي.`, `Checked ${ranked.length} stocks, nothing matches right now.`));
+    setStatus(dayStatusLine(kind));
   } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
   finally { busy = false; lock(); }
+}
+function dayStatusLine(kind) {
+  const d = state["day" + kind];
+  if (!d || !Array.isArray(d.rows)) return L("دوس الفحص عشان أجيب الأسهم.", "Press scan to fetch the stocks.");
+  const okN = d.rows.filter(x => x.ok).length;
+  const when = d.at ? new Date(d.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
+  const cap = (d.universe != null && d.scanned != null && d.universe > d.scanned)
+    ? L(` · الفحص شاف ${d.scanned} من ${d.universe} سهم`, ` · checked ${d.scanned} of ${d.universe}`) : "";
+  return okN
+    ? L(`على الشاشة ${okN} سهم ✓ · آخر فحص ${when}`, `Showing ${okN} stock(s) ✓ · last scan ${when}`) + cap
+    : L(`آخر فحص ${when}: اتفحص ${d.rows.length} سهم ومفيش حاجة مطابقة.`, `Last scan ${when}: checked ${d.rows.length} stocks, nothing matched.`) + cap;
 }
 const nyTime = ms => { try { return new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; } };
 function dayChartHTML(r) {
@@ -3806,7 +3817,8 @@ $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render(); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render();
+  if (!busy && (state.tab === "dlong" || state.tab === "dshort")) { try { setStatus(dayStatusLine(state.tab === "dshort" ? "short" : "long")); } catch (er) {} } });
 $("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
 $("list").addEventListener("click", async e => {
