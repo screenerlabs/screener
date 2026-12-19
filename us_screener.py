@@ -1259,7 +1259,7 @@ def _spy20():
     return None
 
 
-def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ranked=None):
+def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ranked=None, detailed_tickers=None):
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
     state, note = session_state(now)
@@ -1270,6 +1270,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         "universe": universe_total if universe_total is not None else len(rows),
         "published": len(rows),
         "detailed": detailed,
+        "detailedTickers": detailed_tickers or [],
         "ranked": ranked,
         "unranked": unranked or [],
         "stocks": [{
@@ -1857,7 +1858,7 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked)), rows=rows)
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),

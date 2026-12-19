@@ -879,6 +879,15 @@ async function scan() {
         && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
         && (s.mcap == null || s.mcap >= 1e6))));
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
+    const _det = (r && Array.isArray(r.detailedTickers) && r.detailedTickers.length) ? r.detailedTickers : null;
+    if (_det) {
+      /* السيرفر قال بالحرف أي 12 سهم عنده ملفاتهم كاملة — الصفحة بتحللهم هم، مش بتعيد الاختيار */
+      const _all = (r.stocks || []).map(s2 => ({ t: String(s2.ticker || "").toUpperCase(), name: s2.name || "", price: n(s2.price), chg: n(s2.changePct),
+        vol: n(s2.volume), avg: n(s2.avgVolume), rel: n(s2.relVolume), ns: n(s2.newScore), nk: n(s2.newRank),
+        mcap: n(s2.marketCap), headline: s2.headline || "", newsUrl: safeUrl(s2.newsUrl), d: null, b: null, st: "wait", m: c.mkt }));
+      const _byAll = {}; _all.forEach(s2 => { _byAll[s2.t] = s2; });
+      list = _det.map(t2 => _byAll[t2]).filter(Boolean);
+    }
     if (list.some(s2 => s2.ns != null)) {
       list.sort((a, b) => (b.ns ?? -1) - (a.ns ?? -1) || (b.rel ?? 0) - (a.rel ?? 0));
     } else {
