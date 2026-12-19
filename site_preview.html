@@ -32,8 +32,7 @@ button,input,select{font:inherit}
 .pacts.two .go,.pacts.two .go2{width:100%;justify-content:center}
 .pacts.two .go2{background:#2a221f;color:#fff;border:1px solid #3a302c}
 .more{display:block;width:100%;margin-top:8px;background:transparent;border:1px dashed #3a302c;color:inherit;border-radius:12px;padding:10px;font:600 13px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
-.card .body{columns:1}
-@media(min-width:480px){.card .body{columns:2;column-gap:16px}}
+.card .body{display:block}
 .card .body h3{break-after:avoid;margin-top:10px}
 .card .body > *{break-inside:avoid}
 .card .body .kv,.card .body ul,.card .body .newslist{break-inside:avoid}
@@ -1522,8 +1521,13 @@ function cardHTML(s) {
   }
   const acts = `<div class="acts"><button type="button" class="wbtn ${w ? "on" : ""}" data-w="${esc(s.t)}">${w ? L("✓ في قايمتي", "✓ In watchlist") : L("+ قايمتي", "+ Watchlist")}</button><button data-re="${esc(s.t)}">${s.st === "done" ? L("تحديث", "Refresh") : L("حلّل الآن", "Analyze now")}</button><button data-rm="${esc(s.t)}">${L("حذف", "Remove")}</button>${s.st === "done" && s.price ? `<button type="button" data-paper="${esc(s.t)}">${L("صفقة تجريبية", "Paper trade")}</button>${x.sh && x.sh.grade && x.sh.grade !== "C" ? `<button type="button" data-papersh="${esc(s.t)}">${L("صفقة مكشوف تجريبية", "Paper short")}</button>` : ""}<button type="button" data-real="${esc(s.t)}">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>` : ""}</div>`;
   if (s.st === "done") body = chartHTML(s) + pointsHTML(s, body);
-  if (!PRO && s.st === "done") return head + `<div class="body">${simpleBody(s)}${acts}<details class="more" open><summary>${L("الملخص في نقط ▾", "Summary in points ▾")}</summary>${body}</details></div>`;
-  return head + `<div class="body">${body}${acts}</div>`;
+  function secGrid(html){
+  const parts = String(html || "").split(/(?=<h3>)/).filter(x => x.trim());
+  if (parts.length < 2) return html;
+  return `<div class="dgrid">` + parts.map(x => `<section class="dsec">${x}</section>`).join("") + `</div>`;
+}
+if (!PRO && s.st === "done") return head + `<div class="body">${simpleBody(s)}${acts}<details class="more" open><summary>${L("الملخص في نقط ▾", "Summary in points ▾")}</summary>${body}</details></div>`;
+  return head + `<div class="body">${secGrid(body)}${acts}</div>`;
 }
 
 function accHTML() {
@@ -2422,6 +2426,12 @@ document.addEventListener("click", async function (e) {
 #filt .grid > div:has(textarea),#filt .grid > div:has(#one){grid-column:1/-1}
 @media(min-width:560px){#filt .grid{grid-template-columns:repeat(4,1fr)!important}}
 @media(max-width:359px){#filt .grid{grid-template-columns:1fr!important}}
+
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}
+.dsec{min-width:0}
+.dsec>h3:first-child{margin-top:0}
+.dsec .kv,.dsec .lv,.dsec .scen,.dsec .keys{grid-template-columns:1fr!important}
+@media(min-width:560px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.dsec .kv{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </body>
 </html>
