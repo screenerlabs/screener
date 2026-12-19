@@ -1776,12 +1776,15 @@ def _plus_months(d, n=2):
 
 
 def _freeze(day):
-    d0 = dt.date.fromisoformat(day)
-    return {"start": day, "end": _plus_months(d0).isoformat(), "baseline": "SEC primary financials",
+    # الساعة بتبدأ من يوم أول تشغيل بمصدر SEC، مش من تاريخ الجلسة المسجلة
+    d0 = dt.datetime.now(ET).date()
+    return {"start": d0.isoformat(), "end": _plus_months(d0).isoformat(), "baseline": "SEC primary financials",
+            "first_session_recorded": day,
             "note": ("two months with no change to the universe, the ranking, the filters, the exits or the sizing; only bug fixes "
                      "that cannot change which names are selected or how they are graded are allowed. The clock was restarted on the "
                      "switch to SEC as the primary financials source, because the backtest the rules came from was built on SEC data. "
-                     "The earlier start date 2026-12-18 under Yahoo-primary grading is kept in data/api/paper_history.json")}
+                     "The earlier Yahoo-primary baseline (first session 2026-12-18) is recorded in data/api/paper_history.json; "
+                     "no session produced under the old baseline is carried into these books")}
 
 
 def _fetch_published(name):
