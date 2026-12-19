@@ -28,7 +28,9 @@ def check_market(site, sub, mk):
     base = os.path.join(site, "data", "api", sub) if sub else os.path.join(site, "data", "api")
     scan = load(os.path.join(base, "scan.json"))
     if scan is None:
-        return ["%s: scan.json مفقود أو غير صالح" % mk], 0
+        # سوق مش موجود في التشغيل ده (زي EGX في تشغيل الأمريكي) — منكسرش النشر بسببه
+        print("  %s: مفيش scan.json في التشغيل ده — السوق ده مش بيتنشر النهارده" % mk)
+        return [], 0
     errs = []
     stocks = scan.get("stocks") or []
     print("  %s: %d سهم مدرج" % (mk, len(stocks)))

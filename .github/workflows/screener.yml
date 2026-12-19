@@ -66,6 +66,8 @@ jobs:
           if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
           curl -fsSL "$BASE/data/full.json" -o site/data/full.json || rm -f site/data/full.json
           curl -fsSL "$BASE/data/quick.json" -o site/data/quick.json || rm -f site/data/quick.json
+          mkdir -p site/data/api/egx
+          curl -fsSL "$BASE/data/api/egx/scan.json" -o site/data/api/egx/scan.json || rm -f site/data/api/egx/scan.json
           curl -fsSL "$BASE/screener.xlsx" -o site/screener.xlsx || rm -f site/screener.xlsx
           for f in $(curl -fsSL "$BASE/data/one/index.txt" 2>/dev/null || true); do
             curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || true
