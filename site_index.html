@@ -869,7 +869,7 @@ async function scan() {
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
     list.sort((a, b) => (b.rel ?? 0) - (a.rel ?? 0) || (b.vol ?? 0) - (a.vol ?? 0));
     list = list.slice(0, c.cnt);
-    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.tab = "hawk"; state.focus = null;
+    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.tab = "hawk"; state.focus = null;
     save(); render();
     if (!list.length) { setStatus(L("<b>لم أجد أسهماً تطابق الشروط الآن.</b> جرّب توسيع نطاق السعر أو تقليل الحجم النسبي أو حد التداول بالدولار.", "<b>No stocks match right now.</b> Try a wider price range, a lower relative volume or a lower dollar-volume floor.")); return; }
     await runDetails(list);
@@ -1796,6 +1796,17 @@ function hawkHTML() {
         var _warn = _all.filter(function (s) { return s.x && s.x.red && s.x.red.length; }).length; if (_warn) _why.push(L("عليهم تحذير " + _warn, "flagged " + _warn));
         h += `<div class="small" style="margin:-4px 0 10px">` + L("اتفحص " + _all.length + " سهم · التقديرات A " + _g.A + " · B " + _g.B + " · C " + _g.C, _all.length + " scanned · grades A " + _g.A + " · B " + _g.B + " · C " + _g.C)
           + (_why.length ? " — " + esc(_why.join(" · ")) : "") + `</div>`;
+        var _unr = (state.unranked || []);
+        if (_unr.length) {
+          var _miss = {}; _unr.forEach(function (u) { (_unr && u.missing || []).forEach(function (k) { _miss[k] = (_miss[k] || 0) + 1; }); });
+          var _mline = Object.keys(_miss).map(function (k) { return k + " " + _miss[k]; }).join(" · ");
+          h += `<div class="small" style="margin:-8px 0 10px">` + L("مش اترتبوا " + _unr.length + " سهم (ناقص: " + _mline + ") — الترتيب محتاج الدرجة المالية و ATR وأعلى 52 أسبوع لكل سهم",
+                                                          _unr.length + " stocks could not be ranked (missing: " + _mline + ") — ranking needs the financial grade, ATR and the 52-week high for every stock") + `</div>`;
+        }
+        if (state.universe) {
+          h += `<div class="small" style="margin:-8px 0 10px">` + L("القائمة " + state.published + " سهم من " + state.universe + " مطابق لقاعدته · التحليل الكامل لـ " + (state.detailed || 0) + " سهم (الأعلى newScore)",
+                                                          "List: " + state.published + " of " + state.universe + " matching his rule · full analysis for " + (state.detailed || 0) + " (highest newScore)") + `</div>`;
+        }
       } catch (e) {}
     h += `<h2>${L("صيد النهارده", "Today's hunt")}<small>${L(`${H.green.length} من ${state.stocks.filter(s => mOf(s) === mk).length} سهم`, `${H.green.length} of ${state.stocks.filter(s => mOf(s) === mk).length} stocks`)}</small></h2>`;
     h += H.green.length ? H.green.map(s => pickHTML(s, "long")).join("") : `<div class="empty"><b>${L("الصقر مالقاش صيد النهارده، استنى", "The hawk found nothing today, wait")}</b>${L("ودي في حد ذاتها معلومة: مفيش سهم إشاراته متفقة كفاية.", "That's useful in itself: no stock has signals that agree enough.")}</div>`;
