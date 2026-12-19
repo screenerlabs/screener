@@ -35,14 +35,12 @@ except Exception:
 ET = ZoneInfo("America/New_York")
 
 CONFIG = {
-    "MIN_PRICE": 2.0,        # قاعدة المستخدم: السعر ≥ 2 دولار
-    "MAX_PRICE": 1000.0,     # مفيش سقف سعري في قاعدة المستخدم؛ ده مجرد أمان
+    "MIN_PRICE": 2.0,        # قاعدة المستخدم: السعر ≥ 2 دولار — مفيش سقف سعري
     "TOP_N": 300,            # عدد الأسهم المنشورة في القائمة (قاعدة المستخدم: 300 على الأقل)
     "DEEP_N": 12,            # عدد الأسهم ذات التحليل الكامل
     "MIN_REL_VOLUME": 0.0,   # مفيش شرط حجم نسبي في الخادم (الصفحة بتفلتر بنفسها)
     "LONG_SCORE": 65,
     "SHORT_SCORE": 35,
-    "MIN_MCAP": 1_000_000,
     "MIN_DOLLAR_VOLUME": 5_000_000,   # متوسط حجم التداول بالدولار على 20 جلسة
     "NEWS_DAYS": 3,
     "LEVELS_PER_SIDE": 3,
@@ -96,7 +94,6 @@ def fetch_universe(cfg):
         q = EQ("and", [
             EQ("eq", ["region", "us"]),
             EQ("gte", ["intradayprice", cfg["MIN_PRICE"]]),
-            EQ("lte", ["intradayprice", cfg["MAX_PRICE"]]),
             EQ("gt", ["dayvolume", 100000]),
         ])
         want = int(cfg["UNIVERSE_SIZE"])
@@ -192,11 +189,9 @@ def build_table(quotes, cfg, avgvol20=None):
         vol = num(q.get("regularMarketVolume"))
         avg = num(q.get("averageDailyVolume3Month")) or num(q.get("averageDailyVolume10Day"))
         mcap = num(q.get("marketCap"))
-        if price is None or not (cfg["MIN_PRICE"] <= price <= cfg["MAX_PRICE"]):
+        if price is None or price < cfg["MIN_PRICE"]:
             continue
         if vol is None or vol <= 0:
-            continue
-        if mcap is not None and mcap < cfg["MIN_MCAP"]:
             continue
         v20 = num(avgvol20.get(q.get("symbol")))
         basis = "20d"
@@ -227,6 +222,110 @@ def build_table(quotes, cfg, avgvol20=None):
     out = df.head(int(cfg["TOP_N"])).reset_index(drop=True)
     out.attrs["universe_total"] = total
     return out
+
+
+def pct_rank(vals, v):
+    """نفس دالة الصفحة بالحرف: متوسط رتبة مئوية."""
+    a = [z for z in vals if z is not None]
+    if v is None or len(a) < 5:
+        return None
+    return sum(1 for z in a if z < v) / len(a) + sum(1 for z in a if z == v) / (2 * len(a))
+
+
+def one_year_stats(sym):
+    """شموع سنة: أعلى 52 أسبوع و ATR14."""
+    try:
+        h = yf.Ticker(sym).history(period="1y", auto_adjust=False)
+        if h is None or len(h) < 20:
+            return None
+        highs = [float(x) for x in h["High"].tolist()]
+        lows = [float(x) for x in h["Low"].tolist()]
+        closes = [float(x) for x in h["Close"].tolist()]
+        trs = []
+        for i in range(len(closes)):
+            pc = closes[i - 1] if i > 0 else closes[i]
+            trs.append(max(highs[i] - lows[i], abs(highs[i] - pc), abs(lows[i] - pc)))
+        atr = sum(trs[-14:]) / min(14, len(trs))
+        ma50 = sum(closes[-50:]) / len(closes[-50:]) if len(closes) >= 50 else None
+        ma200 = sum(closes[-200:]) / len(closes[-200:]) if len(closes) >= 200 else None
+        last = closes[-1]
+        above = None
+        if ma50 is not None and ma200 is not None:
+            above = int(last > ma50) + int(last > ma200)
+        return {"high52": max(highs[-252:]), "atr": atr, "above": above}
+    except Exception:
+        return None
+
+
+def light_score(sym):
+    """الدرجة المالية من نفس بنود الصفحة، بدون الأخبار ولا الـ SEC."""
+    try:
+        info = yf.Ticker(sym).info or {}
+    except Exception:
+        return None
+    m = {
+        "pm": num(info.get("profitMargins")), "rg": num(info.get("revenueGrowth")),
+        "eg": num(info.get("earningsGrowth")),
+        "de": (num(info.get("debtToEquity")) / 100.0) if num(info.get("debtToEquity")) is not None else None,
+        "cr": num(info.get("currentRatio")), "fcf": num(info.get("freeCashflow")),
+        "ocf": num(info.get("operatingCashflow")),
+        "egFwd": num(info.get("earningsQuarterlyGrowth")) if num(info.get("earningsGrowth")) is None else None,
+        "rec": num(info.get("recommendationMean")),
+        "above": None, "rsSpy": None,
+    }
+    fwd, trl = num(info.get("forwardEps")), num(info.get("trailingEps"))
+    if m["egFwd"] is None and fwd is not None and trl not in (None, 0) and trl > 0:
+        m["egFwd"] = fwd / trl - 1
+    sc, _items, _got, _tot = score_metrics(m)
+    return sc
+
+
+def rank_pool(rows, cfg):
+    """يرتّب كل أسهم القائمة بـ newScore: الدرجة المالية + التذبذب (ATR%) + القرب من أعلى 52 أسبوع."""
+    syms = [r["t"] for r in rows]
+    stats, scores = {}, {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        fs = {ex.submit(one_year_stats, t): ("s", t) for t in syms}
+        fs.update({ex.submit(light_score, t): ("f", t) for t in syms})
+        for i, f in enumerate(as_completed(fs), 1):
+            kind, t = fs[f]
+            try:
+                v = f.result()
+            except Exception:
+                v = None
+            (stats if kind == "s" else scores)[t] = v
+            if i % 50 == 0:
+                log(f"  ترتيب: {i}/{len(fs)}")
+    for r in rows:
+        st = stats.get(r["t"]) or {}
+        P = num(r["price"])
+        r["atr"] = st.get("atr")
+        r["high52"] = st.get("high52")
+        r["atrPct"] = (r["atr"] / P * 100) if (r["atr"] and P) else None
+        r["hi52"] = (P / r["high52"]) if (r["high52"] and P) else None
+        r["score"] = scores.get(r["t"])
+    fin = [r["score"] for r in rows]
+    atrp = [(-r["atrPct"] if r["atrPct"] is not None else None) for r in rows]
+    hi = [r["hi52"] for r in rows]
+    for i, r in enumerate(rows):
+        parts = [pct_rank(fin, fin[i]), pct_rank(atrp, atrp[i]), pct_rank(hi, hi[i])]
+        parts = [v for v in parts if v is not None]
+        r["newScore"] = round(sum(parts) / 3 * 100) if len(parts) == 3 else None
+    ns = [r["newScore"] for r in rows]
+    for r in rows:
+        r["newRank"] = pct_rank(ns, r["newScore"])
+        miss = []
+        if r["score"] is None:
+            miss.append("درجة مالية")
+        if r["atrPct"] is None:
+            miss.append("شموع/ATR")
+        if r["hi52"] is None:
+            miss.append("أعلى 52 أسبوع")
+        r["missing"] = miss
+    ranked = [r for r in rows if r["newScore"] is not None]
+    ranked.sort(key=lambda r: -(r["newScore"] or 0))
+    unranked = [{"t": r["t"], "missing": r["missing"]} for r in rows if r["newScore"] is None]
+    return ranked, unranked
 
 
 # ============================================================
@@ -968,7 +1067,7 @@ def _spy20():
     return None
 
 
-def api_scan(rows, spy20, universe_total=None, detailed=None):
+def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ranked=None):
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
     state, note = session_state(now)
@@ -979,6 +1078,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None):
         "universe": universe_total if universe_total is not None else len(rows),
         "published": len(rows),
         "detailed": detailed,
+        "ranked": ranked,
+        "unranked": unranked or [],
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
@@ -1479,7 +1580,6 @@ def supabase_push(store):
 def main():
     ap = argparse.ArgumentParser(description="سكرينر الأسهم الأمريكية")
     ap.add_argument("--min-price", type=float, default=CONFIG["MIN_PRICE"])
-    ap.add_argument("--max-price", type=float, default=CONFIG["MAX_PRICE"])
     ap.add_argument("--top", type=int, default=CONFIG["TOP_N"])
     ap.add_argument("--deep", type=int, default=CONFIG["DEEP_N"])
     ap.add_argument("--min-rel", type=float, default=CONFIG["MIN_REL_VOLUME"])
@@ -1491,7 +1591,7 @@ def main():
     args = ap.parse_args()
 
     cfg = dict(CONFIG)
-    cfg.update(MIN_PRICE=args.min_price, MAX_PRICE=args.max_price, TOP_N=args.top, DEEP_N=args.deep,
+    cfg.update(MIN_PRICE=args.min_price, MAX_PRICE=None, TOP_N=args.top, DEEP_N=args.deep,
                MIN_REL_VOLUME=args.min_rel, LONG_SCORE=args.long, SHORT_SCORE=args.short)
 
     # سهم واحد
@@ -1508,7 +1608,7 @@ def main():
         print(json.dumps(clean(row), ensure_ascii=False)[:1500])
         return
 
-    log(f"الفحص: سعر {cfg['MIN_PRICE']}$-{cfg['MAX_PRICE']}$ ، حجم نسبي ≥ {cfg['MIN_REL_VOLUME']} ، عدد {cfg['TOP_N']}")
+    log(f"الفحص: سعر ≥ {cfg['MIN_PRICE']}$ (بدون سقف) ، متوسط دولار 20 جلسة ≥ {cfg['MIN_DOLLAR_VOLUME']:,}$ ، عدد {cfg['TOP_N']}")
     quotes = fetch_universe(cfg)
     log("حساب متوسط حجم التداول بالدولار على 20 جلسة ...")
     av20 = avg_dollar_20(quotes, cfg)
@@ -1523,7 +1623,12 @@ def main():
         return
 
     rows = df.to_dict("records")
-    deep_rows = rows[:int(cfg["DEEP_N"])]
+    log("ترتيب القائمة: شموع سنة + الدرجة المالية لكل سهم، وبعدين newScore زي الصفحة بالحرف ...")
+    ranked, unranked = rank_pool(rows, cfg)
+    log(f"  اترتبوا {len(ranked)} سهم · مش قادرين نرتبهم {len(unranked)}")
+    rows = ranked + [r for r in rows if r.get("newScore") is None]
+    deep_rows = ranked[:int(cfg["DEEP_N"])]
+    log("الـ 12 الأعمق بالترتيب: " + ", ".join(r["t"] for r in deep_rows))
     log(f"النتيجة: {len(rows)} سهم — {', '.join(r['t'] for r in rows)}")
     if args.site:
         write_json(os.path.join(args.site, "data", "quick.json"),
@@ -1551,12 +1656,12 @@ def main():
     results.sort(key=lambda x: order.get(x["t"], 999))
     if args.site:
         write_json(os.path.join(args.site, "data", "full.json"),
-                   {**stamp(), "cfg": {"min": cfg["MIN_PRICE"], "max": cfg["MAX_PRICE"],
+                   {**stamp(), "cfg": {"min": cfg["MIN_PRICE"], "max": None,
                                         "longT": cfg["LONG_SCORE"], "shortT": cfg["SHORT_SCORE"]},
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results)), rows=rows)
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked)), rows=rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
