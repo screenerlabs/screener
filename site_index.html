@@ -895,7 +895,7 @@ async function scan() {
     }
     list = list.filter(s2 => !(n(s2.chg) != null && n(s2.chg) >= 15));
     list = list.slice(0, c.cnt);
-    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.picks = (r && r.picks) || []; if (state.picks.length) { state.stocks = keep.concat(state.picks.map(function (pk) { return { t: pk.t, name: pk.name || "", price: n(pk.price), chg: n(pk.chg), vol: null, avg: null, rel: n(pk.rel), mcap: null, headline: "", newsUrl: null, d: null, b: null, st: "done", m: c.mkt, pick: true, score: pk.fin != null ? pk.fin : null, x: { grade: pk.grade, gradeNew: pk.grade, newScore: pk.newScore, newRank: pk.newRank, atr: n(pk.atr), stop: n(pk.stop), target3: n(pk.target), rr: n(pk.rr), horizon: n(pk.horizon), near: true, dist: 0, sup: null, pBounce: null, planSize: pk.size || null } }; })); } state.tab = "hawk"; state.focus = null;
+    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.session = (r && r.session) || ""; state.picks = (r && r.picks) || []; if (state.picks.length) { state.stocks = keep.concat(state.picks.map(function (pk) { return { t: pk.t, name: pk.name || "", price: n(pk.price), chg: n(pk.chg), vol: null, avg: null, rel: n(pk.rel), mcap: null, headline: "", newsUrl: null, d: null, b: null, st: "done", m: c.mkt, pick: true, score: pk.fin != null ? pk.fin : null, x: { grade: pk.grade, gradeNew: pk.grade, newScore: pk.newScore, newRank: pk.newRank, atr: n(pk.atr), stop: n(pk.stop), target3: n(pk.target), rr: n(pk.rr), horizon: n(pk.horizon), near: true, dist: 0, sup: null, pBounce: null, planSize: pk.size || null } }; })); } state.tab = "hawk"; state.focus = null;
     save(); render();
     if (!list.length) { setStatus(L("<b>لم أجد أسهماً تطابق الشروط الآن.</b> جرّب توسيع نطاق السعر أو تقليل الحجم النسبي أو حد التداول بالدولار.", "<b>No stocks match right now.</b> Try a wider price range, a lower relative volume or a lower dollar-volume floor.")); return; }
     await runDetails(list);
@@ -1188,7 +1188,7 @@ function render() {
   renderTabs(); renderRegime(); renderAlerts(); renderReport();
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
-  $("meta").textContent = state.stocks.length ? (state.asOf ? L("البيانات: ", "Data: ") + state.asOf + (function () { try { var m = String(state.asOf).match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/); if (!m) return ""; var t = new Date(m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":00-05:00").getTime(); var mins = Math.round((Date.now() - t) / 60000); if (mins > 25) return " · " + L("اللقطة قديمة (" + mins + " دقيقة) — اضغط «ابدأ الفحص» للتحديث", "snapshot is " + mins + " min old — press Scan to refresh"); } catch (e) {} return ""; })() : "") : "";
+  $("meta").textContent = state.stocks.length ? (state.asOf ? L("البيانات: ", "Data: ") + state.asOf + (function () { try { var m = String(state.asOf).match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/); if (!m) return ""; var t = new Date(m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":00-05:00").getTime(); var mins = Math.round((Date.now() - t) / 60000); if (state.session === "open" && mins > 25) return " · " + L("اللقطة قديمة (" + mins + " دقيقة) — اضغط «ابدأ الفحص» للتحديث", "snapshot is " + mins + " min old — press Scan to refresh"); } catch (e) {} return ""; })() : "") : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
   if (state.tab === "hawk") { $("meta").textContent = ""; $("list").innerHTML = hawkHTML(); return; }
   if (PRO && state.tab === "opps") state.tab = "all";
@@ -1227,7 +1227,7 @@ function cardHTML(s) {
   if (x.newScore != null) chips += `<span class="chip" title="${L("درجة القاعدة الجديدة (0-100)", "new-rule score (0-100)")}">${L("درجة جديدة", "new")} ${x.newScore}</span>`;
   if (s.cat === "short" && x.sh && x.sh.grade) { chips += `<span class="grade ${x.sh.grade}" title="${L("تقدير البيع (فحوصات جانب البيع)", "Short grade (sell-side checks)")}">${L("بيع", "Short")} ${x.sh.grade}</span><span class="chip" title="${L("الدرجة المرجحة", "Weighted score")}">${L("درجة", "score")} ${Math.round(s.score ?? 0)}</span>`; } else if (x.grade) chips += `<span class="grade ${x.grade}" title="${L("التقدير", "Grade")}">${x.grade}</span>`;
   if (isW(s)) chips += `<span class="chip star">${L("في قايمتي", "Watchlist")}</span>`;
-  if (x.star) chips += `<span class="chip star">${L("ارتداد محتمل · عائد", "Likely bounce · reward")} ${x.rr.toFixed(1)}×</span>`;
+  if (x.star) chips += `<span class="chip star">${L("ارتداد محتمل · عائد", "Likely bounce · reward")} ${x.rr.toFixed(1)} : 1</span>`;
   if (s.cat) chips += `<span class="chip ${s.cat === "na" ? "load" : s.cat}">${catLabel(s.cat, mOf(s))}${s.score != null ? " · " + s.score : ""}</span>`;
   if (x.bounce != null) chips += `<span class="chip ${x.near ? "good" : ""}">${L("ارتداد", "Bounce")} <span class="num">${x.bounce}</span></span>`;
   if (x.broken) chips += `<span class="chip bad">${L("دعم مكسور", "Broken support")}</span>`;
@@ -1315,7 +1315,7 @@ function cardHTML(s) {
         <li><span>${L("مستوى الإلغاء", "Stop level")}</span><span class="num">${f2(x.stop)}</span></li>
         ${x.size ? `<li><span>${L("حجم الصفقة المقترح", "Suggested position")}</span><span><span class="num">${x.size.shares}</span> ${L("سهم", "shares")} · <span class="num">${CUR(mOf(s))}${big(x.size.value)}</span></span></li>
         <li><span>${L("خسارتك لو ضرب الإلغاء", "Your loss if stopped")}</span><span class="num">${CUR(mOf(s))}${f2(x.size.risk)}</span></li>` : `<li><span>${L("حجم الصفقة", "Position size")}</span><span class="small">${L("اكتب رأس مالك في الفلاتر", "Enter your capital in the filters")}</span></li>`}
-        <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? (Math.abs(x.rr - 1) < 0.005 ? "1:1" : x.rr.toFixed(2) + "×") : "—"}</span></li>
+        <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? x.rr.toFixed(2) + " : 1" : "—"}</span></li>
         <li><span>${L("درجة الارتداد", "Bounce score")}</span><span class="num">${x.bounce ?? "—"}</span></li>
       </ul>
       <div class="chips" style="margin-top:8px">${Object.keys(SIGN).map(k => x.sig?.[k] ? `<span class="chip ${["rsi", "vol", "candle", "vwap"].includes(k) ? "good" : "bad"}">${SIGN[k]}</span>` : "").join("") || `<span class="chip">${L("لا إشارات تأكيد", "No confirmation signals")}</span>`}</div>
@@ -1806,7 +1806,7 @@ function pickHTML(s, side) {
   const x = s.x || {}, sh = side === "short", p = sh ? x.sh : x, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0;
   const entry = n(s.price), tgt = p.target, stp = p.stop, size = sh ? p.size : x.size, rr = p.rr;
   const gain = size && tgt != null ? Math.abs(tgt - entry) * size.shares : null;
-  const adv = PRO ? `<div class="keys" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><small>${sh ? L("المقاومة", "Resistance") : L("الدعم", "Support")}</small><span class="num">${f2(sh ? p.res : x.sup)}</span></div><div><small>${L("الاحتمال", "Odds")}</small><span class="num">${pp(sh ? p.p : x.pBounce)}</span></div><div><small>${L("العائد", "Reward")}</small><span class="num">${rr != null ? rr.toFixed(1) + "×" : "—"}</span></div><div><small>${L("المالية", "Financial")}</small><span class="num">${s.score ?? "—"}</span></div></div>` : "";
+  const adv = PRO ? `<div class="keys" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><small>${sh ? L("المقاومة", "Resistance") : L("الدعم", "Support")}</small><span class="num">${f2(sh ? p.res : x.sup)}</span></div><div><small>${L("الاحتمال", "Odds")}</small><span class="num">${pp(sh ? p.p : x.pBounce)}</span></div><div><small>${L("العائد للمخاطرة", "Reward to risk")}</small><span class="num">${rr != null ? rr.toFixed(1) + " : 1" : "—"}</span></div><div><small>${L("المالية", "Financial")}</small><span class="num">${s.score ?? "—"}</span></div></div>` : "";
   return `<article class="pick ${sh ? "sh" : ""}">
     <div class="top"><div><div class="tk"><i></i><span class="tk">${esc(s.t)}</span></div><div class="nm">${esc(s.name || "")}</div></div>
     <div class="px"><div class="num">${entry != null ? cur + f2(entry) : "—"}</div><div class="chg num ${up ? "up" : "down"}">${pct(s.chg)}</div></div></div>
@@ -1837,7 +1837,7 @@ function hawkHTML() {
   const mood = rs === "up" ? [L("السوق النهارده رايق", "The market is calm today"), L("ينفع تشتغل بحجم صفقة عادي.", "Normal position sizes are fine.")]
     : rs === "down" ? [L("السوق النهارده نازل، خليك حذر", "The market is falling today, be careful"), L("قلل حجم الصفقات، والمكشوف ممكن يبقى أنسب.", "Trade smaller; shorts may fit better.")]
     : rs === "side" ? [L("السوق النهارده محايد", "The market is mixed today"), L("اشتغل على الأقوى بس.", "Stick to the strongest setups.")]
-    : [L("حالة السوق لسه مش معروفة", "Market state not known yet"), L("اعمل فحص عشان أعرف.", "Run a scan so I can check.")];
+     : (state.picks && state.picks.length ? [L("الاختيار جاهز من السيرفر", "Picks are ready from the server"), L("حالة السوق مش جزء من الفحص ده.", "Market state is not part of this scan.")] : [L("حالة السوق لسه مش معروفة", "Market state not known yet"), L("اعمل فحص عشان أعرف.", "Run a scan so I can check.")]);
   const side = state.hawkSide === "short" && mk !== "EGX" ? "short" : "long";
   let h = `<section class="hawk"><div class="mood ${rs === "up" ? "up" : rs === "down" ? "down" : ""}"><i></i><div><b>${mood[0]}</b><span class="small" dir="auto">${mood[1]}${g?.note ? " " + esc(g.note) : ""}</span></div></div>`;
   if (mk !== "EGX") h += `<div class="seg" role="group" aria-label="${L("نوع الصيد", "Hunt type")}"><button type="button" data-hawkside="long" aria-pressed="${side === "long"}">${L("صيد شراء", "Buy hunt")} · <span class="num">${H.green.length}</span></button><button type="button" data-hawkside="short" aria-pressed="${side === "short"}">${L("صيد مكشوف", "Short hunt")} · <span class="num">${H.shorts.length}</span></button></div>`;
@@ -1853,12 +1853,12 @@ function hawkHTML() {
         var _g = { A: 0, B: 0, C: 0 }; _all.forEach(function (s) { if (s.x && s.x.grade && _g[s.x.grade] != null) _g[s.x.grade]++; });
         var _why = [];
         var _noData = _all.filter(function (s) { return s.st !== "done"; }).length; if (_noData) _why.push(L("ما اتحللوش " + _noData, "not analyzed " + _noData));
-        var _noTech = _all.filter(function (s) { return s.st === "done" && !(s.b && s.b.bars && s.b.bars.length >= 10); }).length; if (_noTech) _why.push(L("من غير بيانات فنية " + _noTech, "no technical data " + _noTech));
+        var _noTech = (state.picks && state.picks.length) ? 0 : _all.filter(function (s) { return s.st === "done" && !(s.b && s.b.bars && s.b.bars.length >= 10); }).length; if (_noTech) _why.push(L("من غير بيانات فنية " + _noTech, "no technical data " + _noTech));
         var _broke = _all.filter(function (s) { return s.x && s.x.broke; }).length; if (_broke) _why.push(L("كسروا الدعم " + _broke, "broke support " + _broke));
         var _warn = _all.filter(function (s) { return s.x && s.x.red && s.x.red.length; }).length; if (_warn) _why.push(L("عليهم تحذير " + _warn, "flagged " + _warn));
         h += `<div class="small" style="margin:-4px 0 10px">` + L("اتفحص " + _all.length + " سهم · التقديرات A " + _g.A + " · B " + _g.B + " · C " + _g.C, _all.length + " scanned · grades A " + _g.A + " · B " + _g.B + " · C " + _g.C)
           + (_why.length ? " — " + esc(_why.join(" · ")) : "") + `</div>`;
-        var _unr = (state.unranked || []);
+        var _unr = (state.picks && state.picks.length) ? [] : (state.unranked || []);
         if (_unr.length) {
           var _miss = {}; _unr.forEach(function (u) { (_unr && u.missing || []).forEach(function (k) { _miss[k] = (_miss[k] || 0) + 1; }); });
           var _mline = Object.keys(_miss).map(function (k) { return k + " " + _miss[k]; }).join(" · ");
@@ -1929,7 +1929,7 @@ function shortPointHTML(s) {
       <li><span>${L("بيع على المكشوف عند", "Short at")}</span><span class="num">${cur}${f2(s.price)}</span></li>
       <li><span>${L("الهدف (أقرب دعم تحت)", "Target (nearest support below)")}</span><span class="num up">${f2(sh.target)}</span></li>
       <li><span>${L("الستوب (فوق المقاومة)", "Stop (above resistance)")}</span><span class="num down">${f2(sh.stop)}</span></li>
-      <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${sh.rr != null ? sh.rr.toFixed(2) + "×" : "—"}</span></li>
+      <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${sh.rr != null ? sh.rr.toFixed(2) + " : 1" : "—"}</span></li>
       ${sh.size ? `<li><span>${L("عدد الأسهم", "Shares")}</span><span class="num">${sh.size.shares}</span></li><li><span>${L("خسارتك لو ضرب الستوب", "Your loss if stopped")}</span><span class="num">${cur}${f2(sh.size.risk)}</span></li>` : ""}
     </ul>
     <p class="small">${L("قوة المقاومة: ", "Resistance strength: ")}${sh.agree ? L("يومي وأسبوعي متفقين · ", "daily and weekly agree · ") : ""}${sh.round ? L("رقم صحيح · ", "round number · ") : ""}${sh.nearMA ? L("قريب من متوسط · ", "near a moving average · ") : ""}${L("الاحتمال = محاكاة الهدف تحت والستوب فوق، معدّل بإشارات الضعف.", "Probability = simulation with target below and stop above, adjusted by weakness signals.")}</p>
@@ -1949,7 +1949,7 @@ function pointsHTML(s, body) {
     [pos == null ? L("غير متاح", "Not available") : L(`واقف عند ${pos.toFixed(0)}% من نطاق السنة${pos > 80 ? "، قريب من القمة" : pos < 20 ? "، قريب من القاع" : ""}`, `At ${pos.toFixed(0)}% of the 52-week range${pos > 80 ? ", near the high" : pos < 20 ? ", near the low" : ""}`), pos == null ? "" : pos > 80 ? "y" : "g"],
     [L(`أقرب دعم ${f2(x.sup)} · أقرب مقاومة ${f2(x.target ?? x.sh?.res)}`, `Nearest support ${f2(x.sup)} · nearest resistance ${f2(x.target ?? x.sh?.res)}`), ""],
     [L(`${okN} من 6 عوامل تمام${(x.red || []).length ? ` · ${x.red.length} تحذير` : "، ومفيش تحذير"}`, `${okN} of 6 factors check out${(x.red || []).length ? ` · ${x.red.length} warning(s)` : ", no warnings"}`), x.grade === "A" ? "g" : x.grade === "B" ? "y" : "r"],
-    [x.sup && x.pBounce != null ? L(`احتمال الارتداد ${pp(x.pBounce)} · العائد ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · الدعم مكسور" : ""}`, `Bounce odds ${pp(x.pBounce)} · reward ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · support broken" : ""}`) : L("مش متاح", "Not available"), x.broken ? "r" : x.near && x.pBounce >= .5 ? "g" : "y"],
+    [x.sup && x.pBounce != null ? L(`احتمال الارتداد ${pp(x.pBounce)} · العائد ${x.rr != null ? x.rr.toFixed(1) + " : 1" : "—"}${x.broken ? " · الدعم مكسور" : ""}`, `Bounce odds ${pp(x.pBounce)} · reward ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · support broken" : ""}`) : L("مش متاح", "Not available"), x.broken ? "r" : x.near && x.pBounce >= .5 ? "g" : "y"],
     [x.sim ? L(`بكرة غالباً بين ${f2(x.sim.r1[0])} و${f2(x.sim.r1[1])}`, `Tomorrow likely ${f2(x.sim.r1[0])}–${f2(x.sim.r1[1])}`) : L("مش متاح", "Not available"), ""],
     [L(`الدرجة المالية ${s.score ?? "—"} من 100 · البيانات ${dqTxt(s)}`, `Financial score ${s.score ?? "—"} of 100 · data ${dqTxt(s)}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
     [x.season ? L(`الشهر ده طلع ${x.season.up} من ${x.season.years} سنين`, `This month rose ${x.season.up} of ${x.season.years} years`) : L("غير متاح", "Not available"), x.seasonUp ? "g" : x.seasonDown ? "r" : ""],
@@ -1980,7 +1980,7 @@ function simpleBody(s) {
   const keys = [];
   if (x.target) keys.push([L("الهدف", "Target"), cur + f2(x.target)]);
   if (x.stop) keys.push([L("اخرج لو نزل تحت", "Exit if below"), cur + f2(x.stop)]);
-  if (x.rr != null) keys.push([L("المكسب مقابل الخسارة", "Reward vs risk"), x.rr.toFixed(1) + "×"]);
+  if (x.rr != null) keys.push([L("المكسب مقابل الخسارة", "Reward vs risk"), x.rr.toFixed(1) + " : 1"]);
   if (x.size) keys.push([L("تشتري كام سهم", "Shares to buy"), String(x.size.shares)]);
   else if (x.stop) keys.push([L("تشتري كام سهم", "Shares to buy"), L("اكتب رأس مالك فوق", "Enter capital above")]);
   return `<p class="verdict" dir="auto">${lines.join(" ")}</p>

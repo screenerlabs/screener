@@ -1264,8 +1264,11 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
     state, note = session_state(now)
+    # وقت البيانات اللي استُخدمت فعلاً، مش وقت توليد الملف
+    _last = last_session_date(now)
+    _stamp = (_last.strftime("%Y-%m-%d") + " 16:00") if state == "closed" else now.strftime("%Y-%m-%d %H:%M")
     return {
-        "asOf": now.strftime("%Y-%m-%d %H:%M") + " ET — " + note,
+        "asOf": _stamp + " ET — " + note,
         "session": state,
         "spy20d": spy20,
         "universe": universe_total if universe_total is not None else len(rows),
@@ -1360,13 +1363,49 @@ def api_tech(row, bars, spy20, etf, etf20):
 # ============================================================
 # 5) تحليل سهم واحد
 # ============================================================
+# عطل البورصة الأمريكية (NYSE) — أي يوم هنا مش جلسة تداول
+US_HOLIDAYS = {
+    "2025-01-01", "2025-01-20", "2025-02-17", "2025-04-18", "2025-05-26", "2025-06-19",
+    "2025-07-04", "2025-09-01", "2025-11-27", "2025-12-25",
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
+    "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+}
+AR_WD = {0: "الاثنين", 1: "الثلاثاء", 2: "الأربعاء", 3: "الخميس", 4: "الجمعة", 5: "السبت", 6: "الأحد"}
+AR_MO = {1: "يناير", 2: "فبراير", 3: "مارس", 4: "أبريل", 5: "مايو", 6: "يونيو",
+         7: "يوليو", 8: "أغسطس", 9: "سبتمبر", 10: "أكتوبر", 11: "نوفمبر", 12: "ديسمبر"}
+
+
+def _is_session_day(d):
+    return d.weekday() < 5 and d.isoformat() not in US_HOLIDAYS
+
+
+def last_session_date(now_et):
+    """آخر جلسة تداول فعلية: النهارده لو يوم تداول وعدّى 9:30، وإلا آخر يوم تداول قبله."""
+    d = now_et.date()
+    if _is_session_day(d) and now_et.time() >= dt.time(9, 30):
+        return d
+    d -= dt.timedelta(days=1)
+    while not _is_session_day(d):
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def _session_label(d):
+    return f"آخر جلسة: {AR_WD[d.weekday()]} {d.day} {AR_MO[d.month]}"
+
+
 def session_state(now_et):
+    d = now_et.date()
     t = now_et.time()
+    if not _is_session_day(d):
+        return "closed", _session_label(last_session_date(now_et))
     if dt.time(4, 0) <= t < dt.time(9, 30):
         return "premarket", "بيانات جلسة ما قبل الافتتاح"
     if dt.time(9, 30) <= t < dt.time(16, 0):
         return "open", "السوق مفتوح — بيانات لحظية قد تتأخر ~15 دقيقة"
-    return "closed", "السوق مقفول — الأرقام من آخر جلسة"
+    return "closed", _session_label(last_session_date(now_et))
 
 
 def analyze(sym, cfg, base=None):
