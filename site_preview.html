@@ -1062,7 +1062,7 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
     let sh = num(o.shares) || shares(entry, o.size);
     let stop = num(o.stop), target = num(o.target);
     if (side === "long") {
-      if (stop == null) stop = entry * (1 - RULES.long.stopPct);
+      if (stop == null) stop = entry * (1 - BHDay.RULES.long.stopPct);
       if (target == null) target = entry * (1 + RULES.long.targetPct);
       if (!(stop < entry && target > entry)) return null;
     } else {
@@ -3891,7 +3891,7 @@ function dayPreProvParts(r) {
   if (!(entry > 0)) return { plan: null, src: "none", res: null };
   const dly = Array.isArray(r.daily) ? r.daily : [], atr = BHDay.atr14(dly);
   let stop = n(r.preLow);
-  if (!(stop > 0) || stop >= entry) stop = (atr > 0 && atr < entry * 0.5) ? entry - 2 * atr : entry * (1 - RULES.long.stopPct);
+  if (!(stop > 0) || stop >= entry) stop = (atr > 0 && atr < entry * 0.5) ? entry - 2 * atr : entry * (1 - BHDay.RULES.long.stopPct);
   return dayPlanTarget(r, entry, stop);
 }
 function dayPreProvPlan(r) { return dayPreProvParts(r).plan; }
@@ -4005,7 +4005,7 @@ function dayLongPlanParts(r, entryOverride) {
   const base = dayMainPlan(r) || r.zone?.plan;
   let entry = entryOverride != null && n(entryOverride) > 0 ? n(entryOverride) : (base ? base.entry : n(r.price));
   let stop = base && n(base.stop) > 0 && n(base.stop) < entry ? n(base.stop) : null;
-  if (stop == null || (entry - stop) / entry > 0.15) stop = entry * (1 - RULES.long.stopPct);
+  if (stop == null || (entry - stop) / entry > 0.15) stop = entry * (1 - BHDay.RULES.long.stopPct);
   return dayPlanTarget(r, entry, stop);
 }
 function dayPlanFor(kind, i, entryOverride) {
