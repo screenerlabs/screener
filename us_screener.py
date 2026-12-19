@@ -1749,8 +1749,13 @@ def clean(v):
     return v
 
 
-def publish_json(path, payload, rows=None, min_rows=1):
-    """نشر ذرّي: مفيش استبدال لملف منشور بملف فاضي أو بجلسة أقدم."""
+def publish_json(path, payload, rows=None, min_rows=1, min_ratio=None, board=False):
+    """نشر ذرّي: مفيش استبدال لملف منشور بملف فاضي أو بجلسة أقدم أو بلوحة أصغر.
+
+    board=True لأي ملف هو لوحة الموقع (scan.json): لو الجديد جاي من جلسة ما قبل
+    الافتتاح، أو عدد أسهمه أقل بكتير من المنشور، بيتكتب في ملف لوحده واللوحة
+    المنشورة تفضل زي ما هي.
+    """
     try:
         old = json.load(open(path, encoding="utf-8"))
     except Exception:
@@ -1758,7 +1763,21 @@ def publish_json(path, payload, rows=None, min_rows=1):
     if rows is not None and len(rows) < min_rows:
         log(f"  مش بنستبدل {os.path.basename(path)}: مفيش صفوف كفاية ({len(rows)})")
         return False
-    new_d = str(payload.get("asOf") or "")[:10]
+    n_old = len((old or {}).get("stocks") or [])
+    n_new = len(payload.get("stocks") or [])
+    asof = str(payload.get("asOf") or "")
+    if board and old and n_old >= 200:
+        if "ما قبل الافتتاح" in asof or "premarket" in asof.lower():
+            side = path[:-5] + "_preopen.json" if path.endswith(".json") else path + "_preopen.json"
+            write_json(side, payload)
+            log(f"  بيانات ما قبل الافتتاح اتحفظت في {os.path.basename(side)} — لوحة الجلسة المغلقة ({n_old} سهم) فضلت منشورة")
+            return False
+        if min_ratio is not None and n_new < n_old * min_ratio:
+            side = path[:-5] + "_partial.json" if path.endswith(".json") else path + "_partial.json"
+            write_json(side, payload)
+            log(f"  مش بنستبدل {os.path.basename(path)}: {n_new} سهم مقابل {n_old} منشور — اتحفظت في {os.path.basename(side)}")
+            return False
+    new_d = asof[:10]
     old_d = str((old or {}).get("asOf") or "")[:10]
     if old and old_d and new_d and new_d < old_d:
         log(f"  مش بنستبدل {os.path.basename(path)}: الجديد ({new_d}) أقدم من المنشور ({old_d})")
@@ -2370,7 +2389,7 @@ def main():
         if not _status["ok"]:
             log("  ⛔ " + _status["reason"])
             raise SystemExit(1)
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows)
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows, min_ratio=0.5, board=True)
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
         for r in results:
