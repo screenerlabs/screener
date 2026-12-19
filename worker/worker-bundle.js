@@ -849,18 +849,23 @@ async function fadeScanRoute() {
   for (const s0 of charted) {
     try {
       const bars = await dayChart(s0.ticker, "5m", "1d", true);
-      const ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+      let ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
         return m < "09:30" || m > "16:00"; });
+      /* مفيش تداول خارج الجلسة (زي الويكند): بنستخدم إقفال آخر جلسة ونقول ده على الكارت */
+      if (!ext.length) ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+        return m >= "09:30" && m <= "16:00"; });
       if (!ext.length) continue;
       const isPre = new Date(ext[0][0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }) < "09:30";
-      if (session === "none") session = isPre ? "pre" : "post";
+      const lastHour = new Date(ext[ext.length - 1][0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+      const atClose = !isPre && lastHour <= "16:00";
+      if (session === "none") session = isPre ? "pre" : atClose ? "close" : "post";
       const last = ext[ext.length - 1], price = last[4], prev = s0.prevClose;
       if (!(price > 0) || !(prev > 0)) continue;
       const chg = (price / prev - 1) * 100;
       if (chg > -10 || price < 5 || price > 20) continue;
       rows.push(Object.assign({}, s0, { prePrice: price, preChgPct: chg, preTime: new Date(last[0] * 1000).toISOString(),
         preHigh: Math.max(...ext.map(b => b[2])), preLow: Math.min(...ext.map(b => b[3])), preVol: ext.reduce((a, b) => a + (b[5] || 0), 0),
-        session: isPre ? "pre" : "post", bars5m: ext.slice(-80) }));
+        session: isPre ? "pre" : atClose ? "close" : "post", bars5m: ext.slice(-80) }));
     } catch (e) { /* skip one name */ }
   }
   rows.sort((a, b) => a.preChgPct - b.preChgPct);
