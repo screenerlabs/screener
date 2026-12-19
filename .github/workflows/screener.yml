@@ -11,7 +11,7 @@ on:
         description: "full = تحليل كامل ، quick = فحص سريع ، preview = نشر الصفحة بالبيانات المنشورة بدون فحص"
         default: full
         type: choice
-        options: [full, quick, preview]
+        options: [full, quick, preview, restore]
       ticker:
         description: "رمز سهم لتحليله لوحده (اختياري) — مثال AAPL"
         required: false
@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -58,7 +59,22 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Restore a saved payload
+        if: steps.m.outputs.mode == 'restore'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          RUN_ID="${{ inputs.ticker }}"
+          test -n "$RUN_ID" || { echo "::error::restore needs the run id in the ticker input"; exit 1; }
+          rm -rf /tmp/art && mkdir -p /tmp/art
+          gh run download "$RUN_ID" -n github-pages -D /tmp/art
+          rm -rf site && cp -r /tmp/art site
+          python -c "import json;s=json.load(open('site/data/api/scan.json'));print('restored scan:',s.get('asOf'),'stocks',len(s.get('stocks') or []),'picks',sum(1 for x in (s.get('stocks') or []) if x.get('grade') in ('A','B')))"
+
       - name: Keep last results
+        if: steps.m.outputs.mode != 'restore'
+        run: |
         run: |
           mkdir -p site/data/one
           OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
@@ -77,6 +93,10 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          if [ "${{ steps.m.outputs.mode }}" = "restore" ]; then
+            echo "restore mode: deploying the saved payload as it was published, no scan"
+            exit 0
+          fi
           if [ "${{ steps.m.outputs.mode }}" = "preview" ]; then
             echo "preview mode: publishing the page with the data already live, no scan of any kind"
             exit 0
@@ -88,6 +108,7 @@ jobs:
           fi
 
       - name: Add app files
+        if: steps.m.outputs.mode != 'restore'
         run: |
           cp site_index.html site/index.html
           if [ -f site_preview.html ]; then cp site_preview.html site/preview.html; fi
