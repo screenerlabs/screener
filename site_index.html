@@ -1850,9 +1850,30 @@ function analyze(s) {
     x.newsNegative = d.newsVerdict === "negative";
     const dv = P && n(s.avg) ? P * n(s.avg) : P && n(s.vol) ? P * n(s.vol) : null;
     x.univ = mOf(s) === "EGX" ? true : P != null && P >= BHRules.RULES.minPrice && (dv == null || dv >= BHRules.RULES.minDollarVol);
-    /* الخروج: ستوب 2 ATR تحت الدخول وهدف 4 ATR فوقه، وأقصى مدة 20 جلسة. يعني العائد 1:2 */
+    /* الخروج: الهدف عند أول مقاومة فوق الدخول. مفيش مقاومة → 4 ATR (زي الأول).
+       صافي العائد بعد العمولات أقل من المخاطرة → مفيش خطة، والكارت بيقول السبب. */
     const pl = BHRules.plan(P, x.atr);
-    if (pl) { x.stop = pl.stop; x.target = pl.target; x.rr = pl.rr; x.maxDays = pl.maxDays; }
+    if (pl) { x.stop = pl.stop; x.target = pl.target; x.rr = pl.rr; x.maxDays = pl.maxDays; x.tpSrc = "4x"; x.tpRes = null; }
+    if (pl && bars.length >= 20) {
+      try {
+        const Z0 = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: bars, price: P });
+        const res = [];
+        for (const tf of Object.keys(Z0.zones || {})) for (const zz of (((Z0.zones || {})[tf] || {}).res || [])) {
+          const lo = n(zz.lo); if (lo != null && lo > P * 1.001) res.push(lo);
+        }
+        if (res.length) {
+          const t0 = Math.round(Math.min.apply(null, res) * 100) / 100;
+          const sh0 = Math.floor((n(BHRules.RULES.size) || 500) / P);
+          const risk0 = (P - pl.stop) * sh0;
+          const net0 = (t0 - P) * sh0 - (sh0 > 0 ? Math.min(Math.max(0.35, 0.0035 * sh0), 0.01 * sh0 * P) + Math.min(Math.max(0.35, 0.0035 * sh0), 0.01 * sh0 * t0) + 0.0000278 * sh0 * t0 + Math.min(0.000166 * sh0, 8.3) : 0);
+          const rrNet = risk0 > 0 ? net0 / risk0 : 0;
+          if (rrNet < 1) {
+            x.noPlan = L(`أول مقاومة ${f2(t0)} قريبة أوي — صافي العائد بعد العمولات ${rrNet.toFixed(2)}× المخاطرة، مفيش خطة.`, `The first resistance at ${f2(t0)} is too close — net of commissions it pays ${rrNet.toFixed(2)}x the risk, so there is no plan.`);
+            x.target = null; x.rr = null; x.tpSrc = "tight"; x.tpRes = t0;
+          } else { x.target = t0; x.rr = rrNet; x.tpSrc = "res"; x.tpRes = t0; }
+        }
+      } catch (e) {}
+    }
     if (pl && bars.length >= 15) x.sim = simulate(bars, P, n(t.impliedVol), [x.sup].filter(Boolean), x.target, x.stop);
   }
 
@@ -3136,7 +3157,8 @@ function pickHTML(s, side, soft) {
       </div>
       <p class="small">${L(`الستوب = الدخول − 2 ATR، والهدف = الدخول + 4 ATR. لو ما وصلش لواحد منهم في ${x.maxDays || 20} جلسة اقفل على الإقفال.`, `Stop = entry − 2 ATR, target = entry + 4 ATR. If neither is hit within ${x.maxDays || 20} sessions, exit at the close.`)}</p>
       <p class="small">${size ? L(`لو غلط هتخسر حوالي ${cur}${f2(size.risk)}، ولو صح هتكسب حوالي ${cur}${f2(gain)}.`, `If wrong you lose about ${cur}${f2(size.risk)}; if right you gain about ${cur}${f2(gain)}.`) : L("اكتب رأس مالك فوق عشان أحسبلك عدد الأسهم.", "Enter your capital above so I can size the trade.")}</p>
-    </details>
+          ${x.tpSrc === "res" ? `<p class="small"><b>${L(`الهدف: أول مقاومة ${cur}${f2(x.tpRes)}`, `Target: the first resistance at ${cur}${f2(x.tpRes)}`)}</b></p>` : x.tpSrc === "4x" ? `<p class="small"><b>${L("مفيش مقاومة فوق — الهدف 4 أضعاف المخاطرة", "No resistance above — the target is 4x the risk")}</b></p>` : x.noPlan ? `<p class="small down"><b>${esc(x.noPlan)}</b></p>` : ""}
+</details>
     <div class="pacts two"><button type="button" class="go" data-${sh ? "papersh" : "paper"}="${esc(s.t)}">${sh ? L("مكشوف", "Short") : L("شراء", "Buy")}</button><button type="button" class="go2" data-exit="${esc(s.t)}" title="${esc(L("سجّل الخروج من تاب صفقاتي", "Record the exit in My trades"))}">${sh ? L("تغطية", "Cover") : L("بيع", "Sell")}</button></div>
     <button type="button" class="more" data-focus="${esc(s.t)}">${L("كل التفاصيل", "All details")}</button>
   </article>`;
