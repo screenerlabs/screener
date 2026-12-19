@@ -132,19 +132,6 @@ def is_plain_equity(q):
     return not any(w in name for w in BAD_WORDS)
 
 
-def rel_volume(vol, avg, now_et):
-    """الحجم النسبي بشكل أمين: نقارن زيه بزيه.
-    - داخل الجلسة: الحجم لحد دلوقتي ÷ (المتوسط اليومي × نسبة الوقت اللي عدّى).
-    - بره الجلسة: حجم آخر جلسة كاملة ÷ المتوسط اليومي، ومعلّم إنه آخر جلسة.
-    """
-    t = now_et.time()
-    if dt.time(9, 30) <= t < dt.time(16, 0):
-        elapsed = (t.hour * 60 + t.minute) - (9 * 60 + 30)
-        frac = max(0.02, min(1.0, elapsed / 390.0))
-        return round(vol / (avg * frac), 2), "time_adjusted", now_et.strftime("%Y-%m-%d")
-    return round(vol / avg, 2), "last_session", (now_et - dt.timedelta(days=1)).strftime("%Y-%m-%d")
-
-
 def build_table(quotes, cfg):
     """يطبق الفلاتر ويرتب حسب الحجم النسبي ويعيد العدد المطلوب فقط."""
     rows = []
@@ -161,9 +148,8 @@ def build_table(quotes, cfg):
             continue
         if mcap is not None and mcap < cfg["MIN_MCAP"]:
             continue
-        now_et = dt.datetime.now(ET)
-        rel, rel_basis, rel_asof = rel_volume(vol, avg, now_et)
-        if rel is not None and rel < cfg["MIN_REL_VOLUME"]:
+        rel = vol / avg
+        if rel < cfg["MIN_REL_VOLUME"]:
             continue
         dollar = price * vol
         if dollar < cfg.get("MIN_DOLLAR_VOLUME", 0):
@@ -173,7 +159,6 @@ def build_table(quotes, cfg):
             "name": q.get("longName") or q.get("shortName") or q.get("symbol"),
             "price": r2(price), "chg": r2(q.get("regularMarketChangePercent")),
             "vol": int(vol), "avg": int(avg), "rel": r2(rel),
-            "relBasis": rel_basis, "volAsOf": rel_asof,
             "hi": r2(q.get("regularMarketDayHigh")), "lo": r2(q.get("regularMarketDayLow")),
             "mcap": mcap, "dollar": dollar,
         })
@@ -181,95 +166,7 @@ def build_table(quotes, cfg):
     if df.empty:
         return df
     df = df.drop_duplicates("t")
-    df = df.sort_values(["vol"], ascending=False)
-    # الحجم النسبي الحقيقي: نفس النافذة الزمنية على آخر 10 جلسات (شموع 5 دقائق)
-    try:
-        import relvol
-        now_et = dt.datetime.now(ET)
-        cand = df.head(int(cfg["TOP_N"]) * 3).copy()
-        with ThreadPoolExecutor(max_workers=6) as ex:
-            futs = {ex.submit(relvol.rel_volume_intraday, t, now_et): t for t in cand["t"]}
-            got = {}
-            for f in as_completed(futs):
-                try:
-                    got[futs[f]] = f.result()
-                except Exception:
-                    got[futs[f]] = None
-        for i, r in cand.iterrows():
-            g = got.get(r["t"]) or {}
-            cand.at[i, "rel"] = g.get("rel")
-            cand.at[i, "relBasis"] = g.get("basis")
-            cand.at[i, "volAsOf"] = g.get("asof")
-            cand.at[i, "relWindow"] = g.get("window")
-            cand.at[i, "relAvg"] = g.get("avg")
-            cand.at[i, "relToday"] = g.get("today")
-        df = cand
-    except Exception as e:
-        log("تعذر حساب الحجم النسبي بالنافذة: %s" % e)
-    # ---- حجم ما قبل الافتتاح من TradingView (مصدر واحد لكل الأسهم) ----
-    try:
-        import relvol as _rv
-        now_et2 = dt.datetime.now(ET)
-        pm_source = None
-        if now_et2.time() < dt.time(9, 30):
-            exmap = {}
-            for q in quotes:
-                e = (q.get("exchange") or "").upper()
-                exmap[(q.get("symbol") or "").upper()] = "NASDAQ" if e in ("NMS", "NGM", "NCM") else ("NYSE" if e in ("NYQ", "NYS") else "AMEX")
-            pm = _rv.tv_premarket(list(df["t"]), exmap)
-            if pm:
-                pm_source = "TradingView"
-            # ملف تاريخ لبناء متوسط 10 جلسات
-            hist_path = os.path.join(cfg.get("SITE") or ".", "data", "api", "premarket_hist.json")
-            try:
-                hist = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}
-            except Exception:
-                hist = {}
-            today_key = now_et2.strftime("%Y-%m-%d")
-            for i, r in df.iterrows():
-                g = pm.get(r["t"]) or {}
-                vol_pm = g.get("pm_vol")
-                if vol_pm in (None, 0):
-                    vol_pm = _rv.nasdaq_premarket(r["t"]) if pm_source is None else vol_pm
-                    if vol_pm:
-                        pm_source = "Nasdaq"
-                days = hist.get(r["t"], {})
-                if vol_pm:
-                    days[today_key] = vol_pm
-                    hist[r["t"]] = days
-                past = [v for d, v in sorted(days.items()) if d != today_key and v][-10:]
-                if vol_pm and len(past) >= 10:
-                    avg = sum(past) / len(past)
-                    df.at[i, "rel"] = round(vol_pm / avg, 2)
-                    df.at[i, "relBasis"] = "premarket_tv"
-                    df.at[i, "relWindow"] = "04:00–09:30 ET"
-                    df.at[i, "relToday"] = int(vol_pm)
-                    df.at[i, "relAvg"] = int(avg)
-                    df.at[i, "relSrc"] = pm_source
-                    df.at[i, "volAsOf"] = now_et2.strftime("%Y-%m-%d %H:%M ET")
-                else:
-                    df.at[i, "rel"] = None
-                    df.at[i, "relBasis"] = "premarket_building"
-                    df.at[i, "relToday"] = int(vol_pm) if vol_pm else None
-                    df.at[i, "relAvg"] = None
-                    df.at[i, "relSrc"] = pm_source
-                    df.at[i, "relWindow"] = "04:00–09:30 ET"
-                    df.at[i, "volAsOf"] = now_et2.strftime("%Y-%m-%d %H:%M ET")
-                    df.at[i, "pmDollar"] = (vol_pm or 0) * (g.get("pm_close") or r["price"] or 0)
-                    df.at[i, "pmChg"] = g.get("pm_chg")
-            try:
-                os.makedirs(os.path.dirname(hist_path), exist_ok=True)
-                json.dump(hist, open(hist_path, "w", encoding="utf-8"), ensure_ascii=False)
-            except Exception:
-                pass
-            if df["rel"].notna().any():
-                df = df.sort_values(["rel", "vol"], ascending=False, na_position="last")
-            else:
-                df = df.sort_values(["pmDollar", "pmChg"], ascending=False, na_position="last")
-            return df.head(int(cfg["TOP_N"])).reset_index(drop=True)
-    except Exception as e:
-        log("تعذر جلب حجم ما قبل الافتتاح: %s" % e)
-    df = df.sort_values(["rel", "vol"], ascending=False, na_position="last")
+    df = df.sort_values(["rel", "vol"], ascending=False)
     return df.head(int(cfg["TOP_N"])).reset_index(drop=True)
 
 
@@ -1023,9 +920,6 @@ def api_scan(rows, spy20):
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
-            "relBasis": r.get("relBasis"), "volAsOf": r.get("volAsOf"), "relWindow": r.get("relWindow"),
-            "relToday": r.get("relToday"), "relAvg": r.get("relAvg"), "relSrc": r.get("relSrc"),
-            "pmDollar": r.get("pmDollar"), "pmChg": r.get("pmChg"), "avgWindow": "3 شهور",
             "headline": "", "newsUrl": None,
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
@@ -1535,7 +1429,6 @@ def main():
     args = ap.parse_args()
 
     cfg = dict(CONFIG)
-    cfg["SITE"] = args.site or "."
     cfg.update(MIN_PRICE=args.min_price, MAX_PRICE=args.max_price, TOP_N=args.top, DEEP_N=args.deep,
                MIN_REL_VOLUME=args.min_rel, LONG_SCORE=args.long, SHORT_SCORE=args.short)
 
@@ -1577,14 +1470,12 @@ def main():
     results = []
     with ThreadPoolExecutor(max_workers=cfg["WORKERS"]) as ex:
         futs = {ex.submit(analyze, r["t"], cfg, r): r["t"] for r in deep_rows}
-        failed = {}
         for i, f in enumerate(as_completed(futs), 1):
             sym = futs[f]
             try:
                 results.append(f.result())
                 log(f"  ({i}/{len(futs)}) {sym} ✓")
             except Exception as e:
-                failed[sym] = str(e)[:180] or "فشل التحليل"
                 log(f"  ({i}/{len(futs)}) {sym} ✗ {e}")
     if not results:
         log("فشل تحليل كل الأسهم.")
@@ -1598,17 +1489,7 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
-        # scan.json = بالضبط الأسهم اللي الفحص الكامل بيحللها، والفاشل بيتسجل بسببه
-        scan = api_scan(deep_rows, spy20)
-        for st in scan.get("stocks", []):
-            if st["ticker"] in failed:
-                st["status"] = "failed"
-                st["error"] = failed[st["ticker"]]
-            else:
-                st["status"] = "ok"
-        scan["failed"] = failed
-        scan["coverage"] = round(100.0 * len(results) / max(1, len(deep_rows)), 1)
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), scan, rows=deep_rows)
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20), rows=rows)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),

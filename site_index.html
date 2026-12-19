@@ -328,7 +328,7 @@ footer b{color:var(--ink)}
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div></footer>
 
-<script src="bh_data.js?v=1797618429"></script>
+<script src="bh_data.js?v=1797657475"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -420,7 +420,7 @@ function scoreOf(f, x) {
 function catOf(score) {
   const c = cfg();
   if (score == null) return "na";
-  return score >= c.longT ? "long" : score <= c.shortT ? "short" : "watch";
+  if (score != null && score <= c.shortT) return "watch"; if (n(x.chg) != null && n(x.chg) >= 15) { x.shortPaperOnly = true; return "short"; } return score >= c.longT ? "long" : "watch";
 }
 const CAT_AR = { long: "استثمار طويل الأجل", watch: "مراقبة", short: "بيع على المكشوف", na: "بيانات ناقصة" };
 const CAT_EN = { long: "Long-term investment", watch: "Watch", short: "Short sell", na: "Incomplete data" };
@@ -503,7 +503,7 @@ function analyze(s) {
   const d = s.d || {}, t = s.b || {}, f = d.fundamentals || {};
   const bars = parseBars(t.bars), P = n(s.price);
   const x = { bars: bars.length };
-  x.atr = atrOf(bars) ?? n(t.atr14);
+  x.hi52w = n(d.high52w) || x.hi52w; x.atr = atrOf(bars) ?? n(t.atr14);
   {
     /* لو الشموع مش شاملة النهارده، ضيف مدى النهارده للـ ATR عشان ما يطلعش صغير بزيادة في الأيام اللي فيها حركة كبيرة */
     const lb = bars[bars.length - 1], dh = n(d.dayHigh), dl = n(d.dayLow);
@@ -571,7 +571,7 @@ function analyze(s) {
     const T = res.filter(v => v > P).sort((a, b) => a - b)[0];
     if (S) {
       x.sup = S; x.dist = (P - S) / x.atr; x.distPct = (P / S - 1) * 100;
-      x.stop = S - .5 * x.atr;
+      x.stop = S - .5 * x.atr; if (x.atr) { x.stop = P - 3 * x.atr; x.target3 = P + 3 * x.atr; x.horizon = 10; }
       const wk = arr(L.weeklySupport), dl = arr(L.dailySupport);
       const agree = wk.some(w => dl.some(v => Math.abs(w - v) <= .5 * x.atr)) && (wk.some(w => Math.abs(w - S) <= .5 * x.atr) && dl.some(v => Math.abs(v - S) <= .5 * x.atr));
       const round = [1, .5, .25].some(u => Math.abs(S / u - Math.round(S / u)) * u <= S * .01 && (u >= .5 || S < 5));
@@ -874,6 +874,62 @@ async function scan() {
   } catch (e) {
     setStatus("<b>" + esc(errMsg(e)) + "</b>");
   } finally { busy = false; lock(); }
+}
+
+/* NEW_GRADE: قاعدة التقدير الجديدة من باك تسته — متوسط ترتيب النسبة في 3 عوامل */
+function pctRank(arr, val, higherBetter) {
+  const n = arr.length;
+  if (!n || val == null) return null;
+  const v = arr.filter(x => x != null).sort((a, b) => a - b);
+  if (!v.length) return null;
+  let below = 0;
+  v.forEach(x => { if (x < val) below++; });
+  const p = below / Math.max(1, v.length - 1);
+  return higherBetter ? p : 1 - p;
+}
+
+function computeNewGrades() {
+  const mk = cfg().mkt;
+  const list = state.stocks.filter(s => mOf(s) === mk && s.st === "done");
+  if (!list.length) return;
+  const fin = [], vol = [], prox = [];
+  list.forEach(s => {
+    const x = s.x || {};
+    fin.push(n(s.score));
+    const atr = n(x.atr), px = n(s.price);
+    vol.push(atr != null && px ? atr / px : null);
+    const hi = n(x.hi52w);
+    prox.push(hi && px ? px / hi : null);
+  });
+  list.forEach(s => {
+    const x = s.x || {};
+    const atr = n(x.atr), px = n(s.price);
+    const r1 = pctRank(fin, n(s.score), true);
+    const r2 = pctRank(vol, atr != null && px ? atr / px : null, false);
+    const r3 = pctRank(prox, n(x.hi52w) && px ? px / n(x.hi52w) : null, true);
+    const parts = [r1, r2, r3].filter(v => v != null);
+    s.newScore = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : null;
+    s.newParts = { fin: r1, vol: r2, prox: r3, n: parts.length };
+  });
+  const scored = list.filter(s => s.newScore != null).sort((a, b) => b.newScore - a.newScore);
+  scored.forEach((s, i) => { s.newRank = scored.length > 1 ? 1 - i / (scored.length - 1) : 1; });
+  scored.forEach(s => {
+    const x = s.x || {};
+    const px = n(s.price), atr = n(x.atr), sup = n(x.support);
+    const nearSup = sup != null && atr != null && px != null && (px - sup) <= atr && !x.broke;
+    const tooHot = (n(s.chg) != null && n(s.chg) >= 15) || (n(x.chg5) != null && n(x.chg5) >= 25);
+    const blocked = !!(x.dilution || x.negNews || (x.sh && x.sh.block));
+    let g = "C";
+    if (s.newRank >= 0.90 && nearSup && !tooHot && !blocked) g = "A";
+    else if (s.newRank >= 0.80 && nearSup && !tooHot && !blocked) g = "B";
+    x.gradeNew = g;
+    x.grade = g;
+  });
+}
+
+function hotList() {
+  const mk = cfg().mkt;
+  return state.stocks.filter(s => mOf(s) === mk && ((n(s.chg) != null && n(s.chg) >= 15) || (n(s.x?.chg5) != null && n(s.x.chg5) >= 25)));
 }
 
 async function runDetails(list) {
