@@ -458,16 +458,17 @@ def rank_pool(rows, cfg):
         def _sec(r):
             f = sec_fundamentals(r["t"])
             if not f:
-                return r["t"], None
+                return r["t"], None, None
             m = {"pm": f.get("pm"), "rg": f.get("rg"), "eg": None, "de": None, "cr": f.get("cr"),
                  "fcf": f.get("fcf"), "ocf": f.get("ocf"), "egFwd": None, "rec": None,
                  "above": (stats.get(r["t"]) or {}).get("above"), "rsSpy": None}
             sc, _i, _g, _t = score_metrics(m)
-            return r["t"], sc
+            return r["t"], sc, m
         with ThreadPoolExecutor(max_workers=6) as ex:
-            for t, sc in ex.map(_sec, still):
+            for t, sc, m in ex.map(_sec, still):
                 if sc is not None:
                     scores[t] = sc
+                    finm[t] = m          # من غير ده bh-rules بيشوف fin فاضي ويرجّع صفر ترتيب
         got = sum(1 for r in still if scores.get(r["t"]) is not None)
         log(f"  SEC XBRL رجّع درجة مالية لـ {got} من {len(still)}")
     # الترتيب والتقدير من bh-rules.js نفسه (نفس الملف اللي الصفحة بتحمّله)
