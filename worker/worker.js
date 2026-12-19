@@ -442,11 +442,13 @@ async function advStockRoute(t) {
 }
 
 
-/* ---------- Advanced day trading (bh-day.js): his two scans ---------- */
+/* ---------- Advanced day trading (bh-day.js): mover, gap and pre-market scans ---------- */
 const DAY_UA = { "User-Agent": "Mozilla/5.0", Accept: "application/json" };
 const dayJ = async (url, headers) => { const r = await fetch(url, { headers: headers || DAY_UA }); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); };
 const daySleep = ms => new Promise(r => setTimeout(r, ms));
-const DAY_MAX = 8;   /* subrequest budget on the free plan: 8 names x 4 fetches + the three gainer lists */
+const DAY_MAX = 8;          /* names detailed per scan: the free plan allows ~50 subrequests a request */
+const PRE_PAGES = 6;        /* screener pages of 250 names each, most active first */
+const PRE_DETAIL = 6;       /* names given the full fetch in the pre-market scan */
 
 async function dayGainers() {
   const out = new Map();
@@ -462,8 +464,8 @@ async function dayGainers() {
   }
   return [...out.values()];
 }
-async function dayChart(t, interval, range) {
-  const r = await dayJ(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=false`);
+async function dayChart(t, interval, range, pre) {
+  const r = await dayJ(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=${pre ? "true" : "false"}`);
   const c = r.chart.result[0], q = c.indicators.quote[0], ts = c.timestamp || [];
   return ts.map((x, i) => [x, q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(r => r[1] != null && r[2] != null && r[3] != null && r[4] != null);
 }
@@ -482,8 +484,7 @@ async function dayNews(t) {
 }
 let DAY_CIKS = null;
 async function dayCik(t) {
-  const ua = SEC_UA;
-  if (!DAY_CIKS) { const r = await dayJ("https://www.sec.gov/files/company_tickers.json", { "User-Agent": ua }); DAY_CIKS = new Map(Object.values(r).map(x => [String(x.ticker).toUpperCase(), x.cik_str])); }
+  if (!DAY_CIKS) { const r = await dayJ("https://www.sec.gov/files/company_tickers.json", { "User-Agent": SEC_UA }); DAY_CIKS = new Map(Object.values(r).map(x => [String(x.ticker).toUpperCase(), x.cik_str])); }
   return DAY_CIKS.get(t.toUpperCase().replace("-", ".")) || DAY_CIKS.get(t.toUpperCase()) || null;
 }
 async function dayFilings(t) {
@@ -496,27 +497,109 @@ async function dayFilings(t) {
     return out;
   } catch (e) { return []; }
 }
-async function momScanRoute() {
-  const all = (await dayGainers()).filter(x => x.price >= 1 && x.price <= 20 && x.changePct >= 10).sort((a, b) => b.changePct - a.changePct);
-  const g = all.slice(0, DAY_MAX);
+async function momScanRoute(watch) {
+  const gapOpen = x => x.open > 0 && x.prevClose > 0 && x.open / x.prevClose - 1 >= 0.10;
+  const all = (await dayGainers()).filter(x => x.price >= 1 && x.price <= 20 && (x.changePct >= 10 || gapOpen(x))).sort((a, b) => (b.changePct || 0) - (a.changePct || 0));
+  let pool = all.slice();
+  const miss = (watch || []).filter(t => !pool.some(x => x.ticker === t));
+  if (miss.length) {
+    try {
+      const r = await dayJ(`https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(miss.join(","))}`);
+      for (const q of r.quoteResponse.result || []) pool.unshift({ ticker: q.symbol, name: q.shortName || q.longName || "", price: q.regularMarketPrice ?? null,
+        prevClose: q.regularMarketPreviousClose ?? null, open: q.regularMarketOpen ?? null, changePct: q.regularMarketChangePercent ?? null, exchange: q.fullExchangeName || "", watch: true });
+    } catch (e) { miss.forEach(t => { const x = all.find(y => y.ticker === t); if (x) pool.unshift(x); }); }
+  }
+  pool = pool.filter((x, i) => pool.findIndex(y => y.ticker === x.ticker) === i);
+  const g = pool.slice(0, DAY_MAX);
   const stocks = [];
   for (const s of g) {
     try {
-      const [b5, d1, nw, fl] = await Promise.all([dayChart(s.ticker, "5m", "15d"), dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]);
-      stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-170), news: nw, filings: fl }));
+      const [b5, d1, nw, fl] = await Promise.all([dayChart(s.ticker, "5m", "15d", false), dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]);
+      stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-60), news: nw, filings: fl }));
     } catch (e) { stocks.push(Object.assign({}, s, { bars5m: [], daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
-  return { ok: true, asOf: new Date().toISOString(), stocks, universe: all.length, checked: g.length, capped: DAY_MAX };
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: pool.length, checked: g.length, capped: DAY_MAX };
 }
 async function shortScanRoute() {
   const all = (await dayGainers()).filter(x => x.open && x.prevClose && x.open / x.prevClose - 1 >= 0.10 && x.open >= 3).sort((a, b) => b.open / b.prevClose - a.open / a.prevClose);
   const g = all.slice(0, DAY_MAX);
   const stocks = [];
   for (const s of g) {
-    try { const [d1, nw, fl] = await Promise.all([dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]); stocks.push(Object.assign({}, s, { daily: d1.slice(-170), news: nw, filings: fl })); }
+    try { const [d1, nw, fl] = await Promise.all([dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]); stocks.push(Object.assign({}, s, { daily: d1.slice(-60), news: nw, filings: fl })); }
     catch (e) { stocks.push(Object.assign({}, s, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
   return { ok: true, asOf: new Date().toISOString(), stocks, universe: all.length, checked: g.length, capped: DAY_MAX };
+}
+
+/* ---------- pre-market watchlist ---------- */
+let CRUMB = null;
+async function crumb() {
+  if (CRUMB) return CRUMB;
+  const r = await fetch("https://fc.yahoo.com", { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual" });
+  const raw = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : [r.headers.get("set-cookie") || ""];
+  const cookie = raw.map(c => String(c).split(";")[0]).filter(Boolean).join("; ");
+  const c = await (await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: { "User-Agent": "Mozilla/5.0", Cookie: cookie } })).text();
+  if (!c || c.length > 40 || /</.test(c)) throw new Error("no Yahoo crumb");
+  CRUMB = { c, cookie }; return CRUMB;
+}
+async function yq(url, body) {
+  const k = await crumb(), sep = url.includes("?") ? "&" : "?";
+  const r = await fetch(url + sep + "crumb=" + encodeURIComponent(k.c), { method: body ? "POST" : "GET",
+    headers: { "User-Agent": "Mozilla/5.0", Cookie: k.cookie, "Content-Type": "application/json", Accept: "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error(url + " " + r.status);
+  return r.json();
+}
+async function dayUniverse() {
+  const out = [];
+  for (let page = 0; page < PRE_PAGES; page++) {
+    try {
+      const r = await yq("https://query1.finance.yahoo.com/v1/finance/screener?lang=en-US&region=US", { size: 250, offset: page * 250, sortField: "dayvolume", sortType: "DESC",
+        quoteType: "EQUITY", topOperator: "AND", query: { operator: "AND", operands: [{ operator: "eq", operands: ["region", "us"] }, { operator: "btwn", operands: ["intradayprice", 0.8, 20] }, { operator: "gt", operands: ["dayvolume", 50000] }] } });
+      const q = (r.finance && r.finance.result && r.finance.result[0] && r.finance.result[0].quotes) || [];
+      q.forEach(x => { if (x.symbol && !/[^A-Z.\-]/.test(x.symbol)) out.push(x.symbol); });
+      if (q.length < 250) break;
+    } catch (e) { break; }
+  }
+  return [...new Set(out)];
+}
+async function preScanRoute() {
+  let syms = [];
+  try { syms = await dayUniverse(); } catch (e) { return { ok: false, reason: "universe_unavailable", detail: String(e.message || e).slice(0, 80), stocks: [] }; }
+  const rows = [];
+  let session = "none";
+  for (let i = 0; i < syms.length; i += 150) {
+    try {
+      const r = await yq(`https://query1.finance.yahoo.com/v7/finance/quote?symbols=${syms.slice(i, i + 150).join(",")}`);
+      for (const q of r.quoteResponse.result || []) {
+        if (q.quoteType && q.quoteType !== "EQUITY") continue;
+        const pre = q.marketState === "PRE" || q.marketState === "PREPRE";
+        const usePre = q.preMarketPrice != null && (pre || q.postMarketPrice == null || (q.preMarketTime || 0) > (q.postMarketTime || 0));
+        const price = usePre ? q.preMarketPrice : q.postMarketPrice, t = usePre ? q.preMarketTime : q.postMarketTime;
+        const prev = usePre ? (pre ? q.regularMarketPrice : q.regularMarketPreviousClose) : q.regularMarketPrice;
+        if (!(price > 0) || !(prev > 0)) continue;
+        const chg = (price / prev - 1) * 100;
+        if (session === "none") session = usePre ? "pre" : "post";
+        if (chg >= 10 && price >= 1 && price <= 20) rows.push({ ticker: q.symbol, name: q.shortName || q.longName || "", prevClose: prev, prePrice: price, preChgPct: chg,
+          preTime: t ? new Date(t * 1000).toISOString() : null, session: usePre ? "pre" : "post", avgVol10d: q.averageDailyVolume10Day ?? null,
+          floatShares: q.floatShares ?? null, sharesOutstanding: q.sharesOutstanding ?? null });
+      }
+    } catch (e) { /* one batch failing is fine */ }
+    await daySleep(120);
+  }
+  rows.sort((a, b) => b.preChgPct - a.preChgPct);
+  const stocks = [];
+  for (const s of rows.slice(0, PRE_DETAIL)) {
+    try {
+      const r = await dayChart(s.ticker, "5m", "1d", true);
+      const ext = r.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }); return s.session === "pre" ? m < "09:30" : m > "16:00"; });
+      const d1 = await dayDaily(s.ticker);
+      const [nw, fl] = await Promise.all([dayNews(s.ticker), dayFilings(s.ticker)]);
+      stocks.push(Object.assign({}, s, { preHigh: ext.length ? Math.max(...ext.map(b => b[2])) : null, preLow: ext.length ? Math.min(...ext.map(b => b[3])) : null,
+        preVol: ext.reduce((a, b) => a + (b[5] || 0), 0), daily: d1.slice(-60), news: nw, filings: fl }));
+    } catch (e) { stocks.push(Object.assign({}, s, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+  }
+  return { ok: true, asOf: new Date().toISOString(), session, universe: syms.length, matches: rows.length, checked: stocks.length, capped: PRE_DETAIL, stocks };
 }
 
 export default {
@@ -542,8 +625,9 @@ export default {
     let body, ttl = 300;
     try {
       if (path === "/advScan") { body = await advScanRoute(); ttl = 900; }
-      else if (path === "/momScan") { body = await momScanRoute(); ttl = 60; }
+      else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w); ttl = 60; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
+      else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
       else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }

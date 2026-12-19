@@ -115,7 +115,13 @@
       return fetch(WORKER + "/advScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     }
     var mMom = p.match(/^\[BH:momScan\]/i);
-    if (mMom) return fetch(WORKER + "/momScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+    if (mMom) {
+      var mw = p.match(/^Watchlist:\s*([A-Za-z.,\- ]+)$/m);
+      var wq = mw ? "&w=" + encodeURIComponent(mw[1].split(",").map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).join(",")) : "";
+      return fetch(WORKER + "/momScan?t=x" + wq, { cache: "no-store" }).then(function (r) { return r.json(); });
+    }
+    var mPre = p.match(/^\[BH:preScan\]/i);
+    if (mPre) return fetch(WORKER + "/preScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mSh = p.match(/^\[BH:shortScan\]/i);
     if (mSh) return fetch(WORKER + "/shortScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mAdvT = p.match(/^\[BH:advStock\s+([A-Za-z0-9.\-]{1,12})\]/i);

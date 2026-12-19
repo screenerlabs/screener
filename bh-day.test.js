@@ -38,4 +38,31 @@ const rk = D.zoneRank([{ t: "A", ok: true, price: 10, rvol: 9, zone: { status: "
 is(rk.map(r => r.t).join("") === "BACD", "rank by distance to the shared support, offerings last: " + rk.map(r => r.t).join(""));
 // 7) patterns and levels run on real bars and return sane values
 for (const c of F.mom.slice(0, 40)) { const L = D.levels(c.bars, { prevClose: c.prevClose }); const px = c.bars[c.bars.length - 1][4]; is(L.res.every(x => x.p > px) && L.sup.every(x => x.p < px), "levels side " + c.t); is(Array.isArray(D.patterns(c.bars)), "patterns " + c.t); }
+// 8) v2 setups vs the Python study (real 5-min bars): flag bar, opening-range break, VWAP pullback, daily uptrend
+const S = JSON.parse(fs.readFileSync(path.join(__dirname, "setup_fixture.json")));
+for (const c of S) {
+  const e = c.exp, all = c.bars, ts = i => all[i][0] * 1000;
+  const fl = D.flagBar({ bars: all, prevClose: c.prevClose, avgVol5m: c.avgVol5m });
+  is((fl == null ? -1 : all.findIndex(b => b[0] * 1000 === fl)) === e.flag, `flag ${c.t} ${c.date}`);
+  const o = D.orbSetup({ bars: all, prevClose: c.prevClose, avgVol5m: c.avgVol5m });
+  is(o.gapper === e.gap, `gapper ${c.t} ${c.date} ${o.why}`); eq(o.orh, e.orh, 0.006, "orh " + c.t); eq(o.orl, e.orl, 0.006, "orl " + c.t);
+  is((o.trigAt == null ? null : all.findIndex(b => b[0] * 1000 === o.trigAt)) === e.trig, `orb trigger ${c.t} ${c.date}`);
+  is(o.status === (e.trig != null ? "triggered" : "expired"), "orb status full day " + c.t);
+  if (o.plan) { is(Math.abs(o.plan.entry - (e.orh + 0.01)) < 0.011 && o.plan.stop <= e.orl * 0.995 + 1e-9 && o.plan.loss - o.plan.feeIn - o.plan.feeStop <= 25 + 1e-9, "orb plan " + c.t); }
+  const early = D.orbSetup({ bars: all.slice(0, 1), prevClose: c.prevClose, avgVol5m: c.avgVol5m }); is(early.status === "waiting", "orb waiting after the first bar " + c.t);
+  const v = D.vwapSetup({ bars: all, flagAt: fl });
+  is((v.touchAt == null ? null : all.findIndex(b => b[0] * 1000 === v.touchAt)) === e.touch, `vwap touch ${c.t} ${c.date}`);
+  const vc = D.vwapSetup({ bars: all.slice(0, c.cut), flagAt: fl }); eq(vc.vwap, e.vwapAtCut, 0.006, "vwap value " + c.t);
+  if (vc.plan) is(Math.abs(vc.plan.stop / vc.plan.entry - 0.97) < 0.01 && vc.plan.loss - vc.plan.feeIn - vc.plan.feeStop <= 25 + 1e-9, "vwap plan " + c.t);
+  is(D.trendUp(c.daily).ok === e.trend, `trend ${c.t} ${c.date}`);
+}
+const sr = D.setupRank([{ t: "A", ok: true, price: 10, trend: { ok: false }, vw: { status: "above", plan: { entry: 9.9 } } }, { t: "B", ok: true, price: 10, trend: { ok: true }, vw: { status: "above", plan: { entry: 9 } } },
+  { t: "C", ok: true, price: 10, trend: { ok: true }, orb: { gapper: true, status: "waiting", plan: { entry: 10.1 } } }, { t: "E", ok: true, price: 10, trend: { ok: true }, cat: { offering: true }, orb: { gapper: true, status: "waiting", plan: { entry: 10 } } }]);
+is(sr.map(r => r.t).join("") === "CBAE", "setup rank: uptrend, live setup, closest; offerings last: " + sr.map(r => r.t).join(""));
+// 9) pre-market watchlist
+let pc = D.preCheck({ prevClose: 2, prePrice: 2.3, preHigh: 2.4, preVol: 500000, avgVol10d: 2e6 }); is(pc.ok && pc.gap === 15 && pc.preVolPct === 25, "pre ok");
+is(!D.preCheck({ prevClose: 2, prePrice: 2.1 }).ok && D.preCheck({ prevClose: 2, prePrice: 2.1 }).why.includes("gapSmall"), "pre gap small");
+is(D.preCheck({ prevClose: 20, prePrice: 25 }).why.includes("over20") && D.preCheck({ prevClose: 0.5, prePrice: 0.8 }).why.includes("under1"), "pre price band");
+const pr = D.preRank([{ t: "A", ok: true, gap: 50, trend: { ok: false } }, { t: "B", ok: true, gap: 12, trend: { ok: true }, cat: { tone: "pos", hasNews: true } }, { t: "C", ok: true, gap: 30, trend: { ok: true } }, { t: "E", ok: true, gap: 80, trend: { ok: true }, cat: { offering: true } }, { t: "F", ok: false, gap: 5 }]);
+is(pr.map(r => r.t).join("") === "BCAEF", "pre rank: uptrend, positive news, gap; offerings last: " + pr.map(r => r.t).join(""));
 console.log(`${ok}/${ok + bad} checks passed`); process.exit(bad ? 1 : 0);

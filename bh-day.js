@@ -394,8 +394,103 @@
     return filings.some(x => x && Date.parse(x.accepted || x.filed) >= from && ((/^8-K/i.test(x.form || "") && /2\.02/.test(x.items || "")) || /^(10-Q|10-K|20-F)$/i.test(x.form || "")));
   }
 
-  /* what the backtest says, for the journal comparison */
-  const BASELINE = { longAuto: -6.0, random: -6.2, longZone: -0.3, shortRule2326: 0.4, shortRule1922: 2.9 };
 
-  return { RULES, BASELINE, TF_ORDER, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
+  /* ---------- v2 (tested on 5-min bars Oct 2 – Dec 18 2026): what helped ----------
+     1) daily uptrend: yesterday's close > 20-day average > 50-day average
+     2) stock that OPENED 10%+ up, $1–20, first 5-min bar 5x+ its usual volume: buy-stop 1 cent over the first 5-min high,
+        stop under the first 5-min low, target 4x the risk
+     3) flying stock: buy-limit at VWAP on the first pullback, stop 3% under, target 4x (12%)
+     4) entries only in the first 90 minutes (until 11:00 New York)
+     Did NOT help: selling half at +10%, a confirming candle, small float, supports on daily/15m/5m only. */
+  RULES.setup = { gapMin: 0.10, minPrice: 1, maxPrice: 20, openRvol: 5, lastSlot: 17, vwapStopPct: 0.03, rMult: 4 };
+  const slotOf = t => Math.floor((nyParts(t).min - 570) / 5);   // 0 = the 9:30 bar, 17 = the 10:55 bar (last one in the first 90 minutes)
+  const cents = v => Math.round(v * 100) / 100, centsDown = v => Math.floor(v * 100 + 1e-7) / 100;
+  function trendUp(rawDaily) {
+    const c = parseDaily(rawDaily).map(r => r.c);
+    if (c.length < 50) return { ok: false, known: false };
+    const mean = a => a.reduce((x, y) => x + y, 0) / a.length, last = c[c.length - 1], s20 = mean(c.slice(-20)), s50 = mean(c.slice(-50));
+    return { ok: last > s20 && s20 > s50, known: true, close: r2(last), sma20: r2(s20), sma50: r2(s50) };
+  }
+  /* first bar (after 9:30) when the stock was "flying": $1–20, up 10%+, volume 5x+, close above the high so far. Returns its time or null */
+  function flagBar(o) {
+    const R = RULES.long, b = parseBars(o && o.bars), pc = num(o && o.prevClose), avg = num(o && o.avgVol5m);
+    if (!(pc > 0) || !(avg > 0)) return null;
+    let hod = -Infinity;
+    for (let i = 0; i < b.length; i++) {
+      const s = slotOf(b[i].t);
+      if (i > 0 && s >= 1 && s <= 66 && b[i].c >= R.minPrice && b[i].c <= R.maxPrice && b[i].c / pc - 1 >= R.minChg && b[i].v >= R.minRvol * avg && b[i].c > hod) return b[i].t;
+      hod = Math.max(hod, b[i].h);
+    }
+    return null;
+  }
+  /* opening-range break on a stock that opened 10%+ up. o: { bars (today), prevClose, avgVol5m } */
+  function orbSetup(o) {
+    const S = RULES.setup, b = parseBars(o && o.bars), pc = num(o && o.prevClose), avg = num(o && o.avgVol5m);
+    if (!b.length || !(pc > 0)) return { gapper: false, why: ["noBars"], status: "none", plan: null };
+    const b0 = b[0], why = [];
+    if (slotOf(b0.t) !== 0) why.push("noOpenBar");
+    const gap = b0.o / pc - 1;
+    if (gap < S.gapMin) why.push("gapSmall");
+    if (b0.o < S.minPrice) why.push("under1");
+    if (b0.o > S.maxPrice) why.push("over20");
+    if (!(avg > 0)) why.push("noAvgVol"); else if (b0.v < S.openRvol * avg) why.push("noOpenBurst");
+    const orh = b0.h, orl = b0.l, entry = cents(orh + 0.01), stop = centsDown(orl * 0.995);
+    let trigAt = null;
+    for (let i = 1; i < b.length; i++) { const s = slotOf(b[i].t); if (s > S.lastSlot) break; if (b[i].h > orh) { trigAt = b[i].t; break; } }
+    const lastSlot = slotOf(b[b.length - 1].t);
+    const status = trigAt ? "triggered" : lastSlot >= S.lastSlot ? "expired" : "waiting";
+    const p = why.length ? null : plan({ side: "long", entry, stop, target: entry + S.rMult * (entry - stop) });
+    return { gapper: !why.length, why, gap: r2(gap * 100), orh: r2(orh), orl: r2(orl), status, trigAt, plan: p };
+  }
+  /* VWAP pullback on a flying stock. o: { bars (today), flagAt (ms, from flagBar) } */
+  function vwapSetup(o) {
+    const S = RULES.setup, b = parseBars(o && o.bars);
+    if (b.length < 2) return { status: "none", plan: null };
+    const vw = vwap(b), last = b[b.length - 1], v = vw[vw.length - 1], slot = slotOf(last.t);
+    const flagAt = num(o && o.flagAt);
+    let touchAt = null;
+    if (flagAt != null) for (let i = 1; i < b.length; i++) { if (b[i].t <= flagAt) continue; if (slotOf(b[i].t) > S.lastSlot) break; if (b[i].l <= vw[i - 1]) { touchAt = b[i].t; break; } }
+    const entry = cents(v), stop = centsDown(entry * (1 - S.vwapStopPct));
+    const status = flagAt == null ? "noFlag" : slot > S.lastSlot ? "late" : touchAt ? "touched" : last.c > v ? "above" : "below";
+    return { vwap: r2(v), status, touchAt, distPct: r2((last.c / v - 1) * 100), plan: plan({ side: "long", entry, stop, target: entry + S.rMult * (entry - stop) }) };
+  }
+  /* which plan the card shows: the opening-range break while it is live, else the VWAP pullback */
+  function mainSetup(row) {
+    if (row && row.orb && row.orb.gapper && row.orb.status !== "expired" && row.orb.plan) return "orb";
+    if (row && row.vw && row.vw.plan && ["above", "touched", "below"].includes(row.vw.status)) return "vwap";
+    return null;
+  }
+  /* order: no offering/bankruptcy first, daily uptrend first, a live setup first, then the closest to its entry */
+  function setupRank(rows) {
+    const bad = r => (r.cat && (r.cat.offering || r.cat.bankrupt) ? 1 : 0);
+    const up = r => (r.trend && r.trend.ok ? 0 : 1), live = r => (mainSetup(r) ? 0 : 1);
+    const dist = r => { const m = mainSetup(r), p = m === "orb" ? r.orb.plan : m === "vwap" ? r.vw.plan : null; return p && r.price > 0 ? Math.abs(r.price / p.entry - 1) : Infinity; };
+    return rows.slice().sort((a, b) => (b.ok - a.ok) || (bad(a) - bad(b)) || (up(a) - up(b)) || (live(a) - live(b)) || (dist(a) - dist(b)) || ((b.rvol || 0) - (a.rvol || 0)));
+  }
+
+  /* ---------- pre-market watchlist (prepared before 9:30 New York; the entry stays after the open) ----------
+     s: { prevClose, prePrice, preHigh, preLow, preVol, avgVol10d, floatShares, daily, news, filings } */
+  function preCheck(s) {
+    const S = RULES.setup, pc = num(s && s.prevClose), p = num(s && s.prePrice), why = [];
+    if (!(pc > 0) || !(p > 0)) return { ok: false, why: ["noBars"] };
+    const gap = p / pc - 1;
+    if (gap < S.gapMin) why.push("gapSmall");
+    if (p < S.minPrice) why.push("under1");
+    if (p > S.maxPrice) why.push("over20");
+    const avg = num(s.avgVol10d), pv = num(s.preVol);
+    return { ok: !why.length, why, gap: r2(gap * 100), price: p >= 1 ? r2(p) : Math.round(p * 10000) / 10000, preHigh: num(s.preHigh), preLow: num(s.preLow), preVol: pv,
+      preVolPct: avg > 0 && pv != null ? r2(pv / avg * 100) : null, float: num(s.floatShares) };
+  }
+  /* order: offering/bankruptcy last, daily uptrend first, positive news first, then the biggest gap */
+  function preRank(rows) {
+    const bad = r => (r.cat && (r.cat.offering || r.cat.bankrupt) ? 1 : 0), up = r => (r.trend && r.trend.ok ? 0 : 1);
+    const nw = r => (r.cat && r.cat.tone === "pos" ? 0 : r.cat && r.cat.hasNews && r.cat.tone !== "neg" ? 1 : 2);
+    return rows.slice().sort((a, b) => (b.ok - a.ok) || (bad(a) - bad(b)) || (up(a) - up(b)) || (nw(a) - nw(b)) || ((b.gap || 0) - (a.gap || 0)));
+  }
+
+  /* what the backtest says, for the journal comparison */
+  const BASELINE = { longAuto: -6.0, random: -6.2, longZone: -0.3, shortRule2326: 0.4, shortRule1922: 2.9,
+    chase: -7.5, orbUp: 4.7, orbUpN: 42, vwapUp90: -0.4, vwapUp90N: 85, bothUp: 0.5, bothUpN: 109, orbAll: -7.5, vwapAll: -4.0, partial: -8.3 };
+
+  return { RULES, BASELINE, TF_ORDER, preCheck, preRank, trendUp, flagBar, orbSetup, vwapSetup, mainSetup, setupRank, slotOf, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
 });
