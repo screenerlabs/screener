@@ -1,0 +1,9 @@
+{
+  "name": "besshawk",
+  "private": true,
+  "description": "BessHawk screener: page, rules and the data worker",
+  "scripts": {
+    "build:worker": "node worker/build-worker.mjs",
+    "test": "node bh-rules.test.js && node bh-adv.test.js && node bh-day.test.js"
+  }
+}

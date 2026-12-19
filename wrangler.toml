@@ -1,0 +1,9 @@
+# Cloudflare Workers Builds reads this file when the project's root directory is the repo root.
+# worker/wrangler.toml is the same project for a build rooted at worker/.
+name = "besshawk-data"
+main = "worker/worker-bundle.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[build]
+command = "node worker/build-worker.mjs"
