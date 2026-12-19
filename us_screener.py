@@ -982,7 +982,7 @@ def api_tech(row, bars, spy20, etf, etf20):
     tech = row.get("tech") or {}
     return {
         "bars": bars, "ma50": tech.get("dma50"), "ma200": tech.get("dma200"),
-        "vwapToday": tech.get("vwap"), "atr14": tech.get("atr"), "high52w": r.get("h52"),
+        "vwapToday": tech.get("vwap"), "atr14": tech.get("atr"), "high52w": row.get("h52"),
         "sectorEtf": etf or "", "sectorEtf20d": etf20, "spy20d": spy20, "impliedVol": None,
         "sources": [{"title": "Yahoo Finance historical", "url": f"https://finance.yahoo.com/quote/{row.get('t')}/history"}],
     }
