@@ -550,7 +550,7 @@ async function preScanRoute() {
   }
   const cands = [...pool.values()].filter(x => x.price != null && x.price >= 0.8 && x.price <= 20);
   const charted = cands.slice(0, PRE_CHART);
-  const rows = [], near = [];
+  const rows = [];
   let session = "none";
   for (const s0 of charted) {
     try {
@@ -600,7 +600,7 @@ async function fadeScanRoute() {
   }
   const cands = [...pool.values()].filter(x => x.prevClose != null && x.prevClose >= 5 && x.prevClose <= 24);
   const charted = cands.slice(0, FADE_CHART);
-  const rows = [];
+  const rows = [], near = [];
   let session = "none";
   for (const s0 of charted) {
     try {
