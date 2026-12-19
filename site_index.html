@@ -143,7 +143,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
     <div class="wrap">
     <div class="topbar">
       <div class="ctlrow">
-        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Simple</option><option value="advanced">Advanced</option></select>
+        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Long</option><option value="advanced">Gainers</option><option value="fade">Losers</option></select>
         <select id="themeSel" class="sel" aria-label="Theme"><option value="dark">ليلي</option><option value="light">نهاري</option></select>
         <select id="langSel" class="sel" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option></select>
       </div>
@@ -2294,7 +2294,7 @@ async function analyzeOne() {
 function lock() {
   const off = busy || !sample;
   $("scan").disabled = off; $("oneBtn").disabled = off;
-  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "advanced" ? (state.tab === "dshort" ? L("افحص فجوات الافتتاح", "Scan opening gaps") : dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الأسهم الطايرة", "Scan flying stocks")) : L("ابدأ الفحص", "Start scan");
+  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "fade" ? L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers") : STRAT === "advanced" ? (state.tab === "dshort" ? L("افحص فجوات الافتتاح", "Scan opening gaps") : dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الأسهم الطايرة", "Scan flying stocks")) : L("ابدأ الفحص", "Start scan");
   document.querySelectorAll("[data-accbtn]").forEach(b => b.disabled = busy || !sample || !db);
   document.querySelectorAll("[data-ext]").forEach(b => { b.disabled = busy || !sample; b.textContent = busy ? L("جاري الفحص…", "Scanning…") : extBtnLabel(); });
 }
@@ -2433,7 +2433,7 @@ const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + 
 
 function renderTabs() {
   if (STRAT === "advanced") { $("tabs").innerHTML = [["dlong", L("لونج", "Long")], ["dshort", L("شورت", "Short")], ["trades", L("صفقاتي", "My trades")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok).length : k === "dshort" ? Math.min(2, (state.dayshort?.rows || []).filter(r => r.ok).length) : TR.filter(z => z.status === "open" && z.m === "US" && inStrat(z)).length}</span></button>`).join(""); return; }
-  $("tabs").innerHTML = (PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR)).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt && inStrat(z)).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join("");
+  $("tabs").innerHTML = ((STRAT === "fade" ? [["dfade", L("الخاسرين", "Losers")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt && inStrat(z)).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join("");
 }
 
 function render() {
@@ -2442,6 +2442,7 @@ function render() {
   if (STRAT !== "advanced" && ["adv", "dlong", "dshort"].includes(state.tab)) state.tab = "hawk";
   renderTabs(); renderRegime(); renderAlerts(); renderReport();
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = dayLongHTML(); lock(); return; }
+  if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = fadeHTML(); lock(); return; }
   if (STRAT === "advanced" && state.tab === "dshort") { $("meta").textContent = ""; $("list").innerHTML = dayShortHTML(); lock(); return; }
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
@@ -3557,21 +3558,21 @@ $("filtClose").addEventListener("click", () => { $("filt").open = false; $("filt
 
 
 /* ---------- Advanced mode: أسهم 1–20$ بعد نتايج أرباح قوية أو شراء المطّلعين (bh-adv.js) ---------- */
-let STRAT = "simple"; try { STRAT = localStorage.getItem("bh.strat") === "advanced" ? "advanced" : "simple"; } catch (e) {}
+let STRAT = "simple"; try { const _st = localStorage.getItem("bh.strat"); STRAT = _st === "advanced" ? "advanced" : _st === "fade" ? "fade" : "simple"; } catch (e) {}
 const inStrat = z => (z.strat === "advanced") === (STRAT === "advanced");
 function syncControls() {
   try {
     const t = $("themeSel"); if (t) { t.options[0].text = L("ليلي", "Night"); t.options[1].text = L("نهاري", "Day"); t.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
     const l = $("langSel"); if (l) { l.options[0].text = "عربي"; l.options[1].text = "English"; l.value = LANG === "en" ? "en" : "ar"; }
-    const st = $("stratSel"); if (st) { st.options[0].text = "Simple"; st.options[1].text = "Advanced"; st.value = STRAT; }
+    const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Losers"; st.value = STRAT; }
   } catch (e) {}
 }
 function applyStrat() {
   document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
   if ($("stratSel")) $("stratSel").value = STRAT;
-  $("stratNote").textContent = STRAT === "fade" ? L("ارتداد المكشوف: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Short-cover bounce: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven.")
-    : STRAT === "advanced" ? L("Advanced: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. شورت: فجوة الافتتاح. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
-    : L("Simple: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Simple: A/B grades for stocks near support with good financials.");
+  $("stratNote").textContent = STRAT === "fade" ? L("Losers: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Losers: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven.")
+    : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. شورت: فجوة الافتتاح. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
+    : L("Long: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Long: A/B grades for stocks near support with good financials.");
 }
 const ADV_WHY = { noBars: ["مفيش بيانات أسعار كفاية", "Not enough price data"], under1: ["سعره أقل من 1$", "Price under $1"], over20: ["سعره أكتر من 20$", "Price over $20"], lowLiq: ["تداوله أقل من مليون$ في اليوم", "Trades under $1M a day"],
   offering: ["عليه طرح أسهم في آخر 60 يوم", "Share offering in the last 60 days"], jumpSmall: ["طلع أقل من 10% بعد النتايج", "Rose less than 10% after results"], earnTomorrow: ["النتايج نزلت النهارده، الإشارة بتتحسب بكرة على الإغلاق", "Results came out today; the signal is checked at tomorrow's close"],
@@ -4121,7 +4122,7 @@ function fadeCard(r, i) {
 }
 function fadeHTML() {
   const a = state.dayfade;
-  const head = `<section class="advbox"><h2>${L("ارتداد المكشوف", "Short-cover bounce")}<small>${L("أسهم 5–20$ نازلة 10%+ قبل الفتح، بمالية قوية، والهدف ارتداد بعد ما المكشوف يغطي", "$5–20 stocks down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover")}</small></h2>
+  const head = `<section class="advbox"><h2>${L("الخاسرين", "Losers")}<small>${L("أسهم 5–20$ نازلة 10%+ قبل الفتح، بمالية قوية، والهدف ارتداد بعد ما المكشوف يغطي", "$5–20 stocks down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover")}</small></h2>
     <ul class="rules small">
       <li>${L("الكون: أسهم أمريكية 5–20$ نازلة 10% أو أكتر في جلسة ما قبل الفتح (الرقم ظاهر على الكارت).", "Universe: US names $5–20 down 10%+ in the pre-market session (the number is on the card).")}</li>
       <li>${L("بوابة المالية: نفس إشارة القوة المالية بتاعة Simple، ولازم 50 أو أكتر، والسهم اللي مالياً ضعيف بيستبعد.", "Financial gate: the same strength signal Simple uses, 50 or better; a weak company is excluded.")}</li>
@@ -4142,8 +4143,8 @@ function fadeHTML() {
 }
 
 /* ---------- الأحداث ---------- */
-$("scan").addEventListener("click", () => (STRAT === "advanced" ? dayScan(state.tab === "dshort" ? "short" : dayPreTime() ? "pre" : "long") : scan()));
-$("stratSel").addEventListener("change", () => { STRAT = $("stratSel").value === "advanced" ? "advanced" : "simple"; try { localStorage.setItem("bh.strat", STRAT); } catch (e) {} applyStrat(); save(); render(); });
+$("scan").addEventListener("click", () => (STRAT === "advanced" ? dayScan(state.tab === "dshort" ? "short" : dayPreTime() ? "pre" : "long") : STRAT === "fade" ? fadeScan() : scan()));
+$("stratSel").addEventListener("change", () => { const _v = $("stratSel").value; STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple"; try { localStorage.setItem("bh.strat", STRAT); } catch (e) {} applyStrat(); save(); render(); });
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
@@ -4153,6 +4154,7 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); i
 $("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
 $("list").addEventListener("click", async e => {
+  if (e.target.closest("[data-fadescan]")) { fadeScan(); return; }
   const xb = e.target.closest("[data-exit]"); if (xb) { state.tab = "trades"; state.trMode = "paper"; render(); return; }
   if (STRAT === "advanced" && await dayClick(e)) return;
   const ab = e.target.closest("[data-accbtn]");
