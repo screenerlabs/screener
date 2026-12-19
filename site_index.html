@@ -1762,6 +1762,12 @@ function weekly() {
 /* ---------- الوضع البسيط ---------- */
 /* ---------- لوحة الصقر ---------- */
 function hawkSets() {
+  if (state.picks && state.picks.length) {
+    /* اللوحة بتعرض قائمة A/B اللي السيرفر بعتها زي ما هي — نفس صفوف «الكل» بنفس الشيبس، بدون فلترة محلية */
+    const _mk = cfg().mkt, _key = SORTS.grade;
+    const _pk = state.stocks.filter(s => mOf(s) === _mk && s.pick && s.st === "done" && s.x).sort((a, b) => _key(b) - _key(a));
+    return { green: _pk, watch: [], shorts: [], shWatch: [], excl: [], count: new Set(_pk) };
+  }
   const mk = cfg().mkt, done = state.stocks.filter(s => mOf(s) === mk && s.st === "done" && s.x);
   const key = SORTS.grade;
   const longs = done.filter(s => (s.x.grade === "A" || s.x.grade === "B") && (s.pick || (s.x.sup && !s.x.broken)) && s.cat !== "short").sort((a, b) => key(b) - key(a));
