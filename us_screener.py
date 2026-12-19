@@ -1934,14 +1934,27 @@ def _sec_get(url, as_json=True):
     global _ADV_LOCK
     if _ADV_LOCK is None:
         _ADV_LOCK = threading.Lock()
-    with _ADV_LOCK:
-        wait = 0.13 - (time.time() - _ADV_LAST[0])
-        if wait > 0:
-            time.sleep(wait)
-        _ADV_LAST[0] = time.time()
-    req = urllib.request.Request(url, headers={"User-Agent": SEC_UA})
-    with urllib.request.urlopen(req, timeout=20) as f:
-        raw = f.read()
+    last = None
+    for attempt in range(4):
+        with _ADV_LOCK:
+            wait = 0.26 - (time.time() - _ADV_LAST[0])
+            if wait > 0:
+                time.sleep(wait)
+            _ADV_LAST[0] = time.time()
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": SEC_UA})
+            with urllib.request.urlopen(req, timeout=20) as f:
+                raw = f.read()
+            break
+        except Exception as e:
+            last = e
+            code = getattr(e, "code", None)
+            if code in (429, 503, 502, 504):
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
+    else:
+        raise last
     if not as_json:
         return raw.decode("utf-8", "replace")
     return json.loads(raw.decode("utf-8", "replace"))
