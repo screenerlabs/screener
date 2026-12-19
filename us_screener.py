@@ -1489,7 +1489,7 @@ def main():
                     "rows": results})
         write_excel(results, os.path.join(args.site, "screener.xlsx"))
         spy20 = _spy20()
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20), rows=rows)
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(results, spy20), rows=results)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
