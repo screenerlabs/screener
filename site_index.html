@@ -960,7 +960,7 @@ async function detail(s) {
     logIt(s);
     if (isW(s)) wlUpdate(s);
   } catch (e) {
-    s.st = "err"; s.err = errMsg(e);
+    s.st = "err"; s.err = errMsg(e); try { s.estack = (e && e.stack ? String(e.stack).slice(0, 500) : ""); } catch (_e) {}
     if (e && (e.code === "rate_limited" || e.code === "not_granted")) { stopAll = true; setStatus("<b>" + esc(s.err) + "</b>"); }
   }
   save(); renderCard(s); renderTabs();
