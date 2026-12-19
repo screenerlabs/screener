@@ -1526,7 +1526,7 @@ function cardHTML(s) {
   if (parts.length < 2) return html;
   return `<div class="dgrid">` + parts.map(x => `<section class="dsec">${x}</section>`).join("") + `</div>`;
 }
-if (!PRO && s.st === "done") return head + `<div class="body">${simpleBody(s)}${acts}<details class="more" open><summary>${L("الملخص في نقط ▾", "Summary in points ▾")}</summary>${body}</details></div>`;
+if (!PRO && s.st === "done") return head + `<div class="body">${simpleBody(s)}${acts}<details class="more" open><summary>${L("الملخص في نقط ▾", "Summary in points ▾")}</summary>${secGrid(body)}</details></div>`;
   return head + `<div class="body">${secGrid(body)}${acts}</div>`;
 }
 
