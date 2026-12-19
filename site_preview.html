@@ -4060,14 +4060,14 @@ function fadeSeverity(s) {
   return { lvl: 1, label: L("خبر عام أو قطاع", "Vague or sector news"), at: v.time || null, src: v.publisher || null, url: v.url || null, title: v.title };
 }
 function fadeCover(s) {
-  const bars = Array.isArray(s.bars5m) ? s.bars5m : [], n = FADE.bars, last = bars.slice(-n);
+  const bars = Array.isArray(s.bars5m) ? s.bars5m : [], nb = FADE.bars, last = bars.slice(-nb);
   const avgBar = n(s.avgVol10d) ? n(s.avgVol10d) / 78 : null;          // 78 شمعة 5 دقايق في الجلسة
   const v3 = last.reduce((a, b) => a + (b[5] || 0), 0);
-  const rvol = avgBar ? v3 / (avgBar * n) : null;
+  const rvol = avgBar ? v3 / (avgBar * nb) : null;
   const low = last.length ? Math.min.apply(null, last.map(b => b[3])) : null;
   const lastC = last.length ? last[last.length - 1][4] : null;
   const turn = low > 0 && lastC != null ? (lastC / low - 1) * 100 : null;
-  const rising = last.length === n && last.every((b, i) => i === 0 || (b[5] || 0) >= (last[i - 1][5] || 0));
+  const rising = last.length === nb && last.every((b, i) => i === 0 || (b[5] || 0) >= (last[i - 1][5] || 0));
   const ok = rvol != null && rvol >= FADE.rvol && turn != null && turn >= FADE.turnPct && rising;
   return { ok, rvol, turn, rising, avgBar };
 }
