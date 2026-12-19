@@ -420,7 +420,8 @@ async function advScanRoute() {
   const universe = await advUniverse();
   const earnings = [], insiders = [];
   const cands = await advCandidates(universe, ADV_UA);
-  for (const u of cands.slice(0, 40)) {
+  const checked = cands.slice(0, 40);
+  for (const u of checked) {
     let s = null;
     try { s = await advStock(u.t, u.cik, ADV_UA); } catch (e) { continue; }
     let g = null; try { g = A().diagnose(s); } catch (e) { continue; }
@@ -429,7 +430,7 @@ async function advScanRoute() {
     if (g.sig.type === "earn") earnings.push({ ticker: u.t, name: u.name || "", price, resultsDate: s.earnFilings[s.earnFilings.length - 1], move2d: g.sig.r2 * 100 });
     else insiders.push({ ticker: u.t, name: u.name || "", price, buys: (s.insiderBuys || []).map(b => ({ owner: b.owner, title: b.officerOrDirector ? "officer/director" : "10% owner", filed: b.filed, value: b.value })) });
   }
-  return { ok: true, asOf: new Date().toISOString(), universe: universe.length, candidates: cands.length, earnings, insiders, sources: [{ title: "SEC EDGAR", url: "https://www.sec.gov/" }] };
+  return { ok: true, asOf: new Date().toISOString(), universe: universe.length, candidates: cands.length, checked: checked.length, earnings, insiders, sources: [{ title: "SEC EDGAR", url: "https://www.sec.gov/" }] };
 }
 
 async function advStockRoute(t) {

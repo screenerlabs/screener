@@ -551,6 +551,8 @@ def rank_pool(rows, cfg):
         r["atrPct"] = (r["atr"] / P * 100) if (r["atr"] and P) else None
         r["hi52"] = (P / r["high52"]) if (r["high52"] and P) else None
         r["score"] = scores.get(r["t"])
+        if num(r.get("price")) and 1 <= num(r["price"]) <= 20:
+            r["_bars"] = st.get("bars") or []
         # الخطة: الستوب = الأكبر بين 2 ATR و2.5% من السعر (أرضية ضد الستوبات الضيقة)، الهدف ضعف المخاطرة
         A = num(r.get("atr"))
         if P and A and P > 0:
@@ -1916,6 +1918,169 @@ def top5_log(site, rows, cfg=None):
 
 
 
+
+# ============================================================
+#  Advanced mode (bh-adv.js): نتايج أرباح + تجميع مطّلعين، سيرفر-سايد
+# ============================================================
+SEC_UA = os.environ.get("SEC_UA") or "BessHawk screener mohmed.elbess2018@gmail.com"
+_ADV_LOCK = None
+_ADV_LAST = [0.0]
+ADV_OFFER_FORMS = ("424B1", "424B2", "424B3", "424B4", "424B5", "424B7", "424B8", "S-1", "S-3", "F-1", "F-3")
+
+
+def _sec_get(url, as_json=True):
+    import urllib.request, threading, time
+    global _ADV_LOCK
+    if _ADV_LOCK is None:
+        _ADV_LOCK = threading.Lock()
+    with _ADV_LOCK:
+        wait = 0.13 - (time.time() - _ADV_LAST[0])
+        if wait > 0:
+            time.sleep(wait)
+        _ADV_LAST[0] = time.time()
+    req = urllib.request.Request(url, headers={"User-Agent": SEC_UA})
+    with urllib.request.urlopen(req, timeout=20) as f:
+        raw = f.read()
+    if not as_json:
+        return raw.decode("utf-8", "replace")
+    return json.loads(raw.decode("utf-8", "replace"))
+
+
+def _sec_ticker_map():
+    try:
+        j = _sec_get("https://www.sec.gov/files/company_tickers.json")
+        return {str(v.get("ticker", "")).upper(): int(v.get("cik_str")) for v in j.values()}
+    except Exception as e:
+        log(f"  Advanced: تعذر جلب company_tickers ({e})")
+        return {}
+
+
+def _adv_one(t, cik):
+    """ملف سهم واحد لـ bh-adv: إيداعات 8-K (بند 2.02)، الطروحات، وشراء المطّلعين (Form 4 كود P)."""
+    cik10 = str(cik).zfill(10)
+    try:
+        sub = _sec_get(f"https://data.sec.gov/submissions/CIK{cik10}.json")
+    except Exception:
+        return None
+    rec = sub.get("filings", {}).get("recent", {}) or {}
+    forms = rec.get("form", []) or []
+    dates = rec.get("filingDate", []) or []
+    accs = rec.get("accessionNumber", []) or []
+    docs = rec.get("primaryDocument", []) or []
+    items = rec.get("items", []) or []
+    earn, offers, f4 = [], [], []
+    cutoff = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=180)
+    for i, form in enumerate(forms):
+        try:
+            filed = dates[i]
+            fd = dt.date.fromisoformat(filed)
+        except Exception:
+            continue
+        if fd < cutoff:
+            continue
+        f = str(form or "").upper()
+        if f == "8-K" and "2.02" in str(items[i] if i < len(items) else ""):
+            earn.append(filed)
+        elif f in ADV_OFFER_FORMS or f.startswith("424B"):
+            offers.append({"form": f, "filed": filed})
+        elif f == "4" and fd >= dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=45):
+            f4.append((filed, str(accs[i] if i < len(accs) else "").replace("-", ""), str(docs[i] if i < len(docs) else "")))
+    buys = []
+    for filed, acc, doc in f4[:12]:
+        if not acc or not doc:
+            continue
+        try:
+            xml = _sec_get(f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc}/{doc.split('/')[-1]}", as_json=False)
+        except Exception:
+            continue
+        try:
+            import re as _re
+            owner = (_re.search(r"<rptOwnerName>(.*?)</rptOwnerName>", xml) or [None, ""])[1].strip()
+            is_od = ("<isDirector>1</isDirector>" in xml) or ("<isOfficer>1</isOfficer>" in xml)
+            shares = float((_re.search(r"<transactionShares>\s*<value>([0-9.]+)</value>", xml) or [None, 0])[1] or 0)
+            price = float((_re.search(r"<transactionPricePerShare>\s*<value>([0-9.]+)</value>", xml) or [None, 0])[1] or 0)
+            code = (_re.search(r"<transactionCode>(.*?)</transactionCode>", xml) or [None, ""])[1].strip()
+        except Exception:
+            continue
+        if code == "P" and shares > 0 and price > 0 and is_od:
+            buys.append({"owner": owner or "owner", "officerOrDirector": True, "filed": filed, "value": shares * price, "code": "P"})
+    return {"t": t, "earnFilings": sorted(set(earn)), "offerings": offers, "insiderBuys": buys}
+
+
+def adv_scan(site, rows, cfg):
+    """سكان Advanced على السيرفر بنفس ملف القواعد، ويسجّل إشارات الجلسة في paper_advanced.json."""
+    pool = [r for r in rows if num(r.get("price")) and 1 <= num(r["price"]) <= 20 and (num(r.get("dollar")) or 0) >= 1e6]
+    if not pool:
+        return
+    tmap = _sec_ticker_map()
+    if not tmap:
+        return
+    work = [(r["t"], tmap.get(r["t"])) for r in pool if tmap.get(r["t"])]
+    log(f"  Advanced: {len(work)} سهم في القايمة (1-20$، مليون$+) — بنجيب SEC")
+    got = {}
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for res in ex.map(lambda x: _adv_one(*x), work):
+            if res:
+                got[res["t"]] = res
+    stocks = []
+    for r in pool:
+        g = got.get(r["t"])
+        if not g:
+            continue
+        stocks.append({"t": r["t"], "name": r.get("name") or "", "bars": r.get("_bars") or [],
+                       "earnFilings": g["earnFilings"], "offerings": g["offerings"], "insiderBuys": g["insiderBuys"]})
+    if not stocks:
+        log("  Advanced: مفيش بيانات كفاية")
+        return
+    try:
+        import subprocess
+        here = os.path.dirname(os.path.abspath(__file__))
+        pr = subprocess.run(["node", os.path.join(here, "adv_bridge.js")], input=json.dumps({"stocks": stocks}),
+                            capture_output=True, text=True, timeout=180)
+        res = json.loads(pr.stdout or "{}")
+    except Exception as e:
+        log(f"  Advanced: الجسر فشل ({e})")
+        return
+    sigs = res.get("signals") or []
+    log(f"  Advanced: {len(sigs)} إشارة من {len(stocks)} سهم")
+
+    now = dt.datetime.now(ET)
+    state, _ = session_state(now)
+    if state != "closed":
+        return
+    day = last_session_date(now).isoformat()
+    path = os.path.join(site, "data", "api", "paper_advanced.json")
+    logd = _book_open(site, path, day, "paper_advanced.json")
+    days = logd.get("days") or []
+    if any(d.get("date") == day for d in days):
+        write_json(path, logd)
+        return
+    days.append({"date": day, "ranked": len(stocks), "signals": len(sigs),
+                 "basis": "Advanced mode signals at the close of this session; entry at the next open, $500 a trade, 5% stop from the entry day, exit at the close of session 20, max 2 open",
+                 "capital_rule": {"book_capital": 1000.0, "trade_size": 500.0, "max_open_positions": 2, "selection": "earnings signals first by two-session jump, then insiders by ticker"},
+                 "costs": {"gross": "no cost applied",
+                           "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35, "charged": "entry and exit",
+                                   "spread_pct_each_side": {"under_5_usd": 0.3, "from_5_usd": 0.15}, "broker": "IBKR Tiered"}},
+                 "caveat": ("the rule set's own backtest is negative: 183 trades, -$1,820.12, mean -$9.95 a trade on $500 (-1.99%), "
+                            "win rate 19.7%; earnings -$1,277 over 135 trades, insiders -$543 over 48; only 2021 (+$61) and 2024 (+$525) "
+                            "were positive by year. This book exists to see whether that reverses, not because it is expected to"),
+                 "picks": [{"t": x.get("t"), "type": x.get("type"), "price": x.get("price"),
+                            "r2": x.get("r2"), "owners": x.get("owners"), "value": x.get("value"),
+                            "plan": __plan_adv(x.get("price"))} for x in sigs]})
+    logd["days"] = days[-260:]
+    logd["updated"] = now.isoformat()
+    write_json(path, logd)
+    log(f"  سجل Advanced: {len(sigs)} إشارة لجلسة {day}")
+
+
+def __plan_adv(price):
+    p = num(price)
+    if not p:
+        return None
+    sh = int(500 // p)
+    return {"shares": sh, "cost": round(sh * p, 2), "stop": round(p * 0.95, 4), "maxDays": 20}
+
+
 def write_json(path, payload):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -2186,6 +2351,7 @@ def main():
             raise SystemExit(1)
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows)
         top5_log(args.site, rows, cfg)
+        adv_scan(args.site, rows, cfg)
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),

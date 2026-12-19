@@ -914,8 +914,9 @@ async function advScan() {
       await trSave(z); opened++;
     }
     state.tab = "adv"; save(); render();
-    setStatus(L(`تم ✓ Advanced: ${rows.length} إشارة · فتحت ${opened} صفقة ورقية · اتشيك ${r.candidates || 0} سهم من ${r.universe || 0}`,
-                `Done ✓ Advanced: ${rows.length} signals · opened ${opened} paper trades · checked ${r.candidates || 0} of ${r.universe || 0}`));
+    const checked = Math.min(r.checked || 40, r.candidates || 0);
+    setStatus(L(`تم ✓ Advanced: ${rows.length} إشارة · فتحت ${opened} صفقة ورقية · اتشيك ${checked} من ${r.candidates || 0} مرشح، من ${r.universe || 0} سهم`,
+                `Done ✓ Advanced: ${rows.length} signals · opened ${opened} paper trades · checked ${checked} of ${r.candidates || 0} candidates, of ${r.universe || 0} stocks`));
   } catch (e) {
     setStatus("<b>" + esc(errMsg(e)) + "</b>");
   } finally { busy = false; lock(); }
