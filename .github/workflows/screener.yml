@@ -69,7 +69,11 @@ jobs:
           test -n "$RUN_ID" || { echo "::error::restore needs the run id in the ticker input"; exit 1; }
           rm -rf /tmp/art && mkdir -p /tmp/art
           gh run download "$RUN_ID" -n github-pages -D /tmp/art
-          rm -rf site && cp -r /tmp/art site
+          SCAN=$(find /tmp/art -name scan.json -path '*/data/api/*' | head -1)
+          test -n "$SCAN" || { echo "::error::no scan.json inside the artifact"; find /tmp/art | head -20; exit 1; }
+          SRC=$(dirname "$(dirname "$(dirname "$SCAN")")")
+          echo "artifact root: $SRC"
+          rm -rf site && mkdir -p site && cp -a "$SRC"/. site/
           python -c "import json;s=json.load(open('site/data/api/scan.json'));print('restored scan:',s.get('asOf'),'stocks',len(s.get('stocks') or []),'picks',sum(1 for x in (s.get('stocks') or []) if x.get('grade') in ('A','B')))"
 
       - name: Keep last results
