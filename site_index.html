@@ -339,7 +339,7 @@ const PRO = true; /* الوضع المتقدم دايماً */
 let LANG = "ar"; try { if (localStorage.getItem("bh.lang") === "en") LANG = "en"; } catch (e) {}
 const L = (a, e) => LANG === "en" ? e : a;
 let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null };
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.stocks)) state = Object.assign(state, s); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.stocks)) { state = Object.assign(state, s); state.saved = true; } } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 try { if (localStorage.getItem("bh.hawk") !== "1") { state.tab = "hawk"; state.focus = null; localStorage.setItem("bh.hawk", "1"); } } catch (e) {}
 
@@ -385,6 +385,32 @@ function setStatus(html, prog) {
   $("status").innerHTML = html;
   $("bar").style.display = prog == null ? "none" : "block";
   if (prog != null) $("bar").firstElementChild.style.width = Math.round(prog * 100) + "%";
+}
+
+/* سطر الحالة بيتحسب من مصدر اللي اللوحة بتعرضه فعلاً — مش من فحص قديم سايبه وراه */
+function statusSummary() {
+  const mk = cfg().mkt;
+  const pk = (state.picks || []);
+  if (pk.length) {
+    const mine = state.stocks.filter(s => mOf(s) === mk && s.pick);
+    const rows = mine.length ? mine : pk;
+    const a = rows.filter(s => (s.x && s.x.grade) === "A").length;
+    const b = rows.filter(s => (s.x && s.x.grade) === "B").length;
+    const near = rows.filter(s => s.x && s.x.near).length;
+    const when = state.asOf ? esc(state.asOf) : "";
+    const saved = state.saved ? L(" · فحص محفوظ من آخر مرة، اضغط «ابدأ الفحص» للتحديث", " · saved scan from last time, press Scan to refresh") : "";
+    return L(`تم ✓ ${rows.length} سهم من السيرفر · التقديرات <b>A ${a}</b> · <b>B ${b}</b> · قرب الدعم <b>${near}</b><br><span class="small">${when}${saved}</span>`,
+             `Done ✓ ${rows.length} stocks from the server · grades <b>A ${a}</b> · <b>B ${b}</b> · near support <b>${near}</b><br><span class="small">${when}${saved}</span>`);
+  }
+  const done = state.stocks.filter(s => mOf(s) === mk && s.st === "done");
+  if (!done.length) return "";
+  const cnt = k => done.filter(s => s.cat === k).length, nr = done.filter(s => s.x && s.x.near).length;
+  const saved = state.saved ? L(" · فحص محفوظ من آخر مرة، اضغط «ابدأ الفحص» للتحديث", " · saved scan from last time, press Scan to refresh") : "";
+  return L(`تم ✓ ${done.length} سهم: <b>${cnt("long")}</b> طويل الأجل · <b>${cnt("watch")}</b> مراقبة · <b>${cnt("short")}</b> مكشوف · <b>${nr}</b> قرب الدعم<span class="small">${saved}</span>`,
+           `Done ✓ ${done.length} stocks: <b>${cnt("long")}</b> long-term · <b>${cnt("watch")}</b> watch · <b>${cnt("short")}</b> short · <b>${nr}</b> near support<span class="small">${saved}</span>`);
+}
+function refreshStatus() {
+  try { if ($("bar").style.display === "none") { const t = statusSummary(); if (t) setStatus(t); } } catch (e) {}
 }
 
 /* ---------- الدرجة المالية ---------- */
@@ -895,7 +921,7 @@ async function scan() {
     }
     list = list.filter(s2 => !(n(s2.chg) != null && n(s2.chg) >= 15));
     list = list.slice(0, c.cnt);
-    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.session = (r && r.session) || ""; state.picks = (r && r.picks) || []; if (state.picks.length) { state.stocks = keep.concat(state.picks.map(function (pk) { return { t: pk.t, name: pk.name || "", price: n(pk.price), chg: n(pk.chg), vol: null, avg: null, rel: n(pk.rel), mcap: null, headline: "", newsUrl: null, d: null, b: null, st: "done", m: c.mkt, pick: true, score: pk.fin != null ? pk.fin : null, x: { grade: pk.grade, gradeNew: pk.grade, newScore: pk.newScore, newRank: pk.newRank, atr: n(pk.atr), stop: n(pk.stop), target3: n(pk.target), rr: n(pk.rr), horizon: n(pk.horizon), near: true, dist: 0, sup: null, pBounce: null, planSize: pk.size || null } }; })); } state.tab = "hawk"; state.focus = null;
+    const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.session = (r && r.session) || ""; state.picks = (r && r.picks) || []; state.saved = false; if (state.picks.length) { state.stocks = keep.concat(state.picks.map(function (pk) { return { t: pk.t, name: pk.name || "", price: n(pk.price), chg: n(pk.chg), vol: null, avg: null, rel: n(pk.rel), mcap: null, headline: "", newsUrl: null, d: null, b: null, st: "done", m: c.mkt, pick: true, score: pk.fin != null ? pk.fin : null, x: { grade: pk.grade, gradeNew: pk.grade, newScore: pk.newScore, newRank: pk.newRank, atr: n(pk.atr), stop: n(pk.stop), target3: n(pk.target), rr: n(pk.rr), horizon: n(pk.horizon), near: true, dist: 0, sup: null, pBounce: null, planSize: pk.size || null } }; })); } state.tab = "hawk"; state.focus = null;
     save(); render();
     if (!list.length) { setStatus(L("<b>لم أجد أسهماً تطابق الشروط الآن.</b> جرّب توسيع نطاق السعر أو تقليل الحجم النسبي أو حد التداول بالدولار.", "<b>No stocks match right now.</b> Try a wider price range, a lower relative volume or a lower dollar-volume floor.")); return; }
     await runDetails(list);
@@ -975,7 +1001,7 @@ async function runDetails(list) {
   const cnt = k => state.stocks.filter(s => s.cat === k).length, nr = state.stocks.filter(s => s.x?.near).length;
   state.tab = "hawk"; state.focus = null; save(); render();
   const HS = hawkSets();
-  setStatus(L(`تم ✓ ${total} سهم · لوحة الصقر: <b>${HS.green.length}</b> صيد شراء · <b>${HS.shorts.length}</b> صيد مكشوف · <b>${HS.watch.length + HS.shWatch.length}</b> تحت المراقبة<br><span class="small">${cnt("long")} طويل الأجل · ${cnt("watch")} مراقبة · ${cnt("short")} مكشوف · ${cnt("na")} بيانات ناقصة · ${nr} قرب الدعم</span>`, `Done ✓ ${total} stocks · Hawk board: <b>${HS.green.length}</b> buy · <b>${HS.shorts.length}</b> short · <b>${HS.watch.length + HS.shWatch.length}</b> on watch<br><span class="small">${cnt("long")} long-term · ${cnt("watch")} watch · ${cnt("short")} short · ${cnt("na")} incomplete · ${nr} near support</span>`));
+  setStatus(statusSummary());
   return;
   setStatus(L(`تم ✓ ${total} سهم: <b>${cnt("long")}</b> طويل الأجل · <b>${cnt("watch")}</b> مراقبة · <b>${cnt("short")}</b> مكشوف · <b>${nr}</b> قرب الدعم`, `Done ✓ ${total} stocks: <b>${cnt("long")}</b> long-term · <b>${cnt("watch")}</b> watch · <b>${cnt("short")}</b> short · <b>${nr}</b> near support`));
 }
@@ -1185,6 +1211,7 @@ function renderTabs() {
 }
 
 function render() {
+  refreshStatus();
   renderTabs(); renderRegime(); renderAlerts(); renderReport();
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
