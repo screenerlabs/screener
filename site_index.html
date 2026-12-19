@@ -3860,7 +3860,7 @@ function daySetupHTML(r) {
     : v.status === "late" ? L("عدّى أول 90 دقيقة. الاختبار بيقول الدخول بعدها أضعف.", "Past the first 90 minutes. The test says later entries are weaker.") : "";
   const which = r.main === "orb" ? L(`الخطة: كسر قمة أول 5 دقايق (الاختبار مع اتجاه صاعد: +$${B.orbUp} في الصفقة على ${B.orbUpN} صفقة بس).`, `Plan: first 5-minute high break (test with an uptrend: +$${B.orbUp} a trade over only ${B.orbUpN} trades).`)
     : r.main === "vwap" ? L(`الخطة: الرجوع للـ VWAP (الاختبار مع اتجاه صاعد في أول 90 دقيقة: ${B.vwapUp90}$ في الصفقة، يعني تعادل تقريباً).`, `Plan: VWAP pullback (test with an uptrend in the first 90 minutes: $${B.vwapUp90} a trade, about break-even).`)
-    : L("مفيش خطة شغالة دلوقتي.", "No live plan right now.");
+    : L("مفيش إشارة تأكيد على الشارت دلوقتي (كسر قمة أول شمعة أو رجوع للـ VWAP).", "No confirmation setup on the chart right now (first-candle high break or a VWAP pullback).");
   return `<p>${trend}</p>${orbTxt ? `<p class="small">${orbTxt}</p>` : ""}${vwTxt ? `<p class="small">${vwTxt}</p>` : ""}<p class="small"><b>${which}</b>${tr.known && !tr.ok && r.main ? ` <b class="down">${L("الاتجاه اليومي مش صاعد، والاختبار من غيره خسران.", "The daily trend isn't up; without it the test lost.")}</b>` : ""}</p>`;
 }
 function dayLongCard(r, i) {
@@ -3876,7 +3876,7 @@ function dayLongCard(r, i) {
     <p class="small">${zoneTxt}</p>
     ${r.pats && r.pats.length ? `<p class="small">${L("أشكال على الشارت (مساعدة في القراءة، مش إشارة متجربة):", "Chart shapes (reading aids, not tested signals):")} ${dayPatHTML(r.pats)}</p>` : ""}
     ${_tp.src === "tight" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`الهدف عند أول مقاومة $${f2(_tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(_tp.res)} is too close — the risk is bigger than the reward.`)}</b> ${L("مفيش خطة معروضة للسهم ده دلوقتي.", "No plan is shown for this stock right now.")}</p>` : ""}
-    ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${r.main === "orb" ? L("أمر شراء عند كسر قمة أول 5 دقايق، والستوب تحت قاعها، والهدف أول مقاومة فوق الدخول (أو 4 أضعاف لو مفيش مقاومة):", "Buy-stop over the first 5-minute high, stop under its low, target 4x the risk:") : L("أمر شراء محدد عند الـ VWAP، الستوب تحته 3%، والهدف 4 أضعاف المخاطرة:", "Buy limit at VWAP, stop 3% under, target 4x the risk:")}</b></p>${dayKeys(p, "long")}`
+    ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${r.main === "orb" ? L("أمر شراء عند كسر قمة أول 5 دقايق، والستوب تحت قاعها، والهدف أول مقاومة فوق الدخول (أو 4 أضعاف لو مفيش مقاومة):", "Buy-stop over the first 5-minute high, stop under its low, target 4x the risk:") : L("أمر شراء محدد عند الـ VWAP، الستوب تحته 3%، والهدف أول مقاومة فوق الدخول (أو 4 أضعاف لو مفيش مقاومة):", "Buy limit at VWAP, stop 3% under, target 4x the risk:")}</b></p>${dayKeys(p, "long")}`
       : now ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("لو دخلت دلوقتي على السعر الحالي (مطاردة، الاختبار خسران −6$ لـ −11$ في الصفقة):", "If you buy now at the current price (chasing; tested at −$6 to −$11 a trade):")}</b></p>${dayKeys(now, "long")}` : ""}
     <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="long:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
       <span class="small" data-dayout="long:${i}"></span>
