@@ -403,8 +403,6 @@ function scoreOf(f, x) {
     ["السيولة", tier(cr, [[2, 1], [1.5, .8], [1, .5]]), 1],
     ["التدفق الحر", fcf == null ? null : fcf > 0 ? 1 : 0, 1.5],
     ["التدفق التشغيلي", ocf == null ? null : ocf > 0 ? 1 : 0, 1],
-    ["توقعات الأرباح", fe == null ? null : fe > .1 ? 1 : fe > 0 ? .6 : .2, 1.5],
-    ["رأي المحللين", rating, .5],
     ["اتجاه السعر", x.trendPts ?? null, 1],
     ["القوة النسبية", x.rsPts ?? null, .5],
     ["Piotroski F", x.fPts ?? null, 1.5],

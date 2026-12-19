@@ -478,12 +478,6 @@ def score_metrics(m):
     items.append(("التدفق النقدي الحر", None if fcf is None else (1.0 if fcf > 0 else 0.0), 1.5))
     ocf = m.get("ocf")
     items.append(("التدفق التشغيلي", None if ocf is None else (1.0 if ocf > 0 else 0.0), 1.0))
-    eg_f = m.get("egFwd")
-    items.append(("نمو الأرباح المتوقع",
-                  None if eg_f is None else (1 if eg_f > 0.10 else .6 if eg_f > 0 else .2), 1.5))
-    rec = m.get("rec")  # 1 شراء ... 5 بيع
-    items.append(("رأي المحللين",
-                  None if rec is None else (1.0 if rec <= 2.0 else .5 if rec <= 3.5 else 0.0), 0.5))
     above = m.get("above")  # عدد المتوسطات (50/200) اللي السعر فوقها
     items.append(("اتجاه السعر", None if above is None else (1.0 if above == 2 else .5 if above == 1 else 0.0), 1.0))
     rs = m.get("rsSpy")
