@@ -608,7 +608,7 @@ function analyze(s) {
       x.sh = sh;
     } else x.sh = null;
   }
-  if (x.atr && P) var _h52 = n(s.b && s.b.high52w) || n(d.high52w) || n(d.h52) || ((bars && bars.length >= 200) ? Math.max.apply(null, bars.slice(-252).map(function (b) { return b.c; })) : null); x.hi52 = (_h52 && P) ? P / _h52 : null; x.atrPct = x.atr / P * 100;
+  if (x.atr && P) var _h52 = n(s.b && s.b.high52w) || n(d.high52w) || n(d.week52High) || n(d.h52) || ((bars && bars.length >= 200) ? Math.max.apply(null, bars.slice(-252).map(function (b) { return b.c; })) : null); x.hi52 = (_h52 && P) ? P / _h52 : null; x.atrPct = x.atr / P * 100;
 
   /* إشارات التأكيد */
   const last = bars[bars.length - 1], prev = bars[bars.length - 2];
