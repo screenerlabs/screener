@@ -1850,7 +1850,10 @@ def top5_log(site, rows, cfg=None):
                  key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))[:5]
     if not top:
         return
-    days.append({"date": day, "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
+    _ranked = sum(1 for r in rows if r.get("newScore") is not None)
+    _npick = sum(1 for r in rows if r.get("grade") in ("A", "B"))
+    days.append({"date": day, "ranked": _ranked, "picks_published": _npick,
+                 "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
@@ -1881,7 +1884,10 @@ def top5_log(site, rows, cfg=None):
                   key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))
     if not allA:
         return
-    days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
+    _ranked2 = sum(1 for r in rows if r.get("newScore") is not None)
+    _nA = sum(1 for r in rows if r.get("grade") == "A")
+    days2.append({"date": day, "ranked": _ranked2, "a_names": _nA,
+                  "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
                   "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
                                    "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                   "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
