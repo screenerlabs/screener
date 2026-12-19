@@ -830,8 +830,9 @@ const FADE_CHART = 20;      /* names charted per scan: the free plan allows ~50 
 const FADE_DETAIL = 6;
 /* نفس الفحص بس على جلسة قديمة (date=YYYY-MM-DD) وكون من الأسماء اللي بنبعتها (symbols=A,B,C).
    ده للمراجعة على جلسة عدّت، ومش بيغيّر أي حاجة في المسار الحقيقي. */
-async function fadeScanDate(date, syms) {
+async function fadeScanDate(date, syms, mind) {
   const rows = [], near = [];
+  const MIN = mind > 0 ? mind : 10;
   let preCount = 0;
   for (const t0 of syms) {
     try {
@@ -852,8 +853,8 @@ async function fadeScanDate(date, syms) {
       const chg = (price / prev - 1) * 100;
       const base = { ticker: t0, name: "", price: price, prevClose: prev, changePct: chg, avgVol10d: avgVol10d };
       if (price < 5 || price > 20) continue;
-      if (chg > -5) continue;
-      if (chg > -10) { near.push({ ticker: t0, name: "", prevClose: prev, prePrice: price, preChgPct: chg, session: pre.length ? "pre" : "close" }); continue; }
+      if (chg > -(MIN / 2)) continue;
+      if (chg > -MIN) { near.push({ ticker: t0, name: "", prevClose: prev, prePrice: price, preChgPct: chg, session: pre.length ? "pre" : "close" }); continue; }
       rows.push(Object.assign({}, base, { prePrice: price, preChgPct: chg, preTime: new Date(last[0] * 1000).toISOString(),
         preHigh: Math.max(...ext.map(b => b[2])), preLow: Math.min(...ext.map(b => b[3])), preVol: ext.reduce((a, b) => a + (b[5] || 0), 0),
         session: pre.length ? "pre" : "close", bars5m: ext.slice(-80), barsAll: all }));
@@ -878,7 +879,7 @@ async function fadeScanDate(date, syms) {
 async function fadeScanRoute(url) {
   const _d = String((url && url.searchParams.get("date")) || "").trim();
   const _s = String((url && url.searchParams.get("symbols")) || "").toUpperCase().split(",").map(x => x.trim()).filter(Boolean);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(_d) && _s.length) return await fadeScanDate(_d, _s);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(_d) && _s.length) return await fadeScanDate(_d, _s, Number((url && url.searchParams.get("minDrop")) || 0));
   const ids = ["day_losers", "most_actives", "small_cap_gainers"];
   const pool = new Map();
   for (const id of ids) {
