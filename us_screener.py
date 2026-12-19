@@ -1784,13 +1784,29 @@ def _freeze(day):
                      "The earlier start date 2026-12-18 under Yahoo-primary grading is kept in data/api/paper_history.json")}
 
 
-def _book_open(site, path, day):
+def _fetch_published(name):
+    """السجل الورقي بيتبني تراكمي: كل تشغيل بيقرأ المنشور من الموقع قبل ما يضيف جلسة النهارده."""
+    import urllib.request
+    try:
+        url = "https://screenerlabs.github.io/screener/data/api/" + name
+        with urllib.request.urlopen(url, timeout=20) as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def _book_open(site, path, day, published_name=None):
     """بيفتح سجل ورقي: لو السجل القديم اتحسب بمصدر مالي تاني (ياهو)، بيتأرشف في paper_history.json والسجل يبدأ من جديد."""
     try:
         with open(path, encoding="utf-8") as f:
             logd = json.load(f)
     except Exception:
         logd = {"days": []}
+    if not logd.get("days") and published_name:
+        remote = _fetch_published(published_name)
+        if remote and remote.get("days"):
+            logd = remote
+            log(f"  سجل الورق: قريت {len(remote['days'])} جلسة منشورة قبل الإضافة")
     if logd.get("days") and logd.get("baseline") != "sec":
         hist_path = os.path.join(site, "data", "api", "paper_history.json")
         try:
@@ -1823,7 +1839,7 @@ def top5_log(site, rows, cfg=None):
     except Exception:
         pass
     path = os.path.join(site, "data", "api", "paper_top5.json")
-    logd = _book_open(site, path, day)
+    logd = _book_open(site, path, day, "paper_top5.json")
     days = logd.get("days") or []
     if any(d.get("date") == day for d in days):
         return
@@ -1854,7 +1870,7 @@ def top5_log(site, rows, cfg=None):
 
     # سجل تاني بالتوازي: كل أسهم A المنشورة في الجلسة، نفس المخاطرة لكل سهم
     path2 = os.path.join(site, "data", "api", "paper_allA.json")
-    log2 = _book_open(site, path2, day)
+    log2 = _book_open(site, path2, day, "paper_allA.json")
     days2 = log2.get("days") or []
     if any(d.get("date") == day for d in days2):
         return
