@@ -2000,7 +2000,7 @@ const LBL = {
   minDV: ["أقل قيمة تداول (مليون)", "Min traded value (M)"], longT: ["طويل الأجل من درجة", "Long-term from score"], shortT: ["بيع على المكشوف حتى درجة", "Short sell up to score"],
   sort: ["رتّب حسب", "Sort by"], minGrade: ["أقل تقدير", "Minimum grade"], capital: ["رأس مالك (لحساب الصفقة)", "Your capital (for sizing)"], riskPct: ["المخاطرة في الصفقة %", "Risk per trade %"], hideNA: ["إخفاء البيانات الناقصة", "Hide incomplete data"]
 };
-const OPTS = { mkt: [["الأمريكي", "US"], ["المصري (EGX)", "Egypt (EGX)"]], sort: [["الحجم النسبي", "Relative volume"], ["الدرجة المالية", "Financial score"], ["درجة الارتداد", "Bounce score"], ["القرب من الدعم", "Closeness to support"], ["التقدير A/B/C", "Grade A/B/C"]], minGrade: [["الكل", "All"], ["B فأعلى", "B and up"], ["A بس", "A only"]], hideNA: [["لا، اعرضها", "No, show them"], ["أيوه، اخفيها", "Yes, hide them"]] };
+const OPTS = { mkt: [["الأمريكي", "US"], ["المصري (EGX)", "Egypt (EGX)"]], sort: [["درجة جديدة (ترتيب السيرفر)", "New score (server order)"], ["الحجم النسبي", "Relative volume"], ["الدرجة المالية", "Financial score"], ["درجة الارتداد", "Bounce score"], ["القرب من الدعم", "Closeness to support"], ["التقدير A/B/C", "Grade A/B/C"]], minGrade: [["الكل", "All"], ["B فأعلى", "B and up"], ["A بس", "A only"]], hideNA: [["لا، اعرضها", "No, show them"], ["أيوه، اخفيها", "Yes, hide them"]] };
 function applyStatic() {
   const h = document.documentElement; h.lang = LANG; h.dir = LANG === "en" ? "ltr" : "rtl";
   for (const id in LBL) { const l = document.querySelector(`label[for="${id}"]`); if (l) l.textContent = L(...LBL[id]); }
