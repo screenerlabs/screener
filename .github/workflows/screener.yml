@@ -124,6 +124,7 @@ jobs:
           cp site_index.html site/index.html
           if [ -f site_preview.html ]; then cp site_preview.html site/preview.html; fi
           cp bh-rules.js bh_data.js bh-adv.js site/
+          if [ -f bh-day.js ]; then cp bh-day.js site/; fi
           SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
           sed -i "s/__BUILD__/${SHA}/g" site/index.html
           grep -o "النسخة: [^<]*" site/index.html | head -1
