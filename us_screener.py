@@ -36,7 +36,7 @@ ET = ZoneInfo("America/New_York")
 
 CONFIG = {
     "MIN_PRICE": 2.0,        # قاعدة المستخدم: السعر ≥ 2 دولار — مفيش سقف سعري
-    "TOP_N": 300,            # عدد الأسهم المنشورة في القائمة (قاعدة المستخدم: 300 على الأقل)
+    "TOP_N": 1200,           # مفيش سقف: بننشر كل سهم مطابق لقاعدته (300 كان حد أدنى)
     "DEEP_N": 12,            # عدد الأسهم ذات التحليل الكامل
     "MIN_REL_VOLUME": 0.0,   # مفيش شرط حجم نسبي في الخادم (الصفحة بتفلتر بنفسها)
     "LONG_SCORE": 65,
@@ -45,7 +45,7 @@ CONFIG = {
     "NEWS_DAYS": 3,
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
-    "UNIVERSE_SIZE": 900,   # حجم بركة المرشحين قبل الترتيب بحجم الدولار
+    "UNIVERSE_SIZE": 1500,  # حجم بركة المرشحين قبل الترتيب بحجم الدولار
     "CLAUDE_MODEL": os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"),
 }
 
@@ -1084,6 +1084,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
             "headline": "", "newsUrl": None,
+            "newScore": r.get("newScore"), "newRank": r.get("newRank"), "score": r.get("score"),
+            "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
     }
