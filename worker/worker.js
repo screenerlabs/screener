@@ -447,7 +447,7 @@ const DAY_UA = { "User-Agent": "Mozilla/5.0", Accept: "application/json" };
 const dayJ = async (url, headers) => { const r = await fetch(url, { headers: headers || DAY_UA }); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); };
 const daySleep = ms => new Promise(r => setTimeout(r, ms));
 const DAY_MAX = 8;          /* names detailed per scan: the free plan allows ~50 subrequests a request */
-const PRE_PAGES = 6;        /* screener pages of 250 names each, most active first */
+const PRE_CHART = 20;       /* names charted for a pre-market price: the free plan allows ~50 subrequests */
 const PRE_DETAIL = 6;       /* names given the full fetch in the pre-market scan */
 
 async function dayGainers() {
@@ -532,92 +532,54 @@ async function shortScanRoute() {
 }
 
 /* ---------- pre-market watchlist ---------- */
-let CRUMB = null;
-function cookiesOf(r) {
-  const raw = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : [];
-  if (!raw.length) { const sc = r.headers.get("set-cookie"); if (sc) raw.push(sc); }
-  return raw.map(c => String(c).split(";")[0]).filter(Boolean).join("; ");
-}
-async function crumb() {
-  if (CRUMB) return CRUMB;
-  const UA = { "User-Agent": "Mozilla/5.0", Accept: "application/json" };
-  let cookie = "";
-  try {
-    const a = await fetch("https://fc.yahoo.com", { headers: UA, redirect: "manual" });
-    cookie = cookiesOf(a);
-  } catch (e) {}
-  if (!cookie) {
-    /* the crumb endpoint hands out its own cookies on the first call */
-    try { const b = await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: UA }); cookie = cookiesOf(b); } catch (e) {}
-  }
-  if (!cookie) throw new Error("no Yahoo cookie");
-  const c = await (await fetch("https://query1.finance.yahoo.com/v1/test/getcrumb", { headers: Object.assign({ Cookie: cookie }, UA) })).text();
-  if (!c || c.length > 40 || /</.test(c)) throw new Error("no Yahoo crumb: " + String(c).slice(0, 40));
-  CRUMB = { c, cookie };
-  return CRUMB;
-}
-async function yq(url, body) {
-  const k = await crumb(), sep = url.includes("?") ? "&" : "?";
-  const r = await fetch(url + sep + "crumb=" + encodeURIComponent(k.c), { method: body ? "POST" : "GET",
-    headers: { "User-Agent": "Mozilla/5.0", Cookie: k.cookie, "Content-Type": "application/json", Accept: "application/json" },
-    body: body ? JSON.stringify(body) : undefined });
-  if (!r.ok) throw new Error(url.split("?")[0] + " " + r.status);
-  return r.json();
-}
-async function dayUniverse() {
-  const out = [];
-  let lastErr = null;
-  for (let page = 0; page < PRE_PAGES; page++) {
-    try {
-      const r = await yq("https://query1.finance.yahoo.com/v1/finance/screener?lang=en-US&region=US", { size: 250, offset: page * 250, sortField: "dayvolume", sortType: "DESC",
-        quoteType: "EQUITY", topOperator: "AND", query: { operator: "AND", operands: [{ operator: "eq", operands: ["region", "us"] }, { operator: "btwn", operands: ["intradayprice", 0.8, 20] }, { operator: "gt", operands: ["dayvolume", 50000] }] } });
-      const q = (r.finance && r.finance.result && r.finance.result[0] && r.finance.result[0].quotes) || [];
-      q.forEach(x => { if (x.symbol && !/[^A-Z.\-]/.test(x.symbol)) out.push(x.symbol); });
-      if (q.length < 250) break;
-    } catch (e) { lastErr = String(e.message || e).slice(0, 120); break; }
-  }
-  if (!out.length && lastErr) throw new Error(lastErr);
-  return [...new Set(out)];
-}
 async function preScanRoute() {
-  let syms = [];
-  try { syms = await dayUniverse(); } catch (e) { return { ok: false, reason: "universe_unavailable", detail: String(e.message || e).slice(0, 140), stocks: [] }; }
+  /* The custom screener endpoint needs a Yahoo crumb and refuses ours (401), so the pool comes from the
+     predefined lists, which need nothing, and the pre-market prices from each name's own 5-minute chart. */
+  const ids = ["day_gainers", "small_cap_gainers", "most_actives", "aggressive_small_caps", "growth_technology_stocks"];
+  const pool = new Map();
+  for (const id of ids) {
+    try {
+      const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
+      for (const q of r.finance.result[0].quotes || []) {
+        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+        if (!pool.has(q.symbol)) pool.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "",
+          price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null, changePct: q.regularMarketChangePercent ?? null,
+          avgVol10d: q.averageDailyVolume10Day ?? null, floatShares: q.floatShares ?? null, sharesOutstanding: q.sharesOutstanding ?? null });
+      }
+    } catch (e) { /* one list failing is fine */ }
+  }
+  const cands = [...pool.values()].filter(x => x.price != null && x.price >= 0.8 && x.price <= 20);
+  const charted = cands.slice(0, PRE_CHART);
   const rows = [];
   let session = "none";
-  for (let i = 0; i < syms.length; i += 150) {
+  for (const s0 of charted) {
     try {
-      const r = await yq(`https://query1.finance.yahoo.com/v7/finance/quote?symbols=${syms.slice(i, i + 150).join(",")}`);
-      for (const q of r.quoteResponse.result || []) {
-        if (q.quoteType && q.quoteType !== "EQUITY") continue;
-        const pre = q.marketState === "PRE" || q.marketState === "PREPRE";
-        const usePre = q.preMarketPrice != null && (pre || q.postMarketPrice == null || (q.preMarketTime || 0) > (q.postMarketTime || 0));
-        const price = usePre ? q.preMarketPrice : q.postMarketPrice, t = usePre ? q.preMarketTime : q.postMarketTime;
-        const prev = usePre ? (pre ? q.regularMarketPrice : q.regularMarketPreviousClose) : q.regularMarketPrice;
-        if (!(price > 0) || !(prev > 0)) continue;
-        const chg = (price / prev - 1) * 100;
-        if (session === "none") session = usePre ? "pre" : "post";
-        if (chg >= 10 && price >= 1 && price <= 20) rows.push({ ticker: q.symbol, name: q.shortName || q.longName || "", prevClose: prev, prePrice: price, preChgPct: chg,
-          preTime: t ? new Date(t * 1000).toISOString() : null, session: usePre ? "pre" : "post", avgVol10d: q.averageDailyVolume10Day ?? null,
-          floatShares: q.floatShares ?? null, sharesOutstanding: q.sharesOutstanding ?? null });
-      }
-    } catch (e) { /* one batch failing is fine */ }
-    await daySleep(120);
+      const bars = await dayChart(s0.ticker, "5m", "1d", true);
+      const ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+        return m < "09:30" || m > "16:00"; });
+      if (!ext.length) continue;
+      const isPre = new Date(ext[0][0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }) < "09:30";
+      if (session === "none") session = isPre ? "pre" : "post";
+      const last = ext[ext.length - 1], price = last[4];
+      const prev = s0.prevClose;
+      if (!(price > 0) || !(prev > 0)) continue;
+      const chg = (price / prev - 1) * 100;
+      if (chg < 10 || price < 1 || price > 20) continue;
+      rows.push(Object.assign({}, s0, { prePrice: price, preChgPct: chg, preTime: new Date(last[0] * 1000).toISOString(),
+        preHigh: Math.max(...ext.map(b => b[2])), preLow: Math.min(...ext.map(b => b[3])), preVol: ext.reduce((a, b) => a + (b[5] || 0), 0),
+        session: isPre ? "pre" : "post" }));
+    } catch (e) { /* skip one name */ }
   }
   rows.sort((a, b) => b.preChgPct - a.preChgPct);
   const stocks = [];
-  for (const s of rows.slice(0, PRE_DETAIL)) {
+  for (const s1 of rows.slice(0, PRE_DETAIL)) {
     try {
-      const r = await dayChart(s.ticker, "5m", "1d", true);
-      const ext = r.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }); return s.session === "pre" ? m < "09:30" : m > "16:00"; });
-      const d1 = await dayDaily(s.ticker);
-      const [nw, fl] = await Promise.all([dayNews(s.ticker), dayFilings(s.ticker)]);
-      stocks.push(Object.assign({}, s, { preHigh: ext.length ? Math.max(...ext.map(b => b[2])) : null, preLow: ext.length ? Math.min(...ext.map(b => b[3])) : null,
-        preVol: ext.reduce((a, b) => a + (b[5] || 0), 0), daily: d1.slice(-60), news: nw, filings: fl }));
-    } catch (e) { stocks.push(Object.assign({}, s, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+      const [d1, nw, fl] = await Promise.all([dayDaily(s1.ticker), dayNews(s1.ticker), dayFilings(s1.ticker)]);
+      stocks.push(Object.assign({}, s1, { daily: d1.slice(-60), news: nw, filings: fl }));
+    } catch (e) { stocks.push(Object.assign({}, s1, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
-  return { ok: true, asOf: new Date().toISOString(), session, universe: syms.length, matches: rows.length, checked: stocks.length, capped: PRE_DETAIL, stocks };
+  return { ok: true, asOf: new Date().toISOString(), session, universe: cands.length, matches: rows.length, checked: charted.length, capped: PRE_DETAIL, stocks };
 }
-
 export default {
   async fetch(req, env) {
     try { if (env && env.SEC_UA) SEC_UA = env.SEC_UA; } catch (e) {}
@@ -644,8 +606,6 @@ export default {
       else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w); ttl = 60; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
-      else if (path === "/_diag") { let k = null, err = null; try { k = await crumb(); } catch (e) { err = String(e.message || e).slice(0, 80); }
-        body = { ok: !!k, err, cookieLen: k ? k.cookie.length : 0, cookieParts: k ? k.cookie.split("; ").length : 0, crumbLen: k ? k.c.length : 0 }; ttl = 1; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
       else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
       else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
