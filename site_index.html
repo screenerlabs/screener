@@ -4071,34 +4071,46 @@ function fadeCover(s) {
   const ok = rvol != null && rvol >= FADE.rvol && turn != null && turn >= FADE.turnPct && rising;
   return { ok, rvol, turn, rising, avgBar };
 }
+async function fadeRows(list) {
+  const rows = [];
+  for (const s of list) {
+    const sev = fadeSeverity(s), cov = fadeCover(s);
+    const px = n(s.preHigh) || n(s.prePrice);
+    const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: Array.isArray(s.daily) ? s.daily : [], price: px });
+    let fin = null;
+    try {
+      const fr = await fetch("data/api/fund/" + encodeURIComponent(dayTk(s.ticker)) + ".json?v=" + Date.now());
+      if (fr.ok) { const fd = await fr.json(); const sc = scoreOf(fd.fundamentals, {}); fin = { score: sc && sc.score != null ? sc.score : null }; }
+    } catch (e) {}
+    /* ملف الأصول مش منشور لكل الأسهم: بنرجع لدرجة القوة المالية اللي في لوحة الفحص نفسها */
+    if (!fin || fin.score == null) {
+      const bd = state.stocks.find(x => x.t === dayTk(s.ticker));
+      const bs = bd && bd.srv && bd.srv.fin != null ? bd.srv.fin : null;
+      if (bs != null) fin = { score: bs, src: "board" };
+    }
+    const entry = (z.best && z.best.top) || n(s.preLow) || px, stop = (z.best && z.best.bot ? z.best.bot * 0.995 : entry * 0.95);
+    const row = { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.prePrice), prevClose: n(s.prevClose), chg: n(s.preChgPct),
+      preHigh: n(s.preHigh), preLow: n(s.preLow), preVol: n(s.preVol), session: s.session === "post" ? "post" : "pre", at: s.preTime || null,
+      sev, cov, fin, bars: Array.isArray(s.bars5m) ? s.bars5m : [], news: Array.isArray(s.news) ? s.news : [],
+      zone: { status: z.status, best: z.best, near: dayZonesNear(z.zones, px) }, entry, stop };
+    const tp = dayPlanTarget(row, entry, stop);
+    row.tp = tp; row.plan = tp.plan;
+    row.ok = !!(fin && fin.score != null && fin.score >= FADE.minFin && cov.ok);
+    row.why = !fin || fin.score == null ? L("مفيش قوة مالية محسوبة", "No financial score") : fin.score < FADE.minFin ? L(`القوة المالية ${fin.score} أقل من ${FADE.minFin}`, `Financial score ${fin.score} below ${FADE.minFin}`) : !cov.ok ? L("مفيش إشارة تغطية (حجم/ارتداد من القاع)", "No cover trigger (volume/turn off the low)") : "";
+    rows.push(row);
+  }
+  rows.sort((a, b) => (a.sev.lvl - b.sev.lvl) || (b.chg - a.chg));
+  return rows;
+}
+window.__fadeRows = fadeRows;
+
 async function fadeScan() {
   if (busy || !sample) return;
   busy = true; lock(); setStatus('<span class="spin"></span> ' + L("بدوّر على أسهم نازلة 10%+ قبل الفتح…", "Looking for stocks down 10%+ pre-market…"));
   try {
     const r = await ask(`[BH:fadeScan] Today is ${today()} (user is in Cairo). US stocks only.`);
     const list = (Array.isArray(r?.stocks) ? r.stocks : []).filter(s => dayTk(s.ticker));
-    const rows = [];
-    for (const s of list) {
-      const sev = fadeSeverity(s), cov = fadeCover(s);
-      const px = n(s.preHigh) || n(s.prePrice);
-      const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: Array.isArray(s.daily) ? s.daily : [], price: px });
-      let fin = null;
-      try {
-        const fr = await fetch("data/api/fund/" + encodeURIComponent(dayTk(s.ticker)) + ".json?v=" + Date.now());
-        if (fr.ok) { const fd = await fr.json(); const sc = scoreOf(fd.fundamentals, {}); fin = { score: sc && sc.score != null ? sc.score : null }; }
-      } catch (e) {}
-      const entry = (z.best && z.best.top) || n(s.preLow) || px, stop = (z.best && z.best.bot ? z.best.bot * 0.995 : entry * 0.95);
-      const row = { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.prePrice), prevClose: n(s.prevClose), chg: n(s.preChgPct),
-        preHigh: n(s.preHigh), preLow: n(s.preLow), preVol: n(s.preVol), session: s.session === "post" ? "post" : "pre", at: s.preTime || null,
-        sev, cov, fin, bars: Array.isArray(s.bars5m) ? s.bars5m : [], news: Array.isArray(s.news) ? s.news : [],
-        zone: { status: z.status, best: z.best, near: dayZonesNear(z.zones, px) }, entry, stop };
-      const tp = dayPlanTarget(row, entry, stop);
-      row.tp = tp; row.plan = tp.plan;
-      row.ok = !!(fin && fin.score != null && fin.score >= FADE.minFin && cov.ok);
-      row.why = !fin || fin.score == null ? L("مفيش قوة مالية محسوبة", "No financial score") : fin.score < FADE.minFin ? L(`القوة المالية ${fin.score} أقل من ${FADE.minFin}`, `Financial score ${fin.score} below ${FADE.minFin}`) : !cov.ok ? L("مفيش إشارة تغطية (حجم/ارتداد من القاع)", "No cover trigger (volume/turn off the low)") : "";
-      rows.push(row);
-    }
-    rows.sort((a, b) => (a.sev.lvl - b.sev.lvl) || (b.chg - a.chg));
+    const rows = await fadeRows(list);
     state.dayfade = { at: Date.now(), date: today(), asOf: r?.asOf || "", session: r?.session || "pre", rows,
       scanned: list.length, universe: (r && r.universe != null) ? r.universe : null, near: Array.isArray(r?.near) ? r.near : [] };
     state.tab = "dfade"; save(); render();
