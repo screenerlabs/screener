@@ -2153,6 +2153,7 @@ $("list").addEventListener("click", async e => {
   if (asd) { accSide = asd.dataset.accside === "short" ? "short" : "long"; try { localStorage.setItem("bh.accSide", accSide); } catch (e2) {} render(); return; }
   if (ab) { const k = ab.dataset.accbtn; if (k === "eval") updateLog(); else if (k === "tune") tuneWeights(); else resetWeights(); return; }
   const re = e.target.closest("[data-re]"), rm = e.target.closest("[data-rm]");
+  const xb = e.target.closest("[data-exit]"); if (xb) { state.tab = "trades"; state.trMode = "paper"; render(); return; }
   const pb = e.target.closest("[data-paper]"), rb = e.target.closest("[data-real]");
   if (pb) { const s = state.stocks.find(x => x.t === pb.dataset.paper && mOf(x) === cfg().mkt); if (s) await paperOpen(s); return; }
   const psb = e.target.closest("[data-papersh]");
