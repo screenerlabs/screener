@@ -90,6 +90,10 @@ jobs:
           if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
           curl -fsSL "$BASE/data/full.json" -o site/data/full.json || rm -f site/data/full.json
           curl -fsSL "$BASE/data/quick.json" -o site/data/quick.json || rm -f site/data/quick.json
+          mkdir -p site/data/api
+          for f in scan.json extended.json run_status.json paper_top5.json paper_advanced.json paper_allA.json; do
+            curl -fsSL "$BASE/data/api/$f" -o "site/data/api/$f" || rm -f "site/data/api/$f"
+          done
           mkdir -p site/data/api/egx
           curl -fsSL "$BASE/data/api/egx/scan.json" -o site/data/api/egx/scan.json || rm -f site/data/api/egx/scan.json
           curl -fsSL "$BASE/screener.xlsx" -o site/screener.xlsx || rm -f site/screener.xlsx
@@ -116,7 +120,6 @@ jobs:
           fi
 
       - name: Add app files
-        if: steps.m.outputs.mode != 'restore' && steps.m.outputs.mode != 'book'
         run: |
           cp site_index.html site/index.html
           if [ -f site_preview.html ]; then cp site_preview.html site/preview.html; fi
@@ -134,6 +137,11 @@ jobs:
         if: steps.m.outputs.mode == 'preview'
         run: |
           python -c "import json,os,datetime;s=json.load(open('site/data/api/scan.json'));n=len(s.get('stocks') or []);d={'v':os.environ['GITHUB_SHA'][:7],'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'stocks':n};json.dump(d,open('site/version.json','w'),ensure_ascii=False);print('preview stamp',d)"
+
+      - name: Payload gate
+        if: steps.m.outputs.mode == 'preview' || steps.m.outputs.mode == 'full' || steps.m.outputs.mode == 'quick'
+        run: |
+          python -c "import json,sys;s=json.load(open('site/data/api/scan.json'));n=len(s.get('stocks') or []);print('payload:',s.get('asOf'),n,'stocks');sys.exit(0 if n>=200 else 1)" || { echo "::error::refusing to publish a payload that is not a real board"; exit 1; }
 
       - name: Check the site folder before publishing
         run: |
