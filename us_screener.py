@@ -44,9 +44,14 @@ CONFIG = {
     "MIN_DOLLAR_VOLUME": 5_000_000,   # متوسط حجم التداول بالدولار على 20 جلسة
     "NEWS_DAYS": 3,
     # الورق: مخاطرة ثابتة لكل سهم، وسقف لعدد المراكز، وتكاليف معلنة
-    "BOOK_CAPITAL": 2000.0, "RISK_PER_NAME": 20.0, "MAX_OPEN_ALLA": 4,
-    "COMMISSION_PER_TRADE": 1.0, "SLIPPAGE_BPS": 10,
-    "COST_NOTE": "at $20 risk the median position is $399 and $1 per side plus 10bps slippage is 0.70% of it (max 1.13%); the edge measured on the A list is +0.51% per trade, so with $1 commissions the book loses",
+    "BOOK_CAPITAL": 1000.0, "RISK_PER_NAME": 10.0, "MAX_OPEN_ALLA": 4, "MAX_POS_PCT": 0.25,
+    "STOP_FLOOR_PCT": 0.02,
+    # IBKR Tiered cash: 0.0035/share with a 0.35 minimum per order, charged on entry and exit; 10 bps slippage each side
+    "COMMISSION_PER_SHARE": 0.0035, "COMMISSION_MIN": 0.35, "SLIPPAGE_BPS": 10,
+    "COST_NOTE": ("today's 38 picks under these rules: 31 usable, 7 excluded because one share exceeds the $250 cap; "
+                  "median position $216 (range $102-247), median actual risk $8.10; cost drag median 0.52% (range 0.48-0.89%), "
+                  "dominated by the $0.35 order minimum on any position under $350. Against the +0.51% gross edge that is roughly "
+                  "breakeven, not profit. It stops being breakeven at about $4,000 of capital: median position ~$860, drag ~0.28%, net ~+0.23%"),
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
     "UNIVERSE_SIZE": 1500,  # حجم بركة المرشحين قبل الترتيب بحجم الدولار
@@ -525,14 +530,27 @@ def rank_pool(rows, cfg):
         # الخطة: الستوب = الأكبر بين 2 ATR و2.5% من السعر (أرضية ضد الستوبات الضيقة)، الهدف ضعف المخاطرة
         A = num(r.get("atr"))
         if P and A and P > 0:
-            dist = max(2 * A, 0.025 * P)
+            dist = max(2 * A, cfg["STOP_FLOOR_PCT"] * P)
             base = dict(r.get("plan") or {})
             base.update({"entry": P, "stop": P - dist, "target": P + 2 * dist, "riskPerShare": dist,
                          "rr": 2.0, "maxDays": base.get("maxDays") or 20,
-                         "stopFloor": "2.5% of price" if 0.025 * P > 2 * A else "2 ATR",
+                         "stopFloor": "2% of price" if cfg["STOP_FLOOR_PCT"] * P > 2 * A else "2 ATR",
                          "riskBudget": cfg["RISK_PER_NAME"]})
             sh = int(cfg["RISK_PER_NAME"] // dist) if dist > 0 else 0
-            base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": round(sh * P, 2)} if sh > 0 else None
+            cap = int(cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"] // P) if P > 0 else 0
+            if cap < sh:
+                sh = cap
+            if sh < 1:
+                base["size"] = None
+                base["excluded"] = "one share costs more than the 25% position cap at this capital"
+            else:
+                pos = sh * P
+                comm = 2 * max(cfg["COMMISSION_MIN"], cfg["COMMISSION_PER_SHARE"] * sh)
+                slip = pos * (2 * cfg["SLIPPAGE_BPS"] / 10000.0)
+                cost = comm + slip
+                base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": round(pos, 2),
+                                "est_round_trip_cost": round(cost, 2), "est_cost_pct": round(cost / pos * 100, 2) if pos else None}
+                base.pop("excluded", None)
             r["plan"] = base
     fin = [r["score"] for r in rows]
     atrp = [(-r["atrPct"] if r["atrPct"] is not None else None) for r in rows]
@@ -1747,9 +1765,12 @@ def top5_log(site, rows):
     if not top:
         return
     days.append({"date": day, "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
+                 "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
+                                  "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                  "costs": {"gross": "no cost applied",
-                           "net_a": {"commission_per_side": 0.0, "slippage_bps_each_side": 10},
-                           "net_b": {"commission_per_side": 1.0, "slippage_bps_each_side": 10}},
+                           "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
+                                   "charged": "entry and exit", "slippage_bps_each_side": 10,
+                                   "broker": "IBKR Tiered cash"}},
                  "cost_caveat": cfg["COST_NOTE"],
                  "caveats": ["only names whose news was actually checked are eligible"],
                  "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
@@ -1777,10 +1798,12 @@ def top5_log(site, rows):
     if not allA:
         return
     days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
-                  "capital_rule": {"book_capital": 2000.0, "max_concurrent_positions": 4, "selection": "first come by the server's rank", "risk_per_name": 20.0},
+                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
+                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
                   "costs": {"gross": "no cost applied",
-                            "net_a": {"commission_per_side": 0.0, "slippage_bps_each_side": 10},
-                            "net_b": {"commission_per_side": 1.0, "slippage_bps_each_side": 10}},
+                            "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
+                                    "charged": "entry and exit", "slippage_bps_each_side": 10,
+                                    "broker": "IBKR Tiered cash"}},
                   "cost_caveat": cfg["COST_NOTE"],
                   "caveats": ["364 of 1409 ranked names have no financial data, so the A list is biased toward names with complete data",
                               "entries are the signal close; the executable fill is the next open plus slippage"],
