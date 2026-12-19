@@ -1740,6 +1740,31 @@ def top5_log(site, rows):
     write_json(path, logd)
     log(f"  سجل الورق: أعلى 5 لجلسة {day} — {', '.join(p['t'] for p in days[-1]['picks'])}")
 
+    # سجل تاني بالتوازي: كل أسهم A المنشورة في الجلسة، نفس المخاطرة لكل سهم
+    path2 = os.path.join(site, "data", "api", "paper_allA.json")
+    try:
+        with open(path2, encoding="utf-8") as f:
+            log2 = json.load(f)
+    except Exception:
+        log2 = {"days": []}
+    days2 = log2.get("days") or []
+    if any(d.get("date") == day for d in days2):
+        return
+    allA = sorted([r for r in rows if r.get("grade") == "A"],
+                  key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))
+    if not allA:
+        return
+    days2.append({"date": day, "basis": "every published A name at the close of this session, entry at the next open, same 2 ATR risk per name as the top-5 plan",
+                  "picks": [{"t": r["t"], "name": r.get("name") or "", "grade": r.get("grade"),
+                             "newScore": r.get("newScore"), "newRank": r.get("newRank"),
+                             "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
+                             "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
+                             "newsChecked": bool(r.get("newsChecked"))} for r in allA]})
+    log2["days"] = days2[-260:]
+    log2["updated"] = now.isoformat()
+    write_json(path2, log2)
+    log(f"  سجل الورق: كل A لجلسة {day} — {len(allA)} سهم")
+
 
 def write_json(path, payload):
     os.makedirs(os.path.dirname(path), exist_ok=True)
