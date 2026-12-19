@@ -943,7 +943,13 @@ async function detail(s) {
     if (a.status === "rejected") throw a.reason;
     const d = a.value;
     if (!d || typeof d !== "object") throw { message: L("رد غير صالح", "invalid response") };
-    s.d = d; s.b = b.status === "fulfilled" && b.value && typeof b.value === "object" ? b.value : {};
+    let _bv = b.status === "fulfilled" && b.value && typeof b.value === "object" ? b.value : {};
+    if (!_bv.bars || !_bv.bars.length) {
+      /* الشموع رجعت فاضية (الطلب اتزاحم): محاولة تانية لوحدها */
+      await new Promise(function (r) { setTimeout(r, 400); });
+      try { const _b2 = await ask(techPrompt(s.t, mOf(s))); if (_b2 && _b2.bars && _b2.bars.length) _bv = _b2; } catch (e) {}
+    }
+    s.d = d; s.b = _bv;
     s.st = "done";
     if (!s.name && d.name) s.name = d.name;
     s.price = n(d.priceA?.value) ?? n(d.price) ?? s.price; s.chg = n(d.changePct) ?? s.chg;
