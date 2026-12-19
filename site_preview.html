@@ -194,8 +194,6 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
       <div class="one"><input id="one" placeholder="أو حلّل سهم: MEI" autocomplete="off" maxlength="8"><button class="btn ghost" id="oneBtn" disabled>حلّل</button></div>
     </div>
     <div class="row rep">
-      <button class="btn ghost" id="repPre" type="button" disabled>تقرير قبل الفتح</button>
-      <button class="btn ghost" id="repPost" type="button" disabled>تقرير بعد الإغلاق</button>
     </div>
     <div class="status" id="status">جاري التحميل…</div>
     <div class="bar" id="bar"><i></i></div>
@@ -1142,7 +1140,6 @@ async function analyzeOne() {
 
 function lock() {
   const off = busy || !sample;
-  $("scan").disabled = off; $("oneBtn").disabled = off; $("repPre").disabled = off; $("repPost").disabled = off;
   $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : (STRAT === "advanced" ? L("ابدأ فحص Advanced", "Start Advanced scan") : L("ابدأ الفحص", "Start scan"));
   document.querySelectorAll("[data-accbtn]").forEach(b => b.disabled = busy || !sample || !db);
 }
@@ -1270,10 +1267,10 @@ async function resetWeights() {
 }
 
 /* ---------- العرض ---------- */
-const TABS_AR = [["hawk", "لوحة الصقر"], ["ext", "قبل/بعد السوق"], ["all", "الكل"], ["up", "صاعدة"], ["down", "هابطة"], ["near", "قرب الدعم"], ["long", "طويل الأجل"], ["watch", "مراقبة"], ["short", "بيع على المكشوف"], ["wl", "قايمتي"], ["trades", "صفقاتي"], ["acc", "دقة السكرينر"]];
+const TABS_AR = [["hawk", "لوحة الصقر"], ["all", "الكل"], ["up", "صاعدة"], ["down", "هابطة"], ["near", "قرب الدعم"], ["long", "طويل الأجل"], ["watch", "مراقبة"], ["short", "بيع على المكشوف"], ["wl", "قايمتي"], ["trades", "صفقاتي"], ["acc", "دقة السكرينر"]];
 const STABS_AR = [["hawk", "لوحة الصقر"], ["opps", "الفرص"], ["wl", "قايمتي"], ["trades", "صفقاتي"]];
 const STABS_EN = [["hawk", "Hawk board"], ["opps", "Opportunities"], ["wl", "Watchlist"], ["trades", "My trades"]];
-const TABS_EN = [["hawk", "Hawk board"], ["ext", "Pre/post market"], ["all", "All"], ["up", "Gainers"], ["down", "Losers"], ["near", "Near support"], ["long", "Long-term"], ["watch", "Watch"], ["short", "Short sell"], ["wl", "Watchlist"], ["trades", "My trades"], ["acc", "Screener accuracy"]];
+const TABS_EN = [["hawk", "Hawk board"], ["all", "All"], ["up", "Gainers"], ["down", "Losers"], ["near", "Near support"], ["long", "Long-term"], ["watch", "Watch"], ["short", "Short sell"], ["wl", "Watchlist"], ["trades", "My trades"], ["acc", "Screener accuracy"]];
 const hideNA = () => $("hideNA").value === "1";
 const GR = { A: 3, B: 2, C: 1 };
 const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
@@ -1654,8 +1651,6 @@ Write the whole report in ${lang}.`;
   } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
   busy = false; lock();
 }
-$("repPre").addEventListener("click", () => makeReport("pre"));
-$("repPost").addEventListener("click", () => makeReport("post"));
 $("report").addEventListener("click", e => { if (e.target.closest("[data-rep]")) { state.report = null; save(); render(); } });
 
 
@@ -2151,7 +2146,7 @@ document.addEventListener("click", e => {
 });
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render(); if (b.dataset.k === "ext") extTab(); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render(); if (b.dataset.k === ) extTab(); });
 $("list").addEventListener("click", async e => {
   const ab = e.target.closest("[data-accbtn]");
   const asd = e.target.closest("[data-accside]");
@@ -2208,8 +2203,6 @@ function applyStatic() {
   $("one").placeholder = L("أو حلّل سهم: MEI", "Or analyze a ticker: MEI");
   $("oneBtn").textContent = L("حلّل", "Analyze");
   $("capital").placeholder = L("مثلاً 10000", "e.g. 10000");
-  $("repPre").textContent = L("تقرير قبل الفتح", "Pre-open report");
-  $("repPost").textContent = L("تقرير بعد الإغلاق", "After-close report");
   $("heroP").textContent = L("سكرينر الأسهم الأمريكية والمصرية: حجم عالي ← قوة مالية ← تحذيرات ← دعوم ومقاومات ← احتمالات الارتداد. وكل توقع بيتسجل ويتقاس.", "US and Egyptian stock screener: high volume → financial strength → warnings → support and resistance → bounce odds. Every prediction is logged and measured.");
   if ($("modeBtn")) { try { applyMode(); } catch (e) {} }
   try { applyTheme(); } catch (e) {}
