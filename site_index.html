@@ -396,7 +396,7 @@ function statusSummary() {
     const rows = mine.length ? mine : pk;
     const a = rows.filter(s => (s.x && s.x.grade) === "A").length;
     const b = rows.filter(s => (s.x && s.x.grade) === "B").length;
-    const near = rows.filter(s => s.x && s.x.near).length;
+    const near = rows.filter(s => s.pick ? (s.x ? s.x.near !== false : true) : (s.x && s.x.near)).length;
     const when = state.asOf ? esc(state.asOf) : "";
     const saved = state.saved ? L(" · فحص محفوظ من آخر مرة، اضغط «ابدأ الفحص» للتحديث", " · saved scan from last time, press Scan to refresh") : "";
     return L(`تم ✓ ${rows.length} سهم من السيرفر · التقديرات <b>A ${a}</b> · <b>B ${b}</b> · قرب الدعم <b>${near}</b><br><span class="small">${when}${saved}</span>`,
