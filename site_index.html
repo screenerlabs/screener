@@ -2266,6 +2266,16 @@ db = window.BH_DB;
   } catch (e) {}
 })();
 loadLog(); loadWL(); loadTR();
+/* جهاز جديد أو ذاكرة ممسوحة: الصفحة بترسم لوحة السيرفر المنشورة بنفسها بدل ما تفضل فاضية */
+(function () {
+  setTimeout(function () {
+    try {
+      if (busy) return;
+      if (state.stocks.some(function (s) { return mOf(s) === cfg().mkt; })) return;
+      if (typeof scan === "function" && sample) scan();
+    } catch (e) {}
+  }, 600);
+})();
 lock();
 setStatus(readyMsg());
 setTimeout(function () {
