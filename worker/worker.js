@@ -497,7 +497,8 @@ async function dayFilings(t) {
   } catch (e) { return []; }
 }
 async function momScanRoute() {
-  const g = (await dayGainers()).filter(x => x.price >= 1 && x.price <= 20 && x.changePct >= 10).sort((a, b) => b.changePct - a.changePct).slice(0, DAY_MAX);
+  const all = (await dayGainers()).filter(x => x.price >= 1 && x.price <= 20 && x.changePct >= 10).sort((a, b) => b.changePct - a.changePct);
+  const g = all.slice(0, DAY_MAX);
   const stocks = [];
   for (const s of g) {
     try {
@@ -505,16 +506,17 @@ async function momScanRoute() {
       stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-170), news: nw, filings: fl }));
     } catch (e) { stocks.push(Object.assign({}, s, { bars5m: [], daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
-  return { ok: true, asOf: new Date().toISOString(), stocks, universe: g.length, capped: DAY_MAX };
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: all.length, checked: g.length, capped: DAY_MAX };
 }
 async function shortScanRoute() {
-  const g = (await dayGainers()).filter(x => x.open && x.prevClose && x.open / x.prevClose - 1 >= 0.10 && x.open >= 3).sort((a, b) => b.open / b.prevClose - a.open / a.prevClose).slice(0, DAY_MAX);
+  const all = (await dayGainers()).filter(x => x.open && x.prevClose && x.open / x.prevClose - 1 >= 0.10 && x.open >= 3).sort((a, b) => b.open / b.prevClose - a.open / a.prevClose);
+  const g = all.slice(0, DAY_MAX);
   const stocks = [];
   for (const s of g) {
     try { const [d1, nw, fl] = await Promise.all([dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]); stocks.push(Object.assign({}, s, { daily: d1.slice(-170), news: nw, filings: fl })); }
     catch (e) { stocks.push(Object.assign({}, s, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
-  return { ok: true, asOf: new Date().toISOString(), stocks, universe: g.length, capped: DAY_MAX };
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: all.length, checked: g.length, capped: DAY_MAX };
 }
 
 export default {

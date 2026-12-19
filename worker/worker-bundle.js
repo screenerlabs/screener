@@ -1,0 +1,814 @@
+/* built by build-worker.mjs - do not edit by hand */
+/* BessHawk ADVANCED mode rules (catalyst idea, from the backtest in backtest/catalyst/tweak_fix.py). One file for the server (Node / Worker) and the page.
+   Idea: cheap liquid stocks ($1-20) right after a real catalyst:
+     A) earnings: an 8-K with item 2.02 (results) and the stock is up >= 10% over two sessions (close of the day after the filing vs the close before it)
+     B) insiders: 2+ different officers/directors bought on the open market (Form 4, code P) within 14 days, $100k+ in total
+   Never buy if the company filed an offering (424B*, S-1, S-3, F-1, F-3) in the last 42 sessions (~60 days).
+   Trade: $500 at the next open, stop 5% below entry (also on the entry day), exit at the close of session 20. Max 2 open trades. Earnings signals first (biggest jump first).
+   Backtest 2019-2026 (with IBKR Tiered costs + spread): +$3,981 net on a $1,000 account, max drawdown -$669, 27% winners. Better than 20 random runs. Paper-trade first.
+   Use:  Node/Worker: const A = require("./bh-adv.js")  |  page: <script> before the app, then window.BHAdv
+   «أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع» */
+(function (root, factory) {
+  const A = factory();
+  if (typeof module === "object" && module.exports) module.exports = A;
+  else root.BHAdv = A;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const num = v => { const x = typeof v === "string" ? parseFloat(v.replace(/[,$%]/g, "")) : v; return typeof x === "number" && isFinite(x) ? x : null; };
+
+  /* ---------- settings (all from the backtest) ---------- */
+  const RULES = {
+    minPrice: 1, maxPrice: 20, minDollarVol: 1e6, needMA200: true,   // universe at the signal close; MA200 is checked only when 200+ bars are given
+    earnJump: 0.10,                                                   // A: 2-session move after the results 8-K
+    insWindowDays: 14, insMinOwners: 2, insMinValue: 1e5,             // B: Form 4 open-market buys (code P) by officers or directors
+    insMinFiling: 5000, insMaxFiling: 5e8, insCooldownDays: 30,       // ignore tiny/garbage filings; one B signal per stock per 30 days
+    spikeDay: 0.15, spike5: 0.25,                                     // B only: skip if up >= 15% today or >= 25% in 5 sessions
+    offerBanSessions: 42,                                             // no buy if an offering was filed in the last 42 sessions (~60 days), A and B
+    offerForms: ["424B1", "424B2", "424B3", "424B4", "424B5", "424B7", "424B8", "S-1", "S-3", "F-1", "F-3"],
+    size: 500, stopPct: 0.05, maxDays: 20, slots: 2                   // trade
+  };
+  /* IBKR Tiered (US stocks): $0.0035/share, min $0.35, max 1% of trade value, + about $0.003/share exchange/clearing/regulatory.
+     Spread + slippage: 0.30% a side under $5, 0.15% a side from $5. Same numbers as the backtest. */
+  const feeSide = (sh, p) => Math.min(Math.max(0.35, 0.0035 * sh), 0.01 * sh * p) + 0.003 * sh;
+  const spreadPct = p => (p < 5 ? 0.003 : 0.0015);
+  function cost(sh, entry, exit) {
+    return feeSide(sh, entry) + feeSide(sh, exit) + sh * entry * spreadPct(entry) + sh * exit * spreadPct(exit);
+  }
+  const pnl = (sh, entry, exit) => sh * (exit - entry) - cost(sh, entry, exit);
+
+  /* ---------- helpers ---------- */
+  /* bars: [[date, o, h, l, c, v], ...] or [{d,o,h,l,c,v}], oldest first, one row per session */
+  function parseBars(raw) {
+    if (!Array.isArray(raw)) return [];
+    let b = raw.map(r => Array.isArray(r) ? { d: String(r[0] || "").slice(0, 10), o: num(r[1]), h: num(r[2]), l: num(r[3]), c: num(r[4]), v: num(r[5]) }
+      : r && typeof r === "object" ? { d: String(r.d ?? r.date ?? "").slice(0, 10), o: num(r.o ?? r.open), h: num(r.h ?? r.high), l: num(r.l ?? r.low), c: num(r.c ?? r.close), v: num(r.v ?? r.volume) } : null)
+      .filter(r => r && r.d && r.h != null && r.l != null && r.c != null && r.h >= r.l && r.c > 0);
+    if (b.length > 1 && b[0].d > b[b.length - 1].d) b.reverse();
+    return b;
+  }
+  const addDays = (d, k) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); };
+  // index of the first bar dated on/after `date` (the session where a filing is first tradable at the close); -1 if none
+  function idxOnOrAfter(b, date) {
+    let lo = 0, hi = b.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (b[m].d < date) lo = m + 1; else hi = m; }
+    return lo < b.length ? lo : -1;
+  }
+  function dv20(b, i) {
+    if (i < 19) return null;
+    let s = 0; for (let k = i - 19; k <= i; k++) { if (b[k].v == null) return null; s += b[k].c * b[k].v; }
+    return s / 20;
+  }
+  function inUniverse(b, i) {
+    const c = b[i]?.c; if (c == null) return false;
+    if (c < RULES.minPrice || c > RULES.maxPrice) return false;
+    const dv = dv20(b, i); if (dv == null || dv < RULES.minDollarVol) return false;
+    if (RULES.needMA200 && b.length >= 200 && i < 199) return false;     // MA200 needs 200 sessions (skipped when fewer bars are supplied)
+    return true;
+  }
+  const ret = (b, i, k) => (i - k >= 0 ? b[i].c / b[i - k].c - 1 : null);
+  function isSpike(b, i) { const r1 = ret(b, i, 1), r5 = ret(b, i, 5); return (r1 != null && r1 >= RULES.spikeDay) || (r5 != null && r5 >= RULES.spike5); }
+  const isOfferForm = f => RULES.offerForms.includes(String(f || "").toUpperCase()) || /^424B/i.test(String(f || ""));
+  // session indexes where an offering became known
+  function offerIdx(b, offerings) {
+    return (offerings || []).filter(o => isOfferForm(o.form)).map(o => idxOnOrAfter(b, String(o.filed || o.date || "").slice(0, 10))).filter(j => j >= 0);
+  }
+  function offerBanned(b, i, oIdx) { return oIdx.some(j => j <= i && j > i - RULES.offerBanSessions); }
+
+  /* ---------- signals for one stock ----------
+     stock: { t, bars, earnFilings: ["YYYY-MM-DD" 8-K item 2.02 filing dates], offerings: [{form, filed}], insiderBuys: [{owner, filed, value, officerOrDirector, code}] }
+     Returns every signal session: [{ t, type:"earn"|"insider", date, i, r2?, owners?, value?, price }] (signal at that session's close, entry next open). */
+  function signals(stock) {
+    const b = parseBars(stock.bars), out = [], oIdx = offerIdx(b, stock.offerings);
+    // A) earnings: the 8-K session j, signal at j+1 if close[j+1]/close[j-1]-1 >= 10%
+    const seen = new Set();
+    for (const fd of stock.earnFilings || []) {
+      const j = idxOnOrAfter(b, String(fd).slice(0, 10)); if (j < 1 || j + 1 >= b.length) continue;
+      const t = j + 1; if (seen.has(t)) continue; seen.add(t);
+      const r2 = b[t].c / b[t - 2].c - 1;
+      if (r2 >= RULES.earnJump && inUniverse(b, t) && !offerBanned(b, t, oIdx)) out.push({ t: stock.t, type: "earn", date: b[t].d, i: t, r2, price: b[t].c });
+    }
+    // B) insider cluster: at each qualifying filing, 2+ owners and $100k+ in the last 14 days; 30-day cooldown per stock
+    const rows = (stock.insiderBuys || []).filter(r => (r.code == null || r.code === "P") && r.officerOrDirector !== false && num(r.value) != null && r.value >= RULES.insMinFiling && r.value < RULES.insMaxFiling)
+      .map(r => ({ owner: String(r.owner), filed: String(r.filed).slice(0, 10), value: num(r.value) })).sort((a, z) => (a.filed < z.filed ? -1 : a.filed > z.filed ? 1 : 0));
+    let last = null; const flagged = new Set();
+    for (const r of rows) {
+      const from = addDays(r.filed, -RULES.insWindowDays);
+      const w = rows.filter(q => q.filed <= r.filed && q.filed > from);
+      const owners = new Set(w.map(q => q.owner)).size, value = w.reduce((s, q) => s + q.value, 0);
+      if (owners >= RULES.insMinOwners && value >= RULES.insMinValue && (last == null || r.filed > addDays(last, RULES.insCooldownDays))) {
+        last = r.filed;
+        const t = idxOnOrAfter(b, r.filed); if (t < 0 || flagged.has(t)) continue; flagged.add(t);
+        if (inUniverse(b, t) && !isSpike(b, t) && !offerBanned(b, t, oIdx)) out.push({ t: stock.t, type: "insider", date: b[t].d, i: t, owners, value, price: b[t].c });
+      }
+    }
+    return out.sort((a, z) => (a.date < z.date ? -1 : a.date > z.date ? 1 : 0));
+  }
+  // signals on the latest session only (what the live scan shows today)
+  function todaySignals(stock) { const b = parseBars(stock.bars); if (!b.length) return []; const d = b[b.length - 1].d; return signals(stock).filter(s => s.date === d); }
+  // order when there are more signals than free slots: earnings first (biggest 2-day jump first), then insiders; ties by ticker A-Z (same as the backtest)
+  const rank = sigs => sigs.slice().sort((a, z) => (a.type === z.type ? 0 : a.type === "earn" ? -1 : 1) || (a.type === "earn" ? (z.r2 - a.r2) : 0) || (a.t < z.t ? -1 : a.t > z.t ? 1 : 0));
+
+
+  /* why the latest session is (or is not) a signal, for the page. Returns { sig, why: [codes], last, r2, owners, value } */
+  function diagnose(stock) {
+    const b = parseBars(stock.bars), out = { sig: null, why: [], last: b.length ? b[b.length - 1].d : null };
+    if (b.length < 25) { out.why.push("noBars"); return out; }
+    const i = b.length - 1, c = b[i].c, dv = dv20(b, i);
+    out.sig = todaySignals(stock)[0] || null;
+    if (out.sig) return out;
+    if (c < RULES.minPrice) out.why.push("under1"); if (c > RULES.maxPrice) out.why.push("over20");
+    if (dv != null && dv < RULES.minDollarVol) out.why.push("lowLiq");
+    if (offerBanned(b, i, offerIdx(b, stock.offerings))) out.why.push("offering");
+    const ej = (stock.earnFilings || []).map(fd => idxOnOrAfter(b, String(fd).slice(0, 10))).filter(j => j >= 1);
+    if (ej.some(j => j + 1 === i)) { out.r2 = b[i].c / b[i - 2].c - 1; if (out.r2 < RULES.earnJump) out.why.push("jumpSmall"); }
+    else if (ej.some(j => j === i)) out.why.push("earnTomorrow");          // results today: the signal is at tomorrow's close
+    else if (ej.some(j => j + 1 < i && j + 1 >= i - 5)) out.why.push("earnPassed");
+    const from = addDays(b[i].d, -RULES.insWindowDays);
+    const w = (stock.insiderBuys || []).filter(r => (r.code == null || r.code === "P") && r.officerOrDirector !== false && num(r.value) >= RULES.insMinFiling && String(r.filed).slice(0, 10) <= b[i].d && String(r.filed).slice(0, 10) > from);
+    out.owners = new Set(w.map(r => String(r.owner))).size; out.value = w.reduce((s, r) => s + num(r.value), 0);
+    if (w.length) { if (out.owners < RULES.insMinOwners) out.why.push("oneInsider"); else if (out.value < RULES.insMinValue) out.why.push("insSmall"); else if (isSpike(b, i)) out.why.push("spike"); else out.why.push("insOld"); }
+    if (!ej.length && !w.length) out.why.push("noCatalyst");
+    if (!out.why.length) out.why.push("noCatalyst");
+    return out;
+  }
+
+  /* ---------- the trade plan for a signal ---------- */
+  function plan(price) {
+    const p = num(price); if (!p) return null;
+    const shares = Math.floor(RULES.size / p);
+    return { shares, cost: shares * p, stop: p * (1 - RULES.stopPct), maxDays: RULES.maxDays, maxLoss: shares * p * RULES.stopPct + cost(shares, p, p * (1 - RULES.stopPct)) };
+  }
+
+  /* ---------- paper trades (Advanced), exits exactly like run() in tweak_fix.py ----------
+     Created at the signal. Entry = OPEN of the next session, shares = floor(500 / entry), stop = entry x 0.95 (checked from the entry day),
+     exit at the close of session 20 (entry day = session 1). P/L includes IBKR fees and spread. */
+  function paperFromSignal(sig, extra = {}) {
+    const p = num(sig.price);
+    return Object.assign({ id: "adv_" + sig.t + "_" + sig.date, type: "paper", side: "long", auto: true, strat: "advanced", t: sig.t, m: "US", name: sig.name || "",
+      signalDate: sig.date, opened: sig.date, signalPrice: p, entry: p, shares: p ? Math.floor(RULES.size / p) : 0, stop: p ? p * (1 - RULES.stopPct) : null, target: null,
+      maxDays: RULES.maxDays, pending: true, reason: sig.type === "earn" ? "advEarn" : "advInsider", grade: null,
+      catalyst: sig.type === "earn" ? { r2: sig.r2 } : { owners: sig.owners, value: sig.value }, status: "open", days: 0, last: p, note: "" }, extra);
+  }
+  /* barsAfter: daily bars AFTER the signal date, oldest first. Returns an updated copy. */
+  function paperStep(z, barsAfter) {
+    z = Object.assign({}, z);
+    const b = parseBars(barsAfter).filter(r => !z.signalDate || r.d > z.signalDate);
+    if (!b.length) return z;
+    if (z.pending || z.entry == null) {
+      const o = b[0].o; if (o == null || o <= 0) return z;
+      const sh = Math.floor(RULES.size / o); if (sh < 1) { z.status = "skipped"; return z; }
+      Object.assign(z, { entry: o, shares: sh, stop: o * (1 - RULES.stopPct), opened: b[0].d, status: "open", pending: false });
+    }
+    for (let d = 1; d <= Math.min(b.length, RULES.maxDays); d++) {
+      const { o, l, c } = b[d - 1]; let px = null, why = null;
+      if (o != null && o <= z.stop) { px = o; why = "stop"; }
+      else if (l <= z.stop) { px = z.stop; why = "stop"; }
+      else if (d === RULES.maxDays) { px = c; why = "time"; }
+      z.days = d; z.last = c;
+      if (px != null) { Object.assign(z, { status: "closed", exit: px, closed: b[d - 1].d, closeWhy: why, pnlNet: pnl(z.shares, z.entry, px), retNet: pnl(z.shares, z.entry, px) / (z.shares * z.entry) }); break; }
+    }
+    return z;
+  }
+  // free slots for new Advanced trades
+  const freeSlots = trades => Math.max(0, RULES.slots - (trades || []).filter(z => z.strat === "advanced" && z.status === "open").length);
+
+  /* ---------- portfolio backtest (port of run() in tweak_fix.py, used by the tests) ----------
+     stocks: like signals(); returns the trades taken with a $1,000 account, $500 each, 2 slots. */
+  function simulate(stocks, opts = {}) {
+    const start = opts.start || "2019-01-02";
+    const B = new Map(), S = new Map();
+    for (const s of stocks) {
+      const b = parseBars(s.bars); B.set(s.t, new Map(b.map(r => [r.d, r])));
+      for (const g of signals(s)) { if (!S.has(g.date)) S.set(g.date, []); S.get(g.date).push(g); }
+    }
+    const days = [...new Set([].concat(...[...B.values()].map(m => [...m.keys()])))].sort();
+    const T = days.length, at = (t, d) => B.get(t).get(d);
+    let open = []; const trades = [];
+    const t0 = days.findIndex(d => d >= start);
+    for (let k = Math.max(0, t0); k < T - 1; k++) {
+      const d = days[k], keep = [];
+      for (const p of open) {
+        const r = at(p.t, d); let ex = null, why = null;
+        if (k >= p.kIn && r) { if (r.o != null && r.o <= p.stop) { ex = r.o; why = "stop"; } else if (r.l <= p.stop) { ex = p.stop; why = "stop"; } }
+        if (ex == null && k >= p.kIn + RULES.maxDays - 1 && r) { ex = r.c; why = "time"; }
+        if (ex == null && k === T - 2 && r) { ex = r.c; why = "end"; }
+        if (ex != null) trades.push({ t: p.t, src: p.src, signal: p.signal, entryDate: days[p.kIn], exitDate: d, entry: p.en, exit: ex, shares: p.sh, pnl: pnl(p.sh, p.en, ex), why });
+        else keep.push(p);
+      }
+      open = keep;
+      let free = RULES.slots - open.length; if (free <= 0) continue;
+      const c = rank((S.get(d) || []).filter(g => !open.some(p => p.t === g.t)));
+      for (const g of c.slice(0, free)) {
+        const r = at(g.t, days[k + 1]); const en = r ? r.o : null;
+        if (en == null || !(en > 0)) continue;
+        const sh = Math.floor(RULES.size / en); if (sh < 1) continue;
+        open.push({ t: g.t, kIn: k + 1, en, sh, stop: en * (1 - RULES.stopPct), src: g.type === "earn" ? "earn" : "ins", signal: d });
+      }
+    }
+    return trades;
+  }
+
+  /* ---------- SEC EDGAR helpers (server side; data.sec.gov has no CORS for browsers) ----------
+     submissions: JSON from https://data.sec.gov/submissions/CIK##########.json (send a User-Agent with a contact, max 10 requests/second)
+     -> { earnFilings, offerings, form4: [{accession, filed, primaryDocument}] } */
+  function parseSubmissions(j, since = "2000-01-01") {
+    const r = j && j.filings && j.filings.recent ? j.filings.recent : j || {};
+    const out = { earnFilings: [], offerings: [], form4: [] };
+    (r.form || []).forEach((f, i) => {
+      const fd = r.filingDate[i]; if (!fd || fd < since) return;
+      if (f === "8-K" && String(r.items?.[i] || "").includes("2.02")) out.earnFilings.push(fd);
+      if (isOfferForm(f)) out.offerings.push({ form: f, filed: fd });
+      if (f === "4") out.form4.push({ accession: r.accessionNumber?.[i], filed: fd, primaryDocument: r.primaryDocument?.[i] });
+    });
+    out.earnFilings = [...new Set(out.earnFilings)].sort();
+    return out;
+  }
+  /* Form 4 XML (the raw .xml, not the xsl HTML view): https://www.sec.gov/Archives/edgar/data/<cik>/<accession without dashes>/<file>.xml
+     -> one row per filing: { owner, officerOrDirector, value (sum of code P, acquired, non-derivative), code: "P" } or null if no open-market buy */
+  function parseForm4(xml, filed) {
+    const tag = (s, n) => { const m = s.match(new RegExp("<" + n + ">\\s*(?:<value>)?\\s*([^<]*)", "i")); return m ? m[1].trim() : null; };
+    const owner = tag(xml, "rptOwnerCik");
+    const rel = (xml.match(/<reportingOwnerRelationship>([\s\S]*?)<\/reportingOwnerRelationship>/i) || [, ""])[1];
+    const yes = n => /^(1|true)$/i.test(tag(rel, n) || "");
+    let value = 0, any = false;
+    for (const m of xml.matchAll(/<nonDerivativeTransaction>([\s\S]*?)<\/nonDerivativeTransaction>/gi)) {
+      const t = m[1];
+      if (tag(t, "transactionCode") !== "P" || tag(t, "transactionAcquiredDisposedCode") !== "A") continue;
+      const sh = num(tag(t, "transactionShares")), px = num(tag(t, "transactionPricePerShare"));
+      if (sh != null && px != null) { value += sh * px; any = true; }
+    }
+    return any ? { owner, officerOrDirector: yes("isDirector") || yes("isOfficer"), value, code: "P", filed: filed || null } : null;
+  }
+
+  return { RULES, cost, pnl, feeSide, spreadPct, parseBars, idxOnOrAfter, dv20, inUniverse, isSpike, signals, todaySignals, diagnose, rank, plan,
+    paperFromSignal, paperStep, freeSlots, simulate, parseSubmissions, parseForm4 };
+});
+
+/**
+ * BessHawk data worker — Cloudflare Worker
+ *
+ * - يتكلم مع Yahoo بس، وعلى مسارات محددة. مفيش أي URL جاي من الطلب.
+ * - بيقبل الطلبات من أصل موقعنا بس (Origin/Referer)، وأي أصل تاني بياخد رفض.
+ * - كاش على حافة Cloudflare دقايق قليلة، عشان مينضربش Yahoo بطلبات كتير.
+ * - لو Yahoo رفض أو وقع: بيرجع {ok:false, reason:"unavailable"} والحقول null.
+ */
+/* bh-adv.js inlined below */
+const ALLOWED_ORIGIN = "https://screenerlabs.github.io";
+const SYMBOL_RE = /^[A-Z0-9.\-]{1,12}$/;
+const TTL = { quote: 120, candles: 300, fund: 1800, tech: 300 };
+const YAHOO = "https://query1.finance.yahoo.com";
+
+function cors(extra) {
+  return Object.assign({
+    "access-control-allow-origin": ALLOWED_ORIGIN,
+    "access-control-allow-methods": "GET, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "vary": "Origin",
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store"
+  }, extra || {});
+}
+
+function json(body, status, extra) {
+  return new Response(JSON.stringify(body), { status: status || 200, headers: cors(extra) });
+}
+
+function forbidden(reason) {
+  return json({ ok: false, reason: reason || "forbidden", error: "origin not allowed" }, 403);
+}
+
+function originOk(req) {
+  const o = req.headers.get("origin");
+  const r = req.headers.get("referer") || "";
+  if (o) return o === ALLOWED_ORIGIN;
+  if (r) return r.indexOf(ALLOWED_ORIGIN + "/") === 0 || r === ALLOWED_ORIGIN;
+  return false;
+}
+
+const UA = "Mozilla/5.0 (compatible; BessHawk/1.0; +https://screenerlabs.github.io/screener/)";
+
+/* Yahoo بقت بتطلب كوكي وcrumb للـ quoteSummary — بنجيبهم مرة ونحتفظ بيهم */
+let YC = { cookie: null, crumb: null, at: 0 };
+async function yahooCrumb(force) {
+  const now = Date.now();
+  if (!force && YC.crumb && now - YC.at < 1800000) return YC;
+  try {
+    const r1 = await fetch("https://fc.yahoo.com", { headers: { "user-agent": UA }, redirect: "manual" });
+    const sc = r1.headers.get("set-cookie") || "";
+    const cookie = sc.split(";")[0];
+    const r2 = await fetch(YAHOO + "/v1/test/getcrumb", { headers: { "user-agent": UA, cookie } });
+    const crumb = (await r2.text()).trim();
+    if (cookie && crumb && crumb.length < 40) YC = { cookie, crumb, at: now };
+  } catch (e) { /* نسيب القيم القديمة */ }
+  return YC;
+}
+
+async function yget(url, ms, cookie) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 8000);
+  try {
+    const h = { "user-agent": UA, "accept": "application/json" };
+    if (cookie) h.cookie = cookie;
+    const r = await fetch(url, { signal: ctl.signal, headers: h, cf: { cacheTtl: 0 } });
+    if (!r.ok) throw new Error("yahoo " + r.status);
+    return await r.json();
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/* ---------- حساب المؤشرات من الشموع ---------- */
+function sma(vals, n) {
+  if (vals.length < n) return null;
+  const s = vals.slice(-n).reduce((a, b) => a + b, 0);
+  return s / n;
+}
+function rsi14(bars) {
+  if (bars.length < 15) return null;
+  let gain = 0, loss = 0;
+  for (let i = 1; i < bars.length; i++) {
+    const d = bars[i].c - bars[i - 1].c;
+    if (i > bars.length - 15) { if (d > 0) gain += d; else loss -= d; }
+  }
+  if (gain + loss === 0) return 50;
+  const rs = (gain / 14) / (loss / 14 || 1e-9);
+  return Math.round((100 - 100 / (1 + rs)) * 10) / 10;
+}
+function atr14(bars) {
+  if (bars.length < 15) return null;
+  let sum = 0;
+  for (let i = bars.length - 14; i < bars.length; i++) {
+    const p = bars[i - 1].c;
+    sum += Math.max(bars[i].h - bars[i].l, Math.abs(bars[i].h - p), Math.abs(bars[i].l - p));
+  }
+  return Math.round((sum / 14) * 10000) / 10000;
+}
+/* دعوم ومقاومات من قمم وقيعان حقيقية (نافذة 5 شموع) */
+function levels(bars, price) {
+  const sup = [], res = [];
+  for (let i = 3; i < bars.length - 3; i++) {
+    const b = bars[i];
+    const isHigh = bars.slice(i - 3, i + 4).every(x => x.h <= b.h);
+    const isLow = bars.slice(i - 3, i + 4).every(x => x.l >= b.l);
+    if (isHigh && b.h > price) res.push(b.h);
+    if (isLow && b.l < price) sup.push(b.l);
+  }
+  const uniq = a => [...new Set(a.map(v => Math.round(v * 100) / 100))];
+  const near = a => uniq(a).sort((x, y) => Math.abs(x - price) - Math.abs(y - price));
+  return {
+    dailySupport: near(sup).filter(v => v < price).slice(0, 3).sort((a, b) => b - a),
+    dailyResistance: near(res).filter(v => v > price).slice(0, 3).sort((a, b) => a - b)
+  };
+}
+
+function chartUrl(sym, range, interval) {
+  return YAHOO + "/v8/finance/chart/" + encodeURIComponent(sym) +
+    "?range=" + encodeURIComponent(range) + "&interval=" + encodeURIComponent(interval) + "&includePrePost=false";
+}
+function toBars(j) {
+  const r = (((j || {}).chart || {}).result || [])[0];
+  if (!r) return null;
+  const ts = r.timestamp || [];
+  const q = (((r.indicators || {}).quote || [])[0]) || {};
+  const bars = [];
+  for (let i = 0; i < ts.length; i++) {
+    const c = (q.close || [])[i], o = (q.open || [])[i], h = (q.high || [])[i], l = (q.low || [])[i], v = (q.volume || [])[i];
+    if (c == null || h == null || l == null) continue;
+    bars.push({ d: new Date(ts[i] * 1000).toISOString().slice(0, 10), o: o == null ? c : o, h: h, l: l, c: c, v: v == null ? null : v });
+  }
+  return bars;
+}
+
+async function candles(sym, range) {
+  const j = await yget(chartUrl(sym, range || "1y", "1d"));
+  const bars = toBars(j);
+  if (!bars || !bars.length) throw new Error("no candles");
+  const meta = ((((j || {}).chart || {}).result || [])[0] || {}).meta || {};
+  return { bars, meta };
+}
+
+
+/* ---------- /db: تخزين محمي ---------- */
+const DB_COLLECTIONS = ["log", "cfg", "watch", "trades"];
+
+async function sha256hex(txt) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function dbAuthorised(req, env) {
+  const key = req.headers.get("x-bh-key") || "";
+  if (!key || !env.DB_KEY_HASH) return false;
+  return (await sha256hex(key)) === env.DB_KEY_HASH;
+}
+
+async function dbHandle(req, env, url) {
+  if (!(await dbAuthorised(req, env))) {
+    return json({ ok: false, reason: "unauthorised" }, 401);
+  }
+  if (!env.BESSHAWK_DB) return json({ ok: false, reason: "no_store" }, 503);
+  const col = url.searchParams.get("c") || "";
+  if (DB_COLLECTIONS.indexOf(col) < 0) return json({ ok: false, reason: "bad_collection" }, 400);
+  const id = url.searchParams.get("id") || "";
+
+  if (req.method === "GET") {
+    if (id) {
+      const v = await env.BESSHAWK_DB.get(col + "/" + id);
+      return json({ ok: true, exists: v != null, data: v ? JSON.parse(v) : null });
+    }
+    const list = await env.BESSHAWK_DB.list({ prefix: col + "/", limit: 1000 });
+    const out = [];
+    for (const k of list.keys) {
+      const v = await env.BESSHAWK_DB.get(k.name);
+      if (v) out.push({ id: k.name.slice(col.length + 1), data: JSON.parse(v) });
+    }
+    return json({ ok: true, docs: out });
+  }
+  if (req.method === "PUT" || req.method === "POST") {
+    if (!id) return json({ ok: false, reason: "no_id" }, 400);
+    const body = await req.text();
+    if (body.length > 100000) return json({ ok: false, reason: "too_big" }, 413);
+    await env.BESSHAWK_DB.put(col + "/" + id, body);
+    return json({ ok: true });
+  }
+  if (req.method === "DELETE") {
+    if (!id) return json({ ok: false, reason: "no_id" }, 400);
+    await env.BESSHAWK_DB.delete(col + "/" + id);
+    return json({ ok: true });
+  }
+  return json({ ok: false, reason: "method" }, 405);
+}
+
+/* ---------- المسارات ---------- */
+async function routeQuote(sym) {
+  const { bars, meta } = await candles(sym, "5d");
+  const last = bars[bars.length - 1];
+  const prev = bars.length > 1 ? bars[bars.length - 2].c : null;
+  return {
+    ok: true,
+    symbol: sym,
+    price: last.c,
+    previousClose: prev,
+    changePct: prev ? Math.round((last.c / prev - 1) * 10000) / 100 : null,
+    volume: last.v,
+    currency: meta.currency || null,
+    exchange: meta.exchangeName || null
+  };
+}
+
+async function routeCandles(sym, range) {
+  const { bars } = await candles(sym, range || "1y");
+  return { ok: true, symbol: sym, bars };
+}
+
+async function routeTech(sym) {
+  const { bars, meta } = await candles(sym, "1y");
+  const closes = bars.map(b => b.c);
+  const price = closes[closes.length - 1];
+  return {
+    ok: true,
+    symbol: sym,
+    bars,
+    ma50: sma(closes, 50),
+    ma200: sma(closes, 200),
+    atr14: atr14(bars),
+    rsi14: rsi14(bars),
+    currency: meta.currency || null,
+    levels: levels(bars, price)
+  };
+}
+
+/* ---------- SEC: هوية واضحة + طلبات قليلة ---------- */
+let SEC_UA = "BessHawk research screenerlabs@users.noreply.github.com";   /* override with the SEC_UA binding: a real contact address */
+const SEC_FORMS = ["S-1", "S-1/A", "S-3", "S-3/A", "424B3", "424B5", "424B4", "424B2", "F-1", "F-3"];
+let SEC_CIK = null;
+
+async function secCik(sym) {
+  if (!SEC_CIK) {
+    const r = await fetch("https://www.sec.gov/files/company_tickers.json", { headers: { "user-agent": SEC_UA, "accept": "application/json" } });
+    if (!r.ok) throw new Error("sec tickers " + r.status);
+    const j = await r.json();
+    const map = {};
+    Object.values(j).forEach(o => { map[String(o.ticker).toUpperCase()] = String(o.cik_str).padStart(10, "0"); });
+    SEC_CIK = map;
+  }
+  return SEC_CIK[String(sym).toUpperCase()] || null;
+}
+
+async function routeSec(sym) {
+  const cik = await secCik(sym);
+  if (!cik) return { ok: true, symbol: sym, filings: [], note: "مش لاقي الشركة في SEC" };
+  const r = await fetch("https://data.sec.gov/submissions/CIK" + cik + ".json", { headers: { "user-agent": SEC_UA, "accept": "application/json" } });
+  if (!r.ok) throw new Error("sec submissions " + r.status);
+  const j = await r.json();
+  const rec = ((j.filings || {}).recent) || {};
+  const forms = rec.form || [], dates = rec.filingDate || [], acc = rec.accessionNumber || [], docs = rec.primaryDocument || [];
+  const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  const out = [];
+  for (let i = 0; i < forms.length && out.length < 40; i++) {
+    if (dates[i] < cutoff) continue;
+    if (SEC_FORMS.indexOf(forms[i]) < 0) continue;
+    out.push({ form: forms[i], date: dates[i],
+      url: "https://www.sec.gov/Archives/edgar/data/" + cik.replace(/^0+/, "") + "/" + String(acc[i]).replace(/-/g, "") + "/" + (docs[i] || "") });
+  }
+  const dilution = out.length > 0;
+  return { ok: true, symbol: sym, cik: cik, count: out.length, dilution: dilution, filings: out,
+    note: dilution ? "فيه إيداعات طرح في آخر 90 يوم" : "مفيش إيداعات طرح في آخر 90 يوم" };
+}
+
+async function routeFund(sym) {
+  /* السعر والشموع متاحة دايماً. البيانات المالية من quoteSummary وبتفشل كتير،
+     فبترجع null بأمانة بدل ما تخترع أرقام. */
+  const { bars, meta } = await candles(sym, "1y");
+  const closes = bars.map(b => b.c);
+  const price = closes[closes.length - 1];
+  const prev = closes.length > 1 ? closes[closes.length - 2] : null;
+  const out = {
+    ok: true,
+    symbol: sym,
+    name: meta.longName || meta.shortName || sym,
+    priceA: { value: price },
+    priceB: { value: price },
+    changePct: prev ? Math.round((price / prev - 1) * 10000) / 100 : null,
+    volume: bars[bars.length - 1].v,
+    avgVolume: (() => {
+      const vs = bars.slice(-20).map(b => b.v).filter(v => v != null);
+      return vs.length ? Math.round(vs.reduce((a, b) => a + b, 0) / vs.length) : null;
+    })(),
+    dayHigh: bars[bars.length - 1].h,
+    dayLow: bars[bars.length - 1].l,
+    week52High: Math.max(...bars.slice(-252).map(b => b.h)),
+    week52Low: Math.min(...bars.slice(-252).map(b => b.l)),
+    marketCap: null,
+    float: null,
+    fundamentals: {},
+    levels: Object.assign({ weeklySupport: [], weeklyResistance: [] }, levels(bars, price)),
+    levelsBasis: "قمم وقيعان حقيقية من شموع السنة المنتهية / real swing highs and lows from the last year of daily candles",
+    fScore: null,
+    altmanZ: null,
+    insider: null,
+    sources: ["Yahoo Finance chart API via BessHawk worker"]
+  };
+  try {
+    let sum = null;
+    for (let attempt = 0; attempt < 2 && !sum; attempt++) {
+      const yc = await yahooCrumb(attempt === 1);
+      if (!yc.crumb) break;
+      try {
+        sum = await yget(YAHOO + "/v10/finance/quoteSummary/" + encodeURIComponent(sym) +
+          "?modules=defaultKeyStatistics,financialData,summaryDetail,price&crumb=" + encodeURIComponent(yc.crumb), 6000, yc.cookie);
+        if (!(((sum || {}).quoteSummary || {}).result || [])[0]) sum = null;
+      } catch (e) { sum = null; }
+    }
+    if (!sum) throw new Error("no quoteSummary");
+    const r = (((sum || {}).quoteSummary || {}).result || [])[0] || {};
+    const fd = r.financialData || {}, ks = r.defaultKeyStatistics || {}, sd = r.summaryDetail || {}, pr = r.price || {};
+    const raw = v => (v && typeof v === "object" && "raw" in v) ? v.raw : (typeof v === "number" ? v : null);
+    out.marketCap = raw(pr.marketCap) ?? raw(sd.marketCap);
+    out.float = raw(ks.floatShares);
+    out.name = raw(pr.longName) || (pr.longName) || out.name;
+    out.fundamentals = {
+      profitMargin: raw(fd.profitMargins),
+      revenueGrowth: raw(fd.revenueGrowth),
+      earningsGrowth: raw(fd.earningsGrowth),
+      debtToEquity: raw(fd.debtToEquity),
+      currentRatio: raw(fd.currentRatio),
+      freeCashFlow: raw(fd.freeCashflow),
+      operatingCashFlow: raw(fd.operatingCashflow),
+      forwardEpsGrowth: null,
+      analystRating: (fd.recommendationKey || null)
+    };
+    out.sources.push("Yahoo Finance quoteSummary");
+  } catch (e) {
+    /* البيانات المالية مش متاحة — الحقول تفضل null */
+  }
+  return out;
+}
+
+
+/* ---------- Advanced mode (bh-adv.js): SEC EDGAR + Yahoo chart ---------- */
+const ADV_UA = "BessHawk screener mohmed.elbess2018@gmail.com";
+const A = () => globalThis.BHAdv;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let lastCall = 0;
+async function sec(url, ua, as = "json") {
+  const wait = 120 - (Date.now() - lastCall); if (wait > 0) await sleep(wait); lastCall = Date.now();   // ~8 requests/second
+  const r = await fetch(url, { headers: { "User-Agent": ua, "Accept-Encoding": "gzip, deflate" } });
+  if (!r.ok) throw new Error("SEC " + r.status + " " + url);
+  return as === "json" ? r.json() : r.text();
+}
+const iso = d => d.toISOString().slice(0, 10);
+const daysAgo = k => { const d = new Date(); d.setUTCDate(d.getUTCDate() - k); return iso(d); };
+
+/* daily bars from Yahoo's chart API, oldest first: [[date, o, h, l, c, v]] */
+async function yahooBars(t, range = "6mo") {
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?range=${range}&interval=1d`, { headers: { "User-Agent": "Mozilla/5.0" } });
+  const j = await r.json(), x = j?.chart?.result?.[0]; if (!x) return [];
+  const q = x.indicators.quote[0], tz = x.meta.gmtoffset || 0;
+  const out = x.timestamp.map((s, i) => [new Date((s + tz) * 1000).toISOString().slice(0, 10), q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(b => b.slice(1).every(v => v != null));
+  // drop today's unfinished bar while the US market is open (signals use completed sessions only)
+  const now = new Date(), ny = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  if (out.length && out[out.length - 1][0] === iso(ny) && (ny.getHours() < 16)) out.pop();
+  return out;
+}
+
+/* everything bh-adv.js needs for one stock */
+async function advStock(t, cik, ua) {
+  const cik10 = String(cik).padStart(10, "0");
+  const sub = await sec(`https://data.sec.gov/submissions/CIK${cik10}.json`, ua);
+  const p = A().parseSubmissions(sub, daysAgo(180));
+  const insiderBuys = [];
+  for (const f of p.form4.filter(f => f.filed >= daysAgo(30))) {
+    try {
+      const xml = await sec(`https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${String(f.accession).replace(/-/g, "")}/${String(f.primaryDocument).split("/").pop()}`, ua, "text");
+      const row = A().parseForm4(xml, f.filed); if (row) insiderBuys.push(row);
+    } catch (e) {}
+  }
+  return { t, bars: await yahooBars(t), earnFilings: p.earnFilings, offerings: p.offerings, insiderBuys };
+}
+
+/* which stocks of the universe filed an 8-K (last 5 days) or a Form 4 (last 14 days): SEC daily form index */
+async function advCandidates(universe, ua) {
+  const byCik = new Map(universe.map(u => [Number(u.cik), u])), hit = new Map();
+  for (let k = 0; k <= 20; k++) {
+    const d = new Date(); d.setUTCDate(d.getUTCDate() - k); if ([0, 6].includes(d.getUTCDay())) continue;
+    const ymd = iso(d).replace(/-/g, ""), qtr = Math.floor(d.getUTCMonth() / 3) + 1;
+    let txt = ""; try { txt = await sec(`https://www.sec.gov/Archives/edgar/daily-index/${d.getUTCFullYear()}/QTR${qtr}/form.${ymd}.idx`, ua, "text"); } catch (e) { continue; }
+    for (const line of txt.split("\n")) {
+      const m = line.match(/^(8-K|4)\s+.*?\s(\d{3,10})\s+(\d{8})\s+edgar\//); if (!m) continue;
+      const u = byCik.get(Number(m[2])); if (!u) continue;
+      if (m[1] === "8-K" && k > 7) continue;
+      hit.set(u.t, u);
+    }
+  }
+  return [...hit.values()];
+}
+
+
+let UNIV = { at: 0, list: [] };
+async function advUniverse() {
+  const now = Date.now();
+  if (now - UNIV.at < 3600000 && UNIV.list.length) return UNIV.list;
+  const scan = await fetch(ALLOWED_ORIGIN + "/screener/data/api/scan.json", { cf: { cacheTtl: 300 } }).then(r => r.json()).catch(() => null);
+  const rows = ((scan || {}).stocks || []).filter(s => s.price >= 1 && s.price <= 20 && (s.dollar20 || 0) >= 1e6);
+  let map = {};
+  try {
+    const j = await sec("https://www.sec.gov/files/company_tickers.json", ADV_UA);
+    for (const k in j) map[String(j[k].ticker).toUpperCase()] = { cik: j[k].cik_str, name: j[k].title };
+  } catch (e) { map = {}; }
+  UNIV = { at: now, list: rows.map(s => ({ t: String(s.ticker).toUpperCase(), name: s.name || (map[String(s.ticker).toUpperCase()] || {}).name || "", cik: (map[String(s.ticker).toUpperCase()] || {}).cik })).filter(u => u.cik) };
+  return UNIV.list;
+}
+
+async function advScanRoute() {
+  const universe = await advUniverse();
+  const earnings = [], insiders = [];
+  const cands = await advCandidates(universe, ADV_UA);
+  const checked = cands.slice(0, 40);
+  for (const u of checked) {
+    let s = null;
+    try { s = await advStock(u.t, u.cik, ADV_UA); } catch (e) { continue; }
+    let g = null; try { g = A().diagnose(s); } catch (e) { continue; }
+    if (!g || !g.sig) continue;
+    const price = s.bars.length ? s.bars[s.bars.length - 1][4] : null;
+    if (g.sig.type === "earn") earnings.push({ ticker: u.t, name: u.name || "", price, resultsDate: s.earnFilings[s.earnFilings.length - 1], move2d: g.sig.r2 * 100 });
+    else insiders.push({ ticker: u.t, name: u.name || "", price, buys: (s.insiderBuys || []).map(b => ({ owner: b.owner, title: b.officerOrDirector ? "officer/director" : "10% owner", filed: b.filed, value: b.value })) });
+  }
+  return { ok: true, asOf: new Date().toISOString(), universe: universe.length, candidates: cands.length, checked: checked.length, earnings, insiders, sources: [{ title: "SEC EDGAR", url: "https://www.sec.gov/" }] };
+}
+
+async function advStockRoute(t) {
+  const universe = await advUniverse();
+  const u = universe.find(x => x.t === t);
+  if (!u) return { ok: false, reason: "not_in_universe", universe: universe.length, sample: universe.slice(0, 5).map(x => x.t) };
+  const s = await advStock(t, u.cik, ADV_UA);
+  return Object.assign({ ok: true, t }, s);
+}
+
+
+/* ---------- Advanced day trading (bh-day.js): his two scans ---------- */
+const DAY_UA = { "User-Agent": "Mozilla/5.0", Accept: "application/json" };
+const dayJ = async (url, headers) => { const r = await fetch(url, { headers: headers || DAY_UA }); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); };
+const daySleep = ms => new Promise(r => setTimeout(r, ms));
+const DAY_MAX = 8;   /* subrequest budget on the free plan: 8 names x 4 fetches + the three gainer lists */
+
+async function dayGainers() {
+  const out = new Map();
+  for (const id of ["day_gainers", "small_cap_gainers", "most_actives"]) {
+    try {
+      const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
+      for (const q of r.finance.result[0].quotes || []) {
+        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+        out.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "", price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null,
+          open: q.regularMarketOpen ?? null, changePct: q.regularMarketChangePercent ?? null, exchange: q.fullExchangeName || "" });
+      }
+    } catch (e) {}
+  }
+  return [...out.values()];
+}
+async function dayChart(t, interval, range) {
+  const r = await dayJ(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=false`);
+  const c = r.chart.result[0], q = c.indicators.quote[0], ts = c.timestamp || [];
+  return ts.map((x, i) => [x, q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(r => r[1] != null && r[2] != null && r[3] != null && r[4] != null);
+}
+const dayNy = sec => new Date(sec * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+async function dayDaily(t) {
+  const rows = await dayChart(t, "1d", "1y"), today = dayNy(Date.now() / 1000);
+  return rows.map(r => [dayNy(r[0]), r[1], r[2], r[3], r[4], r[5] ?? 0]).filter(r => r[0] < today);
+}
+async function dayNews(t) {
+  try {
+    const r = await dayJ(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(t)}&newsCount=8&quotesCount=0`);
+    return (r.news || []).filter(n => !n.relatedTickers || n.relatedTickers.includes(t))
+      .filter(n => Date.now() / 1000 - (n.providerPublishTime || 0) < 4 * 86400)
+      .slice(0, 6).map(n => ({ title: n.title, time: n.providerPublishTime ? new Date(n.providerPublishTime * 1000).toISOString() : null, publisher: n.publisher || null, url: n.link || null }));
+  } catch (e) { return []; }
+}
+let DAY_CIKS = null;
+async function dayCik(t) {
+  const ua = SEC_UA;
+  if (!DAY_CIKS) { const r = await dayJ("https://www.sec.gov/files/company_tickers.json", { "User-Agent": ua }); DAY_CIKS = new Map(Object.values(r).map(x => [String(x.ticker).toUpperCase(), x.cik_str])); }
+  return DAY_CIKS.get(t.toUpperCase().replace("-", ".")) || DAY_CIKS.get(t.toUpperCase()) || null;
+}
+async function dayFilings(t) {
+  try {
+    const cik = await dayCik(t); if (!cik) return [];
+    await daySleep(150);
+    const r = await dayJ(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, "0")}.json`, { "User-Agent": SEC_UA, "Accept-Encoding": "gzip" });
+    const f = r.filings.recent, from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), out = [];
+    for (let i = 0; i < f.form.length && f.filingDate[i] >= from; i++) out.push({ form: f.form[i], filed: f.filingDate[i], accepted: f.acceptanceDateTime[i] || null, items: f.items ? f.items[i] : "" });
+    return out;
+  } catch (e) { return []; }
+}
+async function momScanRoute() {
+  const all = (await dayGainers()).filter(x => x.price >= 1 && x.price <= 20 && x.changePct >= 10).sort((a, b) => b.changePct - a.changePct);
+  const g = all.slice(0, DAY_MAX);
+  const stocks = [];
+  for (const s of g) {
+    try {
+      const [b5, d1, nw, fl] = await Promise.all([dayChart(s.ticker, "5m", "15d"), dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]);
+      stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-170), news: nw, filings: fl }));
+    } catch (e) { stocks.push(Object.assign({}, s, { bars5m: [], daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+  }
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: all.length, checked: g.length, capped: DAY_MAX };
+}
+async function shortScanRoute() {
+  const all = (await dayGainers()).filter(x => x.open && x.prevClose && x.open / x.prevClose - 1 >= 0.10 && x.open >= 3).sort((a, b) => b.open / b.prevClose - a.open / a.prevClose);
+  const g = all.slice(0, DAY_MAX);
+  const stocks = [];
+  for (const s of g) {
+    try { const [d1, nw, fl] = await Promise.all([dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]); stocks.push(Object.assign({}, s, { daily: d1.slice(-170), news: nw, filings: fl })); }
+    catch (e) { stocks.push(Object.assign({}, s, { daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
+  }
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: all.length, checked: g.length, capped: DAY_MAX };
+}
+
+export default {
+  async fetch(req, env) {
+    try { if (env && env.SEC_UA) SEC_UA = env.SEC_UA; } catch (e) {}
+    const url = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors({ "access-control-allow-headers": "content-type, x-bh-key", "access-control-allow-methods": "GET, PUT, POST, DELETE, OPTIONS" }) });
+    if (!originOk(req)) return forbidden("origin");
+
+    const path = url.pathname.replace(/\/+$/, "");
+    if (path === "/db") return await dbHandle(req, env, url);
+    const sym = String(url.searchParams.get("t") || "").toUpperCase();
+    if (!SYMBOL_RE.test(sym)) return json({ ok: false, reason: "bad_symbol" }, 400);
+
+    const cache = caches.default;
+    const cacheKey = new Request(ALLOWED_ORIGIN + "/__bh_cache/" + path + "/" + sym + "/" + (url.searchParams.get("range") || ""), { method: "GET" });
+    const hit = await cache.match(cacheKey);
+    if (hit) {
+      const body = await hit.text();
+      return new Response(body, { status: 200, headers: cors({ "x-bh-cache": "hit" }) });
+    }
+
+    let body, ttl = 300;
+    try {
+      if (path === "/advScan") { body = await advScanRoute(); ttl = 900; }
+      else if (path === "/momScan") { body = await momScanRoute(); ttl = 60; }
+      else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
+      else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
+      else if (path === "/quote") { body = await routeQuote(sym); ttl = TTL.quote; }
+      else if (path === "/candles") { body = await routeCandles(sym, url.searchParams.get("range")); ttl = TTL.candles; }
+      else if (path === "/tech") { body = await routeTech(sym); ttl = TTL.tech; }
+      else if (path === "/fund") { body = await routeFund(sym); ttl = TTL.fund; }
+      else if (path === "/sec") { body = await routeSec(sym); ttl = 3600; }
+      else return json({ ok: false, reason: "unknown_route" }, 404);
+    } catch (e) {
+      return json({ ok: false, reason: "unavailable", message: "upstream did not answer", detail: String((e && e.message) || e).slice(0, 120), price: null }, 200);
+    }
+
+    const res = new Response(JSON.stringify(body), {
+      status: 200,
+      headers: cors({ "cache-control": "public, max-age=" + ttl, "x-bh-cache": "miss" })
+    });
+    try {
+      if (body && body.ok === true) await cache.put(cacheKey, new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=" + ttl }
+      }));
+    } catch (e) {}
+    return res;
+  }
+};
