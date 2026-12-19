@@ -2272,7 +2272,10 @@ loadLog(); loadWL(); loadTR();
     try {
       if (busy) return;
       if (state.stocks.some(function (s) { return mOf(s) === cfg().mkt; })) return;
-      if (typeof scan === "function" && sample) scan();
+      if (typeof scan === "function" && sample) Promise.resolve(scan()).then(function () {
+        /* لو التاب الافتراضي فاضي في الجلسة دي، نفتح تاب فيه أسهم بدل صفحة فاضية */
+        try { if (!document.querySelector(".card") && state.stocks.length) { state.tab = "all"; save(); render(); } } catch (e) {}
+      });
     } catch (e) {}
   }, 600);
 })();
