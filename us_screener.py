@@ -1342,7 +1342,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "newScore": r.get("newScore"), "newRank": r.get("newRank"),
             "price": r.get("price"), "stop": (r.get("plan") or {}).get("stop"),
             "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
-        } for r in sorted([x for x in rows if x.get("grade") in ("A", "B")],
+        } for r in sorted([x for x in rows if x.get("grade") in ("A", "B") and x.get("newsChecked")],
                           key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))[:5]],
         "stocks": [{
             "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
@@ -1726,7 +1726,7 @@ def top5_log(site, rows):
     days = logd.get("days") or []
     if any(d.get("date") == day for d in days):
         return
-    top = sorted([r for r in rows if r.get("grade") in ("A", "B")],
+    top = sorted([r for r in rows if r.get("grade") in ("A", "B") and r.get("newsChecked")],
                  key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))[:5]
     if not top:
         return
