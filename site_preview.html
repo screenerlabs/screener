@@ -2936,7 +2936,8 @@ function tradesHTML() {
     <div class="full"><label for="tfN">${L("ملاحظات", "Notes")}</label><textarea id="tfN" placeholder="${L("ليه دخلت؟ وإيه اللي هيخليك تخرج؟", "Why did you enter? What would make you exit?")}"></textarea></div>
     <div class="full"><button type="submit">${L("احفظ الصفقة", "Save trade")}</button></div></form>` : "";
   return `<section class="acc"><div class="seg" role="group" aria-label="${L("نوع الصفقات", "Trade type")}"><button type="button" data-tmode="paper" aria-pressed="${mode === "paper"}">${L("تجريبية", "Paper")}</button><button type="button" data-tmode="real" aria-pressed="${mode === "real"}">${L("حقيقية", "Real")}</button></div>
-    ${STRAT === "advanced" ? `<p class="softnote">${L("دي صفقات Advanced (مضاربة يومية) بس، ومنفصلة عن صفقات Simple. اقفل كل صفقة قبل إقفال السوق. الربح والخسارة هنا صافيين بعد العمولات وتكلفة الشورت.", "Advanced (day trading) trades only, kept apart from Simple. Close every trade before the market closes. P&L here is net of commissions and the short cost.")}</p>${dayJournalHTML(list)}` : ""}<p class="small">${mode === "paper" ? L("صفقات وهمية من غير فلوس. افتحها من زرار «صفقة تجريبية» في أي سهم، ودوس «حدّث الأسعار» عشان تتقفل لوحدها لو وصلت الهدف أو ضربت الإلغاء.", "Pretend trades with no money. Open them with “Paper trade” on any stock, and tap “Refresh prices” so they close on their own at the target or stop.") : L("دفتر صفقاتك الحقيقية. سجّل كل صفقة وسببها، وبعد كام صفقة هتعرف أنهي نوع بيكسّبك.", "Your real trading journal. Log each trade and its reason, and after a few you'll see which kind pays.")}</p>
+    ${STRAT === "fade" ? `<p class="softnote">${L("دي صفقات Losers بس (ارتداد المكشوف)، منفصلة تماماً عن صفقات Long و Gainers. مفيش باك تست لسه للوضع ده، فمفيش رقم مقارنة.", "These are Losers trades only (short-cover bounce), fully separate from Long and Gainers. There is no backtest for this mode yet, so there is no comparison number.")}</p>` : ""}
+    ${STRAT === "advanced" ? `<p class="softnote">${L("دي صفقات Gainers (مضاربة يومية) بس، ومنفصلة عن صفقات Long. اقفل كل صفقة قبل إقفال السوق. الربح والخسارة هنا صافيين بعد العمولات وتكلفة الشورت.", "Advanced (day trading) trades only, kept apart from Simple. Close every trade before the market closes. P&L here is net of commissions and the short cost.")}</p>${dayJournalHTML(list)}` : ""}<p class="small">${mode === "paper" ? L("صفقات وهمية من غير فلوس. افتحها من زرار «صفقة تجريبية» في أي سهم، ودوس «حدّث الأسعار» عشان تتقفل لوحدها لو وصلت الهدف أو ضربت الإلغاء.", "Pretend trades with no money. Open them with “Paper trade” on any stock, and tap “Refresh prices” so they close on their own at the target or stop.") : L("دفتر صفقاتك الحقيقية. سجّل كل صفقة وسببها، وبعد كام صفقة هتعرف أنهي نوع بيكسّبك.", "Your real trading journal. Log each trade and its reason, and after a few you'll see which kind pays.")}</p>
     <div class="accbtns"><button type="button" class="pri" data-trefresh="1">${L("حدّث الأسعار", "Refresh prices")}</button><button type="button" data-weekly="1">${L("ملخص الأسبوع", "Weekly summary")}</button></div>
     ${state.weekly ? `<div class="sumbox" dir="auto">${esc(state.weekly)}</div>` : ""}
     <div class="big">
@@ -3559,7 +3560,8 @@ $("filtClose").addEventListener("click", () => { $("filt").open = false; $("filt
 
 /* ---------- Advanced mode: أسهم 1–20$ بعد نتايج أرباح قوية أو شراء المطّلعين (bh-adv.js) ---------- */
 let STRAT = "simple"; try { const _st = localStorage.getItem("bh.strat"); STRAT = _st === "advanced" ? "advanced" : _st === "fade" ? "fade" : "simple"; } catch (e) {}
-const inStrat = z => (z.strat === "advanced") === (STRAT === "advanced");
+const stratKey = z => z && z.strat === "advanced" ? "advanced" : z && z.strat === "fade" ? "fade" : "simple";
+const inStrat = z => stratKey(z) === (STRAT === "advanced" ? "advanced" : STRAT === "fade" ? "fade" : "simple");
 function syncControls() {
   try {
     const t = $("themeSel"); if (t) { t.options[0].text = L("ليلي", "Night"); t.options[1].text = L("نهاري", "Day"); t.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
@@ -4028,8 +4030,8 @@ async function dayClick(e) {
   if (ds.locked) { setStatus("<b>" + (ds.why === "loss" ? L("اليوم مقفول: الخسارة وصلت 50$. ارجع بكرة.", "The day is locked: the loss reached $50. Come back tomorrow.") : L("اليوم مقفول: عملت صفقتين خلاص.", "The day is locked: two trades already.")) + "</b>"); return true; }
   const inp = document.querySelector(`[data-dayentry="${kind}:${i}"]`), ent = n(inp?.value);
   const p = dayPlanFor(kind, +i, ent); if (!p) { setStatus("<b>" + L("سعر الدخول مش مظبوط.", "The entry price isn't valid.") + "</b>"); return true; }
-  const z = { id: "d_" + Date.now().toString(36), type, strat: "advanced", kind: "day", side: kind === "short" ? "short" : "long", t: r.t, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
-    borrow: kind === "short" ? (n(state.dayBorrow?.[r.t]) || 0) : 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "short" ? "dayShort" : r.main === "orb" ? "dayOrb" : r.main === "vwap" ? "dayVwap" : (r.zone?.status === "ok" && Math.abs(p.entry - r.zone.plan.entry) < 1e-6 ? "dayZone" : "dayLong"), status: "open", last: p.entry, lastAt: Date.now(), note: "" };
+  const z = { id: "d_" + Date.now().toString(36), type, strat: kind === "fade" ? "fade" : "advanced", kind: kind === "fade" ? "fade" : "day", side: kind === "short" ? "short" : "long", t: r.t, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
+    borrow: kind === "short" ? (n(state.dayBorrow?.[r.t]) || 0) : 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : kind === "short" ? "dayShort" : r.main === "orb" ? "dayOrb" : r.main === "vwap" ? "dayVwap" : (r.zone?.status === "ok" && Math.abs(p.entry - r.zone.plan.entry) < 1e-6 ? "dayZone" : "dayLong"), status: "open", last: p.entry, lastAt: Date.now(), note: "" };
   if (await trSave(z)) setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${kind === "short" ? "شورت" : "لونج"} على ${esc(r.t)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(r.t)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   render(); return true;
@@ -4118,7 +4120,10 @@ function fadeCard(r, i) {
     ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(r.tp)}</b> · ${L("الدخول عند الدعم المشترك، والستوب تحته:", "Entry at the shared support, stop under it:")}</p>${dayKeys(p, "long")}`
       : `<p class="small"><b class="down">${r.tp && r.tp.src === "tight" ? L(`الهدف عند أول مقاومة $${f2(r.tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(r.tp.res)} is too close — the risk is bigger than the reward.`) : L("مفيش خطة: محتاج دعم مشترك تحت السعر ومقاومة فوقه.", "No plan: needs shared support under the price and a resistance above it.")}</b></p>`}
     ${!r.ok && r.why ? `<p class="small down"><b>${esc(r.why)}</b></p>` : ""}
-    <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div>`;
+    <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="fade:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
+      <span class="small" data-dayout="fade:${i}"></span>
+      <button type="button" data-daylog="fade:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="fade:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
+      <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 function fadeHTML() {
   const a = state.dayfade;
