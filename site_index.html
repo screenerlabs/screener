@@ -339,7 +339,7 @@ const PRO = true; /* الوضع المتقدم دايماً */
 let LANG = "ar"; try { if (localStorage.getItem("bh.lang") === "en") LANG = "en"; } catch (e) {}
 const L = (a, e) => LANG === "en" ? e : a;
 let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null };
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.stocks)) { state = Object.assign(state, s); state.saved = true; } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.stocks)) { state = Object.assign(state, s); state.saved = true; try { (state.picks || []).forEach(function (pk) { var row = state.stocks.find(function (z) { return z.t === pk.t && z.pick; }); if (row && pk.grade) { row.serverGrade = pk.grade; row.x = row.x || {}; row.x.grade = pk.grade; row.x.gradeNew = pk.grade; } }); } catch (e) {} } } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 try { if (localStorage.getItem("bh.hawk") !== "1") { state.tab = "hawk"; state.focus = null; localStorage.setItem("bh.hawk", "1"); } } catch (e) {}
 
