@@ -229,7 +229,7 @@ def pct_rank(vals, v):
     a = [z for z in vals if z is not None]
     if v is None or len(a) < 5:
         return None
-    return sum(1 for z in a if z < v) / len(a) + sum(1 for z in a if z == v) / (2 * len(a))
+    return (sum(1 for z in a if z < v) + (sum(1 for z in a if z == v) + 1) / 2) / len(a)
 
 
 def one_year_stats(sym):

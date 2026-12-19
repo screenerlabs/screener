@@ -872,7 +872,8 @@ async function scan() {
     } else {
       list.sort((a, b) => (b.rel ?? 0) - (a.rel ?? 0) || (b.vol ?? 0) - (a.vol ?? 0));
     }
-    list = list.slice(0, c.cnt);
+    list = list.filter(s2 => !(n(s2.chg) != null && n(s2.chg) >= 15));
+    list = list.slice(0, c.cnt);
     const keep = state.stocks.filter(x => mOf(x) !== c.mkt || isW(x)); const fresh = list.map(function (x) { const old = state.stocks.find(function (k) { return k.t === x.t && mOf(k) === mOf(x); }); return old && old.d ? Object.assign({}, x, { d: old.d, b: old.b, x: old.x, st: old.st || "wait" }) : x; }); state.stocks = keep.concat(fresh); state.asOf = r && r.asOf || ""; state.lastScan = new Date().toISOString().slice(0, 16).replace("T", " "); state.sources = (r && r.sources) || []; state.spy20 = n(r && r.spy20d); state.universe = (r && r.universe) || null; state.published = (r && r.published) || null; state.detailed = (r && r.detailed) || null; state.unranked = (r && r.unranked) || []; state.tab = "hawk"; state.focus = null;
     save(); render();
     if (!list.length) { setStatus(L("<b>لم أجد أسهماً تطابق الشروط الآن.</b> جرّب توسيع نطاق السعر أو تقليل الحجم النسبي أو حد التداول بالدولار.", "<b>No stocks match right now.</b> Try a wider price range, a lower relative volume or a lower dollar-volume floor.")); return; }
@@ -883,10 +884,28 @@ async function scan() {
 }
 
 /* NEW_GRADE: تعريفه الحرفي — pctRank و newScore و newRank و A/B/C الجديدة */
+function rEven(x) { const f = Math.floor(x), d = x - f; if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1; return Math.round(x); }
 function pctRank(vals, v) {
   const a = vals.filter(z => z != null);
   if (v == null || a.length < 5) return null;
-  return a.filter(z => z < v).length / a.length + a.filter(z => z === v).length / (2 * a.length);
+  return (a.filter(z => z < v).length + (a.filter(z => z === v).length + 1) / 2) / a.length;
+}
+
+function gradeBuy(o) {
+  const why = [];
+  if (o.fin == null || o.newScore == null) why.push("noFin");
+  if (o.newRank == null) why.push("noRank");
+  if (!o.univ) why.push("notUniv");
+  if (!o.near) why.push("far");
+  if (o.spike) why.push("spike");
+  if (o.dilution) why.push("dilution");
+  if (o.newsNegative) why.push("news");
+  if (o.broken) why.push("broken");
+  let grade = "C";
+  if (o.fin != null && o.newRank != null && o.univ && o.near && !o.spike && !o.dilution && !o.newsNegative && !o.broken) {
+    grade = o.newRank >= 0.90 ? "A" : o.newRank >= 0.80 ? "B" : "C";
+  }
+  return { grade: grade, why: why };
 }
 
 function computeNewGrades(listIn) {
@@ -898,7 +917,7 @@ function computeNewGrades(listIn) {
   const hi = L.map(s => s.x.hi52 != null ? s.x.hi52 : null);
   L.forEach((s, i) => {
     const r = [pctRank(fin, fin[i]), pctRank(atrp, atrp[i]), pctRank(hi, hi[i])].filter(v => v != null);
-    s.x.newScore = r.length === 3 ? Math.round(r.reduce((a, b) => a + b, 0) / 3 * 100) : null;
+    s.x.newScore = r.length === 3 ? rEven(r.reduce((a, b) => a + b, 0) / 3 * 100) : null;
   });
   const ns = L.map(s => s.x.newScore);
   L.forEach(s => { s.x.newRank = pctRank(ns, s.x.newScore); });
@@ -909,6 +928,9 @@ function computeNewGrades(listIn) {
     const ok = x.newRank != null && x.near && !spike && !blocked && !x.broken;
     x.gradeNew = ok ? (x.newRank >= 0.90 ? "A" : x.newRank >= 0.80 ? "B" : "C") : "C";
     x.grade = x.gradeNew;
+    const gb = gradeBuy({ fin: s.score, newScore: x.newScore, newRank: x.newRank, univ: mOf(s) === mk,
+                          near: !!x.near, spike: spike, dilution: !!x.dilution, newsNegative: !!x.negNews, broken: !!x.broken });
+    x.gradeNew = gb.grade; x.grade = gb.grade; x.gradeWhy = gb.why;
   });
 }
 
