@@ -98,7 +98,13 @@ jobs:
           cp manifest.webmanifest icon.png site/
 
       - name: Publish check
+        if: steps.m.outputs.mode != 'preview'
         run: python publish_check.py site
+
+      - name: Preview stamp
+        if: steps.m.outputs.mode == 'preview'
+        run: |
+          python -c "import json,os,datetime;s=json.load(open('site/data/api/scan.json'));n=len(s.get('stocks') or []);d={'v':os.environ['GITHUB_SHA'][:7],'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'stocks':n};json.dump(d,open('site/version.json','w'),ensure_ascii=False);print('preview stamp',d)"
 
       - name: Check the site folder before publishing
         run: |
