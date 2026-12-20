@@ -4552,25 +4552,34 @@ const SIG_MEAN = {
 };
 const sigName = n => L(...(SIG_MEAN[n] || [n, n]));
 function daySignalLine(r) {
+  /* قراءة على شمعة الـ15 دقيقة اللي القرار بيتاخد عليها (أول 3 شموع 5 دقايق) — مش بتغيّر أي قاعدة */
   const bars = Array.isArray(r && r.bars) ? r.bars : [];
   if (bars.length < 6) return "";
-  let pats = [], rv = null, volMult = null;
+  let pats = [], rv = null;
   try {
     pats = BHDay.patternSignals(bars, { prevClose: r.prevClose }) || [];
     const closes = bars.map(b => b[4]), rs = BHDay.rsi(closes, 14); rv = rs[rs.length - 1];
-    const avg = r.avgVol5m != null ? r.avgVol5m : BHDay.avgVol5m(bars), lastV = bars[bars.length - 1][5];
-    volMult = avg > 0 && lastV != null ? lastV / avg : null;
   } catch (e) { return ""; }
-  const bull = pats.filter(x => x.side === "bull"), bear = pats.filter(x => x.side === "bear");
-  const side = "long";                                  /* الكروت دي كلها شراء */
-  const against = side === "long" ? bear : bull;
+  const orB = bars.slice(0, 3);
+  const o = n(orB[0][1]), c = n(orB[orB.length - 1][4]), hi = Math.max(...orB.map(b => n(b[2]))), lo = Math.min(...orB.map(b => n(b[3])));
+  const vol = orB.reduce((a, b) => a + (n(b[5]) || 0), 0);
+  const avg5 = n(r.avgVol5m);
+  const mult = avg5 > 0 ? vol / (avg5 * orB.length) : null;
+  const rngPct = o > 0 ? (hi - lo) / o * 100 : null, bodyPct = o > 0 ? Math.abs(c - o) / o * 100 : null;
+  const bodyShare = hi > lo ? Math.abs(c - o) / (hi - lo) : null;
+  const up = c >= o;
   const parts = [];
-  if (bull.length || bear.length) parts.push([...new Set(pats.map(x => sigName(x.name)))].join(L("، ", ", ")));
-  else parts.push(L("مفيش شكل واضح على آخر شمعة", "no clear pattern on the last bar"));
-  if (volMult != null) parts.push(L(`حجم آخر شمعة ${volMult.toFixed(1)}× متوسط شمعة الـ5 دقايق`, `last bar volume ${volMult.toFixed(1)}x the 5-minute average`));
-  if (rv != null) parts.push(L(`RSI(14) = ${rv.toFixed(0)} ${rv >= 70 ? "— تشبع شراء، الصعود ممكن يكون متأخر" : rv <= 30 ? "— تشبع بيع، فيه فرصة ارتداد" : "— في النص، مفيش تطرف"}`, `RSI(14) = ${rv.toFixed(0)} ${rv >= 70 ? "— overbought, the move may be late" : rv <= 30 ? "— oversold, a bounce is possible" : "— mid-range, no extreme"}`));
-  const warn = against.length ? `<span class="chip bad">${L("تحذير: إشارة عكس اتجاه الصفقة — " + [...new Set(against.map(x => sigName(x.name)))].join(L("، ", ", ")), "Warning: a signal against the trade — " + [...new Set(against.map(x => sigName(x.name)))].join(", "))}</span> ` : "";
-  return `<p class="small sigline">${warn}<b>${L("إشارات 5 دقايق:", "5-minute signals:")}</b> ${parts.join(" · ")}. <span class="muted">${L("دي قراءات، مش حافة متحققة.", "These are readings, not a validated edge.")}</span></p>`;
+  parts.push(L(`شمعة أول 15 دقيقة ${up ? "خضراء" : "حمراء"}: جسمها ${bodyPct != null ? bodyPct.toFixed(2) : "—"}% ومداها ${rngPct != null ? rngPct.toFixed(2) : "—"}% ${bodyShare != null ? (bodyShare >= 0.6 ? "— حسم واضح في اتجاهها" : bodyShare <= 0.25 ? "— تردد، الجسم صغير جوه المدى" : "— متوازنة") : ""}`,
+    `the first 15-minute candle is ${up ? "green" : "red"}: body ${bodyPct != null ? bodyPct.toFixed(2) : "—"}%, range ${rngPct != null ? rngPct.toFixed(2) : "—"}% ${bodyShare != null ? (bodyShare >= 0.6 ? "— a decisive bar" : bodyShare <= 0.25 ? "— indecisive, small body inside the range" : "— balanced") : ""}`));
+  parts.push(mult != null
+    ? L(`الحجم جواها ${mult.toFixed(1)}× متوسط نفس الـ15 دقيقة`, `volume inside it is ${mult.toFixed(1)}x the 15-minute average`)
+    : L("مفيش متوسط حجم متاح للمقارنة", "no average volume to compare against"));
+  if (rv != null) parts.push(L(`RSI(14) على 5 دقايق = ${rv.toFixed(0)} ${rv >= 70 ? "— تشبع شراء" : rv <= 30 ? "— تشبع بيع" : "— في النص"}`, `RSI(14) on 5-minute = ${rv.toFixed(0)} ${rv >= 70 ? "— overbought" : rv <= 30 ? "— oversold" : "— mid-range"}`));
+  if (pats.length) parts.push(L("على الشموع: ", "on the bars: ") + [...new Set(pats.map(x => sigName(x.name)))].join(L("، ", ", ")));
+  const against = pats.filter(x => x.side === "bear");          /* كروت الجاينرز وPunch كلها شراء */
+  const warn = against.length ? `<span class="chip bad">${L("تحذير عكس الاتجاه: " + [...new Set(against.map(x => sigName(x.name)))].join(L("، ", ", ")), "Against the trade: " + [...new Set(against.map(x => sigName(x.name)))].join(", "))}</span> ` : "";
+  const unusual = mult != null && mult >= 2 ? `<span class="chip ${up ? "good" : "bad"}">${L(`سيولة غير عادية: ${mult.toFixed(1)}× المتوسط`, `unusual liquidity: ${mult.toFixed(1)}x the average`)}</span> ` : "";
+  return `<p class="small sigline">${warn}${unusual}<b>${L("قراءة 5/15 دقيقة:", "5/15-minute reading:")}</b> ${parts.join(" · ")}. <span class="muted">${L("قراءات للمساعدة بس، مش حافة متحققة، ومش بتغيّر الدخول ولا الستوب ولا الهدف.", "Readings only, not a validated edge, and they change nothing in the entry, stop or target.")}</span></p>`;
 }
 function dayLongCard(r, i) {
   const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, now = BHDay.plan({ side: "long", entry: r.price });
