@@ -2,19 +2,19 @@
    Both are LONG day trades on the 5-minute frame with a 500$ position. Technical only, no financials.
 
    GAINERS: stocks up 10%+ BEFORE the open (pre-market gap), 1-20$, with a news catalyst.
-        1. pick: pre-market gap >= 10%, price 1-20$, liquid (20-day average >= 1M$ a day), and a headline. No news -> out.
-           Offering or bankruptcy news -> out. Ranked by the news impact, then the opening volume burst, then the gap.
-        2. entry: a buy limit at a CONFIRMED support: a level where 2+ different kinds of evidence agree
-           (pivot or prior-day level, VWAP, a multi-timeframe support zone, a bullish candle on it, a double bottom / inverse
-           head and shoulders whose lows sit on it). Inside the first 90 minutes.
-        3. stop just under the support; target = the first resistance with reward >= 2 x risk, searched 5m, then 30m, 1h, daily
-           (a farther resistance is fine; under 1:2 on every frame -> no trade). The frame is written on the plan.
+     1. pick: pre-market gap >= 10%, price 1-20$, liquid (20-day average >= 1M$ a day), and a headline. No news -> out.
+        Offering or bankruptcy news -> out. Ranked by the news impact, then the opening volume burst, then the gap.
+     2. entry: a buy limit at a CONFIRMED support: a level where 2+ different kinds of evidence agree
+        (pivot or prior-day level, VWAP, a multi-timeframe support zone, a bullish candle on it, a double bottom / inverse
+        head and shoulders whose lows sit on it). Inside the first 90 minutes.
+     3. stop just under the support; target = the first resistance with reward >= 2 x risk, searched 5m, then 30m, 1h, daily
+        (a farther resistance is fine; under 1:2 on every frame -> no trade). The frame is written on the plan.
    LOSERS: stocks DOWN 10%+ today, 1-20$, liquid, looking for a bounce (a long, not a short).
-        1. pick: down >= 10% from yesterday's close. News REMOVES names: offering, bankruptcy / delisting, fraud / investigation /
-           lawsuit. No news or an over-reaction headline stays. Ranked by the support quality, then the volume, then the drop.
-        2. entry: only after the bounce is confirmed on the support (the price touched it in the last 3 bars and the last bar is a
-           bullish candle there, or closes above the previous bar's high, and closes above the level). Never buy while it falls.
-        3. stop, target and size: same as Gainers.
+     1. pick: down >= 10% from yesterday's close. News REMOVES names: offering, bankruptcy / delisting, fraud / investigation /
+        lawsuit. No news or an over-reaction headline stays. Ranked by the support quality, then the volume, then the drop.
+     2. entry: only after the bounce is confirmed on the support (the price touched it in the last 3 bars and the last bar is a
+        bullish candle there, or closes above the previous bar's high, and closes above the level). Never buy while it falls.
+     3. stop, target and size: same as Gainers.
    Size: floor(500$ / entry) shares, cut so the loss at the stop is at most 25$ before costs (BHDay.plan does this).
    The news impact is a fixed estimate by news type, NOT measured: written on every card.
    «أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع»
@@ -216,11 +216,11 @@
   const losersRank = rows => rows.slice().sort((a, b) => (b.ok - a.ok) || ((b.plan ? 1 : 0) - (a.plan ? 1 : 0))
     || (((b.support || {}).n || 0) - ((a.support || {}).n || 0)) || ((b.dv20 || 0) - (a.dv20 || 0)) || ((a.chg || 0) - (b.chg || 0)));
 
-  const WHY_AR = { noPremarket: "مفيش سعر قبل الافتتاح", gapSmall: "الفجوة أقل من 10%", dropSmall: "النزول أقل من 10%", under1: "السعر أقل من $1", over20: "السعر أكتر من $20",
+  const WHY_AR = { noPremarket: "مفيش سعر قبل الافتتاح", gapSmall: "الفجوة أقل من 10%", dropSmall: "النزول أقل من 10%", under1: "السعر أقل من 1$", over20: "السعر أكتر من 20$",
     noVolume: "حجم التداول مش معروف", thin: "السيولة أقل من مليون دولار في اليوم", noNews: "مفيش خبر", noBurst: "مفيش انفجار حجم في أول الجلسة (أقل من 5 أضعاف)",
     after90min: "عدّى أول 90 دقيقة", noBars: "مفيش شموع", noConfluence: "مفيش دعم بيتفق عليه مؤشرين", waitOpen: "مستني الافتتاح", waitBounce: "مستني تأكيد الارتداد",
-    stopTooWide: "الستوب بعيد أوي (أكتر من 8%)", stopTooTight: "الستوب لازق في الدخول", noTarget1to2: "مفيش مقاومة بتدي 1:2 على أي فريم", noShares: "الحجم صفر بعد حد الـ $25" };
-  const NEWS_AR = { bankruptcy: "إفلاس/شطب", offering: "طرح أسهم", legal: "قضية/تحقيق", merger: "اندماج/استحواذ", fda: "FDA/تجارب", earnings: "نتايج أعمال",
+    stopTooWide: "الستوب بعيد أوي (أكتر من 8%)", stopTooTight: "الستوب لازق في الدخول", noTarget1to2: "مفيش مقاومة بتدي 1:2 على أي فريم", noShares: "الحجم صفر بعد حد الـ25$" };
+  const NEWS_AR = { bankruptcy: "إفلاس/شطب", offering: "طرح أسهم", legal: "قضية/تحقيق", merger: "استحواذ/اندماج", fda: "FDA/تجارب", earnings: "نتايج أعمال",
     guidance: "توقعات", contract: "عقد/شراكة", analyst: "محللين", product: "منتج", other: "خبر تاني" };
 
   return { RULES, TYPES, IMPACT, newsRead, confluence, target, buildPlan, gainers, gainersRank, bounceConfirmed, losers, losersRank, WHY_AR, NEWS_AR };

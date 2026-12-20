@@ -1,32 +1,23 @@
 #!/usr/bin/env node
-/* Re-measures the Long edge with the rules the card publishes today, using bh-rules.js itself
-   (the same file as the page and the server).
+/* Re-measures the Long edge with the rules the card publishes today, using bh-rules.js itself (the same file as the page and the server).
 
    What it does, per trading day, with only the data that existed that day:
-   - universe and ranking: bh-rules technicals + SEC point-in-time fundamentals (usable from the
-     day after filing, for 200 days; 400 for 20-F/40-F)
-   - grade A/B exactly like gradeBuy (news is NOT available historically, so the "negative news"
-     block is never applied: written in the output)
-   - plan exactly like the card: stop max(2 ATR, 2%), target = first DAILY resistance with
-     R:R >= 2 (pivots of 3 bars, clustered at 2%, over the last 126 sessions, like
-     target_from_frames' daily frame); no 1:2 resistance -> no trade
-   - trade: R.paperFromSignal + R.paperStep exactly as the page runs them (entry at the next open,
-     the published stop and target distances moved to that open, 20 sessions), position = 50% of
-     the 1,000$ book, IBKR + spread cost from R.tradeCost
-   - for comparison, the same signals with the old exits (2 ATR / 4 ATR) and the same cost, so only
-     the exit rule differs
+   - universe and ranking: bh-rules technicals + SEC point-in-time fundamentals (usable from the day after filing, for 200 days; 400 for 20-F/40-F)
+   - grade A/B exactly like gradeBuy (news is NOT available historically, so the "negative news" block is never applied: written in the output)
+   - plan exactly like the card: stop max(2 ATR, 2%), target = first DAILY resistance with R:R >= 2 (pivots of 3 bars, clustered at 2%,
+     over the last 126 sessions, like target_from_frames' daily frame); no 1:2 resistance -> no trade
+   - trade: R.paperFromSignal + R.paperStep exactly as the page runs them (entry at the next open, the published stop and target
+     distances moved to that open, 20 sessions), position = 50% of the 1,000$ book, IBKR + spread cost from R.tradeCost
+   - for comparison, the same signals with the old exits (2 ATR / 4 ATR) and the same cost, so only the exit rule differs
    - and the question "does the rank predict anything": 20-session forward return by rank decile
 
-   It does NOT test the hourly / 30 / 15 / 5-minute target frames: Yahoo keeps 5-minute bars for
-   60 days only, so a two-year test can only use the daily frame. Names with no 1:2 resistance on
-   the daily frame but one on a smaller frame are missing here.
+   It does NOT test the hourly / 30 / 15 / 5-minute target frames: Yahoo keeps 5-minute bars for 60 days only, so a two-year test
+   can only use the daily frame. Names with no 1:2 resistance on the daily frame but one on a smaller frame are missing here.
 
    Usage:
-     SEC_UA="your-name your-contact" node backtest_card_rules.js tickers.txt [--years 2]
-       [--out result.json] [--cache .bt_cache]
-   tickers.txt: one symbol per line (for example the symbols of the published board). The universe
-   is today's listed names, so the result carries survivorship bias; the output says so.
-   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع */
+     SEC_UA="your-name your-contact" node backtest_card_rules.js tickers.txt [--years 2] [--out result.json] [--cache .bt_cache]
+   tickers.txt: one symbol per line (for example the symbols of the published board). The universe is today's listed names, so the
+   result carries survivorship bias; the output says so.  «أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع» */
 "use strict";
 const fs = require("fs"), path = require("path"), https = require("https");
 const R = require("./bh-rules.js");
@@ -34,7 +25,7 @@ const R = require("./bh-rules.js");
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const listFile = args.find(a => !a.startsWith("--") && !args[args.indexOf(a) - 1]?.startsWith("--"));
-if (!listFile) { console.error('usage: SEC_UA="name contact" node backtest_card_rules.js tickers.txt [--years 2] [--out result.json]'); process.exit(2); }
+if (!listFile) { console.error("usage: SEC_UA=\"name contact\" node backtest_card_rules.js tickers.txt [--years 2] [--out result.json]"); process.exit(2); }
 const YEARS = +opt("--years", 2), OUT = opt("--out", ""), CACHE = opt("--cache", ".bt_cache");
 const UA = process.env.SEC_UA;
 if (!UA) { console.error("Set SEC_UA (SEC asks every automated client for a name and a contact). Nothing was fetched."); process.exit(2); }
@@ -45,8 +36,8 @@ function get(url, headers, tries = 4) {
     const go = k => https.get(url, { headers }, r => {
       if ((r.statusCode === 429 || r.statusCode >= 500) && k < tries) { r.resume(); return setTimeout(() => go(k + 1), 2000 * k); }
       if (r.statusCode !== 200) { r.resume(); return rej(new Error(url + " -> HTTP " + r.statusCode)); }
-      let b = ""; r.setEncoding("utf8"); r.on("data", d => (b += d)); r.on("end", () => res(b));
-    }).on("error", e => (k < tries ? setTimeout(() => go(k + 1), 2000 * k) : rej(e)));
+      let b = ""; r.setEncoding("utf8"); r.on("data", d => b += d); r.on("end", () => res(b));
+    }).on("error", e => k < tries ? setTimeout(() => go(k + 1), 2000 * k) : rej(e));
     go(1);
   });
 }
@@ -58,7 +49,7 @@ async function cached(name, fn) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function bars(sym) {
-  const range = YEARS + 2 + "y";      // +2 years of warm-up for MA200, 52-week high and supports
+  const range = YEARS + 2 + "y";   // +2 years of warm-up for MA200, 52-week high and supports
   return cached("bars_" + sym + "_" + range + ".json", async () => {
     const j = JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=1d&includePrePost=false`,
       { "User-Agent": "Mozilla/5.0", Accept: "application/json" }));
@@ -135,7 +126,7 @@ function cardPlan(entry, atr, levels) {
     if ((lv - entry) / dist >= 2) return { stop: entry - dist, target: lv };
   return null;
 }
-const BOOK = 1000, POS = 0.5;        // the US book and the 50% cap per position
+const BOOK = 1000, POS = 0.5;   // the US book and the 50% cap per position
 
 const stats = xs => {
   const n = xs.length; if (!n) return { n: 0 };
@@ -157,16 +148,17 @@ const stats = xs => {
   }
   const names = Object.keys(data);
   console.error(`loaded ${names.length} of ${syms.length} symbols`);
+  const spyIdx = new Map(spy.map((r, i) => [r[0], i]));
   const start = spy.length - YEARS * 252;
   const card = { A: [], B: [] }, legacy = { A: [], B: [] }, byYear = {}, deciles = Array.from({ length: 10 }, () => []);
-  const busyUntil = {}, busyLegacy = {};          // one open trade per name at a time (no stacking the same name)
+  const busyUntil = {}, busyLegacy = {};   // one open trade per name at a time (no stacking the same name)
   let noPlan = 0, skippedOpen = 0;
   for (let di = Math.max(260, start); di < spy.length - 1; di++) {
     const day = spy[di][0], spy20 = di >= 20 ? (spy[di][4] / spy[di - 20][4] - 1) * 100 : null;
     const U = [];
     for (const s of names) {
       const D = data[s], i = D.idx.get(day); if (i == null || i < 260) continue;
-      const win = D.b.slice(Math.max(0, i - 299), i + 1);      // 300 sessions: enough for MA200, 252-day high, 126-day supports
+      const win = D.b.slice(Math.max(0, i - 299), i + 1);   // 300 sessions: enough for MA200, 252-day high, 126-day supports
       const x = R.technicals(win, { spy20d: spy20 });
       const f = finAt(D.tl, day, x.price);
       const fr = R.finScore(f ? { pm: f.pm, rg: f.rg, eg: f.eg, de: f.de, cr: f.cr, fcf: f.fcf, ocf: f.ocf, F: f.F, Z: f.Z, dil: f.dil } : {}, x);
@@ -181,7 +173,7 @@ const stats = xs => {
       if (s.x.grade !== "A" && s.x.grade !== "B") continue;
       const after = D.b.slice(s.i + 1, s.i + 1 + R.RULES.maxDays);
       if (!after.length) continue;
-      if (!(busyLegacy[s.t] >= s.i)) {     // the old rule on the same A/B signals, also one open trade per name
+      if (!(busyLegacy[s.t] >= s.i)) {   // the old rule on the same A/B signals, also one open trade per name
         const p0 = s.x.price, a0 = s.x.atr;
         const zl = R.paperStep(R.paperFromSignal({ t: s.t, x: Object.assign({}, s.x) }, day, { plan: { stop: p0 - 2 * a0, target: p0 + 4 * a0 }, shares: BOOK * POS / p0 }), after);
         if (zl.status === "closed") { legacy[s.x.grade].push(zl.retNet); busyLegacy[s.t] = s.i + zl.days; }
@@ -198,8 +190,7 @@ const stats = xs => {
     }
   }
   const res = {
-    at: new Date().toISOString(), symbols: names.length, years: YEARS,
-    from: spy[Math.max(260, start)][0], to: spy[spy.length - 1][0],
+    at: new Date().toISOString(), symbols: names.length, years: YEARS, from: spy[Math.max(260, start)][0], to: spy[spy.length - 1][0],
     rules: "card: stop max(2 ATR, 2%), first daily resistance with 1:2, next-open entry, 20 sessions, 500$ position, IBKR + spread cost; legacy: 2 ATR / 4 ATR exits, same cost",
     card: { A: stats(card.A), B: stats(card.B), AB: stats(card.A.concat(card.B)) },
     legacy_same_signals: { A: stats(legacy.A), B: stats(legacy.B) },
@@ -210,7 +201,7 @@ const stats = xs => {
       "news is not available historically, so the negative-news block is never applied",
       "sector strength is not available, so that part is left out of the financial score (as when it is missing live)",
       "daily resistance only: the smaller target frames cannot be tested on two years of free data",
-      "trades of different names overlap in time; the t value treats them as independent, so it is too high"],
+      "trades of different names overlap in time; the t value treats them as independent, so it is too high"]
   };
   const txt = JSON.stringify(res, null, 1);
   if (OUT) fs.writeFileSync(OUT, txt);

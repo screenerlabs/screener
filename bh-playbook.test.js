@@ -1,4 +1,4 @@
-/* node bh-playbook.test.js     -> checks the Gainers / Losers playbook on hand-made bars */
+/* node bh-playbook.test.js  -> checks the Gainers / Losers playbook on hand-made bars */
 const P = require("./bh-playbook.js"), D = require("./bh-day.js");
 let bad = 0, checks = 0;
 const chk = (name, ok, info) => { checks++; if (!ok) { bad++; console.log("FAIL", name, JSON.stringify(info)); } };
@@ -26,7 +26,7 @@ chk("plan ok", bp.status === "ok" && bp.plan.shares <= 50 && bp.plan.shares * (b
 chk("stop too wide -> no plan", P.buildPlan(10, { level: 10, bottom: 9 }, Z, []).status === "stopTooWide", 0);
 
 /* ---------- hand-made 5-minute sessions ---------- */
-const ny0 = Date.UTC(2026, 11, 7, 14, 30);              // Mon 7 Dec 2026 09:30 New York (UTC-5)
+const ny0 = Date.UTC(2026, 11, 7, 14, 30);           // Mon 7 Dec 2026 09:30 New York (UTC-5)
 const day = k => ny0 + k * 864e5;
 function session(k, path, vol) { return path.map((c, i) => { const o = i ? path[i - 1] : c; return [(day(k) + i * 3e5) / 1000, o, Math.max(o, c) * 1.002, Math.min(o, c) * 0.998, c, vol]; }); }
 const quiet = [];
@@ -35,7 +35,7 @@ const daily = Array.from({ length: 40 }, (_, i) => [`2026-10-${String(1 + (i % 2
 
 // GAINERS: gap to 5.8 before the open, pull back to a level that is both a pivot and VWAP, then 1:2 room above
 const gPath = [5.9, 6.3, 6.6, 6.5, 6.3, 6.15, 6.1, 6.15, 6.3, 6.45, 6.55, 6.4, 6.25, 6.15, 6.2];
-const gToday = session(10 + 4, gPath, 9000);      // Fri 11 Dec is k=4; use a later Monday-like day that is a weekday
+const gToday = session(10 + 4, gPath, 9000);   // Fri 11 Dec is k=4; use a later Monday-like day that is a weekday
 const g0 = { prevClose: 5.0, prePrice: 5.8, preHigh: 5.95, daily, news: [{ title: "Acme receives FDA approval for its lead drug" }], bars5m: quiet.concat(gToday) };
 const g = P.gainers(g0);
 chk("gainer picked (gap 16%, FDA news)", g.ok && g.gap === 16 && g.news.main.type === "fda", g.why);
