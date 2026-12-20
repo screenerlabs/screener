@@ -287,7 +287,7 @@ def egx_plan(row, capital=1000.0, risk=10.0):
         return None
     # الهدف = أقرب مقاومة تحقق 1:2. المصري مالوش فريمات أقل من اليومي من مصدر مجاني،
     # فبنستخدم اليومي بس، ولو مفيش مقاومة تحقق 1:2 مفيش خطة بدل هدف مفبرك.
-    dR = [num(v) for v in ((row.get("levels") or {}).get("dR") or [])]
+    dR = [num(v[0] if isinstance(v, (list, tuple)) else v) for v in ((row.get("levels") or {}).get("dR") or [])]
     hit = None
     for lv in sorted([v for v in dR if v and v > price]):
         rr = (lv - price) / risk_ps
@@ -336,7 +336,7 @@ def day_moves(rows, now, state):
 
 def _near(levels, price, side):
     """أقرب دعم تحت السعر أو أقرب مقاومة فوقه، من نفس المستويات اللي الكارت بيعرضها."""
-    vals = [num(v) for v in (levels or [])]
+    vals = [num(v[0] if isinstance(v, (list, tuple)) else v) for v in (levels or [])]
     vals = [v for v in vals if v]
     if price is None or not vals:
         return None
