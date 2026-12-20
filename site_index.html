@@ -1610,7 +1610,7 @@ const cfg = () => ({ mkt: $("mkt").value === "EGX" ? "EGX" : "US", min: n($("min
 const isEG = () => cfg().mkt === "EGX";
 /* نطاق السعر الافتراضي لكل وضع. اللونج زي ما هو: من 2 دولار من غير سقف، واختياراته ما تتخبيش.
    النطاق الرخيص (1–20) للـGainers، واللوسرز 5–20 زي قاعدته. اللي بيكتبه بإيده يسبق الافتراضي. */
-const BAND = { US: { long: [2, null], gain: [1, 20], fade: [5, 20] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50] } };
+const BAND = { US: { long: [2, null], gain: [1, 20], fade: [1, 20] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50] } };   /* fade = Punch: نطاق 1–20 زي قواعده */
 let pTouched = false;
 const bandFor = () => { const b = BAND[cfg().mkt] || BAND.US; return (STRAT === "advanced" ? b.gain : STRAT === "fade" ? b.fade : b.long).slice(); };
 const setBand = b => { if ($("minP")) $("minP").value = String(b[0]); if ($("maxP")) $("maxP").value = b[1] == null ? "" : String(b[1]); };
