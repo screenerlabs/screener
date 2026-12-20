@@ -166,8 +166,8 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
     <details class="filt" id="filt">
     <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a1c" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg><span id="filtT">الفلاتر</span><em id="filtE">عدّل ▾</em></summary>
     <div class="grid">
-      <div><label for="minP">أقل سعر $</label><input id="minP" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
-      <div><label for="maxP">أعلى سعر $</label><input id="maxP" type="number" inputmode="decimal" min="0" step="0.5" value="" placeholder="من غير حد"></div>
+      <div><label for="minP">أقل سعر $</label><input id="minP" type="number" inputmode="decimal" min="0" step="0.5" value="1"></div>
+      <div><label for="maxP">أعلى سعر $</label><input id="maxP" type="number" inputmode="decimal" min="0" step="0.5" value="20" placeholder="من غير حد"></div>
       <div class="adv"><label for="cnt">عدد الأسهم</label><select id="cnt"><option>5</option><option>8</option><option>10</option><option selected>12</option></select></div>
       <div class="adv"><label for="minRel">أقل حجم نسبي</label><select id="minRel"><option value="0" selected>أي حجم</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></div>
       <div class="adv"><label for="minDV">أقل تداول بالدولار (مليون $)</label><input id="minDV" type="number" inputmode="decimal" min="0" step="0.5" value="5"></div>
@@ -1580,9 +1580,24 @@ const safeUrl = u => typeof u === "string" && /^https:\/\//i.test(u) ? u : null;
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const today = () => ymd(new Date());
 const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
-const cfg = () => ({ mkt: $("mkt").value === "EGX" ? "EGX" : "US", min: n($("minP").value) ?? 2, max: n($("maxP").value) || Infinity, cnt: +$("cnt").value, rel: n($("minRel").value) ?? 0, dv: (n($("minDV").value) ?? 5) * 1e6, longT: n($("longT").value) ?? 65, shortT: n($("shortT").value) ?? 35, sort: $("sort").value, minGrade: $("minGrade").value, capital: n($("capital").value), risk: n($("riskPct").value) ?? 1 });
+const cfg = () => ({ mkt: $("mkt").value === "EGX" ? "EGX" : "US", min: n($("minP").value) ?? 1, max: n($("maxP").value) || Infinity, cnt: +$("cnt").value, rel: n($("minRel").value) ?? 0, dv: (n($("minDV").value) ?? 5) * 1e6, longT: n($("longT").value) ?? 65, shortT: n($("shortT").value) ?? 35, sort: $("sort").value, minGrade: $("minGrade").value, capital: n($("capital").value), risk: n($("riskPct").value) ?? 1 });
 
 const isEG = () => cfg().mkt === "EGX";
+/* نطاق السعر الافتراضي: أمريكي 1–20، واللونج 5–20. اللي بيكتبه بإيده يسبق الافتراضي. */
+const BAND = { US: { base: [1, 20], long: [5, 20] }, EGX: { base: [1, 50], long: [1, 50] } };
+let pTouched = false;
+const bandFor = k => { const b = BAND[cfg().mkt] || BAND.US; return (k === "long" ? b.long : b.base).slice(); };
+const setBand = b => { if ($("minP")) $("minP").value = String(b[0]); if ($("maxP")) $("maxP").value = String(b[1]); };
+function bandDefault(k) { if (pTouched) return false; const b = bandFor(k); if (String($("minP").value) !== String(b[0]) || String($("maxP").value) !== String(b[1])) { setBand(b); return true; } return false; }
+const inBand = s => { const p = n(s && s.price); if (p == null) return true; const c = cfg(); return p >= c.min && p <= c.max; };
+function bandLine() {
+  const c = cfg(), eg = c.mkt === "EGX", sym = eg ? "" : "$", unit = eg ? " ج.م" : "";
+  const pr = v => f2(v).replace(/\.00$/, "");
+  const band = `${sym}${pr(c.min)}–${isFinite(c.max) ? sym + pr(c.max) : L("من غير حد", "no cap")}${unit}`;
+  const mine = state.stocks.filter(s => mOf(s) === c.mkt), inn = mine.filter(inBand).length;
+  const pub = state.boardPublished ? L(` · الكون المنشور ${Number(state.boardPublished).toLocaleString("en-US")}`, ` · published universe ${Number(state.boardPublished).toLocaleString("en-US")}`) : "";
+  return L(`النطاق ${band}: ${inn} من ${mine.length} على اللوحة${pub}`, `Band ${band}: ${inn} of ${mine.length} on the board${pub}`);
+}
 const EGX_DAY_NOTE = () => L("Gainers وLosers على السوق الأمريكي بس: مفيش جلسة قبل الفتح في البورصة المصرية، ومفيش بيع على المكشوف، ومصدر بيانات الخمس دقايق عندنا أمريكي. اختار US.Market للوضعين دول، أو استخدم Long للسوق المصري.", "Gainers and Losers are US-only: the Egyptian exchange has no pre-market session and no short selling, and our five-minute data source is US. Pick US.Market for these two modes, or use Long for the Egyptian market.");
 
 const mOf = s => s && s.m === "EGX" ? "EGX" : "US";
@@ -2393,6 +2408,8 @@ async function analyzeOne() {
     const path = (mk === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?t=" + Date.now();
     const j = await fetch(path, { cache: "no-store" }).then(r => r.json());
     state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
+    state.boardUniverse = j.universe ?? state.boardUniverse ?? null;
+    state.boardPublished = j.published ?? ((j.stocks || []).length || state.boardPublished || null);
     /* Gainers وLosers: البحث في قايمة المود نفسه، مش في قايمة اللونج */
     if (STRAT === "advanced" || STRAT === "fade") {
       const mv = j.dayMoves || {};
@@ -2575,7 +2592,7 @@ const STABS_EN = [["hawk", "Hawk board"], ["opps", "Opportunities"], ["wl", "Wat
 const TABS_EN = [["hawk", "Hawk board"], ["all", "All"], ["up", "Gainers"], ["down", "Losers"], ["near", "Near support"], ["long", "Long-term"], ["watch", "Watch"], ["short", "Short sell"], ["wl", "Watchlist"], ["trades", "My trades"], ["acc", "Screener accuracy"]];
 const hideNA = () => $("hideNA").value === "1";
 const GR = { A: 3, B: 2, C: 1 };
-const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
+const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "wl" ? isW(s) : !inBand(s) ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
 const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + (s.score ?? 0) / 100, rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9 };
 
 function renderTabs() {
@@ -2585,6 +2602,7 @@ function renderTabs() {
 
 function render() {
   applyStrat();
+  try { bandDefault(state.tab); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "dshort", "trades"].includes(state.tab)) state.tab = "dlong";
   if (STRAT !== "advanced" && ["adv", "dlong", "dshort"].includes(state.tab)) state.tab = "hawk";
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
@@ -2594,9 +2612,9 @@ function render() {
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
-  $("meta").textContent = state.stocks.length ? ((state.asOf ? L("البيانات: ", "Data: ") + state.asOf : "") + (freshLine() ? " · " + freshLine() : "")) : "";
+  $("meta").textContent = state.stocks.length ? ((state.asOf ? L("البيانات: ", "Data: ") + state.asOf : "") + (freshLine() ? " · " + freshLine() : "") + " · " + bandLine()) : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
-  if (state.tab === "hawk") { $("meta").textContent = ""; $("list").innerHTML = calNote(cfg().mkt) + hawkHTML(); return; }
+  if (state.tab === "hawk") { $("meta").textContent = state.stocks.length ? bandLine() : ""; $("list").innerHTML = calNote(cfg().mkt) + hawkHTML(); return; }
   if (PRO && state.tab === "opps") state.tab = "all";
   const c = cfg(), key = state.tab === "near" ? SORTS.bounce : state.tab === "opps" ? SORTS.grade : SORTS[c.sort] || SORTS.rel;
   const rows = state.stocks.filter(s => inTab(s, state.tab)).slice().sort((a, b) => key(b) - key(a));
@@ -2609,7 +2627,7 @@ function render() {
   $("list").innerHTML = wbar + (rows.length ? rows.map((s, i) => (s.x && state.tab !== "trades"
     ? pickAsDay(s, i)
     : `<details class="card" id="c-${esc(s.t)}">${cardHTML(s)}</details>`)).join("")
-    : `<div class="empty"><b>${state.tab === "opps" ? L("مفيش فرص A أو B دلوقتي", "No A or B opportunities right now") : L("لا أسهم في هذا التبويب", "No stocks in this tab")}</b>${state.tab === "opps" ? L("ده معناه إن الأسهم اللي اتفحصت إشاراتها ضعيفة أو متضاربة. جرّب فحص تاني بعدين، أو افتح الوضع المتقدم عشان تشوف كل الأسهم.", "The scanned stocks have weak or mixed signals. Try another scan later, or switch to advanced mode to see every stock.") : ""}</div>`);
+    : `<div class="empty"><b>${state.tab === "opps" ? L("مفيش فرص A أو B دلوقتي", "No A or B opportunities right now") : L("لا أسهم في هذا التبويب", "No stocks in this tab")}</b>${state.tab === "opps" ? L("ده معناه إن الأسهم اللي اتفحصت إشاراتها ضعيفة أو متضاربة. جرّب فحص تاني بعدين، أو افتح الوضع المتقدم عشان تشوف كل الأسهم.", "The scanned stocks have weak or mixed signals. Try another scan later, or switch to advanced mode to see every stock.") : ""}${state.stocks.some(s => mOf(s) === cfg().mkt && !inBand(s)) ? `<br>` + L("النطاق السعري شال أسهم من اللوحة — وسّعه من الفلاتر.", "The price band hides some names — widen it in the filters.") : ""}</div>`);
 }
 
 /* مراجعة الأخبار من مصادرها الأصلية: طلب مخصص للأخبار بس، بيقرا البيان نفسه وملفات SEC، ويدوّر على طرح أسهم ودعاية وشراء المطّلعين */
@@ -3214,7 +3232,7 @@ function weekly() {
 /* ---------- الوضع البسيط ---------- */
 /* ---------- لوحة الصقر ---------- */
 function hawkSets() {
-  const mk = cfg().mkt, done = state.stocks.filter(s => mOf(s) === mk && s.st === "done" && s.x);
+  const mk = cfg().mkt, done = state.stocks.filter(s => mOf(s) === mk && s.st === "done" && s.x && inBand(s));
   const key = SORTS.grade;
   const nsK = s => (GR[s.x.grade] || 0) * 1000 + (s.x.newScore ?? 0);
   const longs = done.filter(s => s.x.grade === "A" || s.x.grade === "B").sort((a, b) => nsK(b) - nsK(a));
@@ -4785,7 +4803,7 @@ $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; save(); render();
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; try { bandDefault(state.tab); } catch (er2) {} save(); render();
   if (!busy && (state.tab === "dlong" || state.tab === "dshort")) { try { setStatus(dayStatusLine(state.tab === "dshort" ? "short" : "long")); } catch (er) {} } });
 $("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
@@ -4828,6 +4846,7 @@ $("list").addEventListener("click", async e => {
   }
 });
 ["longT", "shortT"].forEach(id => $(id).addEventListener("change", () => { state.stocks.forEach(s => { if (s.st === "done") analyze(s); }); save(); render(); }));
+["minP", "maxP"].forEach(id => { const el = $(id); if (!el) return; el.addEventListener("input", () => { pTouched = true; }); el.addEventListener("change", () => { pTouched = true; render(); }); });
 $("sort").addEventListener("change", render);
 $("minGrade").addEventListener("change", render);
 ["capital", "riskPct"].forEach(id => $(id).addEventListener("change", () => { try { localStorage.setItem(KEY + "." + id, $(id).value); } catch (e) {} state.stocks.forEach(s => { if (s.st === "done") { try { analyze(s); } catch (e) {} } }); render(); }));
@@ -4866,7 +4885,7 @@ function applyStatic() {
 $("mkt").addEventListener("change", () => {
   const eg = isEG();
   if (eg && (STRAT === "advanced" || STRAT === "fade")) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); egOpenMoves(STRAT === "fade" ? "fade" : "gainers"); }
-  $("minP").value = eg ? "1" : "2"; $("maxP").value = eg ? "50" : ""; $("minDV").value = "5";
+  setBand(eg ? [1, 50] : [1, 20]); pTouched = false; $("minDV").value = "5";
   try { localStorage.setItem(KEY + ".mkt", $("mkt").value); } catch (e) {}
   if (state.tab === "short" || state.tab === "acc") {} applyStatic(); render(); lock();
   refreshRegime();
