@@ -3570,6 +3570,7 @@ function syncControls() {
   try {
     const t = $("themeSel"); if (t) { t.options[0].text = L("ليلي", "Night"); t.options[1].text = L("نهاري", "Day"); t.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
     const l = $("langSel"); if (l) { l.options[0].text = "عربي"; l.options[1].text = "English"; l.value = LANG === "en" ? "en" : "ar"; }
+    const mk = $("mkt"); if (mk) { mk.options[0].text = "US.Market"; mk.options[1].text = "EG.Market"; }
     const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Losers"; st.value = STRAT; }
   } catch (e) {}
 }
@@ -4236,7 +4237,7 @@ async function fadeCheck(o) {
 }
 
 async function fadeScan() {
-  if (isEG()) { setStatus("<b>" + EGX_DAY_NOTE() + "</b>"); return; }
+  if (isEG()) { setStatus("<b>" + L("Losers على المصري: مفيش pre-market، فالنزول بيتقاس من افتتاح الجلسة (الافتتاح مقارنة بإقفال امبارح). بس مفيش مصدر بيانات مصري للخمس دقايق متوصل بالوضع ده لسه، فمفيش أسهم أعرضها بدل ما أخترعها.", "Losers on the Egyptian market: there is no pre-market, so the drop is measured from the session open (open against yesterday's close). But no Egyptian five-minute source is connected to this mode yet, so there are no names to show rather than made-up ones.") + "</b>"); return; }
   if (busy || !sample) return;
   busy = true; lock(); setStatus('<span class="spin"></span> ' + L("بدوّر على أسهم نازلة 10%+ قبل الفتح…", "Looking for stocks down 10%+ pre-market…"));
   try {
@@ -4273,7 +4274,7 @@ function fadeHTML() {
   const a = state.dayfade;
   const head = `<section class="advbox"><h2>${L("الخاسرين", "Losers")}<small>${L("أسهم 5–20$ نازلة 10%+ قبل الفتح، بمالية قوية، والهدف ارتداد بعد ما المكشوف يغطي", "$5–20 stocks down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover")}</small></h2>
     <ul class="rules small">
-      <li>${L("الكون: أسهم أمريكية 5–20$ نازلة 10% أو أكتر في جلسة ما قبل الفتح (الرقم ظاهر على الكارت).", "Universe: US names $5–20 down 10%+ in the pre-market session (the number is on the card).")}</li>
+      <li>${isEG() ? L("الكون: أسهم مصرية 5–20 ج.م نازلة 10% أو أكتر من افتتاح الجلسة (مفيش pre-market في البورصة المصرية).", "Universe: Egyptian names 5–20 EGP down 10%+ from the session open (there is no pre-market on the EGX).") : L("الكون: أسهم أمريكية 5–20$ نازلة 10% أو أكتر في جلسة ما قبل الفتح (الرقم ظاهر على الكارت).", "Universe: US names $5–20 down 10%+ in the pre-market session (the number is on the card).")}</li>
       <li>${L("بوابة المالية: نفس إشارة القوة المالية بتاعة Simple، ولازم 50 أو أكتر، والسهم اللي مالياً ضعيف بيستبعد.", "Financial gate: the same strength signal Simple uses, 50 or better; a weak company is excluded.")}</li>
       <li>${L("الخبر: مفيش خبر أخف، وبعده الخبر العام أو القطاع، وأشدهم الخبر الضار بالشركة (تخفيض توقعات، تحقيق، استمرارية، تخفيف أسهم، قضايا). الترتيب بالأخف الأول.", "News: no news is mildest, then vague or sector news, and company-damaging news is the worst (guidance cut, investigation, going concern, dilution, litigation). Ranked mildest first.")}</li>
       <li>${L("الفني: نفس مستطيلات الدعم والمقاومة على الفريمات، والدخول عند الدعم المشترك، والستوب تحته، والهدف أول مقاومة فوقه.", "Technical: the same multi-timeframe support and resistance rectangles, entry at the shared support, stop under it, target at the first resistance above.")}</li>
