@@ -2159,12 +2159,26 @@ async function fetchRegime(mk) {
     save(); renderRegime();
   } catch (e) {}
 }
+function boardAge() {
+  if (cfg().mkt !== "EGX") return "";
+  const raw = String(state.boardAt || "");
+  const m = raw.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!m) return "";
+  const at = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+02:00`).getTime();
+  if (!at) return "";
+  const mins = Math.round((Date.now() - at) / 60000);
+  if (mins < 1) return L("بيانات اللوحة حالاً", "Board data just now");
+  if (mins < 60) return L(`بيانات اللوحة من ${mins} دقيقة`, `Board data ${mins} min old`);
+  const h = Math.floor(mins / 60), r = mins % 60;
+  return L(`بيانات اللوحة من ${h} ساعة${r ? " و" + r + " دقيقة" : ""}`, `Board data ${h}h${r ? " " + r + "m" : ""} old`);
+}
 function renderRegime() {
   const g = state.regime?.[cfg().mkt], el = $("regime"); if (!el) return;
   if (!g || state.tab === "acc" || state.tab === "hawk" || state.tab === "ext") { el.innerHTML = ""; return; }
   const lab = { up: L("إيجابي", "Positive"), down: L("سلبي", "Negative"), side: L("محايد", "Neutral") }[g.state] || L("غير واضح", "Unclear");
   const cls = g.state === "up" ? "up" : g.state === "down" ? "down" : "";
-  if (!PRO) { el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b>${g.note ? ` <span class="small" dir="auto">· ${esc(g.note)}</span>` : ""}</div>`; return; }
+  const age = boardAge();
+  if (!PRO) { el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b>${g.note ? ` <span class="small" dir="auto">· ${esc(g.note)}</span>` : ""}${age ? ` <span class="small" dir="auto">· ${esc(age)}</span>` : ""}</div>`; return; }
   el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b> <span class="small">${esc(g.index)} <span class="num">${f2(g.level)}</span> · MA50 <span class="num">${f2(g.ma50)}</span> · MA200 <span class="num">${f2(g.ma200)}</span>${g.chg1 != null ? ` · ${L("النهارده", "Today")} <span class="num ${g.chg1 >= 0 ? "up" : "down"}">${pct(g.chg1)}</span>` : ""}${g.chg5 != null ? ` · ${L("5 جلسات", "5 sessions")} <span class="num ${g.chg5 >= 0 ? "up" : "down"}">${pct(g.chg5)}</span>` : ""}${g.vix != null ? ` · VIX <span class="num">${f2(g.vix)}</span>` : ""} · ${esc(g.date)}</span>${g.note ? `<div class="small" dir="auto">${esc(g.note)}</div>` : ""}</div>`;
 }
 
@@ -3278,6 +3292,8 @@ async function hydratePicks() {
   try {
     const path = (cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
     const j = await fetch(path, { cache: "no-store" }).then(r => r.json());
+    state.boardAt = (j.dayMoves && j.dayMoves.dataTime) || j.asOf || "";
+    state.boardStale = !!(j.dayMoves && j.dayMoves.stale);
     applyPicks(state.stocks, j); save(); render();
   } catch (e) {}
 }
