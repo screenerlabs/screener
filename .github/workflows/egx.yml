@@ -39,19 +39,23 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          RUN_ID=$(gh run list --workflow screener.yml --status success --limit 3 --json databaseId --jq '.[].databaseId')
-          test -n "$RUN_ID" || { echo "::error::no successful screener run to restore the site from"; exit 1; }
+          RUN_ID=$(gh run list --limit 12 --status success --json databaseId,workflowName --jq '.[] | select(.workflowName | test("Screener")) | .databaseId')
+          test -n "$RUN_ID" || { echo "::error::no successful run to restore the site from"; exit 1; }
           rm -rf /tmp/art && mkdir -p /tmp/art
           GOT=""
           for id in $RUN_ID; do
-            for try in 1 2 3; do
+            for try in 1 2; do
               echo "restoring from run $id (try $try)"
-              rm -rf /tmp/art && mkdir -p /tmp/art
-              if gh run download "$id" -n github-pages -D /tmp/art; then GOT="$id"; break 2; fi
-              sleep 10
+              AID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false) | .id' 2>/dev/null | head -1)
+              if [ -n "$AID" ]; then
+                rm -rf /tmp/art && mkdir -p /tmp/art
+                if curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json"                      "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" -o /tmp/art.zip \
+                   && unzip -q -o /tmp/art.zip -d /tmp/art; then GOT="$id"; break 2; fi
+              fi
+              sleep 8
             done
           done
-          test -n "$GOT" || { echo "::error::could not download a published artifact from the last three successful runs"; exit 1; }
+          test -n "$GOT" || { echo "::error::could not download a published artifact from the recent successful runs"; exit 1; }
           echo "restored from run $GOT"
           if [ -f /tmp/art/artifact.tar ]; then tar -xf /tmp/art/artifact.tar -C /tmp/art; fi
           SCAN=$(find /tmp/art -name scan.json -path '*/data/api/*' | head -1)
