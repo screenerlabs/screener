@@ -4689,8 +4689,7 @@ function dayInput(e) {
   const ei = e.target.closest("[data-dayentry]");
   if (ei) { const [kind, i] = ei.dataset.dayentry.split(":"), p = dayPlanFor(kind, +i, n(ei.value)), out = document.querySelector(`[data-dayout="${kind}:${i}"]`);
     if (out) out.innerHTML = p ? L(`ستوب ${f2(p.stop)} · هدف ${f2(p.target)} · ${p.shares} سهم · خسارة −$${f2(p.loss)} · مكسب +$${f2(p.profit)}`, `stop ${f2(p.stop)} · target ${f2(p.target)} · ${p.shares} sh · loss −$${f2(p.loss)} · profit +$${f2(p.profit)}`) : ""; return; }
-  const bi = e.target.closest("[data-dayborrow]");
-  if (bi) { state.dayBorrow = Object.assign({}, state.dayBorrow, { [bi.dataset.dayborrow]: n(bi.value) || 0 }); save(); const card = bi.closest("[data-dayrow]"); const ii = card?.dataset.dayrow; const ent = card?.querySelector("[data-dayentry]"); if (ent) dayInput({ target: ent }); }
+  /* اللوزرز بقى ارتداد لونج: مفيش خانة اقتراض ولا تكلفة شورت */
   const au = e.target.closest("#dayAuto");
   if (au) { state.dayAuto = au.checked; save(); }
 }
