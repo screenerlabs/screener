@@ -2382,25 +2382,64 @@ async function detail(s) {
 }
 
 async function analyzeOne() {
+  /* «حلل سهم» بيقرا اللوحة المنشورة بس — نفس الدرجة والخطة والدعم والمقاومة، من غير حساب تاني */
   const t = $("one").value.trim().toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
-  if (!t || busy || !sample) return;
-  busy = true; stopAll = false; lock();
+  if (!t) return;
+  if (busy) { setStatus("<b>" + L("فيه شغل شغال دلوقتي، استنى ثانية.", "Something is running, give it a second.") + "</b>"); return; }
   const mk = cfg().mkt;
-  let s = state.stocks.find(x => x.t === t && mOf(x) === mk);
-  if (!s) { s = { t, name: "", price: null, chg: null, vol: null, avg: null, rel: null, headline: "", d: null, b: null, st: "wait", manual: true, m: mk }; state.stocks.unshift(s); }
-  state.tab = "all"; render();
-  setStatus(`<span class="spin"></span> ${L("تحليل", "Analyzing")} ${esc(t)}…`, .3);
-  if (!state.regime?.[mk] || state.regime[mk].date !== today() || !state.regime[mk].at || Date.now() - state.regime[mk].at > 60 * 60e3) await fetchRegime(mk);
-  await detail(s);
-  if (s.st === "done") await verifyNews([s]);
-  if (s.st === "done") setStatus(`${L("تم تحليل", "Analyzed")} ${esc(t)} ✓`);
-  else if (!stopAll) setStatus("<b>" + esc(s.err) + "</b>");
-  $("one").value = "";
-  busy = false; lock();
+  busy = true; lock();
+  setStatus(`<span class="spin"></span> ${L("بقرا ", "Reading ")} ${esc(t)} ${L("من اللوحة المنشورة…", "from the published board…")}`, .3);
+  try {
+    const path = (mk === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?t=" + Date.now();
+    const j = await fetch(path, { cache: "no-store" }).then(r => r.json());
+    state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
+    /* Gainers وLosers: البحث في قايمة المود نفسه، مش في قايمة اللونج */
+    if (STRAT === "advanced" || STRAT === "fade") {
+      const mv = j.dayMoves || {};
+      const list = STRAT === "fade" ? (mv.losers || []) : (mv.gainers || []);
+      const hit = list.find(x => String(x.t || "").toUpperCase() === t);
+      state.tab = "all";
+      if (hit) {
+        $("list").innerHTML = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${esc(mv.dataTime || "—")} · 15-minute delay`)}</p>` + openMoveCard(hit);
+        setStatus(`<b>${L("السهم في قايمة ", "The name is on the ")}${STRAT === "fade" ? L("النازلة", "losers") : L("الصاعدة", "gainers")}${L(" النهارده.", " list today.")}</b>`);
+      } else {
+        $("list").innerHTML = `<div class="empty"><b>${L(`مش في قايمة ${STRAT === "fade" ? "النازلة" : "الصاعدة"} النهارده`, `Not on today's ${STRAT === "fade" ? "losers" : "gainers"} list`)}</b>${L("القايمة بتشترط سعر 5–20 ج.م وحركة 10%+ من الافتتاح. مفيش حساب تاني من طريق مختلف.", "The list requires 5–20 EGP and a 10%+ move from the open. There is no second calculation.")}${mv.stale ? "<br>" + esc(mv.note || "") : ""}</div>`;
+        setStatus(`<b>${esc(t)}</b> ${L("مش في قايمة المود النهارده.", "is not on this mode's list today.")}`);
+      }
+      render();
+      busy = false; lock(); $("one").value = "";
+      return;
+    }
+    /* اللونج: من نفس لوحة الأسهم المنشورة */
+    const stocks = j.stocks || [];
+    const q = stocks.find(x => String(x.ticker || "").toUpperCase() === t);
+    if (!q) {
+      const n = stocks.length;
+      state.tab = "all";
+      $("list").innerHTML = `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}</div>`;
+      setStatus(`<b>${esc(t)}</b> ${L("مش على اللوحة المنشورة.", "is not on the published board.")}`);
+      render();
+      busy = false; lock(); $("one").value = "";
+      return;
+    }
+    if (!state.stocks.some(x => String(x.t || "").toUpperCase() === t && mOf(x) === mk)) {
+      state.stocks.unshift({ t: q.ticker, m: mk === "EGX" ? "EGX" : "US", name: q.name || "", price: n(q.price),
+        chg: n(q.changePct), vol: n(q.volume), rel: n(q.relVolume), st: "done", x: null });
+    }
+    applyPicks(state.stocks, j);
+    state.tab = "all"; state.focus = t; save(); render();
+    const row = state.stocks.find(x => String(x.t || "").toUpperCase() === t && mOf(x) === mk);
+    if (row && row.x) {
+      setStatus(`<b>${esc(t)} ${L("من اللوحة المنشورة", "from the published board")}</b> · ${L("تقدير ", "grade ")}${esc(row.x.grade || "—")}`);
+    } else {
+      setStatus(`<b>${esc(t)}</b> ${L("على اللوحة بس من غير خطة (مفيش مقاومة تحقق 1:2).", "is on the board but has no plan (no resistance reaching 1:2).")}`);
+    }
+  } catch (e) { scanCrashed(e); }
+  busy = false; lock(); $("one").value = "";
 }
 
 function lock() {
-  const off = busy || !sample;
+  const off = busy;
   $("scan").disabled = off; $("oneBtn").disabled = off;
   $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "fade" ? (isEG() ? L("افحص النازلة من الافتتاح", "Scan the losers from the open") : L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")) : STRAT === "advanced" ? (state.tab === "dshort" ? L("افحص فجوات الافتتاح", "Scan opening gaps") : dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الأسهم الطايرة", "Scan flying stocks")) : L("ابدأ الفحص", "Start scan");
   document.querySelectorAll("[data-accbtn]").forEach(b => b.disabled = busy || !sample || !db);
@@ -4097,7 +4136,11 @@ async function egOpenMoves(kind) {
     box.innerHTML = head + `<div class="empty"><b>${kind === "fade" ? L("مفيش نازلة 10%+ من الافتتاح دلوقتي", "Nothing is 10% or more below its open right now") : L("مفيش صاعدة 10%+ من الافتتاح دلوقتي", "Nothing is 10% or more above its open right now")}</b>${L("القايمة بتتحدث مع كل فحص، والشروط: سعر 5–20 ج.م وحركة 10%+ من الافتتاح.", "The list refreshes with every scan; the rule is 5–20 EGP and a 10%+ move from the open.")}</div>`;
     return;
   }
-  box.innerHTML = head + list.map(r => `<article class="pick">
+  box.innerHTML = head + list.map(openMoveCard).join("");
+}
+function openMoveCard(r) {
+  const cur = CUR("EGX");
+  return `<article class="pick">
     <div class="top"><div><div class="tk"><i></i><span class="tk">${esc(r.t)}</span></div><div class="nm" dir="auto">${esc(r.name || "")}</div></div>
       <div class="px"><div class="num">${cur}${f2(r.price)}</div><div class="chg num ${(r.fromOpen ?? 0) >= 0 ? "up" : "down"}">${(r.fromOpen ?? 0) >= 0 ? "+" : ""}${f2(r.fromOpen)}%</div></div></div>
     <div class="keys">
@@ -4105,7 +4148,7 @@ async function egOpenMoves(kind) {
       <div><small>${L("آخر سعر", "Last")}</small><span class="num">${cur}${f2(r.price)}</span></div>
       <div><small>${L("من الافتتاح", "From open")}</small><span class="num ${(r.fromOpen ?? 0) >= 0 ? "up" : "down"}">${(r.fromOpen ?? 0) >= 0 ? "+" : ""}${f2(r.fromOpen)}%</span></div>
       <div><small>${L("حجم نسبي", "Rel. volume")}</small><span class="num">${r.rel != null ? f2(r.rel) + "×" : "—"}</span></div>
-    </div></article>`).join("");
+    </div></article>`;
 }
 async function dayScan(kind) {
   if (isEG()) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); await egOpenMoves(kind === "fade" ? "fade" : "gainers"); return; }
