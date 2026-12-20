@@ -4595,7 +4595,25 @@ function fadeHTML() {
 }
 
 /* ---------- الأحداث ---------- */
-$("scan").addEventListener("click", () => (STRAT === "advanced" ? dayScan(state.tab === "dshort" ? "short" : dayPreTime() ? "pre" : "long") : STRAT === "fade" ? fadeScan() : scan()));
+$("scan").addEventListener("click", () => {
+  /* أي خطأ في الفحص لازم يبان في سطر الحالة، مش يخلي الزرار يعمل «ولا حاجة» */
+  const run = STRAT === "advanced" ? dayScan(state.tab === "dshort" ? "short" : dayPreTime() ? "pre" : "long")
+    : STRAT === "fade" ? fadeScan() : scan();
+  try { Promise.resolve(run).catch(scanCrashed); } catch (e) { scanCrashed(e); }
+});
+function scanCrashed(e) {
+  busy = false;
+  try { lock(); } catch (x) {}
+  const msg = (e && (e.message || e)) || "خطأ غير معروف";
+  setStatus("<b>" + L("الفحص وقع قبل ما يبدأ: ", "The scan failed before it started: ") + esc(String(msg).slice(0, 160)) + "</b> " +
+    L("افتح الصفحة تاني، ولو كرر معاك ابعتلي الرسالة دي.", "Reload the page; if it repeats, send me this message."));
+  try { console.error(e); } catch (x) {}
+}
+window.addEventListener("unhandledrejection", ev => {
+  const e = ev && ev.reason;
+  const msg = String((e && (e.message || e)) || "");
+  if (/scan|analy|hydrate|applyPicks|picks/i.test(msg) || !document.querySelector("#list .pick, #list .card")) scanCrashed(e);
+});
 $("stratSel").addEventListener("change", () => { const _v = $("stratSel").value; STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple"; try { localStorage.setItem("bh.strat", STRAT); } catch (e) {} applyStrat(); save(); render(); lock(); });
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
@@ -4697,7 +4715,7 @@ $("langSel").addEventListener("change", () => {
 });
 applyStatic();
 
-render();
+try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
 try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
