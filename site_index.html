@@ -2197,16 +2197,7 @@ async function scan() {
       && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
       && (s.mcap == null || s.mcap >= 1e6));
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
-    /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
-    const pk = new Map(((r && Array.isArray(r.picks)) ? r.picks : []).map(p => [String(p.t || "").toUpperCase(), p]));
-    for (const st of list) {
-      const p = pk.get(st.t);
-      if (p && !st.x) {
-        st.x = { grade: p.grade, newScore: p.newScore, newRank: p.newRank, fin: null, stop: p.stop, target: p.target,
-          rr: p.rr, maxDays: p.horizon, size: p.size, atr: p.atr, near: !!st.nearSup, noFin: !!p.noData, missingFin: !!p.noData, factors: [] };
-        if (st.st === "wait") st.st = "done";
-      }
-    }
+    applyPicks(list, r);
     if (c.mkt === "US" && nySession() === "pre") pmApply(list);
     if (list.pmBuilding) list.sort((a, b) => ((b.pmVol ?? 0) * (b.price ?? 0)) - ((a.pmVol ?? 0) * (a.price ?? 0)) || Math.abs(b.pmChg ?? b.chg ?? 0) - Math.abs(a.pmChg ?? a.chg ?? 0));
     else if (list.some(s => s.srv && s.srv.newRank != null)) { const G = { A: 2, B: 1 }; list.sort((a, b) => (G[b.srv?.grade] || 0) - (G[a.srv?.grade] || 0) || (b.srv?.newRank ?? -1) - (a.srv?.newRank ?? -1)); }
@@ -3159,6 +3150,25 @@ function pickAsDay(s, i) {
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>
     <div class="dayform"><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
+}
+/* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
+function applyPicks(list, payload) {
+  const pk = new Map((((payload && payload.picks) || [])).map(p => [String(p.t || "").toUpperCase(), p]));
+  for (const st of list || []) {
+    const p = pk.get(st.t);
+    if (!p || st.x) continue;
+    st.x = { grade: p.grade, newScore: p.newScore, newRank: p.newRank, fin: null, stop: p.stop, target: p.target,
+      rr: p.rr, maxDays: p.horizon, size: p.size, atr: p.atr, near: !!st.nearSup, noFin: !!p.noData, missingFin: !!p.noData, factors: [] };
+    if (st.st === "wait") st.st = "done";
+  }
+}
+/* اللوحة المحفوظة في المتصفح مش فيها الاختيارات، فبنجيبها من الملف المنشور */
+async function hydratePicks() {
+  try {
+    const path = (cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
+    const j = await fetch(path, { cache: "no-store" }).then(r => r.json());
+    applyPicks(state.stocks, j); save(); render();
+  } catch (e) {}
 }
 function pickHTML(s, side, soft) {
   const x = s.x || {}, sh = side === "short", p = sh ? x.sh : x, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0;
@@ -4201,6 +4211,7 @@ async function autoStep() {
 }
 function autoStart() { if (autoTimer) clearInterval(autoTimer); autoNext = Date.now() + AUTO_MS; autoTimer = setInterval(autoStep, AUTO_MS); autoRender(); }
 autoStart();
+setTimeout(() => { hydratePicks(); }, 1200);
 
 
 /* ---------- FADE: أسهم نازلة قبل الفتح، الهدف ارتداد المكشوف ---------- */
