@@ -275,9 +275,9 @@ def egx_grade(rows, idx):
     return rows
 
 
-def egx_plan(row, capital=50000.0, risk=500.0):
+def egx_plan(row, capital=50000.0, risk=2500.0):
     """خطة اللونج على المصري بنفس قواعده: ستوب 2 ATR بأرضية 2%، هدف أول مقاومة تحقق 1:2، 20 جلسة،
-    ومخاطرة 1% من كتاب 50,000 ج.م (يعني 500 ج.م للسهم الواحد)."""
+    ومخاطرة 5% من كتاب 50,000 ج.م (يعني 2,500 ج.م للصفقة) — نفس نسبة الأمريكي."""
     price = num(row.get("price"))
     atr = num((row.get("tech") or {}).get("atr"))
     if not price or not atr or atr <= 0:

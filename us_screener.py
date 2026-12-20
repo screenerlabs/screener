@@ -45,7 +45,7 @@ CONFIG = {
     "MIN_DOLLAR_VOLUME": 5_000_000,   # متوسط حجم التداول بالدولار على 20 جلسة
     "NEWS_DAYS": 3,
     # الورق: مخاطرة ثابتة لكل سهم، وسقف لعدد المراكز، وتكاليف معلنة
-    "BOOK_CAPITAL": 1000.0, "RISK_PER_NAME": 10.0, "MAX_OPEN_ALLA": 4, "MAX_POS_PCT": 0.25,
+    "BOOK_CAPITAL": 1000.0, "RISK_PER_NAME": 50.0, "MAX_OPEN_ALLA": 4, "MAX_POS_PCT": 1.0,
     "STOP_FLOOR_PCT": 0.02,
     # IBKR Tiered cash: 0.0035/share with a 0.35 minimum per order, charged on entry and exit; 10 bps slippage each side
     "COMMISSION_PER_SHARE": 0.0035, "COMMISSION_MIN": 0.35, "SLIPPAGE_BPS": 10,
