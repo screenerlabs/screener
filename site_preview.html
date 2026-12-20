@@ -3164,7 +3164,7 @@ function svgChart(bars, s) {
   let lo = Math.min(...use.map(p => p.l ?? p.c)), hi = Math.max(...use.map(p => p.h ?? p.c));
   for (const [v] of lv) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
   const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
-  const W = 340, H = 180, PL = 6, PR = 74, PT = 8, PB = 14, iw = W - PL - PR, ih = H - PT - PB;
+  const W = 420, H = 200, PL = 8, PR = 104, PT = 10, PB = 16, iw = W - PL - PR, ih = H - PT - PB;
   const X = i => PL + iw * (i + 0.5) / use.length;
   const Y = v => PT + ih * (1 - (v - lo) / (hi - lo));
   const bw = Math.max(1.4, iw / use.length * 0.6);
@@ -3178,7 +3178,7 @@ function svgChart(bars, s) {
   for (const [v, k, dash] of lv) {
     const [ar, en, col] = CH_LBL[k] || ["", "", "#888"];
     g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="${dash ? "4 3" : "0"}" opacity=".85"/>`;
-    g += `<text x="${PL + iw + 4}" y="${(Y(v) + 3.5).toFixed(1)}" font-size="9" fill="${col}">${esc(L(ar, en))} ${f2(v)}</text>`;
+    g += `<text x="${W - 6}" y="${(Y(v) + 4).toFixed(1)}" font-size="12" text-anchor="end" fill="${col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(L(ar, en))} ${f2(v)}</text>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
 }
