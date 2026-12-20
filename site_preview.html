@@ -2615,7 +2615,7 @@ function render() {
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
   $("meta").textContent = state.stocks.length ? ((state.asOf ? L("البيانات: ", "Data: ") + state.asOf : "") + (freshLine() ? " · " + freshLine() : "") + " · " + bandLine()) : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
-  if (state.tab === "hawk") { $("meta").textContent = state.stocks.length ? bandLine() : ""; $("list").innerHTML = calNote(cfg().mkt) + hawkHTML(); return; }
+  if (state.tab === "hawk") { $("meta").textContent = state.stocks.length ? bandLine() : ""; $("list").innerHTML = calNote(cfg().mkt) + (cfg().mkt === "US" ? marketEventsLine() : "") + hawkHTML(); return; }
   if (PRO && state.tab === "opps") state.tab = "all";
   const c = cfg(), key = state.tab === "near" ? SORTS.bounce : state.tab === "opps" ? SORTS.grade : SORTS[c.sort] || SORTS.rel;
   const rows = state.stocks.filter(s => inTab(s, state.tab)).slice().sort((a, b) => key(b) - key(a));
@@ -3479,6 +3479,7 @@ function pickAsDay(s, i) {
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
+    ${evLine(s)}
     <p class="small"><b>${L(`${x.frame ? "الهدف: أول مقاومة تحقق 1:2 — فريم " + FRN(x.frame) : (tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب")} · أقصى مدة ${x.maxDays || 20} جلسة`, `${x.frame ? "Target: first resistance at 1:2 — " + FRN(x.frame) : (tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance")} · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     <div class="keys">
@@ -3541,6 +3542,40 @@ function applyPicks(list, payload) {
   }
 }
 /* اللوحة المحفوظة في المتصفح مش فيها الاختيارات، فبنجيبها من الملف المنشور */
+/* ---------- تقويم الأحداث: تاريخ الأرباح الجاي ومتوسط الحركة حواليه ---------- */
+function sessUntil(iso) {
+  const t = Date.parse(iso || ""); if (!t) return null;
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const d1 = new Date(t); d1.setHours(0, 0, 0, 0);
+  if (d1 < d0) return null;
+  let n = 0;
+  for (let d = new Date(d0); d <= d1; d.setDate(d.getDate() + 1)) { const w = d.getDay(); if (w && w !== 6) n++; }
+  return n;
+}
+const evOf = t => ((state.events && state.events.stocks) ? state.events.stocks[String(t || "").toUpperCase()] : null) || null;
+function evLine(s) {
+  const ev = evOf(s.t), x = s.x || {};
+  if (!ev || !ev.earningsNext) return "";
+  const n = sessUntil(ev.earningsNext), maxD = x.maxDays || 20;
+  const mv = ev.move || {}, hasMv = mv.avgAbsPct != null;
+  const mov = hasMv ? L(` · متوسط حركة السهم حوالين الأرباح ${mv.avgAbsPct}% (${mv.n} تقرير)`, ` · this name moved ${mv.avgAbsPct}% around earnings on average (${mv.n} reports)`) : "";
+  if (n != null && n <= maxD) return `<p class="small evwarn"><b>${L(`أرباحه ${esc(ev.earningsNext)} — جوه مدة الصفقة (${n} جلسة من ${maxD}).`, `Earnings ${esc(ev.earningsNext)} — inside the trade's ${maxD}-session window (${n} sessions away).`)}</b>${mov}</p>`;
+  return `<p class="small">${L(`أرباحه ${esc(ev.earningsNext)} — برّه مدة الصفقة.`, `Earnings ${esc(ev.earningsNext)} — outside the trade's window.`)}${mov}</p>`;
+}
+function marketEventsLine() {
+  const ev = (state.events && state.events.market) || [];
+  const nx = ev.filter(e => sessUntil(e.date) != null).slice(0, 3);
+  if (!nx.length) return "";
+  const txt = nx.map(e => `${esc(e.date.slice(5))} ${esc(e.event.slice(0, 34))}`).join(" · ");
+  return `<div class="calnote">${L("أحداث السوق الجاية: ", "Upcoming market events: ")}${txt}<br><span class="small">${L("تقويم وقياس تاريخي — مش توقع لنتيجة الخبر.", "A calendar and a historical measurement — not a forecast of the outcome.")}</span></div>`;
+}
+async function loadEvents() {
+  try {
+    const j = await fetch("data/api/events.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+    if (j && j.stocks) { state.events = j; try { render(); } catch (e) {} }
+  } catch (e) {}
+}
+
 async function hydratePicks() {
   try {
     const path = (cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
@@ -4903,7 +4938,8 @@ applyStatic();
 
 try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
-try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); }); } catch (e) {}
+try { setTimeout(function () { loadEvents(); }, 1200); } catch (e) {}
+try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
 
 /* برة Claude: الحفظ في المتصفح، ومصدر البيانات من window.BH_ASK */
