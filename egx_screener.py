@@ -29,7 +29,7 @@ TV = "https://scanner.tradingview.com/egypt/scan"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
       "Content-Type": "application/json"}
 TV_COLS = ["name", "description", "close", "change", "volume", "Value.Traded", "market_cap_basic", "sector",
-           "price_earnings_ttm", "return_on_equity", "debt_to_equity", "gross_margin", "net_margin",
+           "price_earnings_ttm", "price_book_ratio", "return_on_equity", "debt_to_equity", "gross_margin", "net_margin",
            "operating_margin", "revenue_growth_yoy", "earnings_growth_yoy", "current_ratio",
            "free_cash_flow", "total_revenue", "Recommend.All", "beta_1_year"]
 
@@ -195,7 +195,7 @@ def egx_row(tv, cfg, idx):
         "forecast": forecast, "mc": mc, "tech": tech, "filings": [], "offeringForms": [],
         "earnings": {}, "reverseSplit": None, "halt": None, "dual": None,
         "floatShares": None, "shortPct": None, "shortRatio": None, "borrow": None, "badges": [],
-        "pe": num(tv.get("price_earnings_ttm")), "roe": num(tv.get("return_on_equity")),
+        "pe": num(tv.get("price_earnings_ttm")), "pb": num(tv.get("price_book_ratio")), "roe": num(tv.get("return_on_equity")),
         "sources": [{"label": "TradingView", "url": f"https://www.tradingview.com/symbols/EGX-{sym}/"}],
     }
 
@@ -213,9 +213,22 @@ def egx_grade(rows, idx):
         bonus = 0.0
         if near:
             bonus += 10.0
+        # الأرقام المالية المجانية من TradingView: بتزوّد النتيجة لو موجودة، ومفيش خصم لو ناقصة
+        pe, pb, roe = num(r.get("pe")), num(r.get("pb")), num(r.get("roe"))
+        fpts = 0.0
+        if roe is not None:
+            fpts += 6.0 if roe > 15 else 3.0 if roe > 8 else 0.0
+        if pe is not None and pe > 0:
+            fpts += 5.0 if pe <= 12 else 2.0 if pe <= 20 else 0.0
+        if pb is not None and pb > 0:
+            fpts += 4.0 if pb <= 1.5 else 2.0 if pb <= 3 else 0.0
+        r["finPts"] = fpts
+        r["hasFin"] = any(v is not None for v in (pe, pb, roe))
+        bonus += fpts
         if mkt is not None:
             bonus += 5.0 if mkt > 0 else (-5.0 if mkt < -1 else 0.0)
         r["newScore"] = round(max(0.0, min(100.0, base + bonus)), 1)
+        r["finBits"] = {"pe": pe, "pb": pb, "roe": roe, "pts": fpts}
         r["nearSup"] = near
         r["noFin"] = True
     order = sorted(rows, key=lambda x: -(x.get("newScore") or 0))
@@ -247,7 +260,10 @@ def api_scan(rows, idx, now):
                     "headline": "", "newsUrl": None,
                     "score": r.get("newScore"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),
                     "grade": r.get("grade"), "gradeWhy": r.get("gradeWhy") or [],
-                    "fin": None, "noFin": True, "sector": r.get("sector")} for r in rows],
+                    "fin": (r.get("finBits") or {}).get("pts") if r.get("hasFin") else None,
+                    "noFin": not r.get("hasFin"), "pe": (r.get("finBits") or {}).get("pe"),
+                    "pb": (r.get("finBits") or {}).get("pb"), "roe": (r.get("finBits") or {}).get("roe"),
+                    "sector": r.get("sector")} for r in rows],
         "sources": [{"title": "TradingView (EGX)", "url": "https://www.tradingview.com/markets/stocks-egypt/"},
                     {"title": "Yahoo Finance (history)", "url": "https://finance.yahoo.com/quote/COMI.CA"}],
     }
@@ -279,7 +295,7 @@ def api_fund(row):
                    "weeklyResistance": [p for p, _ in (lv.get("wR") or [])]},
         "levelsBasis": "قمم وقيعان حقيقية من تاريخ السهم: يومي آخر 6 شهور، أسبوعي آخر 3 سنين",
         "supportHistory": row.get("supportHistory"),
-        "pe": row.get("pe"), "roe": row.get("roe"),
+        "pe": row.get("pe"), "pb": row.get("pb"), "roe": row.get("roe"),
         "sources": row.get("sources") or [],
     }
 
