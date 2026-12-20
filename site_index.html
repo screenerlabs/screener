@@ -2638,6 +2638,7 @@ function render() {
   try { bandDefault(); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "dshort", "trades"].includes(state.tab)) state.tab = "dlong";
   if (STRAT !== "advanced" && ["adv", "dlong", "dshort"].includes(state.tab)) state.tab = "hawk";
+  syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = dayLongHTML(); lock(); return; }
   if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = fadeHTML(); lock(); return; }
@@ -4107,9 +4108,15 @@ function syncControls() {
     const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Losers"; st.value = STRAT; }
   } catch (e) {}
 }
+function syncStratSel() {
+  /* المود في الأعلى يمشي مع التاب: Gainers = تاب لونج، Losers = تاب لوزرز */
+  const st = $("stratSel"); if (!st) return;
+  st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Losers";
+  st.value = STRAT === "advanced" ? (state.tab === "dshort" ? "fade" : "advanced") : STRAT;
+}
 function applyStrat() {
   document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
-  if ($("stratSel")) $("stratSel").value = STRAT;
+  syncStratSel();
   $("stratNote").textContent = (STRAT === "advanced" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "fade" ? (isEG() ? L("Losers على المصري: أسهم 5–20 ج.م نازلة 10%+ من افتتاح الجلسة (مفيش pre-market)، والهدف ارتداد. العينة مش مثبتة.", "Losers on EGX: 5–20 EGP names down 10%+ from the session open (no pre-market), aiming at a bounce. The sample is not proven.") : L("Losers: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Losers: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven."))
     : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. لوزرز: ارتداد لونج بعد نزول 10%+. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
     : L("Long: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Long: A/B grades for stocks near support with good financials."));
@@ -4918,7 +4925,15 @@ window.addEventListener("unhandledrejection", ev => {
   const msg = String((e && (e.message || e)) || "");
   if (/scan|analy|hydrate|applyPicks|picks/i.test(msg) || !document.querySelector("#list .pick, #list .card")) scanCrashed(e);
 });
-$("stratSel").addEventListener("change", () => { const _v = $("stratSel").value; STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple"; try { localStorage.setItem("bh.strat", STRAT); } catch (e) {} applyStrat(); save(); render(); lock(); });
+$("stratSel").addEventListener("change", () => {
+  const _v = $("stratSel").value;
+  /* نفس المود: اختيار Losers وGainers بيغيّر التاب، والتاب بيغيّر الاختيار */
+  if (_v === "fade" && STRAT === "advanced") { state.tab = "dshort"; state.focus = null; save(); render(); lock(); return; }
+  if (_v === "advanced" && STRAT === "advanced") { state.tab = "dlong"; state.focus = null; save(); render(); lock(); return; }
+  STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple";
+  try { localStorage.setItem("bh.strat", STRAT); } catch (e) {}
+  applyStrat(); save(); render(); lock();
+});
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
