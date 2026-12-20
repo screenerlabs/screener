@@ -3942,8 +3942,37 @@ function dayShortRow(s) {
   const g = BHDay.gapShort({ prevClose: n(s.prevClose), open: n(s.open), atr14: BHDay.atr14(dly), dv20: BHDay.dv20(dly), earningsFresh: BHDay.earningsFresh(s.filings, pd), shortable: s.shortable === false ? false : null });
   return { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.price), open: n(s.open), prevClose: n(s.prevClose), ok: !!g.ok, why: g.why || [], gap: g.gap, atr: g.atr, cat: BHDay.catalyst(s) };
 }
+/* ---------- المصري: Gainers وLosers من افتتاح الجلسة (بيانات TradingView، بتتأخر 15 دقيقة) ---------- */
+async function egOpenMoves(kind) {
+  const box = $("list");
+  box.innerHTML = `<div class="empty"><span class="spin"></span> ${L("بقرا الحركة من الافتتاح…", "Reading the move from the open…")}</div>`;
+  let j = null;
+  try { j = await fetch("data/api/egx/scan.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()); } catch (e) {}
+  const mv = (j && j.dayMoves) || null;
+  if (!mv) { box.innerHTML = `<div class="empty"><b>${L("مفيش بيانات مصرية منشورة.", "No Egyptian data published.")}</b></div>`; return; }
+  const cur = CUR("EGX");
+  const head = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${esc(mv.dataTime || "—")} · 15-minute delay`)}</p>`;
+  if (mv.stale) {
+    box.innerHTML = head + `<div class="empty"><b>${L("البيانات لسه على جلسة قديمة — مفيش قايمة النهارده", "The data is still on an older session — no list for today")}</b><br>${esc(mv.note || "")}</div>`;
+    return;
+  }
+  const list = kind === "fade" ? (mv.losers || []) : (mv.gainers || []);
+  if (!list.length) {
+    box.innerHTML = head + `<div class="empty"><b>${kind === "fade" ? L("مفيش نازلة 10%+ من الافتتاح دلوقتي", "Nothing is 10% or more below its open right now") : L("مفيش صاعدة 10%+ من الافتتاح دلوقتي", "Nothing is 10% or more above its open right now")}</b>${L("القايمة بتتحدث مع كل فحص، والشروط: سعر 5–20 ج.م وحركة 10%+ من الافتتاح.", "The list refreshes with every scan; the rule is 5–20 EGP and a 10%+ move from the open.")}</div>`;
+    return;
+  }
+  box.innerHTML = head + list.map(r => `<article class="pick">
+    <div class="top"><div><div class="tk"><i></i><span class="tk">${esc(r.t)}</span></div><div class="nm" dir="auto">${esc(r.name || "")}</div></div>
+      <div class="px"><div class="num">${cur}${f2(r.price)}</div><div class="chg num ${(r.fromOpen ?? 0) >= 0 ? "up" : "down"}">${(r.fromOpen ?? 0) >= 0 ? "+" : ""}${f2(r.fromOpen)}%</div></div></div>
+    <div class="keys">
+      <div><small>${L("الافتتاح", "Open")}</small><span class="num">${cur}${f2(r.open)}</span></div>
+      <div><small>${L("آخر سعر", "Last")}</small><span class="num">${cur}${f2(r.price)}</span></div>
+      <div><small>${L("من الافتتاح", "From open")}</small><span class="num ${(r.fromOpen ?? 0) >= 0 ? "up" : "down"}">${(r.fromOpen ?? 0) >= 0 ? "+" : ""}${f2(r.fromOpen)}%</span></div>
+      <div><small>${L("حجم نسبي", "Rel. volume")}</small><span class="num">${r.rel != null ? f2(r.rel) + "×" : "—"}</span></div>
+    </div></article>`).join("");
+}
 async function dayScan(kind) {
-  if (isEG()) { setStatus("<b>" + EGX_DAY_NOTE() + "</b>"); return; }
+  if (isEG()) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); await egOpenMoves(kind === "fade" ? "fade" : "gainers"); return; }
   if (busy) { setStatus("<b>" + L("فيه فحص شغال دلوقتي. استنى لحد ما يخلص.", "A scan is already running. Wait for it to finish.") + "</b>"); return; }
   if (!sample) { setStatus("<b>" + L("مصدر البيانات مش جاهز.", "The data source isn't ready.") + "</b>"); return; }
   busy = true; stopAll = false; lock();
@@ -4578,7 +4607,7 @@ function applyStatic() {
 }
 $("mkt").addEventListener("change", () => {
   const eg = isEG();
-  if (eg && (STRAT === "advanced" || STRAT === "fade")) setStatus("<b>" + EGX_DAY_NOTE() + "</b>");
+  if (eg && (STRAT === "advanced" || STRAT === "fade")) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); egOpenMoves(STRAT === "fade" ? "fade" : "gainers"); }
   $("minP").value = eg ? "1" : "2"; $("maxP").value = eg ? "50" : ""; $("minDV").value = "5";
   try { localStorage.setItem(KEY + ".mkt", $("mkt").value); } catch (e) {}
   if (state.tab === "short" || state.tab === "acc") {} applyStatic(); render(); lock();
