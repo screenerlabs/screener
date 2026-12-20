@@ -45,7 +45,7 @@ CONFIG = {
     "MIN_DOLLAR_VOLUME": 5_000_000,   # متوسط حجم التداول بالدولار على 20 جلسة
     "NEWS_DAYS": 3,
     # الورق: مخاطرة ثابتة لكل سهم، وسقف لعدد المراكز، وتكاليف معلنة
-    "BOOK_CAPITAL": 1000.0, "RISK_PER_NAME": 50.0, "MAX_OPEN_ALLA": 4, "MAX_POS_PCT": 1.0,
+    "BOOK_CAPITAL": 1000.0, "RISK_PER_NAME": 50.0, "MAX_OPEN_ALLA": 2, "MAX_POS_PCT": 0.5,
     "STOP_FLOOR_PCT": 0.02,
     # IBKR Tiered cash: 0.0035/share with a 0.35 minimum per order, charged on entry and exit; 10 bps slippage each side
     "COMMISSION_PER_SHARE": 0.0035, "COMMISSION_MIN": 0.35, "SLIPPAGE_BPS": 10,
@@ -584,13 +584,17 @@ def rank_pool(rows, cfg):
             # IBKR بيسمح بأسهم كسرية: الحجم على مخاطرة ثابتة، والمركز مسقوف عند 25% من رأس المال
             stop_pct = dist / P if P else None
             if stop_pct:
-                pos = min(cfg["RISK_PER_NAME"] / stop_pct, cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"])
+                need = cfg["RISK_PER_NAME"] / stop_pct
+                cap = cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"]
+                pos = min(need, cap)
+                by = "risk" if need <= cap else "cap"
                 sh = round(pos / P, 4)
                 pos = round(sh * P, 2)
                 comm = 2 * max(cfg["COMMISSION_MIN"], cfg["COMMISSION_PER_SHARE"] * sh)
                 slip = pos * (2 * cfg["SLIPPAGE_BPS"] / 10000.0)
                 cost = comm + slip
-                base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": pos,
+                base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": pos, "by": by,
+                                "maxOpen": cfg["MAX_OPEN_ALLA"],
                                 "est_round_trip_cost": round(cost, 2), "est_cost_pct": round(cost / pos * 100, 2) if pos else None}
                 base.pop("excluded", None)
             else:

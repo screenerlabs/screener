@@ -3336,6 +3336,13 @@ function FRN(f) {
 }
 /* عدد الأسهم اللي هو بيكتبه بيدوّر على الافتراضي المحسوب، ومحفوظ لكل سهم */
 /* نسبة المخاطرة من رأس مال السوق الصح: 1,000$ للأمريكي و50,000 ج.م للمصري */
+/* إيه اللي حدّد الحجم: المخاطرة ولا سقف نص رأس المال (صفقتين مفتوحتين) */
+function sizeBy(s) {
+  const z = (s.x && s.x.size) || null;
+  if (!z || !z.by) return "";
+  return z.by === "cap" ? L("محدود بسقف 50% من رأس المال", "capped at 50% of the book")
+    : L("محدود بمخاطرة 5%", "sized on 5% risk");
+}
 function riskPct(s, loss) {
   const book = n(s.x && s.x.book) ?? (mOf(s) === "EGX" ? 50000 : 1000);
   if (loss == null || !book) return "";
@@ -3404,7 +3411,7 @@ function pickAsDay(s, i) {
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     <div class="keys">
       <div><small>${L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(P)}</span></div>
-      <div><small>${L("كام سهم (تقدر تغيّرها)", "Shares (editable)")}</small><input class="shin num" type="number" min="0" step="any" inputmode="decimal" data-sh="${esc(s.t)}" value="${shares != null ? shN(shares) : ""}" placeholder="—" style="width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:inherit;font:inherit;text-align:center;padding:2px 0"></div>
+      <div><small>${L("كام سهم (تقدر تغيّرها)", "Shares (editable)")}</small><input class="shin num" type="number" min="0" step="any" inputmode="decimal" data-sh="${esc(s.t)}" value="${shares != null ? shN(shares) : ""}" placeholder="—" style="width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:inherit;font:inherit;text-align:center;padding:2px 0"><span class="small" style="display:block;margin-top:2px">${sizeBy(s)}</span></div>
       <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(target)}</span></div>
       <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stop)}</span></div>
       <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down" data-loss="${esc(s.t)}">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span><span class="small" data-riskpct="${esc(s.t)}">${riskPct(s, loss)}</span></div>
