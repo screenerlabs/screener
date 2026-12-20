@@ -1518,11 +1518,25 @@ const PRO = true; /* الوضع المتقدم دايماً */
 let LANG = "ar"; try { if (localStorage.getItem("bh.lang") === "en") LANG = "en"; } catch (e) {}
 const L = (a, e) => LANG === "en" ? e : a;
 let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null, shares: {} };
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.stocks)) state = Object.assign(state, s); } catch (e) {}
+/* النسخة اللي بتتبني عليها اللقطة المحفوظة. أي تغيير في شكل الكارت أو الخطة بيرمي اللقطة القديمة،
+   عشان ما نعرضش خطة أو دعم قديم على إنه من اللوحة المنشورة. */
+const SNAP_V = 4;
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (s && Array.isArray(s.stocks)) {
+    if (s.snapV === SNAP_V) state = Object.assign(state, s);
+    else {
+      /* بنحفظ اللي هو كتبه بإيده بس (عدد الأسهم) وبنرمي الباقي */
+      state.shares = s.shares || {};
+      state.asOf = "";
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    }
+  }
+} catch (e) {}
 /* الحفظ: في المتصفح، ونسخة احتياطية من آخر فحص في حسابك، عشان النتايج ما تضيعش لما التطبيق يتحدّث أو تفتحه من جهاز تاني */
 let cloudT = null;
 const save = () => {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  try { state.snapV = SNAP_V; localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   if (typeof db !== "undefined" && db && state.stocks.length) { clearTimeout(cloudT); cloudT = setTimeout(() => { try { Promise.resolve(db.doc("cfg/lastScan").set({ v: 1, ts: Date.now(), state: JSON.stringify(state) })).catch(() => {}); } catch (e) {} }, 4000); }
 };
 try { if (localStorage.getItem("bh.hawk") !== "1") { state.tab = "hawk"; state.focus = null; localStorage.setItem("bh.hawk", "1"); } } catch (e) {}
@@ -3312,8 +3326,17 @@ function applyPicks(list, payload) {
   for (const [tk, q] of sm) {
     if (cfg().mkt !== "EGX" || !q || !q.plan) continue;
     if (list.some(st => U(st.t) === tk)) continue;
-    list.push({ t: tk, m: cfg().mkt === "EGX" ? "EGX" : "US", name: q.name || "", price: n(q.price), chg: n(q.changePct),
+    list.push({ t: tk, m: "EGX", name: q.name || "", price: n(q.price), chg: n(q.changePct),
       vol: n(q.volume), rel: n(q.relVolume), st: "done", x: null });
+  }
+  /* الأمريكي: الصفوف اللي بتتعرض هي الاختيارات المنشورة نفسها */
+  if (cfg().mkt !== "EGX") {
+    for (const [tk, p] of pk) {
+      if (list.some(st => U(st.t) === tk)) continue;
+      const q = sm.get(tk) || {};
+      list.push({ t: tk, m: "US", name: p.name || q.name || "", price: n(p.price) ?? n(q.price),
+        chg: n(p.chg) ?? n(q.changePct), vol: n(q.volume), rel: n(p.rel) ?? n(q.relVolume), st: "done", x: null });
+    }
   }
   for (const st of list) {
     const tk = U(st.t), p = pk.get(tk), q = sm.get(tk);
@@ -3327,6 +3350,9 @@ function applyPicks(list, payload) {
       newRank: (p && p.newRank) ?? (q && q.newRank),
       fin: (st.x && st.x.fin) || null,
       stop: plan.stop, target: plan.target, frame: plan.targetFrame || null, book: plan.capital || plan.book || null,
+      sup: (q && q.sup != null) ? n(q.sup) : (p && p.sup != null ? n(p.sup) : (st.x && st.x.sup)),
+      res: (q && q.res != null) ? n(q.res) : (p && p.res != null ? n(p.res) : (st.x && st.x.res)),
+      fromBoard: true,
       rr: rrReal(price, plan.stop, plan.target) ?? plan.rr,
       maxDays: plan.horizon || plan.maxDays || 20, size: plan.size,
       atr: plan.atr ?? (q && q.atr), near: !!st.nearSup,
@@ -4626,7 +4652,7 @@ $("hideNA").addEventListener("change", () => { try { localStorage.setItem(KEY + 
 try { const v = localStorage.getItem(KEY + ".hideNA"); if (v === "1" || v === "0") $("hideNA").value = v; } catch (e) {}
 addEventListener("claude:export", e => e.detail.setRows("#list", state.stocks.map(s => ({ [L("السهم", "Ticker")]: s.t, [L("الشركة", "Company")]: s.name, [L("السعر", "Price")]: f2(s.price), [L("التغير", "Change")]: pct(s.chg), [L("الحجم النسبي", "Rel. volume")]: s.rel == null ? "" : n(s.rel).toFixed(1), [L("التصنيف", "Category")]: CAT[s.cat] || "", [L("الدرجة", "Score")]: s.score ?? "", [L("أقرب دعم", "Nearest support")]: f2(s.x?.sup), [L("احتمال الارتداد", "Bounce probability")]: pp(s.x?.pBounce), [L("العائد للمخاطرة", "Reward to risk")]: s.x?.rr != null ? s.x.rr.toFixed(2) : "", [L("درجة الارتداد", "Bounce score")]: s.x?.bounce ?? "", [L("الخبر", "News")]: s.d?.newsVerdict || "" }))));
 
-state.stocks.forEach(s => { if (s.st === "load") s.st = s.d ? "done" : "wait"; if (s.st === "done") { try { analyze(s); } catch (e) {} } });
+state.stocks.forEach(s => { if (s.st === "load") s.st = s.d ? "done" : "wait"; if (s.st === "done" && !(s.x && s.x.fromBoard)) { try { analyze(s); } catch (e) {} } });
 /* ---------- اللغة ---------- */
 const readyMsg = () => state.stocks.length ? L("آخر نتائج محفوظة. اضغط «ابدأ الفحص» للتحديث.", "Last saved results. Tap “Start scan” to refresh.") : L("جاهز. حدد الشروط واضغط «ابدأ الفحص».", "Ready. Set your filters and tap “Start scan”.");
 const LBL = {
