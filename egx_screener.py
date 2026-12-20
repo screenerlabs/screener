@@ -50,14 +50,41 @@ def tv_scan(limit=300):
     return out
 
 
+def index_regime(idx):
+    """حالة السوق المصري بنفس حساب الأمريكي: المستوى مقابل متوسط 50 و200 + حركة 5 جلسات + حركة النهارده."""
+    lv, m50, m200 = num(idx.get("close")), num(idx.get("ma50")), num(idx.get("ma200"))
+    c1, c5, c20 = num(idx.get("chg")), num(idx.get("chg5")), num(idx.get("chg1m"))
+    parts = []
+    if lv is not None and m50 is not None:
+        parts.append(1 if lv > m50 else -1)
+    if lv is not None and m200 is not None:
+        parts.append(1 if lv > m200 else -1)
+    if c5 is not None:
+        parts.append(1 if c5 >= 1.5 else -1 if c5 <= -1.5 else 0)
+    if c1 is not None:
+        parts.append(2 if c1 >= 1.5 else 1 if c1 >= .5 else -2 if c1 <= -1.5 else -1 if c1 <= -.5 else 0)
+    st = None
+    if len(parts) >= 2:
+        sc = sum(parts)
+        st = "up" if sc >= 2 else "down" if sc <= -2 else "side"
+        if c1 is not None and c5 is not None:
+            if c1 >= 1 and c5 >= 1.5:
+                st = "up"
+            elif c1 <= -1 and c5 <= -1.5:
+                st = "down"
+    return {"index": "EGX30", "state": st, "level": lv, "ma50": m50, "ma200": m200,
+            "chg1": c1, "chg5": c5, "chg20": c20,
+            "note": "من EGX30 — بيانات TradingView (بتتأخر 15 دقيقة وقت الجلسة)"}
+
+
 def tv_index():
     body = {"symbols": {"tickers": ["EGX:EGX30"]}, "options": {"lang": "en"},
-            "columns": ["name", "description", "close", "change", "Perf.5D", "Perf.1M", "volume"]}
+            "columns": ["name", "description", "close", "change", "Perf.5D", "Perf.1M", "volume", "SMA50", "SMA200"]}
     try:
         r = requests.post(TV, headers=UA, json=body, timeout=20)
         d = r.json()["data"][0]["d"]
         return {"name": "EGX30", "desc": d[1], "close": num(d[2]), "chg": num(d[3]),
-                "chg5": num(d[4]), "chg1m": num(d[5])}
+                "chg5": num(d[4]), "chg1m": num(d[5]), "ma50": num(d[7]), "ma200": num(d[8])}
     except Exception as e:
         log(f"  مؤشر EGX30 مش متاح: {e}")
         return {"name": "EGX30", "close": None, "chg": None, "chg1m": None}
@@ -321,6 +348,7 @@ def api_scan(rows, idx, now, moves=None):
             "size": (r.get("egxPlan") or {}).get("size"), "atr": r.get("atr"),
             "rel": r.get("rel"), "dollar20": r.get("dollar"), "noData": not r.get("hasFin"),
         } for r in rows if r.get("grade") in ("A", "B")],
+        "regime": index_regime(idx),
         "dayMoves": moves or {"basis": "open", "stale": True, "gainers": [], "losers": [],
                               "note": "مفيش جلسة مفتوحة"},
         "sources": [{"title": "TradingView (EGX)", "url": "https://www.tradingview.com/markets/stocks-egypt/"},

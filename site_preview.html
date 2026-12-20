@@ -2114,6 +2114,20 @@ Report: index level (live if the market is open now), its 50-day and 200-day mov
 ${eg ? `Also: is the Egyptian Exchange open today (${today()})? If it is closed for a public holiday give holiday (its Arabic name); if it closes early give earlyClose (Cairo time).\n` : ""}Return ONLY JSON: {"index":"${eg ? "EGX30" : "S&P 500"}","level":0,"ma50":null,"ma200":null,"chg1":null,"chg5":null,"prevClose":null,"dowChg1":null,"nasdaqChg1":null,"chg20":null,"vix":null,"marketOpenToday":null,"holiday":null,"earlyClose":null,"note":"one short line in ${LANG === "en" ? "English" : "Arabic"} on what drives the market now"}`;
 }
 async function fetchRegime(mk) {
+  /* المصري: الحالة محسوبة على السيرفر من EGX30 — بنقراها من اللوحة المنشورة قبل أي سؤال */
+  if (mk === "EGX") {
+    try {
+      const j = await fetch("data/api/egx/scan.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.json());
+      const g = j && j.regime;
+      if (g && g.state) {
+        state.regime = state.regime || {};
+        state.regime.EGX = { date: today(), at: Date.now(), state: g.state, level: n(g.level), ma50: n(g.ma50), ma200: n(g.ma200),
+          chg1: n(g.chg1), chg5: n(g.chg5), chg20: n(g.chg20), vix: null, index: g.index || "EGX30", note: g.note || "" };
+        save(); renderRegime();
+        return;
+      }
+    } catch (e) {}
+  }
   try {
     const r = await ask(regimePrompt(mk));
     if (!r || typeof r !== "object") return;
