@@ -4281,7 +4281,7 @@ function dayLongRow(s) {
   const row = { g: gp, t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
     bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, pats: BHDay.patterns(tb),
     pats2: BHDay.patternSignals(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
-    conf: BHDay.confirmUp(tb, avg),
+    conf: BHDay.confirmUp(tb, avg), avgVol5m: avg,
     pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
     zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, resM: dayMonthlyRes(dly, price),
     cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
@@ -4298,7 +4298,7 @@ function punchRow(s) {
   const zz = tb.length ? BHDay.mtfZones({ bars5m: s.bars5m, daily: dly, price: pl.price ?? last }) : { zones: {} };
   return Object.assign(pl, { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), dropPct: pl.chg, price: pl.price ?? last, prevClose: n(s.prevClose),
     bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup,
-    zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, cat: BHDay.catalyst(s) });
+    zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, avgVol5m: BHDay.avgVol5m(s.bars5m), cat: BHDay.catalyst(s) });
 }
 
 function punchCard(r, i) {
@@ -4558,7 +4558,7 @@ function daySignalLine(r) {
   try {
     pats = BHDay.patternSignals(bars, { prevClose: r.prevClose }) || [];
     const closes = bars.map(b => b[4]), rs = BHDay.rsi(closes, 14); rv = rs[rs.length - 1];
-    const avg = BHDay.avgVol5m(bars), lastV = bars[bars.length - 1][5];
+    const avg = r.avgVol5m != null ? r.avgVol5m : BHDay.avgVol5m(bars), lastV = bars[bars.length - 1][5];
     volMult = avg > 0 && lastV != null ? lastV / avg : null;
   } catch (e) { return ""; }
   const bull = pats.filter(x => x.side === "bull"), bear = pats.filter(x => x.side === "bear");
