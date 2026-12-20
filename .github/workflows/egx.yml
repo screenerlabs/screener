@@ -1,0 +1,106 @@
+name: EGX Screener
+
+# البورصة المصرية: من 10:00 لـ 14:30 بتوقيت القاهرة، من الأحد للخميس.
+# القاهرة = UTC+2، يعني 08:00–12:30 UTC. الكرون بيشتغل كل 30 دقيقة في النافذة دي،
+# وأول قراءة بتبقى مع افتتاح الجلسة (08:00 UTC = 10:00 القاهرة).
+on:
+  schedule:
+    - cron: "*/30 8-12 * * 0-4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: screener
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Restore the last published site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          RUN_ID=$(gh run list --workflow screener.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$RUN_ID" || { echo "::error::no successful screener run to restore the site from"; exit 1; }
+          echo "restoring from run $RUN_ID"
+          rm -rf /tmp/art && mkdir -p /tmp/art
+          gh run download "$RUN_ID" -n github-pages -D /tmp/art
+          if [ -f /tmp/art/artifact.tar ]; then tar -xf /tmp/art/artifact.tar -C /tmp/art; fi
+          SCAN=$(find /tmp/art -name scan.json -path '*/data/api/*' | head -1)
+          test -n "$SCAN" || { echo "::error::the artifact has no US scan.json - refusing to publish a site without it"; exit 1; }
+          SRC=$(dirname "$(dirname "$(dirname "$SCAN")")")
+          echo "artifact root: $SRC"
+          rm -rf site && mkdir -p site && cp -a "$SRC"/. site/
+          python -c "import json;s=json.load(open('site/data/api/scan.json'));print('US board kept:',s.get('asOf'),'stocks',len(s.get('stocks') or []))"
+
+      - name: Run the EGX screener
+        run: python egx_screener.py --site site --top 60 --deep 20
+
+      - name: Add app files
+        run: |
+          set -e
+          cp site_index.html site/index.html
+          if [ -f site_preview.html ]; then cp site_preview.html site/preview.html; fi
+          cp bh-rules.js bh_data.js bh-adv.js site/
+          if [ -f bh-day.js ]; then cp bh-day.js site/; fi
+          SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
+          sed -i "s/__BUILD__/${SHA}/g" site/index.html
+          cp manifest.webmanifest icon.png site/
+
+      - name: Check the site folder before publishing
+        run: |
+          set -e
+          test -f site/index.html || { echo "::error::site/index.html is missing - refusing to publish"; exit 1; }
+          test -f site/data/quick.json || { echo "::error::the US board files are missing - refusing to publish"; exit 1; }
+          python -c "import json,sys;s=json.load(open('site/data/api/egx/scan.json'));n=len(s.get('stocks') or []);print('EGX board:',s.get('asOf'),n,'stocks');sys.exit(0 if n>0 else 1)"
+          du -sh site
+
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 7
+
+      - name: Wait for the artifact to settle
+        run: sleep 5
+
+      - id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Pause before retrying the deploy
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 15
+
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - name: Report the deploy
+        if: always()
+        run: |
+          if [ "${{ steps.deploy1.outcome }}" = "success" ] || [ "${{ steps.deploy2.outcome }}" = "success" ]; then
+            echo "published: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}"
+          else
+            echo "::error::deploy failed on both attempts - the previously published site is still serving"
+            exit 1
+          fi
