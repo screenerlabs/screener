@@ -1517,7 +1517,7 @@ let sample = null, db = null, busy = false, stopAll = false;
 const PRO = true; /* الوضع المتقدم دايماً */
 let LANG = "ar"; try { if (localStorage.getItem("bh.lang") === "en") LANG = "en"; } catch (e) {}
 const L = (a, e) => LANG === "en" ? e : a;
-let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null };
+let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null, shares: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && Array.isArray(s.stocks)) state = Object.assign(state, s); } catch (e) {}
 /* الحفظ: في المتصفح، ونسخة احتياطية من آخر فحص في حسابك، عشان النتايج ما تضيعش لما التطبيق يتحدّث أو تفتحه من جهاز تاني */
 let cloudT = null;
@@ -3221,12 +3221,51 @@ document.addEventListener("toggle", function (ev) {
 function FRN(f) {
   return ({ "1d": L("يومي", "daily"), "1h": L("ساعة", "1h"), "30m": L("نص ساعة", "30m"), "15m": L("ربع ساعة", "15m"), "5m": L("5 دقايق", "5m") })[f] || f;
 }
+/* عدد الأسهم اللي هو بيكتبه بيدوّر على الافتراضي المحسوب، ومحفوظ لكل سهم */
+function sharesOf(s) {
+  const k = String((s && s.t) || "").toUpperCase();
+  const v = n((state.shares || {})[k]);
+  if (v != null && v > 0) return v;
+  const d = s && s.x && s.x.size ? n(s.x.size.shares) : null;
+  return d != null && d > 0 ? d : null;
+}
+function repaintShares(el, s) {
+  const sh = sharesOf(s), P = n(s.price), st = n(s.x && s.x.stop), tg = n(s.x && s.x.target), cur = CUR(mOf(s));
+  const loss = sh != null && st != null && P != null ? (P - st) * sh : null;
+  const gain = sh != null && tg != null && P != null ? (tg - P) * sh : null;
+  const card = el.closest(".pick") || document;
+  const lo = card.querySelector(`[data-loss="${s.t}"]`), ga = card.querySelector(`[data-gain="${s.t}"]`);
+  if (lo) lo.textContent = loss != null ? "−" + cur + f2(Math.abs(loss)) : "—";
+  if (ga) ga.textContent = gain != null ? cur + f2(gain) : "—";
+}
+document.addEventListener("input", function (ev) {
+  const el = ev.target;
+  if (!el || !el.dataset || !el.dataset.sh) return;
+  const tk = String(el.dataset.sh).toUpperCase();
+  const s = state.stocks.find(x => String(x.t).toUpperCase() === tk && mOf(x) === cfg().mkt);
+  if (!s) return;
+  const v = n(el.value);
+  state.shares = state.shares || {};
+  if (v != null && v > 0) state.shares[tk] = v; else delete state.shares[tk];
+  repaintShares(el, s);
+  save();
+});
+document.addEventListener("change", function (ev) {
+  const el = ev.target;
+  if (!el || !el.dataset || !el.dataset.sh) return;
+  const tk = String(el.dataset.sh).toUpperCase();
+  const s = state.stocks.find(x => String(x.t).toUpperCase() === tk && mOf(x) === cfg().mkt);
+  if (!s) return;
+  const sh = sharesOf(s);
+  el.value = sh != null ? shN(sh) : "";
+  repaintShares(el, s);
+});
 function pickAsDay(s, i) {
   /* شكل كارت Gainers على اللونج. الأرقام كلها من خطة اللونج نفسها: ستوب 2 ATR (بأرضية 2%) وهدف 4 ATR و20 جلسة.
      قواعد الاختيار ما اتلمستش — ده عرض بس. */
   const x = s.x || {}, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0, P = n(s.price);
   const stop = n(x.stop), target = n(x.target), rr0 = n(x.rr), sz = x.size || {};
-  const shares = sz.shares != null ? sz.shares : null;
+  const shares = sharesOf(s);
   const loss = shares && stop ? (P - stop) * shares : null, gain = shares && target ? (target - P) * shares : null;
   const sup = n(x.sup);
   const rr = rrReal(P, stop, target) ?? rr0;
@@ -3243,11 +3282,11 @@ function pickAsDay(s, i) {
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     <div class="keys">
       <div><small>${L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(P)}</span></div>
-      <div><small>${L("كام سهم", "Shares")}</small><span class="num">${shares != null ? shN(shares) : "—"}</span></div>
+      <div><small>${L("كام سهم (تقدر تغيّرها)", "Shares (editable)")}</small><input class="shin num" type="number" min="0" step="any" inputmode="decimal" data-sh="${esc(s.t)}" value="${shares != null ? shN(shares) : ""}" placeholder="—" style="width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:inherit;font:inherit;text-align:center;padding:2px 0"></div>
       <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(target)}</span></div>
       <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stop)}</span></div>
-      <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span></div>
-      <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up">${gain != null ? cur + f2(gain) : "—"}</span></div>
+      <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down" data-loss="${esc(s.t)}">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span></div>
+      <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up" data-gain="${esc(s.t)}">${gain != null ? cur + f2(gain) : "—"}</span></div>
       <div><small>${L("العائد للمخاطرة (من الأسعار)", "Reward / risk (from the prices)")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>
