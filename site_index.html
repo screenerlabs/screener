@@ -4561,30 +4561,41 @@ const SIG_MEAN = {
 };
 const sigName = n => L(...(SIG_MEAN[n] || [n, n]));
 function daySignalLine(r) {
-  /* سطر واحد: قوة الشمعة، السيولة، RSI، وتحذير لو فيه إشارة عكس الاتجاه — قراءات، ومش بتغيّر أي قاعدة */
+  /* سطر واحد بأربع أجزاء: قوة الشمعة، السيولة، RSI على 15 دقيقة، وتحذير عكسي — قراءات فقط */
   const bars = Array.isArray(r && r.bars) ? r.bars : [];
-  if (bars.length < 6) return "";
-  let pats = [], rv = null;
-  try {
-    pats = BHDay.patternSignals(bars, { prevClose: r.prevClose }) || [];
-    const closes = bars.map(b => b[4]), rs = BHDay.rsi(closes, 14); rv = rs[rs.length - 1];
-  } catch (e) { return ""; }
-  const orB = bars.slice(0, 3);
-  const o = n(orB[0][1]), c = n(orB[orB.length - 1][4]), hi = Math.max(...orB.map(b => n(b[2]))), lo = Math.min(...orB.map(b => n(b[3])));
-  const vol = orB.reduce((a, b) => a + (n(b[5]) || 0), 0);
-  const avg5 = n(r.avgVol5m), mult = avg5 > 0 ? vol / (avg5 * orB.length) : null;
-  const bodyShare = hi > lo ? Math.abs(c - o) / (hi - lo) : null, bodyPct = o > 0 ? Math.abs(c - o) / o * 100 : null;
-  const up = c >= o;
-  const strength = L(`${up ? "قوة شرائية" : "قوة بيعية"}${bodyPct != null ? ` (جسم ${bodyPct.toFixed(2)}%)` : ""}${bodyShare != null ? (bodyShare >= 0.6 ? "، حسم" : bodyShare <= 0.25 ? "، تردد" : "") : ""}`,
-    `${up ? "buying strength" : "selling strength"}${bodyPct != null ? ` (body ${bodyPct.toFixed(2)}%)` : ""}${bodyShare != null ? (bodyShare >= 0.6 ? ", decisive" : bodyShare <= 0.25 ? ", indecisive" : "") : ""}`);
-  const liq = mult == null ? L("سيولة غير معروفة", "liquidity unknown")
+  if (bars.length < 9) return "";
+  let pats = [];
+  try { pats = BHDay.patternSignals(bars, { prevClose: r.prevClose }) || []; } catch (e) { return ""; }
+  /* شمعة الـ15 دقيقة اللي القرار عليها = أول 3 شموع 5 دقايق، وآخر شمعة 15 دقيقة مكتملة */
+  const agg = [];
+  for (let k = 0; k + 3 <= bars.length; k += 3) {
+    const g3 = bars.slice(k, k + 3);
+    agg.push({ t: g3[0][0], o: n(g3[0][1]), h: Math.max(...g3.map(b => n(b[2]))), l: Math.min(...g3.map(b => n(b[3]))), c: n(g3[2][4]), v: g3.reduce((a, b) => a + (n(b[5]) || 0), 0) });
+  }
+  if (!agg.length) return "";
+  const orB = agg[0], lastC = agg[agg.length - 1];
+  const avg5 = n(r.avgVol5m);
+  const mult = avg5 > 0 ? orB.v / (avg5 * 3) : null;               /* حجم شمعة الـ15 دقيقة ÷ 3 شموع 5 دقايق من المتوسط */
+  const bodyPct = orB.o > 0 ? Math.abs(orB.c - orB.o) / orB.o * 100 : null;
+  const bodyShare = orB.h > orB.l ? Math.abs(orB.c - orB.o) / (orB.h - orB.l) : null;
+  const up = orB.c >= orB.o;
+  const strength = bodyPct == null ? L("قوة غير محسوبة", "strength not computed")
+    : L(`${up ? "قوة شرائية" : "قوة بيعية"} (جسم ${bodyPct.toFixed(2)}%${bodyShare != null ? bodyShare >= 0.6 ? "، حسم" : bodyShare <= 0.25 ? "، تردد" : "" : ""})`,
+        `${up ? "buying strength" : "selling strength"} (body ${bodyPct.toFixed(2)}%${bodyShare != null ? bodyShare >= 0.6 ? ", decisive" : bodyShare <= 0.25 ? ", indecisive" : "" : ""})`);
+  const liq = mult == null ? L("سيولة غير معروفة (مفيش متوسط)", "liquidity unknown (no average)")
     : L(`سيولة ${mult >= 2 ? "ضخمة" : mult >= 1.2 ? "متوسطة" : "عادية"} (${mult.toFixed(1)}×)`, `${mult >= 2 ? "huge" : mult >= 1.2 ? "medium" : "normal"} liquidity (${mult.toFixed(1)}x)`);
-  const rsiTxt = rv == null ? L("RSI غير متاح", "RSI not available")
-    : L(`RSI(14) = ${rv.toFixed(0)} ${rv >= 70 ? "— تشبع شراء، الصعود ممكن يكون متأخر" : rv <= 30 ? "— تشبع بيع، ممكن يرتد" : "— في النص، مفيش تطرف"}`,
-      `RSI(14) = ${rv.toFixed(0)} ${rv >= 70 ? "— overbought, the move may be late" : rv <= 30 ? "— oversold, a bounce is possible" : "— mid-range, no extreme"}`);
-  const against = pats.filter(x => x.side === "bear");
-  const warn = against.length ? `<span class="chip bad">${L("تحذير: إشارة عكس الاتجاه — " + [...new Set(against.map(x => sigName(x.name)))].join(L("، ", ", ")), "warning: a signal against the trade — " + [...new Set(against.map(x => sigName(x.name)))].join(", "))}</span> ` : "";
-  return `<p class="small sigline">${warn}<b>${L("قراءة الشمعة", "Bar reading")}:</b> ${strength} · ${liq} · ${rsiTxt} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
+  let rv = null;
+  try { const rs = BHDay.rsi(agg.map(b => b.c), 14); rv = rs[rs.length - 1]; } catch (e) {}
+  const rsiTxt = rv == null ? L("RSI غير متاح (شموع 15 دقيقة قليلة)", "RSI not available (too few 15-minute bars)")
+    : L(`RSI(14) على 15 دقيقة = ${rv.toFixed(0)} ${rv >= 70 ? "— تشبع شراء، الصعود ممكن يكون متأخر" : rv <= 30 ? "— تشبع بيع، ممكن يرتد" : "— في النص، مفيش تطرف"}`,
+        `RSI(14) on 15-minute = ${rv.toFixed(0)} ${rv >= 70 ? "— overbought, the move may be late" : rv <= 30 ? "— oversold, a bounce is possible" : "— mid-range, no extreme"}`);
+  const bear = [...new Set(pats.filter(x => x.side === "bear").map(x => sigName(x.name)))];
+  const lastRed = lastC.c < lastC.o && (lastC.h > lastC.l ? Math.abs(lastC.c - lastC.o) / (lastC.h - lastC.l) >= 0.5 : false);
+  const warnBits = [];
+  if (bear.length) warnBits.push(bear.join(L("، ", ", ")));
+  if (lastRed) warnBits.push(L("آخر شمعة 15 دقيقة حمراء وحاسمة", "the last 15-minute bar is red and decisive"));
+  const warn = warnBits.length ? `<span class="chip bad">${L("تحذير عكسي: " + warnBits.join(L("، ", ", ")), "against the trade: " + warnBits.join(", "))}</span> ` : "";
+  return `<p class="small sigline">${warn}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
 }
 function dayLongCard(r, i) {
   const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, now = BHDay.plan({ side: "long", entry: r.price });
@@ -4592,7 +4603,7 @@ function dayLongCard(r, i) {
     : z.status === "stopTooWide" ? L(`فيه دعم مشترك ${f2(z.best.bot)}–${f2(z.best.top)}، بس الستوب تحته ${z.riskPct}% (أكتر من 5%). مش مناسب.`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)}, but the stop under it is ${z.riskPct}% (over 5%). Doesn't fit.`)
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
-    <p class="say">${L(`سيولة ${r.rvol != null ? r.rvol.toFixed(1) + "×" : "—"} متوسط شمعة الـ 5 دقايق · تحت أعلى سعر النهارده بـ ${r.fromHod != null ? Math.abs(r.fromHod).toFixed(1) : "—"}%`, `Volume ${r.rvol != null ? r.rvol.toFixed(1) + "x" : "—"} the usual 5-minute bar · ${r.fromHod != null ? Math.abs(r.fromHod).toFixed(1) : "—"}% under the high of day`)}${r.lastAt ? ` · ${L("آخر شمعة", "last bar")} ${nyTime(r.lastAt)} NY` : ""}</p>
+    <p class="say">${[r.rvol != null ? L(`سيولة ${r.rvol.toFixed(1)}× متوسط شمعة الـ5 دقايق`, `volume ${r.rvol.toFixed(1)}x the 5-minute average`) : "", r.fromHod != null ? L(`تحت أعلى سعر النهارده بـ ${Math.abs(r.fromHod).toFixed(1)}%`, `${Math.abs(r.fromHod).toFixed(1)}% below the day's high`) : ""].filter(Boolean).join(" · ") || L("مفيش قراءة سيولة متاحة", "no volume reading available")}</p>
     ${r.g ? newsHTML(r.g) + orbHTML(r.g) : ""}
     ${r.bars && r.bars.length >= 3 ? dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) }) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
