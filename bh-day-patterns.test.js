@@ -62,5 +62,10 @@ const pe = D.pendingEntry(strong, {});
 is(!!pe, "pending entry returned");
 if (pe) { is(pe.level < 11.55, "entry below the price"); is(["support", "vwap"].includes(pe.kind), "entry kind is support or vwap"); }
 
+// 9) أمر البيع المعلّق: مقاومة أو VWAP فوق السعر، الأقرب
+const ps = D.pendingShortEntry(strong, {});
+is(!!ps, "pending short entry returned");
+if (ps) { is(ps.level > 11.55, "short entry above the price"); is(["resistance", "vwap"].includes(ps.kind), "short entry kind is resistance or vwap"); }
+
 console.log(`${ok}/${ok + bad} pattern checks passed`);
 process.exit(bad ? 1 : 0);

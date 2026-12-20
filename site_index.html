@@ -4213,9 +4213,9 @@ function dayPreRow(s) {
 }
 function shortScanPrompt() {
   return `[BH:shortScan] Today is ${today()} (user is in Cairo). US stocks only (NYSE/NASDAQ common stocks). Use web search (finance.yahoo.com/gainers, stockanalysis.com/markets/premarket/gainers) to list stocks that OPENED today 10% or more above yesterday's close, with an opening price of $3 or more. Up to 12.
-For each: open, previous close, price now, the last 30 daily bars ["YYYY-MM-DD",o,h,l,c,v] ending yesterday, today's news headlines (title, time, url, tone), and SEC filings of the last 5 days (form, filed date, acceptance time, 8-K items) so an earnings release (8-K item 2.02) after yesterday's close shows.
+For each: open, previous close, price now, today's 5-minute bars [unix seconds, open, high, low, close, volume] (regular hours, oldest first; empty if not available), the last 30 daily bars ["YYYY-MM-DD",o,h,l,c,v] ending yesterday, today's news headlines (title, time, url, tone), and SEC filings of the last 5 days (form, filed date, acceptance time, 8-K items) so an earnings release (8-K item 2.02) after yesterday's close shows.
 Only real numbers and items from sources; never invent; null or [] when unknown.
-Return ONLY JSON: {"asOf":"","stocks":[{"ticker":"","name":"","price":null,"prevClose":null,"open":null,"daily":[["YYYY-MM-DD",0,0,0,0,0]],"news":[{"title":"","time":"","url":"","tone":"neutral"}],"filings":[{"form":"","filed":"YYYY-MM-DD","accepted":"","items":""}]}]}`;
+Return ONLY JSON: {"asOf":"","stocks":[{"ticker":"","name":"","price":null,"prevClose":null,"open":null,"bars5m":[[0,0,0,0,0,0]],"daily":[["YYYY-MM-DD",0,0,0,0,0]],"news":[{"title":"","time":"","url":"","tone":"neutral"}],"filings":[{"form":"","filed":"YYYY-MM-DD","accepted":"","items":""}]}]}`;
 }
 const dayTk = v => String(v || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
 function dayZonesNear(Z, price) {   // per timeframe: the nearest support rectangle under the price and the nearest resistance above it
@@ -4252,7 +4252,12 @@ const dayMainPlan = r => (r.main === "orb" ? r.orb.plan : r.main === "vwap" ? r.
 function dayShortRow(s) {
   const dly = Array.isArray(s.daily) ? s.daily : [], pd = dly.length ? dly[dly.length - 1][0] : null;
   const g = BHDay.gapShort({ prevClose: n(s.prevClose), open: n(s.open), atr14: BHDay.atr14(dly), dv20: BHDay.dv20(dly), earningsFresh: BHDay.earningsFresh(s.filings, pd), shortable: s.shortable === false ? false : null });
-  return { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.price), open: n(s.open), prevClose: n(s.prevClose), ok: !!g.ok, why: g.why || [], gap: g.gap, atr: g.atr, cat: BHDay.catalyst(s) };
+  const tb = BHDay.todayBars(s.bars5m), price = n(s.price) ?? (tb.length ? tb[tb.length - 1].c : null);
+  const z = BHDay.mtfZones({ bars5m: s.bars5m, daily: dly, price });
+  const ctxL = { prevClose: n(s.prevClose) };
+  return { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, open: n(s.open), prevClose: n(s.prevClose), ok: !!g.ok, why: g.why || [], gap: g.gap, atr: g.atr, cat: BHDay.catalyst(s),
+    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), zone: { near: dayZonesNear(z.zones, price) },
+    pendS: BHDay.pendingShortEntry(tb, ctxL), conf: BHDay.confirmUp(tb, BHDay.avgVol5m(s.bars5m)) };
 }
 /* ---------- المصري: Gainers وLosers من افتتاح الجلسة (بيانات TradingView، بتتأخر 15 دقيقة) ---------- */
 async function egOpenMoves(kind) {
@@ -4501,11 +4506,37 @@ function dayLongHTML() {
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش", "Checked, didn't match")}</small><em>${rest.length} ${L("سهم", "stocks")}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> <span class="num">$${f2(r.price)} ${pct2(r.chg)}</span>: ${r.why.map(dayWhy).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : "")
     + `<p class="small" style="margin-top:12px">${L("الاختبار (شموع 5 دقايق، أكتوبر–ديسمبر 2026، بعد العمولات): مطاردة كل سهم طاير خسرت 7.5$ في الصفقة. كسر قمة أول 5 دقايق مع اتجاه يومي صاعد كسب +4.7$ (42 صفقة بس). الرجوع للـ VWAP مع اتجاه صاعد في أول 90 دقيقة −0.4$ (85 صفقة). الاتنين مع بعض +0.5$ (109 صفقة). البيانات 60 يوم بس، فده لسه مش مثبت. جرّبه ورقي الأول وسجّل صفقاتك. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "Test (5-minute bars, Oct–Dec 2026, after commissions): chasing every flying stock lost $7.5 a trade. The first 5-minute high break with a daily uptrend made +$4.7 (only 42 trades). The VWAP pullback with an uptrend in the first 90 minutes was −$0.4 (85 trades). Both together +$0.5 (109 trades). Only 60 days of data, so this is not proven. Paper-trade it first and log your trades. A screening tool only, not a buy or sell recommendation.")}</p>`;
 }
+function daySupPick(r, entry) {
+  const near = (r && r.zone && r.zone.near) || [], e = n(entry);
+  if (!(e > 0)) return { sup: null, tf: null };
+  const pick = tf => {
+    const bots = near.filter(z => z.kind === "sup" && z.tf === tf && n(z.hi) < e * 0.999).map(z => n(z.hi));
+    return bots.length ? Math.max.apply(null, bots) : null;
+  };
+  for (const tf of ["5m", "30m", "1h", "D"]) { const v = pick(tf); if (v != null) return { sup: v, tf }; }
+  return { sup: null, tf: null };
+}
+function dayShortPlanParts(r) {
+  /* نفس تصميم الجاينرز بالمقلوب: أمر معلق عند المقاومة أو VWAP (الأقرب)، ستوب 25$ (5% من 500)،
+     والهدف أول دعم على 5 دقايق ثم نص ساعة ثم ساعة ثم يومي. مفيش دعم → مفيش خطة. */
+  const pend = r.pendS || null;
+  const entry = pend ? n(pend.level) : n(r.price);
+  if (!(entry > 0)) return { plan: null, src: "none" };
+  const stop = entry * (1 + 0.05);
+  const sp = daySupPick(r, entry);
+  if (sp.sup == null) return { plan: null, src: "nosup", entry };
+  const p = BHDay.plan({ side: "short", entry, stop, target: sp.sup, borrow: n(state.dayBorrow?.[r.t]) || 0 });
+  if (!p) return { plan: null, src: "none", entry };
+  return { plan: p, src: "sup", sup: sp.sup, tf: sp.tf, entry, pend };
+}
 function dayShortCard(r, i) {
-  const p = BHDay.plan({ side: "short", entry: r.open, atr: r.atr, borrow: n(state.dayBorrow?.[r.t]) || 0 });
+  const _sp = dayShortPlanParts(r);
+  const p = _sp.plan || BHDay.plan({ side: "short", entry: r.open, atr: r.atr, borrow: n(state.dayBorrow?.[r.t]) || 0 });
   return `<div class="pick" data-dayrow="${i}"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span> <span class="chip shside">${L("مكشوف", "Short")}</span></div><span class="num">${L("فتح", "Open")} $${f2(r.open)} <small class="up">+${f2(r.gap)}%</small></span></div>
     <p class="say">${L(`فتح طالع ${f2(r.gap)}% عن إقفال امبارح (${f2(r.prevClose)}). ATR(14) = ${f2(r.atr)}. السعر دلوقتي ${f2(r.price)}.`, `Opened ${f2(r.gap)}% above yesterday's close (${f2(r.prevClose)}). ATR(14) = ${f2(r.atr)}. Price now ${f2(r.price)}.`)}</p>
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
+    ${_sp.plan ? `<p class="small" style="margin:10px 0 0"><b>${L(`أمر بيع معلّق عند ${_sp.pend && _sp.pend.kind === "resistance" ? "المقاومة" : "VWAP"} $${f2(_sp.entry)} · الستوب 25$ فوقها (5%) · الهدف أول دعم (${_sp.tf === "D" ? "يومي" : _sp.tf === "1h" ? "ساعة" : _sp.tf === "30m" ? "نص ساعة" : "5 دقايق"}) $${f2(_sp.sup)}`, `Sell limit at ${_sp.pend && _sp.pend.kind === "resistance" ? "resistance" : "VWAP"} $${f2(_sp.entry)} · $25 stop above (5%) · target the first support (${_sp.tf === "D" ? "daily" : _sp.tf}) $${f2(_sp.sup)}`)}</b></p>` : `<p class="small" style="margin:10px 0 0"><b class="down">${_sp.src === "nosup" ? L("مفيش دعم تحت الدخول على أي فريم — مفيش هدف، فمفيش خطة.", "No support under the entry on any frame — no target, so no plan.") : L("مفيش أمر معلّق (مفيش مقاومة أو VWAP فوق السعر).", "No pending order (no resistance or VWAP above the price).")}</b></p>`}
+    ${r.conf ? `<p class="small">${L("تأكيدات: ", "Confirmations: ")}${r.conf.items.map(c => `<span class="chip ${c.ok ? "good" : ""}">${c.ok ? "✓" : "✗"} ${CONFL[c.k] || c.k}</span>`).join(" ")}</p>` : ""}
     ${dayKeys(p, "short")}
     <div class="dayform"><label>${L("سعر البيع", "Short price")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="short:${i}" value="${r.open ?? ""}"></label>
       <label>${L("تكلفة الشورت $", "Short cost $")} <input type="number" step="0.01" min="0" inputmode="decimal" data-dayborrow="${esc(r.t)}" value="${n(state.dayBorrow?.[r.t]) ?? ""}" placeholder="0"></label>
@@ -4552,14 +4583,14 @@ function dayMonthlyRes(daily, price) {
   } catch (err) { return null; }
 }
 function dayResPick(r, entry) {
-  /* الهدف في المضاربة اليومية: أقرب مقاومة على الفريمات القصيرة بس (5 دقايق، نص ساعة، ساعة). */
+  /* الهدف في المضاربة اليومية: أقرب مقاومة على 5 دقايق ثم نص ساعة ثم ساعة ثم يومي (كلامه 20 ديسمبر). */
   const near = (r && r.zone && r.zone.near) || [], e = n(entry);
   if (!(e > 0)) return { res: null, tf: null };
   const pick = tf => {
     const tops = near.filter(z => z.kind === "res" && z.tf === tf && n(z.lo) > e * 1.001).map(z => n(z.lo));
     return tops.length ? Math.min.apply(null, tops) : null;
   };
-  for (const tf of ["5m", "30m", "1h"]) { const v = pick(tf); if (v != null) return { res: v, tf }; }
+  for (const tf of ["5m", "30m", "1h", "D"]) { const v = pick(tf); if (v != null) return { res: v, tf }; }
   return { res: null, tf: null };
 }
 /* الفريمات الكبيرة للقراءة بس: أقرب مقاومة يومي/أسبوعي/شهري فوق الدخول، تتحط كتحذير مش كهدف */
@@ -4592,7 +4623,7 @@ function dayPlanTarget(r, entry, stop) {
 }
 function dayTargetLabel(t) {
   if (!t) return "";
-  if (t.src === "res") { const tf = t.tf === "5m" ? L("5 دقايق", "5m") : t.tf === "30m" ? L("نص ساعة", "30m") : t.tf === "1h" ? L("ساعة", "1h") : L("5 دقايق", "5m"); return L(`الهدف: أول مقاومة (${tf}) $${f2(t.res)}`, `Target: first resistance (${tf}) $${f2(t.res)}`); }
+  if (t.src === "res") { const tf = t.tf === "5m" ? L("5 دقايق", "5m") : t.tf === "30m" ? L("نص ساعة", "30m") : t.tf === "1h" ? L("ساعة", "1h") : t.tf === "D" ? L("يومي", "daily") : L("5 دقايق", "5m"); return L(`الهدف: أول مقاومة (${tf}) $${f2(t.res)}`, `Target: first resistance (${tf}) $${f2(t.res)}`); }
   if (t.src === "nores") return L("مفيش مقاومة فوق — مفيش هدف محدد", "No resistance above — no target set");
   return "";
 }

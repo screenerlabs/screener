@@ -588,6 +588,21 @@
     return { ok: items.every(i => i.ok), items, passed: items.filter(i => i.ok).length };
   }
 
+  /* ---------- أمر البيع المعلّق: المقاومة أو VWAP، الأقرب للسعر ---------- */
+  function pendingShortEntry(rawBars, ctx) {
+    const b = parseBars(rawBars);
+    if (!b.length) return null;
+    const price = b[b.length - 1].c, L = levels(b, ctx || {}), vw = vwap(b)[b.length - 1];
+    const cands = [];
+    const r0 = (L.res || [])[0];
+    if (r0 && r0.p > price) cands.push({ kind: "resistance", level: r0.p });
+    if (vw > price) cands.push({ kind: "vwap", level: r2(vw) });
+    if (!cands.length) return null;
+    cands.sort((a, c) => (a.level - price) - (c.level - price));
+    const best = cands[0];
+    return { kind: best.kind, level: r2(best.level), distPct: r2((best.level / price - 1) * 100), options: cands.map(c => ({ kind: c.kind, level: r2(c.level) })) };
+  }
+
   /* ---------- الدخول المعلّق: الدعم أو VWAP، الأقرب للسعر ---------- */
   function pendingEntry(rawBars, ctx) {
     const b = parseBars(rawBars);
@@ -607,5 +622,5 @@
   const BASELINE = { longAuto: -6.0, random: -6.2, longZone: -0.3, shortRule2326: 0.4, shortRule1922: 2.9,
     chase: -7.5, orbUp: 4.7, orbUpN: 42, vwapUp90: -0.4, vwapUp90N: 85, bothUp: 0.5, bothUpN: 109, orbAll: -7.5, vwapAll: -4.0, partial: -8.3 };
 
-  return { RULES, BASELINE, TF_ORDER, rsi, patternSignals, confirmUp, pendingEntry, preCheck, preRank, trendUp, flagBar, orbSetup, vwapSetup, mainSetup, setupRank, slotOf, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
+  return { RULES, BASELINE, TF_ORDER, rsi, patternSignals, confirmUp, pendingEntry, pendingShortEntry, preCheck, preRank, trendUp, flagBar, orbSetup, vwapSetup, mainSetup, setupRank, slotOf, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
 });
