@@ -3260,6 +3260,16 @@ async function importData(txt) {
   setStatus(L(`تم استرجاع ${k2} سجل ✓`, `Restored ${k2} records ✓`)); render();
 }
 
+/* ---------- جلسة البورصة المصرية: 10:00-14:30 القاهرة، الأحد-الخميس ---------- */
+function egxSession() {
+  try {
+    const p = new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", hour: "numeric", minute: "numeric", hour12: false, weekday: "short" }).formatToParts(new Date());
+    const g = t => p.find(x => x.type === t)?.value, wd = g("weekday"), mins = (+g("hour") % 24) * 60 + +g("minute");
+    if (wd === "Fri" || wd === "Sat") return "closed";
+    return mins >= 600 && mins < 870 ? "regular" : "closed";
+  } catch (e) { return "closed"; }
+}
+
 /* ---------- قبل الافتتاح وبعد الإغلاق (السوق الأمريكي) ---------- */
 function nySession() {
   const cd = usDay();
@@ -4107,17 +4117,21 @@ const autoHHMM = ms => ms ? new Date(ms).toLocaleTimeString("en-GB", { timeZone:
 function autoRender() {
   const el = $("autoLine"); if (!el) return;
   el.innerHTML = !autoOn() ? L("الفحص التلقائي: مقفول من الإعداد تحت.", "Auto-check: switched off in the setting below.")
+    : isEG() ? (egxSession() !== "regular" ? L("الفحص التلقائي: واقف — البورصة المصرية مقفولة (بيشتغل 10:00–2:30 بتوقيت القاهرة، الأحد–الخميس).", "Auto-check: paused — the Egyptian market is closed (runs 10:00–14:30 Cairo, Sunday–Thursday).")
+      : L(`الفحص التلقائي كل 5 دقايق: آخر فحص ${autoHHMM(autoLast)} · الجاي ${autoHHMM(autoNext)}.`, `Auto-check every 5 minutes: last ${autoHHMM(autoLast)} · next ${autoHHMM(autoNext)}.`))
     : nySession() !== "regular" ? L("الفحص التلقائي: واقف — السوق مقفول (بيشتغل 9:30–4:00 بتوقيت نيويورك).", "Auto-check: paused — market closed (runs 09:30–16:00 New York).")
     : autoErr ? L(`<b class="down">الفحص التلقائي: محاولة ${autoHHMM(autoLast)} فشلت (${esc(autoErr)}) — الجاي ${autoHHMM(autoNext)}.</b>`, `<b class="down">Auto-check: the try at ${autoHHMM(autoLast)} failed (${esc(autoErr)}) — next ${autoHHMM(autoNext)}.</b>`)
     : L(`الفحص التلقائي كل 5 دقايق: آخر فحص ${autoHHMM(autoLast)} · الجاي ${autoHHMM(autoNext)}.`, `Auto-check every 5 minutes: last ${autoHHMM(autoLast)} · next ${autoHHMM(autoNext)}.`);
 }
 /* Long: نفس اللوحة المنشورة، بنحدّث الأسعار وسطر آخر فحص من غير ما نمسح أي حاجة */
 async function autoBoard() {
-  const r = await fetch("data/api/scan.json?v=" + Date.now());
+  const eg = isEG();
+  const r = await fetch((eg ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Date.now());
   if (!r.ok) throw new Error("scan.json " + r.status);
   const j = await r.json();
   const map = new Map((j.stocks || []).map(x => [String(x.ticker || "").toUpperCase(), x]));
   for (const st of state.stocks) {
+    if (mOf(st) !== (eg ? "EGX" : "US")) continue;
     const x = map.get(st.t); if (!x) continue;
     if (n(x.price) != null) st.price = n(x.price);
     if (n(x.changePct) != null) st.chg = n(x.changePct);
@@ -4129,10 +4143,16 @@ async function autoBoard() {
 }
 async function autoStep() {
   autoNext = Date.now() + AUTO_MS;
-  if (!autoOn() || nySession() !== "regular" || busy || document.visibilityState !== "visible") { autoRender(); return; }
+  const open = isEG() ? egxSession() === "regular" : nySession() === "regular";
+  if (!autoOn() || !open || busy || document.visibilityState !== "visible") { autoRender(); return; }
   autoLast = Date.now(); autoErr = "";
   try {
-    if (STRAT === "fade") await fadeCheck({ quiet: true });
+    if (isEG()) {
+      /* المصري: Long بيقرا اللوحة المصرية؛ Gainers أمريكي بالكامل وLosers محتاج مصدر خمس دقايق مصري */
+      if (STRAT === "simple") await autoBoard();
+      else { autoErr = STRAT === "advanced" ? L("Gainers أمريكي بس", "Gainers is US-only") : L("Losers مستني مصدر مصري", "Losers has no EG source yet"); }
+    }
+    else if (STRAT === "fade") await fadeCheck({ quiet: true });
     else if (STRAT === "advanced") { if (sample) await dayScan("long"); else throw new Error("no model link"); }
     else await autoBoard();
   } catch (e) { autoErr = String((e && e.message) || e).slice(0, 60); }
