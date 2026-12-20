@@ -2491,7 +2491,7 @@ async function analyzeOne() {
 function lock() {
   const off = busy;
   $("scan").disabled = off; $("oneBtn").disabled = off;
-  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "fade" ? (isEG() ? L("افحص النازلة من الافتتاح", "Scan the losers from the open") : L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")) : STRAT === "advanced" ? (state.tab === "dshort" ? L("افحص اللوزرز", "Scan the losers") : dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الأسهم الطايرة", "Scan flying stocks")) : L("ابدأ الفحص", "Start scan");
+  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "fade" ? (isEG() ? L("افحص النازلة من الافتتاح", "Scan the losers from the open") : L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")) : STRAT === "advanced" ? (dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الجاينرز", "Scan the gainers")) : L("ابدأ الفحص", "Start scan");
   document.querySelectorAll("[data-accbtn]").forEach(b => b.disabled = busy || !sample || !db);
   document.querySelectorAll("[data-ext]").forEach(b => { b.disabled = busy || !sample; b.textContent = busy ? L("جاري الفحص…", "Scanning…") : extBtnLabel(); });
 }
@@ -2629,20 +2629,19 @@ const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "wl" ? isW(s) : !in
 const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + (s.score ?? 0) / 100, rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9 };
 
 function renderTabs() {
-  if (STRAT === "advanced") { $("tabs").innerHTML = [["dlong", L("لونج", "Long")], ["dshort", L("لوزرز", "Losers")], ["trades", L("صفقاتي", "My trades")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok).length : k === "dshort" ? Math.min(2, (state.dayshort?.rows || []).filter(r => r.ok).length) : TR.filter(z => z.status === "open" && z.m === "US" && inStrat(z)).length}</span></button>`).join(""); return; }
+  if (STRAT === "advanced") { $("tabs").innerHTML = [["dlong", L("لونج", "Long")], ["trades", L("صفقاتي", "My trades")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok).length : TR.filter(z => z.status === "open" && z.m === "US" && inStrat(z)).length}</span></button>`).join(""); return; }
   $("tabs").innerHTML = ((STRAT === "fade" ? [["dfade", L("الخاسرين", "Losers")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt && inStrat(z)).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join("");
 }
 
 function render() {
   applyStrat();
   try { bandDefault(); } catch (e) {}
-  if (STRAT === "advanced" && !["dlong", "dshort", "trades"].includes(state.tab)) state.tab = "dlong";
-  if (STRAT !== "advanced" && ["adv", "dlong", "dshort"].includes(state.tab)) state.tab = "hawk";
+  if (STRAT === "advanced" && !["dlong", "trades"].includes(state.tab)) state.tab = "dlong";
+  if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = dayLongHTML(); lock(); return; }
   if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = fadeHTML(); lock(); return; }
-  if (STRAT === "advanced" && state.tab === "dshort") { $("meta").textContent = ""; $("list").innerHTML = dayShortHTML(); lock(); return; }
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
@@ -4112,7 +4111,7 @@ function syncStratSel() {
   /* المود في الأعلى يمشي مع التاب: Gainers = تاب لونج، Losers = تاب لوزرز */
   const st = $("stratSel"); if (!st) return;
   st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Losers";
-  st.value = STRAT === "advanced" ? (state.tab === "dshort" ? "fade" : "advanced") : STRAT;
+  st.value = STRAT;
 }
 function applyStrat() {
   document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
@@ -4254,53 +4253,6 @@ function dayPreRow(s) {
   return Object.assign({ t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), prevClose: n(s.prevClose), session: s.session === "post" ? "post" : "pre", preTime: s.preTime || null,
     trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) }, resM: dayMonthlyRes(dly, px) }, c);
 }
-function shortScanPrompt() {
-  return `[BH:loserScan] Today is ${today()} (user is in Cairo). US stocks only (NYSE/NASDAQ common stocks). Use web search (finance.yahoo.com/losers, stockanalysis.com/markets/gainers?filter=losers, finance.yahoo.com/markets/stocks/losers) to list stocks that are DOWN 10% or more TODAY versus yesterday's close, priced $1 to $20. Up to 12.
-For each: open, previous close, price now, today's 5-minute bars [unix seconds, open, high, low, close, volume] (regular hours, oldest first; empty if not available), the last 30 daily bars ["YYYY-MM-DD",o,h,l,c,v] ending yesterday, today's news headlines (title, time, url, tone), and SEC filings of the last 5 days (form, filed date, acceptance time, 8-K items) so an earnings release (8-K item 2.02) after yesterday's close shows.
-Only real numbers and items from sources; never invent; null or [] when unknown.
-Return ONLY JSON: {"asOf":"","stocks":[{"ticker":"","name":"","price":null,"prevClose":null,"open":null,"bars5m":[[0,0,0,0,0,0]],"daily":[["YYYY-MM-DD",0,0,0,0,0]],"news":[{"title":"","time":"","url":"","tone":"neutral"}],"filings":[{"form":"","filed":"YYYY-MM-DD","accepted":"","items":""}]}]}`;
-}
-const dayTk = v => String(v || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
-function dayZonesNear(Z, price) {   // per timeframe: the nearest support rectangle under the price and the nearest resistance above it
-  const out = [];
-  for (const tf of BHDay.TF_ORDER) {
-    const z = Z[tf]; if (!z || !(price > 0)) continue;
-    const s = z.sup.filter(x => x.hi < price && x.lo > price * 0.85).sort((a, b) => b.hi - a.hi)[0];
-    const r = z.res.filter(x => x.lo > price && x.hi < price * 1.2).sort((a, b) => a.lo - b.lo)[0];
-    if (s) out.push({ tf, kind: "sup", lo: +s.lo.toFixed(4), hi: +s.hi.toFixed(4) });
-    if (r) out.push({ tf, kind: "res", lo: +r.lo.toFixed(4), hi: +r.hi.toFixed(4) });
-  }
-  return out;
-}
-function dayLongRow(s) {
-  const tb = BHDay.todayBars(s.bars5m), dly = Array.isArray(s.daily) ? s.daily : [];
-  const m = BHDay.momCheck({ prevClose: n(s.prevClose), bars: tb, avgVol5m: BHDay.avgVol5m(s.bars5m), dv20: BHDay.dv20(dly) });
-  const price = m.price ?? n(s.price);
-  const z = BHDay.mtfZones({ bars5m: s.bars5m, daily: dly, price });
-  const pd = dly.length ? dly[dly.length - 1] : null;
-  const lv = BHDay.levels(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null });
-  const avg = BHDay.avgVol5m(s.bars5m), flagAt = BHDay.flagBar({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg });
-  const orb = BHDay.orbSetup({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg }), vw = BHDay.vwapSetup({ bars: tb, flagAt }), trend = BHDay.trendUp(dly);
-  const gp = BHPlay.gainers({ prevClose: n(s.prevClose), prePrice: n(s.prePrice) ?? price, preHigh: n(s.preHigh), daily: dly, news: s.news, filings: s.filings, bars5m: s.bars5m, session: "open" });
-  const row = { g: gp, t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
-    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, pats: BHDay.patterns(tb),
-    pats2: BHDay.patternSignals(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
-    conf: BHDay.confirmUp(tb, avg),
-    pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
-    zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, resM: dayMonthlyRes(dly, price),
-    cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
-  row.main = BHDay.mainSetup(row);
-  return row;
-}
-const dayMainPlan = r => (r.main === "orb" ? r.orb.plan : r.main === "vwap" ? r.vw.plan : null);
-function dayShortRow(s) {
-  /* اللوزرز = ارتداد لونج (مش شورت): قواعد bh-playbook.js زي ما هي */
-  const dly = Array.isArray(s.daily) ? s.daily : [];
-  const tb = BHDay.todayBars(s.bars5m), last = tb.length ? tb[tb.length - 1].c : null;
-  const pl = BHPlay.losers({ prevClose: n(s.prevClose), price: n(s.price) ?? last, dv20: BHDay.dv20(dly), bars5m: s.bars5m, daily: dly, news: s.news, filings: s.filings });
-  return Object.assign(pl, { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), dropPct: pl.chg, price: pl.price ?? last, prevClose: n(s.prevClose),
-    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), cat: BHDay.catalyst(s) });
-}
 /* ---------- المصري: Gainers وLosers من افتتاح الجلسة (بيانات TradingView، بتتأخر 15 دقيقة) ---------- */
 async function egOpenMoves(kind) {
   const box = $("list");
@@ -4334,17 +4286,41 @@ function openMoveCard(r) {
       <div><small>${L("حجم نسبي", "Rel. volume")}</small><span class="num">${r.rel != null ? f2(r.rel) + "×" : "—"}</span></div>
     </div></article>`;
 }
+/* ---------- الجاينرز: صفقة ورقية تلقائية على الكسر، وإقفال على الستوب/الهدف/إقفال اليوم ---------- */
+async function gainersPaper(rows) {
+  if (!db || !Array.isArray(rows) || !rows.length) return;
+  const day = today(), afterClose = nySession() === "closed" || nySession() === "post";
+  for (const z of TR.slice()) {
+    if (z.status !== "open" || z.type !== "paper" || z.reason !== "dayOrb15") continue;
+    const r = rows.find(x => x.t === z.t); if (!r) continue;
+    const px = n(r.price); if (!(px > 0)) continue;
+    let out = null;
+    if (z.stop && px <= z.stop) out = { exit: z.stop, closeWhy: "stop" };
+    else if (z.target && px >= z.target) out = { exit: z.target, closeWhy: "target" };
+    else if (afterClose && z.opened === day) out = { exit: px, closeWhy: "close" };
+    if (out) await trSave(Object.assign({}, z, { status: "closed", closed: day, last: px, lastAt: Date.now() }, out));
+  }
+  for (const r of rows) {
+    const g = r.g; if (!g || g.status !== "triggered" || !g.plan || !g.trigger) continue;
+    if (TR.some(z => z.t === r.t && z.opened === day && z.reason === "dayOrb15")) continue;
+    const p = g.plan;
+    const z = { id: "d_" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100), type: "paper", strat: "advanced", kind: "day", side: "long",
+      t: r.t, m: "US", name: r.name || "", opened: day, entry: p.entry, shares: p.shares, stop: p.stop, target: p.target, borrow: 0,
+      planLoss: p.loss, planProfit: p.profit, reason: "dayOrb15", status: "open", last: g.trigger.price, lastAt: Date.now(), note: "opening-range break at the 15-minute high" };
+    await trSave(z);
+  }
+}
 async function dayScan(kind) {
   if (isEG()) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); await egOpenMoves(kind === "fade" ? "fade" : "gainers"); return; }
   if (busy) { setStatus("<b>" + L("فيه فحص شغال دلوقتي. استنى لحد ما يخلص.", "A scan is already running. Wait for it to finish.") + "</b>"); return; }
   if (!sample) { setStatus("<b>" + L("مصدر البيانات مش جاهز.", "The data source isn't ready.") + "</b>"); return; }
   busy = true; stopAll = false; lock();
-  setStatus('<span class="spin"></span> ' + (kind === "pre" ? L("بجهّز قايمة ما قبل الفتح: الأسهم 1–20$ اللي طالعة 10% أو أكتر قبل الفتح، والأخبار والطروحات والاتجاه اليومي…", "Preparing the pre-market watchlist: $1–20 stocks up 10%+ before the open, with news, offerings and the daily trend…") : kind === "short" ? L("بدوّر على الأسهم النازلة 10% أو أكتر النهارده، والدعم والارتداد…", "Looking for stocks down 10%+ today, with support and the bounce…") : L("بدوّر على الأسهم الطايرة (1–20$، طالعة أو فاتحة 10%+ بسيولة مفاجئة)، وبشوف الاتجاه اليومي وكسر أول 5 دقايق والـ VWAP…", "Looking for flying stocks ($1–20, up or opened 10%+ on a volume burst), checking the daily trend, the first 5-minute high and VWAP…")), .2);
+  setStatus('<span class="spin"></span> ' + (kind === "pre" ? L("بجهّز قايمة ما قبل الفتح: الأسهم 1–20$ اللي طالعة 10% أو أكتر قبل الفتح، والأخبار والطروحات والاتجاه اليومي…", "Preparing the pre-market watchlist: $1–20 stocks up 10%+ before the open, with news, offerings and the daily trend…") : L("بدوّر على الأسهم الطايرة (1–20$، طالعة أو فاتحة 10%+ بسيولة مفاجئة)، وبشوف الاتجاه اليومي وكسر أول 5 دقايق والـ VWAP…", "Looking for flying stocks ($1–20, up or opened 10%+ on a volume burst), checking the daily trend, the first 5-minute high and VWAP…")), .2);
   try {
-    const r = await ask(kind === "pre" ? preScanPrompt() : kind === "short" ? shortScanPrompt() : momScanPrompt());
+    const r = await ask(kind === "pre" ? preScanPrompt() : momScanPrompt());
     const list = (Array.isArray(r?.stocks) ? r.stocks : []).filter(s => dayTk(s.ticker));
     DAYRAW[kind] = list;
-    const rows = list.map(s => { try { return kind === "pre" ? dayPreRow(s) : kind === "short" ? dayShortRow(s) : dayLongRow(s); } catch (e) { return null; } }).filter(Boolean);
+    const rows = list.map(s => { try { return kind === "pre" ? dayPreRow(s) : dayLongRow(s); } catch (e) { return null; } }).filter(Boolean);
     const _scanInfo = { scanned: list.length, universe: (r && r.universe != null) ? r.universe : null };
     if (kind === "pre") {
       const ranked = BHDay.preRank(rows);
@@ -4354,10 +4330,11 @@ async function dayScan(kind) {
       setStatus(dayStatusLine("pre"));
       return;
     }
-    const ranked = kind === "short" ? rows.filter(x => x.ok).sort((a, b) => b.gap - a.gap).concat(rows.filter(x => !x.ok)) : BHDay.setupRank(rows);
+    const ranked = BHDay.setupRank(rows);
     state["day" + kind] = { at: Date.now(), date: today(), asOf: r?.asOf || "", rows: ranked,
       scanned: _scanInfo.scanned, universe: _scanInfo.universe };
-    state.tab = kind === "short" ? "dshort" : "dlong"; save(); render();
+    if (kind === "long") { try { await gainersPaper(ranked); } catch (e) {} }
+    state.tab = "dlong"; save(); render();
     setStatus(dayStatusLine(kind));
   } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
   finally { busy = false; lock(); }
@@ -4455,6 +4432,19 @@ function daySetupHTML(r) {
 }
 const CONFL = { aboveVwap: L("فوق VWAP", "above VWAP"), brokeHigh: L("كسر أعلى سعر الجلسة", "broke the session high"), rsiUp: L("RSI(5د) فوق 50 وصاعد", "5-min RSI above 50 and rising"), greenVol: L("شمعة خضراء بحجم أعلى من المتوسط", "green bar on above-average volume") };
 const P2L = { hammer: L("هامر", "hammer"), bullEngulfing: L("ابتلاع صاعد", "bullish engulfing"), morningStar: L("نجمة الصباح", "morning star"), dojiAtSupport: L("دوجي عند دعم", "doji at support"), doubleBottom: L("قاع مزدوج", "double bottom"), invHeadShoulders: L("رأس وكتفين مقلوب", "inverse head and shoulders"), cupHandle: L("كأس ويد", "cup and handle") };
+/* ---------- كارت الجاينرز: الخبر، نطاق أول 15 دقيقة، والحالة (bh-playbook.js) ---------- */
+const NEWS_IMPACT_AR = { high: ["تأثير عالي", "high impact"], medium: ["تأثير متوسط", "medium impact"], low: ["تأثير ضعيف", "low impact"], none: ["مفيش تأثير", "no impact"] };
+const newsHTML = g => {
+  const nw = g && g.news, m = nw && nw.main;
+  if (!m) return `<p class="small"><b>${L("الخبر", "News")}</b> — ${L("مفيش خبر منشور (مفيش صفقة من غير خبر)", "no published headline (no trade without one)")}</p>`;
+  return `<p class="small"><b>${L("الخبر", "News")}</b> <span class="chip">${esc(L(BHPlay.NEWS_AR[m.type] || m.type, m.type))}</span> <span class="chip ${m.impact === "high" ? "good" : ""}">${L(...(NEWS_IMPACT_AR[nw.impact] || [nw.impact, nw.impact]))}</span> ${esc(String(m.title || "").slice(0, 150))}${m.publisher ? ` <small>· ${esc(m.publisher)}</small>` : ""}</p>`;
+};
+const orbHTML = g => {
+  const st = g.status, tr = g.trigger, p = g.plan;
+  const rng = g.orHigh != null ? `<p class="small"><b>${L("أول 15 دقيقة", "First 15 minutes")}</b> ${L("أعلى", "high")} $${f2(g.orHigh)} · ${L("أقل", "low")} $${f2(g.orLow)}${p ? ` · ${L("الهدف + 2× المخاطرة", "target + 2x risk")}` : ""}</p>` : "";
+  const status = `<p class="small"><b>${L("الحالة", "Status")}</b> ${esc(L(BHPlay.WHY_AR[st] || st || "—", st || "—"))}${tr ? ` · ${L("اتكسر عند", "broke at")} $${f2(tr.price)}` : ""}</p>`;
+  return rng + status;
+};
 function dayLongCard(r, i) {
   const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, now = BHDay.plan({ side: "long", entry: r.price });
   const zoneTxt = z.status === "ok" ? L(`الدعم المشترك ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.map(tfName).join(" + ")}) · تحت السعر بـ ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}%`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.join(" + ")}) · ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}% below the price`)
@@ -4462,7 +4452,7 @@ function dayLongCard(r, i) {
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
   return `<div class="pick" data-dayrow="${i}"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
     <p class="say">${L(`سيولة ${r.rvol != null ? r.rvol.toFixed(1) + "×" : "—"} متوسط شمعة الـ 5 دقايق · تحت أعلى سعر النهارده بـ ${r.fromHod != null ? Math.abs(r.fromHod).toFixed(1) : "—"}%`, `Volume ${r.rvol != null ? r.rvol.toFixed(1) + "x" : "—"} the usual 5-minute bar · ${r.fromHod != null ? Math.abs(r.fromHod).toFixed(1) : "—"}% under the high of day`)}${r.lastAt ? ` · ${L("آخر شمعة", "last bar")} ${nyTime(r.lastAt)} NY` : ""}</p>
-    ${r.g ? newsHTML(r.g) + supHTML(r.g) + playStatus(r.g) : ""}
+    ${r.g ? newsHTML(r.g) + orbHTML(r.g) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     ${daySetupHTML(r)}
     ${dayChartHTML(r)}
@@ -4561,34 +4551,6 @@ function daySupPick(r, entry) {
   return { sup: null, tf: null };
 }
 
-function dayShortCard(r, i) {
-  const p = r.plan, bc = r.bounce || {};
-  return `<div class="pick" data-dayrow="${i}"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span> <span class="chip">${L("ارتداد لونج", "Bounce long")}</span></div><span class="num">$${f2(r.price)} <small class="down">${f2(r.chg)}%</small></span></div>
-    <p class="say">${L(`نازل ${f2(Math.abs(r.chg))}% عن إقفال امبارح (${f2(r.prevClose)}). الشراء من فوق الدعم بعد تأكيد الارتداد — مفيش بيع على المكشوف.`, `Down ${f2(Math.abs(r.chg))}% from yesterday's close (${f2(r.prevClose)}). Buying above support once the bounce is confirmed — no short selling.`)}</p>
-    ${newsHTML(r)}${supHTML(r)}
-    <p class="small"><b>${L("الارتداد", "Bounce")}</b> ${bc.ok ? `<span class="chip good">${L("مؤكد", "confirmed")}</span> ${L("لمس الدعم في آخر 3 شموع وشمعة رجعت فوقه.", "Touched the level in the last 3 bars and a bar closed back above it.")}` : `<span class="chip">${L("لسه مش مؤكد", "not confirmed yet")}</span> ${L("مفيش صفقة غير لما يرتد فوق الدعم.", "No trade until it bounces back above the level.")}`}</p>
-    ${playStatus(r)}
-    ${p ? dayKeys(p, "long") + `<p class="small">${L("الهدف على فريم", "Target on the")} ${tfName(p.frame)} ${L("(مخاطرة : عائد على السعر 1 : " + (p.rrPrice || "—") + ")", "(price risk : reward 1 : " + (p.rrPrice || "—") + ")")}</p>` : `<p class="small"><b class="down">${L("مفيش خطة: ", "No plan: ")}${(r.why || []).map(w => L(P.WHY_AR[String(w).split(":")[0]] || w, String(w).split(":")[0])).join(L("، ", ", ")) || L("—", "—")}</b></p>`}
-    ${p ? `<div class="dayform"><label>${L("سعر الشراء", "Buy price")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="short:${i}" value="${p.entry}"></label>
-      <span class="small" data-dayout="short:${i}"></span>
-      <button type="button" data-daylog="short:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="short:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
-      <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div>` : ""}</div>`;
-}
-function dayShortHTML() {
-  const a = state.dayshort;
-  const head = `<section class="advbox"><h2>${L("لوزرز: ارتداد لونج", "Losers: bounce long")}<small>${L("شراء الارتداد بعد نزول 10%+ في نفس اليوم", "Buy the bounce after a 10%+ drop the same day")}</small></h2>
-    <ul class="rules small">
-      <li>${L(`السهم نازل ${Math.round(-BHPlay.RULES.losers.maxChg * 100)}% أو أكتر النهارده، وسعره ${BHPlay.RULES.losers.minPrice}$–${BHPlay.RULES.losers.maxPrice}$، وتداوله ${BHPlay.RULES.losers.minDollarVol / 1e6} مليون$+ في اليوم (متوسط 20 يوم).`, `The stock is down ${Math.round(-BHPlay.RULES.losers.maxChg * 100)}%+ today, $${BHPlay.RULES.losers.minPrice}–$${BHPlay.RULES.losers.maxPrice}, $${BHPlay.RULES.losers.minDollarVol / 1e6}M+ traded a day (20-day average).`)}</li>
-      <li>${L("مفيش خبر بيضرب السهم (طرح أسهم، إفلاس، تخفيض توقعات) — دي مش بترتد.", "No news that kills it (offering, bankruptcy, guidance cut) — those don't bounce.")}</li>
-      <li>${L("الشرط: دعم مؤكد (نوعين إثبات على الأقل: محور أو VWAP أو متوسط) + شمعة ارتداد فوقه بحجم. الدخول من فوق الدعم، الستوب تحته، والهدف أول مقاومة بتحقق 1:2 على الأقل. مفيش دعم أو مفيش هدف 1:2 = مفيش خطة.", "The rule: confirmed support (at least two kinds of evidence: pivot, VWAP or a moving average) plus a bounce bar back above it on volume. Buy above the level, stop below it, target the first resistance that reaches at least 1:2. No support or no 1:2 target means no plan.")}</li>
-      <li>${L("ده شراء (لونج) — مفيش بيع على المكشوف ومفيش اقتراض أسهم، فيشتغل على حساب كاش عادي.", "This is a long buy — no short selling and no share borrowing, so a plain cash account works.")}</li></ul>
-    ${dayBarHTML()}</section>`;
-  if (!a) return head + `<div class="empty"><b>${L("دوس «افحص اللوزرز»", "Tap “Scan the losers”")}</b>${L("أحسن وقت بعد الافتتاح بدقايق (4:30 العصر بتوقيت القاهرة).", "Best a few minutes after the open.")}</div>`;
-  const ok = a.rows.filter(r => r.ok).slice(0, 2), rest = a.rows.filter(r => !ok.includes(r));
-  return head + (ok.length ? ok.map(r => dayShortCard(r, a.rows.indexOf(r))).join("") : `<div class="empty"><b>${L("مفيش لوزر مطابق النهارده", "No matching loser today")}</b></div>`)
-    + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش (أو بعد أول اتنين)", "Checked, no match (or after the first two)")}</small><em>${rest.length} ${L("سهم", "stocks")}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> <span class="num">${f2(r.dropPct)}%</span>: ${r.ok ? L("مطابق بس بعد أول اتنين", "Matches, after the first two") : (r.why || []).map(w => L(P.WHY_AR[String(w).split(":")[0]] || w, String(w).split(":")[0])).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : "")
-    + `<p class="small" style="margin-top:12px"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("تأثير الخبر تقدير ثابت حسب نوعه، مش مقاس على السهم ده. والقاعدة دي لسه من غير باك تست — جرّبها على الورق الأول.", "The news impact is a fixed estimate by type, not measured on this stock. And this rule has no backtest yet — paper-trade it first.")} ${L("أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "A screening tool only, not a buy or sell recommendation.")}</p>`;
-}
 /* أقرب مقاومة على الشهري: بنجمّع اليومي لشهور ونستخدم نفس محرك المستطيلات */
 function dayMonthlyRes(daily, price) {
   const b = Array.isArray(daily) ? daily.filter(x => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(String(x[0]))) : [];
@@ -4666,11 +4628,7 @@ function dayLongPlanParts(r, entryOverride) {
 }
 function dayPlanFor(kind, i, entryOverride) {
   const r = state["day" + kind]?.rows?.[i]; if (!r) return null;
-  if (kind === "short") {   /* اللوزرز بقى ارتداد لونج: الخطة من bh-playbook.js */
-    const pl = r.plan; if (!pl) return null;
-    const entry = entryOverride != null && entryOverride > 0 ? entryOverride : pl.entry;
-    return BHPlay.makePlan(entry, entry * (1 - pl.stopPct / 100), entry * (1 + pl.targetPct / 100));
-  }
+
   const t = dayLongPlanParts(r, entryOverride);
   if (t.plan) return t.plan;
   /* مقاومة قريبة أوي: بنسيب الخطة فاضية والكارت بيشرح ليه */
@@ -4687,8 +4645,8 @@ async function dayClick(e) {
   const inp = document.querySelector(`[data-dayentry="${kind}:${i}"]`), ent = n(inp?.value);
   const p = dayPlanFor(kind, +i, ent); if (!p) { setStatus("<b>" + L("سعر الدخول مش مظبوط.", "The entry price isn't valid.") + "</b>"); return true; }
   const z = { id: "d_" + Date.now().toString(36), type, strat: kind === "fade" ? "fade" : "advanced", kind: kind === "fade" ? "fade" : "day", side: "long", t: r.t, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
-    borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : kind === "short" ? "dayBounce" : r.main === "orb" ? "dayOrb" : r.main === "vwap" ? "dayVwap" : (r.zone?.status === "ok" && Math.abs(p.entry - r.zone.plan.entry) < 1e-6 ? "dayZone" : "dayLong"), status: "open", last: p.entry, lastAt: Date.now(), note: "" };
-  if (await trSave(z)) setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${kind === "short" ? L("ارتداد", "bounce") : L("لونج", "long")} على ${esc(r.t)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(r.t)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
+    borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : r.main === "orb" ? "dayOrb" : r.main === "vwap" ? "dayVwap" : (r.zone?.status === "ok" && Math.abs(p.entry - r.zone.plan.entry) < 1e-6 ? "dayZone" : "dayLong"), status: "open", last: p.entry, lastAt: Date.now(), note: "" };
+  if (await trSave(z)) setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${L("لونج", "long")} على ${esc(r.t)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(r.t)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   render(); return true;
 }
@@ -4744,7 +4702,12 @@ async function autoStep() {
       else { autoErr = STRAT === "advanced" ? L("Gainers أمريكي بس", "Gainers is US-only") : L("Losers مستني مصدر مصري", "Losers has no EG source yet"); }
     }
     else if (STRAT === "fade") await fadeCheck({ quiet: true });
-    else if (STRAT === "advanced") { if (sample) await dayScan("long"); else throw new Error("no model link"); }
+    else if (STRAT === "advanced") {
+      const t = nyTime(Date.now()), [hh, mm] = t.split(":").map(Number);
+      const mins = hh * 60 + mm;
+      if (mins >= 570 && mins <= 660) { if (sample) await dayScan("long"); else throw new Error("no model link"); }
+      else autoErr = L("بره نافذة الجاينرز (9:30–11:00 نيويورك)", "outside the gainers window (09:30-11:00 New York)");
+    }
     else await autoBoard();
   } catch (e) { autoErr = String((e && e.message) || e).slice(0, 60); }
   autoRender();
@@ -4927,9 +4890,6 @@ window.addEventListener("unhandledrejection", ev => {
 });
 $("stratSel").addEventListener("change", () => {
   const _v = $("stratSel").value;
-  /* نفس المود: اختيار Losers وGainers بيغيّر التاب، والتاب بيغيّر الاختيار */
-  if (_v === "fade" && STRAT === "advanced") { state.tab = "dshort"; state.focus = null; save(); render(); lock(); return; }
-  if (_v === "advanced" && STRAT === "advanced") { state.tab = "dlong"; state.focus = null; save(); render(); lock(); return; }
   STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple";
   try { localStorage.setItem("bh.strat", STRAT); } catch (e) {}
   applyStrat(); save(); render(); lock();
@@ -4939,7 +4899,7 @@ $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne();
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; try { bandDefault(); } catch (er2) {} save(); render();
-  if (!busy && (state.tab === "dlong" || state.tab === "dshort")) { try { setStatus(dayStatusLine(state.tab === "dshort" ? "short" : "long")); } catch (er) {} } });
+  if (!busy && state.tab === "dlong") { try { setStatus(dayStatusLine("long")); } catch (er) {} } });
 $("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
 $("list").addEventListener("click", async e => {
