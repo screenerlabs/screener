@@ -3480,6 +3480,7 @@ function pickAsDay(s, i) {
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
     ${evLine(s)}
+    ${newsLine(s)}
     <p class="small"><b>${L(`${x.frame ? "الهدف: أول مقاومة تحقق 1:2 — فريم " + FRN(x.frame) : (tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب")} · أقصى مدة ${x.maxDays || 20} جلسة`, `${x.frame ? "Target: first resistance at 1:2 — " + FRN(x.frame) : (tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance")} · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     <div class="keys">
@@ -3569,6 +3570,23 @@ function marketEventsLine() {
   if (!nx.length) return "";
   const txt = nx.map(e => `${esc(e.date.slice(5))} ${esc(e.event.slice(0, 34))}`).join(" · ");
   return `<div class="calnote">${L("أحداث السوق الجاية: ", "Upcoming market events: ")}${txt}<br><span class="small">${L("تقويم وقياس تاريخي — مش توقع لنتيجة الخبر.", "A calendar and a historical measurement — not a forecast of the outcome.")}</span></div>`;
+}
+const newsOf = t => ((state.news && state.news.tickers) ? state.news.tickers[String(t || "").toUpperCase()] : null) || null;
+function newsLine(s) {
+  const n = newsOf(s.t);
+  if (!n) return "";
+  const it = (n.items || [])[0];
+  if (it) {
+    const d = String(it.at || "").slice(5, 16).replace("T", " ");
+    return `<p class="small"><b>${L("آخر خبر:", "Latest:")}</b> ${esc(d)} · <a href="${esc(it.link || "#")}" target="_blank" rel="noopener">${esc(String(it.headline || "").slice(0, 130))}</a>${it.source ? ` <span class="small">(${esc(it.source)})</span>` : ""}</p>`;
+  }
+  return `<p class="small">${L(`مفيش خبر في آخر ${state.news?.days || 7} أيام (المصدر رجّع صفر — ده مش معناه إن مفيش حاجة حصلت).`, `No news in the last ${state.news?.days || 7} days (the source returned nothing — that is not proof nothing happened).`)}</p>`;
+}
+async function loadNews() {
+  try {
+    const j = await fetch("data/api/news.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+    if (j && j.tickers) { state.news = j; try { render(); } catch (e) {} }
+  } catch (e) {}
 }
 async function loadEvents() {
   try {
@@ -4948,7 +4966,8 @@ applyStatic();
 try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
 try { setTimeout(function () { loadEvents(); }, 1200); } catch (e) {}
-try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); }); } catch (e) {}
+try { setTimeout(function () { loadNews(); }, 1600); } catch (e) {}
+try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); setTimeout(loadNews, 900); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
 
 /* برة Claude: الحفظ في المتصفح، ومصدر البيانات من window.BH_ASK */
