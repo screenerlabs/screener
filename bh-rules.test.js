@@ -32,8 +32,10 @@ for (const q of fx.sim) {
 // unit checks
 chk("rank ties", JSON.stringify(R.pctRanks([1, 2, 2, null, 3])) === JSON.stringify([0.25, 0.625, 0.625, null, 1]), R.pctRanks([1, 2, 2, null, 3]));
 chk("half even", R.roundHalfEven(72.5) === 72 && R.roundHalfEven(73.5) === 74, 0);
-const p = R.plan(10, 0.5, { capital: 10000, riskPct: 1 });
-chk("plan", p.stop === 9 && p.target === 12 && p.rr === 2 && p.maxDays === 20 && p.size.shares === 100, p);
+const p = R.plan(10, 0.5, { capital: 10000, riskPct: 1, target: 12 });   // الهدف بقى من السيرفر، مش 4 ATR
+chk("plan", p.stop === 9 && p.target === 12 && Math.abs(p.rr - 2) < 1e-9 && p.maxDays === 20 && p.size.shares === 100, p);
+chk("plan needs a target", R.plan(10, 0.5, { capital: 10000, riskPct: 1 }) === null, 0);
+chk("plan 2% floor", Math.abs(R.plan(10, 0.01, { target: 12 }).stop - 9.8) < 1e-9, R.plan(10, 0.01, { target: 12 }));
 const g = { x: { fin: null, univ: true, near: true, newRank: .99, spike: false } }; R.gradeBuy(g);
 chk("no fin -> no A/B", R.gradeBuy(g) === "C" && g.x.gradeWhy.includes("noFin"), g.x.gradeWhy);
 const n = { x: { fin: 70, univ: true, near: true, newRank: .95 }, newsNegative: true };

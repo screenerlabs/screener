@@ -405,7 +405,7 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
     minPrice: 2, minDollarVol: 5e6,          // universe: price >= $2 and 20-day average dollar volume >= $5M, and 200 bars (MA200) exist. No max price, no market-cap cap.
     gradeA: 0.9, gradeB: 0.8,                // newRank must be ABOVE these (backtest: rank > .9 / > .8)
     spikeDay: 15, spike5: 25,                // % ; spike = up >= 15% today or >= 25% in 5 sessions -> never buy
-    stopATR: 2, targetATR: 4, maxDays: 20,   // exits (updated 19 Dec: 2 ATR stop / 4 ATR target / 20 sessions beat 3/3/10)
+    stopATR: 2, stopFloorPct: 0.02, maxDays: 20,   // الستوب 2 ATR بأرضية 2%، والهدف أول مقاومة تحقق 1:2 (من السيرفر)، و20 جلسة
     cost: 0.002,                             // round-trip cost used in the backtest
     pivot: 5, supLook: 126                   // support = pivot low (5 bars each side) in the last 126 sessions
   };
@@ -587,11 +587,15 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
   const WHY_EN = { noFin: "Missing financial data", notUniverse: "Outside the scan universe (price < $2, dollar volume < $5M or < 200 bars)", spike: "Spiked, don't buy", dilution: "Offering or share dilution", negNews: "Negative news", broken: "Support broken", notNear: "Far from support", lowRank: "New score not in the top 20%" };
 
   /* ---------- plan: stop 2 ATR, target 4 ATR (1:2), 20 sessions, size on 2 ATR risk ---------- */
+  /* الخطة بقت من السيرفر بس: الستوب 2 ATR بأرضية 2%، والهدف أول مقاومة تحقق 1:2.
+     الدالة دي ما بتخترعش هدف 4 ATR؛ لو محدش باعت هدف، مفيش خطة. */
   function plan(entry, atr, opt = {}) {
     entry = num(entry); atr = num(atr);
     if (entry == null || atr == null || atr <= 0) return null;
-    const stop = entry - RULES.stopATR * atr, target = entry + RULES.targetATR * atr;
-    const p = { entry, stop: stop > 0 ? stop : null, target, rr: RULES.targetATR / RULES.stopATR, maxDays: RULES.maxDays, riskPerShare: RULES.stopATR * atr };
+    const stop = Math.min(entry - RULES.stopATR * atr, entry * (1 - RULES.stopFloorPct));
+    const target = num(opt.target);
+    if (!(stop > 0) || !(target > entry)) return null;
+    const p = { entry, stop, target, rr: (target - entry) / (entry - stop), maxDays: RULES.maxDays, riskPerShare: entry - stop };
     const cap = num(opt.capital), rk = num(opt.riskPct);
     if (cap && cap > 0 && rk) {
       const riskAmt = cap * Math.max(.1, Math.min(10, rk)) / 100;
@@ -1911,8 +1915,8 @@ function analyze(s) {
        أمريكا: حجم تداول مجهول = مش داخل الكون، مش بيدخل بصفر ولا بيمرّ من غير شرط. */
     x.univ = P == null ? false : (mOf(s) === "EGX" ? null : (P >= BHRules.RULES.minPrice && dv != null && dv >= BHRules.RULES.minDollarVol));
     /* الخروج: ستوب 2 ATR تحت الدخول وهدف 4 ATR فوقه، وأقصى مدة 20 جلسة. يعني العائد 1:2 */
-    /* السهم اللي جاي من اللوحة المنشورة: الخطة من السيرفر بس، والصفحة ما بتخترعش خطة */
-    const pl = x.fromBoard ? null : BHRules.plan(P, x.atr);
+    /* الخطة من السيرفر بس، لأي سهم. الصفحة ما بتحسبش خطة أبداً. */
+    const pl = null;
     if (pl) { x.stop = pl.stop; x.target = pl.target; x.rr = pl.rr; x.maxDays = pl.maxDays; }
     if (pl && bars.length >= 15) x.sim = simulate(bars, P, n(t.impliedVol), [x.sup].filter(Boolean), x.target, x.stop);
   }
@@ -2043,7 +2047,7 @@ async function autoPaper(mk) {
     /* الخطة من السيرفر بس: مفيش ستوب وهدف منشورين → مفيش صفقة ورقية */
     const px = n(s.price), pl = (s.x.fromBoard && n(s.x.stop) > 0 && n(s.x.target) > 0) ? { stop: n(s.x.stop), target: n(s.x.target) } : null;
     if (!pl) continue;
-    const sh = n(s.x.size && s.x.size.shares) ?? (px > 0 ? 500 / px : null);
+    const sh = n(s.x.size && s.x.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? 25000 / px : 500 / px) : null);
     if (!(sh > 0)) continue;
     const z = BHRules.paperFromSignal({ t: s.t, m: mk, name: s.name, price: s.price, x: Object.assign({}, s.x, { price: px }) }, today(), { id, shares: sh, strat: "simple", plan: pl });
     if (z && await trSave(z)) k++;
@@ -3061,7 +3065,7 @@ const trPL = (z, px) => { const p = px ?? z.exit ?? z.last; if (p == null || !z.
 async function paperShort(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {}, sh = x.sh; if (!sh) return;
-  const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? 500 / px : null);
+  const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? 25000 / px : 500 / px) : null);
   if (!(qty > 0) || !(n(sh.stop) > 0) || !(n(sh.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px, shares: qty, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: px, note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`));
@@ -3082,7 +3086,7 @@ function trBar(z) {
 async function paperOpen(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {};
-  const px0 = n(s.price), qty0 = n(x.size && x.size.shares) ?? (px0 > 0 ? 500 / px0 : null);
+  const px0 = n(s.price), qty0 = n(x.size && x.size.shares) ?? (px0 > 0 ? (mOf(s) === "EGX" ? 25000 / px0 : 500 / px0) : null);
   if (!(qty0 > 0) || !(n(x.stop) > 0) || !(n(x.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px0, shares: qty0, stop: x.stop ?? null, target: x.target ?? null, atr: x.atr ?? null, maxDays: x.maxDays || 20, signalDate: today(), newScore: x.newScore ?? null, reason: x.grade === "A" || x.grade === "B" ? "grade" + x.grade : x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`));

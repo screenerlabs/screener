@@ -1,0 +1,36 @@
+name: Backtest the card rules
+
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "عدد السنين"
+        default: "2"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run the backtest on the published board
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: node backtest_card_rules.js --years ${{ inputs.years }} --out data/backtest_card_rules.json
+      - name: Commit the result
+        run: |
+          git config user.name screenerlabs
+          git config user.email 370407756+screenerlabs@users.noreply.github.com
+          git add data/backtest_card_rules.json
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -m "backtest: card rules on the published board $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

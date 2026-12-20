@@ -16,7 +16,7 @@
     minPrice: 2, minDollarVol: 5e6,          // universe: price >= $2 and 20-day average dollar volume >= $5M, and 200 bars (MA200) exist. No max price, no market-cap cap.
     gradeA: 0.9, gradeB: 0.8,                // newRank must be ABOVE these (backtest: rank > .9 / > .8)
     spikeDay: 15, spike5: 25,                // % ; spike = up >= 15% today or >= 25% in 5 sessions -> never buy
-    stopATR: 2, targetATR: 4, maxDays: 20,   // exits (updated 19 Dec: 2 ATR stop / 4 ATR target / 20 sessions beat 3/3/10)
+    stopATR: 2, stopFloorPct: 0.02, maxDays: 20,   // الستوب 2 ATR بأرضية 2%، والهدف أول مقاومة تحقق 1:2 (من السيرفر)، و20 جلسة
     cost: 0.002,                             // round-trip cost used in the backtest
     pivot: 5, supLook: 126                   // support = pivot low (5 bars each side) in the last 126 sessions
   };
@@ -198,11 +198,15 @@
   const WHY_EN = { noFin: "Missing financial data", notUniverse: "Outside the scan universe (price < $2, dollar volume < $5M or < 200 bars)", spike: "Spiked, don't buy", dilution: "Offering or share dilution", negNews: "Negative news", broken: "Support broken", notNear: "Far from support", lowRank: "New score not in the top 20%" };
 
   /* ---------- plan: stop 2 ATR, target 4 ATR (1:2), 20 sessions, size on 2 ATR risk ---------- */
+  /* الخطة بقت من السيرفر بس: الستوب 2 ATR بأرضية 2%، والهدف أول مقاومة تحقق 1:2.
+     الدالة دي ما بتخترعش هدف 4 ATR؛ لو محدش باعت هدف، مفيش خطة. */
   function plan(entry, atr, opt = {}) {
     entry = num(entry); atr = num(atr);
     if (entry == null || atr == null || atr <= 0) return null;
-    const stop = entry - RULES.stopATR * atr, target = entry + RULES.targetATR * atr;
-    const p = { entry, stop: stop > 0 ? stop : null, target, rr: RULES.targetATR / RULES.stopATR, maxDays: RULES.maxDays, riskPerShare: RULES.stopATR * atr };
+    const stop = Math.min(entry - RULES.stopATR * atr, entry * (1 - RULES.stopFloorPct));
+    const target = num(opt.target);
+    if (!(stop > 0) || !(target > entry)) return null;
+    const p = { entry, stop, target, rr: (target - entry) / (entry - stop), maxDays: RULES.maxDays, riskPerShare: entry - stop };
     const cap = num(opt.capital), rk = num(opt.riskPct);
     if (cap && cap > 0 && rk) {
       const riskAmt = cap * Math.max(.1, Math.min(10, rk)) / 100;
