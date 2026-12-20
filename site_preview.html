@@ -3474,8 +3474,8 @@ function pickAsDay(s, i) {
   const tgtIs4Atr = !!(atrP && target != null && P != null && Math.abs((target - P) / atrP - 4) < 0.15);
   return `<div class="pick"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(s.t)}</span><span class="nm" dir="auto">${esc(s.name || "")}</span></span></div>
     <span class="num">${cur}${f2(P)} <small class="${up ? "up" : "down"}">${up ? "+" : ""}${f2(s.chg)}%</small></span></div>
-    <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · أقرب دعم ${f2(sup)}` : ""}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
-      `Grade ${x.grade || "—"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : ""}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
+    <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · أقرب دعم ${f2(sup)}` : (x.supPublished ? ` · ${L("مفيش دعم منشور تحت السعر", "no support published below the price")}` : "")}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
+      `Grade ${x.grade || "—"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : (x.supPublished ? ` · no support published below the price` : "")}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
@@ -3530,8 +3530,9 @@ function applyPicks(list, payload) {
       newRank: (p && p.newRank) ?? (q && q.newRank),
       fin: (st.x && st.x.fin) || null,
       stop: plan.stop, target: plan.target, frame: plan.targetFrame || null, book: plan.capital || plan.book || null,
-      sup: (q && q.sup != null) ? n(q.sup) : (p && p.sup != null ? n(p.sup) : (st.x && st.x.sup)),
-      res: (q && q.res != null) ? n(q.res) : (p && p.res != null ? n(p.res) : (st.x && st.x.res)),
+      sup: (q && "sup" in q) ? n(q.sup) : (p && "sup" in p ? n(p.sup) : (st.x && st.x.sup)),
+      res: (q && "res" in q) ? n(q.res) : (p && "res" in p ? n(p.res) : (st.x && st.x.res)),
+      supPublished: !!(q && "sup" in q) || !!(p && "sup" in p),
       fromBoard: true,
       rr: rrReal(price, plan.stop, plan.target) ?? plan.rr,
       maxDays: plan.horizon || plan.maxDays || 20, size: plan.size,
