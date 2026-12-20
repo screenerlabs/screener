@@ -3156,10 +3156,13 @@ function applyPicks(list, payload) {
   const pk = new Map((((payload && payload.picks) || [])).map(p => [String(p.t || "").toUpperCase(), p]));
   for (const st of list || []) {
     const p = pk.get(st.t);
-    if (!p || st.x) continue;
-    st.x = { grade: p.grade, newScore: p.newScore, newRank: p.newRank, fin: null, stop: p.stop, target: p.target,
-      rr: p.rr, maxDays: p.horizon, size: p.size, atr: p.atr, near: !!st.nearSup, noFin: !!p.noData, missingFin: !!p.noData, factors: [] };
-    if (st.st === "wait") st.st = "done";
+    if (!p) continue;
+    /* تقييم الملف المنشور هو المرجع: بيغلب أي تقييم محفوظ في المتصفح */
+    st.x = Object.assign({}, st.x || {}, {
+      grade: p.grade, newScore: p.newScore, newRank: p.newRank, fin: (st.x && st.x.fin) || null,
+      stop: p.stop, target: p.target, rr: p.rr, maxDays: p.horizon, size: p.size, atr: p.atr,
+      near: !!st.nearSup, noFin: !!p.noData, missingFin: !!p.noData, factors: (st.x && st.x.factors) || [] });
+    if (st.st === "wait" || st.st === "todo" || !st.st) st.st = "done";
   }
 }
 /* اللوحة المحفوظة في المتصفح مش فيها الاختيارات، فبنجيبها من الملف المنشور */
