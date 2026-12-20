@@ -4301,6 +4301,13 @@ function punchRow(s) {
     zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, avgVol5m: BHDay.avgVol5m(s.bars5m), cat: BHDay.catalyst(s) });
 }
 
+/* أنواع الدعم اللي بتتفق على المستوى (Punch) */
+const SUP_KIND_AR = { pivot: ["محور سابق", "prior pivot"], dayLevel: ["مستوى يومي", "day level"], vwap: ["VWAP", "VWAP"], multiTF: ["دعم على أكتر من فريم", "multi-timeframe zone"], candle: ["شمعة صاعدة عليه", "bullish candle on it"], chart: ["دبل بوتوم/رأس وكتفين", "double bottom / inverse H&S"] };
+const supHTML = r => {
+  const sp = r && r.support;
+  if (!sp || !sp.level) return `<p class="small"><b>${L("الدعم", "Support")}</b> — ${L("مفيش مستوى بيتفق عليه نوعين إثبات", "no level where two kinds of evidence agree")}</p>`;
+  return `<p class="small"><b>${L("الدعم", "Support")}</b> $${f2(sp.level)} · ${(sp.kinds || []).map(k => `<span class="chip good">${L(...(SUP_KIND_AR[k] || [k, k]))}</span>`).join(" ")}${sp.tfs && sp.tfs.length ? ` <small>· ${sp.tfs.map(tfName).join(" + ")}</small>` : ""}</p>`;
+};
 function punchCard(r, i) {
   const p = r.plan, bc = r.bounce || {};
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span> <span class="chip">${L("Punch", "Punch")}</span></div><span class="num">$${f2(r.price)} <small class="down">${f2(r.chg)}%</small></span></div>
