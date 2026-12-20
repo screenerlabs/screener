@@ -4464,7 +4464,7 @@ async function fadeCheck(o) {
 }
 
 async function fadeScan() {
-  if (isEG()) { setStatus("<b>" + L("Losers على المصري: مفيش pre-market، فالنزول بيتقاس من افتتاح الجلسة (الافتتاح مقارنة بإقفال امبارح). بس مفيش مصدر بيانات مصري للخمس دقايق متوصل بالوضع ده لسه، فمفيش أسهم أعرضها بدل ما أخترعها.", "Losers on the Egyptian market: there is no pre-market, so the drop is measured from the session open (open against yesterday's close). But no Egyptian five-minute source is connected to this mode yet, so there are no names to show rather than made-up ones.") + "</b>"); return; }
+  if (isEG()) { setStatus("<b>" + L("Losers على المصري: مفيش pre-market، فالنزول بيتقاس من افتتاح الجلسة — القايمة من اللوحة المنشورة.", "Losers on Egypt: no pre-market, so the drop is measured from the session open — the list comes from the published board.") + "</b>"); await egOpenMoves("fade"); return; }
   if (busy || !sample) return;
   busy = true; lock(); setStatus('<span class="spin"></span> ' + L("بدوّر على أسهم نازلة 10%+ قبل الفتح…", "Looking for stocks down 10%+ pre-market…"));
   try {
