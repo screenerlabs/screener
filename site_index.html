@@ -3296,6 +3296,7 @@ function svgChart(bars, s) {
   const Y = v => PT + ih * (1 - (v - lo) / (hi - lo));
   const bw = Math.max(1.4, iw / use.length * 0.6);
   let g = "";
+  const labels = [];
   use.forEach((p, i) => {
     const up = p.c >= (p.o ?? p.c), col = up ? "#1a9e5c" : "#d0342c";
     if (p.h != null && p.l != null) g += `<line x1="${X(i).toFixed(1)}" y1="${Y(p.h).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(p.l).toFixed(1)}" stroke="${col}" stroke-width="1"/>`;
@@ -3311,11 +3312,19 @@ function svgChart(bars, s) {
       const y1 = Y(v + half), y2 = Y(v - half);
       g += `<rect x="${PL}" y="${Math.min(y1, y2).toFixed(1)}" width="${iw}" height="${Math.max(2, Math.abs(y2 - y1)).toFixed(1)}" fill="${col}" opacity=".18"/>`;
       g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="4 3" opacity=".55"/>`;
-      g += `<text x="${W - 6}" y="${(Y(v) + 4).toFixed(1)}" font-size="12" text-anchor="end" fill="${col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(L(ar, en))} ${f2(v)}</text>`;
+      labels.push([Y(v), L(ar, en) + " " + f2(v), col]);
       continue;
     }
     g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="0" opacity=".85"/>`;
-    g += `<text x="${W - 6}" y="${(Y(v) + 4).toFixed(1)}" font-size="12" text-anchor="end" fill="${col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(L(ar, en))} ${f2(v)}</text>`;
+    labels.push([Y(v), L(ar, en) + " " + f2(v), col]);
+  }
+  /* اللابلات بتزحم لما المستويات تبقى قريبة — بنفرّقها رأسيًا */
+  labels.sort((a, b) => a[0] - b[0]);
+  let lastY = -99;
+  for (const [y0, txt, col] of labels) {
+    const y = Math.max(y0, lastY + 13);
+    lastY = y;
+    g += `<text x="${W - 6}" y="${(y + 4).toFixed(1)}" font-size="12" text-anchor="end" fill="${col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(txt)}</text>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
 }
@@ -3354,7 +3363,7 @@ function gapLoss(s, shares) {
   const cur = CUR(mOf(s));
   const loss = P * 0.10 * sh;
   const book = n(s.x && s.x.book) ?? (mOf(s) === "EGX" ? 50000 : 1000);
-  const pc = book ? " · " + f2(loss / book * 100) + L("% من رأس المال", "% of capital") : "";
+  const pc = book ? " · " + f2(loss / book * 100) + "%" : "";
   return "−" + cur + f2(loss) + pc;
 }
 function sizeBy(s) {
