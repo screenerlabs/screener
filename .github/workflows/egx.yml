@@ -39,11 +39,20 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          RUN_ID=$(gh run list --workflow screener.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          RUN_ID=$(gh run list --workflow screener.yml --status success --limit 3 --json databaseId --jq '.[].databaseId')
           test -n "$RUN_ID" || { echo "::error::no successful screener run to restore the site from"; exit 1; }
-          echo "restoring from run $RUN_ID"
           rm -rf /tmp/art && mkdir -p /tmp/art
-          gh run download "$RUN_ID" -n github-pages -D /tmp/art
+          GOT=""
+          for id in $RUN_ID; do
+            for try in 1 2 3; do
+              echo "restoring from run $id (try $try)"
+              rm -rf /tmp/art && mkdir -p /tmp/art
+              if gh run download "$id" -n github-pages -D /tmp/art; then GOT="$id"; break 2; fi
+              sleep 10
+            done
+          done
+          test -n "$GOT" || { echo "::error::could not download a published artifact from the last three successful runs"; exit 1; }
+          echo "restored from run $GOT"
           if [ -f /tmp/art/artifact.tar ]; then tar -xf /tmp/art/artifact.tar -C /tmp/art; fi
           SCAN=$(find /tmp/art -name scan.json -path '*/data/api/*' | head -1)
           test -n "$SCAN" || { echo "::error::the artifact has no US scan.json - refusing to publish a site without it"; exit 1; }
@@ -65,6 +74,24 @@ jobs:
           SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
           sed -i "s/__BUILD__/${SHA}/g" site/index.html
           cp manifest.webmanifest icon.png site/
+
+      - name: Stamp this build
+        run: |
+          python - <<'PY'
+          import json, os, datetime
+          p = "site/version.json"
+          d = {}
+          if os.path.exists(p):
+              try:
+                  d = json.load(open(p))
+              except Exception:
+                  d = {}
+          d["v"] = os.environ["GITHUB_SHA"][:7]
+          d["at"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")
+          d["build"] = "egx"
+          json.dump(d, open(p, "w"))
+          print("version.json:", d)
+          PY
 
       - name: Check the site folder before publishing
         run: |
