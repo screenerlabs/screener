@@ -3164,6 +3164,18 @@ function applyPicks(list, payload) {
       near: !!st.nearSup, noFin: !!p.noData, missingFin: !!p.noData, factors: (st.x && st.x.factors) || [] });
     if (st.st === "wait" || st.st === "todo" || !st.st) st.st = "done";
   }
+  /* صف مش موجود عند الزائر خالص: بنعمله من اللوحة المنشورة (مصر مثلاً) */
+  const sm = new Map((((payload && payload.stocks) || [])).map(x => [String(x.ticker || "").toUpperCase(), x]));
+  for (const [tk, p] of pk) {
+    if (!list) break;
+    if (list.some(st => String(st.t || "").toUpperCase() === tk)) continue;
+    const q = sm.get(tk) || {};
+    const row = { t: tk, m: cfg().mkt === "EGX" ? "EGX" : "US", name: p.name || q.name || "",
+      price: n(p.price) ?? n(q.price), chg: n(p.chg) ?? n(q.changePct), vol: n(q.volume), rel: n(p.rel) ?? n(q.relVolume),
+      st: "done", x: null };
+    applyPicks([row], payload);
+    list.push(row);
+  }
 }
 /* اللوحة المحفوظة في المتصفح مش فيها الاختيارات، فبنجيبها من الملف المنشور */
 async function hydratePicks() {
@@ -4473,6 +4485,7 @@ applyStatic();
 
 render();
 setTimeout(function () { hydratePicks(); }, 800);
+try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
 
 /* برة Claude: الحفظ في المتصفح، ومصدر البيانات من window.BH_ASK */
