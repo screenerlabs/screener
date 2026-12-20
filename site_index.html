@@ -4308,6 +4308,8 @@ const supHTML = r => {
   if (!sp || !sp.level) return `<p class="small"><b>${L("الدعم", "Support")}</b> — ${L("مفيش مستوى بيتفق عليه نوعين إثبات", "no level where two kinds of evidence agree")}</p>`;
   return `<p class="small"><b>${L("الدعم", "Support")}</b> $${f2(sp.level)} · ${(sp.kinds || []).map(k => `<span class="chip good">${L(...(SUP_KIND_AR[k] || [k, k]))}</span>`).join(" ")}${sp.tfs && sp.tfs.length ? ` <small>· ${sp.tfs.map(tfName).join(" + ")}</small>` : ""}</p>`;
 };
+/* الحالة بالعربي من خرايط البلايبوك */
+const playStatus = r => (r && r.status) ? `<p class="small"><b>${L("الحالة", "Status")}</b> ${esc(L(BHPlay.WHY_AR[r.status] || r.status, r.status))}</p>` : "";
 function punchCard(r, i) {
   const p = r.plan, bc = r.bounce || {};
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span> <span class="chip">${L("Punch", "Punch")}</span></div><span class="num">$${f2(r.price)} <small class="down">${f2(r.chg)}%</small></span></div>
@@ -5007,7 +5009,7 @@ function fadeHTML() {
   const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok);
   const near = Array.isArray(a.near) ? a.near : [];
   return head + (ok.length ? ok.map((r, i) => fadeCard(r, a.rows.indexOf(r))).join("")
-      : `<div class="empty"><b>${L("مفيش سهم نازل 10% أو أكتر في النطاق 5–20$ دلوقتي", "No $5–20 stock is down 10%+ right now")}</b>${L(`اتفحص ${a.scanned || 0} سهم من ${a.universe != null ? a.universe : "—"} في النطاق.`, `Checked ${a.scanned || 0} of ${a.universe != null ? a.universe : "—"} names in the band.`)}</div>`
+      : `<div class="empty"><b>${L(`مفيش سهم نازل ${Math.round(-BHPlay.RULES.losers.maxChg * 100)}% أو أكتر في النطاق ${BHPlay.RULES.losers.minPrice}$–${BHPlay.RULES.losers.maxPrice}$ دلوقتي`, `No $${BHPlay.RULES.losers.minPrice}–$${BHPlay.RULES.losers.maxPrice} stock is down ${Math.round(-BHPlay.RULES.losers.maxChg * 100)}%+ right now`)}</b>${L(`اتفحص ${a.scanned || 0} سهم من ${a.universe != null ? a.universe : "—"} في النطاق.`, `Checked ${a.scanned || 0} of ${a.universe != null ? a.universe : "—"} names in the band.`)}</div>`
         + (near.length ? `<h3>${L("أقرب النازلين (أقل من 10% — مش مطابقين)", "Closest drops (under 10%, not qualifying)")}</h3><ul class="facts">${near.map(x => `<li><span>${esc(x.ticker)} <span class="small">${esc(x.name || "")}</span></span><span class="num down">${f2(x.preChgPct)}% · $${f2(x.prePrice)}</span></li>`).join("")}</ul>` : ""))
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا واستبعدوا", "Checked, excluded")}</small><em>${rest.length}</em></span><b></b></summary><div class="ptb">${rest.map((r, i) => fadeCard(r, a.rows.indexOf(r))).join("")}</div></details>` : "");
 }
