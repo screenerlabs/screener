@@ -3344,7 +3344,7 @@ function svgChart(bars, s) {
   for (let i = items.length - 2; i >= 0; i--) items[i].ly = Math.min(items[i].ly, items[i + 1].ly - minGap);
   for (const it of items) {
     if (Math.abs(it.ly - it.y) > 1.5) g += `<line x1="${PL + iw}" y1="${it.y.toFixed(1)}" x2="${PL + iw + 4}" y2="${it.ly.toFixed(1)}" stroke="${it.col}" stroke-width=".7" opacity=".45"/>`;
-    g += `<text x="${PL + iw + 8}" y="${(it.ly + 4).toFixed(1)}" font-size="13" text-anchor="start" direction="rtl" fill="${it.col}" stroke="#0d1117" stroke-width="3.5" paint-order="stroke">${esc(it.txt)}</text>`;
+    g += `<text x="${PL + iw + 8}" y="${(it.ly + 4).toFixed(1)}" font-size="13" text-anchor="start" direction="ltr" unicode-bidi="plaintext" fill="${it.col}" stroke="#0d1117" stroke-width="3.5" paint-order="stroke">${esc(it.txt)}</text>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block;min-height:240px" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
 }
