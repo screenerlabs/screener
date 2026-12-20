@@ -3558,7 +3558,7 @@ function evLine(s) {
   if (!ev || !ev.earningsNext) return "";
   const n = sessUntil(ev.earningsNext), maxD = x.maxDays || 20;
   const mv = ev.move || {}, hasMv = mv.avgAbsPct != null;
-  const mov = hasMv ? L(` · متوسط حركة السهم حوالين الأرباح ${mv.avgAbsPct}% (${mv.n} تقرير)`, ` · this name moved ${mv.avgAbsPct}% around earnings on average (${mv.n} reports)`) : "";
+  const mov = hasMv ? L(` · متوسط حركة السهم حوالين الأرباح ${mv.avgAbsPct}% (${mv.n >= 3 && mv.n <= 10 ? "تقارير" : "تقرير"})`, ` · this name moved ${mv.avgAbsPct}% around earnings on average (${mv.n} reports)`) : "";
   if (n != null && n <= maxD) return `<p class="small evwarn"><b>${L(`أرباحه ${esc(ev.earningsNext)} — جوه مدة الصفقة (${n} جلسة من ${maxD}).`, `Earnings ${esc(ev.earningsNext)} — inside the trade's ${maxD}-session window (${n} sessions away).`)}</b>${mov}</p>`;
   return `<p class="small">${L(`أرباحه ${esc(ev.earningsNext)} — برّه مدة الصفقة.`, `Earnings ${esc(ev.earningsNext)} — outside the trade's window.`)}${mov}</p>`;
 }
