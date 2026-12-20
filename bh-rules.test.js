@@ -24,7 +24,8 @@ for (const q of fx.sim) {
   const s = fx.stocks.find(y => y.t === q.t);
   const after = s.bars.filter(b => b[0] > q.signalDate);
   if (q.ret == null) continue;
-  const z = R.paperStep(R.paperFromSignal({ t: q.t, x: { atr: q.atr, price: 1, grade: "A" } }, q.signalDate), after);
+  const plan = { stop: 1 - 2 * q.atr, target: 1 + 4 * q.atr };   // الخطة المنشورة: 2 ATR ستوب و4 ATR هدف من سعر الإشارة
+  const z = R.paperStep(R.paperFromSignal({ t: q.t, x: { atr: q.atr, price: 1, grade: "A" } }, q.signalDate, { plan }), after);
   chk(q.t + " sim ret", eq(z.exit / z.entry - 1, q.ret, 1e-9), [z.exit / z.entry - 1, q.ret, z.closeWhy, q.kind]);
   chk(q.t + " sim days", z.days === q.days && (z.closeWhy === "target" ? 1 : z.closeWhy === "stop" ? -1 : 0) === q.kind, [z.days, q.days, z.closeWhy, q.kind]);
 }

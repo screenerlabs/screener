@@ -587,7 +587,7 @@ async function routeFund(sym) {
 
 
 /* ---------- Advanced mode (bh-adv.js): SEC EDGAR + Yahoo chart ---------- */
-const ADV_UA = "BessHawk screener mohmed.elbess2018@gmail.com";
+const ADV_UA = "BessHawk screener (contact through the repository)";
 const A = () => globalThis.BHAdv;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let lastCall = 0;

@@ -32,7 +32,7 @@ RULE = {
     "gapMin": 0.10,            # فجوة 10% قبل الافتتاح
     "rvolMin": 5.0, "rvolBars": 3,   # حجم أول 3 شموع 5 دقايق ≥ 5 أضعاف المتوسط
     "nearHod": 0.03,
-    "stopPct": 0.05, "targetPct": 0.20,
+    "stopPct": 0.05,   # 25 دولار على 500 دولار
     "tradeSize": 500.0,        # 500 دولار للصفقة زي وضع Advanced
 }
 COSTS = {
@@ -42,7 +42,8 @@ COSTS = {
 }
 BASIS = ("pre-market candidates: US names in the day rule's 1-20 dollar band that traded pre-market with a gap of 10%+. "
          "The free source publishes no extended-hours volume, so the gap is the only pre-market condition; that limit is "
-         "recorded on every row. Two hypothetical entries per candidate, same stop 5% and target 20% and the same cost "
+         "recorded on every row. Two hypothetical entries per candidate, the same stop (5% of 500) and the same target rule "
+         "as the card (the first resistance above the entry, 5-minute then daily; no resistance means no trade), and the same cost "
          "model: (A) buy at the last pre-market price, (B) buy at the close of the first 5-minute bar after the open. "
          "Exit at the stop, the target or the close of the same session, whichever comes first; if a bar touches both, "
          "the stop counts. This log changes no rule and feeds no paper book.")
@@ -219,13 +220,39 @@ def capture(day, pool, prev_close, intraday):
     return rows
 
 
-def trade(entry, bars, label):
+def pivots_res(bars, entry):
+    """أول مقاومة فوق الدخول من قمم محورية (شمعة أعلى من اللي قبلها واللي بعدها)."""
+    hi = []
+    for i in range(1, len(bars) - 1):
+        h = num(bars[i]["High"])
+        if h is None:
+            continue
+        if h >= (num(bars[i - 1]["High"]) or h) and h >= (num(bars[i + 1]["High"]) or h) and h > entry * 1.001:
+            hi.append(h)
+    return min(hi) if hi else None
+
+
+def first_resistance(entry, sess_bars, daily_df):
+    """نفس قاعدة الكارت: أول مقاومة فوق الدخول، 5 دقايق الأول وبعدين اليومي. مفيش مقاومة = مفيش هدف."""
+    r = pivots_res([b for _, b in sess_bars], entry)
+    if r:
+        return {"res": r2(r, 4), "frame": "5m"}
+    if daily_df is not None and len(daily_df) >= 3:
+        rows = [{"High": h} for h in daily_df["High"].tolist()]
+        r = pivots_res(rows, entry)
+        if r:
+            return {"res": r2(r, 4), "frame": "1d"}
+    return None
+
+
+def trade(entry, bars, label, target=None):
     """دخول عند entry والخروج على الستوب أو الهدف أو إقفال الجلسة."""
     entry = num(entry)
     if not entry or not bars:
         return None
-    stop = entry * (1 - RULE["stopPct"])
-    target = entry * (1 + RULE["targetPct"])
+    stop = entry * (1 - RULE["stopPct"])   # 25 دولار على 500 = 5%
+    if target is None:
+        return {"entry": r2(entry, 4), "skipped": "no resistance above the entry, so no plan"}
     shares = RULE["tradeSize"] / entry
     exit_px, why, when = None, None, None
     for ts, b in bars:
@@ -292,9 +319,13 @@ def settle(day, rows, daily, intraday, avg5m):
             and rvol is not None and rvol >= RULE["rvolMin"]
         )
         # الدخول (أ): سعر ما قبل الافتتاح، الشموع من الافتتاح
-        rec["entryPreOpen"] = trade(row["prePrice"], bars, "pre")
-        # الدخول (ب): إقفال أول شمعة 5 دقايق، والشموع بعدها
-        rec["entryAfterConfirm"] = trade(first_close, bars[1:], "confirm")
+        dly = et_index(daily.get(t))
+        tp = first_resistance(num(row["prePrice"]) or 0, bars, dly)
+        rec["target"] = tp
+        rec["entryPreOpen"] = trade(row["prePrice"], bars, "pre", tp["res"] if tp else None)
+        tb = first_resistance(num(first_close) or 0, bars[1:], dly)
+        rec["targetAfterConfirm"] = tb
+        rec["entryAfterConfirm"] = trade(first_close, bars[1:], "confirm", tb["res"] if tb else None)
         rec["settled"] = True
         out.append(rec)
     return out

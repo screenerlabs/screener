@@ -99,7 +99,7 @@
     x.dv20 = T >= 20 && b.slice(-20).every(z => z.v != null) ? mean(b.slice(-20).map(z => z.c * z.v)) : null;
     x.trendPts = x.ma200 == null ? null : ((C > x.ma50 ? 1 : 0) + (C > x.ma200 ? 1 : 0)) / 2;
     const spy = num(opt.spy20d);
-    x.rsPts = x.ret20 != null && spy != null && x.ret20 * 100 > spy ? 1 : 0;   // backtest: NaN compares as false -> 0
+    x.rsPts = (x.ret20 == null || spy == null) ? null : (x.ret20 * 100 > spy ? 1 : 0);   // مدخل ناقص = غير معروف، مش صفر
     const s20 = num(opt.sector20d);
     x.secRel = s20 != null && spy != null ? s20 - spy : null;
     x.secPts = x.secRel == null ? null : x.secRel > 0 ? 1 : 0;
@@ -224,13 +224,25 @@
 
   /* ---------- paper trades (auto for A/B), exits exactly like _sim() in the backtest ----------
      Created at the signal. Entry = OPEN of the next session; stop = entry - 2 x ATR, target = entry + 4 x ATR (ATR of the signal day). */
+  /* تكلفة IBKR Tiered + السبريد — نفس الموديل اللي في باقي النظام */
+  function tradeCost(entry, exit, sh) {
+    if (!(sh > 0) || !(entry > 0) || !(exit > 0)) return 0;
+    const commission = 2 * Math.max(0.35, 0.0035 * sh);
+    const spreadPct = entry < 5 ? 0.30 : 0.15;
+    return commission + (entry + exit) * sh * spreadPct / 100;
+  }
+  /* الصفقة الورقية بتاخد خطة السيرفر المنشورة (ستوب 2 ATR بأرضية 2%، وهدف أول مقاومة تحقق 1:2).
+     مفيش خطة منشورة → مفيش صفقة. الصفحة ما بتحسبش خطة من عندها. */
   function paperFromSignal(s, signalDate, extra = {}) {
-    const x = s.x || {};
+    const x = s.x || {}, pl = extra.plan || null;
+    const stop = num(pl && pl.stop), target = num(pl && pl.target);
+    if (stop == null || target == null || !isFinite(stop) || !isFinite(target) || !(target > stop)) return null;
+    const px = num(x.price) ?? num(s.price);
     return Object.assign({ id: "auto_" + (s.t || "") + "_" + signalDate, type: "paper", side: "long", auto: true, t: s.t, m: s.m || "US", name: s.name || "",
-      signalDate, opened: signalDate, signalPrice: x.price ?? num(s.price), atr: x.atr, maxDays: RULES.maxDays,
-      // until the next session opens, entry/stop/target are provisional (signal price); paperStep() replaces them with the real next open
-      entry: x.price ?? num(s.price), stop: (x.price ?? num(s.price)) - RULES.stopATR * x.atr, target: (x.price ?? num(s.price)) + RULES.targetATR * x.atr, pending: true,
-      reason: x.grade === "A" ? "gradeA" : "gradeB", grade: x.grade, newScore: x.newScore, status: "open", days: 0, last: x.price ?? num(s.price), note: "" }, extra);
+      signalDate, opened: signalDate, signalPrice: px, atr: x.atr, maxDays: RULES.maxDays,
+      /* الدخول = فتح الجلسة الجاية، والستوب والهدف زي ما السيرفر نشرهم بالظبط */
+      entry: px, stop, target, stopDist: px - stop, targetDist: target - px, pending: true,
+      reason: x.grade === "A" ? "gradeA" : "gradeB", grade: x.grade, newScore: x.newScore, status: "open", days: 0, last: px, note: "" }, extra);
   }
   /* barsAfter: daily bars AFTER the signal date, oldest first. Returns an updated copy. */
   function paperStep(z, barsAfter) {
@@ -239,7 +251,10 @@
     if (!b.length) return z;
     if (z.pending || z.entry == null) {
       const o = b[0].o; if (o == null || o <= 0) return z;
-      z.entry = o; z.stop = o - RULES.stopATR * z.atr; z.target = o + RULES.targetATR * z.atr; z.opened = b[0].d || z.opened; z.status = "open"; z.pending = false;
+      /* نفس مسافة الستوب والهدف اللي السيرفر نشرهم، متحركة على سعر الفتح الفعلي — مش محسوبة من الـATR */
+      z.entry = o;
+      if (num(z.stopDist) > 0 && num(z.targetDist) > 0) { z.stop = o - num(z.stopDist); z.target = o + num(z.targetDist); }
+      z.opened = b[0].d || z.opened; z.status = "open"; z.pending = false;
       if (!(z.stop < z.entry && z.target > z.entry)) { z.status = "skipped"; return z; }
     }
     const s = z.stop, g = z.target;
@@ -251,7 +266,11 @@
       else if (h >= g) { px = g; why = "target"; }
       else if (d === RULES.maxDays) { px = c; why = "time"; }
       z.days = d; z.last = c;
-      if (px != null) { Object.assign(z, { status: "closed", exit: px, closed: b[d - 1].d || null, closeWhy: why, retNet: px / z.entry - 1 - RULES.cost }); break; }
+      if (px != null) {
+        const sh = num(z.shares);
+        const retNet = sh > 0 ? ((px - z.entry) * sh - tradeCost(z.entry, px, sh)) / (z.entry * sh) : (px / z.entry - 1 - 0.0035);
+        Object.assign(z, { status: "closed", exit: px, closed: b[d - 1].d || null, closeWhy: why, retNet }); break;
+      }
     }
     return z;
   }
@@ -375,5 +394,5 @@
   }
 
   return { RULES, WHY_AR, WHY_EN, num, roundHalfEven, pctRanks, parseBars, atrSeries, supportAtLast, technicals, finScore, finFromBessHawk,
-    inUniverse, scoreUniverse, rankList, gradeBuy, plan, pickTop, spikeList, paperFromSignal, paperStep, secRows, fundamentalsAt, secFundamentals };
+    inUniverse, scoreUniverse, rankList, gradeBuy, plan, pickTop, spikeList, paperFromSignal, paperStep, tradeCost, secRows, fundamentalsAt, secFundamentals };
 });

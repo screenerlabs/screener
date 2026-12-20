@@ -49,10 +49,9 @@ CONFIG = {
     "STOP_FLOOR_PCT": 0.02,
     # IBKR Tiered cash: 0.0035/share with a 0.35 minimum per order, charged on entry and exit; 10 bps slippage each side
     "COMMISSION_PER_SHARE": 0.0035, "COMMISSION_MIN": 0.35, "SLIPPAGE_BPS": 10,
-    "COST_NOTE": ("today's 38 picks under these rules: all 38 usable with fractional shares, position $150-250 (median $222, 14 at the cap), "
-                  "risk a flat $10, cost drag median 0.52% (range 0.48-0.67%), dominated by the $0.35 order minimum on any position under $350. "
-                  "Gross edge on the A list is 0.71% per trade (the 0.51% figure already nets 0.2% of costs), so net is about +0.19% per trade: "
-                  "positive but thin. It stops being breakeven at about $4,000 of capital: median position ~$860, drag ~0.28%, net ~+0.43%"),
+    "COST_NOTE": ("IBKR Tiered: 0.0035 a share with a 0.35 minimum an order, charged on entry and exit, plus 10 bps of "
+                  "slippage each side. On a 500 dollar position that is about 0.35% of the position, dominated by the order minimum; "
+                  "it falls to about 0.15% at 2,000 dollars a position. The cost is charged in the paper books, not estimated here"),
     "LEVELS_PER_SIDE": 3,
     "WORKERS": 4,
     "UNIVERSE_SIZE": 1500,  # حجم بركة المرشحين قبل الترتيب بحجم الدولار
@@ -561,7 +560,7 @@ def rank_pool(rows, cfg):
         r["score"] = scores.get(r["t"])
         if num(r.get("price")) and 1 <= num(r["price"]) <= 20:
             r["_bars"] = st.get("bars") or []
-        # الخطة: الستوب = الأكبر بين 2 ATR و2.5% من السعر (أرضية ضد الستوبات الضيقة)، الهدف ضعف المخاطرة
+        # الخطة: الستوب = الأكبر بين 2 ATR و2% من السعر (أرضية ضد الستوبات الضيقة)، والهدف أول مقاومة تحقق 1:2
         A = num(r.get("atr"))
         if P and A and P > 0:
             dist = max(2 * A, cfg["STOP_FLOOR_PCT"] * P)
@@ -979,8 +978,8 @@ def premarket_range(t):
 # ============================================================
 import urllib.request
 
-UA = {"User-Agent": "screener research screener@example.com", "Accept-Encoding": "gzip, deflate"}
-SEC_UA_HEADER = os.environ.get("SEC_UA") or "screener research screener@example.com"
+UA = {"User-Agent": os.environ.get("SEC_UA") or "BessHawk screener (contact through the repository)", "Accept-Encoding": "gzip, deflate"}
+SEC_UA_HEADER = os.environ.get("SEC_UA") or "BessHawk screener (contact through the repository)"
 SEC_FORMS = {"S-1", "S-1/A", "S-3", "S-3/A", "424B3", "424B4", "424B5", "F-3", "F-3/A", "8-K", "10-Q", "10-K"}
 
 
@@ -1984,10 +1983,9 @@ def top5_log(site, rows, cfg=None):
     _npick = sum(1 for r in rows if r.get("grade") in ("A", "B"))
     days.append({"date": day, "ranked": _ranked, "picks_published": _npick,
                  "basis": "top 5 by the server's own ranking at the close of this session, entry at the next open",
-                 "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
-                                  "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
-                 "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
-                                  "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
+                 "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 2,
+                                  "max_position_pct_of_capital": 0.5, "risk_target": None,
+                                  "selection": "first come by the server's rank"},
                  "costs": {"gross": "no cost applied",
                            "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
                                    "charged": "entry and exit", "slippage_bps_each_side": 10,
@@ -2020,10 +2018,9 @@ def top5_log(site, rows, cfg=None):
     _nA = sum(1 for r in rows if r.get("grade") == "A")
     days2.append({"date": day, "ranked": _ranked2, "a_names": _nA,
                   "basis": "every published A name at the close of this session, entry at the next open, same per-name risk as the top-5 plan",
-                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
-                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
-                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 4, "risk_per_name": 10.0,
-                                   "max_position_pct_of_capital": 0.25, "selection": "first come by the server's rank"},
+                  "capital_rule": {"book_capital": 1000.0, "max_concurrent_positions": 2,
+                                   "max_position_pct_of_capital": 0.5, "risk_target": None,
+                                   "selection": "first come by the server's rank"},
                   "costs": {"gross": "no cost applied",
                             "net": {"commission_per_share": 0.0035, "commission_min_per_order": 0.35,
                                     "charged": "entry and exit", "slippage_bps_each_side": 10,
@@ -2048,7 +2045,7 @@ def top5_log(site, rows, cfg=None):
 # ============================================================
 #  Advanced mode (bh-adv.js): نتايج أرباح + تجميع مطّلعين، سيرفر-سايد
 # ============================================================
-SEC_UA = os.environ.get("SEC_UA") or "BessHawk screener mohmed.elbess2018@gmail.com"
+SEC_UA = os.environ.get("SEC_UA") or "BessHawk screener (contact through the repository)"
 _ADV_LOCK = None
 _ADV_LAST = [0.0]
 _ADV_ERRS = []

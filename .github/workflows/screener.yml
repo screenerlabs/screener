@@ -104,6 +104,7 @@ jobs:
       - name: Run screener
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SEC_UA: ${{ secrets.SEC_UA }}
         run: |
           if [ "${{ steps.m.outputs.mode }}" = "restore" ] || [ "${{ steps.m.outputs.mode }}" = "book" ]; then
             echo "${{ steps.m.outputs.mode }} mode: deploying the saved payload, no scan"
