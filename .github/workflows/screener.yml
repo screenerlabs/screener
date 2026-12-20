@@ -70,7 +70,7 @@ jobs:
           rm -rf /tmp/art && mkdir -p /tmp/art
           gh run download "$RUN_ID" -n github-pages -D /tmp/art
           if [ -f /tmp/art/artifact.tar ]; then tar -xf /tmp/art/artifact.tar -C /tmp/art; fi
-          SCAN=$(find /tmp/art -name scan.json -path '*/data/api/*' | head -1)
+          SCAN=$(find /tmp/art -name scan.json -path '*/data/api/*' -not -path '*/data/api/egx/*' | head -1)
           test -n "$SCAN" || { echo "::error::no scan.json inside the artifact"; find /tmp/art | head -20; exit 1; }
           SRC=${SCAN%/data/api/scan.json}
           echo "artifact root: $SRC"
