@@ -2633,7 +2633,7 @@ function cardHTML(s) {
         <li><span>${L("احتمال الارتداد النهائي", "Final bounce probability")}</span><span>${pp(x.pBounce)}</span></li>
         <li><span>${L("الهدف (أقرب مقاومة)", "Target (nearest resistance)")}</span><span class="num">${f2(x.target)}</span></li>
         <li><span>${L("مستوى الإلغاء", "Stop level")}</span><span class="num">${f2(x.stop)}</span></li>
-        ${x.size ? `<li><span>${L("حجم الصفقة المقترح", "Suggested position")}</span><span><span class="num">${x.size.shares}</span> ${L("سهم", "shares")} · <span class="num">${CUR(mOf(s))}${big(x.size.value)}</span></span></li>
+        ${x.size ? `<li><span>${L("حجم الصفقة المقترح", "Suggested position")}</span><span><span class="num">${shN(x.size.shares)}</span> ${L("سهم", "shares")} · <span class="num">${CUR(mOf(s))}${big(x.size.value)}</span></span></li>
         <li><span>${L("خسارتك لو ضرب الإلغاء", "Your loss if stopped")}</span><span class="num">${CUR(mOf(s))}${f2(x.size.risk)}</span></li>` : `<li><span>${L("حجم الصفقة", "Position size")}</span><span class="small">${L("اكتب رأس مالك في الفلاتر", "Enter your capital in the filters")}</span></li>`}
         <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? x.rr.toFixed(2) + "×" : "—"}</span></li>
         <li><span>${L("درجة الارتداد", "Bounce score")}</span><span class="num">${x.bounce ?? "—"}</span></li>
@@ -3122,14 +3122,27 @@ function hawkSay(s, side) {
   if (s.d?.newsVerdict === "positive" && s.d?.newsQuality === "material") out.push(L("وعليه خبر إيجابي حقيقي", "it has real positive news"));
   return out.join(L("، ", ", ")) + L(`. الخطة: ستوب 2 ATR وهدف 4 ATR، وأقصى مدة ${x.maxDays || 20} جلسة.`, `. Plan: stop 2 ATR, target 4 ATR, max ${x.maxDays || 20} sessions.`);
 }
+/* عدد الأسهم: نقطة عشرية دايماً، من غير فواصل آلاف */
+function shN(v) {
+  const a = Math.abs(v), d = a >= 100 ? 0 : 3;
+  return Number(v).toFixed(d).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
+}
+/* العائد للمخاطرة الحقيقي من الأسعار المعلنة (مش من مسافة الـ ATR) */
+function rrReal(P, stop, target) {
+  if (P == null || stop == null || target == null) return null;
+  const risk = P - stop, rew = target - P;
+  if (!(risk > 0) || !(rew > 0)) return null;
+  return rew / risk;
+}
 function pickAsDay(s, i) {
   /* شكل كارت Gainers على اللونج. الأرقام كلها من خطة اللونج نفسها: ستوب 2 ATR (بأرضية 2%) وهدف 4 ATR و20 جلسة.
      قواعد الاختيار ما اتلمستش — ده عرض بس. */
   const x = s.x || {}, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0, P = n(s.price);
-  const stop = n(x.stop), target = n(x.target), rr = n(x.rr), sz = x.size || {};
+  const stop = n(x.stop), target = n(x.target), rr0 = n(x.rr), sz = x.size || {};
   const shares = sz.shares != null ? sz.shares : null;
   const loss = shares && stop ? (P - stop) * shares : null, gain = shares && target ? (target - P) * shares : null;
   const sup = n(x.sup);
+  const rr = rrReal(P, stop, target) ?? rr0;
   return `<div class="pick"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(s.t)}</span><span class="nm" dir="auto">${esc(s.name || "")}</span></span></div>
     <span class="num">${cur}${f2(P)} <small class="${up ? "up" : "down"}">${up ? "+" : ""}${f2(s.chg)}%</small></span></div>
     <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · أقرب دعم ${f2(sup)}` : ""}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
@@ -3137,16 +3150,16 @@ function pickAsDay(s, i) {
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
-    <p class="small"><b>${L(`الهدف: 4 أضعاف المخاطرة · أقصى مدة ${x.maxDays || 20} جلسة`, `Target: 4x the risk · max ${x.maxDays || 20} sessions`)}</b>
+    <p class="small"><b>${L(`الهدف: 4 ATR فوق الدخول · أقصى مدة ${x.maxDays || 20} جلسة`, `Target: 4 ATR above entry · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     <div class="keys">
       <div><small>${L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(P)}</span></div>
-      <div><small>${L("كام سهم", "Shares")}</small><span class="num">${shares != null ? shares : "—"}</span></div>
+      <div><small>${L("كام سهم", "Shares")}</small><span class="num">${shares != null ? shN(shares) : "—"}</span></div>
       <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(target)}</span></div>
       <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stop)}</span></div>
       <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span></div>
       <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up">${gain != null ? cur + f2(gain) : "—"}</span></div>
-      <div><small>${L("العائد للمخاطرة", "Reward / risk")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
+      <div><small>${L("العائد للمخاطرة (من الأسعار)", "Reward / risk (from the prices)")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>
     <div class="dayform"><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
@@ -3187,7 +3200,7 @@ async function hydratePicks() {
 }
 function pickHTML(s, side, soft) {
   const x = s.x || {}, sh = side === "short", p = sh ? x.sh : x, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0;
-  const entry = n(s.price), tgt = p.target, stp = p.stop, size = sh ? p.size : x.size, rr = p.rr;
+  const entry = n(s.price), tgt = p.target, stp = p.stop, size = sh ? p.size : x.size, rr = rrReal(entry, stp, tgt) ?? p.rr;
   const gain = size && tgt != null ? Math.abs(tgt - entry) * size.shares : null;
   const adv = PRO ? `<div class="keys" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><small>${sh ? L("المقاومة", "Resistance") : L("الدعم", "Support")}</small><span class="num">${f2(sh ? p.res : x.sup)}</span></div><div><small>${L("التقدير الجديد", "New score")}</small><span class="num">${x.newScore ?? "—"}</span></div><div><small>${L("العائد", "Reward")}</small><span class="num">${rr != null ? rr.toFixed(1) + "×" : "—"}</span></div><div><small>${L("المالية", "Financial")}</small><span class="num">${s.score ?? "—"}</span></div></div>` : "";
   return `<article class="pick ${sh ? "sh" : ""} ${soft ? "soft" : ""}">
@@ -3199,7 +3212,7 @@ function pickHTML(s, side, soft) {
     <details class="plan"><summary>${L("شوف الخطة", "See the plan")}</summary>
       <div class="keys">
         <div><small>${sh ? L("بيع على المكشوف عند", "Short at") : L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(entry)}</span></div>
-        <div><small>${L("كام سهم", "Shares")}</small><span class="num">${size ? size.shares : "—"}</span></div>
+        <div><small>${L("كام سهم", "Shares")}</small><span class="num">${size ? shN(size.shares) : "—"}</span></div>
         <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(tgt)}</span></div>
         <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stp)}</span></div>
       </div>
@@ -3558,7 +3571,7 @@ function shortPointHTML(s) {
       <li><span>${L("الهدف (أقرب دعم تحت)", "Target (nearest support below)")}</span><span class="num up">${f2(sh.target)}</span></li>
       <li><span>${L("الستوب (فوق المقاومة)", "Stop (above resistance)")}</span><span class="num down">${f2(sh.stop)}</span></li>
       <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${sh.rr != null ? sh.rr.toFixed(2) + "×" : "—"}</span></li>
-      ${sh.size ? `<li><span>${L("عدد الأسهم", "Shares")}</span><span class="num">${sh.size.shares}</span></li><li><span>${L("خسارتك لو ضرب الستوب", "Your loss if stopped")}</span><span class="num">${cur}${f2(sh.size.risk)}</span></li>` : ""}
+      ${sh.size ? `<li><span>${L("عدد الأسهم", "Shares")}</span><span class="num">${shN(sh.size.shares)}</span></li><li><span>${L("خسارتك لو ضرب الستوب", "Your loss if stopped")}</span><span class="num">${cur}${f2(sh.size.risk)}</span></li>` : ""}
     </ul>
     <p class="small">${L("قوة المقاومة: ", "Resistance strength: ")}${sh.agree ? L("يومي وأسبوعي متفقين · ", "daily and weekly agree · ") : ""}${sh.round ? L("رقم صحيح · ", "round number · ") : ""}${sh.nearMA ? L("قريب من متوسط · ", "near a moving average · ") : ""}${L("الاحتمال = محاكاة الهدف تحت والستوب فوق، معدّل بإشارات الضعف.", "Probability = simulation with target below and stop above, adjusted by weakness signals.")}</p>
   </div></details>`;
@@ -3611,7 +3624,7 @@ function simpleBody(s) {
   if (x.stop) keys.push([L("اخرج لو نزل تحت", "Exit if below"), cur + f2(x.stop)]);
   if (x.rr != null) keys.push([L("المخاطرة للعائد", "Risk:reward"), "1:" + (+x.rr.toFixed(1))]);
   if (x.maxDays) keys.push([L("أقصى مدة", "Max time"), L(`${x.maxDays} جلسة`, `${x.maxDays} sessions`)]);
-  if (x.size) keys.push([L("تشتري كام سهم", "Shares to buy"), String(x.size.shares)]);
+  if (x.size) keys.push([L("تشتري كام سهم", "Shares to buy"), shN(x.size.shares)]);
   else if (x.stop) keys.push([L("تشتري كام سهم", "Shares to buy"), L("اكتب رأس مالك فوق", "Enter capital above")]);
   return `<p class="verdict" dir="auto">${lines.join(" ")}</p>
     ${keys.length ? `<div class="keys">${keys.map(([a, b]) => `<div><small>${a}</small><span class="num">${esc(b)}</span></div>`).join("")}</div>` : ""}
