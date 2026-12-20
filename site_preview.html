@@ -4222,6 +4222,9 @@ function dayLongRow(s) {
   const orb = BHDay.orbSetup({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg }), vw = BHDay.vwapSetup({ bars: tb, flagAt }), trend = BHDay.trendUp(dly);
   const row = { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
     bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, pats: BHDay.patterns(tb),
+    pats2: BHDay.patternSignals(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
+    conf: BHDay.confirmUp(tb, avg),
+    pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
     zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, resM: dayMonthlyRes(dly, price),
     cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
   row.main = BHDay.mainSetup(row);
@@ -4385,6 +4388,8 @@ function daySetupHTML(r) {
     : L("مفيش إشارة تأكيد على الشارت دلوقتي (كسر قمة أول شمعة أو رجوع للـ VWAP).", "No confirmation setup on the chart right now (first-candle high break or a VWAP pullback).");
   return `<p>${trend}</p>${orbTxt ? `<p class="small">${orbTxt}</p>` : ""}${vwTxt ? `<p class="small">${vwTxt}</p>` : ""}<p class="small"><b>${which}</b>${tr.known && !tr.ok && r.main ? ` <b class="down">${L("الاتجاه اليومي مش صاعد، والاختبار من غيره خسران.", "The daily trend isn't up; without it the test lost.")}</b>` : ""}</p>`;
 }
+const CONFL = { aboveVwap: L("فوق VWAP", "above VWAP"), brokeHigh: L("كسر أعلى سعر الجلسة", "broke the session high"), rsiUp: L("RSI(5د) فوق 50 وصاعد", "5-min RSI above 50 and rising"), greenVol: L("شمعة خضراء بحجم أعلى من المتوسط", "green bar on above-average volume") };
+const P2L = { hammer: L("هامر", "hammer"), bullEngulfing: L("ابتلاع صاعد", "bullish engulfing"), morningStar: L("نجمة الصباح", "morning star"), dojiAtSupport: L("دوجي عند دعم", "doji at support"), doubleBottom: L("قاع مزدوج", "double bottom"), invHeadShoulders: L("رأس وكتفين مقلوب", "inverse head and shoulders"), cupHandle: L("كأس ويد", "cup and handle") };
 function dayLongCard(r, i) {
   const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, now = BHDay.plan({ side: "long", entry: r.price });
   const zoneTxt = z.status === "ok" ? L(`الدعم المشترك ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.map(tfName).join(" + ")}) · تحت السعر بـ ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}%`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.join(" + ")}) · ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}% below the price`)
@@ -4397,6 +4402,9 @@ function dayLongCard(r, i) {
     ${dayChartHTML(r)}
     <p class="small">${zoneTxt}</p>
     ${r.pats && r.pats.length ? `<p class="small">${L("أشكال على الشارت (مساعدة في القراءة، مش إشارة متجربة):", "Chart shapes (reading aids, not tested signals):")} ${dayPatHTML(r.pats)}</p>` : ""}
+    ${r.conf ? `<p class="small">${L("تأكيدات الصعود: ", "Bullish confirmations: ")}${r.conf.items.map(c => `<span class="chip ${c.ok ? "good" : ""}">${c.ok ? "✓" : "✗"} ${CONFL[c.k] || c.k}</span>`).join(" ")}</p>` : ""}
+    ${r.pend ? `<p class="small"><b>${L(`الدخول المعلّق: ${r.pend.kind === "support" ? "عند الدعم" : "عند VWAP"} $${f2(r.pend.level)} — تحت السعر بـ ${Math.abs(r.pend.distPct)}%`, `Pending entry: ${r.pend.kind === "support" ? "at support" : "at VWAP"} $${f2(r.pend.level)} — ${Math.abs(r.pend.distPct)}% under the price`)}</b></p>` : ""}
+    ${r.pats2 && r.pats2.length ? `<p class="small">${L("أنماط مسجّلة (بتتسجل كإشارة، مش حافة متحققة):", "Recorded patterns (logged as a signal, not a validated edge):")} ${r.pats2.map(x => `<span class="chip">${P2L[x.name] || x.name}</span>`).join(" ")}</p>` : ""}
     ${_tp.hi ? `<p class="small">${L(`فوقها مقاومة ${_tp.hi.tf === "W" ? "أسبوعي" : _tp.hi.tf === "M" ? "شهري" : "يومي"} عند $${f2(_tp.hi.res)} — للقراءة بس، مش هدف.`, `Above it there is a ${_tp.hi.tf === "W" ? "weekly" : _tp.hi.tf === "M" ? "monthly" : "daily"} resistance at $${f2(_tp.hi.res)} — for reading only, not the target.`)}</p>` : ""}
     ${_tp.src === "nores" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("مفيش مقاومة فوق الدخول — مفيش هدف محدد، فمفيش خطة.", "No resistance above the entry — no target, so no plan.")}</b></p>` : ""}
     ${_tp.src === "tight" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`الهدف عند أول مقاومة $${f2(_tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(_tp.res)} is too close — the risk is bigger than the reward.`)}</b> ${L("مفيش خطة معروضة للسهم ده دلوقتي.", "No plan is shown for this stock right now.")}</p>` : ""}

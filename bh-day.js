@@ -488,9 +488,124 @@
     return rows.slice().sort((a, b) => (b.ok - a.ok) || (bad(a) - bad(b)) || (up(a) - up(b)) || (nw(a) - nw(b)) || ((b.gap || 0) - (a.gap || 0)));
   }
 
+  /* ---------- أنماط الشموع والرسوم كإشارات مسجّلة (مش حافة متحققة) ----------
+     كل نمط بيتسجل باسمه على المرشح وعلى الصفقة عشان يتقاس لوحده بعدين. مش شرط دخول. */
+  function rsi(closes, n) {
+    n = n || 14;
+    const out = new Array(closes.length).fill(null);
+    if (closes.length < n + 1) return out;
+    let g = 0, l = 0;
+    for (let i = 1; i <= n; i++) { const d = closes[i] - closes[i - 1]; if (d > 0) g += d; else l -= d; }
+    let ag = g / n, al = l / n;
+    out[n] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+    for (let i = n + 1; i < closes.length; i++) {
+      const d = closes[i] - closes[i - 1];
+      ag = (ag * (n - 1) + Math.max(d, 0)) / n;
+      al = (al * (n - 1) + Math.max(-d, 0)) / n;
+      out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+    }
+    return out;
+  }
+
+  function patternSignals(rawBars, ctx) {
+    ctx = ctx || {};
+    const b = parseBars(rawBars), out = [];
+    if (b.length < 6) return out;
+    const n = b.length, last = b[n - 1], prev = b[n - 2], p2 = b[n - 3];
+    const L = levels(b, ctx), sup = (L.sup || []).map(z => z.p), vw = vwap(b), vwl = vw[n - 1];
+    const nearLevel = p => sup.some(s => Math.abs(p / s - 1) <= 0.006) || (vwl > 0 && Math.abs(p / vwl - 1) <= 0.006);
+    const body = r => Math.abs(r.c - r.o), rng = r => Math.max(r.h - r.l, 1e-9);
+    const avgBody = b.slice(-20).reduce((a, r) => a + body(r), 0) / Math.min(20, n);
+
+    /* شموع */
+    if (body(last) <= rng(last) * 0.35 && (Math.min(last.o, last.c) - last.l) >= 2 * body(last)
+        && (last.h - Math.max(last.o, last.c)) <= Math.max(body(last), rng(last) * 0.02) && nearLevel(last.l))
+      out.push({ name: "hammer", kind: "candle", side: "bull", at: last.t, price: r2(last.c) });
+    if (prev.c < prev.o && last.c > last.o && last.o <= prev.c && last.c >= prev.o && body(last) > body(prev))
+      out.push({ name: "bullEngulfing", kind: "candle", side: "bull", at: last.t, price: r2(last.c) });
+    if (p2.c < p2.o && body(p2) > avgBody * 0.8 && body(prev) <= avgBody * 0.45 && last.c > last.o && last.c >= (p2.o + p2.c) / 2)
+      out.push({ name: "morningStar", kind: "candle", side: "bull", at: last.t, price: r2(last.c) });
+    if (body(last) <= rng(last) * 0.1 && nearLevel(last.l))
+      out.push({ name: "dojiAtSupport", kind: "candle", side: "bull", at: last.t, price: r2(last.c) });
+
+    /* رسوم: قيعان ورقاب */
+    const sh = [], sl = [];
+    for (let i = 1; i < n - 1; i++) {
+      if (b[i].h >= b[i - 1].h && b[i].h >= b[i + 1].h) sh.push(i);
+      if (b[i].l <= b[i - 1].l && b[i].l <= b[i + 1].l) sl.push(i);
+    }
+    const recentLows = sl.filter(i => i >= n - 26);
+    /* قاع مزدوج: قاعان متقاربان، بينهم قمة، والتأكيد كسر القمة */
+    for (let x = recentLows.length - 1; x > 0; x--) {
+      const j = recentLows[x], i = recentLows.slice(0, x).reverse().find(k => j - k >= 3 && Math.abs(b[k].l / b[j].l - 1) <= 0.01);
+      if (i == null) continue;
+      const neck = Math.max(...b.slice(i, j + 1).map(r => r.h)), low = Math.min(b[i].l, b[j].l);
+      if (neck < low * 1.02) continue;
+      out.push({ name: "doubleBottom", kind: "chart", side: "bull", from: b[i].t, at: last.t,
+                 neckline: r2(neck), confirmed: last.c > neck });
+      break;
+    }
+    /* رأس وكتفين مقلوب: كتفان متقاربان ورأس أقل منهم */
+    if (recentLows.length >= 3) {
+      const [a, h, c] = recentLows.slice(-3);
+      const shoulderGap = Math.abs(b[a].l / b[c].l - 1);
+      if (b[h].l < Math.min(b[a].l, b[c].l) * 0.985 && shoulderGap <= 0.03) {
+        const neck = Math.max(...b.slice(a, c + 1).map(r => r.h));
+        out.push({ name: "invHeadShoulders", kind: "chart", side: "bull", from: b[a].t, at: last.t,
+                   neckline: r2(neck), confirmed: last.c > neck });
+      }
+    }
+    /* كأس ويد: قاع مدور، حافتان متقاربتان، ومقبض صغير — بيتسجل بس لما الشروط كلها تتحقق */
+    if (n >= 22) {
+      const win = b.slice(-Math.min(n, 40));
+      const k = win.length, rimA = Math.max(...win.slice(0, Math.ceil(k * 0.2)).map(r => r.h));
+      const rimB = Math.max(...win.slice(-Math.ceil(k * 0.2)).map(r => r.h));
+      const bottom = Math.min(...win.map(r => r.l));
+      const depth = Math.min(rimA, rimB) - bottom;
+      const handle = win.slice(-5), handleLow = Math.min(...handle.map(r => r.l));
+      const pull = (Math.min(rimA, rimB) - handleLow) / Math.max(depth, 1e-9);
+      if (depth >= Math.min(rimA, rimB) * 0.08 && Math.abs(rimA / rimB - 1) <= 0.03 && pull <= 0.34 && last.c >= Math.min(rimA, rimB) * 0.99)
+        out.push({ name: "cupHandle", kind: "chart", side: "bull", from: win[0].t, at: last.t, reliable: true,
+                   neckline: r2(Math.min(rimA, rimB)), depth: r2(depth) });
+    }
+    return out;
+  }
+
+  /* ---------- تأكيدات الصعود الأربعة اللي وافق عليها ---------- */
+  function confirmUp(rawBars, avgVol5m) {
+    const b = parseBars(rawBars), items = [];
+    if (b.length < 16) return { ok: false, items, why: "noBars" };
+    const n = b.length, last = b[n - 1], vw = vwap(b);
+    const R = rsi(b.map(r => r.c), 14);
+    const priorHigh = Math.max(...b.slice(0, n - 1).map(r => r.h));
+    const vols = b.slice(-20).map(r => r.v || 0), avgV = vols.reduce((a, x) => a + x, 0) / Math.max(vols.length, 1);
+    const base = num(avgVol5m) > 0 ? num(avgVol5m) : avgV;
+    const r1 = R[n - 1], r0 = R[n - 2];
+    items.push({ k: "aboveVwap", ok: last.c > vw[n - 1], val: r2(vw[n - 1]) });
+    items.push({ k: "brokeHigh", ok: last.c > priorHigh, val: r2(priorHigh) });
+    items.push({ k: "rsiUp", ok: r1 != null && r0 != null && r1 > 50 && r1 >= r0, val: r1 == null ? null : r2(r1) });
+    items.push({ k: "greenVol", ok: last.c > last.o && (last.v || 0) > base, val: r2(base) });
+    return { ok: items.every(i => i.ok), items, passed: items.filter(i => i.ok).length };
+  }
+
+  /* ---------- الدخول المعلّق: الدعم أو VWAP، الأقرب للسعر ---------- */
+  function pendingEntry(rawBars, ctx) {
+    const b = parseBars(rawBars);
+    if (!b.length) return null;
+    const price = b[b.length - 1].c, L = levels(b, ctx || {}), vw = vwap(b)[b.length - 1];
+    const cands = [];
+    const s = (L.sup || [])[0];
+    if (s && s.p > 0 && s.p < price) cands.push({ kind: "support", level: s.p });
+    if (vw > 0 && vw < price) cands.push({ kind: "vwap", level: r2(vw) });
+    if (!cands.length) return null;
+    cands.sort((a, c) => (price - a.level) - (price - c.level));
+    const best = cands[0];
+    return { kind: best.kind, level: r2(best.level), distPct: r2((best.level / price - 1) * 100), options: cands.map(c => ({ kind: c.kind, level: r2(c.level) })) };
+  }
+
   /* what the backtest says, for the journal comparison */
   const BASELINE = { longAuto: -6.0, random: -6.2, longZone: -0.3, shortRule2326: 0.4, shortRule1922: 2.9,
     chase: -7.5, orbUp: 4.7, orbUpN: 42, vwapUp90: -0.4, vwapUp90N: 85, bothUp: 0.5, bothUpN: 109, orbAll: -7.5, vwapAll: -4.0, partial: -8.3 };
 
-  return { RULES, BASELINE, TF_ORDER, preCheck, preRank, trendUp, flagBar, orbSetup, vwapSetup, mainSetup, setupRank, slotOf, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
+  return { RULES, BASELINE, TF_ORDER, rsi, patternSignals, confirmUp, pendingEntry, preCheck, preRank, trendUp, flagBar, orbSetup, vwapSetup, mainSetup, setupRank, slotOf, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
 });
