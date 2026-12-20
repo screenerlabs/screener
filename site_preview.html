@@ -3061,7 +3061,9 @@ const trPL = (z, px) => { const p = px ?? z.exit ?? z.last; if (p == null || !z.
 async function paperShort(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {}, sh = x.sh; if (!sh) return;
-  const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: n(s.price), shares: sh.size?.shares || 100, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: n(s.price), note: "" };
+  const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? 500 / px : null);
+  if (!(qty > 0) || !(n(sh.stop) > 0) || !(n(sh.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
+  const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px, shares: qty, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: px, note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
@@ -3080,7 +3082,9 @@ function trBar(z) {
 async function paperOpen(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {};
-  const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: n(s.price), shares: x.size?.shares || 100, stop: x.stop ?? null, target: x.target ?? null, atr: x.atr ?? null, maxDays: x.maxDays || 20, signalDate: today(), newScore: x.newScore ?? null, reason: x.grade === "A" || x.grade === "B" ? "grade" + x.grade : x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
+  const px0 = n(s.price), qty0 = n(x.size && x.size.shares) ?? (px0 > 0 ? 500 / px0 : null);
+  if (!(qty0 > 0) || !(n(x.stop) > 0) || !(n(x.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
+  const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px0, shares: qty0, stop: x.stop ?? null, target: x.target ?? null, atr: x.atr ?? null, maxDays: x.maxDays || 20, signalDate: today(), newScore: x.newScore ?? null, reason: x.grade === "A" || x.grade === "B" ? "grade" + x.grade : x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
   if (await trSave(z)) setStatus(L(`فتحت صفقة تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`));
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
