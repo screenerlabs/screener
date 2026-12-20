@@ -4584,11 +4584,14 @@ function daySignalLine(r) {
         `${up ? "buying strength" : "selling strength"} (body ${bodyPct.toFixed(2)}%${bodyShare != null ? bodyShare >= 0.6 ? ", decisive" : bodyShare <= 0.25 ? ", indecisive" : "" : ""})`);
   const liq = mult == null ? L("سيولة غير معروفة (مفيش متوسط)", "liquidity unknown (no average)")
     : L(`سيولة ${mult >= 2 ? "ضخمة" : mult >= 1.2 ? "متوسطة" : "عادية"} (${mult.toFixed(1)}×)`, `${mult >= 2 ? "huge" : mult >= 1.2 ? "medium" : "normal"} liquidity (${mult.toFixed(1)}x)`);
-  let rv = null;
+  let rv = null, rvTf = "15 دقيقة", rvTfEn = "15-minute";
   try { const rs = BHDay.rsi(agg.map(b => b.c), 14); rv = rs[rs.length - 1]; } catch (e) {}
-  const rsiTxt = rv == null ? L("RSI غير متاح (شموع 15 دقيقة قليلة)", "RSI not available (too few 15-minute bars)")
-    : L(`RSI(14) على 15 دقيقة = ${rv.toFixed(0)} ${rv >= 70 ? "— تشبع شراء، الصعود ممكن يكون متأخر" : rv <= 30 ? "— تشبع بيع، ممكن يرتد" : "— في النص، مفيش تطرف"}`,
-        `RSI(14) on 15-minute = ${rv.toFixed(0)} ${rv >= 70 ? "— overbought, the move may be late" : rv <= 30 ? "— oversold, a bounce is possible" : "— mid-range, no extreme"}`);
+  if (rv == null) {                     /* شموع 15 دقيقة مش كفاية: نقرا على 5 دقايق ونقول كده صريح */
+    try { const r5 = BHDay.rsi(bars.map(b => b[4]), 14); rv = r5[r5.length - 1]; rvTf = "5 دقايق (شموع 15 مش كفاية)"; rvTfEn = "5-minute (not enough 15-minute bars)"; } catch (e) {}
+  }
+  const rsiTxt = rv == null ? L("RSI مش متاح", "RSI not available")
+    : L(`RSI(14) على ${rvTf} = ${rv.toFixed(0)} ${rv >= 70 ? "— تشبع شراء، الصعود ممكن يكون متأخر" : rv <= 30 ? "— تشبع بيع، ممكن يرتد" : "— في النص، مفيش تطرف"}`,
+        `RSI(14) on ${rvTfEn} = ${rv.toFixed(0)} ${rv >= 70 ? "— overbought, the move may be late" : rv <= 30 ? "— oversold, a bounce is possible" : "— mid-range, no extreme"}`);
   const bear = [...new Set(pats.filter(x => x.side === "bear").map(x => sigName(x.name)))];
   const lastRed = lastC.c < lastC.o && (lastC.h > lastC.l ? Math.abs(lastC.c - lastC.o) / (lastC.h - lastC.l) >= 0.5 : false);
   const warnBits = [];
