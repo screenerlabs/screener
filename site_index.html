@@ -4469,6 +4469,8 @@ $("langSel").addEventListener("change", () => {
 applyStatic();
 
 render();
+setTimeout(function () { hydratePicks(); }, 800);
+setTimeout(function () { hydratePicks(); }, 3000);
 
 /* برة Claude: الحفظ في المتصفح، ومصدر البيانات من window.BH_ASK */
 function localDB() {
