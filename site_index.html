@@ -3987,7 +3987,7 @@ function dayLongCard(r, i) {
 function dayPreProvParts(r) {
   /* خطة مبدئية لحد ما أول شمعة 5 دقايق تظهر: الدخول عند أعلى سعر قبل الفتح،
      والستوب تحت أقل سعر قبل الفتح (نفس فكرة قاعدة أول شمعة)،
-     والهدف أول مقاومة فوق الدخول من فريمات نفس السهم، ولو مفيش مقاومة 4 أضعاف المخاطرة. */
+     والهدف أول مقاومة فوق الدخول من فريمات نفس السهم، ولو مفيش مقاومة مفيش خطة. */
   const entry = n(r.preHigh);
   if (!(entry > 0)) return { plan: null, src: "none", res: null };
   const dly = Array.isArray(r.daily) ? r.daily : [], atr = BHDay.atr14(dly);
@@ -4131,7 +4131,7 @@ function dayResTop(r, entry) {
   return dayResPick(r, entry).res;
 }
 function dayPlanTarget(r, entry, stop) {
-  /* الهدف = أول مقاومة فوق الدخول. مفيش مقاومة → 4 أضعاف المخاطرة.
+  /* الهدف = أول مقاومة فوق الدخول من فريمات الشورت. مفيش مقاومة → مفيش خطة ولا هدف.
      مقاومة قريبة أوي (صافي العائد أقل من المخاطرة) → مفيش خطة، والكارت بيقول السبب. */
   if (!(entry > 0) || !(stop > 0) || stop >= entry) return { plan: null, src: "none", res: null, tf: null };
   const rp = dayResPick(r, entry);
@@ -4145,7 +4145,6 @@ function dayTargetLabel(t) {
   if (!t) return "";
   if (t.src === "res") { const tf = t.tf === "5m" ? L("5 دقايق", "5m") : t.tf === "30m" ? L("نص ساعة", "30m") : t.tf === "1h" ? L("ساعة", "1h") : L("5 دقايق", "5m"); return L(`الهدف: أول مقاومة (${tf}) $${f2(t.res)}`, `Target: first resistance (${tf}) $${f2(t.res)}`); }
   if (t.src === "nores") return L("مفيش مقاومة فوق — مفيش هدف محدد", "No resistance above — no target set");
-  if (t.src === "4x") return L("الهدف: 4 أضعاف المخاطرة (مفيش مقاومة فوق)", "Target: 4x the risk (no resistance above)");
   return "";
 }
 function dayLongPlanParts(r, entryOverride) {
