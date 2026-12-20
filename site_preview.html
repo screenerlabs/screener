@@ -158,7 +158,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
     <details class="filt" id="filt">
     <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4a1c" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg><span id="filtT">الفلاتر</span><em id="filtE">عدّل ▾</em></summary>
     <div class="grid">
-      <div><label for="mkt">السوق</label><select id="mkt"><option value="US">الأمريكي</option><option value="EGX">المصري (EGX)</option></select></div>
+      <div><label for="mkt">السوق</label><select id="mkt"><option value="US">US.Market</option><option value="EGX">EG.Market</option></select></div>
       <div><label for="minP">أقل سعر $</label><input id="minP" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
       <div><label for="maxP">أعلى سعر $</label><input id="maxP" type="number" inputmode="decimal" min="0" step="0.5" value="" placeholder="من غير حد"></div>
       <div class="adv"><label for="cnt">عدد الأسهم</label><select id="cnt"><option>5</option><option>8</option><option>10</option><option selected>12</option></select></div>
@@ -1562,6 +1562,8 @@ const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a
 const cfg = () => ({ mkt: $("mkt").value === "EGX" ? "EGX" : "US", min: n($("minP").value) ?? 2, max: n($("maxP").value) || Infinity, cnt: +$("cnt").value, rel: n($("minRel").value) ?? 0, dv: (n($("minDV").value) ?? 5) * 1e6, longT: n($("longT").value) ?? 65, shortT: n($("shortT").value) ?? 35, sort: $("sort").value, minGrade: $("minGrade").value, capital: n($("capital").value), risk: n($("riskPct").value) ?? 1 });
 
 const isEG = () => cfg().mkt === "EGX";
+const EGX_DAY_NOTE = () => L("Gainers وLosers على السوق الأمريكي بس: مفيش جلسة قبل الفتح في البورصة المصرية، ومفيش بيع على المكشوف، ومصدر بيانات الخمس دقايق عندنا أمريكي. اختار US.Market للوضعين دول، أو استخدم Long للسوق المصري.", "Gainers and Losers are US-only: the Egyptian exchange has no pre-market session and no short selling, and our five-minute data source is US. Pick US.Market for these two modes, or use Long for the Egyptian market.");
+
 const mOf = s => s && s.m === "EGX" ? "EGX" : "US";
 const CUR = m => m === "EGX" ? L("ج.م ", "EGP ") : "$";
 const BENCH = m => m === "EGX" ? "EGX30" : "SPY";
@@ -2156,6 +2158,7 @@ function errMsg(e) {
   const code = e && e.code;
   if (code === "rate_limited") return L("وصلت لحد الاستخدام مؤقتاً. انتظر قليلاً ثم أعد المحاولة.", "Usage limit reached for now. Wait a bit and try again.");
   if (code === "not_granted") return L("يحتاج التطبيق إذنك لاستخدام Claude. اضغط الزر مرة أخرى ووافق.", "The app needs your permission to use Claude. Tap the button again and allow it.");
+  if (code === "no_data" && isEG()) return L("مفيش لوحة منشورة للسوق المصري لحد دلوقتي. الفحص المصري مش متشغّل على السيرفر، فمفيش أرقام أعرضها بدل ما أخترعها.", "There is no published Egyptian board yet. The EGX scan is not running on the server, so there are no numbers to show rather than made-up ones.");
   return L("تعذر جلب البيانات: ", "Could not fetch data: ") + (e && e.message ? e.message : L("خطأ غير معروف", "unknown error"));
 }
 
@@ -3573,9 +3576,9 @@ function syncControls() {
 function applyStrat() {
   document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
   if ($("stratSel")) $("stratSel").value = STRAT;
-  $("stratNote").textContent = STRAT === "fade" ? L("Losers: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Losers: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven.")
+  $("stratNote").textContent = (STRAT !== "simple" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "fade" ? L("Losers: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Losers: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven.")
     : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. شورت: فجوة الافتتاح. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
-    : L("Long: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Long: A/B grades for stocks near support with good financials.");
+    : L("Long: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Long: A/B grades for stocks near support with good financials."));
 }
 const ADV_WHY = { noBars: ["مفيش بيانات أسعار كفاية", "Not enough price data"], under1: ["سعره أقل من 1$", "Price under $1"], over20: ["سعره أكتر من 20$", "Price over $20"], lowLiq: ["تداوله أقل من مليون$ في اليوم", "Trades under $1M a day"],
   offering: ["عليه طرح أسهم في آخر 60 يوم", "Share offering in the last 60 days"], jumpSmall: ["طلع أقل من 10% بعد النتايج", "Rose less than 10% after results"], earnTomorrow: ["النتايج نزلت النهارده، الإشارة بتتحسب بكرة على الإغلاق", "Results came out today; the signal is checked at tomorrow's close"],
@@ -3751,6 +3754,7 @@ function dayShortRow(s) {
   return { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.price), open: n(s.open), prevClose: n(s.prevClose), ok: !!g.ok, why: g.why || [], gap: g.gap, atr: g.atr, cat: BHDay.catalyst(s) };
 }
 async function dayScan(kind) {
+  if (isEG()) { setStatus("<b>" + EGX_DAY_NOTE() + "</b>"); return; }
   if (busy) { setStatus("<b>" + L("فيه فحص شغال دلوقتي. استنى لحد ما يخلص.", "A scan is already running. Wait for it to finish.") + "</b>"); return; }
   if (!sample) { setStatus("<b>" + L("مصدر البيانات مش جاهز.", "The data source isn't ready.") + "</b>"); return; }
   busy = true; stopAll = false; lock();
@@ -4232,6 +4236,7 @@ async function fadeCheck(o) {
 }
 
 async function fadeScan() {
+  if (isEG()) { setStatus("<b>" + EGX_DAY_NOTE() + "</b>"); return; }
   if (busy || !sample) return;
   busy = true; lock(); setStatus('<span class="spin"></span> ' + L("بدوّر على أسهم نازلة 10%+ قبل الفتح…", "Looking for stocks down 10%+ pre-market…"));
   try {
@@ -4353,7 +4358,7 @@ const LBL = {
   minDV: ["أقل قيمة تداول (مليون)", "Min traded value (M)"], longT: ["طويل الأجل من درجة", "Long-term from score"], shortT: ["بيع على المكشوف حتى درجة", "Short sell up to score"],
   sort: ["رتّب حسب", "Sort by"], minGrade: ["أقل تقدير", "Minimum grade"], capital: ["رأس مالك (لحساب الصفقة)", "Your capital (for sizing)"], riskPct: ["المخاطرة في الصفقة %", "Risk per trade %"], hideNA: ["إخفاء البيانات الناقصة", "Hide incomplete data"]
 };
-const OPTS = { mkt: [["الأمريكي", "US"], ["المصري (EGX)", "Egypt (EGX)"]], sort: [["الحجم النسبي", "Relative volume"], ["الدرجة المالية", "Financial score"], ["درجة الارتداد", "Bounce score"], ["القرب من الدعم", "Closeness to support"], ["التقدير A/B/C", "Grade A/B/C"]], minGrade: [["الكل", "All"], ["B فأعلى", "B and up"], ["A بس", "A only"]], hideNA: [["لا، اعرضها", "No, show them"], ["أيوه، اخفيها", "Yes, hide them"]] };
+const OPTS = { mkt: [["US.Market", "US"], ["EG.Market", "EGX"]], sort: [["الحجم النسبي", "Relative volume"], ["الدرجة المالية", "Financial score"], ["درجة الارتداد", "Bounce score"], ["القرب من الدعم", "Closeness to support"], ["التقدير A/B/C", "Grade A/B/C"]], minGrade: [["الكل", "All"], ["B فأعلى", "B and up"], ["A بس", "A only"]], hideNA: [["لا، اعرضها", "No, show them"], ["أيوه، اخفيها", "Yes, hide them"]] };
 function applyStatic() {
   const h = document.documentElement; h.lang = LANG; h.dir = LANG === "en" ? "ltr" : "rtl";
   for (const id in LBL) { const l = document.querySelector(`label[for="${id}"]`); if (l) l.textContent = L(...LBL[id]); }
@@ -4374,6 +4379,7 @@ function applyStatic() {
 }
 $("mkt").addEventListener("change", () => {
   const eg = isEG();
+  if (eg && (STRAT === "advanced" || STRAT === "fade")) setStatus("<b>" + EGX_DAY_NOTE() + "</b>");
   $("minP").value = eg ? "1" : "2"; $("maxP").value = eg ? "50" : ""; $("minDV").value = "5";
   try { localStorage.setItem(KEY + ".mkt", $("mkt").value); } catch (e) {}
   if (state.tab === "short" || state.tab === "acc") {} applyStatic(); render(); lock();
