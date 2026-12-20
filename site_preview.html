@@ -4295,7 +4295,7 @@ function fadeHTML() {
 
 /* ---------- الأحداث ---------- */
 $("scan").addEventListener("click", () => (STRAT === "advanced" ? dayScan(state.tab === "dshort" ? "short" : dayPreTime() ? "pre" : "long") : STRAT === "fade" ? fadeScan() : scan()));
-$("stratSel").addEventListener("change", () => { const _v = $("stratSel").value; STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple"; try { localStorage.setItem("bh.strat", STRAT); } catch (e) {} applyStrat(); save(); render(); });
+$("stratSel").addEventListener("change", () => { const _v = $("stratSel").value; STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple"; try { localStorage.setItem("bh.strat", STRAT); } catch (e) {} applyStrat(); save(); render(); lock(); });
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
