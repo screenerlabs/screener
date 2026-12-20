@@ -3109,7 +3109,7 @@ function dayJournalHTML(list) {
   const row = (lab, x, base) => `<div class="brow"><span>${lab}</span><span class="num">${x ? `${x.n} · ${x.avg < 0 ? "−" : "+"}$${f2(Math.abs(x.avg))} · ${pp(x.win)}` : "—"}</span><span class="small">${L("الاختبار", "test")} ${base}</span></div>`;
   const stale = list.filter(z => z.kind === "day" && z.status === "open" && z.opened < today());
   return `<h3>${L("دفتر المضاربة (العدد · متوسط الصافي · نسبة الكسب)", "Day-trading journal (count · avg net · win rate)")}</h3>
-    ${row(L("لونج كسر قمة أول 5 دقايق", "Long, first 5-min high break"), g("dayOrb"), "+$4.7")}${row(L("لونج رجوع للـ VWAP", "Long, VWAP pullback"), g("dayVwap"), "−$0.4")}    ${row(L("لونج عند الدعم المشترك", "Long at the shared support"), g("dayZone"), "−$0.3")}${row(L("لونج دخول تاني", "Long, other entry"), g("dayLong"), "−$6 … −$11")}${row(L("شورت الفجوة", "Gap short"), g("dayShort"), "+$0.4")}
+    ${row(L("لونج كسر قمة أول 5 دقايق", "Long, first 5-min high break"), g("dayOrb"), "+$4.7")}${row(L("لونج رجوع للـ VWAP", "Long, VWAP pullback"), g("dayVwap"), "−$0.4")}    ${row(L("لونج عند الدعم المشترك", "Long at the shared support"), g("dayZone"), "−$0.3")}${row(L("لونج دخول تاني", "Long, other entry"), g("dayLong"), "−$6 … −$11")}
     <p class="small" style="margin-top:6px">${L("أرقام الاختبار دي من 60 يوم بس (أكتوبر–ديسمبر 2026) على شموع 5 دقايق، ومش مثبتة. مطاردة كل سهم طاير −$7.5 للصفقة، كسر قمة أول 5 دقايق مع اتجاه صاعد +$4.7 على 42 صفقة، رجوع للـ VWAP في أول 90 دقيقة −$0.4 على 85 صفقة، والاتنين مع بعض +$0.5 على 109 صفقة. العينة صغيرة والنتيجة مش مضمونة.",
       "These test numbers come from only 60 days (October–December 2026) on 5-minute candles, and they are unproven. Chasing every mover −$7.5 a trade, first-5-minute high break with an uptrend +$4.7 on 42 trades, VWAP pullback in the first 90 minutes −$0.4 on 85 trades, both together +$0.5 on 109 trades. The sample is small and the result is not guaranteed.")}</p>
     ${stale.length ? `<p class="down"><b>${L(`فيه ${stale.length} صفقة يومية لسه مفتوحة من يوم فات. اقفلها بسعر خروجك الحقيقي.`, `${stale.length} day trade(s) still open from an earlier day. Close them at your real exit price.`)}</b></p>` : ""}`;
@@ -4111,7 +4111,7 @@ function applyStrat() {
   document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
   if ($("stratSel")) $("stratSel").value = STRAT;
   $("stratNote").textContent = (STRAT === "advanced" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "fade" ? (isEG() ? L("Losers على المصري: أسهم 5–20 ج.م نازلة 10%+ من افتتاح الجلسة (مفيش pre-market)، والهدف ارتداد. العينة مش مثبتة.", "Losers on EGX: 5–20 EGP names down 10%+ from the session open (no pre-market), aiming at a bounce. The sample is not proven.") : L("Losers: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Losers: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven."))
-    : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. شورت: فجوة الافتتاح. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
+    : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. لوزرز: ارتداد لونج بعد نزول 10%+. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
     : L("Long: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Long: A/B grades for stocks near support with good financials."));
 }
 const ADV_WHY = { noBars: ["مفيش بيانات أسعار كفاية", "Not enough price data"], under1: ["سعره أقل من 1$", "Price under $1"], over20: ["سعره أكتر من 20$", "Price over $20"], lowLiq: ["تداوله أقل من مليون$ في اليوم", "Trades under $1M a day"],
@@ -4215,7 +4215,7 @@ function advHTML() {
 }
 
 
-/* ---------- Advanced = مضاربة يومية (bh-day.js): تاب «لونج» (الأسهم الطايرة) وتاب «شورت» (فجوة الافتتاح). خاص بـ Advanced بس ---------- */
+/* ---------- Advanced = مضاربة يومية: تاب «لونج» (الأسهم الطايرة) وتاب «لوزرز» (ارتداد لونج). خاص بـ Advanced بس ---------- */
 let DAYRAW = {};   // البيانات الخام للفحص الأخير (مش بتتحفظ في المتصفح لأنها كبيرة)
 const DAY_WHY = { noBars: ["مفيش شموع 5 دقايق", "No 5-minute bars"], under1: ["سعره أقل من 1$", "Under $1"], over20: ["سعره أكتر من 20$", "Over $20"], chgSmall: ["طالع أقل من 10% النهارده", "Up less than 10% today"],
   noAvgVol: ["مفيش متوسط حجم للمقارنة", "No average volume to compare"], noBurst: ["مفيش سيولة مفاجئة (أقل من 5 أضعاف)", "No volume burst (under 5x)"], offHigh: ["بعيد عن أعلى سعر في اليوم بأكتر من 3%", "More than 3% off the high of day"], thin: ["تداوله ضعيف", "Thin trading"],
