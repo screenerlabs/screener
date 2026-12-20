@@ -72,7 +72,7 @@ jobs:
           if [ -f /tmp/art/artifact.tar ]; then tar -xf /tmp/art/artifact.tar -C /tmp/art; fi
           SCAN=$(find /tmp/art -name scan.json -path '*/data/api/*' | head -1)
           test -n "$SCAN" || { echo "::error::no scan.json inside the artifact"; find /tmp/art | head -20; exit 1; }
-          SRC=$(dirname "$(dirname "$(dirname "$SCAN")")")
+          SRC=${SCAN%/data/api/scan.json}
           echo "artifact root: $SRC"
           rm -rf site && mkdir -p site && cp -a "$SRC"/. site/
           python -c "import json;s=json.load(open('site/data/api/scan.json'));print('restored scan:',s.get('asOf'),'stocks',len(s.get('stocks') or []),'picks',sum(1 for x in (s.get('stocks') or []) if x.get('grade') in ('A','B')))"
