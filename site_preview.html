@@ -2298,7 +2298,7 @@ async function analyzeOne() {
 function lock() {
   const off = busy || !sample;
   $("scan").disabled = off; $("oneBtn").disabled = off;
-  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "fade" ? L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers") : STRAT === "advanced" ? (state.tab === "dshort" ? L("افحص فجوات الافتتاح", "Scan opening gaps") : dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الأسهم الطايرة", "Scan flying stocks")) : L("ابدأ الفحص", "Start scan");
+  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "fade" ? (isEG() ? L("افحص النازلة من الافتتاح", "Scan the losers from the open") : L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")) : STRAT === "advanced" ? (state.tab === "dshort" ? L("افحص فجوات الافتتاح", "Scan opening gaps") : dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الأسهم الطايرة", "Scan flying stocks")) : L("ابدأ الفحص", "Start scan");
   document.querySelectorAll("[data-accbtn]").forEach(b => b.disabled = busy || !sample || !db);
   document.querySelectorAll("[data-ext]").forEach(b => { b.disabled = busy || !sample; b.textContent = busy ? L("جاري الفحص…", "Scanning…") : extBtnLabel(); });
 }
