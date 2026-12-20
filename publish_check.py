@@ -80,6 +80,13 @@ def check_market(site, sub, mk):
         print("  %s: %d سهم فشل التحليل:" % (mk, len(fails)))
         for t, why in list(fails.items())[:6]:
             print("    - %s: %s" % (t, why))
+    # لو الخطة اتشالت من الاختيارات كلها، ده فشل بيانات (شموع ناقصة) مش قاعدة جديدة
+    picks = scan.get("picks") or []
+    if mk == "US" and picks:
+        withplan = sum(1 for x in picks if x.get("stop") is not None and x.get("target") is not None)
+        if withplan * 2 < len(picks):
+            errs.append("%s: %d من %d اختيار بدون خطة (ستوب/هدف) — الشموع ناقصة، ممنوع ننشر"
+                        % (mk, len(picks) - withplan, len(picks)))
     if stocks and complete < MIN_STOCKS[mk]:
         errs.append("%s: أسهم مكتملة %d أقل من الحد الأدنى %d" % (mk, complete, MIN_STOCKS[mk]))
     if thin:

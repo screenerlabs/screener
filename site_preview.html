@@ -2182,7 +2182,7 @@ async function pollBoard() {
     const j = await r.json();
     const v = String(j.v || "");
     if (!v) return;
-    if (!boardVerSeen) { boardVerSeen = v; state.boardVer = v; return; }
+    if (!boardVerSeen) { boardVerSeen = v; state.boardVer = v; try { render(); } catch (e) {} return; }
     if (v === boardVerSeen) return;
     boardVerSeen = v;
     const el = document.activeElement;
@@ -2196,7 +2196,8 @@ setInterval(pollBoard, 60000);
 function freshLine() {
   const v = state.boardVer ? " · " + L("نسخة ", "build ") + state.boardVer : "";
   if (!state.boardAt) return state.stocks.length ? L("نسخة محفوظة — مش قادر أوصل للوحة", "Saved copy — cannot reach the board") : "";
-  return L("اللوحة: ", "Board: ") + state.boardAt + (state.boardStale ? " · " + L("قديمة", "old") : "") + v;
+  const age = boardAge();
+  return L("اللوحة: ", "Board: ") + state.boardAt + (age ? " · " + age : "") + (state.boardStale ? " · " + L("قديمة", "old") : "") + v;
 }
 function boardAge() {
   if (cfg().mkt !== "EGX") return "";
@@ -3393,7 +3394,7 @@ async function hydratePicks() {
     const j = await fetch(path + "&t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     state.boardAt = (j.dayMoves && j.dayMoves.dataTime) || j.asOf || "";
     state.boardStale = !!(j.dayMoves && j.dayMoves.stale);
-    state.boardVer = String((j.stamp && j.stamp.v) || j.v || "");
+    state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
     state.boardSeenAt = Date.now();
     applyPicks(state.stocks, j); save(); render();
   } catch (e) {}
