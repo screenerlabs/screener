@@ -2173,6 +2173,31 @@ async function fetchRegime(mk) {
     save(); renderRegime();
   } catch (e) {}
 }
+/* الصفحة بتسأل عن بصمة اللوحة كل دقيقة، ولما تتغير بتجيب الجديد لوحدها */
+let boardVerSeen = "";
+async function pollBoard() {
+  try {
+    const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    const j = await r.json();
+    const v = String(j.v || "");
+    if (!v) return;
+    if (!boardVerSeen) { boardVerSeen = v; state.boardVer = v; return; }
+    if (v === boardVerSeen) return;
+    boardVerSeen = v;
+    const el = document.activeElement;
+    const typing = el && /INPUT|TEXTAREA|SELECT/.test(el.tagName);
+    if (!typing) { location.replace(location.pathname + "?v=" + encodeURIComponent(v)); return; }
+    hydratePicks();
+  } catch (e) {}
+}
+setTimeout(pollBoard, 4000);
+setInterval(pollBoard, 60000);
+function freshLine() {
+  const v = state.boardVer ? " · " + L("نسخة ", "build ") + state.boardVer : "";
+  if (!state.boardAt) return state.stocks.length ? L("نسخة محفوظة — مش قادر أوصل للوحة", "Saved copy — cannot reach the board") : "";
+  return L("اللوحة: ", "Board: ") + state.boardAt + (state.boardStale ? " · " + L("قديمة", "old") : "") + v;
+}
 function boardAge() {
   if (cfg().mkt !== "EGX") return "";
   const raw = String(state.boardAt || "");
@@ -2495,7 +2520,7 @@ function render() {
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
-  $("meta").textContent = state.stocks.length ? (state.asOf ? L("البيانات: ", "Data: ") + state.asOf : "") : "";
+  $("meta").textContent = state.stocks.length ? ((state.asOf ? L("البيانات: ", "Data: ") + state.asOf : "") + (freshLine() ? " · " + freshLine() : "")) : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
   if (state.tab === "hawk") { $("meta").textContent = ""; $("list").innerHTML = calNote(cfg().mkt) + hawkHTML(); return; }
   if (PRO && state.tab === "opps") state.tab = "all";
@@ -3365,9 +3390,11 @@ function applyPicks(list, payload) {
 async function hydratePicks() {
   try {
     const path = (cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
-    const j = await fetch(path, { cache: "no-store" }).then(r => r.json());
+    const j = await fetch(path + "&t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     state.boardAt = (j.dayMoves && j.dayMoves.dataTime) || j.asOf || "";
     state.boardStale = !!(j.dayMoves && j.dayMoves.stale);
+    state.boardVer = String((j.stamp && j.stamp.v) || j.v || "");
+    state.boardSeenAt = Date.now();
     applyPicks(state.stocks, j); save(); render();
   } catch (e) {}
 }
