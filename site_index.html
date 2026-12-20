@@ -4293,8 +4293,11 @@ function punchRow(s) {
   const dly = Array.isArray(s.daily) ? s.daily : [];
   const tb = BHDay.todayBars(s.bars5m), last = tb.length ? tb[tb.length - 1].c : null;
   const pl = BHPlay.punch({ prevClose: n(s.prevClose), price: n(s.price) ?? last, dv20: BHDay.dv20(dly), bars5m: s.bars5m, daily: dly, news: s.news, filings: s.filings });
+  const lv = tb.length ? BHDay.levels(tb, { prevClose: n(s.prevClose) }) : {};
+  const zz = tb.length ? BHDay.mtfZones({ bars5m: s.bars5m, daily: dly, price: pl.price ?? last }) : { zones: {} };
   return Object.assign(pl, { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), dropPct: pl.chg, price: pl.price ?? last, prevClose: n(s.prevClose),
-    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), cat: BHDay.catalyst(s) });
+    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup,
+    zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, cat: BHDay.catalyst(s) });
 }
 
 function punchCard(r, i) {
@@ -4304,6 +4307,7 @@ function punchCard(r, i) {
     ${newsHTML(r)}${supHTML(r)}
     <p class="small"><b>${L("الارتداد", "Bounce")}</b> ${bc.ok ? `<span class="chip good">${L("مؤكد", "confirmed")}</span> ${L("لمس الدعم في آخر 3 شموع وشمعة رجعت فوقه.", "Touched the level in the last 3 bars and a bar closed back above it.")}` : `<span class="chip">${L("لسه مش مؤكد", "not confirmed yet")}</span> ${L("مفيش صفقة غير لما يرتد فوق الدعم.", "No trade until it bounces back above the level.")}`}</p>
     ${playStatus(r)}
+    ${r.bars && r.bars.length >= 3 ? dayChartHTML(r, { plan: p }) : ""}
     ${p ? dayKeys(p, "long") + `<p class="small">${L("الهدف على فريم", "Target on the")} ${tfName(p.frame)} ${L("(مخاطرة : عائد على السعر 1 : " + (p.rrPrice || "—") + ")", "(price risk : reward 1 : " + (p.rrPrice || "—") + ")")}</p>` : `<p class="small"><b class="down">${L("مفيش خطة: ", "No plan: ")}${(r.why || []).map(w => L(P.WHY_AR[String(w).split(":")[0]] || w, String(w).split(":")[0])).join(L("، ", ", ")) || L("—", "—")}</b></p>`}
     ${p ? `<div class="dayform"><label>${L("سعر الشراء", "Buy price")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="short:${i}" value="${p.entry}"></label>
       <span class="small" data-dayout="short:${i}"></span>
@@ -4432,13 +4436,15 @@ function dayStatusLine(kind) {
     : L(`آخر فحص ${when}: اتفحص ${d.rows.length} سهم ومفيش حاجة مطابقة.`, `Last scan ${when}: checked ${d.rows.length} stocks, nothing matched.`) + cap;
 }
 const nyTime = ms => { try { return new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; } };
-function dayChartHTML(r) {
+function dayChartHTML(r, opt) {
+  opt = opt || {};
   const b = (r.bars || []).map(x => ({ t: x[0] * 1000, o: x[1], h: x[2], l: x[3], c: x[4], v: x[5] }));
   if (b.length < 3) return `<p class="small">${L("مفيش شموع 5 دقايق للشارت.", "No 5-minute bars for the chart.")}</p>`;
-  const p = dayMainPlan(r);
+  const p = opt.plan !== undefined ? opt.plan : dayMainPlan(r);
   let lo = Math.min(...b.map(z => z.l)), hi = Math.max(...b.map(z => z.h));
   if (r.zone && r.zone.best) lo = Math.min(lo, r.zone.best.bot);
   if (p) { lo = Math.min(lo, p.stop); hi = Math.max(hi, Math.min(p.target, hi * 1.25)); }
+  for (const ex of (opt.lines || [])) { if (ex.v != null) { lo = Math.min(lo, ex.v); hi = Math.max(hi, ex.v); } }
   const pad = (hi - lo) * .06 || hi * .02; lo -= pad; hi += pad;
   const W = 600, Hh = 300, pr = 70, cw = (W - pr - 8) / b.length, Y = v => 10 + (hi - v) / (hi - lo) * (Hh - 34);
   let g = "";
@@ -4455,6 +4461,7 @@ function dayChartHTML(r) {
   if (Array.isArray(r.vwap) && r.vwap.length === b.length) g += `<polyline fill="none" stroke="var(--acc)" stroke-width="1.6" points="${r.vwap.map((v, i) => `${(i * cw + cw / 2).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}"/>`;
   const line = (v, col, lab) => { if (v == null || v < lo || v > hi) return ""; const y = Y(v); return `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="${col}"/><text x="${W - pr + 4}" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#fff">${lab} ${f2(v)}</text>`; };
   if (r.orb && r.orb.gapper && r.main !== "orb") g += line(r.orb.orh, "#8a63d2", L("قمة أول 5د", "OR high"));
+  for (const ex of (opt.lines || [])) g += line(ex.v, ex.col, ex.label);
   if (p) g += line(p.target, "var(--up)", L("هدف", "TP")) + line(p.entry, "#555", L("دخول", "In")) + line(p.stop, "var(--down)", L("ستوب", "SL"));
   { const y = Y(r.price); g += `<rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="var(--acc)"/><text x="${W - pr + 4}" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#fff">${f2(r.price)}</text>`; }
   [0, Math.floor(b.length / 2), b.length - 1].forEach(i => { g += `<text x="${(i * cw + cw / 2).toFixed(1)}" y="${Hh - 6}" font-size="11" fill="var(--mute)" text-anchor="middle">${nyTime(b[i].t)}</text>`; });
@@ -4533,6 +4540,7 @@ function dayLongCard(r, i) {
   return `<div class="pick" data-dayrow="${i}"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
     <p class="say">${L(`سيولة ${r.rvol != null ? r.rvol.toFixed(1) + "×" : "—"} متوسط شمعة الـ 5 دقايق · تحت أعلى سعر النهارده بـ ${r.fromHod != null ? Math.abs(r.fromHod).toFixed(1) : "—"}%`, `Volume ${r.rvol != null ? r.rvol.toFixed(1) + "x" : "—"} the usual 5-minute bar · ${r.fromHod != null ? Math.abs(r.fromHod).toFixed(1) : "—"}% under the high of day`)}${r.lastAt ? ` · ${L("آخر شمعة", "last bar")} ${nyTime(r.lastAt)} NY` : ""}</p>
     ${r.g ? newsHTML(r.g) + orbHTML(r.g) : ""}
+    ${r.bars && r.bars.length >= 3 ? dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) }) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     ${daySetupHTML(r)}
     ${dayChartHTML(r)}
