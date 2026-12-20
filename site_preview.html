@@ -2191,12 +2191,19 @@ async function scan() {
       relBasis: ["regular", "premarket", "afterhours", "lastSession"].includes(s.relVolBasis) ? s.relVolBasis : "", relSrc: String(s.relVolSource || "").slice(0, 40), relAt: String(s.relVolAsOf || "").slice(0, 30),
       headline: s.headline || "", newsUrl: safeUrl(s.newsUrl), d: null, b: null, st: "wait", m: c.mkt,
       srv: n(s.newScore) != null || n(s.newRank) != null ? { newScore: n(s.newScore), newRank: n(s.newRank), fin: n(s.fin), grade: ["A", "B", "C"].includes(s.grade) ? s.grade : null } : null,
-      noFin: !!s.noFin, sec: s.sector || ""
+      noFin: !!s.noFin, sec: s.sector || "", nearSup: !!s.nearSup
     })).filter(s => s.t && (s.price == null || (s.price >= c.min && s.price <= c.max))
       && (!c.rel || s.rel == null || s.rel >= c.rel)
       && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
       && (s.mcap == null || s.mcap >= 1e6));
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
+    /* المصري: التقدير جاي من السيرفر (من غير قوايم مالية)، فبنحطه في نفس مكان تقدير الصفحة */
+    if (c.mkt === "EGX") for (const st of list) {
+      if (st.srv && st.srv.grade && !st.x) {
+        st.x = { grade: st.srv.grade, newScore: st.srv.newScore, newRank: st.srv.newRank, fin: st.srv.fin, noFin: true, near: !!st.nearSup, factors: [], missingFin: true };
+        if (st.st === "wait") st.st = "done";
+      }
+    }
     if (c.mkt === "US" && nySession() === "pre") pmApply(list);
     if (list.pmBuilding) list.sort((a, b) => ((b.pmVol ?? 0) * (b.price ?? 0)) - ((a.pmVol ?? 0) * (a.price ?? 0)) || Math.abs(b.pmChg ?? b.chg ?? 0) - Math.abs(a.pmChg ?? a.chg ?? 0));
     else if (list.some(s => s.srv && s.srv.newRank != null)) { const G = { A: 2, B: 1 }; list.sort((a, b) => (G[b.srv?.grade] || 0) - (G[a.srv?.grade] || 0) || (b.srv?.newRank ?? -1) - (a.srv?.newRank ?? -1)); }
@@ -2533,6 +2540,7 @@ function cardHTML(s) {
   else if (s.st === "wait") chips += `<span class="chip load">${L("في الانتظار", "Queued")}</span>`;
   else if (s.st === "err") chips += `<span class="chip short">${L("فشل التحليل", "Analysis failed")}</span>`;
   if (x.grade) chips += `<span class="grade ${x.grade}" title="${L("التقدير", "Grade")}">${x.grade}</span>`;
+  if (s.noFin || x.noFin) chips += `<span class="chip warn">${L("بدون مالية", "No financials")}</span>`;
   if (isW(s)) chips += `<span class="chip star">${L("في قايمتي", "Watchlist")}</span>`;
   if (x.star) chips += `<span class="chip star">${L("ارتداد محتمل · عائد", "Likely bounce · reward")} ${x.rr.toFixed(1)}×</span>`;
   if (s.cat) chips += `<span class="chip ${s.cat === "na" ? "load" : s.cat}">${catLabel(s.cat, mOf(s))}${s.score != null ? " · " + s.score : ""}</span>`;
