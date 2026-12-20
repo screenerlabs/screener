@@ -4253,6 +4253,39 @@ function dayPreRow(s) {
   return Object.assign({ t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), prevClose: n(s.prevClose), session: s.session === "post" ? "post" : "pre", preTime: s.preTime || null,
     trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) }, resM: dayMonthlyRes(dly, px) }, c);
 }
+const dayTk = v => String(v || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
+function dayZonesNear(Z, price) {   // per timeframe: the nearest support rectangle under the price and the nearest resistance above it
+  const out = [];
+  for (const tf of BHDay.TF_ORDER) {
+    const z = Z[tf]; if (!z || !(price > 0)) continue;
+    const s = z.sup.filter(x => x.hi < price && x.lo > price * 0.85).sort((a, b) => b.hi - a.hi)[0];
+    const r = z.res.filter(x => x.lo > price && x.hi < price * 1.2).sort((a, b) => a.lo - b.lo)[0];
+    if (s) out.push({ tf, kind: "sup", lo: +s.lo.toFixed(4), hi: +s.hi.toFixed(4) });
+    if (r) out.push({ tf, kind: "res", lo: +r.lo.toFixed(4), hi: +r.hi.toFixed(4) });
+  }
+  return out;
+}
+function dayLongRow(s) {
+  const tb = BHDay.todayBars(s.bars5m), dly = Array.isArray(s.daily) ? s.daily : [];
+  const m = BHDay.momCheck({ prevClose: n(s.prevClose), bars: tb, avgVol5m: BHDay.avgVol5m(s.bars5m), dv20: BHDay.dv20(dly) });
+  const price = m.price ?? n(s.price);
+  const z = BHDay.mtfZones({ bars5m: s.bars5m, daily: dly, price });
+  const pd = dly.length ? dly[dly.length - 1] : null;
+  const lv = BHDay.levels(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null });
+  const avg = BHDay.avgVol5m(s.bars5m), flagAt = BHDay.flagBar({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg });
+  const orb = BHDay.orbSetup({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg }), vw = BHDay.vwapSetup({ bars: tb, flagAt }), trend = BHDay.trendUp(dly);
+  const gp = BHPlay.gainers({ prevClose: n(s.prevClose), prePrice: n(s.prePrice) ?? n(s.open) ?? price, preHigh: n(s.preHigh), daily: dly, news: s.news, filings: s.filings, bars5m: s.bars5m, session: "open" });
+  const row = { g: gp, t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
+    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, pats: BHDay.patterns(tb),
+    pats2: BHDay.patternSignals(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
+    conf: BHDay.confirmUp(tb, avg),
+    pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
+    zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, resM: dayMonthlyRes(dly, price),
+    cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
+  row.main = BHDay.mainSetup(row);
+  return row;
+}
+const dayMainPlan = r => (r.main === "orb" ? r.orb.plan : r.main === "vwap" ? r.vw.plan : null);
 /* ---------- المصري: Gainers وLosers من افتتاح الجلسة (بيانات TradingView، بتتأخر 15 دقيقة) ---------- */
 async function egOpenMoves(kind) {
   const box = $("list");
