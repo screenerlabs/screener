@@ -33,7 +33,10 @@
     gainers: { minGap: 0.10, minPrice: 1, maxPrice: 20, minDollarVol: 1e6, needNews: true,
       orBars: 3,          // opening range = first 15 minutes (3 x 5m)
       lastSlot: 18,       // the break must come by the 11:00 bar (slot 18), as in the backtest
-      minRR: 2, maxStopPct: 0.15 }
+      minRR: 2, maxStopPct: 0.15 },
+    losers: { maxChg: -0.10, minPrice: 1, maxPrice: 20, minDollarVol: 1e6 },
+    minRR: 2, frames: ["5m", "30m", "1h", "D"],
+    support: { minKinds: 2, tolPct: 0.006, maxBelow: 0.15, stopBuf: 0.005, maxStopPct: 0.08, minStopPct: 0.003 }
   };
 
   /* ---------- news: type and impact ---------- */
@@ -64,8 +67,9 @@
     const main = found.slice().sort((a, b) => IMPACT[b.impact] - IMPACT[a.impact])[0] || null;
     const types = [...new Set(found.map(f => f.type))];
     const killG = types.filter(t => (TYPES.find(x => x[0] === t) || [])[3]);
+    const killL = types.filter(t => (TYPES.find(x => x[0] === t) || [])[4]);
     return { hasNews: found.length > 0, tone: c.tone, main, types, items: found.slice(0, 3), impact: main ? main.impact : "none",
-      killGainers: killG, impactNote: "estimate by news type, not measured" };
+      killGainers: killG, killLosers: killL, impactNote: "estimate by news type, not measured" };
   }
 
   /* ---------- opening range breakout on today's 5m bars ----------
@@ -130,13 +134,121 @@
   const gainersRank = rows => rows.slice().sort((a, b) => (b.ok - a.ok) || ((b.plan ? 1 : 0) - (a.plan ? 1 : 0))
     || (IMPACT[(b.news || {}).impact || "none"] - IMPACT[(a.news || {}).impact || "none"]) || ((b.gap || 0) - (a.gap || 0)));
 
-  const WHY_AR = { noPremarket: "مفيش سعر قبل الافتتاح", gapSmall: "الفجوة أقل من 10%", under1: "السعر أقل من 1$", over20: "السعر أكتر من 20$",
+  /* ---------- support where 2+ kinds of evidence agree ----------
+     input: {bars5m (11 sessions, today last), daily (before today), prevClose, prevHigh, prevLow, pmHigh}
+     returns the highest confirmed support under the price, or null, with the kinds that agree */
+  function confluence(input) {
+    input = input || {};
+    const S = RULES.support;
+    const tb = D.todayBars(input.bars5m), all = D.parseBars(input.bars5m);
+    if (tb.length < 3) return { best: null, cands: [], status: "noBars" };
+    const price = tb[tb.length - 1].c, ctx = { prevClose: input.prevClose, prevHigh: input.prevHigh, prevLow: input.prevLow, pmHigh: input.pmHigh };
+    const L = D.levels(tb, ctx), vw = D.vwap(tb)[tb.length - 1];
+    const Z = D.mtfZones({ bars5m: all, daily: input.daily || [], price }).zones || {};
+    const pats = D.patternSignals(tb, ctx);
+    const last3 = tb.slice(-3), recentLow = Math.min(...tb.slice(-26).map(r => r.l));
+    const near = (a, b) => Math.abs(a / b - 1) <= Math.max(S.tolPct, (num(L.tol) || 0) / b);
+    const cands = [];
+    for (const s of L.sup || []) cands.push(s.p);
+    if (vw > 0 && vw < price) cands.push(vw);
+    for (const tf of D.TF_ORDER) for (const z of (Z[tf] ? Z[tf].sup : [])) if (z.hi < price && z.lo > price * (1 - S.maxBelow)) cands.push(z.hi);
+    const out = [];
+    for (const p of [...new Set(cands.map(rp))]) {
+      if (!(p < price) || p < price * (1 - S.maxBelow)) continue;
+      const kinds = new Set(), tfs = new Set();
+      for (const s of L.sup || []) if (near(s.p, p)) {
+        if (s.kinds.some(k => k === "pivotLow")) kinds.add("pivot");
+        if (s.kinds.some(k => k === "prevClose" || k === "prevHigh" || k === "prevLow" || k === "pmHigh" || k === "lod")) kinds.add("dayLevel");
+      }
+      if (vw > 0 && near(vw, p)) kinds.add("vwap");
+      for (const tf of D.TF_ORDER) for (const z of (Z[tf] ? Z[tf].sup : [])) if (z.lo <= p * (1 + S.tolPct) && z.hi >= p * (1 - S.tolPct)) tfs.add(tf);
+      if (tfs.size >= 2) kinds.add("multiTF");
+      if (pats.some(x => x.kind === "candle" && x.side === "bull") && last3.some(r => near(r.l, p))) kinds.add("candle");
+      if (pats.some(x => x.kind === "chart" && x.side === "bull" && (x.name === "doubleBottom" || x.name === "invHeadShoulders")) && near(recentLow, p)) kinds.add("chart");
+      const zlo = Math.min(p, ...D.TF_ORDER.flatMap(tf => (Z[tf] ? Z[tf].sup : []).filter(z => z.lo <= p * (1 + S.tolPct) && z.hi >= p * (1 - S.tolPct)).map(z => z.lo)));
+      out.push({ level: p, bottom: rp(zlo), kinds: [...kinds], tfs: D.TF_ORDER.filter(t => tfs.has(t)), n: kinds.size });
+    }
+    out.sort((a, b) => b.level - a.level);
+    const best = out.find(c => c.n >= S.minKinds) || null;
+    return { best, cands: out.slice(0, 5), status: best ? "ok" : "noConfluence", price, zones: Z, pats };
+  }
+
+  /* ---------- target: first resistance with R:R >= 2, frames 5m -> 30m -> 1h -> D ---------- */
+  function target(entry, stop, zones, res5m) {
+    const risk = entry - stop;
+    if (!(risk > 0)) return null;
+    for (const tf of RULES.frames) {
+      const lv = tf === "5m"
+        ? [...(res5m || []).map(r => num(r.p ?? r)), ...((zones["5m"] || {}).res || []).map(z => z.lo)]
+        : ((zones[tf] || {}).res || []).map(z => z.lo);
+      for (const p of lv.filter(v => v > entry).sort((a, b) => a - b).slice(0, 8))
+        if ((p - entry) / risk >= RULES.minRR) return { target: rp(p), frame: tf, rr: r2((p - entry) / risk) };
+    }
+    return null;
+  }
+
+  function buildPlan(entry, sup, zones, res5m) {
+    const S = RULES.support;
+    const stop = Math.floor(sup.bottom * (1 - S.stopBuf) * 1e4) / 1e4, risk = (entry - stop) / entry;
+    if (risk > S.maxStopPct) return { plan: null, status: "stopTooWide", riskPct: r2(risk * 100) };
+    if (risk < S.minStopPct) return { plan: null, status: "stopTooTight", riskPct: r2(risk * 100) };
+    const t = target(entry, stop, zones, res5m);
+    if (!t) return { plan: null, status: "noTarget1to2", riskPct: r2(risk * 100) };
+    const p = D.plan({ side: "long", entry, stop, target: t.target, size: RULES.size, maxLoss: RULES.maxLoss });
+    if (!p) return { plan: null, status: "noShares" };
+    return { plan: Object.assign(p, { frame: t.frame, rrPrice: t.rr }), status: "ok", riskPct: r2(risk * 100) };
+  }
+
+  /* ---------- PUNCH (bounce, long): قواعد اللوزرز زي ما هي، الاسم بس اتغيّر ----------
+     s: {prevClose, price?, daily, news, filings, bars5m} */
+  function bounceConfirmed(tb, level) {
+    const n = tb.length; if (n < 3) return { ok: false };
+    const last = tb[n - 1], prev = tb[n - 2], tol = RULES.support.tolPct;
+    const touched = tb.slice(-3).some(r => r.l <= level * (1 + tol));
+    const pats = D.patternSignals(tb, {}).filter(x => x.kind === "candle" && x.side === "bull").map(x => x.name);
+    const turn = pats.length > 0 || last.c > prev.h;
+    const above = last.c > level && last.c > last.o;
+    return { ok: touched && turn && above, touched, turn, above, candles: pats };
+  }
+  function punch(s, asOf) {
+    const Lr = RULES.losers, why = [];
+    const pc = num(s && s.prevClose), dly = Array.isArray(s && s.daily) ? s.daily : [];
+    const tb = D.todayBars((s && s.bars5m) || []);
+    const price = tb.length ? tb[tb.length - 1].c : num(s && s.price);
+    if (!(pc > 0) || !(price > 0)) return { ok: false, why: ["noBars"], stage: "pick" };
+    const chg = price / pc - 1;
+    if (chg > Lr.maxChg) why.push("dropSmall");
+    if (price < Lr.minPrice) why.push("under1");
+    if (price > Lr.maxPrice) why.push("over20");
+    const dv = D.dv20(dly), dayVal = tb.reduce((a, r) => a + (r.v || 0) * r.c, 0);
+    if (dv == null && !dayVal) why.push("noVolume"); else if ((dv || 0) < Lr.minDollarVol && dayVal < Lr.minDollarVol) why.push("thin");
+    const nw = newsRead(s, asOf);
+    if (nw.killLosers.length) why.push("badNews:" + nw.killLosers.join(","));
+    const out = { ok: false, why, stage: "pick", chg: r2(chg * 100), price: rp(price), dv20: dv, news: nw };
+    if (why.length) return out;
+    const pd = dly.length ? dly[dly.length - 1] : null;
+    const cf = confluence({ bars5m: s.bars5m, daily: dly, prevClose: pc, prevHigh: pd ? num(pd[2] ?? pd.h) : null, prevLow: pd ? num(pd[3] ?? pd.l) : null });
+    // for a bounce the support can be the level the price is sitting on: also accept the best candidate at or just under the price
+    out.support = cf.best; out.supportCands = cf.cands;
+    if (!cf.best) return Object.assign(out, { ok: true, stage: "watch", status: cf.status });
+    const bc = bounceConfirmed(tb, cf.best.level);
+    out.bounce = bc;
+    if (!bc.ok) return Object.assign(out, { ok: true, stage: "watch", status: "waitBounce" });
+    const lv = D.levels(tb, { prevClose: pc });
+    const bp = buildPlan(price, cf.best, cf.zones, lv.res);
+    return Object.assign(out, { ok: true, stage: bp.plan ? "entry" : "watch", status: bp.status, riskPct: bp.riskPct, order: bp.plan ? "buyNow" : null, plan: bp.plan });
+  }
+  const punchRank = rows => rows.slice().sort((a, b) => (b.ok - a.ok) || ((b.plan ? 1 : 0) - (a.plan ? 1 : 0))
+    || (((b.support || {}).n || 0) - ((a.support || {}).n || 0)) || ((b.dv20 || 0) - (a.dv20 || 0)) || ((a.chg || 0) - (b.chg || 0)));
+
+  const WHY_AR = { noPremarket: "مفيش سعر قبل الافتتاح", gapSmall: "الفجوة أقل من 10%", dropSmall: "النزول أقل من 10%", under1: "السعر أقل من 1$", over20: "السعر أكتر من 20$",
     noVolume: "حجم التداول مش معروف", thin: "السيولة أقل من مليون دولار في اليوم", noNews: "مفيش خبر",
     waitOpen: "مستني الافتتاح", buildingRange: "بيتكوّن أعلى وأقل سعر في أول 15 دقيقة", waitBreak: "أمر شراء مستني كسر أعلى أول 15 دقيقة",
     triggered: "اتكسر أعلى أول 15 دقيقة: اتشرى", noBreak: "ما كسرش أعلى أول 15 دقيقة لحد 11:00", stopTooWide: "الستوب بعيد أوي (أكتر من 15%)",
-    noShares: "الحجم صفر بعد حد الـ25$" };
+    noShares: "الحجم صفر بعد حد الـ25$", noBars: "مفيش شموع", noConfluence: "مفيش دعم بيتفق عليه مؤشرين", waitBounce: "مستني تأكيد الارتداد",
+    stopTooTight: "الستوب لازق في الدخول", noTarget1to2: "مفيش مقاومة بتدي 1:2 على أي فريم", noBounce: "مفيش ارتداد مؤكد"};
   const NEWS_AR = { bankruptcy: "إفلاس/شطب", offering: "طرح أسهم", legal: "قضية/تحقيق", merger: "استحواذ/اندماج", fda: "FDA/تجارب", earnings: "نتايج أعمال",
     guidance: "توقعات", contract: "عقد/شراكة", analyst: "محللين", product: "منتج", other: "خبر تاني" };
 
-  return { RULES, TYPES, IMPACT, newsRead, orb, gainers, gainersRank, WHY_AR, NEWS_AR };
+  return { RULES, TYPES, IMPACT, newsRead, orb, gainers, gainersRank, confluence, target, buildPlan, bounceConfirmed, punch, punchRank, WHY_AR, NEWS_AR };
 });
