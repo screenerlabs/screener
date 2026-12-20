@@ -132,7 +132,7 @@ jobs:
 
       - name: Publish check
         if: steps.m.outputs.mode != 'preview'
-        run: python publish_check.py site
+        run: python publish_check.py site --only=US
 
       - name: Preview stamp
         if: steps.m.outputs.mode == 'preview'

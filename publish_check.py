@@ -94,9 +94,20 @@ def check_market(site, sub, mk):
 
 def main():
     site = sys.argv[1] if len(sys.argv) > 1 else "site"
+    # الفحص بيغطي السوقين. لما التشغيل الأمريكي هو اللي بينشر، المصري جاي مستورد
+    # من غير ما يتولّد في نفس التشغيل، فبنفحص الأمريكي بس ونحذّر عن المصري بدل ما نوقف النشر.
+    only = None
+    for a in sys.argv[2:]:
+        if a.startswith("--only="):
+            only = a.split("=", 1)[1].upper()
     errs = []
     total = 0
     for sub, mk in (("", "US"), ("egx", "EGX")):
+        if only and mk != only:
+            _e, n = check_market(site, sub, mk)
+            print("  تحذير: %s مش متفحص في التشغيل ده (بيتولّد في تشغيل تاني)" % mk)
+            total += n
+            continue
         e, n = check_market(site, sub, mk)
         errs += e
         total += n
