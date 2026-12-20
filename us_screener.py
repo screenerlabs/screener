@@ -1493,6 +1493,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "atr": (r.get("plan") or {}).get("riskPerShare", 0) / 2 if r.get("plan") else r.get("atr"),
             "stop": (r.get("plan") or {}).get("stop"), "target": (r.get("plan") or {}).get("target"),
             "rr": (r.get("plan") or {}).get("rr"), "horizon": (r.get("plan") or {}).get("maxDays"),
+            "targetFrame": (r.get("plan") or {}).get("targetFrame"), "capital": (r.get("plan") or {}).get("capital"),
             "size": (r.get("plan") or {}).get("size"), "rel": r.get("rel"), "dollar20": r.get("dollar"),
             "noData": r.get("rulesFin") is None, "newsChecked": bool(r.get("newsChecked")),
             "dilution": bool(r.get("dilution")), "newsNegative": bool(r.get("newsNegative")),
