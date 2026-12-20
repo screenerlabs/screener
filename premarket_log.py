@@ -22,7 +22,9 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "site")
-LOG_PATH = os.path.join(SITE, "data", "api", "premarket_log.json")
+# السجل بيتحفظ في المستودع (مجلد site/ مبني في الوركفلو ومش بيتحفظ)، وبيتنسخ للصفحة وقت البناء
+LOG_PATH = os.path.join(HERE, "data", "premarket_log.json")
+PUBLISH_COPY = os.path.join(SITE, "data", "api", "premarket_log.json")
 
 # نفس أرقام قاعدة اليوم في bh-day.js — السجل بيقيس بيها، ما بيغيّرهاش
 RULE = {
@@ -127,7 +129,7 @@ def pool_from_board():
     """الكون المنشور في نطاق 1–20 دولار، زائد قوايم ياهو المتحركة.
     القاعدة بتشتغل على أي سهم 1–20، والكون المنشور بيشترط 5 مليون$ في اليوم، فبنوسّع
     البركة بقوايم يوم الجمعة اللي فاتت عشان المرشحين اللي برّه الكون ما يضيعوش."""
-    scan = read_json(os.path.join(SITE, "data", "api", "scan.json"), None)
+    scan = read_json(os.path.join(SITE, "data", "api", "scan.json"), None) or read_json(os.path.join(HERE, "data", "scan_cache.json"), None)
     if not scan:
         # الوركفلو مابيبنيش site/ من الأرتيفاكت، فبنجيب اللوحة المنشورة نفسها
         import urllib.request
@@ -383,6 +385,9 @@ def main():
     else:
         write_json(LOG_PATH, logd)
         log(f"  wrote {LOG_PATH}")
+        if os.path.isdir(SITE):
+            write_json(PUBLISH_COPY, logd)
+            log(f"  copied to {PUBLISH_COPY}")
     return 0
 
 

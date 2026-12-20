@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "basis": "pre-market candidates: US names in the day rule's 1-20 dollar band that traded pre-market with a gap of 10%+. The free source publishes no extended-hours volume, so the gap is the only pre-market condition; that limit is recorded on every row. Two hypothetical entries per candidate, same stop 5% and target 20% and the same cost model: (A) buy at the last pre-market price, (B) buy at the close of the first 5-minute bar after the open. Exit at the stop, the target or the close of the same session, whichever comes first; if a bar touches both, the stop counts. This log changes no rule and feeds no paper book.",
+ "rule": {
+  "minPrice": 1.0,
+  "maxPrice": 20.0,
+  "gapMin": 0.1,
+  "rvolMin": 5.0,
+  "rvolBars": 3,
+  "nearHod": 0.03,
+  "stopPct": 0.05,
+  "targetPct": 0.2,
+  "tradeSize": 500.0
+ },
+ "costs": {
+  "commission_per_share": 0.0035,
+  "commission_min": 0.35,
+  "spread_pct_each_side": {
+   "under_5_usd": 0.3,
+   "from_5_usd": 0.15
+  },
+  "broker": "IBKR Tiered"
+ },
+ "days": [
+  {
+   "date": "2026-12-18",
+   "candidates": [
+    {
+     "t": "CNEY",
+     "name": "CN Energy Group. Inc.",
+     "prevClose": 2.78,
+     "prePrice": 4.0,
+     "gapPct": 43.87,
+     "preVolume": null,
+     "preVolumeNote": "extended-hours volume is not published by the free source",
+     "preFirst": "04:00",
+     "preLast": "09:10",
+     "settled": false,
+     "reason": "no session bars for this date (halted or no trades)"
+    },
+    {
+     "t": "TRLV",
+     "name": "Trulieve Cannabis Corp.",
+     "prevClose": 8.85,
+     "prePrice": 10.67,
+     "gapPct": 20.56,
+     "preVolume": null,
+     "preVolumeNote": "extended-hours volume is not published by the free source",
+     "preFirst": "07:45",
+     "preLast": "08:00",
+     "open": 10.77,
+     "openGapPct": 21.69,
+     "first5Close": 10.805,
+     "dayHigh": 10.85,
+     "dayLow": 8.405,
+     "close": 8.85,
+     "rvol5m": 0.99,
+     "confirmed": false,
+     "entryPreOpen": {
+      "entry": 10.67,
+      "exit": 10.1365,
+      "why": "stop",
+      "at": "2026-12-18 13:25:00-05:00",
+      "shares": 46.86,
+      "gross": -25.0,
+      "cost": 2.16,
+      "net": -27.16
+     },
+     "entryAfterConfirm": {
+      "entry": 10.805,
+      "exit": 10.2648,
+      "why": "stop",
+      "at": "2026-12-18 13:25:00-05:00",
+      "shares": 46.27,
+      "gross": -25.0,
+      "cost": 2.16,
+      "net": -27.16
+     },
+     "settled": true
+    }
+   ],
+   "settled": true,
+   "captured_at": "2026-12-20T10:17:41.859936-05:00",
+   "pool": 552,
+   "settled_at": "2026-12-20T10:17:41.859936-05:00"
+  }
+ ],
+ "updated": "2026-12-20T10:17:41.859936-05:00"
+}
