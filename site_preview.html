@@ -3283,51 +3283,72 @@ const CH_LBL = { sup: ["الدعم", "Support", "#1a9e5c"], res: ["المقاو�
 function svgChart(bars, s) {
   const x = s.x || {};
   const lv = [];
-  const add = (v, k, dash) => { const nv = n(v); if (nv != null) lv.push([nv, k, dash]); };
-  add(x.sup, "sup", 1); add(x.res, "res", 1); add(n(s.price), "entry", 0); add(x.stop, "stop", 0); add(x.target, "target", 0);
+  const add = (v, k) => { const nv = n(v); if (nv != null) lv.push([nv, k]); };
+  add(x.sup, "sup"); add(x.res, "res"); add(n(s.price), "entry"); add(x.stop, "stop"); add(x.target, "target");
   const pts = (bars || []).map(b => ({ o: n(b[1]), h: n(b[2]), l: n(b[3]), c: n(b[4]) })).filter(p => p.c != null);
-  const use = pts.slice(-60);
+  const use = pts.slice(-90);
   if (!use.length) return `<p class="small">${L("مفيش تاريخ سعري منشور للسهم ده.", "No published price history for this name.")}</p>`;
   let lo = Math.min(...use.map(p => p.l ?? p.c)), hi = Math.max(...use.map(p => p.h ?? p.c));
   for (const [v] of lv) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
-  const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
-  const W = 420, H = 200, PL = 8, PR = 104, PT = 10, PB = 16, iw = W - PL - PR, ih = H - PT - PB;
+  const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
+  const W = 760, H = 320, PL = 10, PR = 150, PT = 12, PB = 18, iw = W - PL - PR, ih = H - PT - PB;
   const X = i => PL + iw * (i + 0.5) / use.length;
   const Y = v => PT + ih * (1 - (v - lo) / (hi - lo));
   const bw = Math.max(1.4, iw / use.length * 0.6);
   let g = "";
-  const labels = [];
   use.forEach((p, i) => {
     const up = p.c >= (p.o ?? p.c), col = up ? "#1a9e5c" : "#d0342c";
     if (p.h != null && p.l != null) g += `<line x1="${X(i).toFixed(1)}" y1="${Y(p.h).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(p.l).toFixed(1)}" stroke="${col}" stroke-width="1"/>`;
     const y1 = Y(Math.max(p.o ?? p.c, p.c)), y2 = Y(Math.min(p.o ?? p.c, p.c));
     g += `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y2 - y1).toFixed(1)}" fill="${col}"/>`;
   });
-  /* الدعوم والمقاومات مستطيلات (منطقة سعرية)، مش خط. عرض المنطقة من السعر نفسه أو من الـATR */
+  /* الدعوم والمقاومات مناطق سعرية، وعرض المنطقة من السعر نفسه أو من الـATR */
   const atrS = n(x.atr);
-  for (const [v, k, dash] of lv) {
+  const marks = [];
+  for (const [v, k] of lv) {
     const [ar, en, col] = CH_LBL[k] || ["", "", "#888"];
-    if (k === "sup" || k === "res") {
+    const isZone = (k === "sup" || k === "res");
+    if (isZone) {
       const half = Math.max(v * 0.004, atrS ? atrS * 0.15 : 0);
       const y1 = Y(v + half), y2 = Y(v - half);
       g += `<rect x="${PL}" y="${Math.min(y1, y2).toFixed(1)}" width="${iw}" height="${Math.max(2, Math.abs(y2 - y1)).toFixed(1)}" fill="${col}" opacity=".18"/>`;
       g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="4 3" opacity=".55"/>`;
-      labels.push([Y(v), L(ar, en) + " " + f2(v), col]);
-      continue;
+    } else {
+      g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1.2" opacity=".9"/>`;
     }
-    g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="0" opacity=".85"/>`;
-    labels.push([Y(v), L(ar, en) + " " + f2(v), col]);
+    marks.push({ v, y: Y(v), k, col, name: L(ar, en) });
   }
-  /* اللابلات بتزحم لما المستويات تبقى قريبة — بنفرّقها رأسيًا */
-  labels.sort((a, b) => a[0] - b[0]);
-  let lastY = -99;
-  for (const [y0, txt, col] of labels) {
-    const y = Math.max(y0, lastY + 13);
-    lastY = y;
-    g += `<text x="${W - 6}" y="${(y + 4).toFixed(1)}" font-size="12" text-anchor="end" fill="${col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(txt)}</text>`;
+  /* تجميع المستويات المتقاربة (أقل من 0.8% من بعض) في لابل واحد */
+  marks.sort((a, b) => a.v - b.v);
+  const groups = [];
+  for (const m of marks) {
+    const last = groups[groups.length - 1];
+    if (last && Math.abs(m.v - last[last.length - 1].v) / Math.max(m.v, 1e-9) <= 0.008) last.push(m);
+    else groups.push([m]);
   }
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
+  const items = groups.map(gr => ({
+    y: gr.reduce((a, m) => a + m.y, 0) / gr.length,
+    col: gr[0].col,
+    txt: gr.length === 1 ? `${gr[0].name} ${f2(gr[0].v)}`
+      : gr.length === 2 ? `${gr[0].name} ${f2(gr[0].v)} · ${gr[1].name} ${f2(gr[1].v)}`
+      : `${gr[0].name} ${f2(gr[0].v)} · ${gr[gr.length - 1].name} ${f2(gr[gr.length - 1].v)} (+${gr.length - 2})`
+  }));
+  /* ترتيب رأسي بمسافة 15px على الأقل، وخط دلالة من اللابل للمنطقة */
+  items.sort((a, b) => a.y - b.y);
+  const minGap = 15, top = PT + 6, bot = H - PB - 4;
+  for (let i = 0; i < items.length; i++) {
+    items[i].ly = Math.max(items[i].y, i ? items[i - 1].ly + minGap : top);
+  }
+  const overflow = items.length ? items[items.length - 1].ly - bot : 0;
+  if (overflow > 0) for (const it of items) it.ly -= overflow;
+  for (let i = items.length - 2; i >= 0; i--) items[i].ly = Math.min(items[i].ly, items[i + 1].ly - minGap);
+  for (const it of items) {
+    if (Math.abs(it.ly - it.y) > 1.5) g += `<line x1="${PL + iw}" y1="${it.y.toFixed(1)}" x2="${W - PR + 12}" y2="${it.ly.toFixed(1)}" stroke="${it.col}" stroke-width=".7" opacity=".45"/>`;
+    g += `<text x="${W - 6}" y="${(it.ly + 4).toFixed(1)}" font-size="13" text-anchor="end" fill="${it.col}" stroke="#0d1117" stroke-width="3.5" paint-order="stroke">${esc(it.txt)}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block;min-height:240px" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
 }
+
 function chartWrap(s) {
   return `<details class="chw" data-chart="${esc(s.t)}"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox" data-box="${esc(s.t)}"><span class="spin"></span></div></details>`;
 }
