@@ -3302,9 +3302,19 @@ function svgChart(bars, s) {
     const y1 = Y(Math.max(p.o ?? p.c, p.c)), y2 = Y(Math.min(p.o ?? p.c, p.c));
     g += `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y2 - y1).toFixed(1)}" fill="${col}"/>`;
   });
+  /* الدعوم والمقاومات مستطيلات (منطقة سعرية)، مش خط. عرض المنطقة من السعر نفسه أو من الـATR */
+  const atrS = n(x.atr);
   for (const [v, k, dash] of lv) {
     const [ar, en, col] = CH_LBL[k] || ["", "", "#888"];
-    g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="${dash ? "4 3" : "0"}" opacity=".85"/>`;
+    if (k === "sup" || k === "res") {
+      const half = Math.max(v * 0.004, atrS ? atrS * 0.15 : 0);
+      const y1 = Y(v + half), y2 = Y(v - half);
+      g += `<rect x="${PL}" y="${Math.min(y1, y2).toFixed(1)}" width="${iw}" height="${Math.max(2, Math.abs(y2 - y1)).toFixed(1)}" fill="${col}" opacity=".18"/>`;
+      g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="4 3" opacity=".55"/>`;
+      g += `<text x="${W - 6}" y="${(Y(v) + 4).toFixed(1)}" font-size="12" text-anchor="end" fill="${col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(L(ar, en))} ${f2(v)}</text>`;
+      continue;
+    }
+    g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="0" opacity=".85"/>`;
     g += `<text x="${W - 6}" y="${(Y(v) + 4).toFixed(1)}" font-size="12" text-anchor="end" fill="${col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(L(ar, en))} ${f2(v)}</text>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
