@@ -2197,10 +2197,13 @@ async function scan() {
       && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
       && (s.mcap == null || s.mcap >= 1e6));
     const seen = new Set(); list = list.filter(s => !seen.has(s.t) && seen.add(s.t));
-    /* المصري: التقدير جاي من السيرفر (من غير قوايم مالية)، فبنحطه في نفس مكان تقدير الصفحة */
-    if (c.mkt === "EGX") for (const st of list) {
-      if (st.srv && st.srv.grade && !st.x) {
-        st.x = { grade: st.srv.grade, newScore: st.srv.newScore, newRank: st.srv.newRank, fin: st.srv.fin, noFin: true, near: !!st.nearSup, factors: [], missingFin: true };
+    /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
+    const pk = new Map(((r && Array.isArray(r.picks)) ? r.picks : []).map(p => [String(p.t || "").toUpperCase(), p]));
+    for (const st of list) {
+      const p = pk.get(st.t);
+      if (p && !st.x) {
+        st.x = { grade: p.grade, newScore: p.newScore, newRank: p.newRank, fin: null, stop: p.stop, target: p.target,
+          rr: p.rr, maxDays: p.horizon, size: p.size, atr: p.atr, near: !!st.nearSup, noFin: !!p.noData, missingFin: !!p.noData, factors: [] };
         if (st.st === "wait") st.st = "done";
       }
     }

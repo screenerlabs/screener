@@ -247,6 +247,22 @@ def egx_grade(rows, idx):
     return rows
 
 
+def egx_plan(row, capital=1000.0, risk=10.0):
+    """خطة اللونج على المصري بنفس قواعده: ستوب 2 ATR بأرضية 2%، هدف 4 ATR، 20 جلسة، ومخاطرة 10$ من كتاب 1000$."""
+    price = num(row.get("price"))
+    atr = num((row.get("tech") or {}).get("atr"))
+    if not price or not atr or atr <= 0:
+        return None
+    stop = max(price - 2 * atr, price * 0.98)
+    target = price + 4 * atr
+    risk_ps = price - stop
+    if risk_ps <= 0:
+        return None
+    shares = min(risk / risk_ps, capital / price)
+    return {"entry": r2(price), "stop": r2(stop), "target": r2(target), "rr": 2.0, "maxDays": 20,
+            "riskPerShare": r2(risk_ps), "size": {"shares": round(shares, 4), "value": r2(shares * price), "risk": r2(shares * risk_ps), "riskAmt": risk}}
+
+
 def api_scan(rows, idx, now):
     state, note = session_state(now)
     return {
@@ -264,6 +280,14 @@ def api_scan(rows, idx, now):
                     "noFin": not r.get("hasFin"), "pe": (r.get("finBits") or {}).get("pe"),
                     "pb": (r.get("finBits") or {}).get("pb"), "roe": (r.get("finBits") or {}).get("roe"),
                     "sector": r.get("sector")} for r in rows],
+        "picks": [{
+            "t": r["t"], "name": r.get("name") or "", "price": r.get("price"), "chg": r.get("chg"),
+            "grade": r.get("grade"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),
+            "stop": (r.get("egxPlan") or {}).get("stop"), "target": (r.get("egxPlan") or {}).get("target"),
+            "rr": (r.get("egxPlan") or {}).get("rr"), "horizon": (r.get("egxPlan") or {}).get("maxDays"),
+            "size": (r.get("egxPlan") or {}).get("size"), "atr": r.get("atr"),
+            "rel": r.get("rel"), "dollar20": r.get("dollar"), "noData": not r.get("hasFin"),
+        } for r in rows if r.get("grade") in ("A", "B")],
         "sources": [{"title": "TradingView (EGX)", "url": "https://www.tradingview.com/markets/stocks-egypt/"},
                     {"title": "Yahoo Finance (history)", "url": "https://finance.yahoo.com/quote/COMI.CA"}],
     }
@@ -360,6 +384,9 @@ def main():
     base = os.path.join(args.site, "data", "api", "egx")
     os.makedirs(os.path.join(base, "fund"), exist_ok=True)
     os.makedirs(os.path.join(base, "tech"), exist_ok=True)
+    for _r in out_rows:
+        _r["egxPlan"] = egx_plan(_r)
+        _r["atr"] = (_r.get("tech") or {}).get("atr")
     egx_grade(out_rows, idx)
     for r in out_rows:
         write_json(os.path.join(base, "fund", f"{r['t']}.json"), api_fund(r))
