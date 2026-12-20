@@ -200,6 +200,40 @@ def egx_row(tv, cfg, idx):
     }
 
 
+def egx_grade(rows, idx):
+    """تقدير الشراء على المصري من اللي متاح فعلاً: الفني، والقرب من الدعم، وحالة السوق، والقطاع.
+    غياب القوايم المالية مش بينزّل السهم لـC — بيتحسب من اللي موجود، وعلامة «بدون مالية» بتفضل على الكارت."""
+    mkt = num((idx or {}).get("chg"))
+    for r in rows:
+        base = num(r.get("score")) or 0.0
+        price = num(r.get("price")) or 0.0
+        lv = r.get("levels") or {}
+        sup = (lv.get("dS") or [[None]])[0][0]
+        near = bool(price and sup and 0 < (price - sup) / price <= 0.03)
+        bonus = 0.0
+        if near:
+            bonus += 10.0
+        if mkt is not None:
+            bonus += 5.0 if mkt > 0 else (-5.0 if mkt < -1 else 0.0)
+        r["newScore"] = round(max(0.0, min(100.0, base + bonus)), 1)
+        r["nearSup"] = near
+        r["noFin"] = True
+    order = sorted(rows, key=lambda x: -(x.get("newScore") or 0))
+    n = max(1, len(order))
+    for i, r in enumerate(order):
+        r["newRank"] = round(1 - (i / n), 4)
+        rk = r["newRank"]
+        r["grade"] = "A" if rk > 0.9 else "B" if rk > 0.8 else "C"
+        why = []
+        if not r.get("nearSup"):
+            why.append("notNear")
+        if r["grade"] == "C":
+            why.append("lowRank")
+        why.append("noFin")
+        r["gradeWhy"] = why
+    return rows
+
+
 def api_scan(rows, idx, now):
     state, note = session_state(now)
     return {
@@ -210,7 +244,10 @@ def api_scan(rows, idx, now):
         "stocks": [{"ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
                     "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"],
                     "marketCap": r["mcap"], "valueTraded": r["dollar"],
-                    "headline": "", "newsUrl": None} for r in rows],
+                    "headline": "", "newsUrl": None,
+                    "score": r.get("newScore"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),
+                    "grade": r.get("grade"), "gradeWhy": r.get("gradeWhy") or [],
+                    "fin": None, "noFin": True, "sector": r.get("sector")} for r in rows],
         "sources": [{"title": "TradingView (EGX)", "url": "https://www.tradingview.com/markets/stocks-egypt/"},
                     {"title": "Yahoo Finance (history)", "url": "https://finance.yahoo.com/quote/COMI.CA"}],
     }
@@ -307,6 +344,7 @@ def main():
     base = os.path.join(args.site, "data", "api", "egx")
     os.makedirs(os.path.join(base, "fund"), exist_ok=True)
     os.makedirs(os.path.join(base, "tech"), exist_ok=True)
+    egx_grade(out_rows, idx)
     for r in out_rows:
         write_json(os.path.join(base, "fund", f"{r['t']}.json"), api_fund(r))
         write_json(os.path.join(base, "tech", f"{r['t']}.json"), api_tech(r, idx))

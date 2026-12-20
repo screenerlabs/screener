@@ -2190,7 +2190,8 @@ async function scan() {
       rel: n(s.relVolume), relDate: /^\d{4}-\d\d-\d\d$/.test(String(s.relVolDate || "")) ? s.relVolDate : "",
       relBasis: ["regular", "premarket", "afterhours", "lastSession"].includes(s.relVolBasis) ? s.relVolBasis : "", relSrc: String(s.relVolSource || "").slice(0, 40), relAt: String(s.relVolAsOf || "").slice(0, 30),
       headline: s.headline || "", newsUrl: safeUrl(s.newsUrl), d: null, b: null, st: "wait", m: c.mkt,
-      srv: n(s.newScore) != null || n(s.newRank) != null ? { newScore: n(s.newScore), newRank: n(s.newRank), fin: n(s.fin), grade: ["A", "B", "C"].includes(s.grade) ? s.grade : null } : null
+      srv: n(s.newScore) != null || n(s.newRank) != null ? { newScore: n(s.newScore), newRank: n(s.newRank), fin: n(s.fin), grade: ["A", "B", "C"].includes(s.grade) ? s.grade : null } : null,
+      noFin: !!s.noFin, sec: s.sector || ""
     })).filter(s => s.t && (s.price == null || (s.price >= c.min && s.price <= c.max))
       && (!c.rel || s.rel == null || s.rel >= c.rel)
       && (s.price == null || s.vol == null || s.price * s.vol >= c.dv)
@@ -3128,7 +3129,7 @@ function pickHTML(s, side, soft) {
     <div class="top"><div><div class="tk"><i></i><span class="tk">${esc(s.t)}</span></div><div class="nm">${esc(s.name || "")}</div></div>
     <div class="px"><div class="num">${entry != null ? cur + f2(entry) : "—"}</div><div class="chg num ${up ? "up" : "down"}">${pct(s.chg)}</div></div></div>
     <p class="say" dir="auto">${hawkSay(s, side)}</p>
-    <div class="chips">${dqChip(s)}${s.d?.newsChecked === today() ? `<span class="chip good">${L("الأخبار اتراجعت من مصدرها", "News verified at source")}</span>` : ""}${rr != null ? `<span class="chip ${sh ? "short" : "long"}">${L(`المخاطرة للعائد 1:${+rr.toFixed(1)} · ${x.maxDays || 20} جلسة`, `Risk:reward 1:${+rr.toFixed(1)} · ${x.maxDays || 20} sessions`)}</span>` : ""}${!sh && x.newScore != null ? `<span class="chip">${L("التقدير الجديد", "New score")} <span class="num">${x.newScore}</span></span>` : ""}${(sh ? p.grade : x.grade) ? `<span class="grade ${sh ? p.grade : x.grade}">${sh ? p.grade : x.grade}</span>` : ""}</div>
+    <div class="chips">${s.noFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}${dqChip(s)}${s.d?.newsChecked === today() ? `<span class="chip good">${L("الأخبار اتراجعت من مصدرها", "News verified at source")}</span>` : ""}${rr != null ? `<span class="chip ${sh ? "short" : "long"}">${L(`المخاطرة للعائد 1:${+rr.toFixed(1)} · ${x.maxDays || 20} جلسة`, `Risk:reward 1:${+rr.toFixed(1)} · ${x.maxDays || 20} sessions`)}</span>` : ""}${!sh && x.newScore != null ? `<span class="chip">${L("التقدير الجديد", "New score")} <span class="num">${x.newScore}</span></span>` : ""}${(sh ? p.grade : x.grade) ? `<span class="grade ${sh ? p.grade : x.grade}">${sh ? p.grade : x.grade}</span>` : ""}</div>
     ${adv}
     <details class="plan"><summary>${L("شوف الخطة", "See the plan")}</summary>
       <div class="keys">
