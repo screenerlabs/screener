@@ -4283,7 +4283,7 @@ function fadeHTML() {
     </ul>
     ${dayBarHTML()}
     <button type="button" class="btn" data-fadecheck>${L("افحص السيولة دلوقتي", "Check liquidity now")}</button>
-    <button type="button" class="btn main" data-fadescan>${L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")}</button></section>`;
+    <button type="button" class="btn main" data-fadescan>${isEG() ? L("افحص النازلة من الافتتاح", "Scan the losers from the open") : L("افحص أسهم ما قبل الفتح النازلة", "Scan pre-market losers")}</button></section>`;
   if (!a) return head + `<div class="empty"><b>${L("دوس الفحص", "Tap scan")}</b>${L("هجيب الأسهم النازلة قبل الفتح وأرتبها بخطر الخبر.", "I'll fetch the pre-market losers and rank them by how dangerous the news is.")}</div>`;
   const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok);
   const near = Array.isArray(a.near) ? a.near : [];
