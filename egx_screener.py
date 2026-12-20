@@ -323,6 +323,19 @@ def day_moves(rows, now, state):
     return out
 
 
+def _near(levels, price, side):
+    """أقرب دعم تحت السعر أو أقرب مقاومة فوقه، من نفس المستويات اللي الكارت بيعرضها."""
+    vals = [num(v) for v in (levels or [])]
+    vals = [v for v in vals if v]
+    if price is None or not vals:
+        return None
+    if side == "below":
+        c = [v for v in vals if v < price]
+        return r2(max(c)) if c else None
+    c = [v for v in vals if v > price]
+    return r2(min(c)) if c else None
+
+
 def api_scan(rows, idx, now, moves=None):
     state, note = session_state(now)
     return {
@@ -339,7 +352,9 @@ def api_scan(rows, idx, now, moves=None):
                     "fin": (r.get("finBits") or {}).get("pts") if r.get("hasFin") else None,
                     "noFin": not r.get("hasFin"), "pe": (r.get("finBits") or {}).get("pe"),
                     "pb": (r.get("finBits") or {}).get("pb"), "roe": (r.get("finBits") or {}).get("roe"),
-                    "sector": r.get("sector"), "atr": r.get("atr"), "plan": r.get("egxPlan")} for r in rows],
+                    "sector": r.get("sector"), "atr": r.get("atr"), "plan": r.get("egxPlan"),
+                    "sup": _near((r.get("levels") or {}).get("dS"), r.get("price"), "below"),
+                    "res": _near((r.get("levels") or {}).get("dR"), r.get("price"), "above")} for r in rows],
         "picks": [{
             "t": r["t"], "name": r.get("name") or "", "price": r.get("price"), "chg": r.get("chg"),
             "grade": r.get("grade"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),

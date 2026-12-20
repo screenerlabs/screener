@@ -3150,6 +3150,60 @@ function rrReal(P, stop, target) {
   if (!(risk > 0) || !(rew > 0)) return null;
   return rew / risk;
 }
+/* ---------- شارت داخل الصفحة بالدعوم والمقاومة (نفس أرقام الكارت) ---------- */
+const CH_LBL = { sup: ["الدعم", "Support", "#1a9e5c"], res: ["المقاومة", "Resistance", "#d0342c"],
+  entry: ["الدخول", "Entry", "#2a6df4"], stop: ["الستوب", "Stop", "#d0342c"], target: ["الهدف", "Target", "#1a9e5c"] };
+function svgChart(bars, s) {
+  const x = s.x || {};
+  const lv = [];
+  const add = (v, k, dash) => { const nv = n(v); if (nv != null) lv.push([nv, k, dash]); };
+  add(x.sup, "sup", 1); add(x.res, "res", 1); add(n(s.price), "entry", 0); add(x.stop, "stop", 0); add(x.target, "target", 0);
+  const pts = (bars || []).map(b => ({ o: n(b[1]), h: n(b[2]), l: n(b[3]), c: n(b[4]) })).filter(p => p.c != null);
+  const use = pts.slice(-60);
+  if (!use.length) return `<p class="small">${L("مفيش تاريخ سعري منشور للسهم ده.", "No published price history for this name.")}</p>`;
+  let lo = Math.min(...use.map(p => p.l ?? p.c)), hi = Math.max(...use.map(p => p.h ?? p.c));
+  for (const [v] of lv) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+  const W = 340, H = 180, PL = 6, PR = 74, PT = 8, PB = 14, iw = W - PL - PR, ih = H - PT - PB;
+  const X = i => PL + iw * (i + 0.5) / use.length;
+  const Y = v => PT + ih * (1 - (v - lo) / (hi - lo));
+  const bw = Math.max(1.4, iw / use.length * 0.6);
+  let g = "";
+  use.forEach((p, i) => {
+    const up = p.c >= (p.o ?? p.c), col = up ? "#1a9e5c" : "#d0342c";
+    if (p.h != null && p.l != null) g += `<line x1="${X(i).toFixed(1)}" y1="${Y(p.h).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(p.l).toFixed(1)}" stroke="${col}" stroke-width="1"/>`;
+    const y1 = Y(Math.max(p.o ?? p.c, p.c)), y2 = Y(Math.min(p.o ?? p.c, p.c));
+    g += `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y2 - y1).toFixed(1)}" fill="${col}"/>`;
+  });
+  for (const [v, k, dash] of lv) {
+    const [ar, en, col] = CH_LBL[k] || ["", "", "#888"];
+    g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="${dash ? "4 3" : "0"}" opacity=".85"/>`;
+    g += `<text x="${PL + iw + 4}" y="${(Y(v) + 3.5).toFixed(1)}" font-size="9" fill="${col}">${esc(L(ar, en))} ${f2(v)}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
+}
+function chartWrap(s) {
+  return `<details class="chw" data-chart="${esc(s.t)}"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox" data-box="${esc(s.t)}"><span class="spin"></span></div></details>`;
+}
+async function loadChart(box, t) {
+  const s = state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt); if (!s) return;
+  try {
+    const p = (mOf(s) === "EGX" ? "data/api/egx/tech/" : "data/api/us/tech/") + encodeURIComponent(t) + ".json";
+    const r = await fetch(p + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    const bars = j.bars || (j.tech && j.tech.bars) || [];
+    box.innerHTML = svgChart(bars, s) + `<p class="small">${L("الدعوم والمقاومة والدخول والستوب والهدف هي نفس الأرقام اللي على الكارت. بيانات يومية، مش لحظية.", "Support, resistance, entry, stop and target are the same numbers as the card. Daily data, not live.")}</p>`;
+  } catch (e) {
+    box.innerHTML = `<p class="small">${L("مفيش تاريخ سعري منشور للسهم ده لسه.", "No published price history for this name yet.")}</p>`;
+  }
+}
+document.addEventListener("toggle", function (ev) {
+  const d = ev.target;
+  if (!d || !d.classList || !d.classList.contains("chw") || !d.open) return;
+  const box = d.querySelector("[data-box]");
+  if (box && !box.dataset.done) { box.dataset.done = "1"; loadChart(box, d.dataset.chart); }
+}, true);
 function pickAsDay(s, i) {
   /* شكل كارت Gainers على اللونج. الأرقام كلها من خطة اللونج نفسها: ستوب 2 ATR (بأرضية 2%) وهدف 4 ATR و20 جلسة.
      قواعد الاختيار ما اتلمستش — ده عرض بس. */
@@ -3180,6 +3234,7 @@ function pickAsDay(s, i) {
       <div><small>${L("العائد للمخاطرة (من الأسعار)", "Reward / risk (from the prices)")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>
+    ${chartWrap(s)}
     <div class="dayform"><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
