@@ -275,8 +275,9 @@ def egx_grade(rows, idx):
     return rows
 
 
-def egx_plan(row, capital=1000.0, risk=10.0):
-    """خطة اللونج على المصري بنفس قواعده: ستوب 2 ATR بأرضية 2%، هدف 4 ATR، 20 جلسة، ومخاطرة 10$ من كتاب 1000$."""
+def egx_plan(row, capital=50000.0, risk=500.0):
+    """خطة اللونج على المصري بنفس قواعده: ستوب 2 ATR بأرضية 2%، هدف أول مقاومة تحقق 1:2، 20 جلسة،
+    ومخاطرة 1% من كتاب 50,000 ج.م (يعني 500 ج.م للسهم الواحد)."""
     price = num(row.get("price"))
     atr = num((row.get("tech") or {}).get("atr"))
     if not price or not atr or atr <= 0:
@@ -299,6 +300,7 @@ def egx_plan(row, capital=1000.0, risk=10.0):
     target, rr = hit
     shares = min(risk / risk_ps, capital / price)
     return {"entry": r2(price), "stop": r2(stop), "target": target, "rr": rr, "targetFrame": "1d", "maxDays": 20,
+            "capital": capital, "riskBudget": risk,
             "riskPerShare": r2(risk_ps), "size": {"shares": round(shares, 4), "value": r2(shares * price), "risk": r2(shares * risk_ps), "riskAmt": risk}}
 
 

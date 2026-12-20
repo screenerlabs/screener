@@ -578,7 +578,7 @@ def rank_pool(rows, cfg):
             base.update({"entry": P, "stop": P - dist, "target": _hit["target"], "riskPerShare": dist,
                          "rr": _hit["rr"], "targetFrame": _hit["frame"], "maxDays": base.get("maxDays") or 20,
                          "stopFloor": "2% of price" if cfg["STOP_FLOOR_PCT"] * P > 2 * A else "2 ATR",
-                         "riskBudget": cfg["RISK_PER_NAME"]})
+                         "riskBudget": cfg["RISK_PER_NAME"], "capital": cfg["BOOK_CAPITAL"]})
             # IBKR بيسمح بأسهم كسرية: الحجم على مخاطرة ثابتة، والمركز مسقوف عند 25% من رأس المال
             stop_pct = dist / P if P else None
             if stop_pct:

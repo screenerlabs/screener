@@ -3222,6 +3222,13 @@ function FRN(f) {
   return ({ "1d": L("يومي", "daily"), "1h": L("ساعة", "1h"), "30m": L("نص ساعة", "30m"), "15m": L("ربع ساعة", "15m"), "5m": L("5 دقايق", "5m") })[f] || f;
 }
 /* عدد الأسهم اللي هو بيكتبه بيدوّر على الافتراضي المحسوب، ومحفوظ لكل سهم */
+/* نسبة المخاطرة من رأس مال السوق الصح: 1,000$ للأمريكي و50,000 ج.م للمصري */
+function riskPct(s, loss) {
+  const book = n(s.x && s.x.book) ?? (mOf(s) === "EGX" ? 50000 : 1000);
+  if (loss == null || !book) return "";
+  const pc = Math.abs(loss) / book * 100;
+  return " · " + f2(pc) + L("% من رأس المال", "% of capital");
+}
 function sharesOf(s) {
   const k = String((s && s.t) || "").toUpperCase();
   const v = n((state.shares || {})[k]);
@@ -3237,6 +3244,8 @@ function repaintShares(el, s) {
   const lo = card.querySelector(`[data-loss="${s.t}"]`), ga = card.querySelector(`[data-gain="${s.t}"]`);
   if (lo) lo.textContent = loss != null ? "−" + cur + f2(Math.abs(loss)) : "—";
   if (ga) ga.textContent = gain != null ? cur + f2(gain) : "—";
+  const rp = card.querySelector(`[data-riskpct="${s.t}"]`);
+  if (rp) rp.textContent = riskPct(s, loss);
 }
 document.addEventListener("input", function (ev) {
   const el = ev.target;
@@ -3285,7 +3294,7 @@ function pickAsDay(s, i) {
       <div><small>${L("كام سهم (تقدر تغيّرها)", "Shares (editable)")}</small><input class="shin num" type="number" min="0" step="any" inputmode="decimal" data-sh="${esc(s.t)}" value="${shares != null ? shN(shares) : ""}" placeholder="—" style="width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:inherit;font:inherit;text-align:center;padding:2px 0"></div>
       <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(target)}</span></div>
       <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stop)}</span></div>
-      <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down" data-loss="${esc(s.t)}">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span></div>
+      <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down" data-loss="${esc(s.t)}">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span><span class="small" data-riskpct="${esc(s.t)}">${riskPct(s, loss)}</span></div>
       <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up" data-gain="${esc(s.t)}">${gain != null ? cur + f2(gain) : "—"}</span></div>
       <div><small>${L("العائد للمخاطرة (من الأسعار)", "Reward / risk (from the prices)")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
@@ -3317,7 +3326,7 @@ function applyPicks(list, payload) {
       newScore: (p && p.newScore) ?? (q && q.newScore) ?? (st.x && st.x.newScore),
       newRank: (p && p.newRank) ?? (q && q.newRank),
       fin: (st.x && st.x.fin) || null,
-      stop: plan.stop, target: plan.target, frame: plan.targetFrame || null,
+      stop: plan.stop, target: plan.target, frame: plan.targetFrame || null, book: plan.capital || plan.book || null,
       rr: rrReal(price, plan.stop, plan.target) ?? plan.rr,
       maxDays: plan.horizon || plan.maxDays || 20, size: plan.size,
       atr: plan.atr ?? (q && q.atr), near: !!st.nearSup,
