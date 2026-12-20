@@ -2465,9 +2465,9 @@ function render() {
     $("list").innerHTML = `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`;
     return;
   }
-  $("list").innerHTML = wbar + (rows.length ? (isEG() && state.tab !== "wl" && state.tab !== "trades"
-    ? rows.map((s, i) => pickAsDay(s, i)).join("")
-    : rows.map(s => `<details class="card" id="c-${esc(s.t)}">${cardHTML(s)}</details>`).join(""))
+  $("list").innerHTML = wbar + (rows.length ? rows.map((s, i) => (s.x && state.tab !== "trades"
+    ? pickAsDay(s, i)
+    : `<details class="card" id="c-${esc(s.t)}">${cardHTML(s)}</details>`)).join("")
     : `<div class="empty"><b>${state.tab === "opps" ? L("مفيش فرص A أو B دلوقتي", "No A or B opportunities right now") : L("لا أسهم في هذا التبويب", "No stocks in this tab")}</b>${state.tab === "opps" ? L("ده معناه إن الأسهم اللي اتفحصت إشاراتها ضعيفة أو متضاربة. جرّب فحص تاني بعدين، أو افتح الوضع المتقدم عشان تشوف كل الأسهم.", "The scanned stocks have weak or mixed signals. Try another scan later, or switch to advanced mode to see every stock.") : ""}</div>`);
 }
 
@@ -3145,6 +3145,8 @@ function pickAsDay(s, i) {
   const loss = shares && stop ? (P - stop) * shares : null, gain = shares && target ? (target - P) * shares : null;
   const sup = n(x.sup);
   const rr = rrReal(P, stop, target) ?? rr0;
+  const atrP = n(x.atr);
+  const tgtIs4Atr = !!(atrP && target != null && P != null && Math.abs((target - P) / atrP - 4) < 0.15);
   return `<div class="pick"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(s.t)}</span><span class="nm" dir="auto">${esc(s.name || "")}</span></span></div>
     <span class="num">${cur}${f2(P)} <small class="${up ? "up" : "down"}">${up ? "+" : ""}${f2(s.chg)}%</small></span></div>
     <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · أقرب دعم ${f2(sup)}` : ""}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
@@ -3152,7 +3154,7 @@ function pickAsDay(s, i) {
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
-    <p class="small"><b>${L(`الهدف: 4 ATR فوق الدخول · أقصى مدة ${x.maxDays || 20} جلسة`, `Target: 4 ATR above entry · max ${x.maxDays || 20} sessions`)}</b>
+    <p class="small"><b>${L(`${tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب"} · أقصى مدة ${x.maxDays || 20} جلسة`, `${tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance"} · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     <div class="keys">
       <div><small>${L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(P)}</span></div>
@@ -3174,7 +3176,7 @@ function applyPicks(list, payload) {
   const sm = new Map(stocks.map(x => [U(x.ticker), x]));
   /* صف مش موجود عند الزائر: بنعمله من اللوحة المنشورة. المصري بس هو اللي بينشر خطة لكل سهم. */
   for (const [tk, q] of sm) {
-    if (!q || !q.plan) continue;
+    if (cfg().mkt !== "EGX" || !q || !q.plan) continue;
     if (list.some(st => U(st.t) === tk)) continue;
     list.push({ t: tk, m: cfg().mkt === "EGX" ? "EGX" : "US", name: q.name || "", price: n(q.price), chg: n(q.changePct),
       vol: n(q.volume), rel: n(q.relVolume), st: "done", x: null });

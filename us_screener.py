@@ -1411,6 +1411,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "grade": r.get("grade"), "fin": (r.get("rulesFin") if r.get("rulesFin") is not None else r.get("score")),
             "gradeWhy": r.get("gradeWhy") or [], "noData": r.get("rulesFin") is None,
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
+            "atr": r.get("atr"), "plan": r.get("plan"),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
     }
