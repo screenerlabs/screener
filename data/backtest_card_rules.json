@@ -1,0 +1,161 @@
+{
+ "at": "2026-12-20T18:12:51.406Z",
+ "symbols": 1158,
+ "years": 2,
+ "from": "2024-12-16",
+ "to": "2026-12-18",
+ "rules": "card: stop max(2 ATR, 2%), first daily resistance with 1:2, next-open entry, 20 sessions, 500$ position, IBKR + spread cost; legacy: 2 ATR / 4 ATR exits, same cost",
+ "card": {
+  "A": {
+   "n": 473,
+   "meanPct": 0.66,
+   "hitPct": 44.2,
+   "sePct": 0.269,
+   "t": 2.45
+  },
+  "B": {
+   "n": 1666,
+   "meanPct": 0.001,
+   "hitPct": 41.4,
+   "sePct": 0.157,
+   "t": 0.01
+  },
+  "AB": {
+   "n": 2139,
+   "meanPct": 0.147,
+   "hitPct": 42,
+   "sePct": 0.136,
+   "t": 1.08
+  }
+ },
+ "legacy_same_signals": {
+  "A": {
+   "n": 1411,
+   "meanPct": 0.032,
+   "hitPct": 42.6,
+   "sePct": 0.145,
+   "t": 0.22
+  },
+  "B": {
+   "n": 2958,
+   "meanPct": -0.262,
+   "hitPct": 41.3,
+   "sePct": 0.12,
+   "t": -2.19
+  }
+ },
+ "card_by_year": {
+  "2024": {
+   "n": 101,
+   "meanPct": -0.617,
+   "hitPct": 31.7,
+   "sePct": 0.534,
+   "t": -1.15
+  },
+  "2025": {
+   "n": 1039,
+   "meanPct": 0.319,
+   "hitPct": 44.8,
+   "sePct": 0.191,
+   "t": 1.67
+  },
+  "2026": {
+   "n": 999,
+   "meanPct": 0.045,
+   "hitPct": 40.1,
+   "sePct": 0.206,
+   "t": 0.22
+  }
+ },
+ "rank_deciles_fwd20": [
+  {
+   "decile": 1,
+   "n": 51888,
+   "meanPct": 2.269,
+   "hitPct": 48.8,
+   "sePct": 0.109,
+   "t": 20.73
+  },
+  {
+   "decile": 2,
+   "n": 52144,
+   "meanPct": 2.01,
+   "hitPct": 51.3,
+   "sePct": 0.085,
+   "t": 23.71
+  },
+  {
+   "decile": 3,
+   "n": 52177,
+   "meanPct": 1.527,
+   "hitPct": 51.4,
+   "sePct": 0.073,
+   "t": 21.06
+  },
+  {
+   "decile": 4,
+   "n": 52153,
+   "meanPct": 1.282,
+   "hitPct": 51.9,
+   "sePct": 0.065,
+   "t": 19.78
+  },
+  {
+   "decile": 5,
+   "n": 52076,
+   "meanPct": 1.43,
+   "hitPct": 53.1,
+   "sePct": 0.059,
+   "t": 24.23
+  },
+  {
+   "decile": 6,
+   "n": 52240,
+   "meanPct": 1.495,
+   "hitPct": 53.5,
+   "sePct": 0.054,
+   "t": 27.52
+  },
+  {
+   "decile": 7,
+   "n": 52192,
+   "meanPct": 1.055,
+   "hitPct": 53,
+   "sePct": 0.05,
+   "t": 21.02
+  },
+  {
+   "decile": 8,
+   "n": 52143,
+   "meanPct": 1.047,
+   "hitPct": 53.5,
+   "sePct": 0.048,
+   "t": 21.99
+  },
+  {
+   "decile": 9,
+   "n": 52176,
+   "meanPct": 0.71,
+   "hitPct": 52,
+   "sePct": 0.042,
+   "t": 16.96
+  },
+  {
+   "decile": 10,
+   "n": 52432,
+   "meanPct": 0.452,
+   "hitPct": 51.6,
+   "sePct": 0.033,
+   "t": 13.58
+  }
+ ],
+ "signals_without_plan": 12529,
+ "skipped_at_open": 0,
+ "caveats": [
+  "universe = today's listed names: survivorship bias, results are too high",
+  "news is not available historically, so the negative-news block is never applied",
+  "sector strength is not available, so that part is left out of the financial score (as when it is missing live)",
+  "daily resistance only: the smaller target frames cannot be tested on two years of free data",
+  "trades of different names overlap in time; the t value treats them as independent, so it is too high"
+ ]
+}
