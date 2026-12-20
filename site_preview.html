@@ -2230,10 +2230,26 @@ function boardAge() {
   const h = Math.floor(mins / 60), r = mins % 60;
   return L(`بيانات اللوحة من ${h} ساعة${r ? " و" + r + " دقيقة" : ""}`, `Board data ${h}h${r ? " " + r + "m" : ""} old`);
 }
+/* الحالة بكلمتين واضحتين: الاتجاه، وفين السعر من المتوسطين، وحركة النهارده — عشان ما يبانش تناقض */
+function regimeLabel(g) {
+  const lv = n(g.level), m50 = n(g.ma50), m200 = n(g.ma200), c1 = n(g.chg1);
+  const dir = g.state === "up" ? L("اتجاه صاعد", "Uptrend")
+    : g.state === "down" ? L("اتجاه هابط", "Downtrend")
+    : g.state === "side" ? L("اتجاه عرضي", "Sideways") : L("غير واضح", "Unclear");
+  let pos = "";
+  if (lv != null && m50 != null && m200 != null) {
+    pos = (lv > m50 && lv > m200) ? L("فوق MA50 وMA200", "above MA50 and MA200")
+      : (lv < m50 && lv < m200) ? L("تحت MA50 وMA200", "below MA50 and MA200")
+      : lv > m50 ? L("فوق MA50 وتحت MA200", "above MA50, below MA200")
+      : L("تحت MA50 وفوق MA200", "below MA50, above MA200");
+  }
+  const today = c1 != null ? L("النهارده ", "today ") + (c1 >= 0 ? "+" : "") + f2(c1) + "%" : "";
+  return dir + (pos ? " — " + pos : "") + (today ? " · " + today : "");
+}
 function renderRegime() {
   const g = state.regime?.[cfg().mkt], el = $("regime"); if (!el) return;
   if (!g || state.tab === "acc" || state.tab === "hawk" || state.tab === "ext") { el.innerHTML = ""; return; }
-  const lab = { up: L("إيجابي", "Positive"), down: L("سلبي", "Negative"), side: L("محايد", "Neutral") }[g.state] || L("غير واضح", "Unclear");
+  const lab = regimeLabel(g);
   const cls = g.state === "up" ? "up" : g.state === "down" ? "down" : "";
   const age = boardAge();
   if (!PRO) { el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b>${g.note ? ` <span class="small" dir="auto">· ${esc(g.note)}</span>` : ""}${age ? ` <span class="small" dir="auto">· ${esc(age)}</span>` : ""}</div>`; return; }
