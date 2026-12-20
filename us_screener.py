@@ -543,6 +543,12 @@ def rank_pool(rows, cfg):
             p["newsNegative"] = bool(r.get("newsNegative"))
         _apply_bridge(rules_bridge(payload, _spy20(), int(cfg["DEEP_N"])))
         log(f"  فحص الطرح/الخبر لـ {_chk} سهم من قايمة A/B — التقييم اتحسب تاني بنفس الملف")
+    _pick_tk = [r["t"] for r in rows if r.get("grade") in ("A", "B")]
+    _intr = {}
+    if _pick_tk:
+        for _name, _kw, _w, _tol in FRAME_ORDER[1:]:
+            _intr[_name] = _frame_panel(_pick_tk, _kw)
+        log(f"  فريمات الهدف (ساعة/نص/ربع/5 دقايق) لـ {len(_pick_tk)} سهم")
     for r in rows:
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
@@ -558,8 +564,19 @@ def rank_pool(rows, cfg):
         if P and A and P > 0:
             dist = max(2 * A, cfg["STOP_FLOOR_PCT"] * P)
             base = dict(r.get("plan") or {})
-            base.update({"entry": P, "stop": P - dist, "target": P + 2 * dist, "riskPerShare": dist,
-                         "rr": 2.0, "maxDays": base.get("maxDays") or 20,
+            _fr = {"1d": _bars_df(st.get("bars"))}
+            if r.get("grade") in ("A", "B"):
+                for _name, _kw, _w, _tol in FRAME_ORDER[1:]:
+                    _x = (_intr.get(_name) or {}).get(r["t"])
+                    if _x is not None:
+                        _fr[_name] = _x
+            _hit = target_from_frames(P, P - dist, _fr)
+            if not _hit:
+                r["plan"] = None
+                r["noTarget"] = "مفيش مقاومة بتحقق 1:2 على أي فريم"
+                continue
+            base.update({"entry": P, "stop": P - dist, "target": _hit["target"], "riskPerShare": dist,
+                         "rr": _hit["rr"], "targetFrame": _hit["frame"], "maxDays": base.get("maxDays") or 20,
                          "stopFloor": "2% of price" if cfg["STOP_FLOOR_PCT"] * P > 2 * A else "2 ATR",
                          "riskBudget": cfg["RISK_PER_NAME"]})
             # IBKR بيسمح بأسهم كسرية: الحجم على مخاطرة ثابتة، والمركز مسقوف عند 25% من رأس المال
@@ -843,6 +860,65 @@ def cluster(levels, tol):
         else:
             groups.append([v])
     return [(float(np.mean(g)), len(g)) for g in groups]
+
+
+FRAME_ORDER = [("1d", dict(period="6mo", interval="1d"), 3, 0.02),
+               ("1h", dict(period="1mo", interval="60m"), 3, 0.015),
+               ("30m", dict(period="1mo", interval="30m"), 3, 0.015),
+               ("15m", dict(period="5d", interval="15m"), 3, 0.01),
+               ("5m", dict(period="5d", interval="5m"), 3, 0.01)]
+
+
+def _frame_panel(tickers, kw):
+    """شموع فريم واحد لكل الأسهم في طلب واحد."""
+    out = {}
+    try:
+        d = yf.download(tickers, progress=False, group_by="ticker", auto_adjust=False, threads=True, **kw)
+    except Exception:
+        return out
+    if d is None or len(d) == 0:
+        return out
+    if isinstance(d.columns, pd.MultiIndex):
+        for tk in tickers:
+            try:
+                if tk in d.columns.get_level_values(0):
+                    x = d[tk].dropna(how="all")
+                    if len(x):
+                        out[tk] = x
+            except Exception:
+                pass
+    else:
+        out[tickers[0]] = d
+    return out
+
+
+def _bars_df(bars):
+    """قائمة الشموع المنشورة -> DataFrame بأعمدة High/Low."""
+    try:
+        if not bars:
+            return None
+        df = pd.DataFrame(bars, columns=["date", "Open", "High", "Low", "Close", "Volume"])
+        df = df.dropna(subset=["High", "Low"])
+        return df if len(df) else None
+    except Exception:
+        return None
+
+
+def target_from_frames(entry, stop, frames):
+    """هدف اللونج = أقرب مقاومة تحقق 1:2 على الترتيب: يومي ثم ساعة ثم نص ساعة ثم ربع ساعة ثم 5 دقايق.
+    الفريم اللي أقرب مقاومة فيه أقل من 1:2 بيتخطى، ولو مفيش فريم حقق 1:2 مفيش هدف."""
+    if not entry or not stop or stop >= entry:
+        return None
+    risk = entry - stop
+    for name, kw, win, tol in FRAME_ORDER:
+        df = (frames or {}).get(name)
+        if df is None or len(df) == 0:
+            continue
+        for lv in sorted([z[0] for z in cluster(pivots(df, win), tol) if z[0] > entry])[:8]:
+            rr = (lv - entry) / risk
+            if rr >= 2.0:
+                return {"frame": name, "target": round(float(lv), 2), "rr": round(float(rr), 2)}
+    return None
 
 
 def support_resistance(df, price, window, tol, n):

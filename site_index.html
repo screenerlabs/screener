@@ -3204,6 +3204,9 @@ document.addEventListener("toggle", function (ev) {
   const box = d.querySelector("[data-box]");
   if (box && !box.dataset.done) { box.dataset.done = "1"; loadChart(box, d.dataset.chart); }
 }, true);
+function FRN(f) {
+  return ({ "1d": L("يومي", "daily"), "1h": L("ساعة", "1h"), "30m": L("نص ساعة", "30m"), "15m": L("ربع ساعة", "15m"), "5m": L("5 دقايق", "5m") })[f] || f;
+}
 function pickAsDay(s, i) {
   /* شكل كارت Gainers على اللونج. الأرقام كلها من خطة اللونج نفسها: ستوب 2 ATR (بأرضية 2%) وهدف 4 ATR و20 جلسة.
      قواعد الاختيار ما اتلمستش — ده عرض بس. */
@@ -3222,7 +3225,7 @@ function pickAsDay(s, i) {
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
-    <p class="small"><b>${L(`${tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب"} · أقصى مدة ${x.maxDays || 20} جلسة`, `${tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance"} · max ${x.maxDays || 20} sessions`)}</b>
+    <p class="small"><b>${L(`${x.frame ? "الهدف: أول مقاومة تحقق 1:2 — فريم " + FRN(x.frame) : (tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب")} · أقصى مدة ${x.maxDays || 20} جلسة`, `${x.frame ? "Target: first resistance at 1:2 — " + FRN(x.frame) : (tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance")} · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     <div class="keys">
       <div><small>${L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(P)}</span></div>
@@ -3261,7 +3264,7 @@ function applyPicks(list, payload) {
       newScore: (p && p.newScore) ?? (q && q.newScore) ?? (st.x && st.x.newScore),
       newRank: (p && p.newRank) ?? (q && q.newRank),
       fin: (st.x && st.x.fin) || null,
-      stop: plan.stop, target: plan.target,
+      stop: plan.stop, target: plan.target, frame: plan.targetFrame || null,
       rr: rrReal(price, plan.stop, plan.target) ?? plan.rr,
       maxDays: plan.horizon || plan.maxDays || 20, size: plan.size,
       atr: plan.atr ?? (q && q.atr), near: !!st.nearSup,

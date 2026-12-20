@@ -282,12 +282,23 @@ def egx_plan(row, capital=1000.0, risk=10.0):
     if not price or not atr or atr <= 0:
         return None
     stop = max(price - 2 * atr, price * 0.98)
-    target = price + 4 * atr
     risk_ps = price - stop
     if risk_ps <= 0:
         return None
+    # الهدف = أقرب مقاومة تحقق 1:2. المصري مالوش فريمات أقل من اليومي من مصدر مجاني،
+    # فبنستخدم اليومي بس، ولو مفيش مقاومة تحقق 1:2 مفيش خطة بدل هدف مفبرك.
+    dR = [num(v) for v in ((row.get("levels") or {}).get("dR") or [])]
+    hit = None
+    for lv in sorted([v for v in dR if v and v > price]):
+        rr = (lv - price) / risk_ps
+        if rr >= 2.0:
+            hit = (r2(lv), r2(rr))
+            break
+    if not hit:
+        return None
+    target, rr = hit
     shares = min(risk / risk_ps, capital / price)
-    return {"entry": r2(price), "stop": r2(stop), "target": r2(target), "rr": 2.0, "maxDays": 20,
+    return {"entry": r2(price), "stop": r2(stop), "target": target, "rr": rr, "targetFrame": "1d", "maxDays": 20,
             "riskPerShare": r2(risk_ps), "size": {"shares": round(shares, 4), "value": r2(shares * price), "risk": r2(shares * risk_ps), "riskAmt": risk}}
 
 
