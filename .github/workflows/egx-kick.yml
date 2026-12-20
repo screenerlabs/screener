@@ -1,0 +1,31 @@
+name: EGX Kick
+# مشغّل خفيف: بيبعت تشغيل EGX Screener كل 30 دقيقة وقت جلسة البورصة المصرية،
+# لأن جدولة GitHub لملف EGX نفسها مش بتشتغل بثبات.
+on:
+  schedule:
+    - cron: "*/5 8-12 * * 0-4"
+  workflow_dispatch:
+concurrency:
+  group: egx-kick
+  cancel-in-progress: false
+permissions:
+  actions: write
+  contents: read
+jobs:
+  kick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the Egyptian screener on the half hour
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          NOW=$(TZ=Africa/Cairo date +"%u %H %M")
+          WD=$(echo "$NOW" | cut -d' ' -f1); H=$(echo "$NOW" | cut -d' ' -f2); M=$(echo "$NOW" | cut -d' ' -f3)
+          echo "Cairo: weekday $WD time ${H}:${M}"
+          case "$WD" in 1|2|3|4) ;; *) echo "outside the Egyptian week"; exit 0 ;; esac
+          case "$H" in 10|11|12|13|14) ;; *) echo "outside the Egyptian session"; exit 0 ;; esac
+          if [ "$H" = "14" ] && [ "$M" -ge 25 ]; then echo "session over"; exit 0; fi
+          if [ "$M" -ge 5 ] && [ "$M" -lt 30 ]; then echo "not the half-hour slot"; exit 0; fi
+          gh workflow run egx.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "dispatched EGX"
+          exit 0
