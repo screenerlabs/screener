@@ -3335,7 +3335,7 @@ function svgChart(bars, s) {
   }));
   /* ترتيب رأسي بمسافة 15px على الأقل، وخط دلالة من اللابل للمنطقة */
   items.sort((a, b) => a.y - b.y);
-  const minGap = 15, top = PT + 6, bot = H - PB - 4;
+  const minGap = 20, top = PT + 8, bot = H - PB - 6;
   for (let i = 0; i < items.length; i++) {
     items[i].ly = Math.max(items[i].y, i ? items[i - 1].ly + minGap : top);
   }
@@ -3344,7 +3344,8 @@ function svgChart(bars, s) {
   for (let i = items.length - 2; i >= 0; i--) items[i].ly = Math.min(items[i].ly, items[i + 1].ly - minGap);
   for (const it of items) {
     if (Math.abs(it.ly - it.y) > 1.5) g += `<line x1="${PL + iw}" y1="${it.y.toFixed(1)}" x2="${PL + iw + 4}" y2="${it.ly.toFixed(1)}" stroke="${it.col}" stroke-width=".7" opacity=".45"/>`;
-    g += `<text x="${PL + iw + 8}" y="${(it.ly + 4).toFixed(1)}" font-size="13" text-anchor="start" direction="ltr" unicode-bidi="plaintext" fill="${it.col}" stroke="#0d1117" stroke-width="3.5" paint-order="stroke">${esc(it.txt)}</text>`;
+    g += `<rect x="${PL + iw + 4}" y="${(it.ly - 7).toFixed(1)}" width="${Math.min(PR - 8, 7 + it.txt.length * 7.2).toFixed(0)}" height="14" fill="#0d1117" opacity=".72" rx="2"/>`;
+    g += `<text x="${PL + iw + 8}" y="${(it.ly + 4).toFixed(1)}" font-size="12" text-anchor="start" direction="ltr" unicode-bidi="plaintext" fill="${it.col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(it.txt)}</text>`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block;min-height:240px" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
 }
