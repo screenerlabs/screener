@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          RUN_ID=$(gh run list --limit 12 --status success --json databaseId,workflowName --jq '.[] | select(.workflowName | test("Screener")) | .databaseId')
+          RUN_ID=$(gh run list --limit 12 --status success --json databaseId,workflowName --jq '.[] | select(.workflowName == "Stock Screener") | .databaseId')
           test -n "$RUN_ID" || { echo "::error::no successful run to restore the site from"; exit 1; }
           rm -rf /tmp/art && mkdir -p /tmp/art
           GOT=""
