@@ -29,6 +29,7 @@ TV = "https://scanner.tradingview.com/egypt/scan"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36",
       "Content-Type": "application/json"}
 TV_COLS = ["name", "description", "close", "change", "volume", "Value.Traded", "market_cap_basic", "sector",
+           "open", "high", "low", "relative_volume_10d_calc", "update_mode", "time",
            "price_earnings_ttm", "price_book_ratio", "return_on_equity", "debt_to_equity", "gross_margin", "net_margin",
            "operating_margin", "revenue_growth_yoy", "earnings_growth_yoy", "current_ratio",
            "free_cash_flow", "total_revenue", "Recommend.All", "beta_1_year"]
@@ -263,7 +264,39 @@ def egx_plan(row, capital=1000.0, risk=10.0):
             "riskPerShare": r2(risk_ps), "size": {"shares": round(shares, 4), "value": r2(shares * price), "risk": r2(shares * risk_ps), "riskAmt": risk}}
 
 
-def api_scan(rows, idx, now):
+def day_moves(rows, now, state):
+    """الحركة من افتتاح الجلسة — الأساس اللي عليه Gainers وLosers في المصري.
+    بنحسبها بس لو بيانات TradingView بتاعة نفس الجلسة؛ غير كده بنقول إنها مش متاحة
+    بدل ما نعرض حركة جلسة قديمة على إنها النهارده."""
+    ts = [int(r["tv"].get("time") or 0) for r in rows if r.get("tv")]
+    data_t = max(ts) if ts else 0
+    start = dt.datetime.combine(now.date(), dt.time(10, 0), tzinfo=CAIRO).timestamp()
+    stale = (state != "open") or (data_t < start)
+    out = {"basis": "open", "dataTime": dt.datetime.fromtimestamp(data_t, CAIRO).strftime("%Y-%m-%d %H:%M") if data_t else None,
+           "stale": bool(stale), "gainers": [], "losers": [],
+           "note": ("بيانات TradingView لسه على جلسة " + dt.datetime.fromtimestamp(data_t, CAIRO).strftime("%Y-%m-%d %H:%M"))
+                   if stale and data_t else ("مفيش جلسة مفتوحة" if stale else "من افتتاح الجلسة")}
+    if stale:
+        return out
+    for r in rows:
+        tv = r["tv"]
+        o, c, hi = num(tv.get("open")), num(tv.get("close")), num(tv.get("high"))
+        if not o or not c or o <= 0:
+            continue
+        fo = (c - o) / o * 100.0
+        item = {"t": tv["sym"], "name": tv.get("description") or "", "open": o, "price": c, "high": hi,
+                "fromOpen": round(fo, 2), "chg": num(tv.get("change")), "rel": num(tv.get("relative_volume_10d_calc")),
+                "valueTraded": num(tv.get("Value.Traded"))}
+        if 5 <= c <= 20 and fo >= 10 and (item["rel"] or 0) >= 5 and hi and c >= hi * 0.97:
+            out["gainers"].append(item)
+        if 5 <= c <= 20 and fo <= -10:
+            out["losers"].append(item)
+    out["gainers"].sort(key=lambda x: -x["fromOpen"])
+    out["losers"].sort(key=lambda x: x["fromOpen"])
+    return out
+
+
+def api_scan(rows, idx, now, moves=None):
     state, note = session_state(now)
     return {
         "asOf": now.strftime("%Y-%m-%d %H:%M") + " القاهرة — " + note,
@@ -279,7 +312,7 @@ def api_scan(rows, idx, now):
                     "fin": (r.get("finBits") or {}).get("pts") if r.get("hasFin") else None,
                     "noFin": not r.get("hasFin"), "pe": (r.get("finBits") or {}).get("pe"),
                     "pb": (r.get("finBits") or {}).get("pb"), "roe": (r.get("finBits") or {}).get("roe"),
-                    "sector": r.get("sector")} for r in rows],
+                    "sector": r.get("sector"), "atr": r.get("atr"), "plan": r.get("egxPlan")} for r in rows],
         "picks": [{
             "t": r["t"], "name": r.get("name") or "", "price": r.get("price"), "chg": r.get("chg"),
             "grade": r.get("grade"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),
@@ -288,6 +321,8 @@ def api_scan(rows, idx, now):
             "size": (r.get("egxPlan") or {}).get("size"), "atr": r.get("atr"),
             "rel": r.get("rel"), "dollar20": r.get("dollar"), "noData": not r.get("hasFin"),
         } for r in rows if r.get("grade") in ("A", "B")],
+        "dayMoves": moves or {"basis": "open", "stale": True, "gainers": [], "losers": [],
+                              "note": "مفيش جلسة مفتوحة"},
         "sources": [{"title": "TradingView (EGX)", "url": "https://www.tradingview.com/markets/stocks-egypt/"},
                     {"title": "Yahoo Finance (history)", "url": "https://finance.yahoo.com/quote/COMI.CA"}],
     }
@@ -391,7 +426,10 @@ def main():
     for r in out_rows:
         write_json(os.path.join(base, "fund", f"{r['t']}.json"), api_fund(r))
         write_json(os.path.join(base, "tech", f"{r['t']}.json"), api_tech(r, idx))
-    publish_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now), "stamp": stamp()}, rows=out_rows)
+    _state, _ = session_state(now)
+    _moves = day_moves(rows, now, _state)
+    log(f"  من الافتتاح: {len(_moves['gainers'])} صاعدة، {len(_moves['losers'])} هابطة — {_moves['note']}")
+    publish_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now, _moves), "stamp": stamp()}, rows=out_rows)
     write_json(os.path.join(base, "full.json"), {**stamp(), "asOf": now.strftime("%Y-%m-%d %H:%M"),
                                                  "index": idx, "rows": out_rows})
     log(f"تم: {len(out_rows)} سهم محلَّل، القائمة {len(out_rows)}، EGX30 {idx.get('close')} ({idx.get('chg')}%)")

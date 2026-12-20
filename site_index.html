@@ -2465,7 +2465,9 @@ function render() {
     $("list").innerHTML = `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`;
     return;
   }
-  $("list").innerHTML = wbar + (rows.length ? rows.map(s => `<details class="card" id="c-${esc(s.t)}">${cardHTML(s)}</details>`).join("")
+  $("list").innerHTML = wbar + (rows.length ? (isEG() && state.tab !== "wl" && state.tab !== "trades"
+    ? rows.map((s, i) => pickAsDay(s, i)).join("")
+    : rows.map(s => `<details class="card" id="c-${esc(s.t)}">${cardHTML(s)}</details>`).join(""))
     : `<div class="empty"><b>${state.tab === "opps" ? L("مفيش فرص A أو B دلوقتي", "No A or B opportunities right now") : L("لا أسهم في هذا التبويب", "No stocks in this tab")}</b>${state.tab === "opps" ? L("ده معناه إن الأسهم اللي اتفحصت إشاراتها ضعيفة أو متضاربة. جرّب فحص تاني بعدين، أو افتح الوضع المتقدم عشان تشوف كل الأسهم.", "The scanned stocks have weak or mixed signals. Try another scan later, or switch to advanced mode to see every stock.") : ""}</div>`);
 }
 
@@ -3166,28 +3168,35 @@ function pickAsDay(s, i) {
 }
 /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
 function applyPicks(list, payload) {
-  const pk = new Map((((payload && payload.picks) || [])).map(p => [String(p.t || "").toUpperCase(), p]));
-  for (const st of list || []) {
-    const p = pk.get(st.t);
-    if (!p) continue;
+  const U = v => String(v || "").toUpperCase();
+  const stocks = (payload && payload.stocks) || [];
+  const pk = new Map((((payload && payload.picks) || [])).map(p => [U(p.t), p]));
+  const sm = new Map(stocks.map(x => [U(x.ticker), x]));
+  /* صف مش موجود عند الزائر: بنعمله من اللوحة المنشورة. المصري بس هو اللي بينشر خطة لكل سهم. */
+  for (const [tk, q] of sm) {
+    if (!q || !q.plan) continue;
+    if (list.some(st => U(st.t) === tk)) continue;
+    list.push({ t: tk, m: cfg().mkt === "EGX" ? "EGX" : "US", name: q.name || "", price: n(q.price), chg: n(q.changePct),
+      vol: n(q.volume), rel: n(q.relVolume), st: "done", x: null });
+  }
+  for (const st of list) {
+    const tk = U(st.t), p = pk.get(tk), q = sm.get(tk);
+    const plan = p || (q && q.plan);
+    if (!plan) continue;
+    const price = n(st.price) ?? n(plan.price) ?? n(plan.entry);
     /* تقييم الملف المنشور هو المرجع: بيغلب أي تقييم محفوظ في المتصفح */
     st.x = Object.assign({}, st.x || {}, {
-      grade: p.grade, newScore: p.newScore, newRank: p.newRank, fin: (st.x && st.x.fin) || null,
-      stop: p.stop, target: p.target, rr: p.rr, maxDays: p.horizon, size: p.size, atr: p.atr,
-      near: !!st.nearSup, noFin: !!p.noData, missingFin: !!p.noData, factors: (st.x && st.x.factors) || [] });
+      grade: (p && p.grade) || (q && q.grade) || (st.x && st.x.grade),
+      newScore: (p && p.newScore) ?? (q && q.newScore) ?? (st.x && st.x.newScore),
+      newRank: (p && p.newRank) ?? (q && q.newRank),
+      fin: (st.x && st.x.fin) || null,
+      stop: plan.stop, target: plan.target,
+      rr: rrReal(price, plan.stop, plan.target) ?? plan.rr,
+      maxDays: plan.horizon || plan.maxDays || 20, size: plan.size,
+      atr: plan.atr ?? (q && q.atr), near: !!st.nearSup,
+      noFin: !!(p ? p.noData : (q && q.noFin)), missingFin: !!(p ? p.noData : (q && q.noFin)),
+      factors: (st.x && st.x.factors) || [] });
     if (st.st === "wait" || st.st === "todo" || !st.st) st.st = "done";
-  }
-  /* صف مش موجود عند الزائر خالص: بنعمله من اللوحة المنشورة (مصر مثلاً) */
-  const sm = new Map((((payload && payload.stocks) || [])).map(x => [String(x.ticker || "").toUpperCase(), x]));
-  for (const [tk, p] of pk) {
-    if (!list) break;
-    if (list.some(st => String(st.t || "").toUpperCase() === tk)) continue;
-    const q = sm.get(tk) || {};
-    const row = { t: tk, m: cfg().mkt === "EGX" ? "EGX" : "US", name: p.name || q.name || "",
-      price: n(p.price) ?? n(q.price), chg: n(p.chg) ?? n(q.changePct), vol: n(q.volume), rel: n(p.rel) ?? n(q.relVolume),
-      st: "done", x: null };
-    applyPicks([row], payload);
-    list.push(row);
   }
 }
 /* اللوحة المحفوظة في المتصفح مش فيها الاختيارات، فبنجيبها من الملف المنشور */
