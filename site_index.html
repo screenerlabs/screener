@@ -2189,8 +2189,9 @@ async function pollBoard() {
     const j = await r.json();
     const v = String(j.v || "");
     if (!v) return;
+    state.boardPublishedAt = j.at || state.boardPublishedAt || "";
     if (!boardVerSeen) { boardVerSeen = v; state.boardVer = v; try { render(); } catch (e) {} return; }
-    if (v === boardVerSeen) return;
+    if (v === boardVerSeen) { try { render(); } catch (e) {} return; }
     boardVerSeen = v;
     const el = document.activeElement;
     const typing = el && /INPUT|TEXTAREA|SELECT/.test(el.tagName);
@@ -2200,11 +2201,21 @@ async function pollBoard() {
 }
 setTimeout(pollBoard, 4000);
 setInterval(pollBoard, 60000);
+function ageText(iso) {
+  const t = Date.parse(iso || "");
+  if (!t) return "";
+  const mins = Math.round((Date.now() - t) / 60000);
+  if (mins < 1) return L("آخر تحديث حالاً", "updated just now");
+  if (mins < 60) return L(`آخر تحديث من ${mins} دقيقة`, `updated ${mins} min ago`);
+  const h = Math.floor(mins / 60), r = mins % 60;
+  return L(`آخر تحديث من ${h} ساعة${r ? " و" + r + " دقيقة" : ""}`, `updated ${h}h${r ? " " + r + "m" : ""} ago`);
+}
 function freshLine() {
   const v = state.boardVer ? " · " + L("نسخة ", "build ") + state.boardVer : "";
-  if (!state.boardAt) return state.stocks.length ? L("نسخة محفوظة — مش قادر أوصل للوحة", "Saved copy — cannot reach the board") : "";
-  const age = boardAge();
-  return L("اللوحة: ", "Board: ") + state.boardAt + (age ? " · " + age : "") + (state.boardStale ? " · " + L("قديمة", "old") : "") + v;
+  const age = ageText(state.boardPublishedAt);
+  if (!state.boardAt && !age) return state.stocks.length ? L("نسخة محفوظة — مش قادر أوصل للوحة", "Saved copy — cannot reach the board") : "";
+  const dataAt = state.boardAt ? " · " + L("بيانات الجلسة ", "session data ") + state.boardAt : "";
+  return (age || L("اللوحة: ", "Board: ")) + dataAt + (state.boardStale ? " · " + L("قديمة", "old") : "") + v;
 }
 function boardAge() {
   if (cfg().mkt !== "EGX") return "";
