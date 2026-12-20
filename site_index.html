@@ -3996,7 +3996,7 @@ function chartHTML(s) {
   g += line(plan.t, "var(--up)", L("هدف", "TP")) + line(plan.st, "var(--down)", L("ستوب", "SL"));
   { const y = Y(P); g += `<rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="var(--acc)"/><text x="${W - pr + 5}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" fill="#fff">${f2(P)}</text>`; }
   return `<div class="chart"><svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("شارت الشموع اليومي مع مناطق الدعم والمقاومة", "Daily candle chart with support and resistance zones")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
-    <div class="lg"><span><i style="background:var(--up);opacity:.5"></i>${L("منطقة دعم", "Support zone")}</span><span><i style="background:var(--down);opacity:.5"></i>${L("منطقة مقاومة", "Resistance zone")}</span><span class="up">- - ${L("الهدف", "Target")}</span><span class="down">- - ${L("الستوب", "Stop")}</span>${useSh ? `<span class="down">${L("خطة مكشوف", "Short plan")}</span>` : ""}</div>
+    <div class="lg" style="font-size:12px;line-height:1.6"><span><i style="background:var(--up);opacity:.5"></i>${L("منطقة دعم", "Support zone")}</span><span><i style="background:var(--down);opacity:.5"></i>${L("منطقة مقاومة", "Resistance zone")}</span><span class="up">- - ${L("الهدف", "Target")}</span><span class="down">- - ${L("الستوب", "Stop")}</span>${useSh ? `<span class="down">${L("خطة مكشوف", "Short plan")}</span>` : ""}</div>
     <p class="small">${L(`شموع يومي · آخر ${b.length} جلسة · السعر بيتحدث مع كل «تحديث» للسهم.`, `Daily candles · last ${b.length} sessions · price updates on every “Refresh”.`)}</p></div>`;
 }
 
@@ -4477,7 +4477,7 @@ function dayChartHTML(r, opt) {
   [0, Math.floor(b.length / 2), b.length - 1].forEach(i => { g += `<text x="${(i * cw + cw / 2).toFixed(1)}" y="${Hh - 6}" font-size="11" fill="var(--mute)" text-anchor="middle">${nyTime(b[i].t)}</text>`; });
   const tfs = [...new Set((r.zone?.near || []).map(z => z.tf))];
   return `<div class="chart"><svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("شارت 5 دقايق مع مستطيلات الدعم والمقاومة على 5 فريمات", "5-minute chart with support and resistance rectangles on 5 timeframes")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
-    <div class="lg">${tfs.map(t => `<span><i style="background:${TF_COL[t]};opacity:.6"></i>${tfName(t)}</span>`).join("")}<span><i style="background:var(--acc)"></i>VWAP</span><span>${L("المليان دعم، المتقطع مقاومة", "Solid = support, dashed = resistance")}</span></div>
+    <div class="lg" style="font-size:12px;line-height:1.6">${tfs.map(t => `<span><i style="background:${TF_COL[t]};opacity:.6"></i>${tfName(t)}</span>`).join("")}<span><i style="background:var(--acc)"></i>VWAP</span><span>${L("المليان دعم، المتقطع مقاومة", "Solid = support, dashed = resistance")}</span></div>
     <p class="small">${L("شموع 5 دقايق النهارده بتوقيت نيويورك.", "Today's 5-minute candles, New York time.")}</p></div>`;
 }
 const PAT = { bullFlag: ["علم صاعد", "Bull flag"], flatTop: ["سقف مستوي (اختراق محتمل)", "Flat top (possible breakout)"], doubleTop: ["قمة مزدوجة", "Double top"], aboveVwap: ["فوق VWAP", "Above VWAP"], vwapReclaim: ["رجع فوق VWAP", "Reclaimed VWAP"], vwapLost: ["كسر تحت VWAP", "Lost VWAP"], belowVwap: ["تحت VWAP", "Below VWAP"], higherLows: ["قيعان أعلى", "Higher lows"], extended: ["بعيد جداً عن VWAP (مطاردة)", "Far above VWAP (chasing)"] };
@@ -4582,8 +4582,11 @@ function daySignalLine(r) {
   const strength = bodyPct == null ? L("قوة غير محسوبة", "strength not computed")
     : L(`${up ? "قوة شرائية" : "قوة بيعية"} (جسم ${bodyPct.toFixed(2)}%${bodyShare != null ? bodyShare >= 0.6 ? "، حسم" : bodyShare <= 0.25 ? "، تردد" : "" : ""})`,
         `${up ? "buying strength" : "selling strength"} (body ${bodyPct.toFixed(2)}%${bodyShare != null ? bodyShare >= 0.6 ? ", decisive" : bodyShare <= 0.25 ? ", indecisive" : "" : ""})`);
-  const liq = mult == null ? L("سيولة غير معروفة (مفيش متوسط)", "liquidity unknown (no average)")
-    : L(`سيولة ${mult >= 2 ? "ضخمة" : mult >= 1.2 ? "متوسطة" : "عادية"} (${mult.toFixed(1)}×)`, `${mult >= 2 ? "huge" : mult >= 1.2 ? "medium" : "normal"} liquidity (${mult.toFixed(1)}x)`);
+  const rv5 = n(r && r.rvol);   /* بيرست شمعة 5 دقايق المحفوظ من الفحص — نفس مصدر السطر القديم */
+  const liqMult = mult != null ? mult : rv5;
+  const liq = liqMult == null ? L("سيولة غير معروفة (مفيش متوسط محفوظ)", "liquidity unknown (no stored average)")
+    : L(`سيولة ${liqMult >= 2 ? "ضخمة" : liqMult >= 1.2 ? "متوسطة" : "عادية"} (${liqMult.toFixed(1)}×${mult == null ? " على شمعة 5 دقايق" : ""})`,
+        `${liqMult >= 2 ? "huge" : liqMult >= 1.2 ? "medium" : "normal"} liquidity (${liqMult.toFixed(1)}x${mult == null ? " on a 5-minute bar" : ""})`);
   let rv = null, rvTf = "15 دقيقة", rvTfEn = "15-minute";
   try { const rs = BHDay.rsi(agg.map(b => b.c), 14); rv = rs[rs.length - 1]; } catch (e) {}
   if (rv == null) {                     /* شموع 15 دقيقة مش كفاية: نقرا على 5 دقايق ونقول كده صريح */
@@ -4606,7 +4609,7 @@ function dayLongCard(r, i) {
     : z.status === "stopTooWide" ? L(`فيه دعم مشترك ${f2(z.best.bot)}–${f2(z.best.top)}، بس الستوب تحته ${z.riskPct}% (أكتر من 5%). مش مناسب.`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)}, but the stop under it is ${z.riskPct}% (over 5%). Doesn't fit.`)
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
-    <p class="say">${[r.rvol != null ? L(`سيولة ${r.rvol.toFixed(1)}× متوسط شمعة الـ5 دقايق`, `volume ${r.rvol.toFixed(1)}x the 5-minute average`) : "", r.fromHod != null ? L(`تحت أعلى سعر النهارده بـ ${Math.abs(r.fromHod).toFixed(1)}%`, `${Math.abs(r.fromHod).toFixed(1)}% below the day's high`) : ""].filter(Boolean).join(" · ") || L("مفيش قراءة سيولة متاحة", "no volume reading available")}</p>
+
     ${r.g ? newsHTML(r.g) + orbHTML(r.g) : ""}
     ${r.bars && r.bars.length >= 3 ? dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) }) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
