@@ -3128,6 +3128,35 @@ function hawkSay(s, side) {
   if (s.d?.newsVerdict === "positive" && s.d?.newsQuality === "material") out.push(L("وعليه خبر إيجابي حقيقي", "it has real positive news"));
   return out.join(L("، ", ", ")) + L(`. الخطة: ستوب 2 ATR وهدف 4 ATR، وأقصى مدة ${x.maxDays || 20} جلسة.`, `. Plan: stop 2 ATR, target 4 ATR, max ${x.maxDays || 20} sessions.`);
 }
+function pickAsDay(s, i) {
+  /* شكل كارت Gainers على اللونج. الأرقام كلها من خطة اللونج نفسها: ستوب 2 ATR (بأرضية 2%) وهدف 4 ATR و20 جلسة.
+     قواعد الاختيار ما اتلمستش — ده عرض بس. */
+  const x = s.x || {}, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0, P = n(s.price);
+  const stop = n(x.stop), target = n(x.target), rr = n(x.rr), sz = x.size || {};
+  const shares = sz.shares != null ? sz.shares : null;
+  const loss = shares && stop ? (P - stop) * shares : null, gain = shares && target ? (target - P) * shares : null;
+  const sup = n(x.sup);
+  return `<div class="pick"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(s.t)}</span><span class="nm" dir="auto">${esc(s.name || "")}</span></span></div>
+    <span class="num">${cur}${f2(P)} <small class="${up ? "up" : "down"}">${up ? "+" : ""}${f2(s.chg)}%</small></span></div>
+    <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · أقرب دعم ${f2(sup)}` : ""}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
+      `Grade ${x.grade || "—"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : ""}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
+    <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
+      ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
+      ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
+    <p class="small"><b>${L(`الهدف: 4 أضعاف المخاطرة · أقصى مدة ${x.maxDays || 20} جلسة`, `Target: 4x the risk · max ${x.maxDays || 20} sessions`)}</b>
+      · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
+    <div class="keys">
+      <div><small>${L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(P)}</span></div>
+      <div><small>${L("كام سهم", "Shares")}</small><span class="num">${shares != null ? shares : "—"}</span></div>
+      <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(target)}</span></div>
+      <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stop)}</span></div>
+      <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span></div>
+      <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up">${gain != null ? cur + f2(gain) : "—"}</span></div>
+      <div><small>${L("العائد للمخاطرة", "Reward / risk")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
+      <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
+    </div>
+    <div class="dayform"><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
+}
 function pickHTML(s, side, soft) {
   const x = s.x || {}, sh = side === "short", p = sh ? x.sh : x, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0;
   const entry = n(s.price), tgt = p.target, stp = p.stop, size = sh ? p.size : x.size, rr = p.rr;
@@ -3437,7 +3466,7 @@ function hawkHTML() {
         + (_today ? "" : " · " + L("ده فحص قديم، اعمل فحص جديد", "this is an old scan, run a new one")) + `</div>`;
     } catch (e) {}
     h += `<h2>${L("صيد النهارده", "Today's hunt")}<small>${L(`${H.green.length} من ${state.stocks.filter(s => mOf(s) === mk).length} سهم`, `${H.green.length} of ${state.stocks.filter(s => mOf(s) === mk).length} stocks`)}</small></h2>` + hawkDiag(mk);
-    h += H.green.length ? H.green.map(s => pickHTML(s, "long")).join("")
+    h += H.green.length ? H.green.map((s, i) => pickAsDay(s, i)).join("")
       : H.soft.length ? `<div class="softnote">${H.softC ? `<b>${L("مفيش سهم تقديره A أو B النهارده.", "No grade A or B stock today.")}</b> ${L("دول في أعلى 20% في التقدير الجديد ومفيش عليهم مانع، بس لسه مش قريبين من الدعم (تقدير C). استنى لحد ما السعر ينزل قريب من الدعم المكتوب، وما تدخلش قبلها.", "These are in the top 20% of the new score with no blockers, but not near support yet (grade C). Wait until the price comes near the support shown; don't enter before that.")}` : `<b>${L("مفيش سهم تقديره A النهارده.", "No grade-A stock today.")}</b> ${L("دول أقرب فرص (تقدير B)، إشاراتهم أضعف. لو دخلت، صغّر حجم الصفقة والتزم بالستوب.", "These are the closest setups (grade B), with weaker signals. If you enter, trade smaller and respect the stop.")}`}</div>` + H.soft.map(s => pickHTML(s, "long", true)).join("")
       : `<div class="empty"><b>${L("الصقر مالقاش صيد النهارده، استنى", "The hawk found nothing today, wait")}</b>${L("ودي في حد ذاتها معلومة: مفيش سهم إشاراته متفقة كفاية.", "That's useful in itself: no stock has signals that agree enough.")}</div>`;
     if (H.spikes.length) h += `<h2>${L("طلعوا جامد، ما تشتريش", "Spiked, don't buy")}<small>${L("15% النهارده أو 25% في 5 جلسات", "15% today or 25% in 5 sessions")}</small></h2><p class="small" dir="auto" style="margin:-4px 0 8px">${L("السهم اللي طلع كده بيعمل في المتوسط أقل من السوق بعدها (−2.2% في 5 جلسات).", "Stocks that spike like this lag the market afterwards on average (−2.2% over 5 sessions).")}</p><div class="pills">${H.spikes.slice(0, 12).map(z => `<span class="pill" style="background:color-mix(in srgb,var(--down) 12%,transparent)"><i style="background:var(--down)"></i><span class="tk num">${esc(z.t)}</span><span class="num">${pct(z.chg)}</span></span>`).join("")}</div>`;
