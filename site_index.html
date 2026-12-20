@@ -1583,12 +1583,13 @@ const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a
 const cfg = () => ({ mkt: $("mkt").value === "EGX" ? "EGX" : "US", min: n($("minP").value) ?? 1, max: n($("maxP").value) || Infinity, cnt: +$("cnt").value, rel: n($("minRel").value) ?? 0, dv: (n($("minDV").value) ?? 5) * 1e6, longT: n($("longT").value) ?? 65, shortT: n($("shortT").value) ?? 35, sort: $("sort").value, minGrade: $("minGrade").value, capital: n($("capital").value), risk: n($("riskPct").value) ?? 1 });
 
 const isEG = () => cfg().mkt === "EGX";
-/* نطاق السعر الافتراضي: أمريكي 1–20، واللونج 5–20. اللي بيكتبه بإيده يسبق الافتراضي. */
-const BAND = { US: { base: [1, 20], long: [5, 20] }, EGX: { base: [1, 50], long: [1, 50] } };
+/* نطاق السعر الافتراضي لكل وضع. اللونج زي ما هو: من 2 دولار من غير سقف، واختياراته ما تتخبيش.
+   النطاق الرخيص (1–20) للـGainers، واللوسرز 5–20 زي قاعدته. اللي بيكتبه بإيده يسبق الافتراضي. */
+const BAND = { US: { long: [2, null], gain: [1, 20], fade: [5, 20] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50] } };
 let pTouched = false;
-const bandFor = k => { const b = BAND[cfg().mkt] || BAND.US; return (k === "long" ? b.long : b.base).slice(); };
-const setBand = b => { if ($("minP")) $("minP").value = String(b[0]); if ($("maxP")) $("maxP").value = String(b[1]); };
-function bandDefault(k) { if (pTouched) return false; const b = bandFor(k); if (String($("minP").value) !== String(b[0]) || String($("maxP").value) !== String(b[1])) { setBand(b); return true; } return false; }
+const bandFor = () => { const b = BAND[cfg().mkt] || BAND.US; return (STRAT === "advanced" ? b.gain : STRAT === "fade" ? b.fade : b.long).slice(); };
+const setBand = b => { if ($("minP")) $("minP").value = String(b[0]); if ($("maxP")) $("maxP").value = b[1] == null ? "" : String(b[1]); };
+function bandDefault() { if (pTouched) return false; const b = bandFor(); if (String($("minP").value) !== String(b[0]) || String($("maxP").value) !== (b[1] == null ? "" : String(b[1]))) { setBand(b); return true; } return false; }
 const inBand = s => { const p = n(s && s.price); if (p == null) return true; const c = cfg(); return p >= c.min && p <= c.max; };
 function bandLine() {
   const c = cfg(), eg = c.mkt === "EGX", sym = eg ? "" : "$", unit = eg ? " ج.م" : "";
@@ -2602,7 +2603,7 @@ function renderTabs() {
 
 function render() {
   applyStrat();
-  try { bandDefault(state.tab); } catch (e) {}
+  try { bandDefault(); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "dshort", "trades"].includes(state.tab)) state.tab = "dlong";
   if (STRAT !== "advanced" && ["adv", "dlong", "dshort"].includes(state.tab)) state.tab = "hawk";
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
@@ -4803,7 +4804,7 @@ $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; try { bandDefault(state.tab); } catch (er2) {} save(); render();
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; try { bandDefault(); } catch (er2) {} save(); render();
   if (!busy && (state.tab === "dlong" || state.tab === "dshort")) { try { setStatus(dayStatusLine(state.tab === "dshort" ? "short" : "long")); } catch (er) {} } });
 $("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
@@ -4885,7 +4886,7 @@ function applyStatic() {
 $("mkt").addEventListener("change", () => {
   const eg = isEG();
   if (eg && (STRAT === "advanced" || STRAT === "fade")) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); egOpenMoves(STRAT === "fade" ? "fade" : "gainers"); }
-  setBand(eg ? [1, 50] : [1, 20]); pTouched = false; $("minDV").value = "5";
+  pTouched = false; setBand(bandFor()); $("minDV").value = "5";
   try { localStorage.setItem(KEY + ".mkt", $("mkt").value); } catch (e) {}
   if (state.tab === "short" || state.tab === "acc") {} applyStatic(); render(); lock();
   refreshRegime();
