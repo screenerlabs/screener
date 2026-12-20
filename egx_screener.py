@@ -298,10 +298,9 @@ def egx_plan(row, capital=50000.0, risk=2500.0):
     if not hit:
         return None
     target, rr = hit
-    need = risk / risk_ps
-    cap = capital * 0.5          # صفقتين مفتوحتين كتير: كل مركز نص الكتاب
-    shares = min(need, cap / price)
-    by = "risk" if need <= cap / price else "cap"
+    cap = capital * 0.5          # صفقتين مفتوحتين بالكتير: كل مركز نص الكتاب، وهو الحجم الفعلي
+    shares = cap / price
+    by = "cap"
     return {"entry": r2(price), "stop": r2(stop), "target": target, "rr": rr, "targetFrame": "1d", "maxDays": 20,
             "capital": capital, "riskBudget": risk,
             "riskPerShare": r2(risk_ps),

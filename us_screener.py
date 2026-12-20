@@ -584,10 +584,10 @@ def rank_pool(rows, cfg):
             # IBKR بيسمح بأسهم كسرية: الحجم على مخاطرة ثابتة، والمركز مسقوف عند 25% من رأس المال
             stop_pct = dist / P if P else None
             if stop_pct:
-                need = cfg["RISK_PER_NAME"] / stop_pct
+                # الحجم = سقف نص الكتاب (صفقتين بالكتير). مخاطرة الـ5% اتشالت من الحساب
                 cap = cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"]
-                pos = min(need, cap)
-                by = "risk" if need <= cap else "cap"
+                pos = cap
+                by = "cap"
                 sh = round(pos / P, 4)
                 pos = round(sh * P, 2)
                 comm = 2 * max(cfg["COMMISSION_MIN"], cfg["COMMISSION_PER_SHARE"] * sh)

@@ -3337,6 +3337,16 @@ function FRN(f) {
 /* عدد الأسهم اللي هو بيكتبه بيدوّر على الافتراضي المحسوب، ومحفوظ لكل سهم */
 /* نسبة المخاطرة من رأس مال السوق الصح: 1,000$ للأمريكي و50,000 ج.م للمصري */
 /* إيه اللي حدّد الحجم: المخاطرة ولا سقف نص رأس المال (صفقتين مفتوحتين) */
+/* الخسارة الحقيقية اللي الستوب مش بيحمي منها: فجوة -10% على نفس الحجم */
+function gapLoss(s, shares) {
+  const P = n(s.price), sh = shares != null ? shares : sharesOf(s);
+  if (P == null || sh == null) return "—";
+  const cur = CUR(mOf(s));
+  const loss = P * 0.10 * sh;
+  const book = n(s.x && s.x.book) ?? (mOf(s) === "EGX" ? 50000 : 1000);
+  const pc = book ? " · " + f2(loss / book * 100) + L("% من رأس المال", "% of capital") : "";
+  return "−" + cur + f2(loss) + pc;
+}
 function sizeBy(s) {
   const z = (s.x && s.x.size) || null;
   if (!z || !z.by) return "";
@@ -3366,6 +3376,8 @@ function repaintShares(el, s) {
   if (ga) ga.textContent = gain != null ? cur + f2(gain) : "—";
   const rp = card.querySelector(`[data-riskpct="${s.t}"]`);
   if (rp) rp.textContent = riskPct(s, loss);
+  const gp = card.querySelector(`[data-gap="${s.t}"]`);
+  if (gp) gp.textContent = gapLoss(s, sharesOf(s));
 }
 document.addEventListener("input", function (ev) {
   const el = ev.target;
@@ -3416,6 +3428,7 @@ function pickAsDay(s, i) {
       <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stop)}</span></div>
       <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down" data-loss="${esc(s.t)}">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span><span class="small" data-riskpct="${esc(s.t)}">${riskPct(s, loss)}</span></div>
       <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up" data-gain="${esc(s.t)}">${gain != null ? cur + f2(gain) : "—"}</span></div>
+      <div><small>${L("لو فتح على فجوة -10%", "If it gaps -10%")}</small><span class="num down" data-gap="${esc(s.t)}">${gapLoss(s, shares)}</span></div>
       <div><small>${L("العائد للمخاطرة (من الأسعار)", "Reward / risk (from the prices)")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>
