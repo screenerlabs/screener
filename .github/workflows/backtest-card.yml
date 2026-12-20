@@ -20,10 +20,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Tickers from the published board
+        run: |
+          curl -fsSL "https://screenerlabs.github.io/screener/data/api/scan.json" -o /tmp/scan.json
+          node -e 'const d=require("/tmp/scan.json");const t=[...new Set((d.stocks||[]).map(s=>String(s.ticker||"").toUpperCase()).filter(Boolean))];require("fs").writeFileSync("tickers.txt",t.join("\n"));console.log("tickers:",t.length)'
       - name: Run the backtest on the published board
         env:
-          SEC_UA: ${{ secrets.SEC_UA }}
-        run: node backtest_card_rules.js --years ${{ inputs.years }} --out data/backtest_card_rules.json
+          SEC_UA: ${{ secrets.SEC_UA || 'BessHawk screener (contact through the repository)' }}
+        run: node backtest_card_rules.js tickers.txt --years ${{ inputs.years }} --out data/backtest_card_rules.json
       - name: Commit the result
         run: |
           git config user.name screenerlabs

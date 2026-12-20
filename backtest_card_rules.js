@@ -1,222 +1,218 @@
 #!/usr/bin/env node
-/* إعادة قياس حافة اللونج بالقواعد اللي الكارت بيستخدمها فعلاً.
- *
- *   SEC_UA="BessHawk screener contact" node backtest_card_rules.js tickers.txt --years 2 --out result.json
- *
- * بيشغّل bh-rules.js نفسه، وبيستخدم نفس paperFromSignal و paperStep اللي الصفحة بتشغلها،
- * وبيواجه نفس الإشارات بخروجين: خروج الكارت (ستوب 2 ATR بأرضية 2%، وهدف أول مقاومة تحقق 1:2)
- * وخروج القاعدة القديمة (2 ATR / 4 ATR) بنفس التكاليف — الفرق في الخروج بس.
- *
- * الحدود المعلنة في المخرجات: تحيّز البقاء (الأسهم الموجودة النهارده بس)، مفيش أخبار تاريخية،
- * مفيش قوة قطاع، الصفقات المتراكبة بتتحسب مستقلة، الدرجة المالية مش متاحة تاريخياً فالترتيب
- * بديل محسوب من التذبذب والقرب من أعلى 52 أسبوع، والفريم اليومي بس هو اللي بيتقاس
- * (ياهو بيحفظ شموع 5 دقايق 60 يوم بس).
- */
+/* Re-measures the Long edge with the rules the card publishes today, using bh-rules.js itself
+   (the same file as the page and the server).
+
+   What it does, per trading day, with only the data that existed that day:
+   - universe and ranking: bh-rules technicals + SEC point-in-time fundamentals (usable from the
+     day after filing, for 200 days; 400 for 20-F/40-F)
+   - grade A/B exactly like gradeBuy (news is NOT available historically, so the "negative news"
+     block is never applied: written in the output)
+   - plan exactly like the card: stop max(2 ATR, 2%), target = first DAILY resistance with
+     R:R >= 2 (pivots of 3 bars, clustered at 2%, over the last 126 sessions, like
+     target_from_frames' daily frame); no 1:2 resistance -> no trade
+   - trade: R.paperFromSignal + R.paperStep exactly as the page runs them (entry at the next open,
+     the published stop and target distances moved to that open, 20 sessions), position = 50% of
+     the 1,000$ book, IBKR + spread cost from R.tradeCost
+   - for comparison, the same signals with the old exits (2 ATR / 4 ATR) and the same cost, so only
+     the exit rule differs
+   - and the question "does the rank predict anything": 20-session forward return by rank decile
+
+   It does NOT test the hourly / 30 / 15 / 5-minute target frames: Yahoo keeps 5-minute bars for
+   60 days only, so a two-year test can only use the daily frame. Names with no 1:2 resistance on
+   the daily frame but one on a smaller frame are missing here.
+
+   Usage:
+     SEC_UA="your-name your-contact" node backtest_card_rules.js tickers.txt [--years 2]
+       [--out result.json] [--cache .bt_cache]
+   tickers.txt: one symbol per line (for example the symbols of the published board). The universe
+   is today's listed names, so the result carries survivorship bias; the output says so.
+   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع */
 "use strict";
-const fs = require("fs");
-const https = require("https");
+const fs = require("fs"), path = require("path"), https = require("https");
 const R = require("./bh-rules.js");
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const listFile = args.find(a => !a.startsWith("--") && a !== opt("--years") && a !== opt("--out"));
-const YEARS = +(opt("--years", "2")) || 2;
-const OUT = opt("--out", "result.json");
-const CONC = +(opt("--concurrency", "6")) || 6;
-const UA = process.env.SEC_UA || "BessHawk screener (contact through the repository)";
+const listFile = args.find(a => !a.startsWith("--") && !args[args.indexOf(a) - 1]?.startsWith("--"));
+if (!listFile) { console.error('usage: SEC_UA="name contact" node backtest_card_rules.js tickers.txt [--years 2] [--out result.json]'); process.exit(2); }
+const YEARS = +opt("--years", 2), OUT = opt("--out", ""), CACHE = opt("--cache", ".bt_cache");
+const UA = process.env.SEC_UA;
+if (!UA) { console.error("Set SEC_UA (SEC asks every automated client for a name and a contact). Nothing was fetched."); process.exit(2); }
+fs.mkdirSync(CACHE, { recursive: true });
 
-function get(url, tries = 3) {
-  return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers: { "User-Agent": UA, "Accept": "application/json" } }, res => {
-      if (res.statusCode !== 200) { res.resume(); return reject(new Error("HTTP " + res.statusCode)); }
-      let b = ""; res.setEncoding("utf8"); res.on("data", d => (b += d)); res.on("end", () => { try { resolve(JSON.parse(b)); } catch (e) { reject(e); } });
+function get(url, headers, tries = 4) {
+  return new Promise((res, rej) => {
+    const go = k => https.get(url, { headers }, r => {
+      if ((r.statusCode === 429 || r.statusCode >= 500) && k < tries) { r.resume(); return setTimeout(() => go(k + 1), 2000 * k); }
+      if (r.statusCode !== 200) { r.resume(); return rej(new Error(url + " -> HTTP " + r.statusCode)); }
+      let b = ""; r.setEncoding("utf8"); r.on("data", d => (b += d)); r.on("end", () => res(b));
+    }).on("error", e => (k < tries ? setTimeout(() => go(k + 1), 2000 * k) : rej(e)));
+    go(1);
+  });
+}
+async function cached(name, fn) {
+  const p = path.join(CACHE, name);
+  if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, "utf8"));
+  const v = await fn(); fs.writeFileSync(p, JSON.stringify(v)); return v;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function bars(sym) {
+  const range = YEARS + 2 + "y";      // +2 years of warm-up for MA200, 52-week high and supports
+  return cached("bars_" + sym + "_" + range + ".json", async () => {
+    const j = JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=1d&includePrePost=false`,
+      { "User-Agent": "Mozilla/5.0", Accept: "application/json" }));
+    const r = j.chart && j.chart.result && j.chart.result[0]; if (!r) return [];
+    const q = r.indicators.quote[0], out = [];
+    (r.timestamp || []).forEach((t, i) => {
+      const o = q.open[i], h = q.high[i], l = q.low[i], c = q.close[i], v = q.volume[i];
+      if ([o, h, l, c].every(x => x != null)) out.push([new Date(t * 1000).toISOString().slice(0, 10), o, h, l, c, v]);
     });
-    req.on("error", reject);
-    req.setTimeout(20000, () => req.destroy(new Error("timeout")));
-  }).catch(e => (tries > 1 ? new Promise(r => setTimeout(r, 1200)).then(() => get(url, tries - 1)) : Promise.reject(e)));
+    await sleep(300); return out;
+  });
+}
+async function secMap() {
+  return cached("sec_tickers.json", async () => {
+    const j = JSON.parse(await get("https://www.sec.gov/files/company_tickers.json", { "User-Agent": UA }));
+    const m = {}; for (const v of Object.values(j)) m[String(v.ticker).toUpperCase()] = v.cik_str; return m;
+  });
+}
+async function facts(cik) {
+  return cached("cf_" + cik + ".json", async () => {
+    await sleep(150);
+    try { return JSON.parse(await get(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, "0")}.json`, { "User-Agent": UA })); }
+    catch (e) { return null; }
+  });
 }
 
-async function bars(t, years) {
-  const range = years <= 1 ? "1y" : years <= 2 ? "2y" : years <= 5 ? "5y" : "10y";
-  const j = await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?range=${range}&interval=1d&includePrePost=false`);
-  const r = j && j.chart && j.chart.result && j.chart.result[0];
-  if (!r || !r.timestamp) return null;
-  const q = r.indicators.quote[0];
-  const out = [];
-  for (let i = 0; i < r.timestamp.length; i++) {
-    const o = q.open[i], h = q.high[i], l = q.low[i], c = q.close[i], v = q.volume[i];
-    if (o == null || h == null || l == null || c == null || !(c > 0)) continue;
-    out.push({ d: new Date(r.timestamp[i] * 1000).toISOString().slice(0, 10), o, h, l, c, v: v || 0 });
-  }
-  return out.length > 260 ? out : null;
+/* SEC fundamentals as of a day, same logic as R.secFundamentals, but each filing date is computed once */
+const dnum = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+function finTimeline(cf) {
+  const rows = R.secRows(cf); if (!rows.length) return null;
+  const dates = [...new Set(rows.filter(r => r[5] && r[4] && /^(10-|20-|40-)/.test(r[4])).map(r => dnum(r[5])))].filter(d => d >= dnum("2017-06-01")).sort((a, b) => a - b);
+  const foreign = new Set(rows.filter(r => r[5] && /^(20-|40-)/.test(r[4] || "")).map(r => dnum(r[5])));
+  return { rows, dates, foreign, memo: new Map() };
 }
-
-/* مؤشرات متحركة بسيطة على السلسلة كلها */
-function series(b) {
-  const n = b.length, ma50 = new Array(n).fill(null), ma200 = new Array(n).fill(null), atr = new Array(n).fill(null),
-    hi52 = new Array(n).fill(null), dv20 = new Array(n).fill(null), low20 = new Array(n).fill(null);
-  let s50 = 0, s200 = 0, sDv = 0;
-  for (let i = 0; i < n; i++) {
-    s50 += b[i].c; if (i >= 50) s50 -= b[i - 50].c; if (i >= 49) ma50[i] = s50 / 50;
-    s200 += b[i].c; if (i >= 200) s200 -= b[i - 200].c; if (i >= 199) ma200[i] = s200 / 200;
-    sDv += b[i].c * b[i].v; if (i >= 20) sDv -= b[i - 20].c * b[i - 20].v; if (i >= 19) dv20[i] = sDv / 20;
-    if (i >= 14) { let tr = 0; for (let k = i - 13; k <= i; k++) tr += Math.max(b[k].h - b[k].l, Math.abs(b[k].h - b[k - 1].c), Math.abs(b[k].l - b[k - 1].c)); atr[i] = tr / 14; }
-    if (i >= 251) { let hh = 0; for (let k = i - 251; k <= i; k++) hh = Math.max(hh, b[k].h); hi52[i] = hh; }
-    if (i >= 19) { let ll = Infinity; for (let k = i - 19; k <= i; k++) ll = Math.min(ll, b[k].l); low20[i] = ll; }
-  }
-  return { ma50, ma200, atr, hi52, dv20, low20 };
-}
-
-const pctRank = (arr, v) => { let below = 0, tot = 0; for (const x of arr) { if (x == null) continue; tot++; if (x <= v) below++; } return tot ? below / tot : null; };
-
-/* أول مقاومة يومية فوق الدخول تحقق 1:2 (قمم محورية على 3 شموع من كل ناحية) */
-function targetAt(b, i, entry, risk) {
-  const cands = [];
-  for (let k = Math.max(2, i - 120); k <= i - 2; k++) {
-    if (b[k].h >= b[k - 1].h && b[k].h >= b[k - 2].h && b[k].h >= b[k + 1].h && b[k].h >= b[k + 2].h && b[k].h > entry * 1.001) cands.push(b[k].h);
-  }
-  if (!cands.length) return null;
-  cands.sort((a, c) => a - c);
-  for (const lv of cands) if ((lv - entry) / risk >= 2) return { res: lv, rr: (lv - entry) / risk };
-  return null;
-}
-
-/* محاكاة صفقة على الشموع اليومية بنفس منطق paperStep */
-function walk(b, i, entry, stop, target, maxDays, sh) {
-  for (let d = 1; d <= maxDays && i + d < b.length; d++) {
-    const x = b[i + d];
-    if (x.o <= stop) return { exit: x.o, why: "stop", days: d };
-    if (x.l <= stop) return { exit: stop, why: "stop", days: d };
-    if (x.o >= target) return { exit: x.o, why: "target", days: d };
-    if (x.h >= target) return { exit: target, why: "target", days: d };
-    if (d === maxDays) return { exit: x.c, why: "time", days: d };
+function finAt(tl, day, price) {
+  if (!tl) return null;
+  const today = dnum(day);
+  for (let i = tl.dates.length - 1; i >= 0; i--) {
+    const D = tl.dates[i];
+    if (D + 1 > today) continue;
+    if (today - (D + 1) > (tl.foreign.has(D) ? 400 : 200)) return null;
+    if (!tl.memo.has(D)) tl.memo.set(D, R.fundamentalsAt(tl.rows, D));
+    const r0 = tl.memo.get(D); if (!r0) continue;
+    const r = Object.assign({}, r0), usd = !r.money || r.money === "USD";
+    r.Z = r.zb != null && usd && price && r.sh && r.TL ? r.zb + 0.6 * (price * r.sh) / r.TL : null;
+    r.dil = r.shg == null ? null : r.shg > .10;
+    return r;
   }
   return null;
 }
 
-const cost = (entry, exit, sh) => R.tradeCost(entry, exit, sh);
-
-async function main() {
-  let list;
-  if (listFile) list = fs.readFileSync(listFile, "utf8").split(/\s+/).map(s => s.trim().toUpperCase()).filter(Boolean);
-  else {
-    const j = await get("https://screenerlabs.github.io/screener/data/api/scan.json");
-    list = (j.stocks || []).map(s => String(s.ticker || "").toUpperCase()).filter(Boolean);
+/* daily resistances like pivots(window 3) + cluster(tol 2%) on the server, over the last 126 sessions */
+function resistances(b, upto) {
+  const lo = Math.max(0, upto - 125), w = 3, lv = [];
+  for (let i = lo + w; i <= upto - w; i++) {
+    let hi = true, lw = true;
+    for (let k = i - w; k <= i + w; k++) { if (b[k][2] > b[i][2]) hi = false; if (b[k][3] < b[i][3]) lw = false; }
+    if (hi) lv.push(b[i][2]); if (lw) lv.push(b[i][3]);
   }
-  list = [...new Set(list)];
-  console.log(`tickers: ${list.length}, years: ${YEARS}`);
+  lv.sort((a, c) => a - c);
+  const groups = [];
+  for (const v of lv) {
+    const g = groups[groups.length - 1], m = g ? g.reduce((a, c) => a + c, 0) / g.length : null;
+    if (g && Math.abs(v - m) / Math.max(m, 1e-9) <= 0.02) g.push(v); else groups.push([v]);
+  }
+  return groups.map(g => g.reduce((a, c) => a + c, 0) / g.length);
+}
 
+/* the card's plan, same as the server: stop = max(2 ATR, 2%), target = first resistance (nearest first, up to 8) with R:R >= 2 */
+function cardPlan(entry, atr, levels) {
+  if (!(entry > 0) || !(atr > 0)) return null;
+  const dist = Math.max(2 * atr, 0.02 * entry);
+  for (const lv of levels.filter(v => v > entry).sort((a, b) => a - b).slice(0, 8))
+    if ((lv - entry) / dist >= 2) return { stop: entry - dist, target: lv };
+  return null;
+}
+const BOOK = 1000, POS = 0.5;        // the US book and the 50% cap per position
+
+const stats = xs => {
+  const n = xs.length; if (!n) return { n: 0 };
+  const m = xs.reduce((a, c) => a + c, 0) / n, sd = Math.sqrt(xs.reduce((a, c) => a + (c - m) ** 2, 0) / Math.max(1, n - 1));
+  return { n, meanPct: +(m * 100).toFixed(3), hitPct: +(xs.filter(x => x > 0).length / n * 100).toFixed(1), sePct: +(sd / Math.sqrt(n) * 100).toFixed(3), t: +(m / (sd / Math.sqrt(n) || 1e9)).toFixed(2) };
+};
+
+(async () => {
+  const syms = fs.readFileSync(listFile, "utf8").split(/\s+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+  const map = await secMap();
+  const spy = await bars("SPY");
   const data = {};
-  let done = 0;
-  const queue = list.slice();
-  await Promise.all(Array.from({ length: CONC }, async () => {
-    while (queue.length) {
-      const t = queue.shift();
-      try { const b = await bars(t, YEARS); if (b) data[t] = b; } catch (e) {}
-      if (++done % 100 === 0) console.log(`  fetched ${done}/${list.length}`);
+  for (const s of syms) {
+    try {
+      const b = await bars(s); if (b.length < 300) continue;
+      const cik = map[s.replace(/-/g, ".")] || map[s];
+      data[s] = { b, idx: new Map(b.map((r, i) => [r[0], i])), tl: cik ? finTimeline(await facts(cik)) : null };
+    } catch (e) { console.error("skip", s, e.message); }
+  }
+  const names = Object.keys(data);
+  console.error(`loaded ${names.length} of ${syms.length} symbols`);
+  const start = spy.length - YEARS * 252;
+  const card = { A: [], B: [] }, legacy = { A: [], B: [] }, byYear = {}, deciles = Array.from({ length: 10 }, () => []);
+  const busyUntil = {}, busyLegacy = {};          // one open trade per name at a time (no stacking the same name)
+  let noPlan = 0, skippedOpen = 0;
+  for (let di = Math.max(260, start); di < spy.length - 1; di++) {
+    const day = spy[di][0], spy20 = di >= 20 ? (spy[di][4] / spy[di - 20][4] - 1) * 100 : null;
+    const U = [];
+    for (const s of names) {
+      const D = data[s], i = D.idx.get(day); if (i == null || i < 260) continue;
+      const win = D.b.slice(Math.max(0, i - 299), i + 1);      // 300 sessions: enough for MA200, 252-day high, 126-day supports
+      const x = R.technicals(win, { spy20d: spy20 });
+      const f = finAt(D.tl, day, x.price);
+      const fr = R.finScore(f ? { pm: f.pm, rg: f.rg, eg: f.eg, de: f.de, cr: f.cr, fcf: f.fcf, ocf: f.ocf, F: f.F, Z: f.Z, dil: f.dil } : {}, x);
+      x.fin = fr.score; x.univ = R.inUniverse(x);
+      U.push({ t: s, i, x, dilution: !!(f && f.dil) });
     }
-  }));
-  console.log(`  usable: ${Object.keys(data).length}`);
-
-  const syms = Object.keys(data);
-  const ser = {}; syms.forEach(t => (ser[t] = series(data[t])));
-
-  /* شبكة التواريخ: آخر جلستين سنة، من أول يوم فيه 200 شمعة لكل سهم */
-  const dates = [...new Set(syms.flatMap(t => data[t].map(r => r.d)))].sort();
-  const start = dates[Math.max(0, dates.length - 500)];
-  const idx = {}; syms.forEach(t => { idx[t] = new Map(); data[t].forEach((r, i) => idx[t].set(r.d, i)); });
-
-  const trades = { A: [], B: [], old: [] }, deciles = {}, noPlan = { A: 0, B: 0 }, signals = { A: 0, B: 0 };
-  let checked = 0;
-
-  for (const d of dates) {
-    if (d < start) continue;
-    const row = [];
-    for (const t of syms) {
-      const i = idx[t].get(d); if (i == null || i < 210) continue;
-      const b = data[t], S = ser[t];
-      if (!(S.dv20[i] >= 5e6) || !(b[i].c >= 2) || S.ma200[i] == null) continue;
-      const atr = S.atr[i]; if (!(atr > 0)) continue;
-      const near = (b[i].c - S.low20[i]) / atr <= 1.0 && S.low20[i] < b[i].c;
-      row.push({ t, i, c: b[i].c, atr, atrPct: atr / b[i].c * 100, hi52: S.hi52[i] ? b[i].c / S.hi52[i] : null, near });
-    }
-    if (row.length < Math.max(8, Math.min(40, Math.floor(syms.length * 0.2)))) continue;
-    checked++;
-    const atrs = row.map(x => x.atrPct), his = row.map(x => x.hi52);
-    for (const x of row) {
-      const p1 = pctRank(atrs, x.atrPct), p2 = x.hi52 == null ? null : pctRank(his, x.hi52);
-      x.rank = p2 == null ? (1 - p1) : ((1 - p1) + p2) / 2;   // تذبذب أقل + أقرب لأعلى 52 أسبوع
-    }
-    for (const x of row) {
-      if (!x.near || x.rank == null) continue;
-      const grade = x.rank >= 0.9 ? "A" : x.rank >= 0.8 ? "B" : null;
-      if (!grade) continue;
-      const b = data[x.t], i = x.i;
-      if (i + 1 >= b.length) continue;
-      signals[grade]++;
-      const entry = b[i + 1].o;
-      const sh = 500 / entry;
-      const stopNew = Math.min(entry - 2 * x.atr, entry * 0.98);
-      const risk = entry - stopNew;
-      const tp = targetAt(b, i, entry, risk);
-      if (!tp) { noPlan[grade]++; continue; }
-      const sim = walk(b, i + 1, entry, stopNew, tp.res, 20, sh);
-      if (sim) {
-        const net = ((sim.exit - entry) * sh - cost(entry, sim.exit, sh)) / (entry * sh);
-        trades[grade].push({ t: x.t, d, net, why: sim.why, days: sim.days });
+    R.rankList(U);
+    for (const s of U) {
+      s.x.grade = R.gradeBuy(s);
+      const D = data[s.t], j = s.i + 20;
+      if (s.x.newRank != null && j < D.b.length) deciles[Math.min(9, Math.floor(s.x.newRank * 10))].push(D.b[j][4] / D.b[s.i][4] - 1);
+      if (s.x.grade !== "A" && s.x.grade !== "B") continue;
+      const after = D.b.slice(s.i + 1, s.i + 1 + R.RULES.maxDays);
+      if (!after.length) continue;
+      if (!(busyLegacy[s.t] >= s.i)) {     // the old rule on the same A/B signals, also one open trade per name
+        const p0 = s.x.price, a0 = s.x.atr;
+        const zl = R.paperStep(R.paperFromSignal({ t: s.t, x: Object.assign({}, s.x) }, day, { plan: { stop: p0 - 2 * a0, target: p0 + 4 * a0 }, shares: BOOK * POS / p0 }), after);
+        if (zl.status === "closed") { legacy[s.x.grade].push(zl.retNet); busyLegacy[s.t] = s.i + zl.days; }
       }
-      const stopOld = entry - 2 * x.atr, targetOld = entry + 4 * x.atr;
-      const simOld = walk(b, i + 1, entry, stopOld, targetOld, 20, sh);
-      if (simOld) {
-        const net = ((simOld.exit - entry) * sh - cost(entry, simOld.exit, sh)) / (entry * sh);
-        trades.old.push({ t: x.t, d, net, why: simOld.why, days: simOld.days });
-      }
-      /* عائد 20 جلسة للتحقق: هل الترتيب بيتنبأ بحاجة؟ */
-      const fwd = i + 21 < b.length ? b[i + 21].c / b[i].c - 1 : null;
-      if (fwd != null) {
-        const dec = Math.min(9, Math.floor((x.rank || 0) * 10));
-        (deciles[dec] = deciles[dec] || []).push(fwd);
-      }
+      if (busyUntil[s.t] && busyUntil[s.t] >= s.i) continue;
+      const pl = cardPlan(s.x.price, s.x.atr, resistances(D.b, s.i));
+      if (!pl) { noPlan++; continue; }
+      const z = R.paperStep(R.paperFromSignal({ t: s.t, x: Object.assign({}, s.x) }, day, { plan: pl, shares: BOOK * POS / s.x.price }), after);
+      if (z.status === "skipped") { skippedOpen++; continue; }
+      if (z.status !== "closed") continue;
+      card[s.x.grade].push(z.retNet);
+      (byYear[day.slice(0, 4)] = byYear[day.slice(0, 4)] || []).push(z.retNet);
+      busyUntil[s.t] = s.i + z.days;
     }
   }
-
-  const stat = arr => {
-    if (!arr.length) return { n: 0 };
-    const m = arr.reduce((a, x) => a + x.net, 0) / arr.length;
-    const sd = Math.sqrt(arr.reduce((a, x) => a + (x.net - m) ** 2, 0) / Math.max(1, arr.length - 1));
-    return { n: arr.length, meanPct: +(m * 100).toFixed(2), sdPct: +(sd * 100).toFixed(2), t: +(m / (sd / Math.sqrt(arr.length))).toFixed(2), winRate: +(arr.filter(x => x.net > 0).length / arr.length * 100).toFixed(1) };
+  const res = {
+    at: new Date().toISOString(), symbols: names.length, years: YEARS,
+    from: spy[Math.max(260, start)][0], to: spy[spy.length - 1][0],
+    rules: "card: stop max(2 ATR, 2%), first daily resistance with 1:2, next-open entry, 20 sessions, 500$ position, IBKR + spread cost; legacy: 2 ATR / 4 ATR exits, same cost",
+    card: { A: stats(card.A), B: stats(card.B), AB: stats(card.A.concat(card.B)) },
+    legacy_same_signals: { A: stats(legacy.A), B: stats(legacy.B) },
+    card_by_year: Object.fromEntries(Object.entries(byYear).map(([y, v]) => [y, stats(v)])),
+    rank_deciles_fwd20: deciles.map((v, k) => Object.assign({ decile: k + 1 }, stats(v))),
+    signals_without_plan: noPlan, skipped_at_open: skippedOpen,
+    caveats: ["universe = today's listed names: survivorship bias, results are too high",
+      "news is not available historically, so the negative-news block is never applied",
+      "sector strength is not available, so that part is left out of the financial score (as when it is missing live)",
+      "daily resistance only: the smaller target frames cannot be tested on two years of free data",
+      "trades of different names overlap in time; the t value treats them as independent, so it is too high"],
   };
-  const byYear = arr => { const g = {}; arr.forEach(x => (g[x.d.slice(0, 4)] = g[x.d.slice(0, 4)] || []).push(x)); const o = {}; Object.keys(g).sort().forEach(y => (o[y] = stat(g[y]))); return o; };
-  const decOut = {}; Object.keys(deciles).sort((a, c) => a - c).forEach(k => { const v = deciles[k]; decOut[`d${+k + 1}`] = { n: v.length, meanFwd20Pct: +(v.reduce((a, x) => a + x, 0) / v.length * 100).toFixed(2) }; });
-
-  const all = [...trades.A, ...trades.B];
-  const out = {
-    generatedAt: new Date().toISOString(),
-    universe: { tickersRequested: list.length, tickersUsable: syms.length, sessionsEvaluated: checked, window: `${start} → ${dates[dates.length - 1]}` },
-    rules: {
-      signal: "in universe (price >= 2, 20-day dollar volume >= 5M, 200 bars) and within 1 ATR of the 20-session low, rank top 20% (A top 10%)",
-      rankProxy: "no historical financial score exists, so the rank is the mean of two cross-sectional ranks: lower ATR% and closer to the 52-week high. Stated as a proxy, not the live newScore",
-      exitNew: "stop = entry - max(2 ATR, 2% of entry); target = the first daily pivot resistance that reaches 1:2; 20 sessions",
-      exitOld: "stop = entry - 2 ATR; target = entry + 4 ATR; 20 sessions",
-      cost: "IBKR Tiered: 0.0035 a share with a 0.35 minimum an order, both sides, plus 0.30% spread under 5 dollars and 0.15% above",
-      size: "500 dollars a trade",
-    },
-    results: { A: stat(trades.A), B: stat(trades.B), AplusB: stat(all), oldExitSameSignals: stat(trades.old) },
-    byYear: { A: byYear(trades.A), B: byYear(trades.B), oldExit: byYear(trades.old) },
-    rankDeciles: decOut,
-    noPlan: { A: noPlan.A, B: noPlan.B, ofSignals: signals },
-    caveats: [
-      "survivorship: only tickers that exist today are tested",
-      "no historical news or filings, so dilution and negative-news blocks are absent",
-      "no sector strength",
-      "overlapping trades are counted as independent, which overstates the sample",
-      "only the daily target frame is testable: Yahoo keeps 5-minute bars for 60 days",
-      "the rank is a proxy for the live newScore, which needs historical financials we do not have",
-    ],
-  };
-  fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
-  console.log(JSON.stringify(out.results, null, 1));
-  console.log("no plan:", JSON.stringify(out.noPlan), "→", OUT);
-}
-
-main().catch(e => { console.error(e); process.exit(1); });
+  const txt = JSON.stringify(res, null, 1);
+  if (OUT) fs.writeFileSync(OUT, txt);
+  console.log(txt);
+})().catch(e => { console.error(e); process.exit(1); });
