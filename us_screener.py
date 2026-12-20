@@ -17,6 +17,7 @@
 import argparse
 import datetime as dt
 import json
+import time
 import math
 import os
 import sys
@@ -148,8 +149,9 @@ def avg_dollar_20(quotes, cfg):
     for i in range(0, len(syms), step):
         chunk = syms[i:i + step]
         try:
-            df = yf.download(chunk, period="2mo", interval="1d", progress=False,
-                             auto_adjust=False, threads=True, group_by="column")
+            df = yf_retry(lambda: yf.download(chunk, period="2mo", interval="1d", progress=False,
+                                              auto_adjust=False, threads=True, group_by="column"),
+                          what="حجم التداول")
             if df is None or len(df) == 0:
                 continue
             vol = df["Volume"] if "Volume" in df.columns.get_level_values(0) else None
@@ -869,11 +871,34 @@ FRAME_ORDER = [("1d", dict(period="6mo", interval="1d"), 3, 0.02),
                ("5m", dict(period="5d", interval="5m"), 3, 0.01)]
 
 
+def yf_retry(fn, tries=3, wait=25, what=""):
+    """yfinance بيرجع 429 لما نضغط عليه. بنعيد المحاولة بهدوء بدل ما نسيب شموع فاضية."""
+    last = None
+    for k in range(tries):
+        try:
+            out = fn()
+            if out is not None:
+                return out
+        except Exception as e:
+            last = e
+            msg = str(e)
+            if "RateLimit" in msg or "429" in msg or "Too Many" in msg:
+                time.sleep(wait * (k + 1))
+            else:
+                time.sleep(3)
+        else:
+            time.sleep(wait * (k + 1))
+    if what:
+        log(f"  {what}: فشل بعد {tries} محاولات — {last}")
+    return None
+
+
 def _frame_panel(tickers, kw):
     """شموع فريم واحد لكل الأسهم في طلب واحد."""
     out = {}
     try:
-        d = yf.download(tickers, progress=False, group_by="ticker", auto_adjust=False, threads=True, **kw)
+        d = yf_retry(lambda: yf.download(tickers, progress=False, group_by="ticker", auto_adjust=False, threads=True, **kw),
+                     what="فريم " + str(kw.get("interval")))
     except Exception:
         return out
     if d is None or len(d) == 0:
