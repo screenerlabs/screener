@@ -3577,7 +3577,7 @@ function syncControls() {
 function applyStrat() {
   document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
   if ($("stratSel")) $("stratSel").value = STRAT;
-  $("stratNote").textContent = (STRAT !== "simple" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "fade" ? L("Losers: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Losers: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven.")
+  $("stratNote").textContent = (STRAT === "advanced" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "fade" ? L("Losers: أسهم 5–20$ نازلة 10%+ قبل الفتح، مالية قوية، والهدف ارتداد بعد تغطية المكشوف. العينة مش مثبتة.", "Losers: $5–20 names down 10%+ pre-market, financially strong, aiming at the bounce once shorts cover. The sample is not proven.")
     : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. شورت: فجوة الافتتاح. السوق الأمريكي بس.", "Advanced: day trading (in and out the same day). Long: flying $1–20 stocks. Short: opening gap fade. US market only.")
     : L("Long: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Long: A/B grades for stocks near support with good financials."));
 }
