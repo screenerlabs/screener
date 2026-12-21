@@ -874,6 +874,25 @@ FRAME_ORDER = [("1d", dict(period="6mo", interval="1d"), 3, 0.02),
                ("5m", dict(period="5d", interval="5m"), 3, 0.01)]
 
 
+def yf_new_session():
+    """كوكي وكرمب جداد. yfinance بيحتفظ بالكرمب في سنجلتون وبيرجّعه زي ما هو،
+    فإعادة المحاولة بنفس الكرمب المرفوض بترجع مرفوضة تاني."""
+    try:
+        from yfinance.data import YfData
+        y = YfData()                      # metaclass SingletonMeta: نفس النسخة اللي yfinance بيستخدمها
+        try:
+            if getattr(y, "_session", None) is not None:
+                y._session.cookies.clear()   # الكوكي القديم اللي الكرمب مربوط بيه
+        except Exception:
+            pass
+        y._cookie = None
+        y._crumb = None                   # المرة الجاية _get_crumb_basic بيجيب واحد جديد
+        return True
+    except Exception as e:
+        log(f"  تحذير: مش قادر أجدد الكوكي/الكرمب — {e}")
+        return False
+
+
 def yf_retry(fn, tries=3, wait=25, what=""):
     """yfinance بيرجع 429 لما نضغط عليه. بنعيد المحاولة بهدوء بدل ما نسيب شموع فاضية."""
     last = None
@@ -886,7 +905,10 @@ def yf_retry(fn, tries=3, wait=25, what=""):
             last = e
             msg = str(e)
             if "RateLimit" in msg or "429" in msg or "Too Many" in msg or "Crumb" in msg or "401" in msg or "Unauthorized" in msg:
-                log(f"    {what}: المزوّد رفض الطلب ({msg[:60]}) — بنجدد الكوكي ونعيد المحاولة")
+                ok = yf_new_session()
+                log(f"    {what}: المزوّد رفض الطلب ({msg[:60]}) — "
+                    + ("اتمسح الكرمب والكوكي، محاولة جديدة بكرمب جديد" if ok else "تعذر تجديد الكرمب")
+                    + f" ({k + 1}/{tries})")
                 time.sleep(wait * (k + 1))
             else:
                 time.sleep(3)
