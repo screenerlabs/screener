@@ -12,6 +12,23 @@ class PublishGuard(unittest.TestCase):
     def test_latest_commit_publishes(self):
         self.assertEqual(decide("abc1234", "abc1234", "abc1234", None), (True, ""))
 
+    def test_data_only_commit_since_run_publishes(self):
+        ok, _ = decide("abc1234", "old1234", "new9999", "behind", ["data/news.json"])
+        self.assertTrue(ok)
+
+    def test_data_folder_nested_publishes(self):
+        self.assertTrue(decide("abc1234", "abc1234", "new9999", None, ["data/api/scan.json"])[0])
+
+    def test_code_file_blocks(self):
+        for f in ("us_screener.py", "site_index.html", "ci/guard.py", ".github/workflows/screener.yml", "publish_check.py"):
+            ok, why = decide("abc1234", "abc1234", "new9999", None, [f])
+            self.assertFalse(ok, f)
+            self.assertIn(f, why)
+
+    def test_unknown_files_block(self):
+        self.assertFalse(decide("abc1234", "abc1234", "new9999", None, None)[0])
+        self.assertFalse(decide("abc1234", "abc1234", "new9999", None, [])[0])
+
     def test_newer_than_live_publishes(self):
         self.assertEqual(decide("abc1234", "old1234", "abc1234", "behind"), (True, ""))
 

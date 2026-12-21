@@ -2,18 +2,27 @@
 # -*- coding: utf-8 -*-
 """قرار النشر: هل التشغيل ده ينشر ولا لأ.
 
-قاعدتين:
-1) الرن لازم يكون على آخر كوميت في main — لو main اتقدّم بعده، ما ينشرش.
-2) ما ينزلش كوميت أقدم من النسخة اللي بتتخدم فعلاً (version.json) — المقارنة
-   بترتيب الكوميتات من GitHub نفسه (compare API)، مش من git المحلي، لأن
-   actions/checkout بيجيب نسخة shallow وgit fetch --depth بيفشل فيها.
+القواعد:
+1) لو main اتقدّم بعد كوميت الرن: مسموح بس لو كل الملفات اللي اتغيرت بينهم جوه data/.
+   أي ملف تاني (كود، workflows، إعدادات) = وقوف. القايمة السوداء دي مقصودة: أي ملف
+   جديد مش معروف بيتوقف، مش بيعدي.
+2) ما ينزلش كوميت أقدم من النسخة اللي بتتخدم فعلاً (version.json)، والمقارنة بترتيب
+   الكوميتات من GitHub (compare API) مش من git المحلي (checkout بيجي shallow).
+3) أي حالة مش متأكد منها (مفيش files، قايمة فاضية، رد ناقص) = وقوف.
 """
 
+DATA_PREFIX = "data/"
 
-def decide(sha, live, head, cmp_status):
-    """(publish, reason). cmp_status من compare API: ahead/behind/identical/diverged أو None لو فشل."""
+
+def decide(sha, live, head, cmp_status, files=None):
+    """(publish, reason). files = مسارات الملفات اللي اتغيرت بين sha وhead، أو None لو مش معروفة."""
     if head and sha and sha != head:
-        return False, "الكوميت بتاع الرن %s مش آخر كوميت على main (%s)" % (sha, head)
+        if not files:
+            return False, "main اتقدّم لـ%s والملفات اللي اتغيرت مش معروفة — مش بننشر وأنا مش متأكد" % head
+        outside = [f for f in files if not str(f).startswith(DATA_PREFIX)]
+        if outside:
+            return False, ("main اتقدّم لـ%s واتغيرت ملفات بره data/: %s — لازم رن جديد على آخر main"
+                           % (head, ", ".join(outside[:6])))
     if live == "__unreadable__":
         return False, "مش قادر أقرا النسخة الحية (version.json) — مش بننشر وأنا مش متأكد"
     if live and live != sha:

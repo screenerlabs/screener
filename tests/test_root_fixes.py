@@ -257,7 +257,7 @@ class OnePublishPath(unittest.TestCase):
             class H(BaseHTTPRequestHandler):
                 def do_GET(self):
                     body = ({"sha": state["head"]} if self.path.endswith("/commits/main")
-                            else {"status": state["status"]})
+                            else {"status": state["status"], "files": [{"filename": "data/news.json"}]})
                     raw = json.dumps(body).encode()
                     self.send_response(200)
                     self.send_header("Content-Type", "application/json")

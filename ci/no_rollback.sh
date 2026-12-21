@@ -40,6 +40,18 @@ HEAD_JSON=$(api_get "/commits/main") || fail "ما قدرتش أتأكد من آ
 HEAD=$(printf '%s' "$HEAD_JSON" | python3 -c "import sys,json;print((json.load(sys.stdin).get('sha') or '')[:7])" 2>&1) \
   || fail "رد GitHub لآخر كوميت مش مقروء: $HEAD"
 [ -n "$HEAD" ] || fail "GitHub رجّع آخر كوميت فاضي — وقفت النشر."
+FILES=""
+if [ -n "$HEAD" ] && [ "$HEAD" != "$SHA" ]; then
+  FILES_JSON=$(api_get "/compare/$SHA...$HEAD") || fail "ما قدرتش أجيب الملفات اللي اتغيرت بين $SHA و$HEAD — وقفت النشر."
+  FILES=$(printf '%s' "$FILES_JSON" | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+fs=[f.get('filename') for f in (d.get('files') or []) if f.get('filename')]
+print(' '.join(fs))
+") || fail "رد الملفات المتغيرة مش مقروء — وقفت النشر."
+  [ -n "$FILES" ] || fail "main اتقدّم لـ$HEAD ومفيش قايمة ملفات — وقفت النشر."
+  echo "changed since this commit: $FILES"
+fi
 CMP=""
 if [ -n "$LIVE" ] && [ "$LIVE" != "$SHA" ] && [ "$LIVE" != "__unreadable__" ]; then
   CMP_JSON=$(api_get "/compare/$SHA...$LIVE") || fail "ما قدرتش أقارن $SHA بالنسخة الحية $LIVE — وقفت النشر."
@@ -52,7 +64,7 @@ VERDICT=$(python3 -c "
 import sys
 sys.path.insert(0, '$REPO_ROOT')
 from ci.guard import decide
-ok, why = decide('$SHA', '${LIVE}', '$HEAD', '${CMP}' or None)
+ok, why = decide('$SHA', '${LIVE}', '$HEAD', '${CMP}' or None, '${FILES}'.split() or None)
 print(('publish=true' if ok else 'publish=false') + (' ' + why if why else ''))
 ")
 case "$VERDICT" in
