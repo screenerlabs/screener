@@ -3865,7 +3865,9 @@ async function hydratePicks() {
   try {
     const path = dataURL(cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
     let j = await fetch(path + "&t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+    /* ختم الملف اللي اتعرض فعلًا: نفس الرقم اللي على الكروت، مش ختم نسخة محفوظة */
     state.boardAt = (j.dayMoves && j.dayMoves.dataTime) || j.asOf || "";
+    state.asOf = j.asOf || state.boardAt || "";
     state.boardStale = !!(j.dayMoves && j.dayMoves.stale);
     state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
     state.boardSeenAt = Date.now();
@@ -3875,7 +3877,7 @@ async function hydratePicks() {
     if (j.session !== "premarket" && cfg().mkt !== "EGX" && nySession() === "pre") {
       try {
         const pj = await fetch(dataURL("data/api/scan_preopen.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
-        if (pj && pj.session === "premarket" && Array.isArray(pj.stocks) && pj.stocks.length) j = pj;
+        if (pj && pj.session === "premarket" && Array.isArray(pj.stocks) && pj.stocks.length) { j = pj; state.asOf = pj.asOf || state.asOf; }
       } catch (e) {}
     }
     if (j.session === "premarket" && Array.isArray(j.stocks) && j.stocks.length) {
