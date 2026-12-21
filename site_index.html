@@ -4584,9 +4584,10 @@ async function gainersPaper(rows) {
     if (out) await trSave(Object.assign({}, z, { status: "closed", closed: day, last: px, lastAt: Date.now() }, out));
   }
   for (const r of rows) {
-    const g = r.g; if (!g || g.status !== "triggered" || !g.plan || !g.trigger) continue;
+    const g = r.g; if (!g || g.status !== "triggered" || !g.trigger) continue;
     if (TR.some(z => z.t === r.t && z.opened === day && z.reason === "dayOrb15")) continue;
-    const p = g.plan;
+    const _cp = dayLongPlanParts(r); if (!_cp || !_cp.plan) continue;   /* نفس خطة الكارت: هدف أول مقاومة 1:2 */
+    const p = _cp.plan;
     const z = { id: "d_" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100), type: "paper", strat: "advanced", kind: "day", side: "long",
       t: r.t, m: "US", name: r.name || "", opened: day, entry: p.entry, shares: p.shares, stop: p.stop, target: p.target, borrow: 0,
       planLoss: p.loss, planProfit: p.profit, reason: "dayOrb15", status: "open", last: g.trigger.price, lastAt: Date.now(), note: "opening-range break at the 15-minute high" };
@@ -4804,7 +4805,7 @@ const newsHTML = g => {
 };
 const orbHTML = g => {
   const st = g.status, tr = g.trigger, p = g.plan;
-  const rng = g.orHigh != null ? `<p class="small"><b>${L("أول 15 دقيقة", "First 15 minutes")}</b> ${L("أعلى", "high")} $${f2(g.orHigh)} · ${L("أقل", "low")} $${f2(g.orLow)}${p ? ` · ${L("الهدف + 2× المخاطرة", "target + 2x risk")}` : ""}</p>` : "";
+  const rng = g.orHigh != null ? `<p class="small"><b>${L("أول 15 دقيقة", "First 15 minutes")}</b> ${L("أعلى", "high")} $${f2(g.orHigh)} · ${L("أقل", "low")} $${f2(g.orLow)}${p ? ` · ${L("الهدف: أول مقاومة تحقق 1:2", "target: the first resistance at 1:2")}` : ""}</p>` : "";
   const status = `<p class="small"><b>${L("الحالة", "Status")}</b> ${esc(L(BHPlay.WHY_AR[st] || st || "—", st || "—"))}${tr ? ` · ${L("اتكسر عند", "broke at")} $${f2(tr.price)}` : ""}</p>`;
   return rng + status;
 };
@@ -4921,12 +4922,13 @@ function dayLongCard(r, i) {
     ${r.pats2 && r.pats2.length ? `<p class="small">${L("أنماط مسجّلة (بتتسجل كإشارة، مش حافة متحققة):", "Recorded patterns (logged as a signal, not a validated edge):")} ${r.pats2.map(x => `<span class="chip">${P2L[x.name] || x.name} · ${x.side === "bull" ? L("صعودي", "bullish") : x.side === "bear" ? L("هبوطي", "bearish") : L("غير محدد", "undetermined")} · ${L("فريم 5 دقايق", "5-minute frame")}</span>`).join(" ")}</p>` : ""}
     ${_tp.hi ? `<p class="small">${L(`فوقها مقاومة ${_tp.hi.tf === "W" ? "أسبوعي" : _tp.hi.tf === "M" ? "شهري" : "يومي"} عند $${f2(_tp.hi.res)} — للقراءة بس، مش هدف.`, `Above it there is a ${_tp.hi.tf === "W" ? "weekly" : _tp.hi.tf === "M" ? "monthly" : "daily"} resistance at $${f2(_tp.hi.res)} — for reading only, not the target.`)}</p>` : ""}
     ${_tp.src === "nores" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("مفيش مقاومة فوق الدخول — مفيش هدف محدد، فمفيش خطة.", "No resistance above the entry — no target, so no plan.")}</b></p>` : ""}
+    ${_tp.src === "below2" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`أقرب مقاومة ${_tp.tf ? "(" + tfAr(_tp.tf) + ") " : ""}$${f2(_tp.res)} بتدي 1:${_tp.rr != null ? f2(_tp.rr) : "—"} بس، والمطلوب 1:2 على الأقل — فمفيش خطة.`, `The nearest resistance${_tp.tf ? " (" + tfAr(_tp.tf) + ")" : ""} $${f2(_tp.res)} only gives 1:${_tp.rr != null ? f2(_tp.rr) : "—"} and the rule needs at least 1:2 — so no plan.`)}</b></p>` : ""}
     ${_tp.src === "tight" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`الهدف عند أول مقاومة $${f2(_tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(_tp.res)} is too close — the risk is bigger than the reward.`)}</b> ${L("مفيش خطة معروضة للسهم ده دلوقتي.", "No plan is shown for this stock right now.")}</p>` : ""}
     ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${r.main === "orb" ? L("أمر شراء عند كسر قمة أول 5 دقايق، والستوب تحت قاعها، والهدف أول مقاومة فوق الدخول:", "Buy-stop over the first 5-minute high, stop under its low, target the first resistance above the entry:") : L("أمر شراء محدد عند الـ VWAP، الستوب تحته 3%، والهدف أول مقاومة فوق الدخول:", "Buy limit at VWAP, stop 3% under, target the first resistance above the entry:")}</b></p>${dayKeys(p, "long")}`
       : now ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("لو دخلت دلوقتي على السعر الحالي (مطاردة، الاختبار خسران −6$ لـ −11$ في الصفقة):", "If you buy now at the current price (chasing; tested at −$6 to −$11 a trade):")}</b></p>${dayKeys(now, "long")}` : ""}
     <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="long:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
       <span class="small" data-dayout="long:${i}"></span>
-      <button type="button" data-daylog="long:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="long:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
+      ${p ? `<button type="button" data-daylog="long:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="long:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>` : `<span class="small down"><b>${L("مفيش خطة على السهم ده — مفيش زرار صفقة، والسبب مكتوب فوق.", "No plan on this stock — no trade button, and the reason is written above.")}</b></span>`}
       <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 function dayPreProvParts(r) {
@@ -5031,16 +5033,26 @@ function dayMonthlyRes(daily, price) {
     return tops.length ? Math.min.apply(null, tops) : null;
   } catch (err) { return null; }
 }
-function dayResPick(r, entry) {
-  /* الهدف في المضاربة اليومية: أقرب مقاومة على 5 دقايق ثم نص ساعة ثم ساعة ثم يومي (كلامه 20 ديسمبر). */
-  const near = (r && r.zone && r.zone.near) || [], e = n(entry);
+function dayResPick(r, entry, stop) {
+  /* الهدف = أول مقاومة حقيقية على أي فريم تحقق 1:2 من الدخول للستوب (قاعدته 21 ديسمبر).
+     ترتيب الفريمات زي السيرفر: يومي، ساعة، نص ساعة، 5 دقايق، وبعدهم أسبوعي وشهري.
+     مقاومة الفريم اللي أقرب مستوى فيه أقل من 1:2 بتتخطى، وأول مستوى بيحقق 1:2 هو الهدف. */
+  const e = n(entry), st = n(stop), risk = (e > 0 && st > 0 && st < e) ? e - st : null;
   if (!(e > 0)) return { res: null, tf: null };
-  const pick = tf => {
-    const tops = near.filter(z => z.kind === "res" && z.tf === tf && n(z.lo) > e * 1.001).map(z => n(z.lo));
-    return tops.length ? Math.min.apply(null, tops) : null;
-  };
-  for (const tf of ["5m", "30m", "1h", "D"]) { const v = pick(tf); if (v != null) return { res: v, tf }; }
-  return { res: null, tf: null };
+  const zall = (r && r.zoneAll) || null, near = (r && r.zone && r.zone.near) || [];
+  const cands = [];
+  const push = (tf, v) => { const x = n(v); if (x != null && x > e * 1.001 && x < e * 1.2) cands.push({ res: x, tf }); };
+  if (zall) { for (const tf of ["D", "1h", "30m", "5m", "W"]) { const zz = zall[tf]; if (!zz || !Array.isArray(zz.res)) continue; for (const z of zz.res) push(tf, z.lo); } }
+  else for (const z of near) if (z.kind === "res") push(z.tf, z.lo);
+  push("M", r && r.resM);
+  const all = cands.slice().sort((a, b) => a.res - b.res);
+  const nearest = all[0] || null;
+  if (risk == null) return nearest || { res: null, tf: null };
+  for (const tf of ["D", "1h", "30m", "5m", "W", "M"]) {
+    const hit = all.filter(c => c.tf === tf).find(c => (c.res - e) / risk >= 2 - 1e-9);
+    if (hit) return { res: hit.res, tf, rr: (hit.res - e) / risk, nearest };
+  }
+  return { res: null, tf: null, nearest };
 }
 /* الفريمات الكبيرة للقراءة بس: أقرب مقاومة يومي/أسبوعي/شهري فوق الدخول، تتحط كتحذير مش كهدف */
 function dayHighResWarn(r, entry) {
@@ -5060,20 +5072,27 @@ function dayResTop(r, entry) {
   return dayResPick(r, entry).res;
 }
 function dayPlanTarget(r, entry, stop) {
-  /* الهدف = أول مقاومة فوق الدخول من فريمات الشورت. مفيش مقاومة → مفيش خطة ولا هدف.
-     مقاومة قريبة أوي (صافي العائد أقل من المخاطرة) → مفيش خطة، والكارت بيقول السبب. */
+  /* الهدف = أول مقاومة على أي فريم تحقق 1:2 على الأقل من الدخول للستوب.
+     مفيش مقاومة فوق الدخول → مفيش خطة. فيه مقاومة بس ولا واحدة منها بيحقق 1:2 → مفيش خطة،
+     والكارت بيقول أقرب مقاومة وفريمها والـ1: كام اللي بتديه. */
   if (!(entry > 0) || !(stop > 0) || stop >= entry) return { plan: null, src: "none", res: null, tf: null };
-  const rp = dayResPick(r, entry);
-  if (rp.res == null) return { plan: null, src: "nores", res: null, tf: null, hi: dayHighResWarn(r, entry) };
-  const hi = dayHighResWarn(r, entry);
+  const rp = dayResPick(r, entry, stop), hi0 = dayHighResWarn(r, entry);
+  const _near = rp.nearest || null;
+  const _hi = (rp.res != null && hi0 && Math.abs(hi0.res - rp.res) < 1e-9) ? null : hi0;
+  if (rp.res == null) {
+    const rrNear = _near ? (_near.res - entry) / (entry - stop) : null;
+    return { plan: null, src: _near ? "below2" : "nores", res: _near ? _near.res : null, tf: _near ? _near.tf : null, rr: rrNear, hi: _hi };
+  }
   const p = BHDay.plan({ side: "long", entry, stop, target: rp.res });
-  if (!p || p.rr == null || p.rr < 1) return { plan: null, src: "tight", res: rp.res, tf: rp.tf, hi };
-  return { plan: p, src: "res", res: rp.res, tf: rp.tf, hi };
+  if (!p) return { plan: null, src: "below2", res: rp.res, tf: rp.tf, rr: rp.rr, hi: _hi };
+  return { plan: p, src: "res", res: rp.res, tf: rp.tf, rr: rp.rr, hi: _hi };
 }
+const tfAr = tf => tf === "5m" ? L("5 دقايق", "5m") : tf === "30m" ? L("نص ساعة", "30m") : tf === "1h" ? L("ساعة", "1h") : tf === "D" ? L("يومي", "daily") : tf === "W" ? L("أسبوعي", "weekly") : tf === "M" ? L("شهري", "monthly") : L("5 دقايق", "5m");
 function dayTargetLabel(t) {
   if (!t) return "";
-  if (t.src === "res") { const tf = t.tf === "5m" ? L("5 دقايق", "5m") : t.tf === "30m" ? L("نص ساعة", "30m") : t.tf === "1h" ? L("ساعة", "1h") : t.tf === "D" ? L("يومي", "daily") : L("5 دقايق", "5m"); return L(`الهدف: أول مقاومة (${tf}) $${f2(t.res)}`, `Target: first resistance (${tf}) $${f2(t.res)}`); }
+  if (t.src === "res") return L(`الهدف: أول مقاومة تحقق 1:${t.rr != null ? f2(t.rr) : "2"} — فريم ${tfAr(t.tf)} عند $${f2(t.res)}`, `Target: the first resistance reaching 1:${t.rr != null ? f2(t.rr) : "2"} — ${tfAr(t.tf)} frame at $${f2(t.res)}`);
   if (t.src === "nores") return L("مفيش مقاومة فوق — مفيش هدف محدد", "No resistance above — no target set");
+  if (t.src === "below2") return L(`أقرب مقاومة (${tfAr(t.tf)}) $${f2(t.res)} بتدي 1:${t.rr != null ? f2(t.rr) : "—"} بس — مفيش مقاومة تحقق 1:2 على أي فريم`, `The nearest resistance (${tfAr(t.tf)}) $${f2(t.res)} only gives 1:${t.rr != null ? f2(t.rr) : "—"} — no resistance reaches 1:2 on any frame`);
   return "";
 }
 function dayLongPlanParts(r, entryOverride) {
@@ -5103,11 +5122,27 @@ async function dayClick(e) {
   const ds = BHDay.dayState(TR, today(), type);
   if (ds.locked) { setStatus("<b>" + (ds.why === "loss" ? L("اليوم مقفول: الخسارة وصلت 50$. ارجع بكرة.", "The day is locked: the loss reached $50. Come back tomorrow.") : L("اليوم مقفول: عملت صفقتين خلاص.", "The day is locked: two trades already.")) + "</b>"); return true; }
   const inp = document.querySelector(`[data-dayentry="${kind}:${i}"]`), ent = n(inp?.value);
-  const p = dayPlanFor(kind, +i, ent); if (!p) { setStatus("<b>" + L("سعر الدخول مش مظبوط.", "The entry price isn't valid.") + "</b>"); return true; }
+  const p = dayPlanFor(kind, +i, ent);
+  const _fb = msg => { const b2 = lb; const old = b2.textContent; b2.textContent = String(msg).slice(0, 42); setTimeout(() => { try { if (b2.isConnected) b2.textContent = old; } catch (e2) {} }, 3000); };
+  if (!p) {
+    const _t = kind === "short" ? null : dayLongPlanParts(r, ent);
+    const why = _t && _t.src === "below2" ? L(`مفيش هدف 1:2 (أقرب مقاومة 1:${_t.rr != null ? f2(_t.rr) : "—"})`, `no 1:2 target (nearest resistance 1:${_t.rr != null ? f2(_t.rr) : "—"})`)
+      : _t && _t.src === "nores" ? L("مفيش مقاومة فوق الدخول", "no resistance above the entry")
+      : L("سعر الدخول مش مظبوط", "the entry price isn't valid");
+    _fb(L("مفيش صفقة: ", "No trade: ") + why);
+    setStatus("<b>" + L("مفيش صفقة: ", "No trade: ") + why + "</b>"); return true;
+  }
   const z = { id: "d_" + Date.now().toString(36), type, strat: kind === "fade" ? "fade" : "advanced", kind: kind === "fade" ? "fade" : "day", side: "long", t: r.t, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
     borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : kind === "short" ? "dayBounce" : r.main === "orb" ? "dayOrb" : r.main === "vwap" ? "dayVwap" : (r.zone?.status === "ok" && Math.abs(p.entry - r.zone.plan.entry) < 1e-6 ? "dayZone" : "dayLong"), status: "open", last: p.entry, lastAt: Date.now(), note: "" };
-  if (await trSave(z)) setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${kind === "short" ? L("Punch", "Punch") : L("لونج", "long")} على ${esc(r.t)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(r.t)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
-  else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
+  if (await trSave(z)) {
+    setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${kind === "short" ? L("Punch", "Punch") : L("لونج", "long")} على ${esc(r.t)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(r.t)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
+    render();
+    const nb = document.querySelector(`[data-daylog="${kind}:${i}:${type}"]`);
+    if (nb) { const old = nb.textContent; nb.textContent = L(`✓ اتسجلت بسعر ${f2(p.entry)}`, `✓ logged at ${f2(p.entry)}`); setTimeout(() => { try { if (nb.isConnected) nb.textContent = old; } catch (e2) {} }, 3200); }
+    return true;
+  }
+  _fb(L("مش اتحفظت — جرّب تاني", "not saved — try again"));
+  setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   render(); return true;
 }
 function dayInput(e) {
@@ -5303,7 +5338,7 @@ function fadeCard(r, i) {
     ${!r.ok && r.why ? `<p class="small down"><b>${esc(r.why)}</b></p>` : ""}
     <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="fade:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
       <span class="small" data-dayout="fade:${i}"></span>
-      <button type="button" data-daylog="fade:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="fade:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
+      ${p ? `<button type="button" data-daylog="fade:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="fade:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>` : `<span class="small down"><b>${L("مفيش خطة على السهم ده — مفيش زرار صفقة.", "No plan on this stock — no trade button.")}</b></span>`}
       <a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 function fadeHTML() {
