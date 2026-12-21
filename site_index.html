@@ -2299,13 +2299,30 @@ function asOfAgeMin() {
   const t = Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00-05:00`);
   return isFinite(t) ? Math.round((Date.now() - t) / 60000) : null;
 }
+function lastExpectedSession() {
+  /* آخر جلسة المفروض تكون موجودة: النهارده لو بعد الإقفال ويوم تداول، وإلا آخر يوم تداول قبله */
+  const now = new Date(Date.now() - 5 * 3600 * 1000);          /* تقريب بتوقيت نيويورك */
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const closedToday = now.getUTCHours() >= 16;
+  const isDay = x => x.getUTCDay() >= 1 && x.getUTCDay() <= 5;
+  if (!(isDay(d) && closedToday)) { do { d.setUTCDate(d.getUTCDate() - 1); } while (!isDay(d)); }
+  return d.toISOString().slice(0, 10);
+}
 function staleWarn() {
+  const stamp = String(asOfStamp());
+  const m = stamp.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
   const mins = asOfAgeMin();
-  if (mins == null) return "";
+  if (!m || mins == null) return "";
+  const fileDate = `${m[1]}-${m[2]}-${m[3]}`;
+  const want = lastExpectedSession();
+  const hhmm = m[4] + ":" + m[5];
+  /* ملف جلسة مغلقة: المعيار هو آخر جلسة المفروض تكون موجودة، مش الساعة على الحائط.
+     ملف الجمعة اللي بيتقرا الاثنين قبل الفتح هو الصح، مش قديم. */
+  if (fileDate < want) {
+    return `<b class="down">${L(`البيانات قديمة: آخر جلسة عندنا ${fileDate} (${hhmm}) والمفروض ${want}`, `Data is stale: last session we have is ${fileDate} (${hhmm}), expected ${want}`)}</b> · `;
+  }
   const lim = nySession() === "pre" ? 20 : 30;
   if (mins <= lim) return "";
-  const m = String(asOfStamp()).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
-  const hhmm = m ? m[4] + ":" + m[5] : "";
   return `<b class="down">${L(`البيانات قديمة: آخر تحديث ${hhmm} (منذ ${mins} دقيقة)`, `Data is stale: last update ${hhmm} (${mins} minutes ago)`)}</b> · `;
 }
 setInterval(paintStale, 10000);
@@ -3827,6 +3844,13 @@ function pmApply(list) {
 /* حاجز الفحص: لو أقل من 80% من الأسهم بياناتهم كاملة، النتايج القديمة بتفضل */
 function scanGuard(list, prev, hadPrev) {
   if (!list.length) return;
+  /* الملف المنشور بتاع آخر جلسة مقفولة مش «فحص ناقص»: بياناته كاملة بالنسبة لجلسة مقفولة،
+     والناقص فيها سببه إن الجلسة خلصت مش إن الفحص فشل. بنسمّي الجلسة ومبنحذّرش. */
+  const _as = String(state.asOf || "").match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (_as && _as[0] === lastExpectedSession() && list.every(x => !x.st || x.st !== "done")) {
+    setStatus(L(`بتشوف بيانات جلسة ${_as[0]} المنشورة — آخر جلسة مقفولة. مفيش فحص جديد اتعمل.`, `You are looking at the published session ${_as[0]} — the last closed session. No new scan has run.`));
+    return;
+  }
   const mk = mOf(list[0]), bad = list.filter(s => stockWhy(s) || s.st !== "done"), ok = list.length - bad.length, cov = ok / list.length;
   state.scanCheck = { date: today(), ts: Date.now(), m: mk, total: list.length, ok, cov };
   const fl = bad.length ? `<ul class="failist">${bad.slice(0, 12).map(s => `<li><b>${esc(s.t)}</b>: ${esc(stockWhy(s) || L("ما خلصش", "not finished"))}</li>`).join("")}</ul>` : "";
