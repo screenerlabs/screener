@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:42:36.967208-05:00",
+ "updated": "2026-12-21T13:20:12.909452-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -25,6 +25,12 @@
    "count": 2,
    "newest": "2026-12-18T17:54:43+00:00",
    "note": null
+  },
+  "ADT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "PAYO": {
    "items": [],
@@ -64,11 +70,18 @@
    "newest": "2026-12-21T14:03:19+00:00",
    "note": null
   },
-  "VRNS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "RDY": {
+   "items": [
+    {
+     "at": "2026-12-21T11:48:18+00:00",
+     "headline": "Dr. Reddy's Laboratories Receives FDA Complete Response Letter For Abatacept Biosimilar Application",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64331055/dr-reddy-s-laboratories-receives-fda-complete-response-letter-abatacept-biosimilar-application"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T11:48:18+00:00",
+   "note": null
   },
   "PGR": {
    "items": [
@@ -108,23 +121,29 @@
    "newest": "2026-12-15T14:24:50+00:00",
    "note": null
   },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "RDY": {
+  "ALL": {
    "items": [
     {
-     "at": "2026-12-21T11:48:18+00:00",
-     "headline": "Dr. Reddy's Laboratories Receives FDA Complete Response Letter For Abatacept Biosimilar Application",
+     "at": "2026-12-18T15:08:56+00:00",
+     "headline": "Keefe Bruyette cuts Allstate stock price target to $232 on higher loss ratio outlook",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/keefe-bruyette-cuts-allstate-stock-price-target-to-232-on-higher-loss-ratio-outlook-93CH-5095269"
+    },
+    {
+     "at": "2026-12-18T14:32:38+00:00",
+     "headline": "Wells Fargo Maintains Equal-Weight on Allstate, Raises Price Target to $253",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64331055/dr-reddy-s-laboratories-receives-fda-complete-response-letter-abatacept-biosimilar-application"
+     "link": "https://www.benzinga.com/news/26/12/64288940/wells-fargo-maintains-equal-weight-allstate-raises-price-target-253"
+    },
+    {
+     "at": "2026-12-17T14:53:09+00:00",
+     "headline": "Allstate Board Approves $5 Bln Share Repurchase Program",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/allstate-board-approves-5-bln-share-repurchase-program"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-21T11:48:18+00:00",
+   "count": 5,
+   "newest": "2026-12-18T15:08:56+00:00",
    "note": null
   },
   "FAST": {
@@ -165,29 +184,35 @@
    "newest": "2026-12-16T18:35:44+00:00",
    "note": null
   },
-  "AME": {
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "O": {
    "items": [
     {
-     "at": "2026-12-18T18:25:29+00:00",
-     "headline": "Ametek started with Buy rating at Jefferies on exposure to semis, aerospace and power",
+     "at": "2026-12-19T09:37:01+00:00",
+     "headline": "Realty Income Stock in 5 Years: Here's the Price I Expect",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/realty-income-stock-5-years-heres-price-i-expect"
+    },
+    {
+     "at": "2026-12-16T20:05:01+00:00",
+     "headline": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/realty-income-just-raised-its-dividend-again-heres-how-many-shares-youd-need-1000-dividend"
+    },
+    {
+     "at": "2026-12-15T21:30:04+00:00",
+     "headline": "Realty Income to switch to an UPREIT structure",
      "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4684621-ametek-started-with-buy-rating-at-jefferies-on-exposure-to-semis-aerospace-and-power?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    },
-    {
-     "at": "2026-12-18T13:24:20+00:00",
-     "headline": "Jefferies Initiates Coverage On AMETEK with Buy Rating, Announces Price Target of $273",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286773/jefferies-initiates-coverage-ametek-buy-rating-announces-price-target-273"
-    },
-    {
-     "at": "2026-12-18T10:12:59+00:00",
-     "headline": "Jefferies initiates Ametek stock with Buy rating on record backlog",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/jefferies-initiates-ametek-stock-with-buy-rating-on-record-backlog-93CH-5094627"
+     "link": "https://seekingalpha.com/news/4683030-realty-income-to-switch-to-an-upreit-structure?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
     }
    ],
    "count": 4,
-   "newest": "2026-12-18T18:25:29+00:00",
+   "newest": "2026-12-19T09:37:01+00:00",
    "note": null
   },
   "BMRN": {
@@ -215,11 +240,18 @@
    "newest": "2026-12-21T17:36:45+00:00",
    "note": null
   },
-  "ADT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "D": {
+   "items": [
+    {
+     "at": "2026-12-15T15:38:29+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Dominion Energy, Lowers Price Target to $67",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64165753/morgan-stanley-maintains-equal-weight-dominion-energy-lowers-price-target-67"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-15T15:38:29+00:00",
+   "note": null
   },
   "OKE": {
    "items": [
@@ -232,6 +264,19 @@
    ],
    "count": 1,
    "newest": "2026-12-16T16:59:30+00:00",
+   "note": null
+  },
+  "REXR": {
+   "items": [
+    {
+     "at": "2026-12-15T16:01:29+00:00",
+     "headline": "Barclays Maintains Underweight on Rexford Industrial Realty, Lowers Price Target to $35",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64168167/barclays-maintains-underweight-rexford-industrial-realty-lowers-price-target-35"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-15T16:01:29+00:00",
    "note": null
   },
   "ZBH": {
@@ -265,38 +310,13 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "OPCH": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "O": {
-   "items": [
-    {
-     "at": "2026-12-19T09:37:01+00:00",
-     "headline": "Realty Income Stock in 5 Years: Here's the Price I Expect",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/realty-income-stock-5-years-heres-price-i-expect"
-    },
-    {
-     "at": "2026-12-16T20:05:01+00:00",
-     "headline": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/realty-income-just-raised-its-dividend-again-heres-how-many-shares-youd-need-1000-dividend"
-    },
-    {
-     "at": "2026-12-15T21:30:04+00:00",
-     "headline": "Realty Income to switch to an UPREIT structure",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683030-realty-income-to-switch-to-an-upreit-structure?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-19T09:37:01+00:00",
-   "note": null
-  },
-  "BILL": {
+  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -326,6 +346,19 @@
    ],
    "count": 1,
    "newest": "2026-12-15T18:36:27+00:00",
+   "note": null
+  },
+  "PEG": {
+   "items": [
+    {
+     "at": "2026-12-15T16:50:23+00:00",
+     "headline": "Morgan Stanley Downgrades Public Service Enterprise to Equal-Weight, Lowers Price Target to $78",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64171956/morgan-stanley-downgrades-public-service-enterprise-equal-weight-lowers-price-target-78"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-15T16:50:23+00:00",
    "note": null
   },
   "SHC": {
@@ -384,19 +417,6 @@
    "newest": "2026-12-18T13:25:44+00:00",
    "note": null
   },
-  "D": {
-   "items": [
-    {
-     "at": "2026-12-15T15:38:29+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Dominion Energy, Lowers Price Target to $67",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64165753/morgan-stanley-maintains-equal-weight-dominion-energy-lowers-price-target-67"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T15:38:29+00:00",
-   "note": null
-  },
   "CNQ": {
    "items": [],
    "count": 0,
@@ -416,17 +436,23 @@
    "newest": "2026-12-17T13:13:58+00:00",
    "note": null
   },
-  "REXR": {
+  "DEO": {
    "items": [
     {
-     "at": "2026-12-15T16:01:29+00:00",
-     "headline": "Barclays Maintains Underweight on Rexford Industrial Realty, Lowers Price Target to $35",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64168167/barclays-maintains-underweight-rexford-industrial-realty-lowers-price-target-35"
+     "at": "2026-12-18T18:14:56+00:00",
+     "headline": "Drinks giants resist Indian demands to reveal Scotch secrets on labels - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcHhGRXE5ZVR6Wm9jSGY0eXNDSlppOUh3bzJyMXNxZTB1OTFMUEhISzhYanNTbW5NbG1QVzFQNS1iOXNrUG9VX0Zqd3hKTlRxTG1adml0SlI4NmI0NVAyTHIzejJUQmVpU0ZHTG5XZktyLXU2U2VqZ2dtUWxMaU5EbDVXTThIUDlhRzFSMXg2ck9MSzhpS2xuUzROS216UnZBMnpwRHRGdlR2SWlocVVXMjdB?oc=5"
+    },
+    {
+     "at": "2026-12-17T14:53:23+00:00",
+     "headline": "Diageo Plc (DEO) Is Gaining Traction From Its New Operating Strategy",
+     "source": "Yahoo_Finance",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/diageo-plc-deo-gaining-traction-145323018.html?.tsrc=rss"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-15T16:01:29+00:00",
+   "count": 2,
+   "newest": "2026-12-18T18:14:56+00:00",
    "note": null
   },
   "HLT": {
@@ -434,19 +460,6 @@
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
-  },
-  "NNN": {
-   "items": [
-    {
-     "at": "2026-12-21T15:57:19+00:00",
-     "headline": "Stifel Maintains Buy on NNN REIT, Lowers Price Target to $47.5",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64344452/stifel-maintains-buy-nnn-reit-lowers-price-target-47-5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T15:57:19+00:00",
-   "note": null
   },
   "QSR": {
    "items": [
@@ -467,11 +480,18 @@
    "newest": "2026-12-17T17:48:00+00:00",
    "note": null
   },
-  "GLNG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "NNN": {
+   "items": [
+    {
+     "at": "2026-12-21T15:57:19+00:00",
+     "headline": "Stifel Maintains Buy on NNN REIT, Lowers Price Target to $47.5",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64344452/stifel-maintains-buy-nnn-reit-lowers-price-target-47-5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T15:57:19+00:00",
+   "note": null
   },
   "AM": {
    "items": [],
@@ -498,19 +518,6 @@
    "newest": "2026-12-21T07:29:00+00:00",
    "note": null
   },
-  "PEG": {
-   "items": [
-    {
-     "at": "2026-12-15T16:50:23+00:00",
-     "headline": "Morgan Stanley Downgrades Public Service Enterprise to Equal-Weight, Lowers Price Target to $78",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64171956/morgan-stanley-downgrades-public-service-enterprise-equal-weight-lowers-price-target-78"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T16:50:23+00:00",
-   "note": null
-  },
   "INCY": {
    "items": [
     {
@@ -524,15 +531,9 @@
      "headline": "Incyte Announces Updated Clinical And Translational Data From Its Hematology Portfolio, Including New Phase 1 Findings For INCA033989; Updated INCA033989 Phase 1 Data Show Durable Hemoglobin Improvement",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64147521/incyte-announces-updated-clinical-and-translational-data-its-hematology-portfolio-including-new-phas"
-    },
-    {
-     "at": "2026-12-14T18:21:31+00:00",
-     "headline": "JP Morgan Maintains Neutral on Incyte, Raises Price Target to $135",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64135584/jp-morgan-maintains-neutral-incyte-raises-price-target-135"
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-15T11:37:06+00:00",
    "note": null
   },
@@ -542,17 +543,37 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "PAA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "DTM": {
+   "items": [
+    {
+     "at": "2026-12-18T13:37:56+00:00",
+     "headline": "RBC Capital Initiates Coverage On DT Midstream with Outperform Rating, Announces Price Target of $143",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64287242/rbc-capital-initiates-coverage-dt-midstream-outperform-rating-announces-price-target-143"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-18T13:37:56+00:00",
+   "note": null
   },
-  "PAGP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "NWSA": {
+   "items": [
+    {
+     "at": "2026-12-18T11:12:45+00:00",
+     "headline": "News Corp provides update on stock repurchase program in SEC filing",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-provides-update-on-stock-repurchase-program-in-sec-filing-93CH-5094764"
+    },
+    {
+     "at": "2026-12-15T11:17:13+00:00",
+     "headline": "News Corp updates on $1 billion share repurchase program",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-share-repurchase-program-93CH-5087031"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-18T11:12:45+00:00",
+   "note": null
   },
   "APH": {
    "items": [
@@ -567,73 +588,35 @@
    "newest": "2026-12-15T13:28:05+00:00",
    "note": null
   },
-  "ALL": {
-   "items": [
-    {
-     "at": "2026-12-18T15:08:56+00:00",
-     "headline": "Keefe Bruyette cuts Allstate stock price target to $232 on higher loss ratio outlook",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/keefe-bruyette-cuts-allstate-stock-price-target-to-232-on-higher-loss-ratio-outlook-93CH-5095269"
-    },
-    {
-     "at": "2026-12-18T14:32:38+00:00",
-     "headline": "Wells Fargo Maintains Equal-Weight on Allstate, Raises Price Target to $253",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64288940/wells-fargo-maintains-equal-weight-allstate-raises-price-target-253"
-    },
-    {
-     "at": "2026-12-17T14:53:09+00:00",
-     "headline": "Allstate Board Approves $5 Bln Share Repurchase Program",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/allstate-board-approves-5-bln-share-repurchase-program"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-18T15:08:56+00:00",
-   "note": null
-  },
-  "DLTR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
   "GGG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "UBS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "MNST": {
+  "AVAH": {
    "items": [
     {
-     "at": "2026-12-18T13:13:55+00:00",
-     "headline": "BTIG Initiates Coverage On Monster Beverage with Buy Rating, Announces Price Target of $53",
+     "at": "2026-12-21T14:40:18+00:00",
+     "headline": "RBC Capital Maintains Outperform on Aveanna Healthcare Hldgs, Raises Price Target to $17",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286514/btig-initiates-coverage-monster-beverage-buy-rating-announces-price-target-53"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T13:13:55+00:00",
-   "note": null
-  },
-  "PLD": {
-   "items": [
+     "link": "https://www.benzinga.com/news/26/12/64336875/rbc-capital-maintains-outperform-aveanna-healthcare-hldgs-raises-price-target-17"
+    },
     {
-     "at": "2026-12-15T15:59:54+00:00",
-     "headline": "Barclays Maintains Overweight on Prologis, Lowers Price Target to $140",
+     "at": "2026-12-21T10:00:27+00:00",
+     "headline": "3 Things Investors Should Know About Aveanna's Q3",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/3-things-investors-should-know-about-aveannas-q3"
+    },
+    {
+     "at": "2026-12-15T18:58:20+00:00",
+     "headline": "JP Morgan Maintains Neutral on Aveanna Healthcare Hldgs, Lowers Price Target to $14",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64167949/barclays-maintains-overweight-prologis-lowers-price-target-140"
+     "link": "https://www.benzinga.com/news/26/12/64180212/jp-morgan-maintains-neutral-aveanna-healthcare-hldgs-lowers-price-target-14"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-15T15:59:54+00:00",
+   "count": 3,
+   "newest": "2026-12-21T14:40:18+00:00",
    "note": null
   },
   "WM": {
@@ -661,25 +644,6 @@
    "newest": "2026-12-16T13:41:36+00:00",
    "note": null
   },
-  "BNY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "CVE": {
-   "items": [
-    {
-     "at": "2026-12-15T18:27:33+00:00",
-     "headline": "JP Morgan Maintains Overweight on Cenovus Energy, Lowers Price Target to C$49",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64178480/jp-morgan-maintains-overweight-cenovus-energy-lowers-price-target-c-49"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T18:27:33+00:00",
-   "note": null
-  },
   "EPD": {
    "items": [
     {
@@ -692,6 +656,18 @@
    "count": 1,
    "newest": "2026-12-16T16:51:31+00:00",
    "note": null
+  },
+  "UBS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "TVTX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
   },
   "WES": {
    "items": [
@@ -718,61 +694,36 @@
    "newest": "2026-12-21T14:38:18+00:00",
    "note": null
   },
-  "AVAH": {
-   "items": [
-    {
-     "at": "2026-12-21T14:40:18+00:00",
-     "headline": "RBC Capital Maintains Outperform on Aveanna Healthcare Hldgs, Raises Price Target to $17",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64336875/rbc-capital-maintains-outperform-aveanna-healthcare-hldgs-raises-price-target-17"
-    },
-    {
-     "at": "2026-12-21T10:00:27+00:00",
-     "headline": "3 Things Investors Should Know About Aveanna's Q3",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/3-things-investors-should-know-about-aveannas-q3"
-    },
-    {
-     "at": "2026-12-15T18:58:20+00:00",
-     "headline": "JP Morgan Maintains Neutral on Aveanna Healthcare Hldgs, Lowers Price Target to $14",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64180212/jp-morgan-maintains-neutral-aveanna-healthcare-hldgs-lowers-price-target-14"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-21T14:40:18+00:00",
-   "note": null
-  },
   "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "EOG": {
+  "MNST": {
    "items": [
     {
-     "at": "2026-12-16T21:24:42+00:00",
-     "headline": "EOG Resources names Jeffrey W. Hibbard as next CFO, sets compensation terms",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/eog-resources-names-jeffrey-w-hibbard-as-next-cfo-sets-compensation-terms-93CH-5091018"
-    },
-    {
-     "at": "2026-12-16T16:49:52+00:00",
-     "headline": "Truist Securities Maintains Hold on EOG Resources, Lowers Price Target to $149",
+     "at": "2026-12-18T13:13:55+00:00",
+     "headline": "BTIG Initiates Coverage On Monster Beverage with Buy Rating, Announces Price Target of $53",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64214720/truist-securities-maintains-hold-eog-resources-lowers-price-target-149"
-    },
-    {
-     "at": "2026-12-15T13:00:38+00:00",
-     "headline": "Goldman Sachs Maintains Neutral on EOG Resources, Lowers Price Target to $137",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64154805/goldman-sachs-maintains-neutral-eog-resources-lowers-price-target-137"
+     "link": "https://www.benzinga.com/news/26/12/64286514/btig-initiates-coverage-monster-beverage-buy-rating-announces-price-target-53"
     }
    ],
-   "count": 3,
-   "newest": "2026-12-16T21:24:42+00:00",
+   "count": 1,
+   "newest": "2026-12-18T13:13:55+00:00",
    "note": null
+  },
+  "BNY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "WPM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "TEVA": {
    "items": [
@@ -786,12 +737,6 @@
    "count": 1,
    "newest": "2026-12-15T13:06:28+00:00",
    "note": null
-  },
-  "WPM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
   },
   "HST": {
    "items": [
@@ -818,26 +763,7 @@
    "newest": "2026-12-17T21:36:34+00:00",
    "note": null
   },
-  "NWSA": {
-   "items": [
-    {
-     "at": "2026-12-18T11:12:45+00:00",
-     "headline": "News Corp provides update on stock repurchase program in SEC filing",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-provides-update-on-stock-repurchase-program-in-sec-filing-93CH-5094764"
-    },
-    {
-     "at": "2026-12-15T11:17:13+00:00",
-     "headline": "News Corp updates on $1 billion share repurchase program",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-share-repurchase-program-93CH-5087031"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-18T11:12:45+00:00",
-   "note": null
-  },
-  "TVTX": {
+  "AQN": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -861,18 +787,6 @@
    "count": 2,
    "newest": "2026-12-17T11:55:09+00:00",
    "note": null
-  },
-  "AQN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "SPGI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
   },
   "IMAX": {
    "items": [
@@ -898,6 +812,12 @@
    "count": 5,
    "newest": "2026-12-21T14:44:30+00:00",
    "note": null
+  },
+  "FFIV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   }
  }
 }
