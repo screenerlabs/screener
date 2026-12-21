@@ -12,6 +12,7 @@
 """
 
 DATA_PREFIX = "data/"
+MAX_FILES = 300   # compare API بيرجّع 300 ملف كحد أقصى — لو وصلناها يبقى الرد مقطوع
 
 
 def decide(sha, live, head, cmp_status, files=None):
@@ -19,6 +20,9 @@ def decide(sha, live, head, cmp_status, files=None):
     if head and sha and sha != head:
         if not files:
             return False, "main اتقدّم لـ%s والملفات اللي اتغيرت مش معروفة — مش بننشر وأنا مش متأكد" % head
+        if len(files) >= MAX_FILES:
+            return False, ("main اتقدّم لـ%s وقايمة الملفات المتغيرة وصلت %d (حد compare API) — "
+                           "القايمة ناقصة ومحتاجة رن جديد على آخر main" % (head, len(files)))
         outside = [f for f in files if not str(f).startswith(DATA_PREFIX)]
         if outside:
             return False, ("main اتقدّم لـ%s واتغيرت ملفات بره data/: %s — لازم رن جديد على آخر main"

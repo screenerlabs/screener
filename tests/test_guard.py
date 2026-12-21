@@ -25,6 +25,12 @@ class PublishGuard(unittest.TestCase):
             self.assertFalse(ok, f)
             self.assertIn(f, why)
 
+    def test_truncated_file_list_blocks(self):
+        files = ["data/f%d.json" % i for i in range(300)]
+        ok, why = decide("abc1234", "abc1234", "new9999", None, files)
+        self.assertFalse(ok, "قايمة 300 ملف لازم توقف النشر حتى لو كلها في data/")
+        self.assertIn("ناقصة", why)
+
     def test_unknown_files_block(self):
         self.assertFalse(decide("abc1234", "abc1234", "new9999", None, None)[0])
         self.assertFalse(decide("abc1234", "abc1234", "new9999", None, [])[0])
