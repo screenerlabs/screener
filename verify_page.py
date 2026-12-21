@@ -83,14 +83,15 @@ for rel in FILES:
                   "الستوب %.4f مش 2 ATR/2%% (المتوقع %.4f)" % (stop, want))
         # 3) الدعم تحت السعر والمقاومة فوقه
         lv = r.get("levels") or {}
+        # المستوى اللي بيساوي السعر بالقرش مش «على الناحية الغلط» — بنسامح بفرق 0.01%
         for v in (lv.get("dS") or []):
             x = num(v[0] if isinstance(v, (list, tuple)) else v)
             if x:
-                check(x < price, tk, "levels.dS", "دعم %.2f فوق السعر %.2f" % (x, price))
+                check(x <= price * 1.0001, tk, "levels.dS", "دعم %.2f فوق السعر %.2f" % (x, price))
         for v in (lv.get("dR") or []):
             x = num(v[0] if isinstance(v, (list, tuple)) else v)
             if x:
-                check(x > price, tk, "levels.dR", "مقاومة %.2f تحت السعر %.2f" % (x, price))
+                check(x >= price * 0.9999, tk, "levels.dR", "مقاومة %.2f تحت السعر %.2f" % (x, price))
     report["files"].append({"file": rel, "rows": len(rows), "plans": n_plan})
     report["checks"][rel] = {"plans_checked": n_plan}
 
