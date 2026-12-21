@@ -2706,8 +2706,8 @@ const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "wl" ? isW(s) : !in
 const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + (s.score ?? 0) / 100, rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9 };
 
 function renderTabs() {
-  if (STRAT === "advanced") { $("tabs").innerHTML = [["dlong", L("لونج", "Long")], ["trades", L("صفقاتي", "My trades")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok).length : TR.filter(z => z.status === "open" && z.m === "US" && inStrat(z)).length}</span></button>`).join(""); return; }
-  $("tabs").innerHTML = ((STRAT === "fade" ? [["dfade", L("Punch", "Punch")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt && inStrat(z)).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join("");
+  if (STRAT === "advanced") { $("tabs").innerHTML = [["dlong", L("لونج", "Long")], ["trades", L("صفقاتي", "My trades")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok).length : TR.filter(z => z.status === "open" && z.m === "US").length}</span></button>`).join(""); return; }
+  $("tabs").innerHTML = ((STRAT === "fade" ? [["dfade", L("Punch", "Punch")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join("");
 }
 
 function render() {
@@ -3147,7 +3147,7 @@ async function paperShort(s) {
   const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? 25000 / px : 500 / px) : null);
   if (!(qty > 0) || !(n(sh.stop) > 0) || !(n(sh.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px, shares: qty, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: px, note: "" };
-  if (await trSave(z)) setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`));
+  if (await trSave(z)) { setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`)); try { render(); } catch (e) {} }
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
 }
@@ -3168,7 +3168,7 @@ async function paperOpen(s) {
   const px0 = n(s.price), qty0 = n(x.size && x.size.shares) ?? (px0 > 0 ? (mOf(s) === "EGX" ? 25000 / px0 : 500 / px0) : null);
   if (!(qty0 > 0) || !(n(x.stop) > 0) || !(n(x.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px0, shares: qty0, stop: x.stop ?? null, target: x.target ?? null, atr: x.atr ?? null, maxDays: x.maxDays || 20, signalDate: today(), newScore: x.newScore ?? null, reason: x.grade === "A" || x.grade === "B" ? "grade" + x.grade : x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
-  if (await trSave(z)) setStatus(L(`فتحت صفقة تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`));
+  if (await trSave(z)) { setStatus(L(`فتحت صفقة تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`)); try { render(); } catch (e) {} }
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
 }
@@ -3230,6 +3230,7 @@ function tradesHTML() {
     }
   });
   const list = TR.filter(z => z.type === mode && z.m === mk && inStrat(z));
+  const _hidden = TR.filter(z => z.type === mode && z.m === mk && !inStrat(z)).length;
   const open = list.filter(z => z.status === "open").sort((a, b) => a.opened < b.opened ? 1 : -1);
   const closed = list.filter(z => z.status === "closed").sort((a, b) => (a.closed || "") < (b.closed || "") ? 1 : -1).slice(0, 20);
   const st = trStats(list);
@@ -3253,6 +3254,7 @@ function tradesHTML() {
     <div class="full"><label for="tfN">${L("ملاحظات", "Notes")}</label><textarea id="tfN" placeholder="${L("ليه دخلت؟ وإيه اللي هيخليك تخرج؟", "Why did you enter? What would make you exit?")}"></textarea></div>
     <div class="full"><button type="submit">${L("احفظ الصفقة", "Save trade")}</button></div></form>` : "";
   return `<section class="acc"><div class="seg" role="group" aria-label="${L("نوع الصفقات", "Trade type")}"><button type="button" data-tmode="paper" aria-pressed="${mode === "paper"}">${L("تجريبية", "Paper")}</button><button type="button" data-tmode="real" aria-pressed="${mode === "real"}">${L("حقيقية", "Real")}</button></div>
+    ${_hidden ? `<p class="softnote">${L(`فيه ${_hidden} صفقة على نفس السوق من وضع تاني (Long / Gainers / Punch) مش ظاهرة في القايمة دي — العداد فوق بيحسبها. حوّل الوضع عشان تشوفها.`, `${_hidden} trade(s) on this market were opened under another mode (Long / Gainers / Punch) and are not listed here — the badge counts them. Switch mode to see them.`)}</p>` : ""}
     ${STRAT === "fade" ? `<p class="softnote">${L("دي صفقات Punch بس (ارتداد المكشوف)، منفصلة تماماً عن صفقات Long و Gainers. مفيش باك تست لسه للوضع ده، فمفيش رقم مقارنة.", "These are Punch trades only (short-cover bounce), fully separate from Long and Gainers. There is no backtest for this mode yet, so there is no comparison number.")}</p>` : ""}
     ${STRAT === "advanced" ? `<p class="softnote">${L("دي صفقات Gainers (مضاربة يومية) بس، ومنفصلة عن صفقات Long. اقفل كل صفقة قبل إقفال السوق. الربح والخسارة هنا صافيين بعد العمولات وتكلفة الشورت.", "Advanced (day trading) trades only, kept apart from Simple. Close every trade before the market closes. P&L here is net of commissions and the short cost.")}</p>${dayJournalHTML(list)}` : ""}<p class="small">${mode === "paper" ? L("صفقات وهمية من غير فلوس. افتحها من زرار «صفقة تجريبية» في أي سهم، ودوس «حدّث الأسعار» عشان تتقفل لوحدها لو وصلت الهدف أو ضربت الإلغاء.", "Pretend trades with no money. Open them with “Paper trade” on any stock, and tap “Refresh prices” so they close on their own at the target or stop.") : L("دفتر صفقاتك الحقيقية. سجّل كل صفقة وسببها، وبعد كام صفقة هتعرف أنهي نوع بيكسّبك.", "Your real trading journal. Log each trade and its reason, and after a few you'll see which kind pays.")}</p>
     <div class="accbtns"><button type="button" class="pri" data-trefresh="1">${L("حدّث الأسعار", "Refresh prices")}</button><button type="button" data-weekly="1">${L("ملخص الأسبوع", "Weekly summary")}</button></div>
