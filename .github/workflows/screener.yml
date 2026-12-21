@@ -219,6 +219,10 @@ jobs:
           find site -type f | sort
           du -sh site
 
+      # حاجز النشر: أحدث نسخة سليمة لكل ملف، وفشل الفحص ما يمسحش بيانات سليمة
+      - name: Publish guard (newest valid copy of every data file)
+        run: node bh-publish.js --manifest bh-data-manifest.json --site site --expect us_board
+
       - id: upload
         uses: actions/upload-pages-artifact@v3
         with:

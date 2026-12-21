@@ -1,0 +1,33 @@
+# .github/workflows/bh-watchdog.yml
+# Checks the LIVE site every 10 minutes during market hours and repairs it:
+# re-runs the scan if a board is stale, opens an issue (GitHub emails you), closes it when fixed.
+name: bh-watchdog
+on:
+  schedule:
+    # US pre-market + session: 08:00-14:59 UTC covers 04:00-09:30 New York in winter AND summer
+    - cron: '3-59/10 8-14 * * 1-5'
+    # EGX: 07:00-12:59 UTC covers 10:00-14:30 Cairo in winter and summer, Sun-Thu
+    - cron: '3-59/10 7-12 * * 0-4'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [watchdog-ping]        # optional outside pinger, see README
+permissions:
+  actions: write                  # to re-run the scan (workflow_dispatch)
+  issues: write                   # to open/close the alert issue
+  contents: read
+concurrency:
+  group: bh-watchdog
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node bh-watchdog.js --manifest bh-data-manifest.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BH_LIVE: ${{ vars.BH_LIVE }}            # e.g. https://OWNER.github.io/REPO/  (or set "live" in the manifest)
+          BH_REF: ${{ github.event.repository.default_branch }}

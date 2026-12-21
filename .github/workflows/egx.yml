@@ -28,6 +28,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -169,6 +173,10 @@ jobs:
 
       - name: Correctness gate (every displayed plan must obey the published rules)
         run: python verify_page.py
+
+      # حاجز النشر: بيشحن أحدث نسخة سليمة من كل ملف، فبناء مصري ما يرجعش لوحة أمريكية قديمة
+      - name: Publish guard (newest valid copy of every data file)
+        run: node bh-publish.js --manifest bh-data-manifest.json --site site --expect egx_board
 
       - id: upload
         uses: actions/upload-pages-artifact@v3
