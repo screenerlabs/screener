@@ -3653,13 +3653,19 @@ async function loadEvents() {
 async function hydratePicks() {
   try {
     const path = (cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
-    const j = await fetch(path + "&t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+    let j = await fetch(path + "&t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     state.boardAt = (j.dayMoves && j.dayMoves.dataTime) || j.asOf || "";
     state.boardStale = !!(j.dayMoves && j.dayMoves.stale);
     state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
     state.boardSeenAt = Date.now();
     applyPicks(state.stocks, j);
-    /* قبل الافتتاح: اللوحة نفسها شايلة بيانات ما قبل الفتح، فالقايمة بتتبني منها من غير فحص من المتصفح */
+    /* قبل الافتتاح: السيرفر بينشر ملف ما قبل الفتح لوحده (scan_preopen.json) ويسيب لوحة الجلسة المغلقة زي ما هي */
+    if (j.session !== "premarket" && cfg().mkt !== "EGX" && nySession() === "pre") {
+      try {
+        const pj = await fetch("data/api/scan_preopen.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+        if (pj && pj.session === "premarket" && Array.isArray(pj.stocks) && pj.stocks.length) j = pj;
+      } catch (e) {}
+    }
     if (j.session === "premarket" && Array.isArray(j.stocks) && j.stocks.length) {
       try {
         const pr = j.stocks.map(q => {
