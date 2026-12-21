@@ -35,3 +35,28 @@ class PublishGuard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublishGuardApiFailure(unittest.TestCase):
+    """لو GitHub API وقع، النشر يقف والخطأ يبان — مش يعدّي."""
+
+    def _run(self, base):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "out.txt")
+            env = dict(os.environ, GITHUB_REPOSITORY="screenerlabs/screener", GITHUB_OUTPUT=out,
+                       GITHUB_SHA="abc1234", BH_API_BASE=base, BH_LIVE_VERSION="old1234")
+            r = subprocess.run(["bash", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ci", "no_rollback.sh")],
+                               cwd=d, capture_output=True, text=True, env=env)
+            return r, open(out).read() if os.path.exists(out) else ""
+
+    def test_unreachable_api_blocks_with_message(self):
+        r, out = self._run("http://127.0.0.1:9")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("publish=false", out)
+        self.assertIn("::error::", r.stdout + r.stderr)
+
+    def test_http_error_blocks_with_message(self):
+        r, out = self._run("http://127.0.0.1:9/../")   # نفس الفشل: مفيش رد صالح
+        self.assertIn("publish=false", out)

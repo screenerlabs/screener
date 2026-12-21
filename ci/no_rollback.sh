@@ -1,47 +1,61 @@
 #!/usr/bin/env bash
 # مفيش نشر من رن مش على آخر main، ومفيش رجوع لكوميت أقدم من النسخة اللي بتتخدم.
-# المقارنة بترتيب الكوميتات من GitHub (compare API) مش من git المحلي: actions/checkout
-# بيجيب نسخة shallow وgit fetch --depth بيفشل فيها، فالفحص القديم ما كانش بيلاقي النسخة الحية
-# وكان بيسمح بنشر b7b09bf فوق 8410f84 (رن 50877797522، 21 ديسمبر 19:29Z).
+# أي فشل في GitHub API = وقوف صريح (publish=false + ::error:: في اللوج)، مش تعدية ومش كتم.
 set -euo pipefail
 OUT="${GITHUB_OUTPUT:-/dev/stdout}"
 GITHUB_REPOSITORY="${GITHUB_REPOSITORY:-screenerlabs/screener}"
 REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
+API_BASE="${BH_API_BASE:-https://api.github.com}"
 OWNER_LC=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
 REPONAME="${GITHUB_REPOSITORY#*/}"
 if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$OWNER_LC.github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
-AUTH=()
-[ -n "${GITHUB_TOKEN:-}" ] && AUTH=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
-API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
 SHA=$(echo "${GITHUB_SHA:-local}" | cut -c1-7)
+
+fail() {   # fail <الرسالة>: ممنوع النشر + الخطأ صريح في اللوج
+  echo "::error::حاجز النشر: $1"
+  echo "publish=false" >> "$OUT"
+  exit 0
+}
+
+api_get() {  # api_get <path> -> يطبع الجسم؛ يرجّع 1 لو الـAPI فشل (شبكة، 403، 500، رد مش JSON)
+  local url="$API_BASE/repos/${GITHUB_REPOSITORY}$1" body code
+  body=$(curl -sS --max-time 20 -H "Authorization: Bearer ${GITHUB_TOKEN:-}" \
+              -H "Accept: application/vnd.github+json" -w $'\n%{http_code}' "$url" 2>&1) || {
+    echo "::error::GitHub API ما ردّش على $1 (فشل شبكة/timeout): $body" >&2; return 1; }
+  code=$(printf '%s' "$body" | tail -n1)
+  body=$(printf '%s' "$body" | sed '$d')
+  case "$code" in
+    2*) printf '%s' "$body" ;;
+    *) echo "::error::GitHub API رفض $1 بكود $code: $(printf '%s' "$body" | head -c 300)" >&2; return 1 ;;
+  esac
+}
+
 LIVE="${BH_LIVE_VERSION:-}"
 if [ -z "$LIVE" ]; then
-  LIVE=$(curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/version.json?t=$(date +%s)" 2>/dev/null \
-    | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>/dev/null || true)
+  LIVE=$(curl -fsSL --max-time 20 "https://$OWNER_LC.github.io${BASEPATH}/version.json?t=$(date +%s)" 2>&1 \
+    | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>&1) || {
+      echo "::error::مش قادر أقرا version.json المنشور: $LIVE"; LIVE="__unreadable__"; }
 fi
-HEAD=$(curl -fsSL "${AUTH[@]}" -H "Accept: application/vnd.github+json" "$API/commits/main" 2>/dev/null \
-  | python3 -c "import sys,json;print(json.load(sys.stdin).get('sha','')[:7])" 2>/dev/null || true)
+HEAD_JSON=$(api_get "/commits/main") || fail "ما قدرتش أتأكد من آخر كوميت على main — وقفت النشر."
+HEAD=$(printf '%s' "$HEAD_JSON" | python3 -c "import sys,json;print((json.load(sys.stdin).get('sha') or '')[:7])" 2>&1) \
+  || fail "رد GitHub لآخر كوميت مش مقروء: $HEAD"
+[ -n "$HEAD" ] || fail "GitHub رجّع آخر كوميت فاضي — وقفت النشر."
 CMP=""
-if [ -n "$LIVE" ] && [ "$LIVE" != "$SHA" ]; then
-  CMP=$(curl -fsSL "${AUTH[@]}" -H "Accept: application/vnd.github+json" "$API/compare/$SHA...$LIVE" 2>/dev/null \
-    | python3 -c "import sys,json;print(json.load(sys.stdin).get('status',''))" 2>/dev/null || true)
+if [ -n "$LIVE" ] && [ "$LIVE" != "$SHA" ] && [ "$LIVE" != "__unreadable__" ]; then
+  CMP_JSON=$(api_get "/compare/$SHA...$LIVE") || fail "ما قدرتش أقارن $SHA بالنسخة الحية $LIVE — وقفت النشر."
+  CMP=$(printf '%s' "$CMP_JSON" | python3 -c "import sys,json;print(json.load(sys.stdin).get('status',''))" 2>&1) \
+    || fail "رد المقارنة مش مقروء: $CMP"
+  [ -n "$CMP" ] || fail "المقارنة رجعت من غير حالة — وقفت النشر."
 fi
-# لو الـAPI مش رادّ، بنقارن محليًا بالكوميتات اللي عندنا (شغال في التست وفي نسخة فيها التاريخ)
-if [ -z "$CMP" ] && [ -n "$LIVE" ] && [ "$LIVE" != "$SHA" ]; then
-  if git rev-parse -q --verify "$LIVE^{commit}" >/dev/null 2>&1 && git rev-parse -q --verify "$SHA^{commit}" >/dev/null 2>&1; then
-    if git merge-base --is-ancestor "$LIVE" "$SHA"; then CMP="behind"
-    elif git merge-base --is-ancestor "$SHA" "$LIVE"; then CMP="ahead"; fi
-  fi
-fi
-echo "live build: ${LIVE:-none} · this build: $SHA · main head: ${HEAD:-unknown} · compare: ${CMP:-none}"
+echo "live build: ${LIVE:-none} · this build: $SHA · main head: $HEAD · compare: ${CMP:-none}"
 VERDICT=$(python3 -c "
 import sys
 sys.path.insert(0, '$REPO_ROOT')
 from ci.guard import decide
-ok, why = decide('$SHA', '${LIVE}', '${HEAD}', '${CMP}' or None)
+ok, why = decide('$SHA', '${LIVE}', '$HEAD', '${CMP}' or None)
 print(('publish=true' if ok else 'publish=false') + (' ' + why if why else ''))
 ")
 case "$VERDICT" in
   publish=true*) echo "publish=true" >> "$OUT" ;;
-  *) echo "::notice::${VERDICT#publish=false }"; echo "publish=false" >> "$OUT" ;;
+  *) fail "${VERDICT#publish=false }" ;;
 esac

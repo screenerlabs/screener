@@ -14,6 +14,8 @@ def decide(sha, live, head, cmp_status):
     """(publish, reason). cmp_status من compare API: ahead/behind/identical/diverged أو None لو فشل."""
     if head and sha and sha != head:
         return False, "الكوميت بتاع الرن %s مش آخر كوميت على main (%s)" % (sha, head)
+    if live == "__unreadable__":
+        return False, "مش قادر أقرا النسخة الحية (version.json) — مش بننشر وأنا مش متأكد"
     if live and live != sha:
         if cmp_status in ("ahead", "identical", "diverged"):
             return False, "النسخة الحية %s مش قبل %s (compare=%s) — ممنوع ننزل نسخة أقدم" % (live, sha, cmp_status)

@@ -248,15 +248,41 @@ class OnePublishPath(unittest.TestCase):
             g("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "new")
             new = g("rev-parse", "HEAD")
             out = os.path.join(d, "out.txt")
-            env = dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_OUTPUT=out)
             sh = os.path.join(ROOT, "ci", "no_rollback.sh")
-            subprocess.run(["bash", sh], cwd=d, check=True, capture_output=True,
-                           env=dict(env, GITHUB_SHA=old, BH_LIVE_VERSION=new[:7]))
-            self.assertIn("publish=false", open(out).read())
-            os.remove(out)
-            subprocess.run(["bash", sh], cwd=d, check=True, capture_output=True,
-                           env=dict(env, GITHUB_SHA=new, BH_LIVE_VERSION=old[:7]))
-            self.assertIn("publish=true", open(out).read())
+            import threading
+            from http.server import BaseHTTPRequestHandler, HTTPServer
+
+            state = {"head": new[:7], "status": "ahead"}
+
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    body = ({"sha": state["head"]} if self.path.endswith("/commits/main")
+                            else {"status": state["status"]})
+                    raw = json.dumps(body).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(raw)))
+                    self.end_headers()
+                    self.wfile.write(raw)
+
+                def log_message(self, *a):
+                    pass
+
+            srv = HTTPServer(("127.0.0.1", 0), H)
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            base = "http://127.0.0.1:%d" % srv.server_port
+            try:
+                env = dict(os.environ, GITHUB_REPOSITORY="o/r", GITHUB_OUTPUT=out, BH_API_BASE=base)
+                subprocess.run(["bash", sh], cwd=d, check=True, capture_output=True,
+                               env=dict(env, GITHUB_SHA=old, BH_LIVE_VERSION=new[:7]))
+                self.assertIn("publish=false", open(out).read())
+                os.remove(out)
+                state["status"] = "behind"
+                subprocess.run(["bash", sh], cwd=d, check=True, capture_output=True,
+                               env=dict(env, GITHUB_SHA=new, BH_LIVE_VERSION=old[:7]))
+                self.assertIn("publish=true", open(out).read())
+            finally:
+                srv.shutdown()
 
 
 class OneYahooPolicy(unittest.TestCase):
