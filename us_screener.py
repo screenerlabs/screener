@@ -663,6 +663,7 @@ def rank_pool(rows, cfg):
     for r in rows:
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
+        r["_fund"] = fund_pub(finm.get(r["t"]))   # النسب المالية من نفس مصدر الدرجة (finm محلي هنا)
         r["atr"] = st.get("atr")
         r["high52"] = st.get("high52")
         r["atrPct"] = (r["atr"] / P * 100) if (r["atr"] and P) else None
@@ -1740,7 +1741,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "planWhy": r.get("planWhy"),
             "avgVol10d": r.get("avg"), "session": r.get("session"),
             # النسب المالية اللي الكارت بيطبعها — من نفس مصدر الدرجة، مش محسوبة في الصفحة
-            "fundamentals": fund_pub(finm.get(r["t"])),
+            "fundamentals": (r.get("_fund") or fund_pub(None)),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
     }
