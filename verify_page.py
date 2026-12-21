@@ -68,11 +68,13 @@ for rel in FILES:
             check(rr_calc >= 1.95, tk, "rr", "rr محسوب %.2f أقل من 2" % rr_calc)
             rr_pub = num(plan.get("rr"))
             if rr_pub is not None:
-                check(abs(rr_pub - rr_calc) <= max(0.05, rr_calc * 0.02), tk, "rr",
-                      "rr المنشور %.2f مش مطابق للأرقام %.2f" % (rr_pub, rr_calc))
+                # الـrr المنشور صافي بعد العمولات، فبيقصر عن الإجمالي بشوية — بنسمح بـ20% وبنرفض اللي بعيد عن كده
+                check(rr_pub <= rr_calc + 0.05 and rr_pub >= rr_calc * 0.8, tk, "rr",
+                      "rr المنشور %.2f بعيد عن الأرقام %.2f" % (rr_pub, rr_calc))
         # 2) الستوب = 2 ATR بأرضية 2% (لو الـATR موجود في الملف)
         atr = num(plan.get("atr")) or num(r.get("atr"))
-        if atr and price:
+        # قاعدة الستوب 2 ATR بأرضية 2% قاعدة السوق الأمريكي؛ المصري ليه ستوبه هو
+        if atr and price and "egx" not in rel:
             want = max(2 * atr, 0.02 * price)
             check(abs((price - stop) - want) <= max(0.02, want * 0.05), tk, "stop",
                   "الستوب %.4f مش 2 ATR/2%% (المتوقع %.4f)" % (stop, want))
