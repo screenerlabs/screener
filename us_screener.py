@@ -1163,6 +1163,25 @@ def earnings_block(t, info):
     return out
 
 
+def recent_split(t, days=30):
+    """آخر سبليت أو ريفرس سبليت في آخر 30 يوم من سجل التوزيعات (سجل البورصة عن طريق المزوّد)."""
+    try:
+        s = t.splits
+    except Exception:
+        return None
+    if s is None or len(s) == 0:
+        return None
+    cutoff = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=days)
+    recent = s[s.index >= cutoff]
+    if len(recent) == 0:
+        return None
+    idx = recent.index[-1]
+    ratio = float(recent.iloc[-1])
+    if not ratio or ratio <= 0:
+        return None
+    return {"kind": "reverse" if ratio < 1 else "split", "ratio": round(ratio, 6), "date": idx.strftime("%Y-%m-%d")}
+
+
 def splits_block(t):
     """Reverse split في آخر 12 شهر."""
     try:
@@ -1480,6 +1499,16 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
     # وقت البيانات اللي استُخدمت فعلاً، مش وقت توليد الملف
     _last = last_session_date(now)
     _stamp = (_last.strftime("%Y-%m-%d") + " 16:00") if state == "closed" else now.strftime("%Y-%m-%d %H:%M")
+    # إجراءات مؤسسية: للأسهم اللي ممكن تدخل قايمة ما قبل الفتح (10%+ وسعر 1–20) بنجيب السبليت من مصدره
+    _cand = [r for r in rows if not r.get("split") and (r.get("chg") or 0) >= 10 and 1 <= (r.get("price") or 0) <= 20]
+    for _r in _cand[:30]:
+        try:
+            _sp = recent_split(yf.Ticker(_r["t"]))
+        except Exception:
+            _sp = None
+        if _sp:
+            _r["split"] = _sp
+            log(f"  إجراء مؤسسي: {_r['t']} {_sp['kind']} {_sp['ratio']} نافذ {_sp['date']}")
     return {
         "asOf": _stamp + " ET — " + note,
         "session": state,
@@ -1518,7 +1547,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
             "atr": r.get("atr"), "plan": r.get("plan"),
             # ما قبل الافتتاح: الكارت محتاجها عشان يعرض قايمة قبل الفتح من اللوحة نفسها
-            "pmHigh": r.get("pmH"), "pmLow": r.get("pmL"),
+            "pmHigh": r.get("pmH"), "pmLow": r.get("pmL"), "split": r.get("split"),
             "avgVol10d": r.get("avg"), "session": r.get("session"),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],

@@ -3673,10 +3673,19 @@ async function hydratePicks() {
           const px = n(q.price), ch = n(q.changePct);
           const pc = (px != null && ch != null && ch > -100) ? px / (1 + ch / 100) : null;
           const frac = ch != null ? ch / 100 : null;
+          const sp = q.split || null;
+          const corp = sp ? (sp.kind === "reverse"
+            ? L(`ريفرس سبليت 1:${Math.round(1 / sp.ratio)} — نافذ ${sp.date}`, `reverse split 1:${Math.round(1 / sp.ratio)} — effective ${sp.date}`)
+            : L(`سبليت ${sp.ratio}:1 — نافذ ${sp.date}`, `split ${sp.ratio}:1 — effective ${sp.date}`)) : null;
           const why = frac == null || !(pc > 0) ? ["noBars"] : frac < G.minGap ? ["gapSmall"] : px < G.minPrice ? ["under1"] : px > G.maxPrice ? ["over20"] : [];
+          if (sp) why.push("split");
+          if (ch != null && Math.abs(ch) > 300) why.push("gapInsane");
+          const whyText = why.map(k => k === "split" ? L(`مرفوض: ${corp} — إجراء مؤسسي`, `rejected: ${corp} — corporate action`)
+            : k === "gapInsane" ? L(`مرفوض: فرق ${f2(ch)}% — بيانات قديمة أو إجراء مؤسسي مش مسجّل`, `rejected: ${f2(ch)}% gap — stale data or an unrecorded corporate action`)
+            : dayWhy(k));
           return { t: dayTk(q.ticker), name: q.name || "", price: px, chg: ch, prevClose: pc, prePrice: px,
             preHigh: n(q.pmHigh), preLow: n(q.pmLow), preVol: null, avgVol10d: n(q.avgVol10d),
-            session: "pre", ok: !why.length, why, gap: ch, trend: {}, cat: {}, pats: null };
+            session: "pre", ok: !why.length, why, whyText, corp, gap: ch, trend: {}, cat: {}, pats: null };
         }).filter(r => r && r.t);
         state.daypre = { at: Date.now(), date: today(), asOf: j.asOf || "", session: "pre", rows: pr.sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0) || (b.gap || -99) - (a.gap || -99)) };
       } catch (e) {}
@@ -4786,7 +4795,7 @@ function dayPreHTML() {
     ${stale ? `<p class="down small"><b>${L("القايمة دي من يوم فات. جهّزها تاني.", "This list is from an earlier day. Prepare it again.")}</b></p>` : ""}
     <p class="small">${L("الترتيب: الاتجاه اليومي الصاعد الأول، وبعده الخبر الإيجابي، وبعده أكبر طلعة. اللي عليه طرح أسهم أو إفلاس في الآخر ومش بيدخل الفحص عند الفتح. السعر قبل الفتح لوحده ما اتختبرش، الاختبار كان على سعر الافتتاح.", "Order: daily uptrend first, then positive news, then the biggest gain. Offerings or bankruptcy go last and are left out of the scan at the open. The pre-market price alone wasn't tested; the test used the opening price.")}</p>
     ${ok.length ? ok.slice(0, 10).map(dayPreCard).join("") : `<div class="empty"><b>${L("مفيش سهم طالع 10% دلوقتي", "No stock up 10% right now")}</b></div>`}
-    ${rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش", "Checked, didn't match")}</small><em>${rest.length}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> ${r.gap != null ? `<span class="num">+${f2(r.gap)}%</span>` : ""}: ${(r.why || []).map(dayWhy).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : ""}
+    ${rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش", "Checked, didn't match")}</small><em>${rest.length}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> ${r.gap != null ? `<span class="num">+${f2(r.gap)}%</span>` : ""}: ${(r.whyText || (r.why || []).map(dayWhy)).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : ""}
     ${btn}</section>`;
 }
 function dayLongHTML() {
