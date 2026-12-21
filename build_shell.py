@@ -45,3 +45,4 @@ a{color:#ff6b35}</style>
 """ % {"build": build}
 open(app, "w", encoding="utf-8").write(root)
 print("shell written:", os.path.join(build, "index.html"), "root redirect build:", build)
+# verify 113435
