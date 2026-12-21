@@ -4929,7 +4929,8 @@ function autoRender() {
   el.innerHTML = !autoOn() ? L("الفحص التلقائي: مقفول من الإعداد تحت.", "Auto-check: switched off in the setting below.")
     : isEG() ? (egxSession() !== "regular" ? L("الفحص التلقائي: واقف — البورصة المصرية مقفولة (بيشتغل 10:00–2:30 بتوقيت القاهرة، الأحد–الخميس).", "Auto-check: paused — the Egyptian market is closed (runs 10:00–14:30 Cairo, Sunday–Thursday).")
       : L(`الفحص التلقائي كل 5 دقايق: آخر فحص ${autoHHMM(autoLast)} · الجاي ${autoHHMM(autoNext)}.`, `Auto-check every 5 minutes: last ${autoHHMM(autoLast)} · next ${autoHHMM(autoNext)}.`))
-    : nySession() !== "regular" ? L("الفحص التلقائي: واقف — السوق مقفول (بيشتغل 9:30–4:00 بتوقيت نيويورك).", "Auto-check: paused — market closed (runs 09:30–16:00 New York).")
+    : nySession() === "pre" ? L("الفحص التلقائي: شغال قبل الافتتاح — كل 10 دقايق من 4:00 لـ 9:30 نيويورك، والخطة بتتحدد بعد أول شمعة 5 دقايق من الافتتاح.", "Auto-check: running in pre-market — every 10 minutes from 04:00 to 09:30 New York; the plan is set after the first 5-minute candle of the session.")
+    : nySession() !== "regular" ? L("الفحص التلقائي: واقف — السوق مقفول (بيشتغل 4:00–4:00 بتوقيت نيويورك، قبل الافتتاح وبعده).", "Auto-check: paused — market closed (runs 04:00–16:00 New York, pre-market and regular).")
     : autoErr ? L(`<b class="down">الفحص التلقائي: محاولة ${autoHHMM(autoLast)} فشلت (${esc(autoErr)}) — الجاي ${autoHHMM(autoNext)}.</b>`, `<b class="down">Auto-check: the try at ${autoHHMM(autoLast)} failed (${esc(autoErr)}) — next ${autoHHMM(autoNext)}.</b>`)
     : L(`الفحص التلقائي كل 5 دقايق: آخر فحص ${autoHHMM(autoLast)} · الجاي ${autoHHMM(autoNext)}.`, `Auto-check every 5 minutes: last ${autoHHMM(autoLast)} · next ${autoHHMM(autoNext)}.`);
 }
