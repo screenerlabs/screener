@@ -7,6 +7,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<meta http-equiv="cache-control" content="no-store">
+<meta http-equiv="pragma" content="no-cache">
 <meta name="theme-color" content="#120d0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2230,6 +2232,8 @@ async function fetchRegime(mk) {
   } catch (e) {}
 }
 /* الصفحة بتسأل عن بصمة اللوحة كل دقيقة، ولما تتغير بتجيب الجديد لوحدها */
+/* بصمة الصفحة اللي الـ workflow ختمها. لو اللي على السيرفر أحدث، الصفحة تجيب نفسها من جديد */
+const PAGE_BUILD = "__BUILD__";
 let boardVerSeen = "";
 async function pollBoard() {
   try {
@@ -2238,6 +2242,19 @@ async function pollBoard() {
     const j = await r.json();
     const v = String(j.v || "");
     if (!v) return;
+    const ae = document.activeElement;
+    const busy = ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+    if (PAGE_BUILD && PAGE_BUILD !== "__BUILD__" && v !== PAGE_BUILD) {
+      let rl = 0; try { rl = +(sessionStorage.getItem("bh.reloads") || 0); } catch (e) {}
+      if (!busy && rl < 5) {
+        try { sessionStorage.setItem("bh.reloads", String(rl + 1)); } catch (e) {}
+        const u = new URL(location.href);
+        u.searchParams.set("v", v);
+        u.searchParams.set("n", String(Date.now()));
+        location.replace(u.toString());
+        return;
+      }
+    } else { try { sessionStorage.removeItem("bh.reloads"); } catch (e) {} }
     state.boardPublishedAt = j.at || state.boardPublishedAt || "";
     if (!boardVerSeen) { boardVerSeen = v; state.boardVer = v; try { render(); } catch (e) {} return; }
     if (v === boardVerSeen) { try { render(); } catch (e) {} return; }
@@ -2248,7 +2265,7 @@ async function pollBoard() {
     hydratePicks();
   } catch (e) {}
 }
-setTimeout(pollBoard, 4000);
+setTimeout(pollBoard, 400);
 setInterval(pollBoard, 60000);
 function ageText(iso) {
   const t = Date.parse(iso || "");
