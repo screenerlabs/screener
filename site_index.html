@@ -3192,22 +3192,41 @@ function dayJournalHTML(list) {
       "These test numbers come from only 60 days (October–December 2026) on 5-minute candles, and they are unproven. Chasing every mover −$7.5 a trade, first-5-minute high break with an uptrend +$4.7 on 42 trades, VWAP pullback in the first 90 minutes −$0.4 on 85 trades, both together +$0.5 on 109 trades. The sample is small and the result is not guaranteed.")}</p>
     ${stale.length ? `<p class="down"><b>${L(`فيه ${stale.length} صفقة يومية لسه مفتوحة من يوم فات. اقفلها بسعر خروجك الحقيقي.`, `${stale.length} day trade(s) still open from an earlier day. Close them at your real exit price.`)}</b></p>` : ""}`;
 }
+const QUOTE_CACHE = {};
 function tradesHTML() {
   if (!db) return `<div class="empty"><b>${L("صفقاتي مش متاحة", "Trades not available")}</b>${L("الصفقات بتتحفظ في حسابك على Claude، فافتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades are saved to your Claude account, so open this page inside Claude while signed in.")}</div>`;
   if (!trLoaded) return `<div class="empty"><span class="spin"></span> ${L("تحميل الصفقات…", "Loading trades…")}</div>`;
   const mode = state.trMode === "real" ? "real" : "paper", mk = cfg().mkt, cur = CUR(mk);
   /* إعادة تسعير الصفقات المفتوحة على السعر الحالي مع كل رسم/تحديث:
      بناخد سعر اللوحة لو السهم موجود فيها، ولو مفيش سعر بنقولها صريحة على الصفقة. */
-  let _repriced = 0;
+  /* كل صفقة مفتوحة بتاخد سعرها من الاقتباس بتاعها (worker /quote)، مش من اللوحة المحمّلة.
+     اللوحة فيها اختيارات الملف بس، فسهم برّه القايمة كان بيطلع «مفيش سعر» وربحه فاضل شرطة. */
+  const _wk = (typeof window !== "undefined" && window.BH_WORKER) || "";
   TR.forEach(z => {
     if (z.status !== "open" || z.m !== mk) return;
     const s = (state.stocks || []).find(x => (x.ticker || x.t) === z.t);
-    const px = s ? n(s.price) : null;
+    const boardPx = s ? n(s.price) : null;
+    const q = QUOTE_CACHE[z.t];
+    const fresh = q && (Date.now() - q.at) < 60000;
+    const px = fresh ? q.price : boardPx;
     if (px != null && px > 0) {
-      if (n(z.last) !== px) { z.last = px; z.lastAt = Date.now(); _repriced++; }
+      if (n(z.last) !== px) { z.last = px; z.lastAt = Date.now(); }
       z._noPx = false;
+      z._pxSrc = fresh ? "quote" : "board";
     } else {
-      z._noPx = true;
+      z._noPx = !!(q && q.failed);
+    }
+    if (!fresh && _wk && !z._asking) {
+      z._asking = true;
+      fetch(_wk + "/quote?t=" + encodeURIComponent(z.t), { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(j => {
+          if (j && j.ok && n(j.price) > 0) QUOTE_CACHE[z.t] = { price: n(j.price), at: Date.now() };
+          else QUOTE_CACHE[z.t] = { price: null, at: Date.now(), failed: true };
+          try { render(); } catch (e) {}
+        })
+        .catch(() => { QUOTE_CACHE[z.t] = { price: null, at: Date.now(), failed: true }; })
+        .finally(() => { z._asking = false; });
     }
   });
   const list = TR.filter(z => z.type === mode && z.m === mk && inStrat(z));
