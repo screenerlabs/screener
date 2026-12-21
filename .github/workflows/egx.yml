@@ -130,6 +130,23 @@ jobs:
           print("version.json:", d)
           PY
 
+      - name: Do not roll the site back to an older commit
+        run: |
+          set -e
+          OWNER_LC=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
+          REPONAME="${GITHUB_REPOSITORY#*/}"
+          if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$OWNER_LC.github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
+          LIVE=$(curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/version.json?t=$(date +%s)" 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>/dev/null || true)
+          SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
+          echo "live build: ${LIVE:-none} · this build: $SHA"
+          if [ -n "$LIVE" ] && [ "$LIVE" != "$SHA" ]; then
+            git fetch -q --depth=50 origin "$LIVE" 2>/dev/null || true
+            if git rev-parse -q --verify "$LIVE^{commit}" >/dev/null 2>&1 && git merge-base --is-ancestor "$SHA" "$LIVE"; then
+              echo "::notice::the live build $LIVE already contains $SHA - not publishing an older build over it"
+              exit 0
+            fi
+          fi
+
       - name: Check the site folder before publishing
         run: |
           set -e
