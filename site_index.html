@@ -1652,6 +1652,17 @@ const mOf = s => s && s.m === "EGX" ? "EGX" : "US";
 const CUR = m => m === "EGX" ? L("ج.م ", "EGP ") : "$";
 const BENCH = m => m === "EGX" ? "EGX30" : "SPY";
 const catLabel = (cat, m) => cat === "short" && m === "EGX" ? L("تجنّب", "Avoid") : CAT[cat];
+/* نتيجة حاجز الصحة اللي اشتغل على البناء ده — تفضل ظاهرة على الصفحة */
+async function loadGate() {
+  const el = document.getElementById("gateLine"); if (!el) return;
+  try {
+    const j = await fetch("data/api/verify.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+    if (!j) { el.innerHTML = ""; return; }
+    el.innerHTML = " · " + (j.ok
+      ? `<span class="chip good">${L(`فحص الأرقام: عدّى (${j.summary})`, `number check: passed (${j.summary})`)}</span>`
+      : `<span class="chip bad">${L(`فحص الأرقام: ${j.summary} — افتح التفاصيل`, `number check: ${j.summary} — open the details`)}</span>`);
+  } catch (e) {}
+}
 function setStatus(html, prog) {
   $("status").innerHTML = html;
   $("bar").style.display = prog == null ? "none" : "block";
@@ -3627,6 +3638,7 @@ function repaintShares(el, s) {
   const gp = card.querySelector(`[data-gap="${s.t}"]`);
   if (gp) gp.textContent = gapLoss(s, sharesOf(s));
 }
+try { setInterval(loadGate, 4000); } catch (e) {}
 document.addEventListener("input", function (ev) {
   const el = ev.target;
   if (!el || !el.dataset || !el.dataset.sh) return;
@@ -4144,7 +4156,7 @@ function hawkHTML() {
   /* سطر واحد، مصدر واحد: اللوحة المنشورة. مفيش عدادات فحص ولا وقت تاني متلزق فيه. */
   const _mine = state.stocks.filter(s => mOf(s) === mk);
   const _withPlan = _mine.filter(s => s.x && n(s.x.stop) > 0 && n(s.x.target) > 0).length;
-  const upd = _mine.length ? `<p class="small" style="margin:0 0 8px">${L("اللوحة المنشورة:", "Published board:")} <b class="num">${esc(state.asOf || "—")}</b> · ${L(`${_mine.length} سهم على اللوحة، منهم ${_withPlan} بخطة منشورة`, `${_mine.length} stocks on the board, ${_withPlan} with a published plan`)}</p>` : "";
+  const upd = _mine.length ? `<p class="small" style="margin:0 0 8px">${L("اللوحة المنشورة:", "Published board:")} <b class="num">${esc(state.asOf || "—")}</b> · ${L(`${_mine.length} سهم على اللوحة، منهم ${_withPlan} بخطة منشورة`, `${_mine.length} stocks on the board, ${_withPlan} with a published plan`)} <span id="gateLine"></span></p>` : "";
   let h = `<section class="hawk">${upd}<div class="mood ${rs === "up" ? "up" : rs === "down" ? "down" : ""}"><i></i><div><b>${mood[0]}</b><span class="small" dir="auto">${mood[1]}${g?.chg1 != null ? " " + L(`${esc(g.index || "المؤشر")} النهارده ${pct(g.chg1)}`, `${esc(g.index || "Index")} today ${pct(g.chg1)}`) + (g.chg5 != null ? L(`، و${pct(g.chg5)} في 5 جلسات.`, `, ${pct(g.chg5)} over 5 sessions.`) : ".") : ""}${g?.note ? " " + esc(g.note) : ""}</span></div></div>`;
   if (false) h += `<div class="seg" role="group" aria-label="${L("نوع الصيد", "Hunt type")}"><button type="button" data-hawkside="long" aria-pressed="${side === "long"}">${L("صيد شراء", "Buy hunt")} · <span class="num">${H.green.length || H.soft.length}</span></button><button type="button" data-hawkside="short" aria-pressed="${side === "short"}">${L("صيد مكشوف", "Short hunt")} · <span class="num">${H.shorts.length || H.shSoft.length}</span></button></div>`;
   if (side === "long") {

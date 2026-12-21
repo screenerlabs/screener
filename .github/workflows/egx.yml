@@ -167,6 +167,9 @@ jobs:
           python -c "import json,sys;s=json.load(open('site/data/api/egx/scan.json'));n=len(s.get('stocks') or []);print('EGX board:',s.get('asOf'),n,'stocks');sys.exit(0 if n>0 else 1)"
           du -sh site
 
+      - name: Correctness gate (every displayed plan must obey the published rules)
+        run: python verify_page.py
+
       - id: upload
         uses: actions/upload-pages-artifact@v3
         with:
