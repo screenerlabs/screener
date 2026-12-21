@@ -1562,7 +1562,7 @@ const SNAP_V = 4;
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
   if (s && Array.isArray(s.stocks)) {
-    if (s.snapV === SNAP_V) state = Object.assign(state, s);
+    if (s.snapV === SNAP_V) { state = Object.assign(state, s); state.boardLive = false; }
     else {
       /* بنحفظ اللي هو كتبه بإيده بس (عدد الأسهم) وبنرمي الباقي */
       state.shares = s.shares || {};
@@ -1688,7 +1688,7 @@ function startRefreshPoll() {
   const here = LOADED_BUILD;
   _refreshPoll = setInterval(async () => {
     try {
-      const v = await fetch("version.json?cb=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+      const v = await fetch(dataURL("version.json") + "?cb=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
       if (v && v.v && here && !here.includes(v.v)) { clearInterval(_refreshPoll); location.reload(); }
     } catch (e) {}
   }, 45000);
@@ -1697,12 +1697,21 @@ function startRefreshPoll() {
 async function loadGate() {
   const el = document.getElementById("gateLine"); if (!el) return;
   try {
-    const j = await fetch("data/api/verify.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+    const j = await fetch(dataURL("data/api/verify.json") + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
     if (!j) { el.innerHTML = ""; return; }
     el.innerHTML = " · " + (j.ok
       ? `<span class="chip good">${L(`فحص الأرقام: عدّى (${j.summary})`, `number check: passed (${j.summary})`)}</span>`
       : `<span class="chip bad">${L(`فحص الأرقام: ${j.summary} — افتح التفاصيل`, `number check: ${j.summary} — open the details`)}</span>`);
   } catch (e) {}
+}
+/* مسار البيانات دايمًا من جذر الموقع، مش من مجلد البناء:
+   صفحات البناء القديمة (/<build>/) مفيهاش ملفات البيانات، فالمسار النسبي بيرجّع 404
+   والصفحة كانت بتفضل تعرض نسخة محفوظة من غير ما تقول. */
+function dataURL(rel) {
+  const parts = location.pathname.split("/").filter(Boolean);
+  const inBuild = /^[0-9a-f]{7}$/i.test(parts[parts.length - 1] || "");
+  const base = inBuild ? "../" : "";
+  return base + String(rel).replace(/^\/+/, "");
 }
 function setStatus(html, prog) {
   $("status").innerHTML = html;
@@ -2261,7 +2270,7 @@ async function fetchRegime(mk) {
   /* المصري: الحالة محسوبة على السيرفر من EGX30 — بنقراها من اللوحة المنشورة قبل أي سؤال */
   if (mk === "EGX") {
     try {
-      const j = await fetch("data/api/egx/scan.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.json());
+      const j = await fetch(dataURL("data/api/egx/scan.json") + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.json());
       const g = j && j.regime;
       if (g && g.state) {
         state.regime = state.regime || {};
@@ -2321,7 +2330,7 @@ function buildLine(serverV) {
 }
 async function pollBoard() {
   try {
-    const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch(dataURL("version.json") + "?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) return;
     const j = await r.json();
     const v = String(j.v || "");
@@ -2593,7 +2602,7 @@ async function analyzeOne() {
   busy = true; lock();
   setStatus(`<span class="spin"></span> ${L("بقرا ", "Reading ")} ${esc(t)} ${L("من اللوحة المنشورة…", "from the published board…")}`, .3);
   try {
-    const path = (mk === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?t=" + Date.now();
+    const path = dataURL(mk === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?t=" + Date.now();
     const j = await fetch(path, { cache: "no-store" }).then(r => r.json());
     state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
     state.boardUniverse = j.universe ?? state.boardUniverse ?? null;
@@ -3615,7 +3624,7 @@ function chartWrap(s) {
 async function loadChart(box, t) {
   const s = state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt); if (!s) return;
   try {
-    const p = (mOf(s) === "EGX" ? "data/api/egx/tech/" : "data/api/us/tech/") + encodeURIComponent(t) + ".json";
+    const p = dataURL((mOf(s) === "EGX" ? "data/api/egx/tech/" : "data/api/us/tech/") + encodeURIComponent(t) + ".json");
     const r = await fetch(p + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
     if (!r.ok) throw new Error(String(r.status));
     const j = await r.json();
@@ -3841,30 +3850,31 @@ function newsLine(s) {
 }
 async function loadNews() {
   try {
-    const j = await fetch("data/api/news.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+    const j = await fetch(dataURL("data/api/news.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     if (j && j.tickers) { state.news = j; try { render(); } catch (e) {} }
   } catch (e) {}
 }
 async function loadEvents() {
   try {
-    const j = await fetch("data/api/events.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+    const j = await fetch(dataURL("data/api/events.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     if (j && j.stocks) { state.events = j; try { render(); } catch (e) {} }
   } catch (e) {}
 }
 
 async function hydratePicks() {
   try {
-    const path = (cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
+    const path = dataURL(cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
     let j = await fetch(path + "&t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     state.boardAt = (j.dayMoves && j.dayMoves.dataTime) || j.asOf || "";
     state.boardStale = !!(j.dayMoves && j.dayMoves.stale);
     state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
     state.boardSeenAt = Date.now();
+    state.boardLive = true; state.boardErr = "";
     applyPicks(state.stocks, j);
     /* قبل الافتتاح: السيرفر بينشر ملف ما قبل الفتح لوحده (scan_preopen.json) ويسيب لوحة الجلسة المغلقة زي ما هي */
     if (j.session !== "premarket" && cfg().mkt !== "EGX" && nySession() === "pre") {
       try {
-        const pj = await fetch("data/api/scan_preopen.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
+        const pj = await fetch(dataURL("data/api/scan_preopen.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
         if (pj && pj.session === "premarket" && Array.isArray(pj.stocks) && pj.stocks.length) j = pj;
       } catch (e) {}
     }
@@ -3893,7 +3903,13 @@ async function hydratePicks() {
       } catch (e) {}
     }
     save(); render();
-  } catch (e) {}
+  } catch (e) {
+    /* الملف الحالي مش جاي: بنقولها صريح، مش بنقدم النسخة المحفوظة على إنها اللوحة المنشورة */
+    state.boardLive = false;
+    state.boardErr = String((e && e.message) || e).slice(0, 120);
+    try { render(); } catch (e2) {}
+    try { setStatus("<b>" + L(`دي نسخة محفوظة من ${esc(state.asOf || "وقت غير معروف")} — مش قادر أجيب الملف الحالي (${esc(state.boardErr)}) `, `This is a saved copy from ${esc(state.asOf || "an unknown time")} — the current file could not be fetched (${esc(state.boardErr)}) `) + `<button type="button" class="linkbtn" data-retryboard="1">${L("حاول تاني", "Try again")}</button></b>`); } catch (e3) {}
+  }
 }
 function pickHTML(s, side, soft) {
   const x = s.x || {}, sh = side === "short", p = sh ? x.sh : x, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0;
@@ -4198,7 +4214,8 @@ function hawkHTML() {
   /* سطر واحد، مصدر واحد: اللوحة المنشورة. مفيش عدادات فحص ولا وقت تاني متلزق فيه. */
   const _mine = state.stocks.filter(s => mOf(s) === mk);
   const _withPlan = _mine.filter(s => s.x && n(s.x.stop) > 0 && n(s.x.target) > 0).length;
-  const upd = _mine.length ? `<p class="small" style="margin:0 0 8px">${L("اللوحة المنشورة:", "Published board:")} <b class="num">${esc(state.asOf || "—")}</b> · ${L(`${_mine.length} سهم على اللوحة، منهم ${_withPlan} بخطة منشورة`, `${_mine.length} stocks on the board, ${_withPlan} with a published plan`)} <span id="gateLine"></span></p>` : "";
+  const _live = state.boardLive !== false;
+  const upd = _mine.length ? `<p class="small" style="margin:0 0 8px">${_live ? L("اللوحة المنشورة:", "Published board:") : L("نسخة محفوظة (مش اللوحة المنشورة):", "Saved copy (not the published board):")} <b class="num">${esc(state.asOf || "—")}</b> · ${L(`${_mine.length} سهم على اللوحة، منهم ${_withPlan} بخطة منشورة`, `${_mine.length} stocks on the board, ${_withPlan} with a published plan`)} <span id="gateLine"></span></p>` : "";
   let h = `<section class="hawk">${upd}<div class="mood ${rs === "up" ? "up" : rs === "down" ? "down" : ""}"><i></i><div><b>${mood[0]}</b><span class="small" dir="auto">${mood[1]}${g?.chg1 != null ? " " + L(`${esc(g.index || "المؤشر")} النهارده ${pct(g.chg1)}`, `${esc(g.index || "Index")} today ${pct(g.chg1)}`) + (g.chg5 != null ? L(`، و${pct(g.chg5)} في 5 جلسات.`, `, ${pct(g.chg5)} over 5 sessions.`) : ".") : ""}${g?.note ? " " + esc(g.note) : ""}</span></div></div>`;
   if (false) h += `<div class="seg" role="group" aria-label="${L("نوع الصيد", "Hunt type")}"><button type="button" data-hawkside="long" aria-pressed="${side === "long"}">${L("صيد شراء", "Buy hunt")} · <span class="num">${H.green.length || H.soft.length}</span></button><button type="button" data-hawkside="short" aria-pressed="${side === "short"}">${L("صيد مكشوف", "Short hunt")} · <span class="num">${H.shorts.length || H.shSoft.length}</span></button></div>`;
   if (side === "long") {
@@ -4616,7 +4633,7 @@ async function egOpenMoves(kind) {
   const box = $("list");
   box.innerHTML = `<div class="empty"><span class="spin"></span> ${L("بقرا الحركة من الافتتاح…", "Reading the move from the open…")}</div>`;
   let j = null;
-  try { j = await fetch("data/api/egx/scan.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()); } catch (e) {}
+  try { j = await fetch(dataURL("data/api/egx/scan.json") + "?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()); } catch (e) {}
   const mv = (j && j.dayMoves) || null;
   if (!mv) { box.innerHTML = `<div class="empty"><b>${L("مفيش بيانات مصرية منشورة.", "No Egyptian data published.")}</b></div>`; return; }
   const cur = CUR("EGX");
@@ -5320,7 +5337,7 @@ function autoRender() {
 /* Long: نفس اللوحة المنشورة، بنحدّث الأسعار وسطر آخر فحص من غير ما نمسح أي حاجة */
 async function autoBoard() {
   const eg = isEG();
-  const r = await fetch((eg ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Date.now());
+  const r = await fetch(dataURL(eg ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Date.now());
   if (!r.ok) throw new Error("scan.json " + r.status);
   const j = await r.json();
   const map = new Map((j.stocks || []).map(x => [String(x.ticker || "").toUpperCase(), x]));
@@ -5396,7 +5413,7 @@ async function fadeRows(list) {
     const z = BHDay.mtfZones({ bars5m: zBars, daily: Array.isArray(s.daily) ? s.daily : [], price: px });
     let fin = null;
     try {
-      const fr = await fetch("data/api/fund/" + encodeURIComponent(dayTk(s.ticker)) + ".json?v=" + Date.now());
+      const fr = await fetch(dataURL("data/api/fund/" + encodeURIComponent(dayTk(s.ticker)) + ".json") + "?v=" + Date.now());
       if (fr.ok) { const fd = await fr.json(); const sc = scoreOf(fd.fundamentals, {}); fin = { score: sc && sc.score != null ? sc.score : null }; }
     } catch (e) {}
     /* ملف الأصول مش منشور لكل الأسهم: بنرجع لدرجة القوة المالية اللي في لوحة الفحص نفسها */
@@ -5407,7 +5424,7 @@ async function fadeRows(list) {
       if (bd && bd.srv && bd.srv.fin != null) bs = bd.srv.fin;
       if (bs == null) {
         if (!fadeBoardFin) {
-          try { const r0 = await fetch("data/api/scan.json?v=" + Date.now()); if (r0.ok) { const j0 = await r0.json(); fadeBoardFin = new Map((j0.stocks || []).map(x => [String(x.ticker || "").toUpperCase(), n(x.fin)])); } } catch (e) {}
+          try { const r0 = await fetch(dataURL("data/api/scan.json") + "?v=" + Date.now()); if (r0.ok) { const j0 = await r0.json(); fadeBoardFin = new Map((j0.stocks || []).map(x => [String(x.ticker || "").toUpperCase(), n(x.fin)])); } } catch (e) {}
           if (!fadeBoardFin) fadeBoardFin = new Map();
         }
         const bv = fadeBoardFin.get(tk);
@@ -5548,6 +5565,7 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); i
 $("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
 $("list").addEventListener("click", async e => {
+  if (e.target.closest("[data-retryboard]")) { hydratePicks(); return; }
   if (e.target.closest("[data-fadecheck]")) { fadeCheck(); return; }
   if (e.target.closest("[data-fadescan]")) { fadeScan(); return; }
   const xb = e.target.closest("[data-exit]"); if (xb) { state.tab = "trades"; state.trMode = "paper"; render(); return; }
