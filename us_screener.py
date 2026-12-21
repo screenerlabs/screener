@@ -28,6 +28,8 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+import bh_yahoo as _bh_yahoo
+
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
@@ -583,7 +585,7 @@ def rank_pool(rows, cfg):
         else:
             above = sorted([v for v in dR if px and v > px])
             if not above:
-                why = "مفيش مقاومة فوق السعر في المدى — مفيش هدف ولا خطة"
+                why = "مفيش مقاومة معتبرة فوق السعر (أبعد من 1 ATR و0.5%) في المدى — مفيش هدف ولا خطة"
             else:
                 near = above[0]
                 dist = (near - px) / px * 100 if px else None
@@ -614,10 +616,13 @@ def rank_pool(rows, cfg):
         r["score"] = scores.get(r["t"])
         if num(r.get("price")) and 1 <= num(r["price"]) <= 20:
             r["_bars"] = st.get("bars") or []
+        # المتوسطات من شموع السنة اليومية اللي اتجابت لكل سهم في الترتيب — لكل صف على اللوحة،
+        # مش بس الأسهم اللي بين 1 و20 دولار (كان 412 من 1200 بس)
+        r["_sma"] = daily_sma(st.get("bars"))
         # الخطة: الستوب = الأكبر بين 2 ATR و2% من السعر (أرضية ضد الستوبات الضيقة)، والهدف أول مقاومة تحقق 1:2
         A = num(r.get("atr"))
         if P and A and P > 0:
-            dist = max(2 * A, cfg["STOP_FLOOR_PCT"] * P)
+            dist = stop_distance(P, A, cfg["STOP_FLOOR_PCT"])
             base = dict(r.get("plan") or {})
             _fr = {"1d": _bars_df(st.get("bars"))}
             if r.get("grade") in ("A", "B"):
@@ -942,48 +947,12 @@ FRAME_ORDER = [("1d", dict(period="6mo", interval="1d"), 3, 0.02),
 
 
 def yf_new_session():
-    """كوكي وكرمب جداد. yfinance بيحتفظ بالكرمب في سنجلتون وبيرجّعه زي ما هو،
-    فإعادة المحاولة بنفس الكرمب المرفوض بترجع مرفوضة تاني."""
-    try:
-        from yfinance.data import YfData
-        y = YfData()                      # metaclass SingletonMeta: نفس النسخة اللي yfinance بيستخدمها
-        try:
-            if getattr(y, "_session", None) is not None:
-                y._session.cookies.clear()   # الكوكي القديم اللي الكرمب مربوط بيه
-        except Exception:
-            pass
-        y._cookie = None
-        y._crumb = None                   # المرة الجاية _get_crumb_basic بيجيب واحد جديد
-        return True
-    except Exception as e:
-        log(f"  تحذير: مش قادر أجدد الكوكي/الكرمب — {e}")
-        return False
+    return _bh_yahoo.yf_new_session(log)
 
 
 def yf_retry(fn, tries=3, wait=25, what=""):
-    """yfinance بيرجع 429 لما نضغط عليه. بنعيد المحاولة بهدوء بدل ما نسيب شموع فاضية."""
-    last = None
-    for k in range(tries):
-        try:
-            out = fn()
-            if out is not None:
-                return out
-        except Exception as e:
-            last = e
-            msg = str(e)
-            if "RateLimit" in msg or "429" in msg or "Too Many" in msg or "Crumb" in msg or "401" in msg or "Unauthorized" in msg:
-                ok = yf_new_session()
-                log(f"    {what}: المزوّد رفض الطلب ({msg[:60]}) — "
-                    + ("اتمسح الكرمب والكوكي، محاولة جديدة بكرمب جديد" if ok else "تعذر تجديد الكرمب")
-                    + f" ({k + 1}/{tries})")
-                time.sleep(wait * (k + 1))
-            else:
-                time.sleep(3)
-        else:
-            time.sleep(wait * (k + 1))
-    if what:
-        log(f"  {what}: فشل بعد {tries} محاولات — {last}")
-    return None
+    """سياسة Yahoo الوحيدة في bh_yahoo.py — هنا غلاف بس عشان log."""
+    return _bh_yahoo.yf_retry(fn, tries=tries, wait=wait, what=what, log=log)
 
 
 def _frame_panel(tickers, kw):
@@ -1008,6 +977,25 @@ def _frame_panel(tickers, kw):
     else:
         out[tickers[0]] = d
     return out
+
+
+def stop_distance(price, atr, floor_pct=None):
+    """قاعدة الستوب الوحيدة للسوقين: الأكبر بين 2 ATR و2% من السعر (أرضية ضد الستوب الضيق).
+    الأمريكي والمصري بيستوردوها من هنا، والبوابة بتفحصها بنفس المعادلة على الملفين."""
+    floor_pct = CONFIG["STOP_FLOOR_PCT"] if floor_pct is None else floor_pct
+    return max(2 * atr, floor_pct * price)
+
+
+def daily_sma(bars):
+    """إقفال آخر جلسة وSMA20/SMA50 من شموع يومية [date,o,h,l,c,v]. None لو الشموع أقل من 20."""
+    try:
+        cl = [float(b[4]) for b in (bars or []) if isinstance(b, (list, tuple)) and len(b) > 4 and num(b[4]) is not None]
+    except Exception:
+        return None
+    if len(cl) < 20:
+        return None
+    return {"close": round(cl[-1], 2), "sma20": round(sum(cl[-20:]) / 20, 2),
+            "sma50": (round(sum(cl[-50:]) / 50, 2) if len(cl) >= 50 else None)}
 
 
 def _bars_df(bars):
@@ -1039,10 +1027,42 @@ def target_from_frames(entry, stop, frames):
     return None
 
 
-def support_resistance(df, price, window, tol, n):
+RES_MIN_PCT = 0.005   # مقاومة معتبرة: بعيدة 0.5% على الأقل من السعر
+RES_MIN_ATR = 1.0     # و1 ATR على الأقل من فريمها
+LEVELS_RULE = "dR>=max(1ATR,0.5%)"
+# نسخة القواعد اللي الملف المنشور ماشي عليها — verify_page.py بيمنع النشر بقواعد النسخة دي على الملف اللي بيعلنها.
+# 2 = ستوب واحد للسوقين (أرضية 2%) + المقاومة المعتبرة بتتفلتر في المصدر
+RULES_VERSION = 2   # بيتكتب في الملف المنشور: البوابة بتمنع النشر لو مقاومة قريبة عدّت
+
+
+def frame_atr(df, n=14):
+    """ATR وايلدر 14 من نفس الشموع اللي المستويات اتحسبت منها — نفس atrOf في الصفحة."""
+    try:
+        h = [float(x) for x in df["High"].tolist()]
+        lo = [float(x) for x in df["Low"].tolist()]
+        c = [float(x) for x in df["Close"].tolist()]
+    except Exception:
+        return None
+    rows = [(a, b, d) for a, b, d in zip(h, lo, c) if not any(math.isnan(z) for z in (a, b, d))]
+    if len(rows) < n + 1:
+        return None
+    a = None
+    for i in range(1, len(rows)):
+        hi, low, _cl = rows[i]
+        pc = rows[i - 1][2]
+        tr = max(hi - low, abs(hi - pc), abs(low - pc))
+        a = tr if a is None else a + (tr - a) / n
+    return a if a and a > 0 else None
+
+
+def support_resistance(df, price, window, tol, n, atr=None):
+    """الدعوم والمقاومات. المقاومة اللي جوه الضوضاء (أقل من 1 ATR من فريمها أو أقل من 0.5% من السعر)
+    بتتشال هنا في المصدر، مش وقت العرض: الملف المنشور نفسه ما يحملش مستوى مش معتبر."""
     zones = cluster(pivots(df, window), tol)
     sup = sorted([z for z in zones if z[0] < price], key=lambda z: -z[0])[:n]
-    res = sorted([z for z in zones if z[0] > price], key=lambda z: z[0])[:n]
+    a = atr if atr else frame_atr(df)
+    gap = max(RES_MIN_PCT * price, RES_MIN_ATR * a) if a else RES_MIN_PCT * price
+    res = sorted([z for z in zones if z[0] >= price + gap], key=lambda z: z[0])[:n]
     return [(round(p, 2), c) for p, c in sup], [(round(p, 2), c) for p, c in res]
 
 
@@ -1601,6 +1621,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             log(f"  إجراء مؤسسي: {_r['t']} {_sp['kind']} {_sp['ratio']} نافذ {_sp['date']}")
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "rulesVersion": RULES_VERSION, "levelsRule": LEVELS_RULE,
         "asOf": _stamp + " ET — " + note,
         "session": state,
         "spy20d": spy20,
@@ -2358,7 +2379,11 @@ def __plan_adv(price):
 
 
 def write_json(path, payload):
+    """كل ملف بيتنشر بيحمل generated_at. لو المنتج حط الختم بنفسه بنسيبه، ولو لأ بنختم بوقت الكتابة،
+    عشان حاجز النشر والـwatchdog يقدروا يحكموا على أي ملف من غير ما كل كاتب يفتكر يختمه."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if isinstance(payload, dict) and not payload.get("generated_at"):
+        payload = {"generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **payload}
     with open(path, "w", encoding="utf-8") as f:
         json.dump(clean(payload), f, ensure_ascii=False)
 
@@ -2626,19 +2651,16 @@ def main():
             log("  ⛔ " + _status["reason"])
             raise SystemExit(1)
         # إقفال آخر جلسة ومتوسط 20/50 يوم من تاريخ السهم اليومي نفسه (عشان الكارت يعرض رقم منشور)
+        # الحساب الأساسي في rank_pool من شموع السنة لكل سهم؛ هنا بس احتياطي للصف اللي ملوش
         for _r in rows:
+            if _r.get("_sma"):
+                continue
             try:
-                _b = _r.get("_bars") or _r.get("bars40") or []
-                _df = _bars_df(_b)
-                if _df is None or len(_df) < 20 or "Close" not in _df:
-                    continue
-                _cl = [float(x) for x in _df["Close"].tolist() if num(x)]
-                if len(_cl) < 20:
-                    continue
-                _r["_sma"] = {"close": round(_cl[-1], 2), "sma20": round(sum(_cl[-20:]) / 20, 2),
-                              "sma50": (round(sum(_cl[-50:]) / 50, 2) if len(_cl) >= 50 else None)}
+                _r["_sma"] = daily_sma(_r.get("_bars") or _r.get("bars40") or [])
             except Exception:
                 continue
+        _n_sma = sum(1 for _r in rows if _r.get("_sma"))
+        log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows, min_ratio=0.5, board=True)
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)

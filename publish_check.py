@@ -127,7 +127,8 @@ def main():
         total += n
     # بصمة النسخة
     sha = os.environ.get("GITHUB_SHA", "")[:7] or "local"
-    stamp = {"v": sha, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "stocks": total}
+    stamp = {"v": sha, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "stocks": total,
+             "build": (only or "all").lower()}
     try:
         with open(os.path.join(site, "version.json"), "w", encoding="utf-8") as f:
             json.dump(stamp, f, ensure_ascii=False)

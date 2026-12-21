@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""موقع تجريبي من غير أي شبكة: لوحة أمريكية بـ250 صف ولوحة مصرية بـ12، بالشكل المنشور بالظبط
+(نفس مفاتيح api_scan). الـCI بيبني عليه الصفحة ويفتحها في متصفح (ci/page_smoke.mjs).
+
+  python ci/make_fixture_site.py site
+بيطبع JSON فيه السهم المرجعي وأرقام خطته، عشان الاختبار يقارن اللي على الشاشة بيها.
+"""
+import datetime as dt
+import json
+import os
+import sys
+
+site = sys.argv[1] if len(sys.argv) > 1 else "site"
+now = dt.datetime.now(dt.timezone.utc)
+gen = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+asof = (now - dt.timedelta(hours=5)).strftime("%Y-%m-%d %H:%M") + " ET — fixture"
+
+
+def bars(base, n=60):
+    out, d = [], dt.date(2026, 9, 1)
+    for i in range(n):
+        c = base * (1 + 0.002 * ((i % 9) - 4))
+        out.append([(d + dt.timedelta(days=i)).isoformat(), c, c * 1.01, c * 0.99, c, 1e6])
+    return out
+
+
+def stock(i, price, grade=None, plan=None):
+    t = "ZZ%03d" % i
+    return {"ticker": t, "name": "Fixture %d" % i, "price": price, "changePct": 1.2, "volume": 2e6, "avgVolume": 1.5e6,
+            "relVolume": 1.3, "marketCap": 5e9, "headline": "", "newsUrl": None, "newScore": 0.5, "newRank": 0.5,
+            "score": 60, "grade": grade, "fin": 70, "gradeWhy": [], "noData": False, "atrPct": 3.0, "hi52": 0.95,
+            "dollar20": 3e7, "atr": round(price * 0.03, 2), "plan": plan, "close": price, "sma20": round(price * 0.98, 2),
+            "sma50": round(price * 0.95, 2), "pmHigh": None, "pmLow": None, "split": None,
+            "levels": {"dS": [[round(price * 0.95, 2), 2]], "dR": [[round(price * 1.15, 2), 2]], "wS": [], "wR": []},
+            "planWhy": None if plan else "fixture: no plan", "avgVol10d": 1.5e6, "session": "open"}
+
+
+REF = {"entry": 100.0, "stop": 94.0, "target": 115.0, "rr": 2.5, "riskPerShare": 6.0, "targetFrame": "1d", "maxDays": 20,
+       "capital": 1000, "riskBudget": 50, "stopFloor": "2 ATR"}
+rows = [stock(0, 100.0, "A", dict(REF))] + [stock(i, 20.0 + i % 50) for i in range(1, 250)]
+rows[0]["ticker"] = "REFA"
+rows[0]["atr"] = 3.0
+us = {"generated_at": gen, "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)", "asOf": asof, "session": "open",
+      "spy20d": 1.1, "universe": 250, "published": 250, "detailed": 6, "detailedTickers": ["REFA"] + ["ZZ%03d" % i for i in range(1, 6)], "ranked": 250, "unranked": [],
+      "picks": [{"t": "REFA", "name": "Fixture 0", "price": 100.0, "chg": 1.2, "grade": "A", "newScore": 0.9, "newRank": 0.95,
+                 "atr": 3.0, "stop": 94.0, "target": 115.0, "rr": 2.5, "horizon": 20, "targetFrame": "1d", "capital": 1000,
+                 "size": None, "rel": 1.3, "dollar20": 3e7, "levels": rows[0]["levels"], "planWhy": None, "noTarget": None,
+                 "noData": False, "newsChecked": True, "fin": 70, "noFundWhy": None, "dilution": False, "newsNegative": False}],
+      "top5": [], "stocks": rows, "sources": []}
+egx_rows = [stock(900 + i, 10.0 + i) for i in range(12)]
+egx = {"generated_at": gen, "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)", "asOf": asof, "spy20d": None,
+       "index": {"close": 30000, "chg": 0.4}, "session": "open", "stocks": egx_rows, "picks": [], "sources": []}
+api = os.path.join(site, "data", "api")
+os.makedirs(os.path.join(api, "egx"), exist_ok=True)
+json.dump(us, open(os.path.join(api, "scan.json"), "w"))
+json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
+json.dump({"generated_at": gen, "updated_et": asof, "rows": [{"t": r["ticker"], "price": r["price"]} for r in rows]},
+          open(os.path.join(site, "data", "quick.json"), "w"))
+print(json.dumps({"ticker": "REFA", **REF}))

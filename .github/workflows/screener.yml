@@ -138,116 +138,38 @@ jobs:
             python us_screener.py --mode ${{ steps.m.outputs.mode }} --site site
           fi
 
-      - name: Add app files
-        run: |
-          cp site_index.html site/index.html
-          rm -f site/data/studies.json
-          if [ -f site_preview.html ]; then cp site_preview.html site/preview.html; fi
-          cp bh-rules.js bh_data.js bh-adv.js site/
-          if [ -f bh-day.js ]; then cp bh-day.js site/; fi
-          if [ -f bh-playbook.js ]; then cp bh-playbook.js site/; fi
-          SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
-          sed -i "s/__BUILD__/${SHA}/g" site/index.html
-          # مسار لكل بناء: القشرة الحقيقية على /<sha>/index.html والجذر صفحة تحويل صغيرة
-          REPONAME="${GITHUB_REPOSITORY#*/}"
-          if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z').github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
-          OWNER_LC=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
-          PREV=$(curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/version.json?t=$(date +%s)" 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>/dev/null || true)
-          if [ -n "$PREV" ] && [ "$PREV" != "$SHA" ]; then
-            mkdir -p "site/$PREV"
-            curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/$PREV/index.html" -o "site/$PREV/index.html" 2>/dev/null || rm -rf "site/$PREV"
-          fi
-          # مسارات بناء قديمة ممكن تكون متحفوظة كأيقونة على التليفون: بنضمن إنها موجودة
-          # عشان build_shell.py يحوّلها لصفحة تحويل للجذر
-          if [ -f old_builds.txt ]; then
-            while read -r ob; do
-              [ -n "$ob" ] || continue
-              [ "$ob" = "$SHA" ] && continue
-              mkdir -p "site/$ob"
-              if [ ! -f "site/$ob/index.html" ]; then
-                curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/$ob/index.html" -o "site/$ob/index.html" 2>/dev/null || echo "" > "site/$ob/index.html"
-              fi
-            done < old_builds.txt
-          fi
-          python3 build_shell.py site "$SHA" "$BASEPATH"
-          echo "shell: ${BASEPATH}/${SHA}/index.html  previous: ${PREV:-none}"
-          grep -o "النسخة: [^<]*" site/index.html | head -1
-          mkdir -p site/data/api && cp data/premarket_log.json site/data/api/premarket_log.json 2>/dev/null || true
-          cp data/events.json site/data/api/events.json 2>/dev/null || true
-          cp data/news.json site/data/api/news.json 2>/dev/null || true
-          cp manifest.webmanifest icon.png site/
-          sed -i "s/__BUILD__/${SHA}/g" site/manifest.webmanifest
-          cp icon-180.png icon-192.png icon-512.png icon-512-maskable.png site/
-
-      - name: Do not roll the site back to an older commit
-        run: |
-          set -e
-          OWNER_LC=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
-          REPONAME="${GITHUB_REPOSITORY#*/}"
-          if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$OWNER_LC.github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
-          LIVE=$(curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/version.json?t=$(date +%s)" 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>/dev/null || true)
-          SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
-          echo "live build: ${LIVE:-none} · this build: $SHA"
-          if [ -n "$LIVE" ] && [ "$LIVE" != "$SHA" ]; then
-            git fetch -q --depth=50 origin "$LIVE" 2>/dev/null || true
-            if git rev-parse -q --verify "$LIVE^{commit}" >/dev/null 2>&1 && git merge-base --is-ancestor "$SHA" "$LIVE"; then
-              echo "::notice::the live build $LIVE already contains $SHA - not publishing an older build over it"
-              exit 0
-            fi
-          fi
-
-      - name: Publish check
-        if: steps.m.outputs.mode != 'preview'
-        run: python publish_check.py site --only=US
-
-      - name: Preview stamp
-        if: steps.m.outputs.mode == 'preview'
-        run: |
-          python -c "import json,os,datetime;s=json.load(open('site/data/api/scan.json'));n=len(s.get('stocks') or []);d={'v':os.environ['GITHUB_SHA'][:7],'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'stocks':n};json.dump(d,open('site/version.json','w'),ensure_ascii=False);print('preview stamp',d)"
-
-      - name: Payload gate
-        if: steps.m.outputs.mode == 'preview' || steps.m.outputs.mode == 'full' || steps.m.outputs.mode == 'quick'
-        run: |
-          python -c "import json,sys;s=json.load(open('site/data/api/scan.json'));n=len(s.get('stocks') or []);print('payload:',s.get('asOf'),n,'stocks');sys.exit(0 if n>=200 else 1)" || { echo "::error::refusing to publish a payload that is not a real board"; exit 1; }
-
-      - name: Check the site folder before publishing
-        run: |
-          set -e
-          test -f site/index.html || { echo "::error::site/index.html is missing - refusing to publish"; exit 1; }
-          test -f site/data/quick.json || { echo "::error::site/data/quick.json is missing - refusing to publish"; exit 1; }
-          echo "files to publish:"
-          find site -type f | sort
-          du -sh site
-
-      # حاجز النشر: أحدث نسخة سليمة لكل ملف، وفشل الفحص ما يمسحش بيانات سليمة
-      - name: Drop a stale pre-open file
-        run: python drop_stale_preopen.py
-
-      - name: Correctness gate (every displayed plan must obey the published rules)
-        run: python verify_page.py
-
-      - name: Publish guard (newest valid copy of every data file)
-        run: node bh-publish.js --manifest bh-data-manifest.json --site site --expect us_board
+      # مسار النشر الواحد: ملفات التطبيق، فحص النشر، البوابة، حاجز النشر (--strict)، ومنع الرجوع لكوميت أقدم.
+      # نفس الخطوة بالحرف في screener.yml وegx.yml — ci/check_workflows.py بيمنع أي نشر من غيرها.
+      - name: Prepare and verify the site
+        id: prep
+        uses: ./.github/actions/prepare-site
+        with:
+          market: us
+          workflow: screener.yml
+          mode: ${{ steps.m.outputs.mode }}
 
       - id: upload
+        if: steps.prep.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
           retention-days: 7
 
       - name: Wait for the artifact to settle
+        if: steps.prep.outputs.publish == 'true'
         run: sleep 5
 
       - id: deploy1
+        if: steps.prep.outputs.publish == 'true'
         continue-on-error: true
         uses: actions/deploy-pages@v4
 
       - name: Pause before retrying the deploy
-        if: steps.deploy1.outcome == 'failure'
+        if: steps.prep.outputs.publish == 'true' && steps.deploy1.outcome == 'failure'
         run: sleep 15
 
       - id: deploy2
-        if: steps.deploy1.outcome == 'failure'
+        if: steps.prep.outputs.publish == 'true' && steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: Kick the Egyptian board during its session
@@ -270,9 +192,11 @@ jobs:
       - name: Report the deploy
         if: always()
         run: |
-          if [ "${{ steps.deploy1.outcome }}" = "success" ] || [ "${{ steps.deploy2.outcome }}" = "success" ]; then
+          if [ "${{ steps.prep.outputs.publish }}" = "false" ]; then
+            echo "not published: the live site already runs a newer commit"
+          elif [ "${{ steps.deploy1.outcome }}" = "success" ] || [ "${{ steps.deploy2.outcome }}" = "success" ]; then
             echo "published: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}"
           else
-            echo "::error::deploy failed on both attempts - the previously published site is still serving"
+            echo "::error::not published (a check failed or the deploy failed) - the previously published site is still serving"
             exit 1
           fi

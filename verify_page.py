@@ -1,30 +1,50 @@
 #!/usr/bin/env python3
-"""حاجز الصحة: يتأكد إن كل رقم على الصفحة جه من الملف المنشور وماشي على قواعده.
-بيتقرا من ملفات الموقع اللي اتبنت (مش من كود الصفحة)، وبيخرج بكود 1 لو أي فحص فشل،
-وبيكتب النتيجة في site/data/api/verify.json عشان الصفحة تعرضها."""
-import json, os, sys, datetime
+"""بوابة الصحة: كل رقم على الصفحة جاي من ملف منشور وماشي على قواعده — قاعدة واحدة للسوقين.
 
-SITE = os.environ.get("SITE_DIR", "site")
-FILES = ["data/api/scan.json", "data/api/scan_preopen.json", "data/api/egx/scan.json"]
-now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-fails = []      # مخالفة لقاعدة متأكدين منها: بتمنع النشر
-warns = []      # حاجة لسه مش متأكدين من قاعدتها: بتتكتب في التقرير وبس
+بتقرا ملفات الموقع اللي اتبنت (مش كود الصفحة)، وبتخرج بكود 1 لو أي قاعدة مانعة اتكسرت،
+وبتكتب النتيجة في site/data/api/verify.json عشان الصفحة تعرضها.
+
+  python verify_page.py [--site site] [--manifest bh-data-manifest.json] [--expect us_board,us_preopen]
+
+القواعد المانعة (نفسها للأمريكي والمصري، لأن egx_screener.py بيحسب الخطة بنفس المعادلة):
+  - الهدف فوق الدخول، والستوب تحت الدخول
+  - rr المحسوب من الأرقام >= 1.95، والـrr المنشور مطابق للأرقام (بين 0.8x و+0.05)
+  - الستوب = الأكبر بين 2 ATR و2% من الدخول
+  - دعم مش فوق السعر، ومقاومة مش تحت السعر
+  - مقاومة منشورة أقرب من 0.5% من السعر
+
+rulesVersion: المنتج بيكتب في الملف نسخة القواعد اللي ماشي عليها. القواعد اللي اتضافت في النسخة 2
+(ستوب المصري بأرضية 2%، والمقاومة جوه الضوضاء) بتمنع النشر على أي ملف بيعلن 2 أو أكتر، وبتتكتب
+تحذير بس على ملف أقدم لسه منشور (زي لوحة مصر اللي النشر الأمريكي بيشيلها معاه لحد ما مصر تشتغل تاني).
+الملف اللي التشغيل ده كتبه دايماً بيعلن النسخة الحالية، فأي رجوع في المنتج بيتمسك.
+  - صف A/B على اللوحة الأمريكية من غير درجة مالية fin
+  - ملف من الملفات اللي التشغيل ده كان المفروض يحدّثها (--expect) من غير generated_at
+"""
+import argparse
+import datetime
+import json
+import os
+import sys
+
+EXTRA_FILES = ["data/api/scan.json", "data/api/scan_preopen.json", "data/api/egx/scan.json"]
+RES_MIN_PCT = 0.005
+RULES_VERSION = 2
 
 
 def num(v):
     try:
-        return float(v)
+        x = float(v)
     except (TypeError, ValueError):
         return None
+    return x if x == x and x not in (float("inf"), float("-inf")) else None
 
 
-def check(cond, card, field, why, soft=False):
-    if not cond:
-        (warns if soft else fails).append({"card": card, "field": field, "why": why})
+def lv_price(v):
+    return num(v[0] if isinstance(v, (list, tuple)) and v else v)
 
 
-def rows_of(path, j):
-    """كل صف فيه خطة، بأي شكل في الملفات التلاتة."""
+def plan_rows(j):
+    """كل صف فيه خطة، بأي شكل في الملفات."""
     out = []
     for key in ("stocks", "picks", "top5"):
         for r in (j.get(key) or []):
@@ -33,26 +53,30 @@ def rows_of(path, j):
             plan = r.get("plan") or {}
             if key == "picks":
                 plan = {"entry": r.get("entry") or r.get("price"), "stop": r.get("stop"), "target": r.get("target"),
-                        "rr": r.get("rr"), "atr": r.get("atr"), "stopFloor": None}
+                        "rr": r.get("rr"), "atr": r.get("atr")}
             if not plan or num(plan.get("stop")) is None:
                 continue
             out.append((key, r, plan))
     return out
 
 
-report = {"at": now, "files": [], "checks": {}, "fails": fails, "warnings": warns}
-for rel in FILES:
-    p = os.path.join(SITE, rel)
-    if not os.path.exists(p):
-        continue
-    try:
-        j = json.load(open(p, encoding="utf-8"))
-    except Exception as e:
-        fails.append({"card": rel, "field": "-", "why": "ملف مش مقروء: %s" % e})
-        continue
-    rows = rows_of(rel, j)
+def check_file(rel, j, expected=False):
+    """بترجع (fails, warns, stats) لملف واحد. مفيش استثناء بالسوق: نفس القواعد للملفين."""
+    fails, warns = [], []
+
+    def check(cond, card, field, why, soft=False):
+        if not cond:
+            (warns if soft else fails).append({"file": rel, "card": card, "field": field, "why": why})
+
+    # الختم: الملف اللي التشغيل ده مسؤول عنه لازم يقول اتولد إمتى
+    if not j.get("generated_at"):
+        check(False, rel, "generated_at", "الملف من غير generated_at — حاجز النشر والـwatchdog مش هيقدروا يحكموا عليه",
+              soft=not expected)
+
+    v2 = (num(j.get("rulesVersion")) or 0) >= 2
+    us = "egx" not in rel
     n_plan = 0
-    for key, r, plan in rows:
+    for key, r, plan in plan_rows(j):
         tk = r.get("ticker") or r.get("t") or "?"
         entry, stop, target = num(plan.get("entry")), num(plan.get("stop")), num(plan.get("target"))
         price = num(r.get("price")) or entry
@@ -61,58 +85,103 @@ for rel in FILES:
         if not (entry and stop and target):
             continue
         n_plan += 1
-        # قاعدة مانعة: مفيش درجة مالية = مفيش A ولا B
         if "egx" not in rel and str(r.get("grade") or "").upper() in ("A", "B"):
-            fin = num(r.get("fin")) if key != "picks" else num(r.get("fin"))
-            check(fin is not None, tk, "grade",
-                  "درجة %s من غير درجة مالية منشورة (fin)" % r.get("grade"))
-        # 1) هدف على مقاومة: فوق الدخول، وفي مدى معقول، والـrr منشور ومطابق للأرقام
+            check(num(r.get("fin")) is not None, tk, "grade", "درجة %s من غير درجة مالية منشورة (fin)" % r.get("grade"))
         check(target > entry, tk, "target", "الهدف مش فوق الدخول (%s <= %s)" % (target, entry))
-        rr_calc = (target - entry) / (entry - stop) if entry > stop else None
         check(entry > stop, tk, "stop", "الستوب مش تحت الدخول (%s >= %s)" % (stop, entry))
-        if rr_calc is not None:
+        if entry > stop:
+            rr_calc = (target - entry) / (entry - stop)
             check(rr_calc >= 1.95, tk, "rr", "rr محسوب %.2f أقل من 2" % rr_calc)
-            if "egx" in rel and num(plan.get("rr")) is not None:
-                check(num(plan.get("rr")) >= 1.95, tk, "rr", "rr المنشور %.2f أقل من 2" % num(plan.get("rr")), soft=True)
             rr_pub = num(plan.get("rr"))
-            if rr_pub is not None and "egx" not in rel:
-                # الـrr المنشور صافي بعد العمولات، فبيقصر عن الإجمالي بشوية — بنسمح بـ20% وبنرفض اللي بعيد عن كده
-                check(rr_pub <= rr_calc + 0.05 and rr_pub >= rr_calc * 0.8, tk, "rr",
-                      "rr المنشور %.2f بعيد عن الأرقام %.2f" % (rr_pub, rr_calc))
-        # 2) الستوب = 2 ATR بأرضية 2% (لو الـATR موجود في الملف)
+            if rr_pub is not None:
+                # الأمريكي بينشر rr صافي بعد العمولة فبيقصر شوية، والمصري إجمالي فبيطابق — نفس السماحية للاتنين
+                check(rr_calc * 0.8 <= rr_pub <= rr_calc + 0.05, tk, "rr",
+                      "rr المنشور %.2f بعيد عن الأرقام %.2f" % (rr_pub, rr_calc), soft=not (us or v2))
         atr = num(plan.get("atr")) or num(r.get("atr"))
-        # قاعدة الستوب 2 ATR بأرضية 2% قاعدة السوق الأمريكي؛ المصري ليه ستوبه هو
-        if atr and price and "egx" not in rel:
-            want = max(2 * atr, 0.02 * price)
-            check(abs((price - stop) - want) <= max(0.02, want * 0.05), tk, "stop",
-                  "الستوب %.4f مش 2 ATR/2%% (المتوقع %.4f)" % (stop, want))
-        # 3) الدعم تحت السعر والمقاومة فوقه
+        if atr:
+            want = max(2 * atr, 0.02 * entry)
+            check(abs((entry - stop) - want) <= max(0.02, want * 0.05), tk, "stop",
+                  "الستوب %.4f مش 2 ATR/2%% من الدخول (المتوقع %.4f)" % (stop, entry - want), soft=not (us or v2))
+
+    # المستويات على كل صف منشور، مش بس الصفوف اللي فيها خطة: الكارت بيعرضهم في الحالتين
+    for r in (j.get("stocks") or []):
+        if not isinstance(r, dict):
+            continue
+        tk = r.get("ticker") or r.get("t") or "?"
+        price = num(r.get("price"))
         lv = r.get("levels") or {}
-        # المستوى اللي بيساوي السعر بالقرش مش «على الناحية الغلط» — بنسامح بفرق 0.01%
+        if not price or not isinstance(lv, dict):
+            continue
         for v in (lv.get("dS") or []):
-            x = num(v[0] if isinstance(v, (list, tuple)) else v)
+            x = lv_price(v)
             if x:
                 check(x <= price * 1.0001, tk, "levels.dS", "دعم %.2f فوق السعر %.2f" % (x, price))
         for v in (lv.get("dR") or []):
-            x = num(v[0] if isinstance(v, (list, tuple)) else v)
-            if x:
-                check(x >= price * 0.9999, tk, "levels.dR", "مقاومة %.2f تحت السعر %.2f" % (x, price))
-    report["files"].append({"file": rel, "rows": len(rows), "plans": n_plan})
-    report["checks"][rel] = {"plans_checked": n_plan}
+            x = lv_price(v)
+            if not x:
+                continue
+            check(x >= price * 0.9999, tk, "levels.dR", "مقاومة %.2f تحت السعر %.2f" % (x, price))
+            if x >= price * 0.9999:
+                check(x >= price * (1 + RES_MIN_PCT) - 1e-9, tk, "levels.dR",
+                      "مقاومة %.2f على بعد %.2f%% بس من السعر %.2f — جوه الضوضاء" % (x, (x / price - 1) * 100, price),
+                      soft=not v2)
+    return fails, warns, {"plans": n_plan, "rows": len(j.get("stocks") or [])}
 
-report["ok"] = not fails
-report["blocking"] = len(fails)
-report["warn_count"] = len(warns)
-report["summary"] = ("كله عدّى: %d صف، %d خطة" % (sum(f["rows"] for f in report["files"]), sum(f["plans"] for f in report["files"]))) if not fails \
-    else "%d مخالفة في %d صف" % (len(fails), len({f["card"] for f in fails}))
-if warns:
-    report["summary"] += " · %d تحذير" % len(warns)
-out = os.path.join(SITE, "data", "api", "verify.json")
-os.makedirs(os.path.dirname(out), exist_ok=True)
-json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(("PASS " if report["ok"] else "FAIL ") + report["summary"])
-for f in fails[:20]:
-    print("  FAIL %s %s: %s" % (f["card"], f["field"], f["why"]))
-for w in warns[:20]:
-    print("  WARN %s %s: %s" % (w["card"], w["field"], w["why"]))
-sys.exit(0 if report["ok"] else 1)
+
+def gate(site, files, expect_files=()):
+    fails, warns, out_files = [], [], []
+    for rel in files:
+        p = os.path.join(site, rel)
+        if not os.path.exists(p):
+            if rel in expect_files:
+                fails.append({"file": rel, "card": rel, "field": "-", "why": "التشغيل ده كان المفروض يكتب الملف ومكتبهوش"})
+            continue
+        try:
+            j = json.load(open(p, encoding="utf-8"))
+        except Exception as e:
+            fails.append({"file": rel, "card": rel, "field": "-", "why": "ملف مش مقروء: %s" % e})
+            continue
+        if not isinstance(j, dict):
+            continue
+        f, w, st = check_file(rel, j, expected=rel in expect_files)
+        fails += f
+        warns += w
+        out_files.append({"file": rel, **st})
+    return fails, warns, out_files
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", default=os.environ.get("SITE_DIR", "site"))
+    ap.add_argument("--manifest", default="bh-data-manifest.json")
+    ap.add_argument("--expect", default="", help="مفاتيح الـmanifest اللي التشغيل ده مسؤول عنها")
+    a = ap.parse_args(argv)
+    man = {}
+    if a.manifest and os.path.exists(a.manifest):
+        man = json.load(open(a.manifest, encoding="utf-8"))
+    mfiles = [f["file"] for f in man.get("files", []) if f.get("file", "").endswith(".json")]
+    files = list(dict.fromkeys(mfiles + EXTRA_FILES))
+    keys = {k for k in a.expect.split(",") if k}
+    expect_files = {f["file"] for f in man.get("files", []) if (f.get("key") or f.get("file")) in keys}
+
+    fails, warns, out_files = gate(a.site, files, expect_files)
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    report = {"at": now, "generated_at": now, "files": out_files, "expect": sorted(keys),
+              "fails": fails, "warnings": warns, "ok": not fails, "blocking": len(fails), "warn_count": len(warns)}
+    report["summary"] = ("كله عدّى: %d صف، %d خطة" % (sum(f["rows"] for f in out_files), sum(f["plans"] for f in out_files))) \
+        if not fails else "%d مخالفة في %d صف" % (len(fails), len({(f["file"], f["card"]) for f in fails}))
+    if warns:
+        report["summary"] += " · %d تحذير" % len(warns)
+    out = os.path.join(a.site, "data", "api", "verify.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(("PASS " if report["ok"] else "FAIL ") + report["summary"])
+    for f in fails[:30]:
+        print("  FAIL %s %s %s: %s" % (f["file"], f["card"], f["field"], f["why"]))
+    for w in warns[:30]:
+        print("  WARN %s %s %s: %s" % (w["file"], w["card"], w["field"], w["why"]))
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

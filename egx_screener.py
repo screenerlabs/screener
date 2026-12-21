@@ -22,7 +22,8 @@ import yfinance as yf
 
 from us_screener import (CONFIG, clean, forecast_ranges, log, monte_carlo_touch, num,
                          publish_json, r2, rebound_block, score_metrics, stamp,
-                         support_resistance, write_json, _bars, _support_history)
+                         support_resistance, write_json, _bars, _support_history, LEVELS_RULE, RULES_VERSION,
+                         stop_distance)
 
 CAIRO = dt.timezone(dt.timedelta(hours=2))
 TV = "https://scanner.tradingview.com/egypt/scan"
@@ -283,7 +284,9 @@ def egx_plan_why(row):
         return "مفيش سعر متاح للسهم ده"
     if not atr or atr <= 0:
         return "مفيش شموع كفاية لحساب ATR"
-    stop = max(price - 2 * atr, price * 0.98)
+    # كانت max(price - 2ATR, 0.98·price) = سقف 2% مش أرضية: الستوب عمره ما بعد أكتر من 2%،
+    # فالمخاطرة بتصغر والـrr بيكبر. دلوقتي نفس قاعدة الأمريكي بالحرف.
+    stop = price - stop_distance(price, atr)
     risk_ps = price - stop
     if risk_ps <= 0:
         return "الستوب طلع مساوي للسعر — مفيش خطة"
@@ -295,7 +298,7 @@ def egx_plan_why(row):
     if above:
         lv = above[0]
         return "أقرب مقاومة يومي %s بتدي 1:%s بس — أقل من 1:2، فمفيش خطة" % (r2(lv), r2((lv - price) / risk_ps))
-    return "مفيش مقاومة فوق السعر في المدى — مفيش خطة"
+    return "مفيش مقاومة معتبرة فوق السعر (أبعد من 1 ATR و0.5%) في المدى — مفيش خطة"
 
 
 def egx_plan(row, capital=50000.0, risk=2500.0):
@@ -305,7 +308,9 @@ def egx_plan(row, capital=50000.0, risk=2500.0):
     atr = num((row.get("tech") or {}).get("atr"))
     if not price or not atr or atr <= 0:
         return None
-    stop = max(price - 2 * atr, price * 0.98)
+    # كانت max(price - 2ATR, 0.98·price) = سقف 2% مش أرضية: الستوب عمره ما بعد أكتر من 2%،
+    # فالمخاطرة بتصغر والـrr بيكبر. دلوقتي نفس قاعدة الأمريكي بالحرف.
+    stop = price - stop_distance(price, atr)
     risk_ps = price - stop
     if risk_ps <= 0:
         return None
@@ -379,6 +384,7 @@ def api_scan(rows, idx, now, moves=None):
     state, note = session_state(now)
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "rulesVersion": RULES_VERSION, "levelsRule": LEVELS_RULE,
         "asOf": now.strftime("%Y-%m-%d %H:%M") + " القاهرة — " + note,
         "spy20d": None,
         "index": idx,

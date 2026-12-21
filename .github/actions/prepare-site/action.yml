@@ -1,0 +1,107 @@
+# مسار نشر واحد للسوقين.
+# أي workflow بينشر على GitHub Pages لازم يعدّي من هنا قبل upload-pages-artifact، وبيرفع بس لو publish == 'true'.
+# ci/check_workflows.py بيفشل الـCI لو workflow نشر من غير الخطوة دي، أو نادى البوابة أو الحاجز بنفسه.
+# كده أي إصلاح في البوابة أو الحاجز بيتكتب مرة واحدة ويوصل للنشرين (العيب 20 في تقرير الفحص كان العكس).
+name: Prepare and verify the site
+description: Assemble the app files, then run the publish check, the correctness gate, the publish guard and the no-rollback check. Fails the job on any blocking problem.
+inputs:
+  market:
+    description: "us or egx — the market this run produced"
+    required: true
+  workflow:
+    description: "this workflow's file name, as written in bh-data-manifest.json (screener.yml / egx.yml)"
+    required: true
+  mode:
+    description: "scan mode of this run (full, quick, preview, restore, book)"
+    required: false
+    default: full
+  site:
+    required: false
+    default: site
+outputs:
+  publish:
+    description: "'true' when this run should upload and deploy; 'false' when the live site already has a newer commit"
+    value: ${{ steps.rollback.outputs.publish }}
+  expect:
+    description: "manifest keys this run was responsible for"
+    value: ${{ steps.expect.outputs.keys }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Add app files (one copy of the rules library, inlined from the repo files)
+      shell: bash
+      run: bash ci/assemble_site.sh "${{ inputs.site }}"
+
+    - name: Publish check
+      if: inputs.mode != 'preview'
+      shell: bash
+      run: python3 publish_check.py "${{ inputs.site }}" --only=$(echo "${{ inputs.market }}" | tr 'a-z' 'A-Z')
+
+    - name: Preview stamp
+      if: inputs.mode == 'preview'
+      shell: bash
+      run: |
+        python3 -c "import json,os,datetime;s=json.load(open('${{ inputs.site }}/data/api/scan.json'));n=len(s.get('stocks') or []);d={'v':os.environ['GITHUB_SHA'][:7],'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'stocks':n,'build':'preview'};json.dump(d,open('${{ inputs.site }}/version.json','w'),ensure_ascii=False);print('preview stamp',d)"
+
+    - name: Check the site folder before publishing
+      shell: bash
+      run: |
+        set -e
+        S="${{ inputs.site }}"
+        test -f "$S/index.html" || { echo "::error::$S/index.html is missing - refusing to publish"; exit 1; }
+        test -f "$S/data/quick.json" || { echo "::error::$S/data/quick.json (US board files) is missing - refusing to publish"; exit 1; }
+        python3 - "$S" "${{ inputs.market }}" "${{ inputs.mode }}" <<'PY'
+        import json, sys
+        site, market, mode = sys.argv[1:4]
+        def n(p):
+            try:
+                s = json.load(open(p)); return s.get("asOf"), len(s.get("stocks") or [])
+            except Exception:
+                return None, 0
+        a, k = n(site + "/data/api/scan.json")
+        print("US board:", a, k, "stocks")
+        if market == "us" and mode in ("preview", "full", "quick") and k < 200:
+            print("::error::refusing to publish a US payload that is not a real board"); sys.exit(1)
+        if market == "egx":
+            a, k = n(site + "/data/api/egx/scan.json")
+            print("EGX board:", a, k, "stocks")
+            if k == 0:
+                print("::error::the EGX board is empty - refusing to publish"); sys.exit(1)
+        PY
+        du -sh "$S"
+
+    - name: Which manifest files this run is responsible for
+      id: expect
+      shell: bash
+      run: |
+        K=$(python3 ci/expect_keys.py --manifest bh-data-manifest.json --workflow "${{ inputs.workflow }}" --mode "${{ inputs.mode }}")
+        echo "expected this run: ${K:-none}"
+        echo "keys=$K" >> "$GITHUB_OUTPUT"
+
+    - name: Drop a pre-open file produced by an older version
+      shell: bash
+      run: SITE_DIR="${{ inputs.site }}" python3 drop_stale_preopen.py
+
+    # الحاجز الأول والبوابة بعده: الحاجز ممكن يرجّع نسخة من الموقع الحي مكان ملف التشغيل،
+    # فالبوابة لازم تفحص اللي هيتنشر فعلاً بعد اختيار الحاجز، مش اللي كان في الفولدر قبله.
+    - name: Publish guard (newest valid copy of every data file; fails the job if an expected file was not refreshed)
+      shell: bash
+      run: |
+        ARGS=""
+        if [ -n "${{ steps.expect.outputs.keys }}" ]; then ARGS="--expect ${{ steps.expect.outputs.keys }}"; fi
+        node bh-publish.js --manifest bh-data-manifest.json --site "${{ inputs.site }}" $ARGS --strict
+
+    - name: Correctness gate on exactly what will be published (same blocking rules for both markets)
+      shell: bash
+      run: python3 verify_page.py --site "${{ inputs.site }}" --manifest bh-data-manifest.json --expect "${{ steps.expect.outputs.keys }}"
+
+    - name: Do not roll the site back to an older commit
+      id: rollback
+      shell: bash
+      env:
+        BH_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      run: bash ci/no_rollback.sh

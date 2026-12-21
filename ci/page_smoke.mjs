@@ -1,0 +1,91 @@
+// اختبار smoke على الصفحة المبنية نفسها، في متصفح حقيقي، من موقع تجريبي (ci/make_fixture_site.py).
+// بيتأكد من الحاجات اللي التقرير قال إنها اتكشفت بالعين بس:
+//   1) مفيش خطأ JavaScript، ومفيش إعادة تحميل متكررة على جهاز جديد (من غير نسخة محفوظة)
+//   2) مكتبة القواعد اللي في الصفحة = bh-rules.js اللي السيرفر بيشغّله
+//   3) أرقام الخطة على الكارت = أرقام الخطة المنشورة (الصفحة بتعرض بس، مش بتحسب)
+//   4) لو الملف المنشور مش موجود، الصفحة بتقول كده صريح (مفيش fallback صامت)
+// usage: node ci/page_smoke.mjs --site site --build abcdef1 --base /screener --ref '{"ticker":"REFA",...}'
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import puppeteer from 'puppeteer-core';
+
+const require = createRequire(import.meta.url);
+const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : undefined; };
+const SITE = path.resolve(arg('site') || 'site');
+const BUILD = arg('build');
+const BASE = arg('base') ?? '/screener';
+const REF = JSON.parse(arg('ref'));
+const CHROME = arg('chrome') || process.env.CHROME_PATH || '/usr/bin/google-chrome';
+const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const fails = [];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// صفحة بتعيد تحميل نفسها بتهد سياق التنفيذ — بنحاول كذا مرة بدل ما الاختبار نفسه يقع
+async function safeEval(p, fn) { for (let k = 0; k < 8; k++) { try { return await p.evaluate(fn); } catch (e) { await sleep(250); } } return null; }
+const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) fails.push(msg); };
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((req, res) => {
+  let u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (!u.startsWith(BASE + '/')) { res.writeHead(404); return res.end(); }
+  let f = path.join(SITE, u.slice(BASE.length));
+  if (f.endsWith('/')) f += 'index.html';
+  if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const ORIGIN = `http://127.0.0.1:${server.address().port}`;
+const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+
+async function open() {
+  const ctx = await browser.createBrowserContext();          // جهاز جديد: مفيش localStorage ولا نسخة محفوظة
+  const p = await ctx.newPage();
+  await p.setRequestInterception(true);
+  p.on('request', r => (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
+  const errs = [], navs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  p.on('framenavigated', f => { if (f === p.mainFrame()) navs.push(f.url()); });
+  await p.goto(`${ORIGIN}${BASE}/${BUILD}/index.html`, { waitUntil: 'networkidle2', timeout: 30000 });
+  await sleep(6000);
+  const text = (await safeEval(p, () => document.body.innerText)) || '';
+  return { p, ctx, errs, navs, text };
+}
+
+try {
+  // ---- 1..3: اللوحة المنشورة موجودة ----
+  const a = await open();
+  ok(a.errs.length === 0, 'no JavaScript error on load' + (a.errs.length ? ': ' + a.errs.slice(0, 3).join(' | ') : ''));
+  ok(a.navs.length === 1, `no reload loop on a fresh device (${a.navs.length} navigation(s) in 6s)`);
+  const rules = await safeEval(a.p, () => window.BHRules && JSON.stringify(window.BHRules.RULES));
+  ok(rules === JSON.stringify(require(path.join(ROOT, 'bh-rules.js')).RULES), 'the page runs the same bh-rules.js as the server');
+  ok(!!(await safeEval(a.p, () => !!(window.BHAdv && window.BHDay))), 'bh-adv.js and bh-day.js are loaded');
+  const i = a.text.indexOf(REF.ticker);
+  ok(i >= 0, `the published pick ${REF.ticker} is on the board`);
+  const card = a.text.slice(i, i + 1200);
+  const money = v => '$' + Number(v).toFixed(2);
+  ok(card.includes(money(REF.target)), `card target = published target ${money(REF.target)}`);
+  ok(card.includes(money(REF.stop)), `card stop = published stop ${money(REF.stop)}`);
+  ok(card.includes(Number(REF.rr).toFixed(2) + '×'), `card rr = published rr ${REF.rr}`);
+  ok(!a.text.includes('نسخة محفوظة'), 'the board is the published file, not a saved copy');
+  await a.ctx.close();
+
+  // ---- 4: الملف المنشور مش موجود: لازم الصفحة تقول كده ----
+  const scan = path.join(SITE, 'data/api/scan.json');
+  const keep = scan + '.smoke';
+  fs.renameSync(scan, keep);
+  try {
+    const b = await open();
+    ok(b.errs.length === 0, 'no JavaScript error when the published file is missing');
+    ok(b.navs.length === 1, 'no reload loop when the published file is missing');
+    ok(!b.text.includes(REF.ticker), 'no board is invented when the published file is missing');
+    ok(/مش قادر أجيب الملف|Could not fetch|could not fetch/.test(b.text), 'the page says it could not read the published file');
+    await b.ctx.close();
+  } finally { fs.renameSync(keep, scan); }
+} finally {
+  await browser.close();
+  server.close();
+}
+console.log(fails.length ? `\n${fails.length} smoke check(s) failed` : '\nall smoke checks passed');
+process.exit(fails.length ? 1 : 0);

@@ -4,8 +4,9 @@
 name: bh-watchdog
 on:
   schedule:
-    # US pre-market + session: 08:00-14:59 UTC covers 04:00-09:30 New York in winter AND summer
-    - cron: '3-59/10 8-14 * * 1-5'
+    # US pre-market + session: 09:00-21:59 UTC covers 05:10-16:30 New York (the manifest windows) in winter AND summer.
+    # The old 08-14 UTC range stopped at 09:59 ET in winter, so the regular session was never watched.
+    - cron: '3-59/10 9-21 * * 1-5'
     # EGX: 07:00-12:59 UTC covers 10:00-14:30 Cairo in winter and summer, Sun-Thu
     - cron: '3-59/10 7-12 * * 0-4'
   workflow_dispatch:

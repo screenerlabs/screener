@@ -139,6 +139,22 @@ t('publish: live site down -> ships this run as is', async () => {
   assert.deepStrictEqual(problems, []);
 });
 
+t('publish: a file marked required:false that has no valid copy anywhere does not block the deploy', async () => {
+  const man = { ...MAN, files: [...MAN.files, { key: 'opt', file: 'data/opt.json', time: 'generated_at', rows: 'rows', minRows: 1, required: false }] };
+  const d = site({ 'data/premarket.json': { generated_at: at(25), rows: [1] }, 'data/egx.json': { generated_at: at(1), rows: [1] }, 'data/opt.json': { asOf: 'no stamp', rows: [1] } });
+  const { status, problems } = await publish({ manifest: man, site: d, expect: ['us_pre'], now: NOW, log: false,
+    fetch: liveFetch({ 'data/opt.json': { asOf: 'old, no stamp', rows: [1] } }) });
+  assert.deepStrictEqual(problems, []);
+  assert.strictEqual(status.files.opt.source, 'none');
+  assert.strictEqual(status.files.opt.ok, false, 'still reported as not ok in status.json');
+});
+t('publish: the same file without required:false blocks the deploy', async () => {
+  const man = { ...MAN, files: [...MAN.files, { key: 'opt', file: 'data/opt.json', time: 'generated_at', rows: 'rows', minRows: 1 }] };
+  const d = site({ 'data/premarket.json': { generated_at: at(25), rows: [1] }, 'data/egx.json': { generated_at: at(1), rows: [1] }, 'data/opt.json': { asOf: 'no stamp', rows: [1] } });
+  const { problems } = await publish({ manifest: man, site: d, expect: ['us_pre'], now: NOW, log: false, fetch: liveFetch({}) });
+  assert.strictEqual(problems.length, 1);
+});
+
 // ---------- watchdog ----------
 function ghMock(liveFiles, { runs = [], issues = [] } = {}) {
   const calls = [];

@@ -1,0 +1,32 @@
+name: CI
+
+# كل push وكل PR: الاختبارات، فحص مسار النشر الواحد، بناء تجريبي بنفس خطوات النشر،
+# واختبار smoke على الصفحة المبنية في Chrome. لو حاجة فشلت هنا، النشر الجاي هيفشل في البوابة كمان.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: pip install -r requirements.txt
+      - run: npm install --no-save --no-audit --no-fund puppeteer-core@23
+      - name: All checks
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: bash ci/run_ci.sh

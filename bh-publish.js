@@ -91,7 +91,7 @@ async function publish(opt) {
       source, ok, attempt_at, last_success_at, error
     };
     if (expected && !ok) problems.push(`${key}: ${error}`);
-    if (!expected && source === 'none') problems.push(`${key}: no valid copy anywhere (this run: ${vl.error}; live: ${vv.error})`);
+    if (!expected && source === 'none' && f.required !== false) problems.push(`${key}: no valid copy anywhere (this run: ${vl.error}; live: ${vv.error})`);
     if (opt.log !== false) console.log(`[bh-publish] ${key}: ${source}${refreshed ? ' (new)' : ''} t=${status.files[key].generated_at} rows=${status.files[key].rows}${error ? ' err=' + error : ''}`);
   }
   const sp = path.join(opt.site, statusFile);
