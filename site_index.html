@@ -4737,10 +4737,17 @@ function daySignalLine(r) {
   const _supB = _px > 0 ? _band(_drawn, L2 => L2.filter(q => q.hi < _px).sort((a, b) => b.hi - a.hi)[0]) : null;
   const _resB = _px > 0 ? _band(_drawnRes, L2 => L2.filter(q => q.lo > _px).sort((a, b) => a.lo - b.lo)[0]) : null;
   const _tfTxt = b => b.tfs.map(tfName).join("+");
+  const _NEAR = 2;   /* 2% أو أقل = «قريب من»، وأكتر = «أقرب» — عشان الجملة ما تناقضش نفسها */
+  const _supD = _supB ? (_px - _supB.hi) / _px * 100 : null;
+  const _resD = _resB ? (_resB.lo - _px) / _px * 100 : null;
   const zoneTxt2 = _px > 0
-    ? (_supB ? L(`قريب من دعم ${_tfTxt(_supB)} ${f2(_supB.lo)}–${f2(_supB.hi)} (بعيد ${((_px - _supB.hi) / _px * 100).toFixed(1)}%)`, `near ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${((_px - _supB.hi) / _px * 100).toFixed(1)}% away)`)
+    ? (_supB ? (_supD <= _NEAR
+          ? L(`قريب من دعم ${_tfTxt(_supB)} ${f2(_supB.lo)}–${f2(_supB.hi)} (بعيد ${_supD.toFixed(1)}%)`, `near ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${_supD.toFixed(1)}% away)`)
+          : L(`أقرب دعم ${_tfTxt(_supB)} ${f2(_supB.lo)}–${f2(_supB.hi)} (بعيد ${_supD.toFixed(1)}%)`, `nearest ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${_supD.toFixed(1)}% away)`))
         : L("مفيش دعم تحت السعر في المدى", "no support under the price in range"))
-      + (_resB ? L(` · وفوقه مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${((_resB.lo - _px) / _px * 100).toFixed(1)}%)`, ` · above it ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${((_resB.lo - _px) / _px * 100).toFixed(1)}% away)`) : "")
+      + (_resB ? (_resD <= _NEAR
+          ? L(` · وفوقه مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${_resD.toFixed(1)}%)`, ` · above it ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${_resD.toFixed(1)}% away)`)
+          : L(` · وأقرب مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${_resD.toFixed(1)}%)`, ` · nearest ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${_resD.toFixed(1)}% away)`)) : "")
     : "";
   const sideNote = (nSup || nRes) ? (nSup && nRes ? "" : `<span class="chip">${nSup ? L("الشارت فيه دعم بس (مفيش مقاومة فوق السعر في المدى)", "support only on the chart (no resistance above the price in range)") : L("الشارت فيه مقاومة بس (مفيش دعم تحت السعر في المدى)", "resistance only on the chart (no support under the price in range)")}</span> `) : "";
   return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt}${zoneTxt2 ? ` · ${zoneTxt2}` : ""} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
