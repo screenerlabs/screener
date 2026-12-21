@@ -39,7 +39,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          RUN_ID=$(gh run list --limit 12 --status success --json databaseId,workflowName --jq '.[] | select(.workflowName == "Stock Screener" or .workflowName == "EGX Screener") | .databaseId')
+          # الأحدث من شغلة السوق الأمريكي الأول: هي اللي بتكتب لوحة أمريكا وما قبل الافتتاح
+          RUN_ID=$(gh run list --limit 15 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "Stock Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId')
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
+            RUN_ID=$(gh run list --limit 15 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "EGX Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId')
+          fi
           test -n "$RUN_ID" || { echo "::error::no successful run to restore the site from"; exit 1; }
           rm -rf /tmp/art && mkdir -p /tmp/art
           GOT=""
@@ -65,6 +69,15 @@ jobs:
           echo "artifact root: $SRC"
           rm -rf site && mkdir -p site && cp -a "$SRC"/. site/
           python -c "import json;s=json.load(open('site/data/api/scan.json'));print('US board kept:',s.get('asOf'),'stocks',len(s.get('stocks') or []))"
+          # وحتى بعد كده: مفيش ملف أمريكي يرجع لورا مقابل اللي منشور على الموقع
+          OWNER_LC=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
+          REPONAME="${GITHUB_REPOSITORY#*/}"
+          if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$OWNER_LC.github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
+          mkdir -p /tmp/live
+          for f in scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_allA.json paper_advanced.json; do
+            curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/data/api/$f?t=$(date +%s)" -o "/tmp/live/$f" 2>/dev/null || rm -f "/tmp/live/$f"
+          done
+          python3 keep_newest.py site/data/api /tmp/live
 
       - name: Run the EGX screener
         run: python egx_screener.py --site site --top 60 --deep 20
