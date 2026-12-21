@@ -4486,36 +4486,41 @@ function dayChartHTML(r, opt) {
   let g = "";
   for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W - pr + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
   // مستطيلات الدعم والمقاومة على 5 فريمات
-  /* المناطق: نجمّع اللي قريبين من بعض في ليبل واحد، والدعم المشترك يتـرسم مرة واحدة بنفس أرقامه، وكل ليبل برّه مستطيله */
-  let _zs = (r.zone?.near || []).filter(z => z.hi >= lo && z.lo <= hi);
+  /* المناطق: المتراكب والمتلاصق = مستطيل واحد وليبل واحد؛ الدعم المشترك بأرقامه؛ وكل ليبل برّه المستطيلات */
+  let _zs = (r.zone?.near || []).filter(z => z.hi >= lo && z.lo <= hi).map(z => ({ tf: z.tf, kind: z.kind, lo: z.lo, hi: z.hi }));
   const _best = r.zone && r.zone.best;
   if (_best && _best.top > 0) {
-    const bLo = _best.bot, bHi = _best.top, btfs = _best.tfs || [];
-    const tol = Math.max((bHi - bLo) * .6, (hi - lo) * .015);
-    _zs = _zs.filter(z => !(z.kind === "sup" && btfs.includes(z.tf) && z.hi >= bLo - tol && z.lo <= bHi + tol));
-    for (const tf of btfs) _zs.push({ tf, kind: "sup", lo: bLo, hi: bHi });
+    const bt = _best.tfs || [];
+    for (const z of _zs) {
+      if (z.kind !== "sup" || !bt.includes(z.tf)) continue;
+      const gap = Math.max(Y(z.lo) - Y(_best.top), Y(_best.bot) - Y(z.hi), 0);
+      if (gap <= 14) { z.lo = _best.bot; z.hi = _best.top; }
+    }
+    for (const tf of bt) _zs.push({ tf, kind: "sup", lo: _best.bot, hi: _best.top });
   }
+  const _pgap = (q, z) => Math.max(Y(q.lo) - Y(z.hi), Y(z.lo) - Y(q.hi), 0);
   const grps = [];
   for (const z of _zs.slice().sort((a, b) => b.hi - a.hi)) {
-    const yc = (Y(z.hi) + Y(z.lo)) / 2;
-    const hit = grps.find(q => q.kind === z.kind && Math.abs(q.yc - yc) < 14);
-    if (hit) { hit.zones.push(z); hit.lo = Math.min(hit.lo, z.lo); hit.hi = Math.max(hit.hi, z.hi); hit.yc = (Y(hit.hi) + Y(hit.lo)) / 2; }
-    else grps.push({ kind: z.kind, lo: z.lo, hi: z.hi, yc, zones: [z] });
+    const hit = grps.find(q => q.kind === z.kind && _pgap(q, z) <= 14);
+    if (hit) { hit.zones.push(z); hit.lo = Math.min(hit.lo, z.lo); hit.hi = Math.max(hit.hi, z.hi); }
+    else grps.push({ kind: z.kind, lo: z.lo, hi: z.hi, zones: [z] });
   }
-  grps.sort((a, b) => a.yc - b.yc);
-  /* موضع الليبل: فوق مستطيله، وإلا تحته، وإلا أقرب مكان فاضي — عمره ما يقع جوه المستطيل */
-  const _used = [];
+  grps.sort((a, b) => Y(b.hi) - Y(a.hi));
+  /* موضع الليبل: فوق مستطيله أو تحته، برّه كل المستطيلات، وبفاصل 13 بكسل على الأقل عن أي ليبل تاني */
+  const _occ = grps.map(q => [Y(q.hi) - 2, Y(q.lo) + 2]);
+  const _placed = [];
+  const _free = ly => ly >= 12 && ly <= Hh - 4 && _occ.every(([a, b]) => ly + 3 <= a || ly - 9 >= b) && _placed.every(q => Math.abs(q - ly) >= 13);
   for (const grp of grps) {
     const y1 = Y(grp.hi), y2 = Y(grp.lo);
-    const cands = [y1 - 4, y2 + 12];
-    let pick = cands.find(c => c >= 12 && c <= Hh - 4 && _used.every(u => Math.abs(u - c) >= 13));
-    if (pick == null) {
-      const free = [];
-      for (let c = 12; c <= Hh - 4; c++) if (_used.every(u => Math.abs(u - c) >= 13)) free.push(c);
-      free.sort((x, y) => Math.min(Math.abs(x - (y1 - 4)), Math.abs(x - (y2 + 12))) - Math.min(Math.abs(y - (y1 - 4)), Math.abs(y - (y2 + 12))));
-      pick = free.length ? free[0] : Math.min(Hh - 4, y2 + 12);
+    let ly = [y1 - 5, y2 + 13].find(_free);
+    if (ly == null) {
+      const cand = [];
+      for (let c = 12; c <= Hh - 4; c++) if (_free(c)) cand.push(c);
+      const d = c => Math.min(Math.abs(c - (y1 - 5)), Math.abs(c - (y2 + 13)));
+      cand.sort((a, b) => d(a) - d(b));
+      ly = cand.length ? cand[0] : Math.min(Hh - 4, Math.max(12, y2 + 13));
     }
-    grp.ly = pick; _used.push(pick);
+    grp.ly = ly; _placed.push(ly);
   }
   for (const grp of grps) {
     const y1 = Y(grp.hi), y2 = Y(grp.lo), isSup = grp.kind === "sup";
