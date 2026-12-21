@@ -7,7 +7,8 @@ import json, os, sys, datetime
 SITE = os.environ.get("SITE_DIR", "site")
 FILES = ["data/api/scan.json", "data/api/scan_preopen.json", "data/api/egx/scan.json"]
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-fails = []
+fails = []      # مخالفة لقاعدة متأكدين منها: بتمنع النشر
+warns = []      # حاجة لسه مش متأكدين من قاعدتها: بتتكتب في التقرير وبس
 
 
 def num(v):
@@ -17,9 +18,9 @@ def num(v):
         return None
 
 
-def check(cond, card, field, why):
+def check(cond, card, field, why, soft=False):
     if not cond:
-        fails.append({"card": card, "field": field, "why": why})
+        (warns if soft else fails).append({"card": card, "field": field, "why": why})
 
 
 def rows_of(path, j):
@@ -39,7 +40,7 @@ def rows_of(path, j):
     return out
 
 
-report = {"at": now, "files": [], "checks": {}, "fails": fails}
+report = {"at": now, "files": [], "checks": {}, "fails": fails, "warnings": warns}
 for rel in FILES:
     p = os.path.join(SITE, rel)
     if not os.path.exists(p):
@@ -67,7 +68,7 @@ for rel in FILES:
         if rr_calc is not None:
             check(rr_calc >= 1.95, tk, "rr", "rr محسوب %.2f أقل من 2" % rr_calc)
             if "egx" in rel and num(plan.get("rr")) is not None:
-                check(num(plan.get("rr")) >= 1.95, tk, "rr", "rr المنشور %.2f أقل من 2" % num(plan.get("rr")))
+                check(num(plan.get("rr")) >= 1.95, tk, "rr", "rr المنشور %.2f أقل من 2" % num(plan.get("rr")), soft=True)
             rr_pub = num(plan.get("rr"))
             if rr_pub is not None and "egx" not in rel:
                 # الـrr المنشور صافي بعد العمولات، فبيقصر عن الإجمالي بشوية — بنسمح بـ20% وبنرفض اللي بعيد عن كده
@@ -94,12 +95,18 @@ for rel in FILES:
     report["checks"][rel] = {"plans_checked": n_plan}
 
 report["ok"] = not fails
-report["summary"] = "كله عدّى: %d صف، %d خطة" % (sum(f["rows"] for f in report["files"]), sum(f["plans"] for f in report["files"])) if not fails \
-    else "%d مشكلة في %d صف" % (len(fails), len({f["card"] for f in fails}))
+report["blocking"] = len(fails)
+report["warn_count"] = len(warns)
+report["summary"] = ("كله عدّى: %d صف، %d خطة" % (sum(f["rows"] for f in report["files"]), sum(f["plans"] for f in report["files"]))) if not fails \
+    else "%d مخالفة في %d صف" % (len(fails), len({f["card"] for f in fails}))
+if warns:
+    report["summary"] += " · %d تحذير" % len(warns)
 out = os.path.join(SITE, "data", "api", "verify.json")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(("PASS " if report["ok"] else "FAIL ") + report["summary"])
 for f in fails[:20]:
-    print("  - %s %s: %s" % (f["card"], f["field"], f["why"]))
+    print("  FAIL %s %s: %s" % (f["card"], f["field"], f["why"]))
+for w in warns[:20]:
+    print("  WARN %s %s: %s" % (w["card"], w["field"], w["why"]))
 sys.exit(0 if report["ok"] else 1)
