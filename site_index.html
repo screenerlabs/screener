@@ -4784,7 +4784,7 @@ function daySetupHTML(r, hasPlan) {
   /* المتوسطات بأرقامها: الإقفال ومتوسط 20 ومتوسط 50 على الفريم اليومي، والسعر فوقهم ولا تحتهم */
   const _mv = (v) => (v != null ? "$" + f2(v) : "—");
   const trend = tr.known
-    ? `<span class="chip ${tr.ok ? "good" : "bad"}">${tr.ok ? L("اتجاه يومي صاعد ✓", "Daily uptrend ✓") : L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span> <span class="small">${L(`فريم يومي: الإقفال ${_mv(tr.close)} ${tr.close > tr.sma20 ? "فوق" : "تحت"} متوسط 20 يوم ${_mv(tr.sma20)}، ومتوسط 20 ${tr.sma20 > tr.sma50 ? "فوق" : "تحت"} متوسط 50 يوم ${_mv(tr.sma50)}`, `daily frame: close ${_mv(tr.close)} ${tr.close > tr.sma20 ? "above" : "below"} the 20-day average ${_mv(tr.sma20)}, and the 20-day ${tr.sma20 > tr.sma50 ? "above" : "below"} the 50-day ${_mv(tr.sma50)}`)}</span>`
+    ? `<span class="chip ${tr.ok ? "good" : "bad"}">${tr.ok ? L("اتجاه يومي صاعد ✓", "Daily uptrend ✓") : L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span> <span class="small">${L(`فريم يومي: إقفال آخر جلسة ${_mv(tr.close)} ${tr.close > tr.sma20 ? "فوق" : "تحت"} متوسط 20 يوم ${_mv(tr.sma20)}، ومتوسط 20 ${tr.sma20 > tr.sma50 ? "فوق" : "تحت"} متوسط 50 يوم ${_mv(tr.sma50)}`, `daily frame: last session's close ${_mv(tr.close)} ${tr.close > tr.sma20 ? "above" : "below"} the 20-day average ${_mv(tr.sma20)}, and the 20-day ${tr.sma20 > tr.sma50 ? "above" : "below"} the 50-day ${_mv(tr.sma50)}`)}</span>`
     : `<span class="chip">${L("الاتجاه اليومي مش معروف — أقل من 50 جلسة يومية، فمفيش متوسط 50", "Daily trend unknown — fewer than 50 daily sessions, so no 50-day average")}</span>`;
   const o = r.orb || {}, v = r.vw || {};
   const orbTxt = o.gapper ? (o.status === "waiting" ? (hasPlan ? L(`فاتح +${f2(o.gap)}%: أمر شراء عند كسر قمة أول 5 دقايق ${f2(o.plan.entry)}، والستوب تحت قاعها ${f2(o.plan.stop)}. لحد 11 الصبح نيويورك (6 المغرب القاهرة).`, `Opened +${f2(o.gap)}%: buy-stop over the first 5-minute high ${f2(o.plan.entry)}, stop under its low ${f2(o.plan.stop)}. Until 11:00 New York.`)
@@ -4893,8 +4893,12 @@ function daySignalLine(r) {
     const grp = list.filter(q => q.kind === z.kind && Math.max(q.lo, z.lo) - Math.min(q.hi, z.hi) <= _tol);
     return { lo: Math.min(...grp.map(q => q.lo)), hi: Math.max(...grp.map(q => q.hi)), tfs: [...new Set(grp.flatMap(q => q.tfs))] };
   };
-  const _supB = _px > 0 ? _band(_drawn, L2 => L2.filter(q => q.hi < _px).sort((a, b) => b.hi - a.hi)[0]) : null;
-  const _resB = _px > 0 ? _band(_drawnRes, L2 => L2.filter(q => q.lo > _px).sort((a, b) => a.lo - b.lo)[0]) : null;
+  const _atrF = (r && r.atrF) || {};
+  const _minFor = tfs => Math.max(_px > 0 ? _px * 0.005 : 0, ...tfs.map(t => n(_atrF[t]) || 0));
+  const _farSup = L2 => L2.filter(q => q.hi < _px && (_px - q.hi) >= _minFor(q.tfs) - 1e-9);
+  const _farRes = L2 => L2.filter(q => q.lo > _px && (q.lo - _px) >= _minFor(q.tfs) - 1e-9);
+  const _supB = _px > 0 ? _band(_farSup(_drawn), L2 => L2.sort((a, b) => b.hi - a.hi)[0]) : null;
+  const _resB = _px > 0 ? _band(_farRes(_drawnRes), L2 => L2.sort((a, b) => a.lo - b.lo)[0]) : null;
   const _tfTxt = b => b.tfs.map(tfName).join("+");
   const _NEAR = 2;   /* 2% أو أقل = «قريب من»، وأكتر = «أقرب» — عشان الجملة ما تناقضش نفسها */
   const _supD = _supB ? (_px - _supB.hi) / _px * 100 : null;
@@ -4903,7 +4907,7 @@ function daySignalLine(r) {
     ? (_supB ? (_supD <= _NEAR
           ? L(`قريب من دعم ${_tfTxt(_supB)} ${_supB.lo === _supB.hi ? f2(_supB.lo) : f2(_supB.lo) + "–" + f2(_supB.hi)} (بعيد ${_supD.toFixed(1)}%)`, `near ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${_supD.toFixed(1)}% away)`)
           : L(`أقرب دعم ${_tfTxt(_supB)} ${f2(_supB.lo)}–${f2(_supB.hi)} (بعيد ${_supD.toFixed(1)}%)`, `nearest ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${_supD.toFixed(1)}% away)`))
-        : L("مفيش دعم تحت السعر في المدى", "no support under the price in range"))
+        : L("مفيش دعم تحت السعر بعيد عن ضوضاء السعر في المدى", "no support under the price that is clear of the noise around it"))
       + (_resB ? (_resD <= _NEAR
           ? L(` · وفوقه مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${_resD.toFixed(1)}%)`, ` · above it ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${_resD.toFixed(1)}% away)`)
           : L(` · وأقرب مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${_resD.toFixed(1)}%)`, ` · nearest ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${_resD.toFixed(1)}% away)`)) : "")
