@@ -4478,6 +4478,14 @@ function dayChartHTML(r, opt) {
   const p = opt.plan !== undefined ? opt.plan : dayMainPlan(r);
   let lo = Math.min(...b.map(z => z.l)), hi = Math.max(...b.map(z => z.h));
   if (r.zone && r.zone.best) lo = Math.min(lo, r.zone.best.bot);
+  for (const z of (r.zone?.near || [])) { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.hi); }
+  if (p) { lo = Math.min(lo, p.stop); hi = Math.max(hi, Math.min(p.target, hi * 1.25)); }
+  for (const ex of (opt.lines || [])) { if (ex.v != null) { lo = Math.min(lo, ex.v); hi = Math.max(hi, ex.v); } }
+  const pad = (hi - lo) * .06 || hi * .02; lo -= pad; hi += pad;
+  const W = 600, Hh = 300, pr = 70, cw = (W - pr - 8) / b.length, Y = v => 10 + (hi - v) / (hi - lo) * (Hh - 34);
+  let g = "";
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W - pr + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
+  // مستطيلات الدعم والمقاومة على 5 فريمات
   /* المناطق: نجمع اللي قريبين من بعض في ليبل واحد (يومي+30د مثلاً)، وبعدين نوزّع الليبلات عشان متتزاحمش */
   const _zs = (r.zone?.near || []).filter(z => z.hi >= lo && z.lo <= hi);
   const grps = [];
