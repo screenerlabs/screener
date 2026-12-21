@@ -220,6 +220,9 @@ jobs:
           du -sh site
 
       # حاجز النشر: أحدث نسخة سليمة لكل ملف، وفشل الفحص ما يمسحش بيانات سليمة
+      - name: Drop a stale pre-open file
+        run: python drop_stale_preopen.py
+
       - name: Correctness gate (every displayed plan must obey the published rules)
         run: python verify_page.py
 
