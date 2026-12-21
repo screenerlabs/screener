@@ -32,4 +32,78 @@ t("top N is ordered by traded value", () => {
   assert.deepStrictEqual(MA.rows(list, 2).map(r => r.ticker), ["HIGH", "MID"]);
 });
 
+
+/* ---------- قراءة الكارت من صف البايلود المنشور ---------- */
+const ROW = {
+  ticker: "OHI", name: "Omega Healthcare", price: 48.0, changePct: 0.52, relVolume: 0.6,
+  dollar20: 93146625.6, atr: 0.8886, atrPct: 1.8512, hi52: 0.9162, sma50: 47.03, fin: 93,
+  levels: { dS: [[46.89, 16], [45.11, 16], [43.1, 7]], dR: [[49.39, 7], [52.39, 1]], wS: [], wR: [] },
+  plan: { entry: 48.0, stop: 46.2229, target: 52.39, rr: 2.47, maxDays: 20, riskBudget: 50.0,
+    size: { shares: 10.4167, risk: 18.51, capital: 500.0, est_round_trip_cost: 1.7 } },
+  nextEarnings: "2027-02-03"
+};
+
+t("المستويات: دعم ومقاومة مرتبين، وأقرب مستوى على كل ناحية", () => {
+  const lv = MA.levels(ROW);
+  assert.strictEqual(lv.count, 5);
+  assert.deepStrictEqual(lv.sup.map(x => x.v), [46.89, 45.11, 43.1]);
+  assert.deepStrictEqual(lv.res.map(x => x.v), [49.39, 52.39]);
+  assert.strictEqual(lv.nearestSup.v, 46.89);
+  assert.strictEqual(lv.nearestRes.v, 49.39);
+  assert.strictEqual(lv.sup[0].touches, 16);
+  assert.strictEqual(lv.sup[0].tf, "1d");
+});
+
+t("المستويات: صف مفيهوش مستويات بيرجع صفر — الكارت بيكتب غير متاح", () => {
+  const lv = MA.levels({ price: 10, levels: { dS: [], dR: [], wS: [], wR: [] } });
+  assert.strictEqual(lv.count, 0);
+  assert.strictEqual(lv.nearestSup, null);
+  assert.strictEqual(MA.levels({}).count, 0);
+});
+
+t("الخطة من الصف زي ما هي: نفس الستوب والهدف والحجم", () => {
+  const p = MA.plan(ROW);
+  assert.strictEqual(p.entry, 48.0);
+  assert.strictEqual(p.stop, 46.2229);
+  assert.strictEqual(p.target, 52.39);
+  assert.strictEqual(p.shares, 10.4167);
+  assert.strictEqual(p.rr, 2.47);
+  assert.ok(Math.abs(p.loss - 18.51) < 0.01, "الخسارة");
+  assert.ok(Math.abs(p.profit - 45.73) < 0.05, "المكسب " + p.profit);
+  assert.ok(Math.abs(p.stopPct - 3.7) < 0.02, "نسبة الستوب");
+  assert.ok(Math.abs(p.targetPct - 9.15) < 0.02, "نسبة الهدف");
+  assert.strictEqual(MA.plan({ plan: null }), null);
+  assert.strictEqual(MA.plan({}), null);
+});
+
+t("سعر دخول مختلف بيغيّر الحجم بس — الستوب والهدف بتوع الملف", () => {
+  const p = MA.sizeAt(ROW, 60);
+  assert.strictEqual(p.entry, 60);
+  assert.strictEqual(p.stop, 46.2229);
+  assert.strictEqual(p.target, 52.39);
+  assert.ok(p.shares < 10.4167, "الحجم لازم يقل لما الدخول يبعد عن الستوب");
+  assert.ok(Math.abs(p.loss - 50.0) < 0.1, "الخسارة على سقف المخاطرة " + p.loss);
+  /* دخول تحت الستوب = مفيش صفقة منطقية: بترجع خطة الملف زي ما هي */
+  assert.strictEqual(MA.sizeAt(ROW, 40).entry, 48.0);
+});
+
+t("القراءات: المتوسطات والـ52 أسبوع والـATR من الصف", () => {
+  const rd = MA.readings(ROW);
+  assert.ok(Math.abs(rd.vsSma50Pct - 2.06) < 0.02, "فوق متوسط 50");
+  assert.ok(Math.abs(rd.off52HighPct - 8.38) < 0.02, "بعيد عن أعلى 52");
+  assert.strictEqual(rd.atrPct, 1.8512);
+  const empty = MA.readings({ price: 10 });
+  assert.strictEqual(empty.vsSma50Pct, null);
+  assert.strictEqual(empty.off52HighPct, null);
+  assert.strictEqual(empty.atrPct, null);
+});
+
+t("نتايج الشركة الجاية: التاريخ من السيرفر والعدد محسوب منه", () => {
+  const e = MA.earnings(ROW, "2026-12-21");
+  assert.strictEqual(e.date, "2027-02-03");
+  assert.strictEqual(e.days, 44);
+  assert.deepStrictEqual(MA.earnings({}, "2026-12-21"), { date: null, days: null });
+  assert.deepStrictEqual(MA.earnings({ nextEarnings: "مش تاريخ" }, "2026-12-21"), { date: null, days: null });
+});
+
 console.log(n + " tests passed");

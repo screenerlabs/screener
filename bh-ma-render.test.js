@@ -1,0 +1,195 @@
+/* تيست رسم حقيقي للكروت: بيحمّل سكربت الصفحة نفسه في sandbox من غير متصفح،
+   وبيرسم كارت الجاينرز وكارت الأكثر نشاطاً لنفس السهم ويقارن الأقسام قسم بقسم. */
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const DIR = __dirname;
+const page = fs.readFileSync(path.join(DIR, "site_index.html"), "utf8");
+const blocks = [...page.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const main = blocks.reduce((a, b) => (a.length > b.length ? a : b));
+
+function elem() {
+  return new Proxy({}, {
+    get(t, k) {
+      if (k === "style") return new Proxy({}, { get: () => "", set: () => true });
+      if (k === "classList") return { add() {}, remove() {}, toggle() {}, contains() { return false; } };
+      if (k === "dataset") return {};
+      if (k === "value" || k === "textContent" || k === "innerHTML") return "";
+      if (k === "children") return [];
+      if (k === "querySelector" || k === "closest") return () => elem();
+      if (k === "querySelectorAll") return () => [];
+      if (k === "appendChild" || k === "addEventListener" || k === "removeEventListener" ||
+          k === "setAttribute" || k === "remove" || k === "focus" || k === "click") return () => {};
+      if (k === "isConnected") return false;
+      if (typeof k === "symbol") return undefined;
+      return elem();
+    },
+    set() { return true; }
+  });
+}
+function noop() {}
+const ctx = {
+  console: { log: noop, warn: noop, error: noop, info: noop },
+  setTimeout, clearTimeout, setInterval: () => 0, clearInterval: noop,
+  Promise, Date, Math, JSON, Intl, Number, String, Object, Array, RegExp, Error, isFinite, parseFloat, parseInt,
+  encodeURIComponent, decodeURIComponent, URL, URLSearchParams, TextEncoder, TextDecoder,
+  document: { getElementById: () => elem(), querySelector: () => elem(), querySelectorAll: () => [], addEventListener: noop, createElement: () => elem(), body: elem(), documentElement: elem(), cookie: "" },
+  location: { pathname: "/screener/", href: "https://screenerlabs.github.io/screener/", search: "", hash: "" },
+  navigator: { userAgent: "node", language: "ar" },
+  localStorage: { getItem: () => null, setItem: noop, removeItem: noop },
+  fetch: () => Promise.reject(new Error("offline")),
+  matchMedia: () => ({ matches: false, addEventListener: noop }),
+  Notification: function () { return {}; },
+  addEventListener: noop, removeEventListener: noop, dispatchEvent: noop
+};
+ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
+vm.createContext(ctx);
+process.on("unhandledRejection", noop);
+for (const f of ["bh-rules.js", "bh-adv.js", "bh-day.js", "bh-playbook.js", "bh-ma.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f });
+}
+try { vm.runInContext(main, ctx, { filename: "site_index.html" }); } catch (e) { /* إقلاع الصفحة محتاج متصفح — الدوال اتعرفت قبله */ }
+
+/* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
+function payloadRow(over) {
+  return Object.assign({
+    ticker: "OHI", name: "Omega Healthcare Investors", price: 48.0, changePct: 0.52,
+    relVolume: 1.9, dollar20: 93146625.6, atr: 0.8886, atrPct: 1.8512, hi52: 0.9162, sma50: 47.03,
+    grade: "C", fin: 93, gradeWhy: ["notNear"], headline: "", newsUrl: null,
+    levels: { dS: [[46.89, 16], [45.11, 16]], dR: [[49.39, 7], [52.39, 1]], wS: [], wR: [] },
+    plan: { entry: 48.0, stop: 46.2229, target: 52.39, rr: 2.47, maxDays: 20, riskBudget: 50.0,
+      size: { shares: 10.4167, risk: 18.51, capital: 500.0, est_round_trip_cost: 1.7 } },
+    planWhy: null, nextEarnings: "2027-02-03"
+  }, over || {});
+}
+/* نفس السهم زي ما بييجي من فحص الجاينرز (شموع 5 دقايق + خبر) */
+function scanRow(over) {
+  const bars = [];
+  for (let k = 0; k < 12; k++) bars.push([1766000100 + k * 300, 48 + k * 0.01, 48.2 + k * 0.01, 47.9 + k * 0.01, 48.1 + k * 0.01, 1000 + k * 10]);
+  return Object.assign({
+    t: "OHI", name: "Omega Healthcare Investors", price: 48.0, chg: 0.52, ok: true, why: [],
+    g: { news: { main: { type: "earnings", title: "Omega Healthcare beats on revenue", publisher: "Wire", url: "https://example.com/n1" }, impact: "high", items: [], hasNews: true, tone: "pos" },
+         plan: { entry: 48.0, stop: 46.2229, target: 52.39 }, status: "triggered", orHigh: 48.2, orLow: 47.1 },
+    cat: { hasNews: true, tone: "pos", offering: false, bankrupt: false, heads: [{ title: "Omega Healthcare beats on revenue", tone: "pos", url: "https://example.com/n1", time: null }] },
+    bars: bars, vwap: [48.1, 48.3, 48.4],
+    zone: { status: "ok", best: { bot: 46.8, top: 46.9, tfs: ["D", "W"] }, near: [{ tf: "D", kind: "sup", lo: 46.8, hi: 46.9 }, { tf: "D", kind: "res", lo: 52.3, hi: 52.5 }] },
+    conf: { items: [{ k: "aboveVwap", val: 48.1, ok: true }] }, pats: [{ k: "bullFlag", side: "bull" }],
+    pats2: null, pend: null, main: "orb",
+    orb: { plan: { entry: 48.0, stop: 46.2229, target: 52.39, shares: 10.4, loss: 18.5, profit: 45.7, rr: 2.47, stopPct: 3.7, targetPct: 9.15, feeIn: 0.85, feeTarget: 0.85 }, orHigh: 48.2, orLow: 47.1, gapper: false, status: "triggered" },
+    vw: { plan: null }, x: { close: 48, sma20: 47.65, sma50: 47.03 }
+  }, over || {});
+}
+/* صف اللوزرز (قبل الفتح) */
+function fadeRow(over) {
+  return Object.assign({
+    t: "OHI", name: "Omega Healthcare Investors", price: 8.2, chg: -12.4, prevClose: 9.36,
+    session: "pre", preHigh: 8.6, preLow: 8.0,
+    sev: { lvl: 1, label: "خبر عام", title: "Omega Healthcare cuts guidance", src: "Wire", at: null },
+    fin: { score: 70 }, cov: { ok: false, rvol: 1.2, turn: 0.1 }, ok: true, why: [],
+    tp: { src: "res", res: 8.9, tf: "1d", rr: 2.1 },
+    plan: { entry: 8.2, stop: 7.9, target: 8.9, shares: 60, loss: 18, profit: 42, rr: 2.33, stopPct: 3.66, targetPct: 8.54, feeIn: 0.8, feeTarget: 0.8 }
+  }, over || {});
+}
+
+let n = 0;
+const t = (name, fn) => { fn(); n++; console.log("ok  " + name); };
+
+const BOARD = payloadRow();
+const HEADLINE_ROW = payloadRow({ headline: "Omega Healthcare beats on revenue", newsUrl: "https://example.com/n1" });
+function setBoard(rows) { ctx.applyPicks([], { stocks: rows, picks: [] }); }   /* نفس مسار الصفحة اللي بيحمّل اللوحة المنشورة */
+setBoard([BOARD]);
+
+const SECTIONS = [
+  ["signal", 'class="small sigline"'],
+  ["top", 'class="top"'],
+  ["news", "newsx"],
+  ["catalyst", 'class="small dayheads"'],
+  ["setup", null],
+  ["chart", 'class="chart"'],
+  ["plan", 'class="keys"'],
+  ["earnings", 'class="small earnline"'],
+  ["form", "data-dayentry="],
+  ["tradingview", 'class="tvl"'],
+  ["paper", ":paper"],
+  ["real", ":real"]
+];
+const present = (html, mark) => mark && html.indexOf(mark) >= 0;
+const order = (html) => SECTIONS.filter(([, m]) => present(html, m)).map(([k]) => k);
+
+t("نفس السهم: كارت الأكثر نشاطاً فيه كل أقسام كارت الجاينرز بنفس الترتيب", () => {
+  const gainers = ctx.dayLongCard(scanRow(), 0, "long");
+  const mostActive = ctx.maCard(HEADLINE_ROW, 0);   /* نفس السهم بنفس الخبر عشان المقارنة تكون عادلة */
+  const gOrder = order(gainers), mOrder = order(mostActive);
+  assert.ok(gOrder.length >= 8, "كارت الجاينرز مرسومش كامل: " + gOrder.join(","));
+  assert.deepStrictEqual(mOrder, gOrder, "ترتيب الأقسام مختلف");
+});
+
+t("الفرق الوحيد: التقدير وسببه ظاهرين على كارت الأكثر نشاطاً بس", () => {
+  const gainers = ctx.dayLongCard(scanRow(), 0, "long");
+  const mostActive = ctx.maCard(HEADLINE_ROW, 0);
+  assert.ok(mostActive.indexOf('class="grade C"') >= 0, "التقدير C مش ظاهر");
+  assert.ok(mostActive.indexOf("تقدير C") >= 0, "سبب التقدير مش مكتوب");
+  assert.ok(gainers.indexOf('class="grade C"') < 0, "كارت الجاينرز مابيعرضش تقدير");
+});
+
+t("مربع الخبر بيظهر على التلات كروت لما فيه خبر", () => {
+  assert.ok(ctx.maCard(payloadRow({ headline: "Omega Healthcare beats on revenue", newsUrl: "https://example.com/n1" }), 0).indexOf("newsx") >= 0, "الأكثر نشاطاً");
+  assert.ok(ctx.dayLongCard(scanRow(), 0, "long").indexOf("newsx") >= 0, "الجاينرز");
+  assert.ok(ctx.fadeCard(fadeRow(), 0).indexOf("newsx") >= 0, "اللوزرز");
+});
+
+t("لما مفيش خبر الكارت بيقول «مفيش خبر» مش بيسكت", () => {
+  const ma = ctx.maCard(payloadRow(), 0);
+  assert.ok(ma.indexOf("مفيش خبر") >= 0, "كارت الأكثر نشاطاً");
+  assert.ok(ma.indexOf("newsx") < 0, "مفيش مربع شرح من غير خبر");
+  const g = ctx.dayLongCard(scanRow({ g: { news: { hasNews: false, main: null, items: [], impact: "none" }, plan: null, status: null } }), 0, "long");
+  assert.ok(g.indexOf("مفيش خبر") >= 0, "كارت الجاينرز");
+});
+
+t("نتايج الشركة الجاية بتظهر على التلات كروت من البايلود", () => {
+  for (const [name, html] of [["Most Active", ctx.maCard(payloadRow(), 0)],
+                              ["Gainers", ctx.dayLongCard(scanRow(), 0, "long")],
+                              ["Losers", ctx.fadeCard(fadeRow(), 0)]]) {
+    assert.ok(html.indexOf('class="small earnline"') >= 0, name + ": السطر مش موجود");
+    assert.ok(html.indexOf("2027-02-03") >= 0, name + ": التاريخ مش ظاهر");
+  }
+});
+
+t("ولو التاريخ مش منشور، التلات كروت بتقول غير متاح", () => {
+  setBoard([payloadRow({ nextEarnings: null })]);
+  for (const [name, html] of [["Most Active", ctx.maCard(payloadRow({ nextEarnings: null }), 0)],
+                              ["Gainers", ctx.dayLongCard(scanRow(), 0, "long")],
+                              ["Losers", ctx.fadeCard(fadeRow(), 0)]]) {
+    assert.ok(html.indexOf("غير متاح — التاريخ مش منشور") >= 0, name + ": مفيش «غير متاح»");
+  }
+  setBoard([BOARD]);
+});
+
+t("الحقول اللي اتوصلت النهارده كلها على كارت الأكثر نشاطاً", () => {
+  const html = ctx.maCard(payloadRow(), 0);
+  for (const [label, mark] of [["hi52", "بعيد عن أعلى 52 أسبوع"], ["atr", "ATR "], ["atrPct", "1.85%"],
+                               ["sma50", "متوسط 50 يوم"], ["dollar20", "$93.1M"], ["levels.dS", "$46.89"],
+                               ["levels.dR", "$49.39"], ["أقرب دعم", "أقرب دعم تحت السعر"],
+                               ["الهدف", "$52.39"], ["الستوب", "$46.22"], ["TradingView", "tradingview.com/chart"]]) {
+    assert.ok(html.indexOf(mark) >= 0, "الحقل " + label + " مش على الكارت");
+  }
+});
+
+t("سهم من غير خطة: الكارت بيقول مفيش خطة بسببه ومابيديش زرار صفقة", () => {
+  const row = payloadRow({ plan: null, planWhy: "أقرب مقاومة يومي 49.39 بتدي 1:1.45 بس" });
+  const html = ctx.maCard(row, 0);
+  assert.ok(html.indexOf("مفيش خطة") >= 0, "مفيش سطر مفيش خطة");
+  assert.ok(html.indexOf("أقرب مقاومة يومي 49.39") >= 0, "السبب مش مكتوب");
+  assert.ok(html.indexOf(":paper") < 0 && html.indexOf(":real") < 0, "زرار صفقة من غير خطة");
+});
+
+t("سهم من غير مستويات: «غير متاح» بدل ما القسم يختفي", () => {
+  const html = ctx.maCard(payloadRow({ levels: { dS: [], dR: [], wS: [], wR: [] } }), 0);
+  assert.ok(html.indexOf("غير متاح: البايلود المنشور مافيهوش مستويات") >= 0, "قسم المستويات اختفى");
+  assert.ok(html.indexOf("أقرب دعم تحت السعر") >= 0, "سطر أقرب دعم اختفى");
+});
+
+console.log(n + " tests passed");
+process.exit(0);

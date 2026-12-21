@@ -275,6 +275,29 @@ def one_year_stats(sym):
         return None
 
 
+EARN_DATES = {}
+
+
+def next_earnings_date(info):
+    """تاريخ النتايج الجاية من نفس info اللي الدرجة بتستخدمه — من غير أي طلب زيادة للمصدر.
+    بيرجع None لو المصدر ماعندهوش تاريخ، أو لو التاريخ اللي عنده فات خلاص (يبقى مش «جاي»)."""
+    try:
+        ts = None
+        for k in ("earningsTimestampStart", "earningsTimestamp"):
+            v = (info or {}).get(k)
+            if isinstance(v, (int, float)) and v > 0:
+                ts = v
+                break
+        if ts is None:
+            return None
+        d = dt.datetime.fromtimestamp(ts, dt.timezone.utc).astimezone(ET).date()
+        if d < dt.datetime.now(ET).date():
+            return None
+        return d.isoformat()
+    except Exception:
+        return None
+
+
 def light_score(sym, above=None):
     """الدرجة المالية من نفس بنود الصفحة، بدون الأخبار ولا الـ SEC."""
     try:
@@ -283,6 +306,10 @@ def light_score(sym, above=None):
         info = yf.Ticker(sym).info or {}
     except Exception:
         return None
+    try:
+        EARN_DATES[str(sym).upper()] = next_earnings_date(info)
+    except Exception:
+        pass
     m = {
         "pm": num(info.get("profitMargins")), "rg": num(info.get("revenueGrowth")),
         "eg": num(info.get("earningsGrowth")),
@@ -685,6 +712,7 @@ def rank_pool(rows, cfg):
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
         r["_fund"] = fund_pub(finm.get(r["t"]))   # النسب المالية من نفس مصدر الدرجة (finm محلي هنا)
+        r["nextEarnings"] = EARN_DATES.get(str(r["t"]).upper())   # النتايج الجاية — بتتنشر مع الصف
         r["atr"] = st.get("atr")
         r["high52"] = st.get("high52")
         r["atrPct"] = (r["atr"] / P * 100) if (r["atr"] and P) else None
@@ -1753,6 +1781,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "gradeWhy": r.get("gradeWhy") or [], "noData": r.get("rulesFin") is None,
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
             "atr": r.get("atr"), "plan": r.get("plan"),
+            "nextEarnings": r.get("nextEarnings"),
             # متوسطات السهم نفسه من تاريخه اليومي المنشور، عشان الكارت يعرض رقم منشور مش محسوب في الصفحة
             "close": (r.get("_sma") or {}).get("close"), "sma20": (r.get("_sma") or {}).get("sma20"),
             "sma50": (r.get("_sma") or {}).get("sma50"),

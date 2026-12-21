@@ -98,6 +98,32 @@ class FinPipeline(unittest.TestCase):
             self.assertIn(k[0], b["fundamentals"], "المفتاح %s لازم يبقى موجود ولو null" % k[0])
             self.assertIsNone(b["fundamentals"][k[0]])
 
+    def test_next_earnings_is_published(self):
+        """تاريخ النتايج الجاية بيتنشر مع كل صف — الكروت التلاتة بتقراه من البايلود."""
+        U.EARN_DATES.clear()
+        U.EARN_DATES["AAA"] = "2027-02-03"
+        try:
+            rows = self._rows()
+            U.rank_pool(rows, dict(CFG))
+            scan = U.api_scan(rows, 1.1)
+            stocks = {s["ticker"]: s for s in scan["stocks"]}
+            self.assertIn("nextEarnings", stocks["AAA"])
+            self.assertEqual(stocks["AAA"]["nextEarnings"], "2027-02-03")
+            self.assertIsNone(stocks["BBB"]["nextEarnings"], "اللي مالهوش تاريخ بيبقى null مش مخفي")
+        finally:
+            U.EARN_DATES.clear()
+
+    def test_next_earnings_date_from_info(self):
+        import datetime as _dt
+        fut = _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=12)
+        self.assertEqual(U.next_earnings_date({"earningsTimestampStart": fut.timestamp()}),
+                         fut.astimezone(U.ET).date().isoformat())
+        old = _dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(days=40)
+        self.assertIsNone(U.next_earnings_date({"earningsTimestamp": old.timestamp()}),
+                          "تاريخ فات مش نتايج جاية")
+        self.assertIsNone(U.next_earnings_date({}))
+
+
 
 if __name__ == "__main__":
     unittest.main()
