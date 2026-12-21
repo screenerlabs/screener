@@ -99,6 +99,10 @@ runs:
       shell: bash
       run: python3 verify_page.py --site "${{ inputs.site }}" --manifest bh-data-manifest.json --expect "${{ steps.expect.outputs.keys }}"
 
+    - name: Financial pipeline test before publishing
+      shell: bash
+      run: python3 -W ignore -m unittest tests.test_fin_pipeline
+
     - name: Do not roll the site back to an older commit
       id: rollback
       shell: bash

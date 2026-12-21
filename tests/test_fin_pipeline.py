@@ -1,0 +1,103 @@
+# -*- coding: utf-8 -*-
+"""المسار الكامل: rank_pool → api_scan بنفس دوال الكود الحقيقية.
+
+بيغطي الغلطة اللي عدّت الـ47 تيست ووصلت main: NameError على finm جوه api_scan.
+كل الـI/O الخارجي (ياهو/SEC/bh-rules) متبدّل بدائل ثابتة، لكن الحساب والنشر
+بيمشوا في الدوال الحقيقية.
+"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import us_screener as U  # noqa: E402
+
+CFG = {"DEEP_N": 1, "STOP_FLOOR_PCT": 0.02, "RISK_PER_NAME": 25.0, "BOOK_CAPITAL": 500.0,
+       "MAX_POS_PCT": 0.25, "LEVELS_PER_SIDE": 3}
+
+
+def _bars(n=40, start=100.0):
+    out = []
+    for i in range(n):
+        c = start + i * 0.5
+        out.append(["2026-11-%02d" % ((i % 28) + 1), c - 0.2, c + 0.6, c - 0.8, c, 1_000_000 + i])
+    return out
+
+
+def _sec_full():
+    return {"pm": 0.14, "rg": 0.08, "eg": 0.11, "cr": 1.6, "fcf": 8.4e8, "ocf": 9.9e8,
+            "ni": 4.2e9, "eq": 2.0e10, "liab": 8.4e9, "cash": 2.1e9, "shares": 1.5e9}
+
+
+class FinPipeline(unittest.TestCase):
+    def setUp(self):
+        self._saved = {k: getattr(U, k) for k in
+                       ("one_year_stats", "light_score", "sec_fundamentals", "rules_bridge", "_spy20")}
+
+        def stats(sym):
+            return {"high52": 120.0, "atr": 3.0, "above": 2, "bars": _bars()}
+
+        def light(sym, above=None):
+            if sym == "AAA":
+                return 80.0, {"pm": 0.14, "rg": 0.08, "eg": 0.11, "de": 0.4, "cr": 1.6,
+                              "fcf": 8.4e8, "ocf": 9.9e8, "pe": 22.0, "pb": 3.1, "roe": 0.21,
+                              "cash": 2.1e9, "above": above, "rsSpy": None}
+            return None
+
+        def sec(sym):
+            return _sec_full() if sym == "AAA" else None
+
+        def bridge(payload, spy20d, top_n=12):
+            rows = []
+            for s in payload:
+                g = "A" if s["t"] == "AAA" else "C"
+                rows.append({"t": s["t"], "newScore": 0.9 if g == "A" else 0.2,
+                             "newRank": 0.95 if g == "A" else 0.5, "grade": g, "gradeWhy": [],
+                             "plan": {"stop": 94.0, "target": 115.0, "rr": 2.5, "riskPerShare": 6.0,
+                                      "maxDays": 20, "capital": 500.0, "targetFrame": "1d"},
+                             "fin": 80 if g == "A" else None,
+                             "x": {"fin": 80 if g == "A" else None, "finParts": {}}})
+            return {"stocks": rows, "top": ["AAA"]}
+
+        U.one_year_stats = stats
+        U.light_score = light
+        U.sec_fundamentals = sec
+        U.rules_bridge = bridge
+        U._spy20 = lambda: 1.1
+
+    def tearDown(self):
+        for k, v in self._saved.items():
+            setattr(U, k, v)
+
+    def _rows(self):
+        base = {"name": "Fixture Co", "vol": 2_000_000, "avg": 1_500_000, "rel": 1.3,
+                "mcap": 5e9, "dollar": 3e7, "session": "open", "levels": {},
+                "pmH": None, "pmL": None, "split": None, "newsChecked": True,
+                "dilution": False, "newsNegative": False}
+        return [dict(base, t="AAA", price=100.0, chg=1.2),
+                dict(base, t="BBB", price=20.0, chg=-0.5, vol=500_000, rel=0.6, mcap=1e9, dollar=1e7)]
+
+    def test_full_path_publishes_fundamentals(self):
+        rows = self._rows()
+        U.rank_pool(rows, dict(CFG))
+        scan = U.api_scan(rows, 1.1)
+        stocks = {s["ticker"]: s for s in scan["stocks"]}
+
+        for t, s in stocks.items():
+            self.assertIn("fundamentals", s, "الصف %s مش فيه fundamentals" % t)
+            self.assertIsInstance(s["fundamentals"], dict)
+
+        a = stocks["AAA"]
+        self.assertEqual(a["grade"], "A")
+        for k in ("pe", "pb", "roe"):
+            self.assertIsNotNone(a["fundamentals"][k], "صف A من غير %s" % k)
+        self.assertGreater(a["fundamentals"]["pe"], 0)
+
+        b = stocks["BBB"]
+        for k in U.CARD_FIN:
+            self.assertIn(k[0], b["fundamentals"], "المفتاح %s لازم يبقى موجود ولو null" % k[0])
+            self.assertIsNone(b["fundamentals"][k[0]])
+
+
+if __name__ == "__main__":
+    unittest.main()

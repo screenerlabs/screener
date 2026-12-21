@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 echo "::group::JS tests"; npm test; echo "::endgroup::"
+echo "::group::Financial pipeline (rank_pool -> api_scan)"; python3 -W ignore -m unittest tests.test_fin_pipeline -v; echo "::endgroup::"
 echo "::group::Python regression tests"; python3 -W ignore -m unittest discover -s tests -v; echo "::endgroup::"
 echo "::group::One rules library (no hand copy in the page sources)"; python3 ci/inline_libs.py --check-source site_index.html site_preview.html; echo "::endgroup::"
 echo "::group::One publish path"; python3 ci/check_workflows.py; echo "::endgroup::"
