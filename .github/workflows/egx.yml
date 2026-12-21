@@ -79,6 +79,7 @@ jobs:
           if [ -f bh-playbook.js ]; then cp bh-playbook.js site/; fi
           SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
           sed -i "s/__BUILD__/${SHA}/g" site/index.html
+          sed -i "s/__BUILD__/${SHA}/g" site/manifest.webmanifest
           mkdir -p site/data/api && cp data/premarket_log.json site/data/api/premarket_log.json 2>/dev/null || true
           cp data/events.json site/data/api/events.json 2>/dev/null || true
           cp data/news.json site/data/api/news.json 2>/dev/null || true
