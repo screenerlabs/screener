@@ -2755,6 +2755,14 @@ def main():
         _n_sma = sum(1 for _r in rows if _r.get("_sma"))
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
+        # سجل التجميد: صورة اليوم، append-only (ملف جديد لو اليوم اتسجل قبل كده)
+        try:
+            import freeze_log
+            _build = (os.environ.get("GITHUB_SHA") or "")[:7] or "local"
+            _p = freeze_log.write(args.site, _scan, _build)
+            log("  سجل التجميد: %s" % os.path.basename(_p))
+        except Exception as e:
+            log("  تحذير: سجل التجميد ما اتكتبش: %s" % e)
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), _scan, rows=rows, min_ratio=0.5, board=True)
         # ملف ما قبل الفتح: نفس البايلود بالحرف، بيخرج في نافذة ما قبل الافتتاح بس، وبختم generated_at
         # زي باقي الملفات. كان بييجي من نسخة قديمة من السكريبت (اتشالت)، فالقسم كان بيطلع فاضي/404.

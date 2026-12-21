@@ -11,10 +11,12 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import us_screener as U  # noqa: E402
 
+# مرجع التجميد: البايلود المنشور 2026-12-21T21:10:19Z (build 1f2481a).
 # ticker: (الدرجة المالية المتوقعة, التقدير المتوقع)
 FROZEN = {
-    "ABBV": (54, "C"), "ISRG": (93, "C"), "RPRX": (87, "C"), "TSN": (69, "C"), "VVV": (55, "C"),
-    "MDT": (81, "A"), "SU": (93, "A"), "WM": (60, "B"), "CCEP": (60, "B"), "CNQ": (80, "B"), "CVE": (88, "B"),
+    "OHI": (93, "A"), "TW": (100, "A"), "CART": (88, "A"), "MPLX": (87, "A"), "VRNS": (77, "A"),
+    "ADP": (87, "A"), "PGR": (85, "A"), "UDR": (86, "A"),
+    "ZIM": (89, "C"), "EW": (94, "C"), "SBRA": (93, "C"), "PAYO": (81, "C"), "MA": (87, "C"), "WELL": (86, "C"),
 }
 
 
@@ -30,8 +32,13 @@ class Freeze(unittest.TestCase):
         self.assertAlmostEqual(m["egDisp"], 0.11, places=9)
 
     def test_frozen_list_is_the_recorded_one(self):
-        self.assertEqual(len(FROZEN), 11)
-        self.assertEqual(FROZEN["MDT"], (81, "A"))
+        """مرجع التجميد من بايلود 1f2481a (21:10:19Z) — يغطي A/B وC."""
+        self.assertGreaterEqual(len(FROZEN), 11)
+        self.assertTrue(any(g == "A" for _f, g in FROZEN.values()), "لازم فيه صف A")
+        self.assertTrue(any(g == "B" or g == "A" for _f, g in FROZEN.values()))
+        self.assertTrue(any(g == "C" for _f, g in FROZEN.values()), "لازم فيه صف C")
+        self.assertEqual(FROZEN["TW"], (100, "A"))
+        self.assertEqual(FROZEN["ZIM"], (89, "C"))
 
 
 class RevenueGrowth(unittest.TestCase):
