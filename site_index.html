@@ -2259,6 +2259,13 @@ async function pollBoard() {
     const v = String(j.v || "");
     if (!v) return;
     buildLine(v);
+    /* التاب اللي فاتح بيتنقل لوحده على النسخة الجديدة: نفس المسار مع بصمة البناء،
+       مع الحفاظ على الـ query والـ hash. لو فيه فحص شغال بنستنى لحد ما يخلص. */
+    const _mine = (PAGE_BUILD && PAGE_BUILD !== "__BUILD__") ? PAGE_BUILD : "";
+    if (v && _mine && v !== _mine && !busy) {
+      const u = "./" + v + "/" + location.search + location.hash;
+      if (!location.pathname.startsWith("./" + v + "/")) { location.replace(u); return; }
+    }
     state.boardPublishedAt = j.at || state.boardPublishedAt || "";
     if (!boardVerSeen) { boardVerSeen = v; state.boardVer = v; try { render(); } catch (e) {} return; }
     if (v === boardVerSeen) { try { render(); } catch (e) {} return; }
