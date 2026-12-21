@@ -5118,12 +5118,13 @@ async function dayClick(e) {
   if (e.target.closest("[data-dayprescan]")) { dayScan("pre"); return true; }
   const lb = e.target.closest("[data-daylog]"); if (!lb) return false;
   const [kind, i, type] = lb.dataset.daylog.split(":"), r = state["day" + kind]?.rows?.[+i]; if (!r) return true;
-  if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول، أو BH_DB برة.", "Trades need this page inside Claude while signed in, or BH_DB outside.") + "</b>"); return true; }
+  /* كل دوسة بترد على الزرار نفسه، نجاح أو رفض بسبب مكتوب */
+  const _fb = msg => { const old = lb.textContent; lb.textContent = String(msg).slice(0, 44); setTimeout(() => { try { if (lb.isConnected) lb.textContent = old; } catch (e2) {} }, 3200); };
+  if (!db) { const m = L("الصفقات محتاجة تسجيل دخول من جوه Claude", "Trades need a sign-in inside Claude"); _fb(m); setStatus("<b>" + m + "</b>"); return true; }
   const ds = BHDay.dayState(TR, today(), type);
-  if (ds.locked) { setStatus("<b>" + (ds.why === "loss" ? L("اليوم مقفول: الخسارة وصلت 50$. ارجع بكرة.", "The day is locked: the loss reached $50. Come back tomorrow.") : L("اليوم مقفول: عملت صفقتين خلاص.", "The day is locked: two trades already.")) + "</b>"); return true; }
+  if (ds.locked) { const m = ds.why === "loss" ? L("اليوم مقفول: الخسارة وصلت 50$ — ارجع بكرة", "day locked: the loss reached $50 — come back tomorrow") : L("اليوم مقفول: عملت صفقتين خلاص — ارجع بكرة", "day locked: two trades already — come back tomorrow"); _fb(m); setStatus("<b>" + m + "</b>"); return true; }
   const inp = document.querySelector(`[data-dayentry="${kind}:${i}"]`), ent = n(inp?.value);
   const p = dayPlanFor(kind, +i, ent);
-  const _fb = msg => { const b2 = lb; const old = b2.textContent; b2.textContent = String(msg).slice(0, 42); setTimeout(() => { try { if (b2.isConnected) b2.textContent = old; } catch (e2) {} }, 3000); };
   if (!p) {
     const _t = kind === "short" ? null : dayLongPlanParts(r, ent);
     const why = _t && _t.src === "below2" ? L(`مفيش هدف 1:2 (أقرب مقاومة 1:${_t.rr != null ? f2(_t.rr) : "—"})`, `no 1:2 target (nearest resistance 1:${_t.rr != null ? f2(_t.rr) : "—"})`)
