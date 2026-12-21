@@ -4491,11 +4491,8 @@ function dayChartHTML(r, opt) {
   const _best = r.zone && r.zone.best;
   if (_best && _best.top > 0) {
     const bt = _best.tfs || [];
-    for (const z of _zs) {
-      if (z.kind !== "sup" || !bt.includes(z.tf)) continue;
-      const gap = Math.max(Y(z.lo) - Y(_best.top), Y(_best.bot) - Y(z.hi), 0);
-      if (gap <= 14) { z.lo = _best.bot; z.hi = _best.top; }
-    }
+    /* الفريمات اللي بتعمل الدعم المشترك بيتـرسم مكانها شريط واحد بأرقامه هو، مش شريطين */
+    _zs = _zs.filter(z => !(z.kind === "sup" && bt.includes(z.tf)));
     for (const tf of bt) _zs.push({ tf, kind: "sup", lo: _best.bot, hi: _best.top });
   }
   const _pgap = (q, z) => Math.max(Y(q.hi) - Y(z.lo), Y(z.hi) - Y(q.lo), 0);   // المسافة الرأسية بالبكسل بين شريطين
