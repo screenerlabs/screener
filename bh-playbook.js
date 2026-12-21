@@ -33,7 +33,8 @@
     gainers: { minGap: 0.10, minPrice: 1, maxPrice: 20, minDollarVol: 1e6, needNews: true,
       orBars: 3,          // opening range = first 15 minutes (3 x 5m)
       lastSlot: 18,       // the break must come by the 11:00 bar (slot 18), as in the backtest
-      minRR: 2, maxStopPct: 0.15 },
+      minRR: 2, maxStopPct: 0.15,
+      skipBuyoutTarget: false },   // true = a stock with a takeover offer on it is left out of Gainers (needs the owner's OK)
     losers: { maxChg: -0.10, minPrice: 1, maxPrice: 20, minDollarVol: 1e6 },
     minRR: 2, frames: ["5m", "30m", "1h", "D"],
     support: { minKinds: 2, tolPct: 0.006, maxBelow: 0.15, stopBuf: 0.005, maxStopPct: 0.08, minStopPct: 0.003 }
@@ -70,6 +71,115 @@
     const killL = types.filter(t => (TYPES.find(x => x[0] === t) || [])[4]);
     return { hasNews: found.length > 0, tone: c.tone, main, types, items: found.slice(0, 3), impact: main ? main.impact : "none",
       killGainers: killG, killLosers: killL, impactNote: "estimate by news type, not measured" };
+  }
+
+  /* ---------- plain-language news explainer (display only) ----------
+     explain(news, {name, ticker, price, prevClose, target}) -> {kind, what, move, watch, facts, offer} or null when there is no headline.
+     Every text is [ar, en]. Fixed texts by news type, read from the headline alone: no scoring, no forecast, no advice.
+     It never changes the pick, the plan or the rank. */
+  const EXPLAIN = {
+    buyoutTarget: { what: ["فيه جهة عايزة تشتري الشركة دي.", "Another party wants to buy this company."],
+      move: ["السهم غالباً بيقفز مرة واحدة قرب سعر العرض، وبعدها حركته بتضعف لأن سعر العرض بيبقى زي سقف.", "The stock usually jumps once towards the offer price, then goes quiet because the offer acts like a ceiling."],
+      watch: ["لو العرض اترفض أو اتلغى، السهم ممكن يرجع قرب سعره القديم. ولو ظهر عرض أعلى، ممكن يطلع تاني.", "If the offer is rejected or dropped, the stock can fall back towards its old price. A higher offer can lift it again."] },
+    buyoutBuyer: { what: ["الشركة دي هي اللي بتشتري شركة تانية.", "This company is the one buying another company."],
+      move: ["كتير السهم بينزل، لأن الشركة بتدفع فلوس أو بتستلف أو بتصدر أسهم. وممكن يطلع لو السوق شايف الصفقة مفيدة.", "The stock often dips, because the company spends cash, borrows or issues shares. It can rise if the market likes the deal."],
+      watch: ["حجم الصفقة بالنسبة لحجم الشركة، وهتتدفع كاش ولا أسهم.", "The size of the deal against the company's own size, and whether it is paid in cash or shares."] },
+    buyoutBroken: { what: ["صفقة أو عرض استحواذ اترفض أو اتلغى.", "A takeover deal or offer was rejected or called off."],
+      move: ["الشركة اللي كانت هتتشرى غالباً بتنزل ناحية سعرها قبل العرض.", "The company that was to be bought usually falls towards its price before the offer."],
+      watch: ["ممكن يظهر عرض معدّل أو مشتري تاني.", "A revised offer or another buyer can still appear."] },
+    buyoutUnclear: { what: ["خبر استحواذ أو اندماج، والعنوان مش موضّح الشركة دي بتشتري ولا بتتشرى ولا بتبيع جزء منها.", "A takeover or merger headline that doesn't make clear whether this company is buying, being bought or selling a part."],
+      move: ["الفرق كبير: اللي بتتشرى غالباً بتقفز وبعدها تهدى، واللي بتشتري كتير بتنزل.", "It matters: the one being bought usually jumps then goes quiet, the buyer often dips."],
+      watch: ["افتح الخبر واعرف دور الشركة، وسعر العرض لو موجود.", "Open the story and check the company's role, and the offer price if there is one."] },
+    offering: { what: ["الشركة بتبيع أسهم جديدة عشان تجيب فلوس، أو قدمت ورق يسمح لها بكده.", "The company is selling new shares to raise cash, or filed papers that allow it."],
+      move: ["غالباً ضغط على السعر، لأن عدد الأسهم بيزيد ونصيب كل سهم بيقل.", "Usually pressure on the price: more shares means a smaller slice for each one."],
+      watch: ["سعر الطرح: السهم كتير بيتشد ناحيته.", "The offering price: the stock is often pulled towards it."] },
+    bankruptcy: { what: ["خطر إفلاس أو شطب من البورصة.", "A risk of bankruptcy or delisting."],
+      move: ["حركة عنيفة في الاتجاهين، والاتجاه العام غالباً لتحت.", "Violent moves both ways, with the general direction usually down."],
+      watch: ["في الإفلاس، أصحاب الأسهم آخر ناس بتاخد فلوس، وممكن ماياخدوش حاجة.", "In a bankruptcy, shareholders are paid last and may get nothing."] },
+    legal: { what: ["خبر قضية أو تحقيق يخص الشركة.", "A lawsuit or an investigation about the company."],
+      move: ["التحقيق الرسمي بيضغط على السعر. إعلانات مكاتب المحاماة كتيرة وتأثيرها غالباً ضعيف.", "An official investigation weighs on the price. Law-firm notices are common and usually matter little."],
+      watch: ["مين اللي بيحقق: جهة حكومية ولا مكتب محاماة بيدوّر على عملاء.", "Who is behind it: a government body, or a law firm looking for clients."] },
+    fda: { what: ["خبر عن دواء أو جهاز طبي: قرار من FDA أو نتيجة تجربة.", "News about a drug or medical device: an FDA decision or a trial result."],
+      move: ["من أقوى الأخبار حركةً، والاتجاه حسب النتيجة نفسها.", "Among the strongest movers; the direction depends on the result itself."],
+      watch: ["المرحلة: موافقة نهائية غير تجربة أولية. وشركات الأدوية الصغيرة كتير بتطرح أسهم بعد القفزة.", "The stage: a final approval is not an early trial. Small drug companies often sell shares after a jump."] },
+    earnings: { what: ["الشركة أعلنت نتايج أعمالها، أو قربت تعلنها.", "The company reported its results, or is about to."],
+      move: ["السعر بيتحرك على الفرق بين النتيجة واللي كان متوقع، مش على الربح نفسه.", "The price moves on the gap between the result and what was expected, not on the profit itself."],
+      watch: ["توقعات الشركة للفترة الجاية ممكن تقلب الاتجاه حتى لو النتيجة حلوة.", "The company's outlook can flip the direction even when the result is good."] },
+    guidance: { what: ["الشركة قالت توقعاتها للفترة الجاية أو عدّلتها.", "The company gave or changed its outlook."],
+      move: ["رفع التوقعات بيدعم السعر، وخفضها بيضغط عليه.", "A raised outlook supports the price, a cut weighs on it."],
+      watch: ["التوقعات الجديدة أعلى ولا أقل من اللي السوق كان مستنيه.", "Whether the new outlook is above or below what the market expected."] },
+    contract: { what: ["الشركة أعلنت عقد أو شراكة أو اتفاق.", "The company announced a contract, partnership or agreement."],
+      move: ["ممكن يدعم السعر لو المبلغ كبير بالنسبة لإيراداتها. من غير أرقام، الحركة كتير بتهدى بسرعة.", "It can support the price if the amount is large against its revenue. With no numbers, the move often fades fast."],
+      watch: ["قيمة العقد ومدته واسم العميل مكتوبين ولا لأ.", "Whether the value, the length and the customer's name are stated."] },
+    analyst: { what: ["محلل غيّر رأيه في السهم أو السعر اللي متوقعه.", "An analyst changed a rating or a price target."],
+      move: ["تأثيره غالباً محدود وقصير، ولوحده نادراً ما يفسر قفزة كبيرة.", "Usually a limited, short effect; it rarely explains a big jump by itself."],
+      watch: ["لو السهم طالع جامد، دوّر على سبب تاني.", "If the stock is up a lot, look for another reason."] },
+    product: { what: ["الشركة أعلنت منتج جديد أو براءة اختراع أو إصدار.", "The company announced a new product, patent or release."],
+      move: ["التأثير غالباً محدود لحد ما يبان في المبيعات.", "Usually a limited effect until it shows in sales."],
+      watch: ["الخبر فيه أرقام أو عملاء حقيقيين، ولا كلام دعاية.", "Whether it has numbers or real customers, or is just promotion."] },
+    other: { what: ["العنوان مش داخل تحت نوع معروف عندنا.", "The headline doesn't match a type we know."],
+      move: ["مانقدرش نقول تأثيره من العنوان لوحده.", "Its effect can't be told from the headline alone."],
+      watch: ["افتح الخبر واقراه، واتأكد إنه عن الشركة دي فعلاً.", "Open the story, read it, and check it is really about this company."] }
+  };
+  const DEAL = "(?:offers?|merger|deal|bid|proposals?|buyout|acquisition|takeover)";
+  const RX = {
+    broken: new RegExp("\\b(?:terminat\\w*|reject\\w*|withdr[ae]w\\w*|call(?:s|ed)? off|abandon\\w*)\\s+(?:[\\w.$'’-]+\\s+){0,4}?" + DEAL + "\\b|\\b" + DEAL + "\\s+(?:is |was |has been )?(?:terminated|rejected|withdrawn|called off|collapses|falls through)", "i"),
+    part: /\b((?<!per[\s-])unit|division|business|subsidiary|assets?|stake|portfolio|property|properties|facility|rights)\b/i,
+    // the company before these words is the one being bought, the one after them is the buyer
+    passive: /\b(to be (?:acquired|bought|taken private)|(?:is |being |been )?(?:acquired|bought|taken private) by|receiv(?:es|ed) (?=.*\b(?:offer|proposal|bid)\b)|gets? (?=.*\b(?:offer|proposal|bid)\b))/i,
+    // the company before these words is the buyer, the one after them is being bought
+    active: /\b(to (?:acquire|buy)|acquires?|acquired|buys?|offers to (?:acquire|buy)|(?:makes?|made|submits?|submitted|launch(?:es|ed)?) (?:[\w.$'’-]+ ){0,6}?(?:offer|proposal|bid)|(?:completes?|completed|announces?|closes?) (?:the )?acquisition of|tender offer for)/i
+  };
+  const GENERIC = /^(the|inc|corp|corporation|company|co|ltd|limited|plc|lp|llc|sa|nv|ag|group|holdings?|new|first|american|united|global|international|national|general|class|common|stock)$/i;
+  const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /* where this company is named in a headline: its ticker, or the first distinctive word of its name */
+  function nameHits(title, o) {
+    const w = String(o.name || "").split(/[^\p{L}\p{N}&]+/u).filter(x => x.length > 2 && !GENERIC.test(x))[0];
+    const out = [];
+    if (w) for (const m of title.matchAll(new RegExp("(?<![\\p{L}\\p{N}])" + esc(w) + "(?![\\p{L}\\p{N}])", "giu"))) out.push(m.index);
+    if (o.ticker) for (const m of title.matchAll(new RegExp("(?<![A-Za-z0-9])" + esc(String(o.ticker)) + "(?![A-Za-z0-9])", "g"))) out.push(m.index);
+    return out;
+  }
+  /* buyoutTarget | buyoutBuyer | buyoutBroken | buyoutUnclear, from one merger headline */
+  function dealRole(full, o) {
+    if (RX.broken.test(full)) return "buyoutBroken";
+    // a headline can hold two stories split by ";": read the one that holds the deal
+    const title = full.split(";").find(c => RX.passive.test(c) || RX.active.test(c)) || full;
+    if (RX.part.test(title)) return "buyoutUnclear";
+    const p = RX.passive.exec(title), a = p ? null : RX.active.exec(title), m = p || a;
+    if (!m) return "buyoutUnclear";
+    const hits = nameHits(title, o), before = hits.some(i => i < m.index), after = hits.some(i => i > m.index);
+    if (before === after) return "buyoutUnclear";                       // not named, or named on both sides: don't guess
+    return before === !!p ? "buyoutTarget" : "buyoutBuyer";
+  }
+  function offerPrice(title, price) {
+    const m = /\$\s?(\d+(?:\.\d+)?)[\s-]*(?:in cash[\s-]*)?(?:per|a|\/)[\s-]*(?:common[\s-]*|ordinary[\s-]*)?(?:share|unit|ads)\b/i.exec(title);
+    const v = m ? parseFloat(m[1]) : null;
+    return v > 0 && (!(price > 0) || (v > price * 0.3 && v < price * 4)) ? v : null;
+  }
+  function explain(news, opt) {
+    const o = opt || {}, m = news && news.main; if (!m) return null;
+    let kind = m.type, offer = null;
+    const price = num(o.price), pc = num(o.prevClose), target = num(o.target), facts = [];
+    if (kind === "merger") {
+      const heads = [m].concat(news.items || []).filter((h, i, a) => h && h.type === "merger" && a.findIndex(x => x.title === h.title) === i);
+      const roles = heads.map(h => dealRole(String(h.title || ""), o));
+      kind = roles.includes("buyoutBroken") ? "buyoutBroken" : roles.find(r => r !== "buyoutUnclear") || "buyoutUnclear";
+      if (roles.includes("buyoutTarget") && roles.includes("buyoutBuyer")) kind = "buyoutUnclear";
+      if (kind === "buyoutTarget") for (const h of heads) { offer = offerPrice(String(h.title || ""), price); if (offer) break; }
+    }
+    if (offer) {
+      const f = v => v.toFixed(2), pct = v => (Math.abs(v) * 100).toFixed(1) + "%";
+      facts.push([`سعر العرض في العنوان: $${f(offer)}.`, `Offer price in the headline: $${f(offer)}.`]);
+      if (price > 0) { const d = offer / price - 1;
+        facts.push(Math.abs(d) < 0.0005 ? ["السعر دلوقتي عند سعر العرض.", "The price is at the offer now."]
+          : d > 0 ? [`من السعر دلوقتي لسعر العرض: ${pct(d)}.`, `From the price now up to the offer: ${pct(d)}.`]
+          : [`السعر دلوقتي أعلى من العرض بـ ${pct(price / offer - 1)}.`, `The price is ${pct(price / offer - 1)} above the offer now.`]); }
+      if (price > 0 && pc > 0 && pc < price) facts.push([`لو رجع لإقفال امبارح ($${f(pc)}): نزول ${pct(pc / price - 1)}.`, `Back to yesterday's close ($${f(pc)}) would be a ${pct(pc / price - 1)} drop.`]);
+      if (target > offer) facts.push([`هدف الخطة ($${f(target)}) أعلى من سعر العرض.`, `The plan's target ($${f(target)}) is above the offer price.`]);
+    }
+    const t = EXPLAIN[kind] || EXPLAIN.other;
+    return { kind: EXPLAIN[kind] ? kind : "other", what: t.what, move: t.move, watch: t.watch, facts, offer };
   }
 
   /* ---------- opening range breakout on today's 5m bars ----------
@@ -119,6 +229,7 @@
     const nw = newsRead(s, asOf);
     if (G.needNews && !nw.hasNews) why.push("noNews");
     if (nw.killGainers.length) why.push("badNews:" + nw.killGainers.join(","));
+    if (G.skipBuyoutTarget) { const x = explain(nw, { name: s.name, ticker: s.ticker, price: pre }); if (x && x.kind === "buyoutTarget") why.push("buyoutTarget"); }
     const out = { ok: false, why, stage: "pick", gap: r2(gap * 100), price: rp(pre), dv20: dv, news: nw };
     if (why.length) return out;
     // the session is open only when today's bars exist: s.session "pre" (the pre-market scan) or bars of an older day (asOf) -> wait
@@ -242,7 +353,7 @@
     || (((b.support || {}).n || 0) - ((a.support || {}).n || 0)) || ((b.dv20 || 0) - (a.dv20 || 0)) || ((a.chg || 0) - (b.chg || 0)));
 
   const WHY_AR = { noPremarket: "مفيش سعر قبل الافتتاح", gapSmall: "الفجوة أقل من 10%", dropSmall: "النزول أقل من 10%", under1: "السعر أقل من 1$", over20: "السعر أكتر من 20$",
-    noVolume: "حجم التداول مش معروف", thin: "السيولة أقل من مليون دولار في اليوم", noNews: "مفيش خبر",
+    noVolume: "حجم التداول مش معروف", thin: "السيولة أقل من مليون دولار في اليوم", noNews: "مفيش خبر", buyoutTarget: "عليه عرض استحواذ",
     waitOpen: "مستني الافتتاح", buildingRange: "بيتكوّن أعلى وأقل سعر في أول 15 دقيقة", waitBreak: "أمر شراء مستني كسر أعلى أول 15 دقيقة",
     triggered: "اتكسر أعلى أول 15 دقيقة: اتشرى", noBreak: "ما كسرش أعلى أول 15 دقيقة لحد 11:00", stopTooWide: "الستوب بعيد أوي (أكتر من 15%)",
     noShares: "الحجم صفر بعد حد الـ25$", noBars: "مفيش شموع", noConfluence: "مفيش دعم بيتفق عليه مؤشرين", waitBounce: "مستني تأكيد الارتداد",
@@ -250,5 +361,5 @@
   const NEWS_AR = { bankruptcy: "إفلاس/شطب", offering: "طرح أسهم", legal: "قضية/تحقيق", merger: "استحواذ/اندماج", fda: "FDA/تجارب", earnings: "نتايج أعمال",
     guidance: "توقعات", contract: "عقد/شراكة", analyst: "محللين", product: "منتج", other: "خبر تاني" };
 
-  return { RULES, TYPES, IMPACT, newsRead, orb, gainers, gainersRank, confluence, target, buildPlan, bounceConfirmed, punch, punchRank, WHY_AR, NEWS_AR };
+  return { RULES, TYPES, IMPACT, newsRead, EXPLAIN, explain, orb, gainers, gainersRank, confluence, target, buildPlan, bounceConfirmed, punch, punchRank, WHY_AR, NEWS_AR };
 });

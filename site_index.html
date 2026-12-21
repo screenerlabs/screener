@@ -61,6 +61,7 @@ button,input,select{font:inherit}
 .pick details.plan>summary::-webkit-details-marker{display:none}
 .pick details.plan[open]>summary{background:var(--soft);color:var(--ink)}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
+.newsx{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;line-height:1.7}.newsx ul{margin:4px 0;padding-inline-start:18px}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 12px;background:color-mix(in srgb,var(--warn) 14%,transparent);font-size:13px;border:0;color:var(--ink);cursor:pointer;min-height:40px}
 .pill i{width:9px;height:9px;border-radius:50%;background:var(--warn)}
 .pill .tk{font-size:17px}
@@ -3464,11 +3465,11 @@ function punchCard(r, i) {
   const p = r.plan, bc = r.bounce || {};
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span> <span class="chip">${L("الأكثر نشاطاً", "Most Active")}</span></div><span class="num">$${f2(r.price)} <small class="down">${f2(r.chg)}%</small></span></div>
     <p class="say">${L(`نازل ${f2(Math.abs(r.chg))}% عن إقفال امبارح (${f2(r.prevClose)}). الشراء من فوق الدعم بعد تأكيد الارتداد — مفيش بيع على المكشوف.`, `Down ${f2(Math.abs(r.chg))}% from yesterday's close (${f2(r.prevClose)}). Buying above support once the bounce is confirmed — no short selling.`)}</p>
-    ${newsHTML(r)}${supHTML(r)}
+    ${newsHTML(r, r)}${supHTML(r)}
     <p class="small"><b>${L("الارتداد", "Bounce")}</b> ${bc.ok ? `<span class="chip good">${L("مؤكد", "confirmed")}</span> ${L("لمس الدعم في آخر 3 شموع وشمعة رجعت فوقه.", "Touched the level in the last 3 bars and a bar closed back above it.")}` : `<span class="chip">${L("لسه مش مؤكد", "not confirmed yet")}</span> ${L("مفيش صفقة غير لما يرتد فوق الدعم.", "No trade until it bounces back above the level.")}`}</p>
     ${playStatus(r)}
     ${r.bars && r.bars.length >= 3 ? dayChartHTML(r, { plan: p }) : ""}
-    ${p ? dayKeys(p, "long") + `<p class="small">${L("الهدف على فريم", "Target on the")} ${tfName(p.frame)} ${L("(مخاطرة : عائد على السعر 1 : " + (p.rrPrice || "—") + ")", "(price risk : reward 1 : " + (p.rrPrice || "—") + ")")}</p>` : `<p class="small"><b class="down">${L("مفيش خطة: ", "No plan: ")}${(r.why || []).map(w => L(P.WHY_AR[String(w).split(":")[0]] || w, String(w).split(":")[0])).join(L("، ", ", ")) || L("—", "—")}</b></p>`}
+    ${p ? dayKeys(p, "long") + `<p class="small">${L("الهدف على فريم", "Target on the")} ${tfName(p.frame)} ${L("(مخاطرة : عائد على السعر 1 : " + (p.rrPrice || "—") + ")", "(price risk : reward 1 : " + (p.rrPrice || "—") + ")")}</p>` : `<p class="small"><b class="down">${L("مفيش خطة: ", "No plan: ")}${(r.why || []).map(w => L(BHPlay.WHY_AR[String(w).split(":")[0]] || w, String(w).split(":")[0])).join(L("، ", ", ")) || L("—", "—")}</b></p>`}
     ${p ? `<div class="dayform"><label>${L("سعر الشراء", "Buy price")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="short:${i}" value="${p.entry}"></label>
       <span class="small" data-dayout="short:${i}"></span>
       <button type="button" data-daylog="short:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="short:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
@@ -3795,10 +3796,18 @@ const CONFL = { aboveVwap: L("فوق VWAP", "above VWAP"), brokeHigh: L("كسر 
 const P2L = { hammer: L("هامر", "hammer"), bullEngulfing: L("ابتلاع صاعد", "bullish engulfing"), morningStar: L("نجمة الصباح", "morning star"), dojiAtSupport: L("دوجي عند دعم", "doji at support"), doubleBottom: L("قاع مزدوج", "double bottom"), invHeadShoulders: L("رأس وكتفين مقلوب", "inverse head and shoulders"), cupHandle: L("كأس ويد", "cup and handle") };
 /* ---------- كارت الجاينرز: الخبر، نطاق أول 15 دقيقة، والحالة (bh-playbook.js) ---------- */
 const NEWS_IMPACT_AR = { high: ["تأثير عالي", "high impact"], medium: ["تأثير متوسط", "medium impact"], low: ["تأثير ضعيف", "low impact"], none: ["مفيش تأثير", "no impact"] };
-const newsHTML = g => {
+/* شرح الخبر ببساطة: نصوص ثابتة حسب نوع الخبر من bh-playbook.js — عرض بس، ومالهاش أي تأثير على الاختيار أو الخطة */
+const newsExplainHTML = (g, row) => {
+  if (!BHPlay.explain) return "";
+  const pl = g.plan || {}, x = BHPlay.explain(g.news, { name: row.name, ticker: row.t, price: n(row.price) ?? n(g.price), prevClose: n(row.prevClose), target: n(pl.target) });
+  if (!x) return "";
+  const li = (ar, en, t) => `<li><b>${L(ar, en)}</b> ${esc(L(...t))}</li>`;
+  return `<div class="small newsx" data-newsx="${esc(x.kind)}"><b>${L("الخبر ده معناه إيه؟", "What does this news mean?")}</b><ul>${li("ببساطة:", "In short:", x.what)}${li("تأثيره على السعر:", "Effect on the price:", x.move)}${li("خد بالك من:", "Watch for:", x.watch)}${x.facts.map(t => `<li>${esc(L(...t))}</li>`).join("")}</ul><small>${L("شرح عام من عنوان الخبر. مش توقع ولا نصيحة شراء أو بيع.", "A general explanation from the headline. Not a forecast, and not advice to buy or sell.")}</small></div>`;
+};
+const newsHTML = (g, row) => {
   const nw = g && g.news, m = nw && nw.main;
   if (!m) return `<p class="small"><b>${L("الخبر", "News")}</b> — ${L("مفيش خبر منشور (مفيش صفقة من غير خبر)", "no published headline (no trade without one)")}</p>`;
-  return `<p class="small"><b>${L("الخبر", "News")}</b> <span class="chip">${esc(L(BHPlay.NEWS_AR[m.type] || m.type, m.type))}</span> <span class="chip ${m.impact === "high" ? "good" : ""}">${L(...(NEWS_IMPACT_AR[nw.impact] || [nw.impact, nw.impact]))}</span> ${esc(String(m.title || "").slice(0, 150))}${m.publisher ? ` <small>· ${esc(m.publisher)}</small>` : ""}</p>`;
+  return `<p class="small"><b>${L("الخبر", "News")}</b> <span class="chip">${esc(L(BHPlay.NEWS_AR[m.type] || m.type, m.type))}</span> <span class="chip ${m.impact === "high" ? "good" : ""}">${L(...(NEWS_IMPACT_AR[nw.impact] || [nw.impact, nw.impact]))}</span> ${esc(String(m.title || "").slice(0, 150))}${m.publisher ? ` <small>· ${esc(m.publisher)}</small>` : ""}</p>${newsExplainHTML(g, row || g)}`;
 };
 const orbHTML = g => {
   const st = g.status, tr = g.trigger, p = g.plan;
@@ -3913,7 +3922,7 @@ function dayLongCard(r, i, kind) {
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
 
-    ${r.g ? newsHTML(r.g) + orbHTML(r.g) : ""}
+    ${r.g ? newsHTML(r.g, r) + orbHTML(r.g) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     ${daySetupHTML(r, !!p)}
     ${dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) })}

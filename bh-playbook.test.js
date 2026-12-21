@@ -66,5 +66,45 @@ chk("before the open -> watch list", P.gainers(Object.assign({}, g0, { session: 
 const rk = P.gainersRank([nb, g, w]);
 chk("rank: bought / pending before out", rk[0].ok && !rk[2].ok, rk.map(r => r.status));
 
+/* ---------- news explainer (display only) ---------- */
+const KN = { name: "KNOT Offshore Partners LP", ticker: "KNOP" };
+const ex = (titles, o) => P.explain(P.newsRead({ news: [].concat(titles).map(title => ({ title })) }), o || {});
+const kd = (title, name, ticker) => { const x = ex(title, { name, ticker }); return x && x.kind; };
+const knop = ["KNOT Offshore Receives $12.50-Per-Unit Cash Acquisition Offer From Knutsen NYK; Shares Up Pre-Bell",
+  "KNOT Offshore Partners LP Receives Buyout Offer from Knutsen NYK Offshore Tankers AS for $12.50 Per Unit",
+  "683 Capital Investor Group Agrees to Withdraw Director Nominations for KNOP Annual Meeting and to Sell Common Units to Knutsen NYK; Knutsen NYK Makes Buyout Offer to KNOP"];
+const kx = ex(knop, Object.assign({ price: 11.75, prevClose: 10, target: 12.55 }, KN));
+chk("KNOP 21 Dec: buyout target, offer 12.50", kx.kind === "buyoutTarget" && kx.offer === 12.5, kx);
+chk("KNOP facts: 6.4% to the offer, 14.9% back, target above the offer", kx.facts.length === 4 && /6\.4%/.test(kx.facts[1][0]) && /14\.9%/.test(kx.facts[2][0]) && /12\.55/.test(kx.facts[3][0]), kx.facts);
+for (const t of knop.slice(0, 2)) chk("KNOP each headline alone = target", kd(t, KN.name, KN.ticker) === "buyoutTarget", [t, kd(t, KN.name, KN.ticker)]);
+chk("the long 683 Capital headline (cut at 160 letters) is never read as a buyer", kd(knop[2], KN.name, KN.ticker) !== "buyoutBuyer", kd(knop[2], KN.name, KN.ticker));
+const cases = [
+  ["Investor drops KNOP board fight; Knutsen NYK Makes Buyout Offer to KNOP", "KNOT Offshore Partners LP", "KNOP", "buyoutTarget"],
+  ["Pfizer to acquire Acme Bio for $5 per share", "Acme Bio Inc", "ACME", "buyoutTarget"],
+  ["Pfizer to acquire Acme Bio for $5 per share", "Pfizer Inc", "PFE", "buyoutBuyer"],
+  ["Pfizer to acquire Acme Bio for $5 per share", "", "", "buyoutUnclear"],
+  ["Acme Bio to be acquired by Pfizer", "Acme Bio Inc", "ACME", "buyoutTarget"],
+  ["Acme Bio to be acquired by Pfizer", "Pfizer Inc", "PFE", "buyoutBuyer"],
+  ["Acme completes acquisition of Beta Labs", "Acme Corp", "ACME", "buyoutBuyer"],
+  ["Acme to acquire robotics business from Beta", "Acme Corp", "ACME", "buyoutUnclear"],
+  ["Acme rejects unsolicited takeover offer from Beta", "Acme Corp", "ACME", "buyoutBroken"],
+  ["Acme and Beta merger terminated", "Acme Corp", "ACME", "buyoutBroken"],
+  ["Acme prices $10M public offering", "Acme Corp", "ACME", "offering"],
+  ["Acme receives FDA approval for its lead drug", "Acme Corp", "ACME", "fda"],
+  ["Acme wins $40M contract with the Navy", "Acme Corp", "ACME", "contract"],
+  ["Why Acme stock is moving today", "Acme Corp", "ACME", "other"]];
+for (const [t, nm, tk, want] of cases) chk("explain: " + t + " / " + (tk || "no name"), kd(t, nm, tk) === want, kd(t, nm, tk));
+chk("no headline -> no explanation", P.explain(P.newsRead({ news: [] })) === null && P.explain(null) === null, 0);
+chk("every news type has a text", P.TYPES.every(t => t[0] === "merger" || P.EXPLAIN[t[0]]), 0);
+const allTxt = Object.values(P.EXPLAIN).flatMap(e => [e.what, e.move, e.watch]);
+chk("every text is Arabic + English", allTxt.every(t => t.length === 2 && /[؀-ۿ]/.test(t[0]) && /^[\x20-\x7e]+$/.test(t[1])), 0);
+chk("no buy/sell advice in the texts", !allTxt.some(t => /اشتري|اشتروا|بيع السهم|ادخل|اخرج|\b(you should|buy now|sell now|we recommend)\b/i.test(t.join(" "))), 0);
+// the pick, the plan and the rank stay the same; leaving takeover stocks out is a switch, off by default
+const gk = Object.assign({}, g0, KN, { news: knop.map(title => ({ title })) });
+chk("takeover stock: pick and plan unchanged by default", P.RULES.gainers.skipBuyoutTarget === false && P.gainers(gk).ok === g.ok && JSON.stringify(P.gainers(gk).plan) === JSON.stringify(g.plan), P.gainers(gk).why);
+P.RULES.gainers.skipBuyoutTarget = true;
+chk("switch on: takeover target is out, FDA stock and the buyer stay", P.gainers(gk).why.includes("buyoutTarget") && P.gainers(g0).ok && !P.gainers(Object.assign({}, gk, { name: "Knutsen NYK", ticker: "KNYK" })).why.includes("buyoutTarget"), P.gainers(gk).why);
+P.RULES.gainers.skipBuyoutTarget = false;
+
 console.log(`${checks - bad}/${checks} playbook checks passed`, { gainer: [g.status, g.orHigh, g.orLow, g.plan && [g.plan.entry, g.plan.stop, g.plan.target, g.plan.shares]] });
 process.exit(bad ? 1 : 0);
