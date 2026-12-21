@@ -1665,7 +1665,7 @@ const catLabel = (cat, m) => cat === "short" && m === "EGX" ? L("تجنّب", "A
 /* طلب فحص جديد عند كل فتح أو تحديث للصفحة: الوركر بيبعت الفحص في الخلفية،
    والصفحة بتفضل تعرض النتيجة المنشورة بطابعها لحد ما البناء الجديد ينزل وبتحدث لوحدها.
    العنوان بيتحط هنا بعد نشر الوركر (besshawk-refresh). */
-const REFRESH_URL = "";
+const REFRESH_URL = "https://besshawk-refresh.mohmed-elbess2018.workers.dev";
 const LOADED_BUILD = (document.querySelector('script[src*="?v="]') || {}).src || "";
 let _refreshPoll = null;
 async function requestRefresh(manual) {
@@ -1676,8 +1676,8 @@ async function requestRefresh(manual) {
     if (j && j.started) {
       setStatus(L("طلبت فحص جديد… الفحص بيشتغل في الخلفية على السيرفر، والصفحة هتتحدث لوحدها لما يخلص. النتيجة اللي تحت منشورة من آخر بناء، وطابع وقتها معاها.", "A new scan was requested… it runs in the background on the server and this page reloads itself when it lands. The result below is the last published build, with its timestamp."));
       startRefreshPoll();
-    } else if (manual) {
-      setStatus(L("فيه فحص شغال دلوقتي — الصفحة هتتحدث لوحدها لما يخلص.", "A scan is already running — the page reloads itself when it finishes."));
+    } else {
+      setStatus(L("فيه فحص شغال دلوقتي على السيرفر — النتيجة اللي تحت منشورة من آخر بناء، والصفحة هتتحدث لوحدها لما الفحص الجديد يخلص.", "A scan is already running on the server — the result below is the last published build, and the page reloads itself when the new one lands."));
       startRefreshPoll();
     }
     return j;
