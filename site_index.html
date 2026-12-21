@@ -4718,8 +4718,32 @@ function daySignalLine(r) {
   const warn = warnBits.length ? `<span class="chip bad">${L("تحذير عكسي: " + warnBits.join(L("، ", ", ")), "against the trade: " + warnBits.join(", "))}</span> ` : "";
   const near = dayZonesForChart(r);
   const nSup = near.filter(z => z.kind === "sup").length, nRes = near.filter(z => z.kind === "res").length;
+  /* أقرب دعم/مقاومة بنفس مناطق الشارت بالظبط: الدعم المشترك بياخد مكان فريماته زي ما المستطيل بيعمل */
+  const _px = n(r.price) ?? (bars.length ? n(bars[bars.length - 1][4]) : null);
+  const _best = r.zone && r.zone.best;
+  const _bt = (_best && _best.tfs) || [];
+  let _drawn = near.filter(z => z.kind === "sup" && !_bt.includes(z.tf)).map(z => ({ lo: n(z.lo), hi: n(z.hi), tfs: [z.tf] }));
+  if (_best && n(_best.top) > 0) _drawn.push({ lo: n(_best.bot), hi: n(_best.top), tfs: _bt.slice() });
+  const _drawnRes = near.filter(z => z.kind === "res").map(z => ({ lo: n(z.lo), hi: n(z.hi), tfs: [z.tf] }));
+  const _vals = near.flatMap(z => [n(z.lo), n(z.hi)]).filter(v => v > 0);
+  const _range = _vals.length ? Math.max(..._vals) - Math.min(..._vals) : 0;
+  const _tol = _range * 14 / 266;
+  const _band = (list, pickFn) => {
+    const z = pickFn(list);
+    if (!z) return null;
+    const grp = list.filter(q => q.kind === z.kind && Math.max(q.lo, z.lo) - Math.min(q.hi, z.hi) <= _tol);
+    return { lo: Math.min(...grp.map(q => q.lo)), hi: Math.max(...grp.map(q => q.hi)), tfs: [...new Set(grp.flatMap(q => q.tfs))] };
+  };
+  const _supB = _px > 0 ? _band(_drawn, L2 => L2.filter(q => q.hi < _px).sort((a, b) => b.hi - a.hi)[0]) : null;
+  const _resB = _px > 0 ? _band(_drawnRes, L2 => L2.filter(q => q.lo > _px).sort((a, b) => a.lo - b.lo)[0]) : null;
+  const _tfTxt = b => b.tfs.map(tfName).join("+");
+  const zoneTxt2 = _px > 0
+    ? (_supB ? L(`قريب من دعم ${_tfTxt(_supB)} ${f2(_supB.lo)}–${f2(_supB.hi)} (بعيد ${((_px - _supB.hi) / _px * 100).toFixed(1)}%)`, `near ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${((_px - _supB.hi) / _px * 100).toFixed(1)}% away)`)
+        : L("مفيش دعم تحت السعر في المدى", "no support under the price in range"))
+      + (_resB ? L(` · وفوقه مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${((_resB.lo - _px) / _px * 100).toFixed(1)}%)`, ` · above it ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${((_resB.lo - _px) / _px * 100).toFixed(1)}% away)`) : "")
+    : "";
   const sideNote = (nSup || nRes) ? (nSup && nRes ? "" : `<span class="chip">${nSup ? L("الشارت فيه دعم بس (مفيش مقاومة فوق السعر في المدى)", "support only on the chart (no resistance above the price in range)") : L("الشارت فيه مقاومة بس (مفيش دعم تحت السعر في المدى)", "resistance only on the chart (no support under the price in range)")}</span> `) : "";
-  return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
+  return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt}${zoneTxt2 ? ` · ${zoneTxt2}` : ""} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
 }
 function dayLongCard(r, i) {
   const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, now = BHDay.plan({ side: "long", entry: r.price });
