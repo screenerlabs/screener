@@ -3524,6 +3524,10 @@ function pickAsDay(s, i) {
   const loss = shares && stop ? (P - stop) * shares : null, gain = shares && target ? (target - P) * shares : null;
   let sup = n(x.sup);
   if (sup != null && P != null && sup >= P) sup = null;   /* دعم فوق الدخول مش دعم */
+  const noPlan = !(stop > 0) || !(target > 0);
+  /* الحجم: من الخطة، وإلا من سقف نص الكتاب — عشان ما يبقاش «—» على صفقة ليها خطة */
+  const _book = n(x.book) ?? (mOf(s) === "EGX" ? 50000 : 1000);
+  const sharesEff = shares != null ? shares : (!noPlan && P > 0 && _book > 0 ? Math.round((_book * .5 / P) * 100) / 100 : null);
   const rr = rrReal(P, stop, target) ?? rr0;
   const atrP = n(x.atr);
   const tgtIs4Atr = !!(atrP && target != null && P != null && Math.abs((target - P) / atrP - 4) < 0.15);
@@ -3536,19 +3540,20 @@ function pickAsDay(s, i) {
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
     ${evLine(s)}
     ${newsLine(s)}
-    <p class="small"><b>${L(`${x.frame ? "الهدف: أول مقاومة تحقق 1:2 — فريم " + FRN(x.frame) : (tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب")} · أقصى مدة ${x.maxDays || 20} جلسة`, `${x.frame ? "Target: first resistance at 1:2 — " + FRN(x.frame) : (tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance")} · max ${x.maxDays || 20} sessions`)}</b>
+    ${noPlan ? `<p class="small"><b class="down">${L(`مفيش خطة: ${x.noTarget || "مفيش مقاومة فوق الدخول تحقق 1:2 على أي فريم"} — مفيش دخول ولا هدف ولا ستوب.`, `No plan: ${x.noTarget || "no resistance above the entry reaches 1:2 on any frame"} — no entry, no target, no stop.`)}</b></p>` : ""}
+    <p class="small"${noPlan ? ' style="display:none"' : ""}><b>${L(`${x.frame ? "الهدف: أول مقاومة تحقق 1:2 — فريم " + FRN(x.frame) : (tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب")} · أقصى مدة ${x.maxDays || 20} جلسة`, `${x.frame ? "Target: first resistance at 1:2 — " + FRN(x.frame) : (tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance")} · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
-    <div class="keys">
+    ${noPlan ? "" : `<div class="keys">
       <div><small>${L("ادخل عند", "Enter at")}</small><span class="num">${cur}${f2(P)}</span></div>
-      <div><small>${L("كام سهم (تقدر تغيّرها)", "Shares (editable)")}</small><input class="shin num" type="number" min="0" step="any" inputmode="decimal" data-sh="${esc(s.t)}" value="${shares != null ? shN(shares) : ""}" placeholder="—" style="width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:inherit;font:inherit;text-align:center;padding:2px 0"><span class="small" style="display:block;margin-top:2px">${sizeBy(s)}</span></div>
+      <div><small>${L("كام سهم (تقدر تغيّرها)", "Shares (editable)")}</small><input class="shin num" type="number" min="0" step="any" inputmode="decimal" data-sh="${esc(s.t)}" value="${sharesEff != null ? shN(sharesEff) : ""}" placeholder="—" style="width:100%;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.25);color:inherit;font:inherit;text-align:center;padding:2px 0"><span class="small" style="display:block;margin-top:2px">${sizeBy(s)}</span></div>
       <div><small>${L("الهدف", "Target")}</small><span class="num up">${cur}${f2(target)}</span></div>
       <div><small>${L("الستوب", "Stop")}</small><span class="num down">${cur}${f2(stop)}</span></div>
-      <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down" data-loss="${esc(s.t)}">${loss != null ? "−" + cur + f2(Math.abs(loss)) : "—"}</span><span class="small" data-riskpct="${esc(s.t)}">${riskPct(s, loss)}</span></div>
-      <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up" data-gain="${esc(s.t)}">${gain != null ? cur + f2(gain) : "—"}</span></div>
+      <div><small>${L("خسارة لو ضرب الستوب", "Loss at stop")}</small><span class="num down" data-loss="${esc(s.t)}">${(sharesEff && stop) ? "−" + cur + f2(Math.abs((P - stop) * sharesEff)) : "—"}</span><span class="small" data-riskpct="${esc(s.t)}">${riskPct(s, loss)}</span></div>
+      <div><small>${L("مكسب لو وصل الهدف", "Gain at target")}</small><span class="num up" data-gain="${esc(s.t)}">${(sharesEff && target) ? cur + f2((target - P) * sharesEff) : "—"}</span></div>
       <div><small>${L("لو فتح على فجوة -10%", "If it gaps -10%")}</small><span class="num down" data-gap="${esc(s.t)}">${gapLoss(s, shares)}</span></div>
       <div><small>${L("العائد للمخاطرة (من الأسعار)", "Reward / risk (from the prices)")}</small><span class="num">${rr != null ? f2(rr) + "×" : "—"}</span></div>
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
-    </div>
+    </div>`}
     ${chartWrap(s)}
     <div class="dayform">${stop && target ? `<button type="button" data-paper="${esc(s.t)}">${L("صفقة ورقية", "Paper trade")}</button>` : ""}<button type="button" data-focus="${esc(s.t)}">${L("كل التفاصيل", "All details")}</button><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
@@ -3577,7 +3582,14 @@ function applyPicks(list, payload) {
   for (const st of list) {
     const tk = U(st.t), p = pk.get(tk), q = sm.get(tk);
     const plan = p || (q && q.plan);
-    if (!plan) continue;
+    if (!plan) {
+      /* السيرفر مبيبعش خطة لما مفيش مقاومة 1:2 — فمينفعش نعرض أرقام قديمة من جلسة فاتت */
+      if (st.x && (st.x.stop != null || st.x.target != null)) {
+        st.x = Object.assign({}, st.x, { stop: null, target: null, frame: null, size: null, rr: null,
+          noTarget: (q && q.noTarget) || (p && p.noTarget) || L("مفيش مقاومة بتحقق 1:2 على أي فريم", "no resistance reaches 1:2 on any frame") });
+      }
+      continue;
+    }
     const price = n(st.price) ?? n(plan.price) ?? n(plan.entry);
     /* تقييم الملف المنشور هو المرجع: بيغلب أي تقييم محفوظ في المتصفح */
     st.x = Object.assign({}, st.x || {}, {
@@ -4941,10 +4953,8 @@ function dayPlanFor(kind, i, entryOverride) {
     return BHPlay.makePlan(entry, entry * (1 - pl.stopPct / 100), entry * (1 + pl.targetPct / 100));
   }
   const t = dayLongPlanParts(r, entryOverride);
-  if (t.plan) return t.plan;
-  /* مقاومة قريبة أوي: بنسيب الخطة فاضية والكارت بيشرح ليه */
-  if (t.src === "tight") return null;
-  return BHDay.plan({ side: "long", entry: entryOverride != null && entryOverride > 0 ? entryOverride : (dayMainPlan(r) || r.zone?.plan || {}).entry || r.price });
+  /* مفيش مقاومة تحقق 1:2 = مفيش خطة خالص. مفيش خطة بديلة من المتصفح */
+  return t.plan || null;
 }
 async function dayClick(e) {
   if (e.target.closest("[data-dayprescan]")) { dayScan("pre"); return true; }
