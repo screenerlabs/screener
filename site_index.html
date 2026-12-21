@@ -4781,7 +4781,11 @@ function dayBarHTML() {
 }
 function daySetupHTML(r, hasPlan) {
   const B = BHDay.BASELINE, tr = r.trend || {};
-  const trend = tr.known ? (tr.ok ? `<span class="chip good">${L("اتجاه يومي صاعد ✓", "Daily uptrend ✓")}</span>` : `<span class="chip bad">${L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span>`) : `<span class="chip">${L("الاتجاه اليومي مش معروف", "Daily trend unknown")}</span>`;
+  /* المتوسطات بأرقامها: الإقفال ومتوسط 20 ومتوسط 50 على الفريم اليومي، والسعر فوقهم ولا تحتهم */
+  const _mv = (v) => (v != null ? "$" + f2(v) : "—");
+  const trend = tr.known
+    ? `<span class="chip ${tr.ok ? "good" : "bad"}">${tr.ok ? L("اتجاه يومي صاعد ✓", "Daily uptrend ✓") : L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span> <span class="small">${L(`فريم يومي: الإقفال ${_mv(tr.close)} ${tr.close > tr.sma20 ? "فوق" : "تحت"} متوسط 20 يوم ${_mv(tr.sma20)}، ومتوسط 20 ${tr.sma20 > tr.sma50 ? "فوق" : "تحت"} متوسط 50 يوم ${_mv(tr.sma50)}`, `daily frame: close ${_mv(tr.close)} ${tr.close > tr.sma20 ? "above" : "below"} the 20-day average ${_mv(tr.sma20)}, and the 20-day ${tr.sma20 > tr.sma50 ? "above" : "below"} the 50-day ${_mv(tr.sma50)}`)}</span>`
+    : `<span class="chip">${L("الاتجاه اليومي مش معروف — أقل من 50 جلسة يومية، فمفيش متوسط 50", "Daily trend unknown — fewer than 50 daily sessions, so no 50-day average")}</span>`;
   const o = r.orb || {}, v = r.vw || {};
   const orbTxt = o.gapper ? (o.status === "waiting" ? (hasPlan ? L(`فاتح +${f2(o.gap)}%: أمر شراء عند كسر قمة أول 5 دقايق ${f2(o.plan.entry)}، والستوب تحت قاعها ${f2(o.plan.stop)}. لحد 11 الصبح نيويورك (6 المغرب القاهرة).`, `Opened +${f2(o.gap)}%: buy-stop over the first 5-minute high ${f2(o.plan.entry)}, stop under its low ${f2(o.plan.stop)}. Until 11:00 New York.`)
     : L(`فاتح +${f2(o.gap)}%: مستني كسر قمة أول 5 دقايق لحد 11 الصبح نيويورك. مفيش أرقام دخول ولا ستوب على الكارت ده غير لما تبقى فيه خطة تحقق 1:2.`, `Opened +${f2(o.gap)}%: waiting for the first 5-minute high to break before 11:00 New York. No entry or stop numbers on this card until a plan reaches 1:2.`))
@@ -4920,7 +4924,14 @@ function dayLongCard(r, i) {
     ${dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) })}
     <p class="small">${zoneTxt}</p>
     ${r.pats && r.pats.length ? `<p class="small">${L("أشكال على الشارت (مساعدة في القراءة، مش إشارة متجربة):", "Chart shapes (reading aids, not tested signals):")} ${dayPatHTML(r.pats)}</p>` : ""}
-    ${r.conf ? `<p class="small">${L("تأكيدات الصعود: ", "Bullish confirmations: ")}${r.conf.items.map(c => `<span class="chip ${c.ok ? "good" : ""}">${c.ok ? "✓" : "✗"} ${CONFL[c.k] || c.k}</span>`).join(" ")}</p>` : ""}
+    ${r.conf ? `<p class="small">${L("تأكيدات الصعود: ", "Bullish confirmations: ")}${r.conf.items.map(c => {
+      const v = c.val != null ? c.val : null;
+      const txt = c.k === "aboveVwap" ? L(`فوق VWAP ${v != null ? "$" + f2(v) : "—"}`, `above VWAP ${v != null ? "$" + f2(v) : "—"}`)
+        : c.k === "brokeHigh" ? L(`كسر أعلى سعر الجلسة ${v != null ? "$" + f2(v) : "—"}`, `broke the session high ${v != null ? "$" + f2(v) : "—"}`)
+        : c.k === "rsiUp" ? L(`RSI(5 دقايق) ${v != null ? f2(v) : "—"} فوق 50 وصاعد`, `5-minute RSI ${v != null ? f2(v) : "—"} above 50 and rising`)
+        : c.k === "greenVol" ? L(`شمعة خضراء بحجم أعلى من متوسط الحجم ${v != null ? v.toLocaleString("en-US") : "—"} سهم لكل شمعة 5 دقايق (متوسط آخر 10 جلسات)`, `green bar on volume above the average volume ${v != null ? v.toLocaleString("en-US") : "—"} shares per 5-minute bar (last 10 sessions)`)
+        : (CONFL[c.k] || c.k);
+      return `<span class="chip ${c.ok ? "good" : ""}">${c.ok ? "✓" : "✗"} ${txt}</span>`; }).join(" ")}</p>` : ""}
     ${r.pend ? `<p class="small"><b>${L(`الدخول المعلّق: ${r.pend.kind === "support" ? "عند الدعم" : "عند VWAP"} $${f2(r.pend.level)} — تحت السعر بـ ${Math.abs(r.pend.distPct)}%`, `Pending entry: ${r.pend.kind === "support" ? "at support" : "at VWAP"} $${f2(r.pend.level)} — ${Math.abs(r.pend.distPct)}% under the price`)}</b></p>` : ""}
     ${r.pats2 && r.pats2.length ? `<p class="small">${L("أنماط مسجّلة (بتتسجل كإشارة، مش حافة متحققة):", "Recorded patterns (logged as a signal, not a validated edge):")} ${r.pats2.map(x => `<span class="chip">${P2L[x.name] || x.name} · ${x.side === "bull" ? L("صعودي", "bullish") : x.side === "bear" ? L("هبوطي", "bearish") : L("غير محدد", "undetermined")} · ${L("فريم 5 دقايق", "5-minute frame")}</span>`).join(" ")}</p>` : ""}
     ${_tp.hi ? `<p class="small">${L(`فوقها مقاومة ${_tp.hi.tf === "W" ? "أسبوعي" : _tp.hi.tf === "M" ? "شهري" : "يومي"} عند $${f2(_tp.hi.res)} — للقراءة بس، مش هدف.`, `Above it there is a ${_tp.hi.tf === "W" ? "weekly" : _tp.hi.tf === "M" ? "monthly" : "daily"} resistance at $${f2(_tp.hi.res)} — for reading only, not the target.`)}</p>` : ""}
