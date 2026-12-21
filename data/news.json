@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T14:15:51.209001-05:00",
+ "updated": "2026-12-21T15:00:17.832129-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -7,17 +7,36 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
+  "ADT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
   "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "TW": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "OHI": {
+   "items": [
+    {
+     "at": "2026-12-18T20:00:00+00:00",
+     "headline": "Omega Announces Fourth Quarter Earnings Release Date and Conference Call - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaDZnQkFsaklZMlFod3MwdVR1RDRKd2QtUE9QTE1VOE9nSWxoTlgxMTJtd2IzTEIwa1B4UzZIOEtHQjcyZUpVa1F0cG9NOW14cnR5a20tbEM0djFhYmlyVFdhRmtjTVR4RmY0N2tlU3gyS2w0cURUMTVtd3V6aXA0Q3plN3NCeElPX0lvUE1tUE9WWkJUX1dDdmdjdFdGLTBNel91TlUzTjM4bTVUNFo3YTJ2em5DSnM2V1dqU1JjSUZ1R2VrRkZlZw?oc=5"
+    },
+    {
+     "at": "2026-12-15T12:05:42+00:00",
+     "headline": "Barclays Upgrades Omega Healthcare Invts to Equal-Weight, Maintains Price Target to $51",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64153126/barclays-upgrades-omega-healthcare-invts-equal-weight-maintains-price-target-51"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-18T20:00:00+00:00",
+   "note": null
   },
   "MPLX": {
    "items": [
@@ -64,31 +83,6 @@
    "newest": "2026-12-21T11:48:18+00:00",
    "note": null
   },
-  "PGR": {
-   "items": [
-    {
-     "at": "2026-12-18T17:47:26+00:00",
-     "headline": "Progressive to buy pet insurer Fetch for $1.2 billion from Warburg Pincus - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUENDdURaWHhvVTNaRlZoUDNpQmdYaUFDU0h3Z1ItZmY4NnpZSnpHcVdzQ01lTVFQNEZiUUhhallYc3ZNeEhxUzZVM0RlLUtYREwxRnQxWHFhZFppT2ZhR1hGeHJ6cHl6NHg5bXR1LW9UYkZkQWtYOTI3aDFlN2pCSUVhZmxnQVJDejY4dHJEZElZYjMyYlZBVjZZU2dITUlh?oc=5"
-    },
-    {
-     "at": "2026-12-18T14:59:19+00:00",
-     "headline": "Progressive To Acquire Fetch Pet Insurance From Warburg Pincus For $1.2 Bln In Cash",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/progressive-acquire-fetch-pet-insurance-warburg-pincus-12-bln-cash"
-    },
-    {
-     "at": "2026-12-18T14:36:34+00:00",
-     "headline": "Wells Fargo Maintains Underweight on Progressive, Lowers Price Target to $193",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64289213/wells-fargo-maintains-underweight-progressive-lowers-price-target-193"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-18T17:47:26+00:00",
-   "note": null
-  },
   "UDR": {
    "items": [
     {
@@ -119,6 +113,31 @@
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
+  },
+  "PGR": {
+   "items": [
+    {
+     "at": "2026-12-18T17:47:26+00:00",
+     "headline": "Progressive to buy pet insurer Fetch for $1.2 billion from Warburg Pincus - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUENDdURaWHhvVTNaRlZoUDNpQmdYaUFDU0h3Z1ItZmY4NnpZSnpHcVdzQ01lTVFQNEZiUUhhallYc3ZNeEhxUzZVM0RlLUtYREwxRnQxWHFhZFppT2ZhR1hGeHJ6cHl6NHg5bXR1LW9UYkZkQWtYOTI3aDFlN2pCSUVhZmxnQVJDejY4dHJEZElZYjMyYlZBVjZZU2dITUlh?oc=5"
+    },
+    {
+     "at": "2026-12-18T14:59:19+00:00",
+     "headline": "Progressive To Acquire Fetch Pet Insurance From Warburg Pincus For $1.2 Bln In Cash",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/progressive-acquire-fetch-pet-insurance-warburg-pincus-12-bln-cash"
+    },
+    {
+     "at": "2026-12-18T14:36:34+00:00",
+     "headline": "Wells Fargo Maintains Underweight on Progressive, Lowers Price Target to $193",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64289213/wells-fargo-maintains-underweight-progressive-lowers-price-target-193"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-18T17:47:26+00:00",
+   "note": null
   },
   "ALL": {
    "items": [
@@ -158,6 +177,31 @@
    "newest": "2026-12-15T21:05:00+00:00",
    "note": null
   },
+  "RPRX": {
+   "items": [
+    {
+     "at": "2026-12-16T18:35:44+00:00",
+     "headline": "Royalty Pharma wins new Buy at Truist on diminished binary risk",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683489-royalty-pharma-wins-new-buy-truist?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-16T11:52:02+00:00",
+     "headline": "Truist Securities Initiates Coverage On Royalty Pharma with Buy Rating, Announces Price Target of $77",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64196349/truist-securities-initiates-coverage-royalty-pharma-buy-rating-announces-price-target-77"
+    },
+    {
+     "at": "2026-12-15T17:10:50+00:00",
+     "headline": "Morgan Stanley Downgrades Royalty Pharma to Equal-Weight, Maintains Price Target to $75",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64173336/morgan-stanley-downgrades-royalty-pharma-equal-weight-maintains-price-target-75"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-16T18:35:44+00:00",
+   "note": null
+  },
   "BMRN": {
    "items": [],
    "count": 0,
@@ -181,25 +225,6 @@
    ],
    "count": 2,
    "newest": "2026-12-21T17:36:45+00:00",
-   "note": null
-  },
-  "ADT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "D": {
-   "items": [
-    {
-     "at": "2026-12-15T15:38:29+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Dominion Energy, Lowers Price Target to $67",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64165753/morgan-stanley-maintains-equal-weight-dominion-energy-lowers-price-target-67"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T15:38:29+00:00",
    "note": null
   },
   "OKE": {
@@ -271,51 +296,13 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "O": {
-   "items": [
-    {
-     "at": "2026-12-19T09:37:01+00:00",
-     "headline": "Realty Income Stock in 5 Years: Here's the Price I Expect",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/realty-income-stock-5-years-heres-price-i-expect"
-    },
-    {
-     "at": "2026-12-16T20:05:01+00:00",
-     "headline": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/realty-income-just-raised-its-dividend-again-heres-how-many-shares-youd-need-1000-dividend"
-    },
-    {
-     "at": "2026-12-15T21:30:04+00:00",
-     "headline": "Realty Income to switch to an UPREIT structure",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683030-realty-income-to-switch-to-an-upreit-structure?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-19T09:37:01+00:00",
-   "note": null
-  },
-  "SU": {
-   "items": [
-    {
-     "at": "2026-12-15T18:36:27+00:00",
-     "headline": "JP Morgan Maintains Overweight on Suncor Energy, Raises Price Target to C$109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64178965/jp-morgan-maintains-overweight-suncor-energy-raises-price-target-c-109"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T18:36:27+00:00",
-   "note": null
-  },
   "WEC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "SHC": {
+  "TW": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -346,31 +333,6 @@
    "newest": "2026-12-17T20:16:50+00:00",
    "note": null
   },
-  "MDT": {
-   "items": [
-    {
-     "at": "2026-12-18T13:25:44+00:00",
-     "headline": "Do Medtronic's Dividends Make Up For Its Lagging Stock?",
-     "source": "Yahoo_Finance",
-     "link": "https://www.trefis.com/stock/mdt/articles/636465/do-medtronic-s-dividends-make-up-for-its-lagging-stock/2026-12-18?.tsrc=rss"
-    },
-    {
-     "at": "2026-12-17T22:07:40+00:00",
-     "headline": "Medtronic Moves Up In Market Cap Rank, Passing CME Group",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/medtronic-moves-market-cap-rank-passing-cme-group"
-    },
-    {
-     "at": "2026-12-17T13:00:54+00:00",
-     "headline": "Medtronic bets on IVL technology in $80M Spectrumedics investment",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683804-medtronic-invests-80m-spectrumedics?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-18T13:25:44+00:00",
-   "note": null
-  },
   "WMB": {
    "items": [
     {
@@ -383,12 +345,6 @@
    "count": 1,
    "newest": "2026-12-19T21:35:02+00:00",
    "note": null
-  },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
   },
   "PEG": {
    "items": [
@@ -422,6 +378,12 @@
    "newest": "2026-12-18T18:14:56+00:00",
    "note": null
   },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
   "MNST": {
    "items": [
     {
@@ -433,6 +395,19 @@
    ],
    "count": 1,
    "newest": "2026-12-18T13:13:55+00:00",
+   "note": null
+  },
+  "D": {
+   "items": [
+    {
+     "at": "2026-12-15T15:38:29+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Dominion Energy, Lowers Price Target to $67",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64165753/morgan-stanley-maintains-equal-weight-dominion-energy-lowers-price-target-67"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-15T15:38:29+00:00",
    "note": null
   },
   "WPC": {
@@ -486,6 +461,19 @@
    "newest": "2026-12-21T15:57:19+00:00",
    "note": null
   },
+  "TRMD": {
+   "items": [
+    {
+     "at": "2026-12-21T07:29:00+00:00",
+     "headline": "TORM plc: Financial Calendar 2027 - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQLUZCRjBzQUpnTG91VzRES1lBc3l1M1IyUjFHa045TUx0OWpDcXZkdFRadWtkcHVUaG16aDN3aGpCc3pmb1Y1ZjZJeFp0NE1xWFRCNF9yMzM4QWhBYk9VcTY0bzFIS2V4c0ZnT3F4V0dxQjl0TktzdUdWSUR1aGdPU2Z4eFR3Y3R2T0hNR0FwR21CZw?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T07:29:00+00:00",
+   "note": null
+  },
   "DTM": {
    "items": [
     {
@@ -505,18 +493,11 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "TRMD": {
-   "items": [
-    {
-     "at": "2026-12-21T07:29:00+00:00",
-     "headline": "TORM plc: Financial Calendar 2027 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQLUZCRjBzQUpnTG91VzRES1lBc3l1M1IyUjFHa045TUx0OWpDcXZkdFRadWtkcHVUaG16aDN3aGpCc3pmb1Y1ZjZJeFp0NE1xWFRCNF9yMzM4QWhBYk9VcTY0bzFIS2V4c0ZnT3F4V0dxQjl0TktzdUdWSUR1aGdPU2Z4eFR3Y3R2T0hNR0FwR21CZw?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T07:29:00+00:00",
-   "note": null
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "APH": {
    "items": [
@@ -531,38 +512,13 @@
    "newest": "2026-12-15T13:28:05+00:00",
    "note": null
   },
-  "INCY": {
-   "items": [
-    {
-     "at": "2026-12-15T11:37:06+00:00",
-     "headline": "Why Is Incyte Stock Going Up?",
-     "source": "Yahoo_Finance",
-     "link": "https://www.trefis.com/stock/incy/articles/635010/why-is-incyte-stock-going-up/2026-12-15?.tsrc=rss"
-    },
-    {
-     "at": "2026-12-14T22:51:51+00:00",
-     "headline": "Incyte Announces Updated Clinical And Translational Data From Its Hematology Portfolio, Including New Phase 1 Findings For INCA033989; Updated INCA033989 Phase 1 Data Show Durable Hemoglobin Improvement",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64147521/incyte-announces-updated-clinical-and-translational-data-its-hematology-portfolio-including-new-phas"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-15T11:37:06+00:00",
-   "note": null
-  },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "PAGP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
   "DLTR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "BAX": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -574,36 +530,17 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "PAA": {
+  "UBS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "AVAH": {
-   "items": [
-    {
-     "at": "2026-12-21T14:40:18+00:00",
-     "headline": "RBC Capital Maintains Outperform on Aveanna Healthcare Hldgs, Raises Price Target to $17",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64336875/rbc-capital-maintains-outperform-aveanna-healthcare-hldgs-raises-price-target-17"
-    },
-    {
-     "at": "2026-12-21T10:00:27+00:00",
-     "headline": "3 Things Investors Should Know About Aveanna's Q3",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/3-things-investors-should-know-about-aveannas-q3"
-    },
-    {
-     "at": "2026-12-15T18:58:20+00:00",
-     "headline": "JP Morgan Maintains Neutral on Aveanna Healthcare Hldgs, Lowers Price Target to $14",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64180212/jp-morgan-maintains-neutral-aveanna-healthcare-hldgs-lowers-price-target-14"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-21T14:40:18+00:00",
-   "note": null
+  "PAA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "WM": {
    "items": [
@@ -636,30 +573,18 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "CVE": {
+  "TSN": {
    "items": [
     {
-     "at": "2026-12-15T18:27:33+00:00",
-     "headline": "JP Morgan Maintains Overweight on Cenovus Energy, Lowers Price Target to C$49",
+     "at": "2026-12-15T10:39:05+00:00",
+     "headline": "Bernstein Upgrades Tyson Foods to Outperform, Raises Price Target to $78",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64178480/jp-morgan-maintains-overweight-cenovus-energy-lowers-price-target-c-49"
+     "link": "https://www.benzinga.com/news/26/12/64151354/bernstein-upgrades-tyson-foods-outperform-raises-price-target-78"
     }
    ],
    "count": 1,
-   "newest": "2026-12-15T18:27:33+00:00",
+   "newest": "2026-12-15T10:39:05+00:00",
    "note": null
-  },
-  "UBS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "TVTX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
   },
   "WES": {
    "items": [
@@ -684,6 +609,31 @@
    ],
    "count": 3,
    "newest": "2026-12-21T14:38:18+00:00",
+   "note": null
+  },
+  "AVAH": {
+   "items": [
+    {
+     "at": "2026-12-21T14:40:18+00:00",
+     "headline": "RBC Capital Maintains Outperform on Aveanna Healthcare Hldgs, Raises Price Target to $17",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64336875/rbc-capital-maintains-outperform-aveanna-healthcare-hldgs-raises-price-target-17"
+    },
+    {
+     "at": "2026-12-21T10:00:27+00:00",
+     "headline": "3 Things Investors Should Know About Aveanna's Q3",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/3-things-investors-should-know-about-aveannas-q3"
+    },
+    {
+     "at": "2026-12-15T18:58:20+00:00",
+     "headline": "JP Morgan Maintains Neutral on Aveanna Healthcare Hldgs, Lowers Price Target to $14",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64180212/jp-morgan-maintains-neutral-aveanna-healthcare-hldgs-lowers-price-target-14"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-21T14:40:18+00:00",
    "note": null
   },
   "LIN": {
@@ -755,6 +705,12 @@
    "newest": "2026-12-16T16:51:31+00:00",
    "note": null
   },
+  "TVTX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
   "TEVA": {
    "items": [
     {
@@ -766,19 +722,6 @@
    ],
    "count": 1,
    "newest": "2026-12-15T13:06:28+00:00",
-   "note": null
-  },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-21T13:43:17+00:00",
-     "headline": "Leerink Partners Maintains Outperform on Genmab, Raises Price Target to $87",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64334654/leerink-partners-maintains-outperform-genmab-raises-price-target-87"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T13:43:17+00:00",
    "note": null
   },
   "HST": {
@@ -806,29 +749,42 @@
    "newest": "2026-12-17T21:36:34+00:00",
    "note": null
   },
+  "NWSA": {
+   "items": [
+    {
+     "at": "2026-12-18T11:12:45+00:00",
+     "headline": "News Corp provides update on stock repurchase program in SEC filing",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-provides-update-on-stock-repurchase-program-in-sec-filing-93CH-5094764"
+    },
+    {
+     "at": "2026-12-15T11:17:13+00:00",
+     "headline": "News Corp updates on $1 billion share repurchase program",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-share-repurchase-program-93CH-5087031"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-18T11:12:45+00:00",
+   "note": null
+  },
   "AQN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "CCEP": {
+  "GMAB": {
    "items": [
     {
-     "at": "2026-12-17T11:55:09+00:00",
-     "headline": "Coca-Cola Europacific Partners becomes the sole Coke bottler across the Nordics and Western Europe",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683762-coca-cola-europacific-partners-becomes-the-sole-coke-bottler-across-the-nordics-and-western-europe?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    },
-    {
-     "at": "2026-12-17T10:59:47+00:00",
-     "headline": "Coca-Cola, CCEP in early talks over Denmark, Finland bottling rights - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQ1ZQRV94XzE4TjNRSm5zTkJzUUhOOVVXWWlnVXZmQzJONWNUZmphRWpkSWRwRE5zUXkxMldmRmIxd3hsUXdDMnIwT25BYS02MjZubGZRdlZrbHF1LU9jRmtwVkdwZTFrNWRLVUZJZ0JZakNqZmxVSzF4QkRYenpXeU52WjlUNmk5dzZ5Vl94TDhyVUdNRi1JaFRTVFFMUWFfWUVIMlZIejVQRVg4Ujd2a1d0TTdPWVB4N3NuaWNfMjctZw?oc=5"
+     "at": "2026-12-21T13:43:17+00:00",
+     "headline": "Leerink Partners Maintains Outperform on Genmab, Raises Price Target to $87",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64334654/leerink-partners-maintains-outperform-genmab-raises-price-target-87"
     }
    ],
-   "count": 2,
-   "newest": "2026-12-17T11:55:09+00:00",
+   "count": 1,
+   "newest": "2026-12-21T13:43:17+00:00",
    "note": null
   },
   "IMAX": {
