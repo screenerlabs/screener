@@ -3739,7 +3739,8 @@ function pickAsDay(s, i) {
       `Grade ${x.grade || "—"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : (x.supPublished ? ` · no support published below the price` : "")}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
-      ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
+      ${(x.missingFin || (x.noFundWhy && x.grade == null)) ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
+    ${(x.noFundWhy && !x.grade) ? `<p class="small"><b class="down">${esc(x.noFundWhy)}</b></p>` : ""}
     ${evLine(s)}
     ${newsLine(s)}
     ${noPlan ? `<p class="small"><b class="down">${L(`مفيش خطة: ${x.noTarget || x.planWhy || "مفيش مقاومة فوق الدخول تحقق 1:2 على أي فريم"} — مفيش دخول ولا هدف ولا ستوب.`, `No plan: ${x.noTarget || "no resistance above the entry reaches 1:2 on any frame"} — no entry, no target, no stop.`)}</b></p>` : ""}
@@ -3802,7 +3803,8 @@ function applyPicks(list, payload) {
       grade: (p && p.grade) || (q && q.grade) || (st.x && st.x.grade),
       newScore: (p && p.newScore) ?? (q && q.newScore) ?? (st.x && st.x.newScore),
       newRank: (p && p.newRank) ?? (q && q.newRank),
-      fin: (st.x && st.x.fin) || null,
+      fin: (q && q.fin) ?? (p && p.fin) ?? (st.x && st.x.fin) ?? null,
+      noFundWhy: (p && p.noFundWhy) || (q && q.noFundWhy) || null,
       stop: plan.stop, target: plan.target, frame: plan.targetFrame || null, book: plan.capital || plan.book || null,
       close: (q && q.close) ?? (st.x && st.x.close), sma20: (q && q.sma20) ?? (st.x && st.x.sma20), sma50: (q && q.sma50) ?? (st.x && st.x.sma50),
       sup: (q && "sup" in q) ? n(q.sup) : (p && "sup" in p ? n(p.sup) : (st.x && st.x.sup)),

@@ -675,10 +675,12 @@ def rank_pool(rows, cfg):
     # قايمة A/B وياخد السبب مكتوب، بدل ما ياخد A أو B على الشموع لوحدها.
     _nofund = 0
     for r in rows:
-        if r.get("grade") in ("A", "B") and r.get("score") is None:
+        if r.get("grade") in ("A", "B") and r.get("rulesFin") is None:
+            miss = [str(m) for m in (r.get("missing") or []) if m]
             r["grade"] = None
-            r["gradeWhy"] = ["البيانات المالية ناقصة — مش متدرّج"]
             r["noFund"] = True
+            r["noFundWhy"] = ("مفيش درجة مالية: ناقص " + "، ".join(miss[:4])) if miss else "مفيش درجة مالية: مفيش بيانات مالية محسوبة للسهم"
+            r["gradeWhy"] = [r["noFundWhy"]]
             _nofund += 1
     if _nofund:
         log(f"  {_nofund} سهم اتشال من قايمة A/B: مفيش درجة مالية")
@@ -1617,6 +1619,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "levels": {k: r.get("levels", {}).get(k) for k in ("dS", "dR", "wS", "wR")},
             "planWhy": r.get("planWhy"), "noTarget": r.get("noTarget"),
             "noData": r.get("rulesFin") is None, "newsChecked": bool(r.get("newsChecked")),
+            "fin": r.get("rulesFin"), "noFundWhy": r.get("noFundWhy"),
             "dilution": bool(r.get("dilution")), "newsNegative": bool(r.get("newsNegative")),
         } for r in rows if r.get("grade") in ("A", "B")],
         "top5": [{

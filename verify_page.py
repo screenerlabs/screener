@@ -61,6 +61,11 @@ for rel in FILES:
         if not (entry and stop and target):
             continue
         n_plan += 1
+        # قاعدة مانعة: مفيش درجة مالية = مفيش A ولا B
+        if "egx" not in rel and str(r.get("grade") or "").upper() in ("A", "B"):
+            fin = num(r.get("fin")) if key != "picks" else num(r.get("fin"))
+            check(fin is not None, tk, "grade",
+                  "درجة %s من غير درجة مالية منشورة (fin)" % r.get("grade"))
         # 1) هدف على مقاومة: فوق الدخول، وفي مدى معقول، والـrr منشور ومطابق للأرقام
         check(target > entry, tk, "target", "الهدف مش فوق الدخول (%s <= %s)" % (target, entry))
         rr_calc = (target - entry) / (entry - stop) if entry > stop else None
