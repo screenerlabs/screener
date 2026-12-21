@@ -4478,21 +4478,28 @@ function dayChartHTML(r, opt) {
   const p = opt.plan !== undefined ? opt.plan : dayMainPlan(r);
   let lo = Math.min(...b.map(z => z.l)), hi = Math.max(...b.map(z => z.h));
   if (r.zone && r.zone.best) lo = Math.min(lo, r.zone.best.bot);
-  for (const z of (r.zone?.near || [])) { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.hi); }
-  if (p) { lo = Math.min(lo, p.stop); hi = Math.max(hi, Math.min(p.target, hi * 1.25)); }
-  for (const ex of (opt.lines || [])) { if (ex.v != null) { lo = Math.min(lo, ex.v); hi = Math.max(hi, ex.v); } }
-  const pad = (hi - lo) * .06 || hi * .02; lo -= pad; hi += pad;
-  const W = 600, Hh = 300, pr = 70, cw = (W - pr - 8) / b.length, Y = v => 10 + (hi - v) / (hi - lo) * (Hh - 34);
-  let g = "";
-  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W - pr + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
-  // مستطيلات الدعم والمقاومة على 5 فريمات
-  for (const z of (r.zone?.near || [])) {
-    const a = Math.max(lo, z.lo), c = Math.min(hi, z.hi); if (c < lo || a > hi) continue;
-    const y1 = Y(c), y2 = Y(a), col = TF_COL[z.tf] || "var(--mute)", isSup = z.kind === "sup";
-    const hh2 = Math.max(6, y2 - y1);
-    const lab = `${isSup ? L("دعم", "sup") : L("مقاومة", "res")} · ${tfName(z.tf)} · ${f2(z.lo)}–${f2(z.hi)}`;
-    g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${hh2.toFixed(1)}" fill="${col}" fill-opacity="${isSup ? .22 : .13}" stroke="${col}" stroke-opacity=".9" stroke-width="1.1" ${isSup ? "" : 'stroke-dasharray="6 3"'}/>`
-      + `<text x="5" y="${(y1 + 12).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" paint-order="stroke" stroke="var(--card)" stroke-width="2.5">${lab}</text>`;
+  /* المناطق: نجمع اللي قريبين من بعض في ليبل واحد (يومي+30د مثلاً)، وبعدين نوزّع الليبلات عشان متتزاحمش */
+  const _zs = (r.zone?.near || []).filter(z => z.hi >= lo && z.lo <= hi);
+  const grps = [];
+  for (const z of _zs.slice().sort((a, b) => b.hi - a.hi)) {
+    const yc = (Y(z.hi) + Y(z.lo)) / 2;
+    const hit = grps.find(q => q.kind === z.kind && Math.abs(q.yc - yc) < 14);
+    if (hit) { hit.zones.push(z); hit.lo = Math.min(hit.lo, z.lo); hit.hi = Math.max(hit.hi, z.hi); hit.yc = (Y(hit.hi) + Y(hit.lo)) / 2; }
+    else grps.push({ kind: z.kind, lo: z.lo, hi: z.hi, yc, zones: [z] });
+  }
+  grps.sort((a, b) => a.yc - b.yc);
+  let lastLabY = -1e9;
+  for (const grp of grps) {
+    const y1 = Y(grp.hi), y2 = Y(grp.lo), isSup = grp.kind === "sup";
+    const col = TF_COL[grp.zones[0].tf] || "var(--mute)";
+    const tfs = [...new Set(grp.zones.map(z => z.tf))].map(tfName).join("+");
+    let ly = Math.max(11, y1 + 12);
+    if (ly < lastLabY + 13) ly = lastLabY + 13;
+    if (ly > Hh - 16) ly = Hh - 16;
+    lastLabY = ly;
+    const lab = `${isSup ? L("دعم", "sup") : L("مقاومة", "res")} · ${tfs} · ${f2(grp.lo)}–${f2(grp.hi)}`;
+    g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(6, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity="${isSup ? .22 : .13}" stroke="${col}" stroke-opacity=".9" stroke-width="1.1" ${isSup ? "" : 'stroke-dasharray="6 3"'}/>`
+      + `<text x="5" y="${ly.toFixed(1)}" font-size="11" font-weight="700" fill="${col}" paint-order="stroke" stroke="var(--card)" stroke-width="2.5">${lab}</text>`;
   }
   // المنطقة المشتركة
   if (r.zone?.best) { const y1 = Y(r.zone.best.top), y2 = Y(r.zone.best.bot); g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(3, y2 - y1).toFixed(1)}" fill="var(--up)" fill-opacity=".22" stroke="var(--up)" stroke-width="2"/><text x="${(W - pr) / 2}" y="${(y2 + 13).toFixed(1)}" font-size="12" font-weight="800" fill="var(--up)" text-anchor="middle">${L("الدعم المشترك", "Shared support")} (${r.zone.best.tfs.map(tfName).join("+")})</text>`; }
