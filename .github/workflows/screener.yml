@@ -157,6 +157,18 @@ jobs:
             mkdir -p "site/$PREV"
             curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/$PREV/index.html" -o "site/$PREV/index.html" 2>/dev/null || rm -rf "site/$PREV"
           fi
+          # مسارات بناء قديمة ممكن تكون متحفوظة كأيقونة على التليفون: بنضمن إنها موجودة
+          # عشان build_shell.py يحوّلها لصفحة تحويل للجذر
+          if [ -f old_builds.txt ]; then
+            while read -r ob; do
+              [ -n "$ob" ] || continue
+              [ "$ob" = "$SHA" ] && continue
+              mkdir -p "site/$ob"
+              if [ ! -f "site/$ob/index.html" ]; then
+                curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/$ob/index.html" -o "site/$ob/index.html" 2>/dev/null || echo "" > "site/$ob/index.html"
+              fi
+            done < old_builds.txt
+          fi
           python3 build_shell.py site "$SHA" "$BASEPATH"
           echo "shell: ${BASEPATH}/${SHA}/index.html  previous: ${PREV:-none}"
           grep -o "النسخة: [^<]*" site/index.html | head -1

@@ -47,4 +47,31 @@ a{{color:#ff6b35;font-size:18px}}</style>
 </div></body></html>
 """.format(b=build)
 open(app, "w", encoding="utf-8").write(root)
-print("shell written:", os.path.join(build, "index.html"), "root redirect build:", build)
+
+# أي مسار بناء قديم لسه موجود (أيقونة محفوظة على التليفون مثلاً) بيتحوّل للجذر،
+# والجذر بيودّي على آخر نسخة. من غير جافاسكريبت ومن غير لفّة على نفسه.
+import re
+stub = """<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="cache-control" content="no-store">
+<meta http-equiv="refresh" content="0;url=../">
+<title>BessHawk</title>
+<style>html,body{background:#120d0b;color:#f2e9e4;font-family:system-ui,sans-serif;margin:0}
+.w{max-width:420px;margin:0 auto;padding:48px 20px;text-align:center}
+a{color:#ff6b35;font-size:18px}</style>
+</head><body><div class="w">
+<p>النسخة دي قديمة — بنوديك على آخر نسخة…</p>
+<p><a href="../">افتح آخر نسخة</a></p>
+</div></body></html>
+"""
+n_old = 0
+for name in sorted(os.listdir(site)):
+    d = os.path.join(site, name)
+    if not os.path.isdir(d) or name == build or not re.fullmatch(r"[0-9a-f]{7}", name):
+        continue
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(stub)
+    n_old += 1
+print("shell written:", os.path.join(build, "index.html"), "root build:", build, "old build paths redirected:", n_old)
