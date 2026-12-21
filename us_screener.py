@@ -276,7 +276,8 @@ def one_year_stats(sym):
 def light_score(sym, above=None):
     """الدرجة المالية من نفس بنود الصفحة، بدون الأخبار ولا الـ SEC."""
     try:
-        info = yf.Ticker(sym).info or {}
+        # الأساسيات بقت بتمر بنفس إعادة المحاولة اللي بتجدد الكرمب والكوكي
+        info = yf_retry(lambda: yf.Ticker(sym).info or None, what="أساسيات " + sym) or {}
     except Exception:
         return None
     m = {
@@ -292,6 +293,10 @@ def light_score(sym, above=None):
     fwd, trl = num(info.get("forwardEps")), num(info.get("trailingEps"))
     if m["egFwd"] is None and fwd is not None and trl not in (None, 0) and trl > 0:
         m["egFwd"] = fwd / trl - 1
+    core = [m.get(k) for k in ("pm", "rg", "eg", "de", "cr", "fcf", "ocf")]
+    if all(v is None for v in core):
+        log(f"  {sym}: مفيش بيانات مالية من المصدر — مش هيتدرّج")
+        return None
     sc, _items, _got, _tot = score_metrics(m)
     return sc, m
 
