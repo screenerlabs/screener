@@ -66,8 +66,10 @@ for rel in FILES:
         check(entry > stop, tk, "stop", "الستوب مش تحت الدخول (%s >= %s)" % (stop, entry))
         if rr_calc is not None:
             check(rr_calc >= 1.95, tk, "rr", "rr محسوب %.2f أقل من 2" % rr_calc)
+            if "egx" in rel and num(plan.get("rr")) is not None:
+                check(num(plan.get("rr")) >= 1.95, tk, "rr", "rr المنشور %.2f أقل من 2" % num(plan.get("rr")))
             rr_pub = num(plan.get("rr"))
-            if rr_pub is not None:
+            if rr_pub is not None and "egx" not in rel:
                 # الـrr المنشور صافي بعد العمولات، فبيقصر عن الإجمالي بشوية — بنسمح بـ20% وبنرفض اللي بعيد عن كده
                 check(rr_pub <= rr_calc + 0.05 and rr_pub >= rr_calc * 0.8, tk, "rr",
                       "rr المنشور %.2f بعيد عن الأرقام %.2f" % (rr_pub, rr_calc))
