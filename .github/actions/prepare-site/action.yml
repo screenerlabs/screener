@@ -104,4 +104,5 @@ runs:
       shell: bash
       env:
         BH_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        GITHUB_TOKEN: ${{ github.token }}
       run: bash ci/no_rollback.sh

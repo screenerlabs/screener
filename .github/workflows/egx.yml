@@ -15,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: egx
+  group: site-deploy          # نشر واحد بس في نفس الوقت: egx وscreener ما يشتغلوش متزامنين
   cancel-in-progress: false
 
 jobs:

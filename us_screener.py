@@ -289,6 +289,8 @@ def light_score(sym, above=None):
         "de": (num(info.get("debtToEquity")) / 100.0) if num(info.get("debtToEquity")) is not None else None,
         "cr": num(info.get("currentRatio")), "fcf": num(info.get("freeCashflow")),
         "ocf": num(info.get("operatingCashflow")),
+        "pe": num(info.get("trailingPE")), "pb": num(info.get("priceToBook")),
+        "roe": num(info.get("returnOnEquity")), "cash": num(info.get("totalCash")),
         "egFwd": num(info.get("earningsQuarterlyGrowth")) if num(info.get("earningsGrowth")) is None else None,
         "rec": num(info.get("recommendationMean")),
         "above": above, "rsSpy": None,
@@ -378,8 +380,26 @@ def sec_fundamentals(sym):
     capex, _ = _xbrl_last(facts, "us-gaap", ["PaymentsToAcquirePropertyPlantAndEquipment"])
     if capex is None:
         capex, _ = _xbrl_last(facts, "ifrs-full", ["PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"])
+    liab, _ = _xbrl_last(facts, "us-gaap", ["Liabilities"])
+    if liab is None:
+        liab, _ = _xbrl_last(facts, "ifrs-full", ["Liabilities"])
+    cash, _ = _xbrl_last(facts, "us-gaap", ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"])
+    if cash is None:
+        cash, _ = _xbrl_last(facts, "ifrs-full", ["CashAndCashEquivalents"])
+    shares, _ = _xbrl_last(facts, "dei", ["EntityCommonStockSharesOutstanding"], unit="shares", annual_only=False)
     if rev and ni is not None:
         out["pm"] = ni / rev
+    # أرقام خام من نفس الـXBRL — منها بتتحسب النسب اللي الكارت بيعرضها
+    if ni is not None:
+        out["ni"] = ni
+    if eq:
+        out["eq"] = eq
+    if liab is not None:
+        out["liab"] = liab
+    if cash is not None:
+        out["cash"] = cash
+    if shares:
+        out["shares"] = shares
     if ca and cl:
         out["cr"] = ca / cl
     if ocf is not None:
@@ -399,6 +419,21 @@ def sec_fundamentals(sym):
                     out["rg"] = last / prev - 1
                 break
         if "rg" in out:
+            break
+    # نمو الأرباح: نفس الطريقة على صافي الدخل
+    for ns, tags in (("us-gaap", ["NetIncomeLoss"]), ("ifrs-full", ["ProfitLoss"])):
+        node = facts.get(ns, {})
+        for t in tags:
+            rows = (node.get(t) or {}).get("units", {}).get("USD") or []
+            ann = sorted({(r.get("end"), r.get("val")) for r in rows
+                          if r.get("form") in ("10-K", "20-F", "40-F") and r.get("fp") in ("FY", None) and r.get("val")},
+                         key=lambda z: z[0] or "")
+            if len(ann) >= 2:
+                last, prev = ann[-1][1], ann[-2][1]
+                if prev and prev > 0:
+                    out["eg"] = last / prev - 1
+                break
+        if "eg" in out:
             break
     return out or None
 
@@ -429,6 +464,29 @@ def rules_bridge(stocks, spy20d, top_n=12):
     except Exception as e:
         log(f"  rules_bridge استثناء: {e}")
         return None
+
+
+def _sec_metrics(f, price, above):
+    """أرقام الملف المالي من XBRL: النسب اللي الكارت بيعرضها، من نفس المصدر اللي منه الدرجة.
+    مفيش أي رقم بيتحسب من بره الملف — اللي مش موجود في XBRL بيفضل None."""
+    ni, eq, liab = f.get("ni"), f.get("eq"), f.get("liab")
+    shares, px = f.get("shares"), num(price)
+    mcap = (px * shares) if (px and shares) else None
+    def _div(a, b):
+        try:
+            if a is None or b in (None, 0):
+                return None
+            return a / b
+        except Exception:
+            return None
+    roe = _div(ni, eq) if (eq and eq > 0) else None
+    de = _div(liab, eq) if (eq and eq > 0) else None
+    pe = _div(mcap, ni) if (mcap and ni and ni > 0) else None
+    pb = _div(mcap, eq) if (mcap and eq and eq > 0) else None
+    return {"pm": f.get("pm"), "rg": f.get("rg"), "eg": f.get("eg"), "de": de, "cr": f.get("cr"),
+            "fcf": f.get("fcf"), "ocf": f.get("ocf"), "egFwd": None, "rec": None,
+            "pe": pe, "pb": pb, "roe": roe, "cash": f.get("cash"),
+            "above": above, "rsSpy": None}
 
 
 def rank_pool(rows, cfg):
@@ -466,9 +524,7 @@ def rank_pool(rows, cfg):
         f = sec_fundamentals(r["t"])
         if not f:
             return r["t"], None, None
-        m = {"pm": f.get("pm"), "rg": f.get("rg"), "eg": None, "de": None, "cr": f.get("cr"),
-             "fcf": f.get("fcf"), "ocf": f.get("ocf"), "egFwd": None, "rec": None,
-             "above": (stats.get(r["t"]) or {}).get("above"), "rsSpy": None}
+        m = _sec_metrics(f, r.get("price"), (stats.get(r["t"]) or {}).get("above"))
         sc, _i, _g, _t = score_metrics(m)
         return r["t"], sc, m
     sec_hits = {}
@@ -491,9 +547,7 @@ def rank_pool(rows, cfg):
             f = sec_fundamentals(r["t"])
             if not f:
                 return r["t"], None, None
-            m = {"pm": f.get("pm"), "rg": f.get("rg"), "eg": None, "de": None, "cr": f.get("cr"),
-                 "fcf": f.get("fcf"), "ocf": f.get("ocf"), "egFwd": None, "rec": None,
-                 "above": (stats.get(r["t"]) or {}).get("above"), "rsSpy": None}
+            m = _sec_metrics(f, r.get("price"), (stats.get(r["t"]) or {}).get("above"))
             sc, _i, _g, _t = score_metrics(m)
             return r["t"], sc, m
         with ThreadPoolExecutor(max_workers=6) as ex:
@@ -1602,6 +1656,21 @@ def _spy20():
     return None
 
 
+CARD_FIN = (("pe", "pe"), ("pb", "pb"), ("roe", "roe"), ("profitMargin", "pm"), ("revenueGrowth", "rg"),
+            ("earningsGrowth", "eg"), ("debtToEquity", "de"), ("currentRatio", "cr"), ("freeCashFlow", "fcf"),
+            ("cash", "cash"))
+
+
+def fund_pub(m):
+    """شكل الحقول اللي الكارت بيطبعها، من نفس أرقام الدرجة. اللي مش عندنا بيفضل None — مفيش تخمين."""
+    m = m or {}
+    out = {}
+    for k, src in CARD_FIN:
+        v = m.get(src)
+        out[k] = float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    return out
+
+
 def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ranked=None, detailed_tickers=None):
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
@@ -1670,6 +1739,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "levels": {k: (r.get("levels") or {}).get(k) for k in ("dS", "dR", "wS", "wR")},
             "planWhy": r.get("planWhy"),
             "avgVol10d": r.get("avg"), "session": r.get("session"),
+            # النسب المالية اللي الكارت بيطبعها — من نفس مصدر الدرجة، مش محسوبة في الصفحة
+            "fundamentals": fund_pub(finm.get(r["t"])),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
     }

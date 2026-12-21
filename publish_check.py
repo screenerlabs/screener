@@ -24,6 +24,32 @@ def load(p):
         return None
 
 
+# الحقول المالية اللي الكارت بيعرضها — أي صف A أو B لازم يبقى فيها كلها منشورة
+CARD_FIN_KEYS = ("pe", "pb", "roe", "profitMargin", "revenueGrowth", "earningsGrowth",
+                 "debtToEquity", "currentRatio", "freeCashFlow")
+
+
+def fin_gaps(stocks):
+    """صفوف A/B اللي الحقل المالي نفسه مش موجود فيها خالص. فاضية = تمام.
+
+    الفرق المهم: حقل موجود بقيمة null معناه إن المصدر ماعندهوش الرقم (بنك من غير
+    current ratio مثلاً) — ده مسموح وبيتعرض على الكارت «غير متاح». اللي ممنوع هو
+    إن الحقل ما يكونش في الصف أصلاً، لأن ساعتها الكارت بيقول «بيانات ناقصة» من غير سبب.
+    """
+    gaps = []
+    for s in stocks or []:
+        if str(s.get("grade") or "").upper() not in ("A", "B"):
+            continue
+        f = s.get("fundamentals")
+        if not isinstance(f, dict):
+            gaps.append("%s(كل الحقول المالية مش موجودة)" % (s.get("ticker") or "?"))
+            continue
+        miss = [k for k in CARD_FIN_KEYS if k not in f]
+        if miss:
+            gaps.append("%s(%s)" % (s.get("ticker") or "?", ",".join(miss)))
+    return gaps
+
+
 def check_market(site, sub, mk):
     base = os.path.join(site, "data", "api", sub) if sub else os.path.join(site, "data", "api")
     scan = load(os.path.join(base, "scan.json"))
@@ -40,6 +66,9 @@ def check_market(site, sub, mk):
     no_price = [s.get("ticker") for s in stocks if s.get("price") in (None, "")]
     if no_price:
         errs.append("%s: أسهم من غير سعر: %s" % (mk, ", ".join(str(t) for t in no_price[:6])))
+    gaps = fin_gaps(stocks)
+    if gaps:
+        errs.append("%s: صفوف A/B ناقصة حقول مالية بتظهر على الكارت: %s" % (mk, ", ".join(gaps[:8])))
     missing = []
     thin = []
     for s in stocks:

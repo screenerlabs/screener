@@ -32,7 +32,11 @@ def stock(i, price, grade=None, plan=None):
             "dollar20": 3e7, "atr": round(price * 0.03, 2), "plan": plan, "close": price, "sma20": round(price * 0.98, 2),
             "sma50": round(price * 0.95, 2), "pmHigh": None, "pmLow": None, "split": None,
             "levels": {"dS": [[round(price * 0.95, 2), 2]], "dR": [[round(price * 1.15, 2), 2]], "wS": [], "wR": []},
-            "planWhy": None if plan else "fixture: no plan", "avgVol10d": 1.5e6, "session": "open"}
+            "planWhy": None if plan else "fixture: no plan", "avgVol10d": 1.5e6, "session": "open",
+            # نفس الحقول اللي الكارت بيعرضها — بوابة النشر بتمنع أي صف A/B من غيرها
+            "fundamentals": {"pe": 18.4, "pb": 2.1, "roe": 0.21, "profitMargin": 0.14, "revenueGrowth": 0.08,
+                             "earningsGrowth": 0.11, "debtToEquity": 0.42, "currentRatio": None,   # null = المصدر ماعندهوش الرقم: مسموح
+                             "freeCashFlow": 8.4e8, "cash": 2.1e9}}
 
 
 REF = {"entry": 100.0, "stop": 94.0, "target": 115.0, "rr": 2.5, "riskPerShare": 6.0, "targetFrame": "1d", "maxDays": 20,

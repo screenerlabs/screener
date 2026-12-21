@@ -1741,6 +1741,8 @@ function lvls(a, cls) {
 }
 const yn = v => v == null ? "—" : v ? L("نعم", "Yes") : L("لا", "No");
 
+/* حقل مالي مش موجود في المصدر: «غير متاح» — مش شرطة ومش «بيانات ناقصة» */
+const finTxt = (v, fmt) => (v == null || v === "" ? L("غير متاح", "Not available") : fmt(v));
 function cardHTML(s) {
   const d = s.d || {}, t = s.b || {}, x = s.x || {}, up = (s.chg ?? 0) >= 0;
   let chips = "";
@@ -1828,7 +1830,7 @@ function cardHTML(s) {
 
       <h3>${L("التقدير", "Grade")} ${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}</h3>
       <ul class="facts"><li><span>${L("التقدير الجديد", "New score")}</span><span class="num">${x.newScore ?? "—"}${x.newRank != null ? ` · ${L("أعلى", "top")} ${Math.max(1, Math.round((1 - x.newRank) * 100))}%` : ""}</span></li>
-        <li><span>${L("الدرجة المالية", "Financial score")}</span><span class="num">${s.score ?? L("بيانات مالية ناقصة", "Missing financial data")}</span></li>
+        <li><span>${L("الدرجة المالية", "Financial score")}</span><span class="num">${s.score ?? L("غير متاح", "Not available")}</span></li>
         <li><span>ATR %</span><span class="num">${x.atrPct != null ? x.atrPct.toFixed(1) + "%" : "—"}</span></li>
         <li><span>${L("السعر ÷ أعلى سعر في 52 أسبوع", "Price ÷ 52-week high")}</span><span class="num">${x.hi52 != null ? Math.round(x.hi52 * 100) + "%" : "—"}</span></li>
         <li><span>${L("الترتيب جوه", "Ranked within")}</span><span>${x.rankFrom === "server" ? L("كل الأسهم (السيرفر)", "all stocks (server)") : L("أسهم الفحص ده بس", "this scan's stocks only")}</span></li></ul>
@@ -1875,18 +1877,16 @@ function cardHTML(s) {
       <h3>${L("القوة المالية", "Financial strength")}</h3>
       <div class="score"><span class="num">${sc.score ?? "—"}</span><div class="meter"><i style="width:${sc.score ?? 0}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>
       <ul class="facts">
-        <li><span>${L("هامش الربح", "Profit margin")}</span><span class="num">${fr(f.profitMargin)}</span></li>
-        <li><span>${L("نمو الإيرادات", "Revenue growth")}</span><span class="num">${fr(f.revenueGrowth)}</span></li>
-        <li><span>${L("نمو الأرباح", "Earnings growth")}</span><span class="num">${fr(f.earningsGrowth)}</span></li>
-        <li><span>${L("الدين / حقوق الملكية", "Debt / equity")}</span><span class="num">${n(f.debtToEquity) == null ? "—" : n(f.debtToEquity).toFixed(2)}</span></li>
-        <li><span>${L("نسبة التداول", "Current ratio")}</span><span class="num">${n(f.currentRatio) == null ? "—" : n(f.currentRatio).toFixed(2)}</span></li>
-        <li><span>${L("التدفق النقدي الحر", "Free cash flow")}</span><span class="num">${big(f.freeCashFlow)}</span></li>
-        <li><span>${L("النقدية", "Cash")}</span><span class="num">${big(f.cash)}</span></li>
-        <li><span>${L("نمو الأرباح المتوقع", "Expected EPS growth")}</span><span class="num">${fr(f.forwardEpsGrowth)}</span></li>
-        <li><span>Piotroski F-Score</span><span class="num">${x.fScore != null ? x.fScore + "/9" : "—"}</span></li>
-        <li><span>Altman Z-Score</span><span class="num ${x.distress ? "down" : ""}">${x.altmanZ != null ? x.altmanZ.toFixed(2) : "—"}</span></li>
-        <li><span>${L("المطّلعين (90 يوم)", "Insiders (90 days)")}</span><span>${d.insider && (n(d.insider.buys) != null || n(d.insider.sells) != null) ? `${L("شراء", "buys")} <span class="num">${n(d.insider.buys) ?? 0}</span> · ${L("بيع", "sells")} <span class="num">${n(d.insider.sells) ?? 0}</span>` : "—"}</span></li>
-        <li><span>${L("رأي المحللين", "Analyst rating")}</span><span>${esc((LANG === "en" ? { buy: "Buy", hold: "Hold", sell: "Sell" } : { buy: "شراء", hold: "احتفاظ", sell: "بيع" })[String(f.analystRating || "").toLowerCase()] || "—")}</span></li>
+        <li><span>${L("هامش الربح", "Profit margin")}</span><span class="num">${finTxt(f.profitMargin, fr)}</span></li>
+        <li><span>${L("نمو الإيرادات", "Revenue growth")}</span><span class="num">${finTxt(f.revenueGrowth, fr)}</span></li>
+        <li><span>${L("نمو الأرباح", "Earnings growth")}</span><span class="num">${finTxt(f.earningsGrowth, fr)}</span></li>
+        <li><span>${L("الدين / حقوق الملكية", "Debt / equity")}</span><span class="num">${finTxt(f.debtToEquity, v => n(v).toFixed(2))}</span></li>
+        <li><span>${L("نسبة التداول", "Current ratio")}</span><span class="num">${finTxt(f.currentRatio, v => n(v).toFixed(2))}</span></li>
+        <li><span>${L("مكرر الربحية P/E", "P/E")}</span><span class="num">${finTxt(f.pe, v => n(v).toFixed(1))}</span></li>
+        <li><span>${L("مضاعف الدفترية P/B", "P/B")}</span><span class="num">${finTxt(f.pb, v => n(v).toFixed(2))}</span></li>
+        <li><span>${L("العائد على حقوق الملكية ROE", "ROE")}</span><span class="num">${finTxt(f.roe, fr)}</span></li>
+        <li><span>${L("التدفق النقدي الحر", "Free cash flow")}</span><span class="num">${finTxt(f.freeCashFlow, big)}</span></li>
+        <li><span>${L("النقدية", "Cash")}</span><span class="num">${finTxt(f.cash, big)}</span></li>
       </ul>
       ${d.fundamentalNotes ? `<p class="note" dir="auto">${esc(d.fundamentalNotes)}</p>` : ""}
 
@@ -2639,6 +2639,9 @@ function applyPicks(list, payload) {
   for (const st of list) {
     const tk = U(st.t), p = pk.get(tk), q = sm.get(tk);
     const plan = p || (q && q.plan);
+    /* النسب المالية المنشورة على الصف نفسه: الكارت يعرضها من الملف، مش شرطات لحد ما التحليل يحصل */
+    if (q && q.fundamentals) st.d = Object.assign({}, st.d || {}, { fundamentals: q.fundamentals });
+    if (q && q.fin != null && st.score == null) st.score = q.fin;
     /* متوسطات السهم المنشورة تتحط على الصف سواء عليه خطة أو لأ */
     if (q && (q.sma20 != null || q.close != null)) st.x = Object.assign({}, st.x || {}, { close: q.close, sma20: q.sma20, sma50: q.sma50 });
     if (!plan) {
