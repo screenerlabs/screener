@@ -2315,6 +2315,9 @@ function staleWarn() {
   if (!m || mins == null) return "";
   const fileDate = `${m[1]}-${m[2]}-${m[3]}`;
   const want = lastExpectedSession();
+  /* لو لوحة الجلسة المقفولة المنشورة هي آخر جلسة المفروض تكون موجودة، مفيش تحذير قديم */
+  const _b = String(state.boardAt || "").match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (_b && _b[0] >= want) return "";
   const hhmm = m[4] + ":" + m[5];
   /* ملف جلسة مغلقة: المعيار هو آخر جلسة المفروض تكون موجودة، مش الساعة على الحائط.
      ملف الجمعة اللي بيتقرا الاثنين قبل الفتح هو الصح، مش قديم. */
