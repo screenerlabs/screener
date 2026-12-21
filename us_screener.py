@@ -276,8 +276,9 @@ def one_year_stats(sym):
 def light_score(sym, above=None):
     """الدرجة المالية من نفس بنود الصفحة، بدون الأخبار ولا الـ SEC."""
     try:
-        # الأساسيات بقت بتمر بنفس إعادة المحاولة اللي بتجدد الكرمب والكوكي
-        info = yf_retry(lambda: yf.Ticker(sym).info or None, what="أساسيات " + sym) or {}
+        # الأساسيات: محاولة واحدة سريعة. مفيش انتظار طويل هنا — السهم اللي ملهوش
+        # بيانات مالية بيتشال من قايمة التقييم بدل ما يعلّق الفحص كله.
+        info = yf.Ticker(sym).info or {}
     except Exception:
         return None
     m = {

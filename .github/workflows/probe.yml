@@ -1,0 +1,19 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe Yahoo from this runner
+        run: |
+          set -x
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+          echo "chart:"; curl -s -o /tmp/c.json -w "%{http_code}\n" -A "$UA" "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=5d&interval=1d"
+          head -c 200 /tmp/c.json; echo
+          echo "quoteSummary:"; curl -s -o /tmp/q.json -w "%{http_code}\n" -A "$UA" "https://query1.finance.yahoo.com/v10/finance/quoteSummary/AAPL?modules=summaryDetail"
+          head -c 200 /tmp/q.json; echo
+          echo "crumb:"; curl -s -c /tmp/ck -o /tmp/cr -w "%{http_code}\n" -A "$UA" "https://query1.finance.yahoo.com/v1/test/getcrumb"; cat /tmp/cr; echo
+          echo "quote with cookie+crumb:"; curl -s -b /tmp/ck -o /tmp/q2.json -w "%{http_code}\n" -A "$UA" "https://query1.finance.yahoo.com/v7/finance/quote?symbols=AAPL&crumb=$(cat /tmp/cr)"
+          head -c 200 /tmp/q2.json; echo
+          echo "screener:"; curl -s -o /dev/null -w "%{http_code}\n" -A "$UA" "https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=most_actives&count=5"
