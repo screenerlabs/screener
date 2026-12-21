@@ -3668,11 +3668,15 @@ async function hydratePicks() {
     }
     if (j.session === "premarket" && Array.isArray(j.stocks) && j.stocks.length) {
       try {
+        const G = (typeof BHPlay !== "undefined" && BHPlay.RULES && BHPlay.RULES.gainers) || { minGap: .10, minPrice: 1, maxPrice: 20 };
         const pr = j.stocks.map(q => {
           const px = n(q.price), ch = n(q.changePct);
           const pc = (px != null && ch != null && ch > -100) ? px / (1 + ch / 100) : null;
-          return dayPreRow({ t: q.ticker, name: q.name, price: px, chg: ch, prevClose: pc, prePrice: px,
-            preHigh: n(q.pmHigh), preLow: n(q.pmLow), avgVol10d: n(q.avgVol10d), session: "pre", news: [], filings: [] });
+          const frac = ch != null ? ch / 100 : null;
+          const why = frac == null || !(pc > 0) ? ["noBars"] : frac < G.minGap ? ["gapSmall"] : px < G.minPrice ? ["under1"] : px > G.maxPrice ? ["over20"] : [];
+          return { t: dayTk(q.ticker), name: q.name || "", price: px, chg: ch, prevClose: pc, prePrice: px,
+            preHigh: n(q.pmHigh), preLow: n(q.pmLow), preVol: null, avgVol10d: n(q.avgVol10d),
+            session: "pre", ok: !why.length, why, gap: ch, trend: {}, cat: {}, pats: null };
         }).filter(r => r && r.t);
         state.daypre = { at: Date.now(), date: today(), asOf: j.asOf || "", session: "pre", rows: pr.sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0) || (b.gap || -99) - (a.gap || -99)) };
       } catch (e) {}
