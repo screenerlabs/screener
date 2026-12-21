@@ -3800,6 +3800,7 @@ function applyPicks(list, payload) {
       newRank: (p && p.newRank) ?? (q && q.newRank),
       fin: (st.x && st.x.fin) || null,
       stop: plan.stop, target: plan.target, frame: plan.targetFrame || null, book: plan.capital || plan.book || null,
+      close: (q && q.close) ?? (st.x && st.x.close), sma20: (q && q.sma20) ?? (st.x && st.x.sma20), sma50: (q && q.sma50) ?? (st.x && st.x.sma50),
       sup: (q && "sup" in q) ? n(q.sup) : (p && "sup" in p ? n(p.sup) : (st.x && st.x.sup)),
       res: (q && "res" in q) ? n(q.res) : (p && "res" in p ? n(p.res) : (st.x && st.x.res)),
       supPublished: !!(q && "sup" in q) || !!(p && "sup" in p),
@@ -4570,6 +4571,12 @@ function dayLongRow(s) {
     atrF: dayFrameAtr(s.bars5m, dly),
     cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
   row.main = BHDay.mainSetup(row);
+  /* متوسطات السهم نفسه من اللوحة المنشورة (لو موجود على اللوحة) — وإلا الكارت بيقول إنها مش منشورة */
+  try {
+    const _b = (state.stocks || []).find(z => String(z.t || "").toUpperCase() === row.t && mOf(z) === "US");
+    const _bx = (_b && _b.x) || {};
+    if (_bx.sma20 != null) row.x = { close: _bx.close, sma20: _bx.sma20, sma50: _bx.sma50 };
+  } catch (e) {}
   return row;
 }
 const dayMainPlan = r => (r.main === "orb" ? r.orb.plan : r.main === "vwap" ? r.vw.plan : null);
