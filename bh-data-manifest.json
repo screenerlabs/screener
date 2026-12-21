@@ -1,93 +1,95 @@
 {
- "live": "https://screenerlabs.github.io/screener/",
- "status": "data/status.json",
- "files": [
-  {
-   "key": "us_board",
-   "file": "data/api/scan.json",
-   "time": "generated_at",
-   "rows": "stocks",
-   "minRows": 20,
-   "maxAgeMin": 0,
-   "window": {
-    "tz": "America/New_York",
-    "days": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "from": "09:40",
-    "to": "16:30",
-    "holidays": [
-     "2026-12-25",
-     "2027-01-01",
-     "2027-01-18",
-     "2027-02-15",
-     "2027-04-03",
-     "2027-05-31"
-    ]
-   },
-   "workflow": "ci.yml",
-   "inputs": {},
-   "_why": "scan.json is refreshed only by full runs during the regular session (pre-market data goes to scan_preopen.json); outside 09:40-16:30 ET it is expected to be old"
-  },
-  {
-   "key": "us_preopen",
-   "file": "data/api/scan_preopen.json",
-   "time": "generated_at",
-   "rows": "stocks",
-   "minRows": 20,
-   "maxAgeMin": 45,
-   "required": false,
-   "_why": "written by full runs before the open; not required for a deploy (an old copy without generated_at must not block publishing), but watched in its window",
-   "window": {
-    "tz": "America/New_York",
-    "days": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "from": "05:10",
-    "to": "09:25",
-    "holidays": [
-     "2026-12-25",
-     "2027-01-01",
-     "2027-01-18",
-     "2027-02-15",
-     "2027-04-03",
-     "2027-05-31"
-    ]
-   },
-   "workflow": "screener.yml",
-   "inputs": {
-    "mode": "full"
-   }
-  },
-  {
-   "key": "egx_board",
-   "file": "data/api/egx/scan.json",
-   "time": "generated_at",
-   "rows": "stocks",
-   "minRows": 10,
-   "maxAgeMin": 40,
-   "window": {
-    "tz": "Africa/Cairo",
-    "days": [
-     0,
-     1,
-     2,
-     3,
-     4
-    ],
-    "from": "10:00",
-    "to": "15:00"
-   },
-   "workflow": "egx.yml",
-   "inputs": {}
-  }
- ]
+  "live": "https://screenerlabs.github.io/screener/",
+  "status": "data/status.json",
+  "files": [
+    {
+      "key": "us_board",
+      "file": "data/api/scan.json",
+      "time": "generated_at",
+      "rows": "stocks",
+      "minRows": 20,
+      "maxAgeMin": 45,
+      "window": {
+        "tz": "America/New_York",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "from": "09:40",
+        "to": "16:30",
+        "holidays": [
+          "2026-12-25",
+          "2027-01-01",
+          "2027-01-18",
+          "2027-02-15",
+          "2027-04-03",
+          "2027-05-31"
+        ]
+      },
+      "workflow": "screener.yml",
+      "inputs": {
+        "mode": "full"
+      },
+      "_why": "scan.json is refreshed only by full runs during the regular session (pre-market data goes to scan_preopen.json); outside 09:40-16:30 ET it is expected to be old"
+    },
+    {
+      "key": "us_preopen",
+      "file": "data/api/scan_preopen.json",
+      "time": "generated_at",
+      "rows": "stocks",
+      "minRows": 20,
+      "maxAgeMin": 45,
+      "required": false,
+      "_why": "written by full runs before the open; not required for a deploy (an old copy without generated_at must not block publishing), but watched in its window",
+      "window": {
+        "tz": "America/New_York",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "from": "05:10",
+        "to": "09:25",
+        "holidays": [
+          "2026-12-25",
+          "2027-01-01",
+          "2027-01-18",
+          "2027-02-15",
+          "2027-04-03",
+          "2027-05-31"
+        ]
+      },
+      "workflow": "screener.yml",
+      "inputs": {
+        "mode": "full"
+      }
+    },
+    {
+      "key": "egx_board",
+      "file": "data/api/egx/scan.json",
+      "time": "generated_at",
+      "rows": "stocks",
+      "minRows": 10,
+      "maxAgeMin": 40,
+      "window": {
+        "tz": "Africa/Cairo",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "from": "10:00",
+        "to": "15:00"
+      },
+      "workflow": "egx.yml",
+      "inputs": {}
+    }
+  ]
 }
