@@ -5038,13 +5038,13 @@ function dayMonthlyRes(daily, price) {
   } catch (err) { return null; }
 }
 /* ATR لكل فريم من نفس الشموع اللي مناطق الدعم والمقاومة محسوبة منها (Wilder 14) */
-function atrOf(arr, n) {
+function atrOf(arr, per) {
   const rows = (Array.isArray(arr) ? arr : []).filter(x => Array.isArray(x) && n(x[2]) != null && n(x[3]) != null && n(x[4]) != null);
-  if (rows.length < n + 1) return null;
+  if (rows.length < per + 1) return null;
   let a = n(rows[1][2]) - n(rows[1][3]);
   for (let i = 1; i < rows.length; i++) {
     const tr = Math.max(n(rows[i][2]) - n(rows[i][3]), Math.abs(n(rows[i][2]) - n(rows[i - 1][4])), Math.abs(n(rows[i][3]) - n(rows[i - 1][4])));
-    a = i === 1 ? tr : a + (tr - a) / n;
+    a = i === 1 ? tr : a + (tr - a) / per;
   }
   return a > 0 ? a : null;
 }
