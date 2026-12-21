@@ -550,6 +550,17 @@ def rank_pool(rows, cfg):
             p["newsNegative"] = bool(r.get("newsNegative"))
         _apply_bridge(rules_bridge(payload, _spy20(), int(cfg["DEEP_N"])))
         log(f"  فحص الطرح/الخبر لـ {_chk} سهم من قايمة A/B — التقييم اتحسب تاني بنفس الملف")
+    # مفيش أساسيات = مفيش درجة. السهم اللي مفيش له بيانات مالية من أي مصدر
+    # بيتشال من قايمة A/B بدل ما ياخد درجة على الشموع لوحدها.
+    _nofund = 0
+    for r in rows:
+        if r.get("grade") in ("A", "B") and finm.get(r["t"]) is None and r["t"] not in sec_hits:
+            r["grade"] = None
+            r["gradeWhy"] = ["البيانات المالية ناقصة — مش متدرّج"]
+            r["noFund"] = True
+            _nofund += 1
+    if _nofund:
+        log(f"  {_nofund} سهم اتشال من قايمة A/B: مفيش بيانات مالية")
     _pick_tk = [r["t"] for r in rows if r.get("grade") in ("A", "B")]
     _intr = {}
     if _pick_tk:
