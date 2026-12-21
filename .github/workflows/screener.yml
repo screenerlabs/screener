@@ -47,9 +47,10 @@ jobs:
           OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z'); REPO="${GITHUB_REPOSITORY#*/}"
           if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
           # الختم اللي جوه الملف (asOf بتوقيت نيويورك)، مش تاريخ آخر نشر — لأن نشر لوحة مصر بيلمس الملف
-          ASOF=$(curl -fsSL "$BASE/data/api/scan_preopen.json?cb=$(date +%s)" 2>/dev/null | python3 -c "import sys,json,re;d=json.load(sys.stdin);m=re.search(r'(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2})',str(d.get('asOf','')));print('%s-%s-%sT%s:%s:00-05:00'%m.groups() if m else '')" 2>/dev/null)
+          ASOF=$(curl -fsSL "$BASE/data/api/scan_preopen.json?cb=$(date +%s)" 2>/dev/null | python3 -c "import sys,json,re;d=json.load(sys.stdin);m=re.search(r'(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2})',str(d.get('asOf','')));print('%s-%s-%sT%s:%s:00-05:00'%m.groups() if m else '')" 2>/dev/null || true)
           AGE=99999
-          if [ -n "$ASOF" ]; then AGE=$(( ( $(date -u +%s) - $(date -u -d "$ASOF" +%s) ) / 60 )); fi
+          if [ -n "$ASOF" ]; then AGE=$(( ( $(date -u +%s) - $(date -u -d "$ASOF" +%s) ) / 60 )) || AGE=99999; fi
+          case "$AGE" in ''|*[!0-9]*) AGE=99999;; esac
           ETMIN=$(( ( $(date -u +%H) * 60 + $(date -u +%M) - 300 + 1440 ) % 1440 ))
           LIM=30; if [ "$ETMIN" -ge 240 ] && [ "$ETMIN" -lt 570 ]; then LIM=20; fi
           echo "published preopen age: ${AGE} min, limit ${LIM} min (ET minute ${ETMIN})"
