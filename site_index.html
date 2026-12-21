@@ -1708,10 +1708,13 @@ async function loadGate() {
    صفحات البناء القديمة (/<build>/) مفيهاش ملفات البيانات، فالمسار النسبي بيرجّع 404
    والصفحة كانت بتفضل تعرض نسخة محفوظة من غير ما تقول. */
 function dataURL(rel) {
+  const clean = String(rel).replace(/^\/+/, "");
+  /* الصفحة فيها <base href="جذر الموقع">، فالمسار النسبي بيتحل على الجذر مهما كان مجلد البناء */
+  const b = document.querySelector("base");
+  try { if (b && b.href) return new URL(clean, b.href).href; } catch (e) {}
   const parts = location.pathname.split("/").filter(Boolean);
   const inBuild = /^[0-9a-f]{7}$/i.test(parts[parts.length - 1] || "");
-  const base = inBuild ? "../" : "";
-  return base + String(rel).replace(/^\/+/, "");
+  return (inBuild ? "../" : "") + clean;
 }
 function setStatus(html, prog) {
   $("status").innerHTML = html;
