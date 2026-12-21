@@ -147,12 +147,20 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .status b{color:#ffb39f}
 .bar{height:6px;background:#2a211e;border-radius:9px;overflow:hidden;margin-top:8px;display:none}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.study{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:8px 0;padding:10px 12px}
+.study summary{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;cursor:pointer;list-style:none}
+.study summary::-webkit-details-marker{display:none}
+.study .tk{font-weight:800}
+.study .nm{color:var(--mute);font-size:14px}
+.study .num{color:var(--mute);font-size:13px}
+.study em{font-style:normal;font-size:13px;margin-inline-start:auto;color:var(--ink)}
+.study .sb{margin-top:8px;font-size:14px}
 </style>
 <header class="hero">
     <div class="wrap">
     <div class="topbar">
       <div class="ctlrow">
-        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Long</option><option value="advanced">Gainers</option><option value="fade">Punch</option></select>
+        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Long</option><option value="advanced">Gainers</option><option value="fade">Punch</option><option value="studies">الدراسات</option></select>
         <select id="themeSel" class="sel" aria-label="Theme"><option value="dark">ليلي</option><option value="light">نهاري</option></select>
         <select id="langSel" class="sel" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option></select>
         <select id="mkt" class="sel" aria-label="Market"><option value="US">US.Market</option><option value="EGX">EG.Market</option></select>
@@ -2658,6 +2666,7 @@ function render() {
   if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
+  if (STRAT === "studies") { $("meta").textContent = ""; $("list").innerHTML = studiesHTML(); lock(); return; }
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = dayLongHTML(); lock(); return; }
   if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = punchHTML(); lock(); return; }
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
@@ -4766,6 +4775,25 @@ function dayPreHTML() {
     ${rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش", "Checked, didn't match")}</small><em>${rest.length}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> ${r.gap != null ? `<span class="num">+${f2(r.gap)}%</span>` : ""}: ${(r.why || []).map(dayWhy).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : ""}
     ${btn}</section>`;
 }
+/* الدراسات: بس اللي منشور على المتجر، وكل حقل ظاهر هنا موجود في صفحة المنتج العامة */
+let _studies = null;
+function studiesHTML() {
+  if (_studies === null) {
+    _studies = [];
+    fetch("data/studies.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(j => {
+      _studies = Array.isArray(j) ? j : [];
+      if (STRAT === "studies") $("list").innerHTML = studiesHTML();
+    }).catch(() => { _studies = []; });
+    return `<p class="small">${L("بجيب الدراسات…", "Loading the studies…")}</p>`;
+  }
+  if (!_studies.length) return `<div class="empty"><b>${L("مفيش دراسات منشورة", "No published studies")}</b></div>`;
+  return `<section class="advbox"><h2>${L("الدراسات", "Studies")}<small>${L("المنشور على المتجر بس", "Published on the store only")}</small></h2>
+    <p class="small">${L("كل دراسة 5–8 صفحات من ملفات SEC: اللي حرّك السهم، الأرقام الأخيرة، المخاطر، ونتيجة التصفية. الأحدث الأول.", "Each study is 5–8 pages from the SEC filings: what moved the stock, the latest numbers, the risks and the filter result. Newest first.")}</p>
+    ${_studies.map(z => `<details class="study"><summary><span class="tk">${esc(z.t)}</span><span class="nm">${esc(z.c)}</span><span class="num">${esc(z.date)}</span><em>${z.pre ? L(`قبل الفتح $${z.pre}${z.chg ? " · " + z.chg + "%" : ""}`, `premarket $${z.pre}${z.chg ? " · " + z.chg + "%" : ""}`) : L("—", "—")}</em></summary>
+      <div class="sb"><p>${L("الدراسة: 5–8 صفحات من ملفات SEC — اللي حرّك السهم، الأرقام الأخيرة، المخاطر، ونتيجة التصفية.", "The study: 5–8 pages from the SEC filings — what moved the stock, the latest numbers, the risks and the filter result.")}</p>
+      <p>${L(`سعر النشر: ${z.price ? "$" + (z.price / 100) : L("مجاناً (بمزاجك)", "free (pay what you want)")}`, `Published at: ${z.price ? "$" + (z.price / 100) : "free (pay what you want)"}`)}</p>
+      <p><a class="tvl" href="${esc(z.url)}" target="_blank" rel="noopener">${L("صفحة الدراسة على المتجر", "The study page on the store")}</a></p></div></details>`).join("")}</section>`;
+}
 function dayLongHTML() {
   const a = state.daylong;
   const head = `<section class="advbox"><h2>${L("لونج: الأسهم الطايرة", "Long: flying stocks")}<small>${L("1–20$، طالعة 10%+ بسيولة مفاجئة", "$1–20, up 10%+ on a volume burst")}</small></h2>
@@ -5138,7 +5166,7 @@ window.addEventListener("unhandledrejection", ev => {
 });
 $("stratSel").addEventListener("change", () => {
   const _v = $("stratSel").value;
-  STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple";
+  STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : _v === "studies" ? "studies" : "simple";
   try { localStorage.setItem("bh.strat", STRAT); } catch (e) {}
   applyStrat(); save(); render(); lock();
 });
