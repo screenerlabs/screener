@@ -550,6 +550,21 @@ def rank_pool(rows, cfg):
             p["newsNegative"] = bool(r.get("newsNegative"))
         _apply_bridge(rules_bridge(payload, _spy20(), int(cfg["DEEP_N"])))
         log(f"  فحص الطرح/الخبر لـ {_chk} سهم من قايمة A/B — التقييم اتحسب تاني بنفس الملف")
+    # مستويات الدعم/المقاومة للاختيارات: نفس الدالة ونفس المصدر اللي اللوحة الكاملة بتستخدمه،
+    # عشان كارت ما قبل الفتح يعرض «قريب من دعم يومي … (بعيد x%)» بدل ما السطر يختفي.
+    for r in rows:
+        if r.get("grade") not in ("A", "B") or r.get("levels"):
+            continue
+        st = stats.get(r["t"]) or {}
+        px = num(r.get("price"))
+        df = _bars_df(st.get("bars") or [])
+        if df is None or not px:
+            continue
+        try:
+            dS, dR = support_resistance(df, px, 3, 0.02, int(cfg["LEVELS_PER_SIDE"]))
+            r["levels"] = {"dS": dS, "dR": dR, "wS": [], "wR": []}
+        except Exception:
+            continue
     _pick_tk = [r["t"] for r in rows if r.get("grade") in ("A", "B")]
     _intr = {}
     if _pick_tk:
