@@ -109,7 +109,7 @@ jobs:
           curl -fsSL "$BASE/data/full.json" -o site/data/full.json || rm -f site/data/full.json
           curl -fsSL "$BASE/data/quick.json" -o site/data/quick.json || rm -f site/data/quick.json
           mkdir -p site/data/api
-          for f in scan.json extended.json run_status.json paper_top5.json paper_advanced.json paper_allA.json; do
+          for f in scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_advanced.json paper_allA.json; do
             curl -fsSL "$BASE/data/api/$f" -o "site/data/api/$f" || rm -f "site/data/api/$f"
           done
           mkdir -p site/data/api/egx
