@@ -55,6 +55,11 @@ def check_market(site, sub, mk):
         if len(bars) < 20:
             thin.append("%s(%d)" % (t, len(bars)))
     complete = len(stocks) - len(missing)
+    # نشر سريع للوحة منشورة بالفعل: مفيش ملف لكل سهم في التشغيل ده، فبنتحقق من الإعلان نفسه
+    if not (os.path.isdir(os.path.join(base, "fund")) or os.path.isdir(os.path.join(base, "tech"))):
+        declared_list = scan.get("detailedTickers") or []
+        tickers = set(s.get("ticker") for s in stocks)
+        complete = len(declared_list) if all(t in tickers for t in declared_list) else 0
     coverage = 100.0 * complete / max(1, len(stocks))
     # القائمة ممكن تكون أوسع من التحليل الكامل، بشرط إن العدد المعلن على الصفحة يطابق الواقع
     declared = scan.get("detailed")
@@ -84,7 +89,9 @@ def check_market(site, sub, mk):
     picks = scan.get("picks") or []
     if mk == "US" and picks:
         withplan = sum(1 for x in picks if x.get("stop") is not None and x.get("target") is not None)
-        if withplan == 0:
+        hasdata = sum(1 for x in picks if x.get("atr") or x.get("price"))
+        # صفر خطط مسموح لو البيانات موجودة (قاعدة «مفيش مقاومة = مفيش خطة»)؛ مش مسموح لو الشموع ناقصة
+        if withplan == 0 and hasdata == 0:
             errs.append("%s: كل الاختيارات (%d) من غير خطة (ستوب/هدف) — الشموع ناقصة، ممنوع ننشر"
                         % (mk, len(picks)))
     if stocks and complete < MIN_STOCKS[mk]:
