@@ -3651,7 +3651,7 @@ function pickAsDay(s, i) {
   const tgtIs4Atr = !!(atrP && target != null && P != null && Math.abs((target - P) / atrP - 4) < 0.15);
   return `<div class="pick"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(s.t)}</span><span class="nm" dir="auto">${esc(s.name || "")}</span></span></div>
     <span class="num">${cur}${f2(P)} <small class="${up ? "up" : "down"}">${up ? "+" : ""}${f2(s.chg)}%</small></span></div>
-    <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · أقرب دعم ${f2(sup)}` : (x.supPublished ? ` · ${L("مفيش دعم منشور تحت السعر", "no support published below the price")}` : "")}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
+    <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · ${L("أقرب دعم يومي", "nearest daily support")} ${f2(sup)} (${L("بعيد", "away")} ${(P > 0 ? (P - sup) / P * 100 : 0).toFixed(1)}%)` : (x.supPublished ? ` · ${L("مفيش دعم منشور تحت السعر", "no support published below the price")}` : "")}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
       `Grade ${x.grade || "—"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : (x.supPublished ? ` · no support published below the price` : "")}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
