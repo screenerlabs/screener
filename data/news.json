@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:20:12.909452-05:00",
+ "updated": "2026-12-21T14:15:51.209001-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -7,32 +7,13 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "EW": {
-   "items": [
-    {
-     "at": "2026-12-18T17:54:43+00:00",
-     "headline": "Potentially High-Risk Defect Prompts Voluntary Recall of Edwards Lifesciences ECLIPTIS Heart Clips",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/fda/26/12/64307796/potentially-high-risk-defect-prompts-voluntary-recall-of-edwards-lifesciences-ecliptis-heart-clips"
-    },
-    {
-     "at": "2026-12-17T17:05:56+00:00",
-     "headline": "Edwards Lifesciences Recalls Ecliptis Left Atrial Appendage Device: MedTech Dive",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64260760/edwards-lifesciences-recalls-ecliptis-left-atrial-appendage-device-medtech-dive"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-18T17:54:43+00:00",
-   "note": null
-  },
-  "ADT": {
+  "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "PAYO": {
+  "TW": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -111,15 +92,33 @@
   "UDR": {
    "items": [
     {
+     "at": "2026-12-21T18:25:02+00:00",
+     "headline": "UDR: 3 Key Takeaways for Long-Term Investors",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/udr-3-key-takeaways-long-term-investors"
+    },
+    {
      "at": "2026-12-15T14:24:50+00:00",
      "headline": "Truist Securities Maintains Hold on UDR, Raises Price Target to $40",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64158497/truist-securities-maintains-hold-udr-raises-price-target-40"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-15T14:24:50+00:00",
+   "count": 2,
+   "newest": "2026-12-21T18:25:02+00:00",
    "note": null
+  },
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "EXLS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "ALL": {
    "items": [
@@ -159,62 +158,6 @@
    "newest": "2026-12-15T21:05:00+00:00",
    "note": null
   },
-  "RPRX": {
-   "items": [
-    {
-     "at": "2026-12-16T18:35:44+00:00",
-     "headline": "Royalty Pharma wins new Buy at Truist on diminished binary risk",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683489-royalty-pharma-wins-new-buy-truist?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    },
-    {
-     "at": "2026-12-16T11:52:02+00:00",
-     "headline": "Truist Securities Initiates Coverage On Royalty Pharma with Buy Rating, Announces Price Target of $77",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64196349/truist-securities-initiates-coverage-royalty-pharma-buy-rating-announces-price-target-77"
-    },
-    {
-     "at": "2026-12-15T17:10:50+00:00",
-     "headline": "Morgan Stanley Downgrades Royalty Pharma to Equal-Weight, Maintains Price Target to $75",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64173336/morgan-stanley-downgrades-royalty-pharma-equal-weight-maintains-price-target-75"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-16T18:35:44+00:00",
-   "note": null
-  },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "O": {
-   "items": [
-    {
-     "at": "2026-12-19T09:37:01+00:00",
-     "headline": "Realty Income Stock in 5 Years: Here's the Price I Expect",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/realty-income-stock-5-years-heres-price-i-expect"
-    },
-    {
-     "at": "2026-12-16T20:05:01+00:00",
-     "headline": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/realty-income-just-raised-its-dividend-again-heres-how-many-shares-youd-need-1000-dividend"
-    },
-    {
-     "at": "2026-12-15T21:30:04+00:00",
-     "headline": "Realty Income to switch to an UPREIT structure",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683030-realty-income-to-switch-to-an-upreit-structure?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-19T09:37:01+00:00",
-   "note": null
-  },
   "BMRN": {
    "items": [],
    "count": 0,
@@ -239,6 +182,12 @@
    "count": 2,
    "newest": "2026-12-21T17:36:45+00:00",
    "note": null
+  },
+  "ADT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "D": {
    "items": [
@@ -322,17 +271,29 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "WMB": {
+  "O": {
    "items": [
     {
-     "at": "2026-12-19T21:35:02+00:00",
-     "headline": "Williams Companies: 3 Key Takeaways for Long-Term Investors",
+     "at": "2026-12-19T09:37:01+00:00",
+     "headline": "Realty Income Stock in 5 Years: Here's the Price I Expect",
      "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/williams-companies-3-key-takeaways-long-term-investors"
+     "link": "https://www.nasdaq.com/articles/realty-income-stock-5-years-heres-price-i-expect"
+    },
+    {
+     "at": "2026-12-16T20:05:01+00:00",
+     "headline": "Realty Income Just Raised Its Dividend Again. Here's How Many Shares You'd Need for $1,000 in Dividend Income in 2027.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/realty-income-just-raised-its-dividend-again-heres-how-many-shares-youd-need-1000-dividend"
+    },
+    {
+     "at": "2026-12-15T21:30:04+00:00",
+     "headline": "Realty Income to switch to an UPREIT structure",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683030-realty-income-to-switch-to-an-upreit-structure?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-19T21:35:02+00:00",
+   "count": 4,
+   "newest": "2026-12-19T09:37:01+00:00",
    "note": null
   },
   "SU": {
@@ -348,18 +309,11 @@
    "newest": "2026-12-15T18:36:27+00:00",
    "note": null
   },
-  "PEG": {
-   "items": [
-    {
-     "at": "2026-12-15T16:50:23+00:00",
-     "headline": "Morgan Stanley Downgrades Public Service Enterprise to Equal-Weight, Lowers Price Target to $78",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64171956/morgan-stanley-downgrades-public-service-enterprise-equal-weight-lowers-price-target-78"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T16:50:23+00:00",
-   "note": null
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "SHC": {
    "items": [],
@@ -417,23 +371,36 @@
    "newest": "2026-12-18T13:25:44+00:00",
    "note": null
   },
+  "WMB": {
+   "items": [
+    {
+     "at": "2026-12-19T21:35:02+00:00",
+     "headline": "Williams Companies: 3 Key Takeaways for Long-Term Investors",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/williams-companies-3-key-takeaways-long-term-investors"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-19T21:35:02+00:00",
+   "note": null
+  },
   "CNQ": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "WPC": {
+  "PEG": {
    "items": [
     {
-     "at": "2026-12-17T13:13:58+00:00",
-     "headline": "JP Morgan Downgrades W.P. Carey to Neutral, Lowers Price Target to $75",
+     "at": "2026-12-15T16:50:23+00:00",
+     "headline": "Morgan Stanley Downgrades Public Service Enterprise to Equal-Weight, Lowers Price Target to $78",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64241329/jp-morgan-downgrades-w-p-carey-neutral-lowers-price-target-75"
+     "link": "https://www.benzinga.com/news/26/12/64171956/morgan-stanley-downgrades-public-service-enterprise-equal-weight-lowers-price-target-78"
     }
    ],
    "count": 1,
-   "newest": "2026-12-17T13:13:58+00:00",
+   "newest": "2026-12-15T16:50:23+00:00",
    "note": null
   },
   "DEO": {
@@ -453,6 +420,32 @@
    ],
    "count": 2,
    "newest": "2026-12-18T18:14:56+00:00",
+   "note": null
+  },
+  "MNST": {
+   "items": [
+    {
+     "at": "2026-12-18T13:13:55+00:00",
+     "headline": "BTIG Initiates Coverage On Monster Beverage with Buy Rating, Announces Price Target of $53",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64286514/btig-initiates-coverage-monster-beverage-buy-rating-announces-price-target-53"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-18T13:13:55+00:00",
+   "note": null
+  },
+  "WPC": {
+   "items": [
+    {
+     "at": "2026-12-17T13:13:58+00:00",
+     "headline": "JP Morgan Downgrades W.P. Carey to Neutral, Lowers Price Target to $75",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64241329/jp-morgan-downgrades-w-p-carey-neutral-lowers-price-target-75"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-17T13:13:58+00:00",
    "note": null
   },
   "HLT": {
@@ -493,13 +486,20 @@
    "newest": "2026-12-21T15:57:19+00:00",
    "note": null
   },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "DTM": {
+   "items": [
+    {
+     "at": "2026-12-18T13:37:56+00:00",
+     "headline": "RBC Capital Initiates Coverage On DT Midstream with Outperform Rating, Announces Price Target of $143",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64287242/rbc-capital-initiates-coverage-dt-midstream-outperform-rating-announces-price-target-143"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-18T13:37:56+00:00",
+   "note": null
   },
-  "FMS": {
+  "AM": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -516,6 +516,19 @@
    ],
    "count": 1,
    "newest": "2026-12-21T07:29:00+00:00",
+   "note": null
+  },
+  "APH": {
+   "items": [
+    {
+     "at": "2026-12-15T13:28:05+00:00",
+     "headline": "Goldman Sachs Maintains Buy on Amphenol, Lowers Price Target to $109",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64155922/goldman-sachs-maintains-buy-amphenol-lowers-price-target-109"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-15T13:28:05+00:00",
    "note": null
   },
   "INCY": {
@@ -543,52 +556,25 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "DTM": {
-   "items": [
-    {
-     "at": "2026-12-18T13:37:56+00:00",
-     "headline": "RBC Capital Initiates Coverage On DT Midstream with Outperform Rating, Announces Price Target of $143",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64287242/rbc-capital-initiates-coverage-dt-midstream-outperform-rating-announces-price-target-143"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T13:37:56+00:00",
-   "note": null
+  "PAGP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
-  "NWSA": {
-   "items": [
-    {
-     "at": "2026-12-18T11:12:45+00:00",
-     "headline": "News Corp provides update on stock repurchase program in SEC filing",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-provides-update-on-stock-repurchase-program-in-sec-filing-93CH-5094764"
-    },
-    {
-     "at": "2026-12-15T11:17:13+00:00",
-     "headline": "News Corp updates on $1 billion share repurchase program",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-share-repurchase-program-93CH-5087031"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-18T11:12:45+00:00",
-   "note": null
-  },
-  "APH": {
-   "items": [
-    {
-     "at": "2026-12-15T13:28:05+00:00",
-     "headline": "Goldman Sachs Maintains Buy on Amphenol, Lowers Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64155922/goldman-sachs-maintains-buy-amphenol-lowers-price-target-109"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T13:28:05+00:00",
-   "note": null
+  "DLTR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "GGG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "PAA": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -640,21 +626,27 @@
      "link": "https://www.benzinga.com/news/26/12/64145298/wm-raises-quarterly-dividend-0-945-1-0325-share"
     }
    ],
-   "count": 5,
+   "count": 4,
    "newest": "2026-12-16T13:41:36+00:00",
    "note": null
   },
-  "EPD": {
+  "BNY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "CVE": {
    "items": [
     {
-     "at": "2026-12-16T16:51:31+00:00",
-     "headline": "Truist Securities Maintains Hold on Enterprise Prods Partners, Lowers Price Target to $40",
+     "at": "2026-12-15T18:27:33+00:00",
+     "headline": "JP Morgan Maintains Overweight on Cenovus Energy, Lowers Price Target to C$49",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64214855/truist-securities-maintains-hold-enterprise-prods-partners-lowers-price-target-40"
+     "link": "https://www.benzinga.com/news/26/12/64178480/jp-morgan-maintains-overweight-cenovus-energy-lowers-price-target-c-49"
     }
    ],
    "count": 1,
-   "newest": "2026-12-16T16:51:31+00:00",
+   "newest": "2026-12-15T18:27:33+00:00",
    "note": null
   },
   "UBS": {
@@ -667,7 +659,7 @@
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
+   "note": "no news in the last 7 days"
   },
   "WES": {
    "items": [
@@ -700,30 +692,68 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "MNST": {
+  "EOG": {
    "items": [
     {
-     "at": "2026-12-18T13:13:55+00:00",
-     "headline": "BTIG Initiates Coverage On Monster Beverage with Buy Rating, Announces Price Target of $53",
+     "at": "2026-12-16T21:24:42+00:00",
+     "headline": "EOG Resources names Jeffrey W. Hibbard as next CFO, sets compensation terms",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/eog-resources-names-jeffrey-w-hibbard-as-next-cfo-sets-compensation-terms-93CH-5091018"
+    },
+    {
+     "at": "2026-12-16T16:49:52+00:00",
+     "headline": "Truist Securities Maintains Hold on EOG Resources, Lowers Price Target to $149",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286514/btig-initiates-coverage-monster-beverage-buy-rating-announces-price-target-53"
+     "link": "https://www.benzinga.com/news/26/12/64214720/truist-securities-maintains-hold-eog-resources-lowers-price-target-149"
+    },
+    {
+     "at": "2026-12-15T13:00:38+00:00",
+     "headline": "Goldman Sachs Maintains Neutral on EOG Resources, Lowers Price Target to $137",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64154805/goldman-sachs-maintains-neutral-eog-resources-lowers-price-target-137"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-16T21:24:42+00:00",
+   "note": null
+  },
+  "BOX": {
+   "items": [
+    {
+     "at": "2026-12-21T15:00:41+00:00",
+     "headline": "Box (BOX) Transitions from Legacy Content Vendor to High-Growth Enterprise AI Platform",
+     "source": "Yahoo_Finance",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/box-box-transitions-legacy-content-150041820.html?.tsrc=rss"
+    },
+    {
+     "at": "2026-12-17T17:11:21+00:00",
+     "headline": "Box, Anthropic Expand Partnership To Power Secure Agentic Work Across Enterprise Content",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64261220/box-anthropic-expand-partnership-power-secure-agentic-work-across-enterprise-content"
+    },
+    {
+     "at": "2026-12-16T11:53:47+00:00",
+     "headline": "'Things Will Actually Start to Get Wild': Box CEO Predicts AI Agents Will Upend Software Built for Human Users",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/tech/26/12/64196393/things-will-actually-start-to-get-wild-box-ceo-predicts-ai-agents-will-upend-software-built-for-human-users"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-21T15:00:41+00:00",
+   "note": null
+  },
+  "EPD": {
+   "items": [
+    {
+     "at": "2026-12-16T16:51:31+00:00",
+     "headline": "Truist Securities Maintains Hold on Enterprise Prods Partners, Lowers Price Target to $40",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64214855/truist-securities-maintains-hold-enterprise-prods-partners-lowers-price-target-40"
     }
    ],
    "count": 1,
-   "newest": "2026-12-18T13:13:55+00:00",
+   "newest": "2026-12-16T16:51:31+00:00",
    "note": null
-  },
-  "BNY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "WPM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
   },
   "TEVA": {
    "items": [
@@ -736,6 +766,19 @@
    ],
    "count": 1,
    "newest": "2026-12-15T13:06:28+00:00",
+   "note": null
+  },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-21T13:43:17+00:00",
+     "headline": "Leerink Partners Maintains Outperform on Genmab, Raises Price Target to $87",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64334654/leerink-partners-maintains-outperform-genmab-raises-price-target-87"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T13:43:17+00:00",
    "note": null
   },
   "HST": {
