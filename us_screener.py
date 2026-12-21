@@ -2621,15 +2621,18 @@ def main():
             raise SystemExit(1)
         # إقفال آخر جلسة ومتوسط 20/50 يوم من تاريخ السهم اليومي نفسه (عشان الكارت يعرض رقم منشور)
         for _r in rows:
-            _st = stats.get(_r["t"]) or {}
-            _df = _bars_df(_st.get("bars"))
-            if _df is None or len(_df) < 20:
+            try:
+                _b = _r.get("_bars") or _r.get("bars40") or []
+                _df = _bars_df(_b)
+                if _df is None or len(_df) < 20 or "Close" not in _df:
+                    continue
+                _cl = [float(x) for x in _df["Close"].tolist() if num(x)]
+                if len(_cl) < 20:
+                    continue
+                _r["_sma"] = {"close": round(_cl[-1], 2), "sma20": round(sum(_cl[-20:]) / 20, 2),
+                              "sma50": (round(sum(_cl[-50:]) / 50, 2) if len(_cl) >= 50 else None)}
+            except Exception:
                 continue
-            _cl = [float(x) for x in _df["Close"].tolist() if num(x)]
-            if len(_cl) < 20:
-                continue
-            _r["_sma"] = {"close": round(_cl[-1], 2), "sma20": round(sum(_cl[-20:]) / 20, 2),
-                          "sma50": (round(sum(_cl[-50:]) / 50, 2) if len(_cl) >= 50 else None)}
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows, min_ratio=0.5, board=True)
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
