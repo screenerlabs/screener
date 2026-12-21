@@ -3550,7 +3550,7 @@ function pickAsDay(s, i) {
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>
     ${chartWrap(s)}
-    <div class="dayform"><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
+    <div class="dayform">${stop && target ? `<button type="button" data-paper="${esc(s.t)}">${L("صفقة ورقية", "Paper trade")}</button>` : ""}<button type="button" data-focus="${esc(s.t)}">${L("كل التفاصيل", "All details")}</button><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
 function applyPicks(list, payload) {
