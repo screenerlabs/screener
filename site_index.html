@@ -4458,19 +4458,21 @@ function dayZonesWide(Z, price) {   /* نفس مستطيلات bh-day، بمدى
   }
   return out;
 }
+function dayZonesForChart(r) {   /* نفس المناطق اللي الشارت بيرسمها: القريبة + الأوسع لو ناحية ناقصة */
+  const near0 = (r.zone && r.zone.near) || [];
+  let Z = r.zoneAll;
+  if (!Z) { try { Z = BHDay.mtfZones({ bars5m: (r.bars || []), daily: [], price: n(r.price) }).zones || {}; } catch (e) { Z = null; } }
+  if (!Z) return near0;
+  if (near0.some(z => z.kind === "sup") && near0.some(z => z.kind === "res")) return near0;
+  const wide = dayZonesWide(Z, n(r.price));
+  const key = z => `${z.tf}|${z.kind}|${((z.lo + z.hi) / 2).toFixed(2)}`;
+  const seen = new Set(near0.map(key));
+  return near0.concat(wide.filter(z => !seen.has(key(z))));
+}
 function dayChartHTML(r, opt) {
   opt = opt || {};
-  const _near0 = (r.zone && r.zone.near) || [];
-  let _Z = r.zoneAll;
-  if (!_Z) {   /* صف محفوظ قبل ما نخزّن المناطق: نبنيهم من شموع الصف نفسه (فريم 5 دقايق على الأقل) */
-    try { _Z = BHDay.mtfZones({ bars5m: (r.bars || []).map(b => [b[0], b[1], b[2], b[3], b[4], b[5]]), daily: [], price: n(r.price) }).zones || {}; } catch (e) { _Z = null; }
-  }
-  if ((!_near0.some(z => z.kind === "sup") || !_near0.some(z => z.kind === "res")) && _Z) {
-    const wide = dayZonesWide(_Z, n(r.price));
-    const key = z => `${z.tf}|${z.kind}|${((z.lo + z.hi) / 2).toFixed(2)}`;
-    const seen = new Set(_near0.map(key));
-    r = Object.assign({}, r, { zone: Object.assign({}, r.zone, { near: _near0.concat(wide.filter(z => !seen.has(key(z)))) }) });
-  }
+  const _near = dayZonesForChart(r);
+  r = Object.assign({}, r, { zone: Object.assign({}, r.zone, { near: _near }) });
   const b = (r.bars || []).map(x => ({ t: x[0] * 1000, o: x[1], h: x[2], l: x[3], c: x[4], v: x[5] }));
   if (b.length < 3) return `<p class="small">${L("مفيش شموع 5 دقايق للشارت.", "No 5-minute bars for the chart.")}</p>`;
   const p = opt.plan !== undefined ? opt.plan : dayMainPlan(r);
@@ -4628,7 +4630,7 @@ function daySignalLine(r) {
   if (bear.length) warnBits.push(bear.join(L("، ", ", ")));
   if (lastRed) warnBits.push(L("آخر شمعة 15 دقيقة حمراء وحاسمة", "the last 15-minute bar is red and decisive"));
   const warn = warnBits.length ? `<span class="chip bad">${L("تحذير عكسي: " + warnBits.join(L("، ", ", ")), "against the trade: " + warnBits.join(", "))}</span> ` : "";
-  const near = (r.zone && r.zone.near) || [];
+  const near = dayZonesForChart(r);
   const nSup = near.filter(z => z.kind === "sup").length, nRes = near.filter(z => z.kind === "res").length;
   const sideNote = (nSup || nRes) ? (nSup && nRes ? "" : `<span class="chip">${nSup ? L("الشارت فيه دعم بس (مفيش مقاومة فوق السعر في المدى)", "support only on the chart (no resistance above the price in range)") : L("الشارت فيه مقاومة بس (مفيش دعم تحت السعر في المدى)", "resistance only on the chart (no support under the price in range)")}</span> `) : "";
   return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
@@ -4641,10 +4643,9 @@ function dayLongCard(r, i) {
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
 
     ${r.g ? newsHTML(r.g) + orbHTML(r.g) : ""}
-    ${r.bars && r.bars.length >= 3 ? dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) }) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     ${daySetupHTML(r)}
-    ${dayChartHTML(r)}
+    ${dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) })}
     <p class="small">${zoneTxt}</p>
     ${r.pats && r.pats.length ? `<p class="small">${L("أشكال على الشارت (مساعدة في القراءة، مش إشارة متجربة):", "Chart shapes (reading aids, not tested signals):")} ${dayPatHTML(r.pats)}</p>` : ""}
     ${r.conf ? `<p class="small">${L("تأكيدات الصعود: ", "Bullish confirmations: ")}${r.conf.items.map(c => `<span class="chip ${c.ok ? "good" : ""}">${c.ok ? "✓" : "✗"} ${CONFL[c.k] || c.k}</span>`).join(" ")}</p>` : ""}
