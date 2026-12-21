@@ -529,7 +529,10 @@ def rank_pool(rows, cfg):
             r["grade"] = z.get("grade")
             r["gradeWhy"] = z.get("gradeWhy") or []
             r["plan"] = z.get("plan")
-            r["rulesFin"] = z.get("fin")
+            # الدرجة المالية موجودة على x.fin في مخرج bh-rules — كانت بتتقرا من المستوى الغلط فكانت دايمًا None
+            _zx = z.get("x") or {}
+            r["rulesFin"] = z.get("fin") if z.get("fin") is not None else _zx.get("fin")
+            r["finParts"] = _zx.get("finParts")
             if z.get("atr") is not None:
                 r["atr"] = z.get("atr")
             if z.get("hi52") is not None:
