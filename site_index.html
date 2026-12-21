@@ -2696,7 +2696,7 @@ function render() {
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
   paintStale();
-  $("meta").innerHTML = state.stocks.length ? (esc(staleWarn()) + (state.asOf ? esc(L("البيانات: ", "Data ")) + esc(state.asOf) : "") + (freshLine() ? " · " + esc(freshLine()) : "") + " · " + esc(bandLine())) : "";
+  $("meta").innerHTML = state.stocks.length ? ((state.asOf ? esc(L("البيانات: ", "Data ")) + esc(state.asOf) : "") + (freshLine() ? " · " + esc(freshLine()) : "") + " · " + esc(bandLine())) : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
   if (state.tab === "hawk") { $("meta").textContent = state.stocks.length ? bandLine() : ""; $("list").innerHTML = calNote(cfg().mkt) + (cfg().mkt === "US" ? marketEventsLine() : "") + hawkHTML(); return; }
   if (PRO && state.tab === "opps") state.tab = "all";
