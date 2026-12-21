@@ -4493,7 +4493,7 @@ function dayChartHTML(r, opt) {
     const bt = _best.tfs || [];
     /* الفريمات اللي بتعمل الدعم المشترك بيتـرسم مكانها شريط واحد بأرقامه هو، مش شريطين */
     _zs = _zs.filter(z => !(z.kind === "sup" && bt.includes(z.tf)));
-    for (const tf of bt) _zs.push({ tf, kind: "sup", lo: _best.bot, hi: _best.top });
+    for (const tf of bt) _zs.push({ tf, kind: "sup", lo: _best.bot, hi: _best.top, best: true });
   }
   const _pgap = (q, z) => Math.max(Y(q.hi) - Y(z.lo), Y(z.hi) - Y(q.lo), 0);   // المسافة الرأسية بالبكسل بين شريطين
   const grps = [];
@@ -4502,6 +4502,8 @@ function dayChartHTML(r, opt) {
     if (hit) { hit.zones.push(z); hit.lo = Math.min(hit.lo, z.lo); hit.hi = Math.max(hit.hi, z.hi); }
     else grps.push({ kind: z.kind, lo: z.lo, hi: z.hi, zones: [z] });
   }
+  /* المجموعة اللي فيها الدعم المشترك بتاخد أرقامه هو بالظبط، وأي شريط تاني ملزوق فيه بيتدمج فيه */
+  for (const q of grps) { const bs = q.zones.find(z => z.best); if (bs) { q.lo = bs.lo; q.hi = bs.hi; } }
   grps.sort((a, b) => Y(b.hi) - Y(a.hi));
   /* موضع الليبل: فوق مستطيله أو تحته، برّه كل المستطيلات، وبفاصل 13 بكسل على الأقل عن أي ليبل تاني */
   const _occ = grps.map(q => [Y(q.hi) - 2, Y(q.lo) + 2]);
