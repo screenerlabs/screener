@@ -347,6 +347,28 @@ def _xbrl_last(facts, ns, tags, unit="USD", annual_only=True):
     return None, None
 
 
+def _days_between(a, b):
+    try:
+        import datetime as _dt
+        return (_dt.date.fromisoformat(str(b)[:10]) - _dt.date.fromisoformat(str(a)[:10])).days
+    except Exception:
+        return None
+
+
+def annual_pairs(rows):
+    """وقائع سنوية بس: مدة الفترة 350–380 يوم. من غير الفلتر ده ربع بيتقارن بسنة
+    (ADT طلع 306.9% بدل 4.70% لأن المقام كان ربع 1,260M مش سنة 4,898M)."""
+    out = []
+    for r in rows or []:
+        if r.get("val") in (None, 0):
+            continue
+        d = _days_between(r.get("start"), r.get("end"))
+        if d is None or not (350 <= d <= 380):
+            continue
+        out.append((r.get("end") or "", float(r["val"])))
+    return sorted(set(out), key=lambda z: z[0])
+
+
 def sec_fundamentals(sym):
     """الأرقام اللي نقدر نستخرجها بالحرف من XBRL بتاع 20-F/10-K — بدون أي تخمين."""
     cik = sec_cik(sym)
@@ -410,9 +432,7 @@ def sec_fundamentals(sym):
         node = facts.get(ns, {})
         for t in tags:
             rows = (node.get(t) or {}).get("units", {}).get("USD") or []
-            ann = sorted({(r.get("end"), r.get("val")) for r in rows
-                          if r.get("form") in ("10-K", "20-F", "40-F") and r.get("fp") in ("FY", None) and r.get("val")},
-                         key=lambda z: z[0] or "")
+            ann = annual_pairs(rows)
             if len(ann) >= 2:
                 last, prev = ann[-1][1], ann[-2][1]
                 if prev and prev > 0:
@@ -425,9 +445,7 @@ def sec_fundamentals(sym):
         node = facts.get(ns, {})
         for t in tags:
             rows = (node.get(t) or {}).get("units", {}).get("USD") or []
-            ann = sorted({(r.get("end"), r.get("val")) for r in rows
-                          if r.get("form") in ("10-K", "20-F", "40-F") and r.get("fp") in ("FY", None) and r.get("val")},
-                         key=lambda z: z[0] or "")
+            ann = annual_pairs(rows)
             if len(ann) >= 2:
                 last, prev = ann[-1][1], ann[-2][1]
                 if prev and prev > 0:
@@ -483,9 +501,12 @@ def _sec_metrics(f, price, above):
     de = _div(liab, eq) if (eq and eq > 0) else None
     pe = _div(mcap, ni) if (mcap and ni and ni > 0) else None
     pb = _div(mcap, eq) if (mcap and eq and eq > 0) else None
-    return {"pm": f.get("pm"), "rg": f.get("rg"), "eg": f.get("eg"), "de": de, "cr": f.get("cr"),
+    # de/eg للعرض بس: مدخلات الدرجة المالية تفضل زي ما كانت (de وeg = None) عشان
+    # التقدير ما يتغيرش في فترة التجميد — كانت بترفع/تنزّل fin لـ1,018 سهم من 1,167.
+    return {"pm": f.get("pm"), "rg": f.get("rg"), "eg": None, "de": None, "cr": f.get("cr"),
             "fcf": f.get("fcf"), "ocf": f.get("ocf"), "egFwd": None, "rec": None,
             "pe": pe, "pb": pb, "roe": roe, "cash": f.get("cash"),
+            "deDisp": de, "egDisp": f.get("eg"),
             "above": above, "rsSpy": None}
 
 
@@ -1667,7 +1688,7 @@ def fund_pub(m):
     m = m or {}
     out = {}
     for k, src in CARD_FIN:
-        v = m.get(src)
+        v = m.get(src + "Disp") if (src + "Disp") in m else m.get(src)
         out[k] = float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
     return out
 
@@ -2733,7 +2754,20 @@ def main():
                 continue
         _n_sma = sum(1 for _r in rows if _r.get("_sma"))
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows, min_ratio=0.5, board=True)
+        _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
+        publish_json(os.path.join(args.site, "data", "api", "scan.json"), _scan, rows=rows, min_ratio=0.5, board=True)
+        # ملف ما قبل الفتح: نفس البايلود بالحرف، بيخرج في نافذة ما قبل الافتتاح بس، وبختم generated_at
+        # زي باقي الملفات. كان بييجي من نسخة قديمة من السكريبت (اتشالت)، فالقسم كان بيطلع فاضي/404.
+        try:
+            _sess = session_state(dt.datetime.now(ET))[0]
+        except Exception:
+            _sess = ""
+        if _sess == "premarket":
+            _pre = dict(_scan)
+            _pre["session"] = "premarket"
+            publish_json(os.path.join(args.site, "data", "api", "scan_preopen.json"), _pre,
+                         rows=rows, min_ratio=0.5, board=False)
+            log("  ملف ما قبل الافتتاح: scan_preopen.json اتكتب بختم generated_at")
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
         for r in results:
