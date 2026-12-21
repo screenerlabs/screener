@@ -3765,6 +3765,8 @@ function applyPicks(list, payload) {
   const stocks = (payload && payload.stocks) || [];
   const pk = new Map((((payload && payload.picks) || [])).map(p => [U(p.t), p]));
   const sm = new Map(stocks.map(x => [U(x.ticker), x]));
+  /* متوسطات كل أسماء اللوحة المنشورة (مش الاختيارات بس) — كروت الجاينرز بتقرا منها */
+  try { state.boardSma = new Map(stocks.map(q => [U(q.ticker), { close: n(q.close), sma20: n(q.sma20), sma50: n(q.sma50) }])); } catch (e) {}
   /* صف مش موجود عند الزائر: بنعمله من اللوحة المنشورة. المصري بس هو اللي بينشر خطة لكل سهم. */
   for (const [tk, q] of sm) {
     if (cfg().mkt !== "EGX" || !q || !q.plan) continue;
@@ -4575,9 +4577,13 @@ function dayLongRow(s) {
   row.main = BHDay.mainSetup(row);
   /* متوسطات السهم نفسه من اللوحة المنشورة (لو موجود على اللوحة) — وإلا الكارت بيقول إنها مش منشورة */
   try {
-    const _b = (state.stocks || []).find(z => String(z.t || "").toUpperCase() === row.t && mOf(z) === "US");
-    const _bx = (_b && _b.x) || {};
-    if (_bx.sma20 != null) row.x = { close: _bx.close, sma20: _bx.sma20, sma50: _bx.sma50 };
+    const _s = (state.boardSma && state.boardSma.get(row.t)) || null;
+    if (_s && _s.sma20 != null) row.x = _s;
+    else {
+      const _b = (state.stocks || []).find(z => String(z.t || "").toUpperCase() === row.t && mOf(z) === "US");
+      const _bx = (_b && _b.x) || {};
+      if (_bx.sma20 != null) row.x = { close: _bx.close, sma20: _bx.sma20, sma50: _bx.sma50 };
+    }
   } catch (e) {}
   return row;
 }
