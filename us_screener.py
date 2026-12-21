@@ -565,6 +565,36 @@ def rank_pool(rows, cfg):
             r["levels"] = {"dS": dS, "dR": dR, "wS": [], "wR": []}
         except Exception:
             continue
+    # سبب مكتوب لكل سهم من غير خطة: جملة محددة بالأرقام، مفيش سطر عام ومفيش null
+    for r in rows:
+        if r.get("grade") not in ("A", "B"):
+            continue
+        if (r.get("plan") or {}).get("target") is not None:
+            continue
+        px = num(r.get("price"))
+        A = num(r.get("atr"))
+        lv = r.get("levels") or {}
+        dR = [num(p_) for p_, _c in (lv.get("dR") or []) if num(p_)]
+        if not dR:
+            why = "مفيش مستويات مقاومة محسوبة للسهم ده (الشموع مش كفاية) — مفيش هدف ولا خطة"
+        else:
+            above = sorted([v for v in dR if px and v > px])
+            if not above:
+                why = "مفيش مقاومة فوق السعر في المدى — مفيش هدف ولا خطة"
+            else:
+                near = above[0]
+                dist = (near - px) / px * 100 if px else None
+                stop = max(px - 2 * A, px * 0.98) if (px and A) else None
+                risk = (px - stop) if (px and stop) else None
+                if risk and risk > 0:
+                    rr = (near - px) / risk
+                    why = ("أقرب مقاومة يومي %.2f بعيدة %.1f%% وبتدي 1:%.2f بس — أقل من 1:2، فمفيش خطة"
+                           % (near, dist, rr))
+                else:
+                    why = ("أقرب مقاومة يومي %.2f بعيدة %.1f%% — مفيش ستوب صالح، فمفيش خطة"
+                           % (near, dist))
+        r["planWhy"] = why
+        r["noTarget"] = why
     _pick_tk = [r["t"] for r in rows if r.get("grade") in ("A", "B")]
     _intr = {}
     if _pick_tk:
@@ -1584,6 +1614,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "size": (r.get("plan") or {}).get("size"), "rel": r.get("rel"), "dollar20": r.get("dollar"),
             # مستويات الدعم والمقاومة: نفس أرقام الخطة، عشان سطر القراءة يشتغل على كارت ما قبل الفتح
             "levels": {k: r.get("levels", {}).get(k) for k in ("dS", "dR", "wS", "wR")},
+            "planWhy": r.get("planWhy"), "noTarget": r.get("noTarget"),
             "noData": r.get("rulesFin") is None, "newsChecked": bool(r.get("newsChecked")),
             "dilution": bool(r.get("dilution")), "newsNegative": bool(r.get("newsNegative")),
         } for r in rows if r.get("grade") in ("A", "B")],
