@@ -3573,7 +3573,7 @@ function pickAsDay(s, i) {
       ${x.missingFin ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
     ${evLine(s)}
     ${newsLine(s)}
-    ${noPlan ? `<p class="small"><b class="down">${L(`مفيش خطة: ${x.noTarget || "مفيش مقاومة فوق الدخول تحقق 1:2 على أي فريم"} — مفيش دخول ولا هدف ولا ستوب.`, `No plan: ${x.noTarget || "no resistance above the entry reaches 1:2 on any frame"} — no entry, no target, no stop.`)}</b></p>` : ""}
+    ${noPlan ? `<p class="small"><b class="down">${L(`مفيش خطة: ${x.noTarget || x.planWhy || "مفيش مقاومة فوق الدخول تحقق 1:2 على أي فريم"} — مفيش دخول ولا هدف ولا ستوب.`, `No plan: ${x.noTarget || "no resistance above the entry reaches 1:2 on any frame"} — no entry, no target, no stop.`)}</b></p>` : ""}
     <p class="small"${noPlan ? ' style="display:none"' : ""}><b>${L(`${x.frame ? "الهدف: أول مقاومة تحقق 1:2 — فريم " + FRN(x.frame) : (tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب")} · أقصى مدة ${x.maxDays || 20} جلسة`, `${x.frame ? "Target: first resistance at 1:2 — " + FRN(x.frame) : (tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance")} · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
     ${noPlan ? "" : `<div class="keys">

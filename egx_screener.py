@@ -275,6 +275,29 @@ def egx_grade(rows, idx):
     return rows
 
 
+def egx_plan_why(row):
+    """سبب عدم وجود خطة، بكلام واضح — بيتعرض على الكارت بدل ما يقول «مفيش خطة» وبس."""
+    price = num(row.get("price"))
+    atr = num((row.get("tech") or {}).get("atr"))
+    if not price:
+        return "مفيش سعر متاح للسهم ده"
+    if not atr or atr <= 0:
+        return "مفيش شموع كفاية لحساب ATR"
+    stop = max(price - 2 * atr, price * 0.98)
+    risk_ps = price - stop
+    if risk_ps <= 0:
+        return "الستوب طلع مساوي للسعر — مفيش خطة"
+    dR = [num(v[0] if isinstance(v, (list, tuple)) else v) for v in ((row.get("levels") or {}).get("dR") or [])]
+    above = sorted([v for v in dR if v and v > price])
+    for lv in above:
+        if (lv - price) / risk_ps >= 2.0:
+            return ""
+    if above:
+        lv = above[0]
+        return "أقرب مقاومة يومي %s بتدي 1:%s بس — أقل من 1:2، فمفيش خطة" % (r2(lv), r2((lv - price) / risk_ps))
+    return "مفيش مقاومة فوق السعر في المدى — مفيش خطة"
+
+
 def egx_plan(row, capital=50000.0, risk=2500.0):
     """خطة اللونج على المصري بنفس قواعده: ستوب 2 ATR بأرضية 2%، هدف أول مقاومة تحقق 1:2، 20 جلسة،
     ومخاطرة 5% من كتاب 50,000 ج.م (يعني 2,500 ج.م للصفقة) — نفس نسبة الأمريكي."""
@@ -369,6 +392,7 @@ def api_scan(rows, idx, now, moves=None):
                     "noFin": not r.get("hasFin"), "pe": (r.get("finBits") or {}).get("pe"),
                     "pb": (r.get("finBits") or {}).get("pb"), "roe": (r.get("finBits") or {}).get("roe"),
                     "sector": r.get("sector"), "atr": r.get("atr"), "plan": r.get("egxPlan"),
+                    "planWhy": "" if r.get("egxPlan") else egx_plan_why(r),
                     "sup": _near((r.get("levels") or {}).get("dS"), r.get("price"), "below"),
                     "res": _near((r.get("levels") or {}).get("dR"), r.get("price"), "above")} for r in rows],
         "picks": [{
