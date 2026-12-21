@@ -96,7 +96,9 @@
      "preVolume": null,
      "preVolumeNote": "extended-hours volume is not published by the free source",
      "preFirst": "05:05",
-     "preLast": "09:25"
+     "preLast": "09:25",
+     "settled": false,
+     "reason": "no intraday bars for the session"
     },
     {
      "t": "LIS",
@@ -107,7 +109,9 @@
      "preVolume": null,
      "preVolumeNote": "extended-hours volume is not published by the free source",
      "preFirst": "04:00",
-     "preLast": "09:25"
+     "preLast": "09:25",
+     "settled": false,
+     "reason": "no intraday bars for the session"
     },
     {
      "t": "TKLF",
@@ -118,7 +122,9 @@
      "preVolume": null,
      "preVolumeNote": "extended-hours volume is not published by the free source",
      "preFirst": "04:00",
-     "preLast": "09:25"
+     "preLast": "09:25",
+     "settled": false,
+     "reason": "no intraday bars for the session"
     },
     {
      "t": "BRUN",
@@ -129,13 +135,16 @@
      "preVolume": null,
      "preVolumeNote": "extended-hours volume is not published by the free source",
      "preFirst": "04:10",
-     "preLast": "09:25"
+     "preLast": "09:25",
+     "settled": false,
+     "reason": "no intraday bars for the session"
     }
    ],
-   "settled": false,
+   "settled": true,
    "captured_at": "2026-12-21T10:10:35.715778-05:00",
-   "pool": 482
+   "pool": 482,
+   "settled_at": "2026-12-21T17:18:22.185154-05:00"
   }
  ],
- "updated": "2026-12-21T10:10:35.715778-05:00"
+ "updated": "2026-12-21T17:18:22.185154-05:00"
 }
