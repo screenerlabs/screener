@@ -1636,6 +1636,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "atr": r.get("atr"), "plan": r.get("plan"),
             # ما قبل الافتتاح: الكارت محتاجها عشان يعرض قايمة قبل الفتح من اللوحة نفسها
             "pmHigh": r.get("pmH"), "pmLow": r.get("pmL"), "split": r.get("split"),
+            "levels": {k: (r.get("levels") or {}).get(k) for k in ("dS", "dR", "wS", "wR")},
+            "planWhy": r.get("planWhy"),
             "avgVol10d": r.get("avg"), "session": r.get("session"),
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
