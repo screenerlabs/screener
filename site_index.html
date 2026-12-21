@@ -3637,7 +3637,9 @@ function pickAsDay(s, i) {
   /* شكل كارت Gainers على اللونج. الأرقام كلها من خطة اللونج نفسها: ستوب 2 ATR (بأرضية 2%) وهدف 4 ATR و20 جلسة.
      قواعد الاختيار ما اتلمستش — ده عرض بس. */
   const x = s.x || {}, cur = CUR(mOf(s)), up = (s.chg ?? 0) >= 0, P = n(s.price);
-  const stop = n(x.stop), target = n(x.target), rr0 = n(x.rr), sz = x.size || {};
+  /* الخطة من نفس الكائن اللي الكارت بيعرضه: x لو موجود، وإلا plan المنشور */
+  const _pl = s.plan || {};
+  const stop = n(x.stop) ?? n(_pl.stop), target = n(x.target) ?? n(_pl.target), rr0 = n(x.rr) ?? n(_pl.rr), sz = x.size || _pl.size || {};
   const shares = sharesOf(s);
   const loss = shares && stop ? (P - stop) * shares : null, gain = shares && target ? (target - P) * shares : null;
   let sup = n(x.sup);
