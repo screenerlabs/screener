@@ -147,6 +147,17 @@ jobs:
           if [ -f bh-playbook.js ]; then cp bh-playbook.js site/; fi
           SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
           sed -i "s/__BUILD__/${SHA}/g" site/index.html
+          # مسار لكل بناء: القشرة الحقيقية على /<sha>/index.html والجذر صفحة تحويل صغيرة
+          REPONAME="${GITHUB_REPOSITORY#*/}"
+          if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z').github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
+          OWNER_LC=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z')
+          PREV=$(curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/version.json?t=$(date +%s)" 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>/dev/null || true)
+          if [ -n "$PREV" ] && [ "$PREV" != "$SHA" ]; then
+            mkdir -p "site/$PREV"
+            curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/$PREV/index.html" -o "site/$PREV/index.html" 2>/dev/null || rm -rf "site/$PREV"
+          fi
+          python3 build_shell.py site "$SHA" "$BASEPATH"
+          echo "shell: ${BASEPATH}/${SHA}/index.html  previous: ${PREV:-none}"
           grep -o "النسخة: [^<]*" site/index.html | head -1
           mkdir -p site/data/api && cp data/premarket_log.json site/data/api/premarket_log.json 2>/dev/null || true
           cp data/events.json site/data/api/events.json 2>/dev/null || true
