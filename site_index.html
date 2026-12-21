@@ -4778,14 +4778,16 @@ function dayBarHTML() {
   return `<div class="mood daybar ${ds.locked ? "lockd" : ""}"><i></i><div><b>${L(`النهارده (${mode === "real" ? "حقيقي" : "ورقي"}): ${ds.n} من ${BHDay.RULES.maxTrades} صفقة · صافي ${ds.pnl < 0 ? "−" : "+"}$${f2(Math.abs(ds.pnl))}`, `Today (${mode}): ${ds.n} of ${BHDay.RULES.maxTrades} trades · net ${ds.pnl < 0 ? "−" : "+"}$${f2(Math.abs(ds.pnl))}`)}</b>
     <span class="small">${ds.locked ? (ds.why === "loss" ? L("اليوم اتقفل: الخسارة وصلت 50$. ارجع بكرة.", "Day locked: the loss reached $50. Come back tomorrow.") : L("اليوم اتقفل: عملت صفقتين.", "Day locked: two trades done.")) : L("500$ للصفقة، صفقتين في اليوم، واليوم بيتقفل لو الخسارة وصلت 50$.", "$500 a trade, two trades a day, the day locks at a $50 loss.")}</span></div></div>`;
 }
-function daySetupHTML(r) {
+function daySetupHTML(r, hasPlan) {
   const B = BHDay.BASELINE, tr = r.trend || {};
   const trend = tr.known ? (tr.ok ? `<span class="chip good">${L("اتجاه يومي صاعد ✓", "Daily uptrend ✓")}</span>` : `<span class="chip bad">${L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span>`) : `<span class="chip">${L("الاتجاه اليومي مش معروف", "Daily trend unknown")}</span>`;
   const o = r.orb || {}, v = r.vw || {};
-  const orbTxt = o.gapper ? (o.status === "waiting" ? L(`فاتح +${f2(o.gap)}%: أمر شراء عند كسر قمة أول 5 دقايق ${f2(o.plan.entry)}، والستوب تحت قاعها ${f2(o.plan.stop)}. لحد 11 الصبح نيويورك (6 المغرب القاهرة).`, `Opened +${f2(o.gap)}%: buy-stop over the first 5-minute high ${f2(o.plan.entry)}, stop under its low ${f2(o.plan.stop)}. Until 11:00 New York.`)
+  const orbTxt = o.gapper ? (o.status === "waiting" ? (hasPlan ? L(`فاتح +${f2(o.gap)}%: أمر شراء عند كسر قمة أول 5 دقايق ${f2(o.plan.entry)}، والستوب تحت قاعها ${f2(o.plan.stop)}. لحد 11 الصبح نيويورك (6 المغرب القاهرة).`, `Opened +${f2(o.gap)}%: buy-stop over the first 5-minute high ${f2(o.plan.entry)}, stop under its low ${f2(o.plan.stop)}. Until 11:00 New York.`)
+    : L(`فاتح +${f2(o.gap)}%: مستني كسر قمة أول 5 دقايق لحد 11 الصبح نيويورك. مفيش أرقام دخول ولا ستوب على الكارت ده غير لما تبقى فيه خطة تحقق 1:2.`, `Opened +${f2(o.gap)}%: waiting for the first 5-minute high to break before 11:00 New York. No entry or stop numbers on this card until a plan reaches 1:2.`))
       : o.status === "triggered" ? L(`فاتح +${f2(o.gap)}%: قمة أول 5 دقايق اتكسرت الساعة ${nyTime(o.trigAt)} نيويورك. السعر دلوقتي ${(r.price / o.plan.entry * 100 - 100).toFixed(1)}% عن الدخول ${f2(o.plan.entry)}${r.price > o.plan.entry * 1.03 ? L("، يعني الدخول دلوقتي مطاردة", "") : ""}.`, `Opened +${f2(o.gap)}%: the first 5-minute high broke at ${nyTime(o.trigAt)} NY. Price is ${(r.price / o.plan.entry * 100 - 100).toFixed(1)}% from the entry ${f2(o.plan.entry)}.`)
       : L("قمة أول 5 دقايق ما اتكسرتش في أول 90 دقيقة. الفرصة دي خلصت.", "The first 5-minute high didn't break in the first 90 minutes. This setup is over.")) : "";
-  const vwTxt = v.status === "above" ? L(`أمر شراء محدد عند VWAP ${f2(v.vwap)} (السعر فوقه بـ ${f2(v.distPct)}%)، والستوب تحته 3%. الـ VWAP بيتحرك، حدّث الفحص.`, `Buy limit at VWAP ${f2(v.vwap)} (price is ${f2(v.distPct)}% above), stop 3% under. VWAP moves; re-scan.`)
+  const vwTxt = v.status === "above" ? (hasPlan ? L(`أمر شراء محدد عند VWAP ${f2(v.vwap)} (السعر فوقه بـ ${f2(v.distPct)}%)، والستوب تحته 3%. الـ VWAP بيتحرك، حدّث الفحص.`, `Buy limit at VWAP ${f2(v.vwap)} (price is ${f2(v.distPct)}% above), stop 3% under. VWAP moves; re-scan.`)
+    : L(`السعر فوق الـ VWAP ${f2(v.vwap)} بـ ${f2(v.distPct)}% — مفيش أرقام دخول ولا ستوب على الكارت ده غير لما تبقى فيه خطة تحقق 1:2.`, `Price is ${f2(v.distPct)}% above the VWAP ${f2(v.vwap)} — no entry or stop numbers on this card until a plan reaches 1:2.`))
     : v.status === "touched" ? L(`السعر رجع لمس الـ VWAP الساعة ${nyTime(v.touchAt)} نيويورك.`, `Price pulled back to VWAP at ${nyTime(v.touchAt)} NY.`)
     : v.status === "below" ? L(`السعر تحت الـ VWAP بـ ${Math.abs(v.distPct).toFixed(1)}%. استنى يرجع فوقه.`, `Price is ${Math.abs(v.distPct).toFixed(1)}% under VWAP. Wait for it to get back above.`)
     : v.status === "late" ? L("عدّى أول 90 دقيقة. الاختبار بيقول الدخول بعدها أضعف.", "Past the first 90 minutes. The test says later entries are weaker.") : "";
@@ -4913,7 +4915,7 @@ function dayLongCard(r, i) {
 
     ${r.g ? newsHTML(r.g) + orbHTML(r.g) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
-    ${daySetupHTML(r)}
+    ${daySetupHTML(r, !!p)}
     ${dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) })}
     <p class="small">${zoneTxt}</p>
     ${r.pats && r.pats.length ? `<p class="small">${L("أشكال على الشارت (مساعدة في القراءة، مش إشارة متجربة):", "Chart shapes (reading aids, not tested signals):")} ${dayPatHTML(r.pats)}</p>` : ""}
