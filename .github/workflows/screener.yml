@@ -47,7 +47,7 @@ jobs:
           OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z'); REPO="${GITHUB_REPOSITORY#*/}"
           if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
           # الختم اللي جوه الملف (asOf بتوقيت نيويورك)، مش تاريخ آخر نشر — لأن نشر لوحة مصر بيلمس الملف
-          ASOF=$(curl -fsSL "$BASE/data/api/scan_preopen.json?cb=$(date +%s)" 2>/dev/null | python3 -c "import sys,json,re;d=json.load(sys.stdin);m=re.search(r'(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2})',str(d.get('asOf','')));print('%s-%s-%sT%s:%s:00-05:00'%m.groups() if m else '')" 2>/dev/null || true)
+          ASOF=$(curl -fsSL "$BASE/data/api/scan_preopen.json?cb=$(date +%s)" | python3 -c "import sys,json,re;d=json.load(sys.stdin);m=re.search(r'(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2})',str(d.get('asOf','')));print('%s-%s-%sT%s:%s:00-05:00'%m.groups() if m else '')") || { echo "::notice::مفيش scan_preopen.json منشور — ASOF فاضي"; ASOF=""; }
           AGE=99999
           if [ -n "$ASOF" ]; then AGE=$(( ( $(date -u +%s) - $(date -u -d "$ASOF" +%s) ) / 60 )) || AGE=99999; fi
           case "$AGE" in ''|*[!0-9]*) AGE=99999;; esac
@@ -115,8 +115,8 @@ jobs:
           mkdir -p site/data/api/egx
           curl -fsSL "$BASE/data/api/egx/scan.json" -o site/data/api/egx/scan.json || rm -f site/data/api/egx/scan.json
           curl -fsSL "$BASE/screener.xlsx" -o site/screener.xlsx || rm -f site/screener.xlsx
-          for f in $(curl -fsSL "$BASE/data/one/index.txt" 2>/dev/null || true); do
-            curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || true
+          for f in $(curl -fsSL "$BASE/data/one/index.txt" || { echo "::notice::data/one/index.txt مش موجود على الحي — مفيش ملفات فردية هتتنقل"; true; }); do
+            curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || echo "::notice::ملف فردي مش موجود على الحي: $f"
           done
 
       - name: Run screener

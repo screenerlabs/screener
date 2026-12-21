@@ -21,10 +21,10 @@ sed -i "s/__BUILD__/${SHA}/g" "$SITE/index.html"
 [ -f "$SITE/preview.html" ] && sed -i "s/__BUILD__/${SHA}/g" "$SITE/preview.html"
 
 # مسار لكل بناء: القشرة الحقيقية على /<sha>/index.html والجذر صفحة تحويل صغيرة
-PREV=$(curl -fsSL "$LIVE_BASE/version.json?t=$(date +%s)" 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>/dev/null || true)
+PREV=$(curl -fsSL "$LIVE_BASE/version.json?t=$(date +%s)" | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))") || { echo "::error::مش قادر أقرا version.json الحي ($LIVE_BASE) — وقفت بدل ما أبني موقع من غير مسار النسخة السابقة"; exit 1; }
 if [ -n "$PREV" ] && [ "$PREV" != "$SHA" ]; then
   mkdir -p "$SITE/$PREV"
-  curl -fsSL "$LIVE_BASE/$PREV/index.html" -o "$SITE/$PREV/index.html" 2>/dev/null || rm -rf "${SITE:?}/$PREV"
+  curl -fsSL "$LIVE_BASE/$PREV/index.html" -o "$SITE/$PREV/index.html" || { echo "::notice::نسخة $PREV مش موجودة على الحي — مش هنعمل مسار تحويل ليها"; rm -rf "${SITE:?}/$PREV"; }
 fi
 # مسارات بناء قديمة ممكن تكون متحفوظة كأيقونة على التليفون: build_shell.py بيحوّلها لصفحة تحويل للجذر
 if [ -f old_builds.txt ]; then
@@ -33,16 +33,16 @@ if [ -f old_builds.txt ]; then
     [ "$ob" = "$SHA" ] && continue
     mkdir -p "$SITE/$ob"
     if [ ! -f "$SITE/$ob/index.html" ]; then
-      curl -fsSL "$LIVE_BASE/$ob/index.html" -o "$SITE/$ob/index.html" 2>/dev/null || echo "" > "$SITE/$ob/index.html"
+      curl -fsSL "$LIVE_BASE/$ob/index.html" -o "$SITE/$ob/index.html" || { echo "::notice::نسخة قديمة $ob مش موجودة — كتبت صفحة تحويل فاضية"; echo "" > "$SITE/$ob/index.html"; }
     fi
   done < old_builds.txt
 fi
 python3 build_shell.py "$SITE" "$SHA" "$BASEPATH"
 echo "shell: ${BASEPATH}/${SHA}/index.html  previous: ${PREV:-none}"
 mkdir -p "$SITE/data/api"
-cp data/premarket_log.json "$SITE/data/api/premarket_log.json" 2>/dev/null || true
-cp data/events.json "$SITE/data/api/events.json" 2>/dev/null || true
-cp data/news.json "$SITE/data/api/news.json" 2>/dev/null || true
+cp data/premarket_log.json "$SITE/data/api/premarket_log.json" || echo "::notice::مفيش premarket_log.json في التشغيل ده"
+cp data/events.json "$SITE/data/api/events.json" || echo "::notice::مفيش events.json في التشغيل ده"
+cp data/news.json "$SITE/data/api/news.json" || echo "::notice::مفيش news.json في التشغيل ده"
 cp manifest.webmanifest icon.png "$SITE/"
 sed -i "s/__BUILD__/${SHA}/g" "$SITE/manifest.webmanifest"
 cp icon-180.png icon-192.png icon-512.png icon-512-maskable.png "$SITE/"

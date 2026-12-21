@@ -54,7 +54,7 @@ jobs:
           for id in $RUN_ID; do
             for try in 1 2; do
               echo "restoring from run $id (try $try)"
-              AID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false) | .id' 2>/dev/null | head -1)
+              AID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false) | .id' | head -1) || { echo "::error::ما قدرتش أقرا أرتيفاكت الرن $id — وقفت بدل ما أنشر نسخة ناقصة"; exit 1; }
               if [ -n "$AID" ]; then
                 rm -rf /tmp/art && mkdir -p /tmp/art
                 if curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json"                      "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" -o /tmp/art.zip \
@@ -79,7 +79,7 @@ jobs:
           if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$OWNER_LC.github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
           mkdir -p /tmp/live
           for f in scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_allA.json paper_advanced.json; do
-            curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/data/api/$f?t=$(date +%s)" -o "/tmp/live/$f" 2>/dev/null || rm -f "/tmp/live/$f"
+            curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/data/api/$f?t=$(date +%s)" -o "/tmp/live/$f" || { echo "::notice::ملف حي مش موجود: $f"; rm -f "/tmp/live/$f"; }
           done
           python3 keep_newest.py site/data/api /tmp/live
 

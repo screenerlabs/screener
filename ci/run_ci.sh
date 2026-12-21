@@ -22,7 +22,7 @@ echo "::endgroup::"
 
 echo "::group::Page smoke test in a real browser"
 CHROME="${CHROME_PATH:-$(command -v google-chrome || command -v chromium || true)}"
-if [ -n "$CHROME" ] && node -e "require.resolve('puppeteer-core')" 2>/dev/null; then
+if [ -n "$CHROME" ] && node -e "require.resolve('puppeteer-core')" >/dev/null 2>&1; then
   REPONAME="${GITHUB_REPOSITORY#*/}"
   CHROME_PATH="$CHROME" node ci/page_smoke.mjs --site "$SITE" --build "$BUILD" --base "/$REPONAME" --ref "$REF"
 else
