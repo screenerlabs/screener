@@ -1662,6 +1662,37 @@ const mOf = s => s && s.m === "EGX" ? "EGX" : "US";
 const CUR = m => m === "EGX" ? L("ج.م ", "EGP ") : "$";
 const BENCH = m => m === "EGX" ? "EGX30" : "SPY";
 const catLabel = (cat, m) => cat === "short" && m === "EGX" ? L("تجنّب", "Avoid") : CAT[cat];
+/* طلب فحص جديد عند كل فتح أو تحديث للصفحة: الوركر بيبعت الفحص في الخلفية،
+   والصفحة بتفضل تعرض النتيجة المنشورة بطابعها لحد ما البناء الجديد ينزل وبتحدث لوحدها.
+   العنوان بيتحط هنا بعد نشر الوركر (besshawk-refresh). */
+const REFRESH_URL = "";
+const LOADED_BUILD = (document.querySelector('script[src*="?v="]') || {}).src || "";
+let _refreshPoll = null;
+async function requestRefresh(manual) {
+  if (!REFRESH_URL) return null;
+  try {
+    const r = await fetch(REFRESH_URL.replace(/\/$/, "") + "/refresh", { method: "POST", cache: "no-store" });
+    const j = await r.json();
+    if (j && j.started) {
+      setStatus(L("طلبت فحص جديد… الفحص بيشتغل في الخلفية على السيرفر، والصفحة هتتحدث لوحدها لما يخلص. النتيجة اللي تحت منشورة من آخر بناء، وطابع وقتها معاها.", "A new scan was requested… it runs in the background on the server and this page reloads itself when it lands. The result below is the last published build, with its timestamp."));
+      startRefreshPoll();
+    } else if (manual) {
+      setStatus(L("فيه فحص شغال دلوقتي — الصفحة هتتحدث لوحدها لما يخلص.", "A scan is already running — the page reloads itself when it finishes."));
+      startRefreshPoll();
+    }
+    return j;
+  } catch (e) { return null; }
+}
+function startRefreshPoll() {
+  if (_refreshPoll) return;
+  const here = LOADED_BUILD;
+  _refreshPoll = setInterval(async () => {
+    try {
+      const v = await fetch("version.json?cb=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+      if (v && v.v && here && !here.includes(v.v)) { clearInterval(_refreshPoll); location.reload(); }
+    } catch (e) {}
+  }, 45000);
+}
 /* نتيجة حاجز الصحة اللي اشتغل على البناء ده — تفضل ظاهرة على الصفحة */
 async function loadGate() {
   const el = document.getElementById("gateLine"); if (!el) return;
@@ -3649,6 +3680,7 @@ function repaintShares(el, s) {
   if (gp) gp.textContent = gapLoss(s, sharesOf(s));
 }
 try { setInterval(loadGate, 4000); } catch (e) {}
+try { addEventListener("pageshow", () => { try { requestRefresh(false); } catch (e) {} }); } catch (e) {}
 document.addEventListener("input", function (ev) {
   const el = ev.target;
   if (!el || !el.dataset || !el.dataset.sh) return;

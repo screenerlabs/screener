@@ -1,0 +1,11 @@
+name = "besshawk-refresh"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# KV خاص بالوركر ده (مش KV الـbesshawk-data). اتعمل بـ: wrangler kv namespace create BH_REFRESH
+[[kv_namespaces]]
+binding = "BH_REFRESH"
+id = "PUT_THE_NEW_NAMESPACE_ID_HERE"
+
+# السر: wrangler secret put GITHUB_PAT
