@@ -1595,6 +1595,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             _r["split"] = _sp
             log(f"  إجراء مؤسسي: {_r['t']} {_sp['kind']} {_sp['ratio']} نافذ {_sp['date']}")
     return {
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asOf": _stamp + " ET — " + note,
         "session": state,
         "spy20d": spy20,

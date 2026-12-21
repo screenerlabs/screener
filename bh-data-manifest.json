@@ -1,0 +1,40 @@
+{
+  "live": "https://screenerlabs.github.io/screener/",
+  "status": "data/status.json",
+  "files": [
+    {
+      "key": "us_board",
+      "file": "data/api/scan.json",
+      "time": "generated_at",
+      "rows": "stocks",
+      "minRows": 20,
+      "maxAgeMin": 40,
+      "window": { "tz": "America/New_York", "days": [1, 2, 3, 4, 5], "from": "04:00", "to": "20:00",
+                  "holidays": ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-04-03", "2027-05-31"] },
+      "workflow": "screener.yml",
+      "inputs": { "mode": "full" }
+    },
+    {
+      "key": "us_preopen",
+      "file": "data/api/scan_preopen.json",
+      "time": "generated_at",
+      "rows": "stocks",
+      "minRows": 1,
+      "maxAgeMin": 40,
+      "window": { "tz": "America/New_York", "days": [1, 2, 3, 4, 5], "from": "04:00", "to": "09:30" },
+      "workflow": "screener.yml",
+      "inputs": { "mode": "full" }
+    },
+    {
+      "key": "egx_board",
+      "file": "data/api/egx/scan.json",
+      "time": "generated_at",
+      "rows": "stocks",
+      "minRows": 10,
+      "maxAgeMin": 40,
+      "window": { "tz": "Africa/Cairo", "days": [0, 1, 2, 3, 4], "from": "10:00", "to": "15:00" },
+      "workflow": "egx.yml",
+      "inputs": {}
+    }
+  ]
+}

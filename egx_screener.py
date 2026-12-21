@@ -378,6 +378,7 @@ def _near(levels, price, side):
 def api_scan(rows, idx, now, moves=None):
     state, note = session_state(now)
     return {
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asOf": now.strftime("%Y-%m-%d %H:%M") + " القاهرة — " + note,
         "spy20d": None,
         "index": idx,
