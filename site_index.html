@@ -4279,7 +4279,7 @@ function dayLongRow(s) {
   const orb = BHDay.orbSetup({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg }), vw = BHDay.vwapSetup({ bars: tb, flagAt }), trend = BHDay.trendUp(dly);
   const gp = BHPlay.gainers({ prevClose: n(s.prevClose), prePrice: n(s.prePrice) ?? n(s.open) ?? price, preHigh: n(s.preHigh), daily: dly, news: s.news, filings: s.filings, bars5m: s.bars5m, session: "open" });
   const row = { g: gp, t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
-    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, pats: BHDay.patterns(tb),
+    bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, zoneAll: z.zones, pats: BHDay.patterns(tb),
     pats2: BHDay.patternSignals(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
     conf: BHDay.confirmUp(tb, avg), avgVol5m: avg,
     pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
@@ -4298,7 +4298,7 @@ function punchRow(s) {
   const zz = tb.length ? BHDay.mtfZones({ bars5m: s.bars5m, daily: dly, price: pl.price ?? last }) : { zones: {} };
   return Object.assign(pl, { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), dropPct: pl.chg, price: pl.price ?? last, prevClose: n(s.prevClose),
     bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup,
-    zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, avgVol5m: BHDay.avgVol5m(s.bars5m), cat: BHDay.catalyst(s) });
+    zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, zoneAll: zz.zones, avgVol5m: BHDay.avgVol5m(s.bars5m), cat: BHDay.catalyst(s) });
 }
 
 /* أنواع الدعم اللي بتتفق على المستوى (Punch) */
@@ -4446,8 +4446,27 @@ function dayStatusLine(kind) {
     : L(`آخر فحص ${when}: اتفحص ${d.rows.length} سهم ومفيش حاجة مطابقة.`, `Last scan ${when}: checked ${d.rows.length} stocks, nothing matched.`) + cap;
 }
 const nyTime = ms => { try { return new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; } };
+function dayZonesWide(Z, price) {   /* نفس مستطيلات bh-day، بمدى أوسع عشان الدعم والمقاومة يظهروا الاتنين على الشارت */
+  const out = [];
+  if (!Z || !(price > 0)) return out;
+  for (const tf of BHDay.TF_ORDER) {
+    const z = Z[tf]; if (!z) continue;
+    const sups = (z.sup || []).filter(x => x.hi < price && x.lo > price * 0.6).sort((a, b) => b.hi - a.hi).slice(0, 1);
+    const ress = (z.res || []).filter(x => x.lo > price && x.hi < price * 1.6).sort((a, b) => a.lo - b.lo).slice(0, 1);
+    for (const x of sups) out.push({ tf, kind: "sup", lo: +x.lo.toFixed(4), hi: +x.hi.toFixed(4) });
+    for (const x of ress) out.push({ tf, kind: "res", lo: +x.lo.toFixed(4), hi: +x.hi.toFixed(4) });
+  }
+  return out;
+}
 function dayChartHTML(r, opt) {
   opt = opt || {};
+  const _near0 = (r.zone && r.zone.near) || [];
+  if ((!_near0.some(z => z.kind === "sup") || !_near0.some(z => z.kind === "res")) && r.zoneAll) {
+    const wide = dayZonesWide(r.zoneAll, n(r.price));
+    const key = z => `${z.tf}|${z.kind}|${z.lo}|${z.hi}`;
+    const seen = new Set(_near0.map(key));
+    r = Object.assign({}, r, { zone: Object.assign({}, r.zone, { near: _near0.concat(wide.filter(z => !seen.has(key(z)))) }) });
+  }
   const b = (r.bars || []).map(x => ({ t: x[0] * 1000, o: x[1], h: x[2], l: x[3], c: x[4], v: x[5] }));
   if (b.length < 3) return `<p class="small">${L("مفيش شموع 5 دقايق للشارت.", "No 5-minute bars for the chart.")}</p>`;
   const p = opt.plan !== undefined ? opt.plan : dayMainPlan(r);
