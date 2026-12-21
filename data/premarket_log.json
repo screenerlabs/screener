@@ -83,7 +83,59 @@
    "captured_at": "2026-12-20T10:19:16.736311-05:00",
    "pool": 552,
    "settled_at": "2026-12-20T10:19:16.736311-05:00"
+  },
+  {
+   "date": "2026-12-21",
+   "candidates": [
+    {
+     "t": "PSQL",
+     "name": "Pasqal Holding SA",
+     "prevClose": 6.32,
+     "prePrice": 7.65,
+     "gapPct": 21.04,
+     "preVolume": null,
+     "preVolumeNote": "extended-hours volume is not published by the free source",
+     "preFirst": "05:05",
+     "preLast": "09:25"
+    },
+    {
+     "t": "LIS",
+     "name": "LIS Technologies Inc.",
+     "prevClose": 13.87,
+     "prePrice": 15.64,
+     "gapPct": 12.79,
+     "preVolume": null,
+     "preVolumeNote": "extended-hours volume is not published by the free source",
+     "preFirst": "04:00",
+     "preLast": "09:25"
+    },
+    {
+     "t": "TKLF",
+     "name": "Tokyo Lifestyle Co., Ltd.",
+     "prevClose": 1.88,
+     "prePrice": 2.11,
+     "gapPct": 12.22,
+     "preVolume": null,
+     "preVolumeNote": "extended-hours volume is not published by the free source",
+     "preFirst": "04:00",
+     "preLast": "09:25"
+    },
+    {
+     "t": "BRUN",
+     "name": "Boost Run, Inc.",
+     "prevClose": 4.21,
+     "prePrice": 4.67,
+     "gapPct": 10.9,
+     "preVolume": null,
+     "preVolumeNote": "extended-hours volume is not published by the free source",
+     "preFirst": "04:10",
+     "preLast": "09:25"
+    }
+   ],
+   "settled": false,
+   "captured_at": "2026-12-21T10:10:35.715778-05:00",
+   "pool": 482
   }
  ],
- "updated": "2026-12-20T10:19:16.736311-05:00"
+ "updated": "2026-12-21T10:10:35.715778-05:00"
 }
