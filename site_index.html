@@ -2390,6 +2390,16 @@ function errMsg(e) {
 }
 
 async function scan() {
+  /* السيرفر هو اللي بيحسب الخطة. الزرار ده مابيحسبش أي حاجة من عنده:
+     بيعيد تحميل الصفحة اللي بتقرأ الفحص المنشور، بالظبط زي ما تفتحها من جديد.
+     كده مفيش خطة أو ستوب أو هدف أو rr يطلع من المتصفح. */
+  if (cfg().mkt !== "EGX") {
+    setStatus('<span class="spin"></span> ' + L("بقرأ الفحص المنشور من السيرفر…", "Re-reading the published scan…"));
+    const u = new URL(location.href);
+    u.searchParams.set("t", String(Date.now()));
+    location.replace(u.toString());
+    return;
+  }
   if (busy) { setStatus("<b>" + L("فيه فحص شغال دلوقتي. استنى لحد ما يخلص (من دقيقتين لـ 5 دقايق)، وما تقفلش الصفحة ولا الشاشة.", "A scan is already running. Wait for it to finish (2 to 5 minutes) and keep this page and the screen on.") + "</b>"); return; }
   if (!sample) { setStatus("<b>" + L("مصدر البيانات مش جاهز. افتح BessHawk من تطبيق Claude وانت مسجّل دخول، وبعدين دوس «ابدأ الفحص».", "The data source isn't ready. Open BessHawk from the Claude app while signed in, then tap Start scan.") + "</b>"); return; }
   const c = cfg();
