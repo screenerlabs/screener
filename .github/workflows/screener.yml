@@ -43,6 +43,20 @@ jobs:
       - name: Pick mode
         id: m
         run: |
+          # حارس الطزاجة: لو الملف المنشور أقدم من الحد، نفحص كامل مهما كان اللي شغّلنا
+          OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z'); REPO="${GITHUB_REPOSITORY#*/}"
+          if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
+          LM=$(curl -fsSI "$BASE/data/api/scan_preopen.json" 2>/dev/null | tr -d '\r' | awk -F': ' 'tolower($1)=="last-modified"{print $2}')
+          AGE=99999
+          if [ -n "$LM" ]; then AGE=$(( ( $(date -u +%s) - $(date -u -d "$LM" +%s) ) / 60 )); fi
+          ETMIN=$(( ( $(date -u +%H) * 60 + $(date -u +%M) - 300 + 1440 ) % 1440 ))
+          LIM=30; if [ "$ETMIN" -ge 240 ] && [ "$ETMIN" -lt 570 ]; then LIM=20; fi
+          echo "published preopen age: ${AGE} min, limit ${LIM} min (ET minute ${ETMIN})"
+          if [ "$AGE" -gt "$LIM" ]; then
+            echo "mode=full" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"
+            echo "::notice::stale published file (${AGE} min > ${LIM}) - forcing a full scan"
+            exit 0
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
             echo "ticker=${{ inputs.ticker }}" >> "$GITHUB_OUTPUT"

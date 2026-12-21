@@ -885,7 +885,8 @@ def yf_retry(fn, tries=3, wait=25, what=""):
         except Exception as e:
             last = e
             msg = str(e)
-            if "RateLimit" in msg or "429" in msg or "Too Many" in msg:
+            if "RateLimit" in msg or "429" in msg or "Too Many" in msg or "Crumb" in msg or "401" in msg or "Unauthorized" in msg:
+                log(f"    {what}: المزوّد رفض الطلب ({msg[:60]}) — بنجدد الكوكي ونعيد المحاولة")
                 time.sleep(wait * (k + 1))
             else:
                 time.sleep(3)
