@@ -5374,7 +5374,17 @@ $("list").addEventListener("click", async e => {
   if (ab) { const k = ab.dataset.accbtn; if (k === "eval") updateLog(); else if (k === "tune") tuneWeights(); else resetWeights(); return; }
   const re = e.target.closest("[data-re]"), rm = e.target.closest("[data-rm]");
   const pb = e.target.closest("[data-paper]"), rb = e.target.closest("[data-real]");
-  if (pb) { const s = state.stocks.find(x => x.t === pb.dataset.paper && mOf(x) === cfg().mkt); if (s) await paperOpen(s, pb); return; }
+  if (pb) {
+    /* الصفقة الورقية من أي كارت: لوحة، أو قايمة ما قبل الفتح، أو Gainers/Punch */
+    const tk = pb.dataset.paper;
+    const pools = [state.stocks || [], (state.daypre && state.daypre.rows) || [], (state.daylong && state.daylong.rows) || [],
+                   (state.dayfade && state.dayfade.rows) || [], (state.dayshort && state.dayshort.rows) || []];
+    let s = null;
+    for (const pool of pools) { s = pool.find(x => (x.t || x.ticker) === tk); if (s) break; }
+    if (s) await paperOpen(s, pb);
+    else { const old = pb.textContent; pb.textContent = L("مش لاقي السهم ده في الصفحة", "ticker not found on this page"); setTimeout(() => { pb.textContent = old; }, 2500); }
+    return;
+  }
   const psb = e.target.closest("[data-papersh]");
   if (psb) { const s = state.stocks.find(x => x.t === psb.dataset.papersh && mOf(x) === cfg().mkt); if (s) await paperShort(s); return; }
   const exb = e.target.closest("[data-ext]");
