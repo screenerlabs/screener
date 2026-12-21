@@ -12,10 +12,6 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [watchdog-ping]        # optional outside pinger, see README
-permissions:
-  actions: write                  # to re-run the scan (workflow_dispatch)
-  issues: write                   # to open/close the alert issue
-  contents: read
 concurrency:
   group: bh-watchdog
   cancel-in-progress: false
@@ -23,6 +19,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write                # to re-run the scan (workflow_dispatch)
+      issues: write                 # to open/close the alert issue
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
