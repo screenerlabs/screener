@@ -1,6 +1,7 @@
-"""بينشر القشرة على مسار بيتغير مع كل بناء، والجذر بيحوّل على آخر نسخة.
+"""بينشر القشرة على مسار بيتغير مع كل بناء، والجذر صفحة صغيرة بتودّي على آخر نسخة.
 
 السبب: GitHub Pages بيخلي المستند في الكاش 10 دقايق، فلازم كل بناء يكون على مسار جديد.
+والجذر ما بيعتمدش على جافاسكريبت: التحويل مكتوب في الهيدر (meta refresh) وفي لينك حقيقي.
 """
 import sys, os
 
@@ -18,31 +19,32 @@ root = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="cache-control" content="no-store">
+<meta http-equiv="refresh" content="0;url=./{b}/">
 <title>BessHawk</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>html,body{background:#120d0b;color:#f2e9e4;font-family:system-ui,sans-serif;margin:0}
-.w{max-width:420px;margin:0 auto;padding:48px 20px;text-align:center}
-a{color:#ff6b35}</style>
+<style>html,body{{background:#120d0b;color:#f2e9e4;font-family:system-ui,sans-serif;margin:0}}
+.w{{max-width:420px;margin:0 auto;padding:48px 20px;text-align:center}}
+a{{color:#ff6b35;font-size:18px}}</style>
 </head><body><div class="w">
-<p id="st">بنفتح آخر نسخة…</p>
-<p style="font-size:11px;opacity:.6">%(build)s</p>
+<p>بنفتح آخر نسخة…</p>
+<p><a href="./{b}/">افتح اللوحة — نسخة {b}</a></p>
+<p style="font-size:11px;opacity:.6">{b}</p>
 <script>
-(async function () {
-  var m = (location.search.match(/[?&]v=([0-9a-f]{7})/) || [])[1];
-  var b = null;
-  try {
-    var r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
-    b = (await r.json()).v;
-  } catch (e) {}
-  var target = b || m;
-  if (target) { location.replace("./" + target + "/" + location.search + location.hash); return; }
-  document.getElementById("st").innerHTML =
-    'تعذر فتح النسخة. <a href="./' + (m || "") + '/">حاول تاني</a>';
-})();
+/* التحويل مكتوب فوق كـ meta refresh ولينك حقيقي، فالجافاسكريبت مش شرط.
+   السكربت ده بس بيدوّر على نسخة أحدث من version.json لو النشر حصل بعد ما الصفحة دي اتخزنت. */
+(function () {{
+  try {{
+    fetch("version.json?t=" + Date.now(), {{ cache: "no-store" }})
+      .then(function (r) {{ return r.json(); }})
+      .then(function (j) {{
+        if (j && j.v && j.v !== "{b}") {{ location.replace("./" + j.v + "/" + location.search + location.hash); }}
+      }})
+      .catch(function () {{}});
+  }} catch (e) {{}}
+}})();
 </script>
 </div></body></html>
-""" % {"build": build}
+""".format(b=build)
 open(app, "w", encoding="utf-8").write(root)
 print("shell written:", os.path.join(build, "index.html"), "root redirect build:", build)
-# verify 113435
