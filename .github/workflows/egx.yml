@@ -73,6 +73,7 @@ jobs:
         run: |
           set -e
           cp site_index.html site/index.html
+          rm -f site/data/studies.json
           if [ -f site_preview.html ]; then cp site_preview.html site/preview.html; fi
           cp bh-rules.js bh_data.js bh-adv.js site/
           if [ -f bh-day.js ]; then cp bh-day.js site/; fi
