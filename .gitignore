@@ -1,4 +1,2 @@
-
-# build output: the site folder is produced by the workflow, never committed
-site/
-.bt_cache/
+__pycache__/
+*.pyc

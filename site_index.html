@@ -3502,9 +3502,21 @@ function boardRowOf(t) {
   return null;
 }
 /* نتايج الشركة الجاية: التاريخ من البايلود المنشور، وعدد الأيام محسوب منه — صفقة 20 جلسة ممكن تفتح تحت الستوب لو النتايج نزلت في النص */
+/* تاريخ النتايج: تغذية الأحداث المنشورة أولاً (data/api/events.json فيها earningsNext لكل سهم عندها تاريخ)،
+   وبعدها الحقل اللي بينزل مع صف البايلود. مفيش تاريخ = «غير متاح» بسببه. */
+function earnDate(t) {
+  const T = String(t || "").toUpperCase();
+  const isoOk = v => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v);
+  const ev = (state.events && state.events.stocks) ? state.events.stocks[T] : null;
+  if (ev && isoOk(ev.earningsNext)) return ev.earningsNext;
+  const row = boardRowOf(T);
+  if (row && isoOk(row.nextEarnings)) return row.nextEarnings;
+  return null;
+}
 function earnLine(t, plan, row) {
   const s = row || boardRowOf(t);   /* كارت الأكثر نشاطاً بيبعت صفه هو، والكارتين التانيين بيدوّروا على اللوحة */
-  const e = (typeof BHMA !== "undefined") ? BHMA.earnings(s || {}, today()) : { date: null, days: null };
+  const iso = earnDate(t) || (s && s.nextEarnings) || null;
+  const e = (typeof BHMA !== "undefined") ? BHMA.earnings({ nextEarnings: iso }, today()) : { date: null, days: null };
   const hold = (plan && (n(plan.maxDays) || n(plan.horizon))) || 20;
   const win = Math.ceil(hold * 1.4);
   const inside = e.days != null && e.days >= 0 && e.days <= win;

@@ -17,7 +17,7 @@ function elem() {
       if (k === "classList") return { add() {}, remove() {}, toggle() {}, contains() { return false; } };
       if (k === "dataset") return {};
       if (k === "value" || k === "textContent" || k === "innerHTML") return "";
-      if (k === "children") return [];
+      if (k === "children" || k === "options" || k === "selectedOptions" || k === "files") return [];
       if (k === "querySelector" || k === "closest") return () => elem();
       if (k === "querySelectorAll") return () => [];
       if (k === "appendChild" || k === "addEventListener" || k === "removeEventListener" ||
@@ -50,7 +50,10 @@ process.on("unhandledRejection", noop);
 for (const f of ["bh-rules.js", "bh-adv.js", "bh-day.js", "bh-playbook.js", "bh-ma.js"]) {
   vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f });
 }
-try { vm.runInContext(main, ctx, { filename: "site_index.html" }); } catch (e) { /* إقلاع الصفحة محتاج متصفح — الدوال اتعرفت قبله */ }
+/* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
+const k = main.lastIndexOf("}");
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents;\n" + main.slice(k);
+try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
 function payloadRow(over) {
@@ -93,8 +96,9 @@ function fadeRow(over) {
   }, over || {});
 }
 
+(async () => {
 let n = 0;
-const t = (name, fn) => { fn(); n++; console.log("ok  " + name); };
+const t = async (name, fn) => { await fn(); n++; console.log("ok  " + name); };
 
 const BOARD = payloadRow();
 const HEADLINE_ROW = payloadRow({ headline: "Omega Healthcare beats on revenue", newsUrl: "https://example.com/n1" });
@@ -118,7 +122,7 @@ const SECTIONS = [
 const present = (html, mark) => mark && html.indexOf(mark) >= 0;
 const order = (html) => SECTIONS.filter(([, m]) => present(html, m)).map(([k]) => k);
 
-t("نفس السهم: كارت الأكثر نشاطاً فيه كل أقسام كارت الجاينرز بنفس الترتيب", () => {
+await t("نفس السهم: كارت الأكثر نشاطاً فيه كل أقسام كارت الجاينرز بنفس الترتيب", () => {
   const gainers = ctx.dayLongCard(scanRow(), 0, "long");
   const mostActive = ctx.maCard(HEADLINE_ROW, 0);   /* نفس السهم بنفس الخبر عشان المقارنة تكون عادلة */
   const gOrder = order(gainers), mOrder = order(mostActive);
@@ -126,7 +130,7 @@ t("نفس السهم: كارت الأكثر نشاطاً فيه كل أقسام 
   assert.deepStrictEqual(mOrder, gOrder, "ترتيب الأقسام مختلف");
 });
 
-t("الفرق الوحيد: التقدير وسببه ظاهرين على كارت الأكثر نشاطاً بس", () => {
+await t("الفرق الوحيد: التقدير وسببه ظاهرين على كارت الأكثر نشاطاً بس", () => {
   const gainers = ctx.dayLongCard(scanRow(), 0, "long");
   const mostActive = ctx.maCard(HEADLINE_ROW, 0);
   assert.ok(mostActive.indexOf('class="grade C"') >= 0, "التقدير C مش ظاهر");
@@ -134,21 +138,24 @@ t("الفرق الوحيد: التقدير وسببه ظاهرين على كار
   assert.ok(gainers.indexOf('class="grade C"') < 0, "كارت الجاينرز مابيعرضش تقدير");
 });
 
-t("مربع الخبر بيظهر على التلات كروت لما فيه خبر", () => {
+await t("مربع الخبر بيظهر على التلات كروت لما فيه خبر", () => {
   assert.ok(ctx.maCard(payloadRow({ headline: "Omega Healthcare beats on revenue", newsUrl: "https://example.com/n1" }), 0).indexOf("newsx") >= 0, "الأكثر نشاطاً");
   assert.ok(ctx.dayLongCard(scanRow(), 0, "long").indexOf("newsx") >= 0, "الجاينرز");
   assert.ok(ctx.fadeCard(fadeRow(), 0).indexOf("newsx") >= 0, "اللوزرز");
 });
 
-t("لما مفيش خبر الكارت بيقول «مفيش خبر» مش بيسكت", () => {
+await t("لما مفيش خبر الكارت بيقول «مفيش خبر» مش بيسكت", () => {
   const ma = ctx.maCard(payloadRow(), 0);
   assert.ok(ma.indexOf("مفيش خبر") >= 0, "كارت الأكثر نشاطاً");
   assert.ok(ma.indexOf("newsx") < 0, "مفيش مربع شرح من غير خبر");
   const g = ctx.dayLongCard(scanRow({ g: { news: { hasNews: false, main: null, items: [], impact: "none" }, plan: null, status: null } }), 0, "long");
   assert.ok(g.indexOf("مفيش خبر") >= 0, "كارت الجاينرز");
+  const f = ctx.fadeCard(fadeRow({ sev: { lvl: 0, label: "مفيش خبر", title: "", src: "", at: null } }), 0);
+  assert.ok(f.indexOf("مفيش خبر") >= 0, "كارت اللوزرز");
+  assert.ok(f.indexOf("newsx") < 0, "مربع شرح من غير خبر على اللوزرز");
 });
 
-t("نتايج الشركة الجاية بتظهر على التلات كروت من البايلود", () => {
+await t("نتايج الشركة الجاية بتظهر على التلات كروت من البايلود", () => {
   for (const [name, html] of [["Most Active", ctx.maCard(payloadRow(), 0)],
                               ["Gainers", ctx.dayLongCard(scanRow(), 0, "long")],
                               ["Losers", ctx.fadeCard(fadeRow(), 0)]]) {
@@ -157,7 +164,7 @@ t("نتايج الشركة الجاية بتظهر على التلات كروت 
   }
 });
 
-t("ولو التاريخ مش منشور، التلات كروت بتقول غير متاح", () => {
+await t("ولو التاريخ مش منشور، التلات كروت بتقول غير متاح", () => {
   setBoard([payloadRow({ nextEarnings: null })]);
   for (const [name, html] of [["Most Active", ctx.maCard(payloadRow({ nextEarnings: null }), 0)],
                               ["Gainers", ctx.dayLongCard(scanRow(), 0, "long")],
@@ -167,7 +174,7 @@ t("ولو التاريخ مش منشور، التلات كروت بتقول غي
   setBoard([BOARD]);
 });
 
-t("الحقول اللي اتوصلت النهارده كلها على كارت الأكثر نشاطاً", () => {
+await t("الحقول اللي اتوصلت النهارده كلها على كارت الأكثر نشاطاً", () => {
   const html = ctx.maCard(payloadRow(), 0);
   for (const [label, mark] of [["hi52", "بعيد عن أعلى 52 أسبوع"], ["atr", "ATR "], ["atrPct", "1.85%"],
                                ["sma50", "متوسط 50 يوم"], ["dollar20", "$93.1M"], ["levels.dS", "$46.89"],
@@ -177,7 +184,7 @@ t("الحقول اللي اتوصلت النهارده كلها على كارت 
   }
 });
 
-t("سهم من غير خطة: الكارت بيقول مفيش خطة بسببه ومابيديش زرار صفقة", () => {
+await t("سهم من غير خطة: الكارت بيقول مفيش خطة بسببه ومابيديش زرار صفقة", () => {
   const row = payloadRow({ plan: null, planWhy: "أقرب مقاومة يومي 49.39 بتدي 1:1.45 بس" });
   const html = ctx.maCard(row, 0);
   assert.ok(html.indexOf("مفيش خطة") >= 0, "مفيش سطر مفيش خطة");
@@ -185,11 +192,24 @@ t("سهم من غير خطة: الكارت بيقول مفيش خطة بسببه
   assert.ok(html.indexOf(":paper") < 0 && html.indexOf(":real") < 0, "زرار صفقة من غير خطة");
 });
 
-t("سهم من غير مستويات: «غير متاح» بدل ما القسم يختفي", () => {
+await t("سهم من غير مستويات: «غير متاح» بدل ما القسم يختفي", () => {
   const html = ctx.maCard(payloadRow({ levels: { dS: [], dR: [], wS: [], wR: [] } }), 0);
   assert.ok(html.indexOf("غير متاح: البايلود المنشور مافيهوش مستويات") >= 0, "قسم المستويات اختفى");
   assert.ok(html.indexOf("أقرب دعم تحت السعر") >= 0, "سطر أقرب دعم اختفى");
 });
 
+await t("نتايج الشركة الجاية من تغذية الأحداث المنشورة على التلات كروت", async () => {
+  ctx.fetch = () => Promise.resolve({ ok: true, json: async () => ({ stocks: { OHI: { earningsNext: "2027-02-04" } } }) });
+  await ctx.__bhLoadEvents();
+  for (const [name, html] of [["Most Active", ctx.maCard(payloadRow({ nextEarnings: null }), 0)],
+                              ["Gainers", ctx.dayLongCard(scanRow(), 0, "long")],
+                              ["Losers", ctx.fadeCard(fadeRow(), 0)]]) {
+    assert.ok(html.indexOf("2027-02-04") >= 0, name + ": التاريخ من تغذية الأحداث مش ظاهر");
+  }
+  assert.ok(ctx.maCard(payloadRow({ nextEarnings: null }), 0).indexOf("غير متاح — التاريخ مش منشور") < 0,
+    "لسه بيقول غير متاح مع إن التاريخ منشور في الأحداث");
+});
+
 console.log(n + " tests passed");
 process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });
