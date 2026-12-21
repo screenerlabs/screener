@@ -1594,20 +1594,6 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         if _sp:
             _r["split"] = _sp
             log(f"  إجراء مؤسسي: {_r['t']} {_sp['kind']} {_sp['ratio']} نافذ {_sp['date']}")
-    # إقفال آخر جلسة ومتوسط 20/50 يوم من نفس الشموع اليومية اللي اللوحة بتستخدمها
-    _sma_src = ({}, {}, {})
-    for _r in rows:
-        _st = stats.get(_r["t"]) or {}
-        _df = _bars_df(_st.get("bars"))
-        if _df is None or len(_df) < 20:
-            continue
-        _cl = [float(x) for x in _df["Close"].tolist() if num(x)]
-        if len(_cl) < 20:
-            continue
-        _sma_src[0][_r["t"]] = round(_cl[-1], 2)
-        _sma_src[1][_r["t"]] = round(sum(_cl[-20:]) / 20, 2)
-        if len(_cl) >= 50:
-            _sma_src[2][_r["t"]] = round(sum(_cl[-50:]) / 50, 2)
     return {
         "asOf": _stamp + " ET — " + note,
         "session": state,
@@ -1649,7 +1635,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
             "atr": r.get("atr"), "plan": r.get("plan"),
             # متوسطات السهم نفسه من تاريخه اليومي المنشور، عشان الكارت يعرض رقم منشور مش محسوب في الصفحة
-            "close": _sma_src[0].get(r["t"]), "sma20": _sma_src[1].get(r["t"]), "sma50": _sma_src[2].get(r["t"]),
+            "close": (r.get("_sma") or {}).get("close"), "sma20": (r.get("_sma") or {}).get("sma20"),
+            "sma50": (r.get("_sma") or {}).get("sma50"),
             # ما قبل الافتتاح: الكارت محتاجها عشان يعرض قايمة قبل الفتح من اللوحة نفسها
             "pmHigh": r.get("pmH"), "pmLow": r.get("pmL"), "split": r.get("split"),
             "levels": {k: (r.get("levels") or {}).get(k) for k in ("dS", "dR", "wS", "wR")},
@@ -2631,7 +2618,18 @@ def main():
         if not _status["ok"]:
             log("  ⛔ " + _status["reason"])
             raise SystemExit(1)
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows, min_ratio=0.5, board=True)
+        # إقفال آخر جلسة ومتوسط 20/50 يوم من تاريخ السهم اليومي نفسه (عشان الكارت يعرض رقم منشور)
+    for _r in rows:
+        _st = stats.get(_r["t"]) or {}
+        _df = _bars_df(_st.get("bars"))
+        if _df is None or len(_df) < 20:
+            continue
+        _cl = [float(x) for x in _df["Close"].tolist() if num(x)]
+        if len(_cl) < 20:
+            continue
+        _r["_sma"] = {"close": round(_cl[-1], 2), "sma20": round(sum(_cl[-20:]) / 20, 2),
+                      "sma50": (round(sum(_cl[-50:]) / 50, 2) if len(_cl) >= 50 else None)}
+    publish_json(os.path.join(args.site, "data", "api", "scan.json"), api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results]), rows=rows, min_ratio=0.5, board=True)
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
         for r in results:
