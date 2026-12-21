@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T16:23:27.180748-05:00",
+ "updated": "2026-12-21T17:06:36.893681-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -7,6 +7,31 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
+  "VLTO": {
+   "items": [
+    {
+     "at": "2026-12-18T15:45:14+00:00",
+     "headline": "Rep. Gilbert Ray Cisneros Trims Veralto Holdings Again, Selling Up To $50,000",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/politics/26/12/64296699/rep-gilbert-ray-cisneros-trims-veralto-holdings-again-selling-up-to-50000"
+    },
+    {
+     "at": "2026-12-16T13:04:51+00:00",
+     "headline": "Veralto raises dividend by 15.4% to $0.15",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683288-veralto-raises-dividend-by-154-to-015?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-16T13:03:15+00:00",
+     "headline": "Veralto Increases Quarterly Dividend From $0.13 To $0.15 Per Share, Payable January 29, 2027",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64198429/veralto-increases-quarterly-dividend-0-13-0-15-share-payable-january-29-2027"
+    }
+   ],
+   "count": 4,
+   "newest": "2026-12-18T15:45:14+00:00",
+   "note": null
+  },
   "OHI": {
    "items": [
     {
@@ -38,17 +63,23 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "MPLX": {
+  "CURB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "EXR": {
    "items": [
     {
-     "at": "2026-12-16T16:55:05+00:00",
-     "headline": "Truist Securities Maintains Buy on MPLX, Lowers Price Target to $63",
+     "at": "2026-12-21T12:56:43+00:00",
+     "headline": "Mizuho Maintains Outperform on Extra Space Storage, Raises Price Target to $170",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64215266/truist-securities-maintains-buy-mplx-lowers-price-target-63"
+     "link": "https://www.benzinga.com/news/26/12/64333105/mizuho-maintains-outperform-extra-space-storage-raises-price-target-170"
     }
    ],
    "count": 1,
-   "newest": "2026-12-16T16:55:05+00:00",
+   "newest": "2026-12-21T12:56:43+00:00",
    "note": null
   },
   "VRNS": {
@@ -68,6 +99,19 @@
    ],
    "count": 1,
    "newest": "2026-12-21T14:03:19+00:00",
+   "note": null
+  },
+  "RDY": {
+   "items": [
+    {
+     "at": "2026-12-21T11:48:18+00:00",
+     "headline": "Dr. Reddy's Laboratories Receives FDA Complete Response Letter For Abatacept Biosimilar Application",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64331055/dr-reddy-s-laboratories-receives-fda-complete-response-letter-abatacept-biosimilar-application"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T11:48:18+00:00",
    "note": null
   },
   "PGR": {
@@ -114,19 +158,6 @@
    "newest": "2026-12-21T18:25:02+00:00",
    "note": null
   },
-  "RDY": {
-   "items": [
-    {
-     "at": "2026-12-21T11:48:18+00:00",
-     "headline": "Dr. Reddy's Laboratories Receives FDA Complete Response Letter For Abatacept Biosimilar Application",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64331055/dr-reddy-s-laboratories-receives-fda-complete-response-letter-abatacept-biosimilar-application"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T11:48:18+00:00",
-   "note": null
-  },
   "FAST": {
    "items": [
     {
@@ -152,6 +183,19 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
+  "CHD": {
+   "items": [
+    {
+     "at": "2026-12-16T19:57:16+00:00",
+     "headline": "Citigroup Maintains Neutral on Church & Dwight Co, Raises Price Target to $115",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64226669/citigroup-maintains-neutral-church-dwight-co-raises-price-target-115"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-16T19:57:16+00:00",
+   "note": null
+  },
   "BMRN": {
    "items": [],
    "count": 0,
@@ -163,6 +207,31 @@
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
+  },
+  "CUZ": {
+   "items": [
+    {
+     "at": "2026-12-21T01:06:39+00:00",
+     "headline": "Upcoming Dividend Run For CUZ?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz"
+    },
+    {
+     "at": "2026-12-17T21:15:00+00:00",
+     "headline": "Cousins Properties Announces Its Fourth Quarter 2026 Common Stock Dividend - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTEtvT3JhandXdTB0Qmh1Y21vR094SjRmbFVoM21hcm9wVi1fWmt0THBybW9Eckd0QU12ZDJ3Uk5BM19IckpyUDdVekY2bFlqZV81VU5UajJCRkZkSk1kYndCZHpYWGRhTHl4aEZHZG5IdEZkN1VHanh0ejFZUmM2a1JHWGdjd3FSYkhDWVFTM1VCRDlIT1hObHNJWnJOWVNOVjh6NmJXVnF3S2pWdE81c3M5N2FFWVlOX2xpX204MXNZOTdGdjItVzRB?oc=5"
+    },
+    {
+     "at": "2026-12-15T15:09:17+00:00",
+     "headline": "Evercore ISI Group Maintains Outperform on Cousins Props, Lowers Price Target to $32",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64162817/evercore-isi-group-maintains-outperform-cousins-props-lowers-price-target-32"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-21T01:06:39+00:00",
+   "note": null
   },
   "ALL": {
    "items": [
@@ -192,14 +261,20 @@
   "WM": {
    "items": [
     {
+     "at": "2026-12-21T21:30:00+00:00",
+     "headline": "WM Sets Date for Fourth Quarter and Full-Year 2026 Earnings Call - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNY2pZZXhkaFF1dXh4SGdXMlFNaVpnMmVBR253UlBFck5MbU9pT2JLM1VHZ1FZTmRzUVdGR1RmMTlzZnRqRUNuOTdWblFERS11OF9CM3oyNGpONjlmQzFaZVY1TU5WbFlRRFhXSXRHeGxaVDZ3UjZCX096dkFoSjRIaW56U2IwQVdScWxnUXNxVzM3TU9JWks2VEZsc243dEpQM2EzWmlYTEJQYWdpNWJVLTd2UGVZWTU0d01ZV1dR?oc=5"
+    },
+    {
      "at": "2026-12-16T13:41:36+00:00",
      "headline": "Barclays Downgrades Waste Management to Equal-Weight, Lowers Price Target to $258",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64199854/barclays-downgrades-waste-management-equal-weight-lowers-price-target-258"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-16T13:41:36+00:00",
+   "count": 2,
+   "newest": "2026-12-21T21:30:00+00:00",
    "note": null
   },
   "VTR": {
@@ -272,49 +347,30 @@
    "newest": "2026-12-18T21:36:00+00:00",
    "note": null
   },
-  "CP": {
-   "items": [
-    {
-     "at": "2026-12-18T13:43:05+00:00",
-     "headline": "RBC Capital Maintains Outperform on Canadian Pacific Kansas, Raises Price Target to C$150",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64287348/rbc-capital-maintains-outperform-canadian-pacific-kansas-raises-price-target-c-150"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T13:43:05+00:00",
-   "note": null
-  },
-  "PECO": {
-   "items": [
-    {
-     "at": "2026-12-16T14:12:32+00:00",
-     "headline": "Phillips Edison & Co Sees FY2027 GAAP EPS $0.76-$0.80 vs $0.84 Est",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64200982/phillips-edison-co-sees-fy2027-gaap-eps-0-76-0-80-vs-0-84-est"
-    },
-    {
-     "at": "2026-12-16T13:14:58+00:00",
-     "headline": "Phillips Edison & Company Reaffirms 2026 Acquisition Guidance Of $600M-$700M, Dispositions Of $175M-$210M",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64198911/phillips-edison-company-reaffirms-2026-acquisition-guidance-600m-700m-dispositions-175m-210m"
-    },
-    {
-     "at": "2026-12-16T13:14:49+00:00",
-     "headline": "Phillips Edison & Company Maintains 2026 Core FFO Per Share Guidance Of $2.75-$2.79, Same-Center NOI Growth Of 3.5%-4%",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64198899/phillips-edison-company-maintains-2026-core-ffo-share-guidance-2-75-2-79-same-center-noi-growth-3-5-"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-16T14:12:32+00:00",
-   "note": null
-  },
   "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
+  },
+  "REG": {
+   "items": [
+    {
+     "at": "2026-12-16T22:56:45+00:00",
+     "headline": "Regency Centers ends blackout period for 401(k) plan participants",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/regency-centers-ends-blackout-period-for-401k-plan-participants-93CH-5091228"
+    },
+    {
+     "at": "2026-12-16T22:52:26+00:00",
+     "headline": "Regency Centers ends blackout period for employee benefit plan participants",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/regency-centers-ends-blackout-period-for-employee-benefit-plan-participants-93CH-5091226"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-16T22:56:45+00:00",
+   "note": null
   },
   "OPCH": {
    "items": [],
@@ -322,18 +378,11 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "SU": {
-   "items": [
-    {
-     "at": "2026-12-15T18:36:27+00:00",
-     "headline": "JP Morgan Maintains Overweight on Suncor Energy, Raises Price Target to C$109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64178965/jp-morgan-maintains-overweight-suncor-energy-raises-price-target-c-109"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T18:36:27+00:00",
-   "note": null
+  "SPGI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "FTV": {
    "items": [],
@@ -406,12 +455,6 @@
    "note": null
   },
   "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "CNQ": {
    "items": [],
    "count": 0,
    "newest": null,
@@ -519,25 +562,6 @@
    "newest": "2026-12-21T07:29:00+00:00",
    "note": null
   },
-  "INCY": {
-   "items": [
-    {
-     "at": "2026-12-15T11:37:06+00:00",
-     "headline": "Why Is Incyte Stock Going Up?",
-     "source": "Yahoo_Finance",
-     "link": "https://www.trefis.com/stock/incy/articles/635010/why-is-incyte-stock-going-up/2026-12-15?.tsrc=rss"
-    },
-    {
-     "at": "2026-12-14T22:51:51+00:00",
-     "headline": "Incyte Announces Updated Clinical And Translational Data From Its Hematology Portfolio, Including New Phase 1 Findings For INCA033989; Updated INCA033989 Phase 1 Data Show Durable Hemoglobin Improvement",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64147521/incyte-announces-updated-clinical-and-translational-data-its-hematology-portfolio-including-new-phas"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-15T11:37:06+00:00",
-   "note": null
-  },
   "AM": {
    "items": [],
    "count": 0,
@@ -555,6 +579,31 @@
    ],
    "count": 1,
    "newest": "2026-12-15T13:28:05+00:00",
+   "note": null
+  },
+  "INCY": {
+   "items": [
+    {
+     "at": "2026-12-21T21:45:39+00:00",
+     "headline": "Incyte Says Opzelura Cream Met Primary Endpoint In One Of Two Phase 3 Hidradenitis Suppurativa Trials, Missed In The Second",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64362391/incyte-says-opzelura-cream-met-primary-endpoint-one-two-phase-3-hidradenitis-suppurativa-trials-miss"
+    },
+    {
+     "at": "2026-12-21T21:30:54+00:00",
+     "headline": "Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitinib Cream (Opzelura - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQLTFOTHJ3ai03QjhtcWlHNmhUWTRKV3N1YUVrQjJDU3VaOFNmcnRvVUp0TlctTjI3S21kdTJCdkt2ci1GdmtjQUlzU3RSRDFhd3dYaUpCQjllQjl4dVJvcHIyd3VRNG9lbUZJNFlwVGxBMzB3QkZuWlJ0LTB1djdyeWdpWjA0N09kaW93eXFMNDMwbFBtSGhxRTNxbFpHVkNvQV9XSHFMOXV0eXV3bWQxaXhoVkJyeXRmZkhmM3lEbUJsZllCcWtDS0ZQcG93Q3J6MWdrVjhyeFF2QktaWG5TdGpzZk1hbDk0VVlBYW8tS21QWFNDdnRXOElUSnVaaVV5djZLdUowUnkxSFdUd0hxNE8tYmJqTmlCdTBPb0J5Mml4QQ?oc=5"
+    },
+    {
+     "at": "2026-12-15T11:37:06+00:00",
+     "headline": "Why Is Incyte Stock Going Up?",
+     "source": "Yahoo_Finance",
+     "link": "https://www.trefis.com/stock/incy/articles/635010/why-is-incyte-stock-going-up/2026-12-15?.tsrc=rss"
+    }
+   ],
+   "count": 4,
+   "newest": "2026-12-21T21:45:39+00:00",
    "note": null
   },
   "DOC": {
@@ -594,12 +643,6 @@
    "newest": "2026-12-21T17:00:58+00:00",
    "note": null
   },
-  "DLTR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
   "D": {
    "items": [
     {
@@ -633,10 +676,17 @@
    "note": "no news in the last 7 days"
   },
   "TVTX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+   "items": [
+    {
+     "at": "2026-12-21T21:23:48+00:00",
+     "headline": "Travere Therapeutics appoints John Torell as chief accounting officer",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/travere-therapeutics-appoints-john-torell-as-chief-accounting-officer-93CH-5098930"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T21:23:48+00:00",
+   "note": null
   },
   "AVAH": {
    "items": [
@@ -688,18 +738,11 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "CVE": {
-   "items": [
-    {
-     "at": "2026-12-15T18:27:33+00:00",
-     "headline": "JP Morgan Maintains Overweight on Cenovus Energy, Lowers Price Target to C$49",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64178480/jp-morgan-maintains-overweight-cenovus-energy-lowers-price-target-c-49"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T18:27:33+00:00",
-   "note": null
+  "DLTR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "EPD": {
    "items": [
@@ -719,31 +762,6 @@
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
-  },
-  "WES": {
-   "items": [
-    {
-     "at": "2026-12-21T14:38:18+00:00",
-     "headline": "RBC Capital Maintains Sector Perform on Western Midstream, Lowers Price Target to $44",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64336562/rbc-capital-maintains-sector-perform-western-midstream-lowers-price-target-44"
-    },
-    {
-     "at": "2026-12-19T03:07:43+00:00",
-     "headline": "Australian retailer Kmart apologises after customers hit in cyberattack - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdW9WQWFjUHE3dzcwcWJiNWItX1puT24wUHF4bjRuT2MwcjFnQzgxOVV6SERSVlR3bXFhZjhoOUo0bFF1dkx4SWJzVl9EWk52U1BxeThtcGdnb3F4MHJUdGs5UDVaRHh5SFN4TjJfWldDX2ZWUkdheE1VcHNMMnFYc0ozVTVGWmhCYVd4cXRyb3dQTldLLVJ4SC13WnpjM1F0OTFja3UwaFdDZ0NHc0l4YlhickNydEs4UGxPTTZn?oc=5"
-    },
-    {
-     "at": "2026-12-16T17:07:12+00:00",
-     "headline": "Truist Securities Maintains Buy on Western Midstream, Lowers Price Target to $48",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64216291/truist-securities-maintains-buy-western-midstream-lowers-price-target-48"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-21T14:38:18+00:00",
-   "note": null
   },
   "IMAX": {
    "items": [
@@ -770,29 +788,23 @@
    "newest": "2026-12-21T14:44:30+00:00",
    "note": null
   },
-  "EOG": {
+  "MAR": {
    "items": [
     {
-     "at": "2026-12-16T21:24:42+00:00",
-     "headline": "EOG Resources names Jeffrey W. Hibbard as next CFO, sets compensation terms",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/eog-resources-names-jeffrey-w-hibbard-as-next-cfo-sets-compensation-terms-93CH-5091018"
+     "at": "2026-12-21T06:00:00+00:00",
+     "headline": "The St. Regis on the Bund, Shanghai: Redefining Luxury Travel -- Where Dining, Culture and Iconic Bund Views Meet Bespoke Butler Hospitality - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQSFlfUnFzeXNaYS0wMkdPZmxEbHdfWDNrTFg2VUJadEhkR1VIcUF3MHpqOGF3bUNWZEJONkdlVXM0d3NENXVrY3JIUU5WUS1SVWhFSVZNQUZzUGFHbXZuclJ0dFBxRXdGRUhLN0liTDJWTEliMXlmTGloNENJTTdlaDBiY3RzRnlJb1ZZYi1mLXdzN1ZGTVdKanNTVWpsMUNmY2x2WUREbnc3Y0tMY3NTUnlyY0xOYkE2aG0tMU5NOVVwOEI2MUNuM0dBNWRjODhGSVhHRk9CNWZ5MkVEQlQ2TFVLbnJKM1JuQUVFT1lDUFRGRVhWSTF1c05NR1VsRnhtU09Sb3JSS19LWll2V0RKNXYwd2IxMGxHeXc?oc=5"
     },
     {
-     "at": "2026-12-16T16:49:52+00:00",
-     "headline": "Truist Securities Maintains Hold on EOG Resources, Lowers Price Target to $149",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64214720/truist-securities-maintains-hold-eog-resources-lowers-price-target-149"
-    },
-    {
-     "at": "2026-12-15T13:00:38+00:00",
-     "headline": "Goldman Sachs Maintains Neutral on EOG Resources, Lowers Price Target to $137",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64154805/goldman-sachs-maintains-neutral-eog-resources-lowers-price-target-137"
+     "at": "2026-12-16T17:30:00+00:00",
+     "headline": "Marriott International Announces Technology and Commercial Leadership Changes - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPemxCbnVoM2xGZ2RwQVVfWE5YNHViaDhFNlNfUVI3TUZndU5qSXFNUlpHdzF3MzhxbmNEc2h5RFFPMWxhMDVSUldaZVhtYkRveV8ycy1KVUNUVHE5NGt3Yzd1X2xkc1dmSVRsOGpmRUpNQ3FwY2gwZXlSVjkwX05BY0pZZjFUUzRjbkx2b3NBZ1o1WjhFQTdHV2dXdFA0aFpxUkUxczBuczgzSkpiSkEtQ1RMcU4yLUtDU3U1NWxFOHVEVEpfaXd0VUxYald0QQ?oc=5"
     }
    ],
-   "count": 3,
-   "newest": "2026-12-16T21:24:42+00:00",
+   "count": 2,
+   "newest": "2026-12-21T06:00:00+00:00",
    "note": null
   },
   "BOX": {
@@ -820,62 +832,11 @@
    "newest": "2026-12-21T15:00:41+00:00",
    "note": null
   },
-  "NWSA": {
-   "items": [
-    {
-     "at": "2026-12-18T11:12:45+00:00",
-     "headline": "News Corp provides update on stock repurchase program in SEC filing",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-provides-update-on-stock-repurchase-program-in-sec-filing-93CH-5094764"
-    },
-    {
-     "at": "2026-12-15T11:17:13+00:00",
-     "headline": "News Corp updates on $1 billion share repurchase program",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-share-repurchase-program-93CH-5087031"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-18T11:12:45+00:00",
-   "note": null
-  },
   "AQN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
-  },
-  "TEVA": {
-   "items": [
-    {
-     "at": "2026-12-15T13:06:28+00:00",
-     "headline": "Teva Pharmaceutical Expands Biosimilars Portfolio With U.S. Launch Of Two Interchangeable Denosumab Biosimilars, PONLIMSI 60mg/ml Single-Dose Pre-Filled Syringe, And DEGEVMA 120mg/1.7ml Single-Dose Vial",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64155135/teva-pharmaceutical-expands-biosimilars-portfolio-u-s-launch-two-interchangeable-denosumab-biosimila"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T13:06:28+00:00",
-   "note": null
-  },
-  "CCEP": {
-   "items": [
-    {
-     "at": "2026-12-17T11:55:09+00:00",
-     "headline": "Coca-Cola Europacific Partners becomes the sole Coke bottler across the Nordics and Western Europe",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683762-coca-cola-europacific-partners-becomes-the-sole-coke-bottler-across-the-nordics-and-western-europe?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    },
-    {
-     "at": "2026-12-17T10:59:47+00:00",
-     "headline": "Coca-Cola, CCEP in early talks over Denmark, Finland bottling rights - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQ1ZQRV94XzE4TjNRSm5zTkJzUUhOOVVXWWlnVXZmQzJONWNUZmphRWpkSWRwRE5zUXkxMldmRmIxd3hsUXdDMnIwT25BYS02MjZubGZRdlZrbHF1LU9jRmtwVkdwZTFrNWRLVUZJZ0JZakNqZmxVSzF4QkRYenpXeU52WjlUNmk5dzZ5Vl94TDhyVUdNRi1JaFRTVFFMUWFfWUVIMlZIejVQRVg4Ujd2a1d0TTdPWVB4N3NuaWNfMjctZw?oc=5"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-17T11:55:09+00:00",
-   "note": null
   },
   "GMAB": {
    "items": [
@@ -888,44 +849,6 @@
    ],
    "count": 1,
    "newest": "2026-12-21T13:43:17+00:00",
-   "note": null
-  },
-  "HST": {
-   "items": [
-    {
-     "at": "2026-12-17T21:36:34+00:00",
-     "headline": "Host Hotels forms joint ventures for two Charlotte hotels",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/host-hotels-forms-joint-ventures-for-two-charlotte-hotels-93CH-5093679"
-    },
-    {
-     "at": "2026-12-17T21:30:45+00:00",
-     "headline": "Host Hotels & Resorts Announces $104M Investment In Joint Ventures With White Lodging For 50% Of Westin Charlotte, 30% Of JW Marriott Charlotte",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64278200/host-hotels-resorts-announces-104m-investment-joint-ventures-white-lodging-50-westin-charlotte-30-jw"
-    },
-    {
-     "at": "2026-12-16T21:39:25+00:00",
-     "headline": "Host Hotels & Resorts declares $0.20 dividend & special dividend of $0.20/share",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683603-host-hotels-resorts-declares-020-dividend-special-dividend-of-020share?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-17T21:36:34+00:00",
-   "note": null
-  },
-  "PHG": {
-   "items": [
-    {
-     "at": "2026-12-21T20:13:42+00:00",
-     "headline": "Philips Finalizes ~$335M DOJ Settlement Over 2021 Sleep And Respiratory Device Recall, Amount Unchanged From November",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64358274/philips-finalizes-335m-doj-settlement-over-2021-sleep-and-respiratory-device-recall-amount-unchanged"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T20:13:42+00:00",
    "note": null
   }
  }
