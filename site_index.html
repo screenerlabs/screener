@@ -4453,6 +4453,7 @@ function dayChartHTML(r, opt) {
   const p = opt.plan !== undefined ? opt.plan : dayMainPlan(r);
   let lo = Math.min(...b.map(z => z.l)), hi = Math.max(...b.map(z => z.h));
   if (r.zone && r.zone.best) lo = Math.min(lo, r.zone.best.bot);
+  for (const z of (r.zone?.near || [])) { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.hi); }
   if (p) { lo = Math.min(lo, p.stop); hi = Math.max(hi, Math.min(p.target, hi * 1.25)); }
   for (const ex of (opt.lines || [])) { if (ex.v != null) { lo = Math.min(lo, ex.v); hi = Math.max(hi, ex.v); } }
   const pad = (hi - lo) * .06 || hi * .02; lo -= pad; hi += pad;
@@ -4462,8 +4463,11 @@ function dayChartHTML(r, opt) {
   // مستطيلات الدعم والمقاومة على 5 فريمات
   for (const z of (r.zone?.near || [])) {
     const a = Math.max(lo, z.lo), c = Math.min(hi, z.hi); if (c < lo || a > hi) continue;
-    const y1 = Y(c), y2 = Y(a), col = TF_COL[z.tf] || "var(--mute)";
-    g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(2.5, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity="${z.kind === "sup" ? .16 : .09}" stroke="${col}" stroke-opacity=".6" ${z.kind === "res" ? 'stroke-dasharray="4 3"' : ""}/><text x="4" y="${(y1 + 11).toFixed(1)}" font-size="10.5" font-weight="700" fill="${col}">${tfName(z.tf)}</text>`;
+    const y1 = Y(c), y2 = Y(a), col = TF_COL[z.tf] || "var(--mute)", isSup = z.kind === "sup";
+    const hh2 = Math.max(6, y2 - y1);
+    const lab = `${isSup ? L("دعم", "sup") : L("مقاومة", "res")} · ${tfName(z.tf)} · ${f2(z.lo)}–${f2(z.hi)}`;
+    g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${hh2.toFixed(1)}" fill="${col}" fill-opacity="${isSup ? .22 : .13}" stroke="${col}" stroke-opacity=".9" stroke-width="1.1" ${isSup ? "" : 'stroke-dasharray="6 3"'}/>`
+      + `<text x="5" y="${(y1 + 12).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" paint-order="stroke" stroke="var(--card)" stroke-width="2.5">${lab}</text>`;
   }
   // المنطقة المشتركة
   if (r.zone?.best) { const y1 = Y(r.zone.best.top), y2 = Y(r.zone.best.bot); g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(3, y2 - y1).toFixed(1)}" fill="var(--up)" fill-opacity=".22" stroke="var(--up)" stroke-width="2"/><text x="${(W - pr) / 2}" y="${(y2 + 13).toFixed(1)}" font-size="12" font-weight="800" fill="var(--up)" text-anchor="middle">${L("الدعم المشترك", "Shared support")} (${r.zone.best.tfs.map(tfName).join("+")})</text>`; }
@@ -4601,7 +4605,10 @@ function daySignalLine(r) {
   if (bear.length) warnBits.push(bear.join(L("، ", ", ")));
   if (lastRed) warnBits.push(L("آخر شمعة 15 دقيقة حمراء وحاسمة", "the last 15-minute bar is red and decisive"));
   const warn = warnBits.length ? `<span class="chip bad">${L("تحذير عكسي: " + warnBits.join(L("، ", ", ")), "against the trade: " + warnBits.join(", "))}</span> ` : "";
-  return `<p class="small sigline">${warn}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
+  const near = (r.zone && r.zone.near) || [];
+  const nSup = near.filter(z => z.kind === "sup").length, nRes = near.filter(z => z.kind === "res").length;
+  const sideNote = (nSup || nRes) ? (nSup && nRes ? "" : `<span class="chip">${nSup ? L("الشارت فيه دعم بس (مفيش مقاومة فوق السعر في المدى)", "support only on the chart (no resistance above the price in range)") : L("الشارت فيه مقاومة بس (مفيش دعم تحت السعر في المدى)", "resistance only on the chart (no support under the price in range)")}</span> `) : "";
+  return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
 }
 function dayLongCard(r, i) {
   const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, now = BHDay.plan({ side: "long", entry: r.price });
