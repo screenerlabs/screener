@@ -4141,8 +4141,10 @@ function hawkHTML() {
     : rs === "side" ? [L("السوق النهارده محايد", "The market is mixed today"), L("اشتغل على الأقوى بس.", "Stick to the strongest setups.")]
     : [L("حالة السوق لسه مش معروفة", "Market state not known yet"), L("اعمل فحص عشان أعرف.", "Run a scan so I can check.")];
   const side = "long";   /* صيد المكشوف اتشال من اللوحة (المكشوف بالدرجة المالية خسران في الباك تست) */
-  const sc = state.scanCheck && state.scanCheck.m === mk ? state.scanCheck : null;
-  const upd = sc ? `<p class="small" style="margin:0 0 8px">${L("آخر فحص:", "Last scan:")} <b class="num">${new Date(sc.ts).toLocaleString(LANG === "en" ? "en-GB" : "ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</b>${state.asOf ? " · " + esc(state.asOf) : ""} · ${L(`${sc.ok} من ${sc.total} سهم بياناتهم كاملة`, `${sc.ok} of ${sc.total} stocks with full data`)}${sc.date !== today() ? ` · <b class="down">${L("ده فحص قديم، اعمل فحص جديد", "this is an old scan, run a new one")}</b>` : ""}</p>` : "";
+  /* سطر واحد، مصدر واحد: اللوحة المنشورة. مفيش عدادات فحص ولا وقت تاني متلزق فيه. */
+  const _mine = state.stocks.filter(s => mOf(s) === mk);
+  const _withPlan = _mine.filter(s => s.x && n(s.x.stop) > 0 && n(s.x.target) > 0).length;
+  const upd = _mine.length ? `<p class="small" style="margin:0 0 8px">${L("اللوحة المنشورة:", "Published board:")} <b class="num">${esc(state.asOf || "—")}</b> · ${L(`${_mine.length} سهم على اللوحة، منهم ${_withPlan} بخطة منشورة`, `${_mine.length} stocks on the board, ${_withPlan} with a published plan`)}</p>` : "";
   let h = `<section class="hawk">${upd}<div class="mood ${rs === "up" ? "up" : rs === "down" ? "down" : ""}"><i></i><div><b>${mood[0]}</b><span class="small" dir="auto">${mood[1]}${g?.chg1 != null ? " " + L(`${esc(g.index || "المؤشر")} النهارده ${pct(g.chg1)}`, `${esc(g.index || "Index")} today ${pct(g.chg1)}`) + (g.chg5 != null ? L(`، و${pct(g.chg5)} في 5 جلسات.`, `, ${pct(g.chg5)} over 5 sessions.`) : ".") : ""}${g?.note ? " " + esc(g.note) : ""}</span></div></div>`;
   if (false) h += `<div class="seg" role="group" aria-label="${L("نوع الصيد", "Hunt type")}"><button type="button" data-hawkside="long" aria-pressed="${side === "long"}">${L("صيد شراء", "Buy hunt")} · <span class="num">${H.green.length || H.soft.length}</span></button><button type="button" data-hawkside="short" aria-pressed="${side === "short"}">${L("صيد مكشوف", "Short hunt")} · <span class="num">${H.shorts.length || H.shSoft.length}</span></button></div>`;
   if (side === "long") {
@@ -5536,7 +5538,12 @@ $("list").addEventListener("click", async e => {
   }
 });
 ["longT", "shortT"].forEach(id => $(id).addEventListener("change", () => { state.stocks.forEach(s => { if (s.st === "done") analyze(s); }); save(); render(); }));
-["minP", "maxP"].forEach(id => { const el = $(id); if (!el) return; el.addEventListener("input", () => { pTouched = true; }); el.addEventListener("change", () => { pTouched = true; render(); }); });
+/* فلتر الصفحة: محفوظ في النسخة المحلية، وبيمشي زي ما المستخدم كتبه بعد أي تحديث للصفحة */
+const FILT_IDS = ["minP", "maxP", "minRel", "minDV", "minGrade"];
+const filtSave = () => { try { const o = {}; FILT_IDS.forEach(id => { const el = $(id); if (el) o[id] = el.value; }); localStorage.setItem("bh.filt", JSON.stringify(o)); } catch (e) {} };
+const filtLoad = () => { try { const o = JSON.parse(localStorage.getItem("bh.filt") || "null"); if (!o) return; FILT_IDS.forEach(id => { const el = $(id); if (el && o[id] != null) el.value = o[id]; }); pTouched = true; } catch (e) {} };
+FILT_IDS.forEach(id => { const el = $(id); if (!el) return; el.addEventListener("input", () => { pTouched = true; filtSave(); }); el.addEventListener("change", () => { pTouched = true; filtSave(); render(); }); });
+try { filtLoad(); } catch (e) {}
 $("sort").addEventListener("change", render);
 $("minGrade").addEventListener("change", render);
 ["capital", "riskPct"].forEach(id => $(id).addEventListener("change", () => { try { localStorage.setItem(KEY + "." + id, $(id).value); } catch (e) {} state.stocks.forEach(s => { if (s.st === "done") { try { analyze(s); } catch (e) {} } }); render(); }));
