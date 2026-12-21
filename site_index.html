@@ -4498,7 +4498,7 @@ function dayChartHTML(r, opt) {
     }
     for (const tf of bt) _zs.push({ tf, kind: "sup", lo: _best.bot, hi: _best.top });
   }
-  const _pgap = (q, z) => Math.max(Y(q.lo) - Y(z.hi), Y(z.lo) - Y(q.hi), 0);
+  const _pgap = (q, z) => Math.max(Y(q.hi) - Y(z.lo), Y(z.hi) - Y(q.lo), 0);   // المسافة الرأسية بالبكسل بين شريطين
   const grps = [];
   for (const z of _zs.slice().sort((a, b) => b.hi - a.hi)) {
     const hit = grps.find(q => q.kind === z.kind && _pgap(q, z) <= 14);
