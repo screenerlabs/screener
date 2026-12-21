@@ -3784,6 +3784,8 @@ function applyPicks(list, payload) {
   for (const st of list) {
     const tk = U(st.t), p = pk.get(tk), q = sm.get(tk);
     const plan = p || (q && q.plan);
+    /* متوسطات السهم المنشورة تتحط على الصف سواء عليه خطة أو لأ */
+    if (q && (q.sma20 != null || q.close != null)) st.x = Object.assign({}, st.x || {}, { close: q.close, sma20: q.sma20, sma50: q.sma50 });
     if (!plan) {
       /* السيرفر مبيبعش خطة لما مفيش مقاومة 1:2 — فمينفعش نعرض أرقام قديمة من جلسة فاتت */
       if (st.x && (st.x.stop != null || st.x.target != null)) {
