@@ -4486,8 +4486,15 @@ function dayChartHTML(r, opt) {
   let g = "";
   for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W - pr + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
   // مستطيلات الدعم والمقاومة على 5 فريمات
-  /* المناطق: نجمع اللي قريبين من بعض في ليبل واحد (يومي+30د مثلاً)، وبعدين نوزّع الليبلات عشان متتزاحمش */
-  const _zs = (r.zone?.near || []).filter(z => z.hi >= lo && z.lo <= hi);
+  /* المناطق: نجمّع اللي قريبين من بعض في ليبل واحد، والدعم المشترك يتـرسم مرة واحدة بنفس أرقامه، وكل ليبل برّه مستطيله */
+  let _zs = (r.zone?.near || []).filter(z => z.hi >= lo && z.lo <= hi);
+  const _best = r.zone && r.zone.best;
+  if (_best && _best.top > 0) {
+    const bLo = _best.bot, bHi = _best.top, btfs = _best.tfs || [];
+    const tol = Math.max((bHi - bLo) * .6, (hi - lo) * .015);
+    _zs = _zs.filter(z => !(z.kind === "sup" && btfs.includes(z.tf) && z.hi >= bLo - tol && z.lo <= bHi + tol));
+    for (const tf of btfs) _zs.push({ tf, kind: "sup", lo: bLo, hi: bHi });
+  }
   const grps = [];
   for (const z of _zs.slice().sort((a, b) => b.hi - a.hi)) {
     const yc = (Y(z.hi) + Y(z.lo)) / 2;
@@ -4496,21 +4503,31 @@ function dayChartHTML(r, opt) {
     else grps.push({ kind: z.kind, lo: z.lo, hi: z.hi, yc, zones: [z] });
   }
   grps.sort((a, b) => a.yc - b.yc);
-  let lastLabY = -1e9;
+  /* موضع الليبل: فوق مستطيله، وإلا تحته، وإلا أقرب مكان فاضي — عمره ما يقع جوه المستطيل */
+  const _used = [];
+  for (const grp of grps) {
+    const y1 = Y(grp.hi), y2 = Y(grp.lo);
+    const cands = [y1 - 4, y2 + 12];
+    let pick = cands.find(c => c >= 12 && c <= Hh - 4 && _used.every(u => Math.abs(u - c) >= 13));
+    if (pick == null) {
+      const free = [];
+      for (let c = 12; c <= Hh - 4; c++) if (_used.every(u => Math.abs(u - c) >= 13)) free.push(c);
+      free.sort((x, y) => Math.min(Math.abs(x - (y1 - 4)), Math.abs(x - (y2 + 12))) - Math.min(Math.abs(y - (y1 - 4)), Math.abs(y - (y2 + 12))));
+      pick = free.length ? free[0] : Math.min(Hh - 4, y2 + 12);
+    }
+    grp.ly = pick; _used.push(pick);
+  }
   for (const grp of grps) {
     const y1 = Y(grp.hi), y2 = Y(grp.lo), isSup = grp.kind === "sup";
     const col = TF_COL[grp.zones[0].tf] || "var(--mute)";
     const tfs = [...new Set(grp.zones.map(z => z.tf))].map(tfName).join("+");
-    let ly = Math.max(11, y1 + 12);
-    if (ly < lastLabY + 13) ly = lastLabY + 13;
-    if (ly > Hh - 16) ly = Hh - 16;
-    lastLabY = ly;
+    const ly = grp.ly;
     const lab = `${isSup ? L("دعم", "sup") : L("مقاومة", "res")} · ${tfs} · ${f2(grp.lo)}–${f2(grp.hi)}`;
     g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(6, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity="${isSup ? .22 : .13}" stroke="${col}" stroke-opacity=".9" stroke-width="1.1" ${isSup ? "" : 'stroke-dasharray="6 3"'}/>`
       + `<text x="5" y="${ly.toFixed(1)}" font-size="11" font-weight="700" fill="${col}" paint-order="stroke" stroke="var(--card)" stroke-width="2.5">${lab}</text>`;
   }
   // المنطقة المشتركة
-  if (r.zone?.best) { const y1 = Y(r.zone.best.top), y2 = Y(r.zone.best.bot); g += `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(3, y2 - y1).toFixed(1)}" fill="var(--up)" fill-opacity=".22" stroke="var(--up)" stroke-width="2"/><text x="${(W - pr) / 2}" y="${(y2 + 13).toFixed(1)}" font-size="12" font-weight="800" fill="var(--up)" text-anchor="middle">${L("الدعم المشترك", "Shared support")} (${r.zone.best.tfs.map(tfName).join("+")})</text>`; }
+  /* الدعم المشترك بقى هو نفسه مستطيل الدعم اللي فوق — مش بنرسمه تاني */
   b.forEach((z, i) => { const upc = z.c >= z.o, col = upc ? "var(--up)" : "var(--down)", cx = i * cw + cw / 2, t = Y(Math.max(z.o, z.c)), hh = Math.max(1.2, Math.abs(Y(z.o) - Y(z.c))); g += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(z.h).toFixed(1)}" y2="${Y(z.l).toFixed(1)}" stroke="${col}"/><rect x="${(cx - cw * .35).toFixed(1)}" y="${t.toFixed(1)}" width="${Math.max(1, cw * .7).toFixed(1)}" height="${hh.toFixed(1)}" fill="${col}"/>`; });
   if (Array.isArray(r.vwap) && r.vwap.length === b.length) g += `<polyline fill="none" stroke="var(--acc)" stroke-width="1.6" points="${r.vwap.map((v, i) => `${(i * cw + cw / 2).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}"/>`;
   const line = (v, col, lab) => { if (v == null || v < lo || v > hi) return ""; const y = Y(v); return `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="${col}"/><text x="${W - pr + 4}" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#fff">${lab} ${f2(v)}</text>`; };
