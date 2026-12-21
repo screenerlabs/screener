@@ -4467,7 +4467,7 @@ function dayChartHTML(r, opt) {
   }
   if ((!_near0.some(z => z.kind === "sup") || !_near0.some(z => z.kind === "res")) && _Z) {
     const wide = dayZonesWide(_Z, n(r.price));
-    const key = z => `${z.tf}|${z.kind}|${z.lo}|${z.hi}`;
+    const key = z => `${z.tf}|${z.kind}|${((z.lo + z.hi) / 2).toFixed(2)}`;
     const seen = new Set(_near0.map(key));
     r = Object.assign({}, r, { zone: Object.assign({}, r.zone, { near: _near0.concat(wide.filter(z => !seen.has(key(z)))) }) });
   }
