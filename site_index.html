@@ -3196,13 +3196,28 @@ function tradesHTML() {
   if (!db) return `<div class="empty"><b>${L("صفقاتي مش متاحة", "Trades not available")}</b>${L("الصفقات بتتحفظ في حسابك على Claude، فافتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades are saved to your Claude account, so open this page inside Claude while signed in.")}</div>`;
   if (!trLoaded) return `<div class="empty"><span class="spin"></span> ${L("تحميل الصفقات…", "Loading trades…")}</div>`;
   const mode = state.trMode === "real" ? "real" : "paper", mk = cfg().mkt, cur = CUR(mk);
+  /* إعادة تسعير الصفقات المفتوحة على السعر الحالي مع كل رسم/تحديث:
+     بناخد سعر اللوحة لو السهم موجود فيها، ولو مفيش سعر بنقولها صريحة على الصفقة. */
+  let _repriced = 0;
+  TR.forEach(z => {
+    if (z.status !== "open" || z.m !== mk) return;
+    const s = (state.stocks || []).find(x => (x.ticker || x.t) === z.t);
+    const px = s ? n(s.price) : null;
+    if (px != null && px > 0) {
+      if (n(z.last) !== px) { z.last = px; z.lastAt = Date.now(); _repriced++; }
+      z._noPx = false;
+    } else {
+      z._noPx = true;
+    }
+  });
   const list = TR.filter(z => z.type === mode && z.m === mk && inStrat(z));
   const open = list.filter(z => z.status === "open").sort((a, b) => a.opened < b.opened ? 1 : -1);
   const closed = list.filter(z => z.status === "closed").sort((a, b) => (a.closed || "") < (b.closed || "") ? 1 : -1).slice(0, 20);
   const st = trStats(list);
+  const _openPL = (() => { let amt = null; open.forEach(z => { if (z._noPx || n(z.last) == null || n(z.entry) == null) return; const d = (n(z.last) - n(z.entry)) * (n(z.shares) || 0) * (z.side === "short" ? -1 : 1); amt = (amt || 0) + d; }); return { amt: amt }; })();
   const bar = (label, v, nn, avg) => `<div class="brow"><span>${label}</span><span class="tr"><i style="width:${v == null ? 0 : Math.round(v * 100)}%"></i></span><span class="num">${pp(v)} · ${pct2(avg)} · ${nn}</span></div>`;
   const row = z => { const pl = trPL(z); return `<div class="trow"><div class="top"><span><span class="tk">${esc(z.t)}</span> <span class="small">${z.side === "short" ? `<span class="chip shside">${L("مكشوف", "Short")}</span> ` : ""}${rsn(z.reason)}${z.grade ? ` · <span class="grade ${esc(z.grade)}">${esc(z.grade)}</span>` : ""}</span></span><span class="num ${pl && pl.pct >= 0 ? "up" : "down"}" style="font-weight:800">${pl ? pct2(pl.pct) : "—"}${pl && pl.amt ? ` <small class="num">${pl.amt >= 0 ? "+" : "−"}${cur}${f2(Math.abs(pl.amt))}</small>` : ""}</span></div>
-    <div class="meta2">${z.pending ? `<b>${L("مستني فتح الجلسة الجاية", "Waiting for the next open")}</b> · ` : ""}${z.auto ? `${L("أوتوماتيك", "Auto")} · ` : ""}${L("دخول", "Entry")} <span class="num">${cur}${f2(z.entry)}</span>${z.days ? ` · ${L(`يوم ${z.days} من ${z.maxDays || 20}`, `day ${z.days} of ${z.maxDays || 20}`)}` : ""} · <span class="num">${z.shares || 0}</span> ${L("سهم", "shares")} · ${esc(z.opened)}${z.status === "open" ? ` · ${L("آخر سعر", "last")} <span class="num">${f2(z.last)}</span>${z.lastAt ? "" : ` <span class="small">(${L("لسه ما اتحدّثش", "not refreshed yet")})</span>`}` : ` · ${L("خروج", "exit")} <span class="num">${f2(z.exit)}</span> ${esc(z.closed || "")}${z.closeWhy ? " · " + esc({ target: L("وصل الهدف", "hit target"), stop: L("ضرب الإلغاء", "stopped out"), manual: L("قفلتها", "closed by you") }[z.closeWhy] || "") : ""}`}${z.stop ? ` · ${L("الإلغاء", "stop")} <span class="num">${f2(z.stop)}</span>` : ""}${z.target ? ` · ${L("الهدف", "target")} <span class="num">${f2(z.target)}</span>` : ""}${pl && pl.amt ? ` · <span class="num">${cur}${f2(pl.amt)}</span>` : ""}</div>
+    <div class="meta2">${z.pending ? `<b>${L("مستني فتح الجلسة الجاية", "Waiting for the next open")}</b> · ` : ""}${z.auto ? `${L("أوتوماتيك", "Auto")} · ` : ""}${L("دخول", "Entry")} <span class="num">${cur}${f2(z.entry)}</span>${z.days ? ` · ${L(`يوم ${z.days} من ${z.maxDays || 20}`, `day ${z.days} of ${z.maxDays || 20}`)}` : ""} · <span class="num">${z.shares || 0}</span> ${L("سهم", "shares")} · ${esc(z.opened)}${z.status === "open" ? ` · ${z._noPx ? `<span class="down">${L("مفيش سعر حالي للسهم ده", "no live price for this ticker")}</span>` : `${L("آخر سعر", "last")} <span class="num">${f2(z.last)}</span>${z.lastAt ? "" : ` <span class="small">(${L("لسه ما اتحدّثش", "not refreshed yet")})</span>`}`}` : ` · ${L("خروج", "exit")} <span class="num">${f2(z.exit)}</span> ${esc(z.closed || "")}${z.closeWhy ? " · " + esc({ target: L("وصل الهدف", "hit target"), stop: L("ضرب الإلغاء", "stopped out"), manual: L("قفلتها", "closed by you") }[z.closeWhy] || "") : ""}`}${z.stop ? ` · ${L("الإلغاء", "stop")} <span class="num">${f2(z.stop)}</span>` : ""}${z.target ? ` · ${L("الهدف", "target")} <span class="num">${f2(z.target)}</span>` : ""}${pl && pl.amt ? ` · <span class="num">${cur}${f2(pl.amt)}</span>` : ""}</div>
     ${trBar(z)}
     ${z.note ? `<div class="meta2" dir="auto">${esc(z.note)}</div>` : ""}
     ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
@@ -3228,6 +3243,7 @@ function tradesHTML() {
       <div><small>${L("نسبة الكسب", "Win rate")}</small><span class="num">${pp(st.win)}</span></div>
       <div><small>${L("الربح / الخسارة", "Profit / loss")}</small><span class="num ${st.sum > 0 ? "up" : st.sum < 0 ? "down" : ""}">${st.sum < 0 ? "−" : ""}${cur}${f2(Math.abs(st.sum))}</span></div>
       <div><small>${L("متوسط R", "Average R")}</small><span class="num">${st.avgR != null ? st.avgR.toFixed(2) : "—"}</span></div>
+      <div><small>${L("غير محقق (مفتوح)", "Unrealized (open)")}</small><span class="num ${(_openPL.amt || 0) > 0 ? "up" : (_openPL.amt || 0) < 0 ? "down" : ""}">${_openPL.amt == null ? "—" : (_openPL.amt < 0 ? "−" : "") + cur + f2(Math.abs(_openPL.amt))}</span></div>
     </div>
     ${st.byReason.length ? `<h3>${L("حسب السبب (نسبة الكسب · متوسط الربح · العدد)", "By reason (win rate · avg return · count)")}</h3>${st.byReason.map(b => bar(rsn(b.k), b.win, b.n, b.avg)).join("")}` : ""}
     ${st.byGrade.length ? `<h3>${L("حسب التقدير", "By grade")}</h3>${st.byGrade.map(b => bar(b.k === "—" ? L("بدون", "none") : b.k, b.win, b.n, b.avg)).join("")}` : ""}
