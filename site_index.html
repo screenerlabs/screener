@@ -4461,8 +4461,12 @@ function dayZonesWide(Z, price) {   /* نفس مستطيلات bh-day، بمدى
 function dayChartHTML(r, opt) {
   opt = opt || {};
   const _near0 = (r.zone && r.zone.near) || [];
-  if ((!_near0.some(z => z.kind === "sup") || !_near0.some(z => z.kind === "res")) && r.zoneAll) {
-    const wide = dayZonesWide(r.zoneAll, n(r.price));
+  let _Z = r.zoneAll;
+  if (!_Z) {   /* صف محفوظ قبل ما نخزّن المناطق: نبنيهم من شموع الصف نفسه (فريم 5 دقايق على الأقل) */
+    try { _Z = BHDay.mtfZones({ bars5m: (r.bars || []).map(b => [b[0], b[1], b[2], b[3], b[4], b[5]]), daily: [], price: n(r.price) }).zones || {}; } catch (e) { _Z = null; }
+  }
+  if ((!_near0.some(z => z.kind === "sup") || !_near0.some(z => z.kind === "res")) && _Z) {
+    const wide = dayZonesWide(_Z, n(r.price));
     const key = z => `${z.tf}|${z.kind}|${z.lo}|${z.hi}`;
     const seen = new Set(_near0.map(key));
     r = Object.assign({}, r, { zone: Object.assign({}, r.zone, { near: _near0.concat(wide.filter(z => !seen.has(key(z)))) }) });
