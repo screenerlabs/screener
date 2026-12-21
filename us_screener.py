@@ -1567,6 +1567,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "rr": (r.get("plan") or {}).get("rr"), "horizon": (r.get("plan") or {}).get("maxDays"),
             "targetFrame": (r.get("plan") or {}).get("targetFrame"), "capital": (r.get("plan") or {}).get("capital"),
             "size": (r.get("plan") or {}).get("size"), "rel": r.get("rel"), "dollar20": r.get("dollar"),
+            # مستويات الدعم والمقاومة: نفس أرقام الخطة، عشان سطر القراءة يشتغل على كارت ما قبل الفتح
+            "levels": {k: r.get("levels", {}).get(k) for k in ("dS", "dR", "wS", "wR")},
             "noData": r.get("rulesFin") is None, "newsChecked": bool(r.get("newsChecked")),
             "dilution": bool(r.get("dilution")), "newsNegative": bool(r.get("newsNegative")),
         } for r in rows if r.get("grade") in ("A", "B")],

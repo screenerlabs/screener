@@ -4553,8 +4553,20 @@ function dayZonesWide(Z, price) {   /* نفس مستطيلات bh-day، بمدى
   }
   return out;
 }
+function zonesFromLevels(r) {   /* المستويات المنشورة في البايلود: دعم/مقاومة بفريمهم */
+  const lv = r.levels || {};
+  const out = [];
+  const add = (arr, tf, kind) => (arr || []).forEach(v => {
+    const p = Array.isArray(v) ? n(v[0]) : n(v);
+    if (p > 0) out.push({ tf: tf, kind: kind, lo: p, hi: p });
+  });
+  add(lv.dS, "1d", "sup"); add(lv.wS, "1w", "sup");
+  add(lv.dR, "1d", "res"); add(lv.wR, "1w", "res");
+  return out;
+}
 function dayZonesForChart(r) {   /* نفس المناطق اللي الشارت بيرسمها: القريبة + الأوسع لو ناحية ناقصة */
-  const near0 = (r.zone && r.zone.near) || [];
+  let near0 = (r.zone && r.zone.near) || [];
+  if (!near0.length) near0 = zonesFromLevels(r);
   let Z = r.zoneAll;
   if (!Z) { try { Z = BHDay.mtfZones({ bars5m: (r.bars || []), daily: [], price: n(r.price) }).zones || {}; } catch (e) { Z = null; } }
   if (!Z) return near0;
@@ -4787,7 +4799,7 @@ function daySignalLine(r) {
   const _resD = _resB ? (_resB.lo - _px) / _px * 100 : null;
   const zoneTxt2 = _px > 0
     ? (_supB ? (_supD <= _NEAR
-          ? L(`قريب من دعم ${_tfTxt(_supB)} ${f2(_supB.lo)}–${f2(_supB.hi)} (بعيد ${_supD.toFixed(1)}%)`, `near ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${_supD.toFixed(1)}% away)`)
+          ? L(`قريب من دعم ${_tfTxt(_supB)} ${_supB.lo === _supB.hi ? f2(_supB.lo) : f2(_supB.lo) + "–" + f2(_supB.hi)} (بعيد ${_supD.toFixed(1)}%)`, `near ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${_supD.toFixed(1)}% away)`)
           : L(`أقرب دعم ${_tfTxt(_supB)} ${f2(_supB.lo)}–${f2(_supB.hi)} (بعيد ${_supD.toFixed(1)}%)`, `nearest ${_tfTxt(_supB)} support ${f2(_supB.lo)}–${f2(_supB.hi)} (${_supD.toFixed(1)}% away)`))
         : L("مفيش دعم تحت السعر في المدى", "no support under the price in range"))
       + (_resB ? (_resD <= _NEAR
