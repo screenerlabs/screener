@@ -4473,6 +4473,7 @@ function dayLongRow(s) {
     conf: BHDay.confirmUp(tb, avg), avgVol5m: avg,
     pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
     zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, resM: dayMonthlyRes(dly, price),
+    atrF: dayFrameAtr(s.bars5m, dly),
     cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
   row.main = BHDay.mainSetup(row);
   return row;
@@ -4923,8 +4924,9 @@ function dayLongCard(r, i) {
     ${r.pend ? `<p class="small"><b>${L(`الدخول المعلّق: ${r.pend.kind === "support" ? "عند الدعم" : "عند VWAP"} $${f2(r.pend.level)} — تحت السعر بـ ${Math.abs(r.pend.distPct)}%`, `Pending entry: ${r.pend.kind === "support" ? "at support" : "at VWAP"} $${f2(r.pend.level)} — ${Math.abs(r.pend.distPct)}% under the price`)}</b></p>` : ""}
     ${r.pats2 && r.pats2.length ? `<p class="small">${L("أنماط مسجّلة (بتتسجل كإشارة، مش حافة متحققة):", "Recorded patterns (logged as a signal, not a validated edge):")} ${r.pats2.map(x => `<span class="chip">${P2L[x.name] || x.name} · ${x.side === "bull" ? L("صعودي", "bullish") : x.side === "bear" ? L("هبوطي", "bearish") : L("غير محدد", "undetermined")} · ${L("فريم 5 دقايق", "5-minute frame")}</span>`).join(" ")}</p>` : ""}
     ${_tp.hi ? `<p class="small">${L(`فوقها مقاومة ${_tp.hi.tf === "W" ? "أسبوعي" : _tp.hi.tf === "M" ? "شهري" : "يومي"} عند $${f2(_tp.hi.res)} — للقراءة بس، مش هدف.`, `Above it there is a ${_tp.hi.tf === "W" ? "weekly" : _tp.hi.tf === "M" ? "monthly" : "daily"} resistance at $${f2(_tp.hi.res)} — for reading only, not the target.`)}</p>` : ""}
-    ${_tp.src === "nores" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("مفيش مقاومة فوق الدخول — مفيش هدف محدد، فمفيش خطة.", "No resistance above the entry — no target, so no plan.")}</b></p>` : ""}
-    ${_tp.src === "below2" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`أقرب مقاومة ${_tp.tf ? "(" + tfAr(_tp.tf) + ") " : ""}$${f2(_tp.res)} بتدي 1:${_tp.rr != null ? f2(_tp.rr) : "—"} بس، والمطلوب 1:2 على الأقل — فمفيش خطة.`, `The nearest resistance${_tp.tf ? " (" + tfAr(_tp.tf) + ")" : ""} $${f2(_tp.res)} only gives 1:${_tp.rr != null ? f2(_tp.rr) : "—"} and the rule needs at least 1:2 — so no plan.`)}</b></p>` : ""}
+    ${_tp.src === "nores" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("مفيش مقاومة فوق الدخول بعيدة عن السعر بمعنى (أقل من 1 ATR على فريمها أو أقل من 0.5%) — مفيش هدف محدد، فمفيش خطة.", "No resistance above the entry that is meaningfully away from the price (under 1 ATR on its frame or under 0.5%) — no target, so no plan.")}</b></p>` : ""}
+    ${_tp.src === "below2" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`أقرب مقاومة معتبرة ${_tp.tf ? "(" + tfAr(_tp.tf) + ") " : ""}$${f2(_tp.res)}${_tp.distPct != null ? ` (بعيدة ${f2(_tp.distPct)}%)` : ""} بتدي 1:${_tp.rr != null ? f2(_tp.rr) : "—"} بس، والمطلوب 1:2 على الأقل — فمفيش خطة.`, `The nearest meaningful resistance${_tp.tf ? " (" + tfAr(_tp.tf) + ")" : ""} $${f2(_tp.res)}${_tp.distPct != null ? ` (${f2(_tp.distPct)}% away)` : ""} only gives 1:${_tp.rr != null ? f2(_tp.rr) : "—"} and the rule needs at least 1:2 — so no plan.`)}</b></p>` : ""}
+    ${(!p && _tp.perFrame && _tp.perFrame.length) ? `<p class="small">${L("أقرب مقاومة معتبرة على كل فريم:", "Nearest meaningful resistance on each frame:")} ${_tp.perFrame.map(x => `<span class="chip">${tfAr(x.tf)} $${f2(x.res)} (${f2(x.distPct)}%)</span>`).join(" ")}</p>` : ""}
     ${_tp.src === "tight" ? `<p class="small" style="margin:10px 0 0"><b class="down">${L(`الهدف عند أول مقاومة $${f2(_tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(_tp.res)} is too close — the risk is bigger than the reward.`)}</b> ${L("مفيش خطة معروضة للسهم ده دلوقتي.", "No plan is shown for this stock right now.")}</p>` : ""}
     ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${r.main === "orb" ? L("أمر شراء عند كسر قمة أول 5 دقايق، والستوب تحت قاعها، والهدف أول مقاومة فوق الدخول:", "Buy-stop over the first 5-minute high, stop under its low, target the first resistance above the entry:") : L("أمر شراء محدد عند الـ VWAP، الستوب تحته 3%، والهدف أول مقاومة فوق الدخول:", "Buy limit at VWAP, stop 3% under, target the first resistance above the entry:")}</b></p>${dayKeys(p, "long")}`
       : ""}
@@ -5035,26 +5037,75 @@ function dayMonthlyRes(daily, price) {
     return tops.length ? Math.min.apply(null, tops) : null;
   } catch (err) { return null; }
 }
+/* ATR لكل فريم من نفس الشموع اللي مناطق الدعم والمقاومة محسوبة منها (Wilder 14) */
+function atrOf(arr, n) {
+  const rows = (Array.isArray(arr) ? arr : []).filter(x => Array.isArray(x) && n(x[2]) != null && n(x[3]) != null && n(x[4]) != null);
+  if (rows.length < n + 1) return null;
+  let a = n(rows[1][2]) - n(rows[1][3]);
+  for (let i = 1; i < rows.length; i++) {
+    const tr = Math.max(n(rows[i][2]) - n(rows[i][3]), Math.abs(n(rows[i][2]) - n(rows[i - 1][4])), Math.abs(n(rows[i][3]) - n(rows[i - 1][4])));
+    a = i === 1 ? tr : a + (tr - a) / n;
+  }
+  return a > 0 ? a : null;
+}
+function aggBars(arr, k) {
+  const out = [];
+  for (let i = 0; i + k <= arr.length; i += k) {
+    const g = arr.slice(i, i + k);
+    out.push([g[0][0], n(g[0][1]), Math.max(...g.map(x => n(x[2]))), Math.min(...g.map(x => n(x[3]))), n(g[g.length - 1][4]), g.reduce((a, x) => a + (n(x[5]) || 0), 0)]);
+  }
+  return out;
+}
+function dayFrameAtr(bars5m, daily) {
+  const b = (Array.isArray(bars5m) ? bars5m : []).filter(x => Array.isArray(x) && n(x[4]) != null);
+  const d = (Array.isArray(daily) ? daily : []).filter(x => Array.isArray(x) && n(x[4]) != null);
+  const out = {};
+  if (b.length >= 15) out["5m"] = atrOf(b, 14);
+  const b30 = aggBars(b, 6), b1h = aggBars(b, 12);
+  if (b30.length >= 15) out["30m"] = atrOf(b30, 14);
+  if (b1h.length >= 15) out["1h"] = atrOf(b1h, 14);
+  if (d.length >= 15) out["D"] = atrOf(d, 14);
+  const grp = keyFn => { const o = []; for (const r of d) { const k = keyFn(r[0]), g = o[o.length - 1]; if (g && g[0] === k) { g[2] = Math.max(g[2], n(r[2])); g[3] = Math.min(g[3], n(r[3])); g[4] = n(r[4]); } else o.push([k, n(r[1]), n(r[2]), n(r[3]), n(r[4]), 0]); } return o; };
+  const wk = grp(dt => { const x = new Date(dt + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + ((5 - x.getUTCDay() + 7) % 7)); return x.toISOString().slice(0, 10); });
+  const mo = grp(dt => String(dt).slice(0, 7));
+  if (wk.length >= 15) out["W"] = atrOf(wk, 14);
+  if (mo.length >= 15) out["M"] = atrOf(mo, 14);
+  return out;
+}
+/* المستوى ما يتسماش مقاومة إلا لو بعيد عن السعر بمعنى: 1 ATR على فريمه، وبـ0.5% على الأقل */
+function dayLvlMin(atrF, tf, price) {
+  const a = n((atrF || {})[tf]);
+  const floor = price > 0 ? price * 0.005 : 0;
+  return a != null && a > 0 ? Math.max(a, floor) : floor;
+}
 function dayResPick(r, entry, stop) {
   /* الهدف = أول مقاومة حقيقية على أي فريم تحقق 1:2 من الدخول للستوب (قاعدته 21 ديسمبر).
      ترتيب الفريمات زي السيرفر: يومي، ساعة، نص ساعة، 5 دقايق، وبعدهم أسبوعي وشهري.
      مقاومة الفريم اللي أقرب مستوى فيه أقل من 1:2 بتتخطى، وأول مستوى بيحقق 1:2 هو الهدف. */
   const e = n(entry), st = n(stop), risk = (e > 0 && st > 0 && st < e) ? e - st : null;
   if (!(e > 0)) return { res: null, tf: null };
-  const zall = (r && r.zoneAll) || null, near = (r && r.zone && r.zone.near) || [];
+  const zall = (r && r.zoneAll) || null, near = (r && r.zone && r.zone.near) || [], atrF = (r && r.atrF) || {};
+  const FR = ["D", "1h", "30m", "5m", "W", "M"];
   const cands = [];
-  const push = (tf, v) => { const x = n(v); if (x != null && x > e * 1.001 && x < e * 1.2) cands.push({ res: x, tf }); };
+  const push = (tf, v) => { const x = n(v); if (x == null || !(x > e)) return; const min = dayLvlMin(atrF, tf, e); cands.push({ res: x, tf, dist: x - e, min, ok: (x - e) >= min - 1e-9 && x < e * 1.2 }); };
   if (zall) { for (const tf of ["D", "1h", "30m", "5m", "W"]) { const zz = zall[tf]; if (!zz || !Array.isArray(zz.res)) continue; for (const z of zz.res) push(tf, z.lo); } }
   else for (const z of near) if (z.kind === "res") push(z.tf, z.lo);
   push("M", r && r.resM);
-  const all = cands.slice().sort((a, b) => a.res - b.res);
-  const nearest = all[0] || null;
-  if (risk == null) return nearest || { res: null, tf: null };
-  for (const tf of ["D", "1h", "30m", "5m", "W", "M"]) {
-    const hit = all.filter(c => c.tf === tf).find(c => (c.res - e) / risk >= 2 - 1e-9);
-    if (hit) return { res: hit.res, tf, rr: (hit.res - e) / risk, nearest };
+  /* أقرب مستوى معتبر على كل فريم (بره ضوضاء السعر)، للعرض والتفسير */
+  const perFrame = FR.map(tf => {
+    const l = cands.filter(c => c.tf === tf).sort((a, b) => a.res - b.res);
+    const q = l.find(c => c.ok) || null;
+    const first = l[0] || null;
+    return { tf, res: q ? q.res : (first ? first.res : null), distPct: q ? q.dist / e * 100 : (first ? first.dist / e * 100 : null), atr: n(atrF[tf]), minPct: dayLvlMin(atrF, tf, e) / e * 100, ok: !!q };
+  }).filter(x => x.res != null);
+  const good = cands.filter(c => c.ok).sort((a, b) => a.res - b.res);
+  const nearest = good[0] || null;                       /* مفيش مستوى داخل الضوضاء يتحسب مقاومة */
+  if (risk == null) return nearest ? { res: nearest.res, tf: nearest.tf, perFrame } : { res: null, tf: null, perFrame };
+  for (const tf of FR) {
+    const hit = good.filter(c => c.tf === tf).find(c => c.dist / risk >= 2 - 1e-9);
+    if (hit) return { res: hit.res, tf, rr: hit.dist / risk, nearest, perFrame };
   }
-  return { res: null, tf: null, nearest };
+  return { res: null, tf: null, nearest, perFrame };
 }
 /* الفريمات الكبيرة للقراءة بس: أقرب مقاومة يومي/أسبوعي/شهري فوق الدخول، تتحط كتحذير مش كهدف */
 function dayHighResWarn(r, entry) {
@@ -5083,11 +5134,11 @@ function dayPlanTarget(r, entry, stop) {
   const _hi = (rp.res != null && hi0 && Math.abs(hi0.res - rp.res) < 1e-9) ? null : hi0;
   if (rp.res == null) {
     const rrNear = _near ? (_near.res - entry) / (entry - stop) : null;
-    return { plan: null, src: _near ? "below2" : "nores", res: _near ? _near.res : null, tf: _near ? _near.tf : null, rr: rrNear, hi: _hi };
+    return { plan: null, src: _near ? "below2" : "nores", res: _near ? _near.res : null, tf: _near ? _near.tf : null, rr: rrNear, distPct: _near ? _near.dist / entry * 100 : null, hi: _hi, perFrame: rp.perFrame || [] };
   }
   const p = BHDay.plan({ side: "long", entry, stop, target: rp.res });
-  if (!p) return { plan: null, src: "below2", res: rp.res, tf: rp.tf, rr: rp.rr, hi: _hi };
-  return { plan: p, src: "res", res: rp.res, tf: rp.tf, rr: rp.rr, hi: _hi };
+  if (!p) return { plan: null, src: "below2", res: rp.res, tf: rp.tf, rr: rp.rr, distPct: (rp.res - entry) / entry * 100, hi: _hi, perFrame: rp.perFrame || [] };
+  return { plan: p, src: "res", res: rp.res, tf: rp.tf, rr: rp.rr, distPct: (rp.res - entry) / entry * 100, hi: _hi, perFrame: rp.perFrame || [] };
 }
 const tfAr = tf => tf === "5m" ? L("5 دقايق", "5m") : tf === "30m" ? L("نص ساعة", "30m") : tf === "1h" ? L("ساعة", "1h") : tf === "D" ? L("يومي", "daily") : tf === "W" ? L("أسبوعي", "weekly") : tf === "M" ? L("شهري", "monthly") : L("5 دقايق", "5m");
 function dayTargetLabel(t) {
