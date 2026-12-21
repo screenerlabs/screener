@@ -1611,6 +1611,16 @@ const safeUrl = u => typeof u === "string" && /^https:\/\//i.test(u) ? u : null;
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const today = () => ymd(new Date());
 const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+/* وصف الفلتر الشغال دلوقتي: كل شرط بالاسم، مش السعر بس */
+function filtDesc() {
+  const c = cfg(), bits = [];
+  bits.push(L(`السعر ${c.min}–${isFinite(c.max) ? c.max : "من غير حد"}$`, `price ${c.min}–${isFinite(c.max) ? c.max : "no cap"}$`));
+  if (c.rel > 0) bits.push(L(`حجم نسبي ${c.rel}× أو أكتر`, `relative volume ${c.rel}x or more`));
+  if (c.dv > 0) bits.push(L(`تداول ${c.dv / 1e6} مليون$ أو أكتر`, `${c.dv / 1e6}M dollars traded or more`));
+  if (c.minGrade === "A") bits.push(L("تقدير A بس", "grade A only"));
+  else if (c.minGrade === "B") bits.push(L("تقدير B فأعلى", "grade B or better"));
+  return bits.join(" · ");
+}
 /* فلتر الصفحة: بيتطبق على القايمة المعروضة نفسها، مش على الفحص */
 function dayFilt(r) {
   if (!r) return false;
@@ -4557,7 +4567,7 @@ function punchHTML() {
   const _vis = a.rows.filter(dayFilt), _hid = a.rows.length - _vis.length;
   const ok = _vis.filter(r => r.ok).slice(0, 2), rest = _vis.filter(r => !ok.includes(r));
   return head + (ok.length ? ok.map(r => punchCard(r, a.rows.indexOf(r))).join("") : `<div class="empty"><b>${L("مفيش لوزر مطابق النهارده", "No matching loser today")}</b></div>`)
-    + (_hid ? `<p class="small down"><b>${L(`${_hid} سهم مستبعد بفلتر الصفحة`, `${_hid} stock(s) hidden by the page filter`)}</b></p>` : "")
+    + (_hid ? `<p class="small down"><b>${L(`${_hid} سهم مستبعد بفلتر الصفحة: ${filtDesc()}`, `${_hid} stock(s) hidden by the page filter: ${filtDesc()}`)}</b></p>` : "")
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش (أو بعد أول اتنين)", "Checked, no match (or after the first two)")}</small><em>${rest.length} ${L("سهم", "stocks")}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> <span class="num">${f2(r.dropPct)}%</span>: ${r.ok ? L("مطابق بس بعد أول اتنين", "Matches, after the first two") : (r.why || []).map(w => L(P.WHY_AR[String(w).split(":")[0]] || w, String(w).split(":")[0])).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : "")
     + `<p class="small" style="margin-top:12px"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("تأثير الخبر تقدير ثابت حسب نوعه، مش مقاس على السهم ده. والقاعدة دي لسه من غير باك تست — جرّبها على الورق الأول.", "The news impact is a fixed estimate by type, not measured on this stock. And this rule has no backtest yet — paper-trade it first.")} ${L("أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "A screening tool only, not a buy or sell recommendation.")}</p>`;
 }
@@ -5051,7 +5061,7 @@ function dayLongHTML() {
   if (!a) return head + pre + `<div class="empty"><b>${L("دوس «افحص الأسهم الطايرة»", "Tap “Scan flying stocks”")}</b>${L("الفحص بيشتغل كل ما تدوس، وقت السوق الأمريكي (4:30 العصر لـ 11 بالليل بتوقيت القاهرة).", "The scan runs each time you tap it, during US market hours.")}</div>`;
   const _vis = a.rows.filter(dayFilt), _hid = a.rows.length - _vis.length;
   const ok = _vis.filter(r => r.ok), rest = _vis.filter(r => !r.ok);
-  const _fn = _hid ? `<p class="small down"><b>${L(`${_hid} سهم مستبعد بفلتر الصفحة (السعر ${cfg().min}–${isFinite(cfg().max) ? cfg().max : "من غير حد"}$)`, `${_hid} stock(s) hidden by the page filter (price ${cfg().min}–${isFinite(cfg().max) ? cfg().max : "no limit"})`)}</b></p>` : "";
+  const _fn = _hid ? `<p class="small down"><b>${L(`${_hid} سهم مستبعد بفلتر الصفحة: ${filtDesc()}`, `${_hid} stock(s) hidden by the page filter: ${filtDesc()}`)}</b></p>` : "";
   return head + _fn + (dayPreTime() || !ok.length ? pre : "") + (ok.length ? ok.map((r, i) => dayLongCard(r, a.rows.indexOf(r))).join("") : `<div class="empty"><b>${L("مفيش سهم طاير دلوقتي", "No flying stock right now")}</b>${L("جرّب تاني بعد شوية.", "Try again in a bit.")}</div>`)
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش", "Checked, didn't match")}</small><em>${rest.length} ${L("سهم", "stocks")}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> <span class="num">$${f2(r.price)} ${pct2(r.chg)}</span>: ${r.why.map(dayWhy).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : "")
     + `<p class="small" style="margin-top:12px">${L("الاختبار (شموع 5 دقايق، أكتوبر–ديسمبر 2026، بعد العمولات): مطاردة كل سهم طاير خسرت 7.5$ في الصفقة. كسر قمة أول 5 دقايق مع اتجاه يومي صاعد كسب +4.7$ (42 صفقة بس). الرجوع للـ VWAP مع اتجاه صاعد في أول 90 دقيقة −0.4$ (85 صفقة). الاتنين مع بعض +0.5$ (109 صفقة). البيانات 60 يوم بس، فده لسه مش مثبت. جرّبه ورقي الأول وسجّل صفقاتك. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "Test (5-minute bars, Oct–Dec 2026, after commissions): chasing every flying stock lost $7.5 a trade. The first 5-minute high break with a daily uptrend made +$4.7 (only 42 trades). The VWAP pullback with an uptrend in the first 90 minutes was −$0.4 (85 trades). Both together +$0.5 (109 trades). Only 60 days of data, so this is not proven. Paper-trade it first and log your trades. A screening tool only, not a buy or sell recommendation.")}</p>`;
