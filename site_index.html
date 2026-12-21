@@ -3658,7 +3658,20 @@ async function hydratePicks() {
     state.boardStale = !!(j.dayMoves && j.dayMoves.stale);
     state.boardVer = String((j.stamp && j.stamp.v) || j.v || state.boardVer || "");
     state.boardSeenAt = Date.now();
-    applyPicks(state.stocks, j); save(); render();
+    applyPicks(state.stocks, j);
+    /* قبل الافتتاح: اللوحة نفسها شايلة بيانات ما قبل الفتح، فالقايمة بتتبني منها من غير فحص من المتصفح */
+    if (j.session === "premarket" && Array.isArray(j.stocks) && j.stocks.length) {
+      try {
+        const pr = j.stocks.map(q => {
+          const px = n(q.price), ch = n(q.changePct);
+          const pc = (px != null && ch != null && ch > -100) ? px / (1 + ch / 100) : null;
+          return dayPreRow({ t: q.ticker, name: q.name, price: px, chg: ch, prevClose: pc, prePrice: px,
+            preHigh: n(q.pmHigh), preLow: n(q.pmLow), avgVol10d: n(q.avgVol10d), session: "pre", news: [], filings: [] });
+        }).filter(r => r && r.t);
+        state.daypre = { at: Date.now(), date: today(), asOf: j.asOf || "", session: "pre", rows: pr.sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0) || (b.gap || -99) - (a.gap || -99)) };
+      } catch (e) {}
+    }
+    save(); render();
   } catch (e) {}
 }
 function pickHTML(s, side, soft) {
