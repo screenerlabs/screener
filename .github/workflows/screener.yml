@@ -133,7 +133,6 @@ jobs:
           mkdir -p site/data/api && cp data/premarket_log.json site/data/api/premarket_log.json 2>/dev/null || true
           cp data/events.json site/data/api/events.json 2>/dev/null || true
           cp data/news.json site/data/api/news.json 2>/dev/null || true
-          cp data/studies.json site/data/studies.json 2>/dev/null || true
           cp manifest.webmanifest icon.png site/
           sed -i "s/__BUILD__/${SHA}/g" site/manifest.webmanifest
           cp icon-180.png icon-192.png icon-512.png icon-512-maskable.png site/
