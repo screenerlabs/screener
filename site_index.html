@@ -2283,6 +2283,23 @@ function freshLine() {
   const dataAt = state.boardAt ? " · " + L("بيانات الجلسة ", "session data ") + state.boardAt : "";
   return (age || L("اللوحة: ", "Board: ")) + dataAt + (state.boardStale ? " · " + L("قديمة", "old") : "") + v;
 }
+/* عمر البيانات بالدقايق من طابع الملف نفسه (بتوقيت نيويورك) */
+function asOfAgeMin() {
+  const s = state.boardAt || (state.daypre && state.daypre.asOf) || "";
+  const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!m) return null;
+  const t = Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00-05:00`);
+  return isFinite(t) ? Math.round((Date.now() - t) / 60000) : null;
+}
+function staleWarn() {
+  const mins = asOfAgeMin();
+  if (mins == null) return "";
+  const lim = nySession() === "pre" ? 20 : 30;
+  if (mins <= lim) return "";
+  const m = String(state.boardAt || (state.daypre && state.daypre.asOf) || "").match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  const hhmm = m ? m[4] + ":" + m[5] : "";
+  return `<b class="down">${L(`البيانات قديمة: آخر تحديث ${hhmm} (منذ ${mins} دقيقة)`, `Data is stale: last update ${hhmm} (${mins} minutes ago)`)}</b> · `;
+}
 function boardAge() {
   if (cfg().mkt !== "EGX") return "";
   const raw = String(state.boardAt || "");
@@ -2663,7 +2680,7 @@ function render() {
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
-  $("meta").textContent = state.stocks.length ? ((state.asOf ? L("البيانات: ", "Data: ") + state.asOf : "") + (freshLine() ? " · " + freshLine() : "") + " · " + bandLine()) : "";
+  $("meta").innerHTML = state.stocks.length ? (esc(staleWarn()) + (state.asOf ? esc(L("البيانات: ", "Data ")) + esc(state.asOf) : "") + (freshLine() ? " · " + esc(freshLine()) : "") + " · " + esc(bandLine())) : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
   if (state.tab === "hawk") { $("meta").textContent = state.stocks.length ? bandLine() : ""; $("list").innerHTML = calNote(cfg().mkt) + (cfg().mkt === "US" ? marketEventsLine() : "") + hawkHTML(); return; }
   if (PRO && state.tab === "opps") state.tab = "all";
