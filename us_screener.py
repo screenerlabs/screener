@@ -1761,6 +1761,38 @@ def fund_pub(m):
     return out
 
 
+def _attach_sessions(payload, rows, now_et):
+    """كل صف: جلسة السعر وجلسة مرجع التغيّر — وما ينفعش سعر لحظي مع تغيّر على إقفال أقدم.
+
+    بيشتغل على الصفوف اللي عندها شموع يومية بس (التحليل العميق + اللي شموعه من الترتيب)،
+    وبيسيب الباقي زي ما هو لأننا مش عارفين مرجع تغيّره.
+    """
+    import session_px
+    bars = {}
+    for r in rows:
+        b = r.get("_bars") or r.get("bars40") or r.get("_hist40")
+        if b:
+            bars[r.get("t")] = b
+    fixed = 0
+    for s in payload.get("stocks") or []:
+        b = bars.get(s.get("ticker"))
+        if not b:
+            continue
+        bs = session_px.basis(s.get("price"), b, now_et)
+        if not bs:
+            continue
+        s["pxSession"] = bs["pxSession"]
+        s["chgRef"] = bs["chgRef"]
+        if bs.get("chg") is not None:
+            old = num(s.get("changePct"))
+            if old is None or abs(old - bs["chg"]) > 0.5:
+                s["changePct"] = bs["chg"]
+                fixed += 1
+    if fixed:
+        log("  جلسة التغيّر: %d سهم اتصلّح تغيّره على إقفال آخر جلسة مكتملة" % fixed)
+    return payload
+
+
 def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ranked=None, detailed_tickers=None):
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
@@ -1778,7 +1810,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         if _sp:
             _r["split"] = _sp
             log(f"  إجراء مؤسسي: {_r['t']} {_sp['kind']} {_sp['ratio']} نافذ {_sp['date']}")
-    return {
+    _payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "rulesVersion": RULES_VERSION, "levelsRule": LEVELS_RULE,
         "asOf": _stamp + " ET — " + note,
@@ -1836,6 +1868,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         } for r in rows],
         "sources": [{"title": "Yahoo Finance", "url": "https://finance.yahoo.com/markets/most-active/"}],
     }
+    return _attach_sessions(_payload, rows, now)
 
 
 def api_fund(row):

@@ -457,6 +457,12 @@ const SIGN_EN = { rsi: "RSI below 30", vol: "Volume fading on the way down", can
 const SIGN = new Proxy({}, { get: (o, k) => (LANG === "en" ? SIGN_EN : SIGN_AR)[k], ownKeys: () => Reflect.ownKeys(SIGN_AR), getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) });
 let WL = {}, wlLoaded = false;
 const wid = (m, t) => m + "_" + t;
+/* كل رقم على الكارت يقول تابع لأنهي جلسة: السعر من جلسة، والتغيّر مقابل إقفال جلسة */
+const sessLine = s => {
+  const px = s && s.pxSession, ref = s && s.chgRef;
+  if (!px || !ref) return "";
+  return `<div class="small" dir="auto">${L(`السعر: جلسة ${px} · التغيّر: مقابل إقفال ${ref}`, `Price: ${px} session · change vs ${ref} close`)}</div>`;
+};
 const isW = s => !!WL[wid(mOf(s), s.t)];
 let WM = { US: Object.assign({}, DEFW), EGX: Object.assign({}, DEFW) }, WMeta = { US: null, EGX: null }, logRows = [], logLoaded = false;
 const WDOC = mk => mk === "EGX" ? "cfg/weights-EGX" : "cfg/weights";
@@ -1817,6 +1823,7 @@ function cardHTML(s) {
   }
   const head = `<summary><div><div class="tk">${esc(s.t)}</div><div class="nm">${esc(s.name || "")}</div></div>
     <div class="px"><div class="num">${s.price != null ? CUR(mOf(s)) + f2(s.price) : "—"}</div><div class="chg num ${up ? "up" : "down"}">${pct(s.chg)}</div></div>
+    ${sessLine(s)}
     <div class="chips">${chips}</div></summary>`;
 
   let body = "";
@@ -2577,6 +2584,7 @@ function pickAsDay(s, i) {
   const tgtIs4Atr = !!(atrP && target != null && P != null && Math.abs((target - P) / atrP - 4) < 0.15);
   return `<div class="pick"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(s.t)}</span><span class="nm" dir="auto">${esc(s.name || "")}</span></span></div>
     <span class="num">${cur}${f2(P)} <small class="${up ? "up" : "down"}">${up ? "+" : ""}${f2(s.chg)}%</small></span></div>
+    ${sessLine(s)}
     <p class="say">${L(`${x.grade ? "تقدير " + x.grade : "بدون تقدير: المالية ناقصة"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · ${L("أقرب دعم يومي", "nearest daily support")} ${f2(sup)} (${L("بعيد", "away")} ${(P > 0 ? (P - sup) / P * 100 : 0).toFixed(1)}%)` : (x.supPublished ? ` · ${L("مفيش دعم منشور تحت السعر", "no support published below the price")}` : "")}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
       `${x.grade ? "Grade " + x.grade : "No grade: financials missing"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : (x.supPublished ? ` · no support published below the price` : "")}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}

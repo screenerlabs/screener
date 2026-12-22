@@ -105,6 +105,11 @@ runs:
       shell: bash
       run: python3 verify_page.py --site "${{ inputs.site }}" --manifest bh-data-manifest.json --expect "${{ steps.expect.outputs.keys }}" --market "${{ inputs.market }}"
 
+    # المؤشر لازم يشاور على البناء المكتمل اللي في الأرتيفاكت، مش على نسخة لسه بتتنشر
+    - name: Version pointer matches the build in this artifact
+      shell: bash
+      run: python3 ci/version_pointer.py --site "${{ inputs.site }}"
+
     - name: JS tests before publishing (cards, rules, page source)
       shell: bash
       run: npm test

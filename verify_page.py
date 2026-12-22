@@ -130,6 +130,22 @@ def check_file(rel, j, expected=False):
                 check(x >= price * (1 + RES_MIN_PCT) - 1e-9, tk, "levels.dR",
                       "مقاومة %.2f على بعد %.2f%% بس من السعر %.2f — جوه الضوضاء" % (x, (x / price - 1) * 100, price),
                       soft=not v2)
+    # جلسة كل رقم: سعر من جلسة مع تغيّر محسوب على إقفال أقدم منها = مخالفة مانعة
+    try:
+        import session_px
+        _now = datetime.datetime.now(session_px.ET)
+        for tk, why in session_px.violations(j, _now):
+            check(False, tk, "session", why)
+        # ملف ما قبل الافتتاح لازم يقول لكل صف هو تابع لأنهي جلسة (باقي اللوحة: تحذير بس،
+        # لأن معظم صفوف الترتيب ملهاش شموع عندنا فمش عارفين مرجع تغيّرها)
+        # الصرامة على الملف اللي كاتبه preopen_light (بيقول لكل صف جلسته) — مش على أي بايلود قديم
+        if rel.endswith("scan_preopen.json") and ("preopenUpdated" in j):
+            for tk, why in session_px.missing_sessions(j):
+                check(False, tk, "session", why)
+        if rel.endswith("scan_preopen.json") and (j.get("session") == "premarket") and not (num(j.get("preopenUpdated")) or 0):
+            check(False, rel, "session", "الملف بيقول «ما قبل الافتتاح» ومفيش صف واحد اتحدّث بسعر جديد")
+    except Exception as _e:
+        check(False, rel, "session", "فحص جلسة الأرقام ما اشتغلش: %s" % _e, soft=True)
     return fails, warns, {"plans": n_plan, "rows": len(j.get("stocks") or [])}
 
 

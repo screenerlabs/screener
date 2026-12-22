@@ -95,9 +95,26 @@ def main(argv=None):
         if prev:
             s["changePct"] = round((g["price"] / prev - 1) * 100, 4)
         upd += 1
+    # جلسة كل رقم: الصف اللي اتحدّث بسعر جديد سعره من جلسة النهارده ومرجع تغيّره إقفال آخر جلسة
+    # مكتملة؛ والصف اللي ما اتحدّثش سعره هو إقفال آخر جلسة مكتملة ومرجع تغيّره الجلسة اللي قبلها.
+    import session_px
+    _lcs = session_px.last_completed_session(now)
+    for s in stocks:
+        if s.get("ticker") in got:
+            s["pxSession"] = now.date().isoformat()
+            s["chgRef"] = _lcs.isoformat()
+        else:
+            s["pxSession"] = _lcs.isoformat()
+            s["chgRef"] = session_px.prev_session(_lcs).isoformat()
     out = dict(scan)
-    out["session"] = "premarket"
-    out["asOf"] = now.strftime("%Y-%m-%d %H:%M") + " ET — ما قبل الافتتاح"
+    if upd:
+        out["session"] = "premarket"
+        out["asOf"] = now.strftime("%Y-%m-%d %H:%M") + " ET — ما قبل الافتتاح: %d سهم بسعر جديد من %d" % (upd, len(stocks))
+    else:
+        # مفيش سعر جديد من المصدر: الملف هو آخر جلسة مكتملة، ومش بيتقدم على إنه ما قبل الافتتاح
+        out["session"] = "last_session"
+        out["asOf"] = (_lcs.strftime("%Y-%m-%d") + " 16:00 ET — آخر جلسة مكتملة"
+                       + " — مفيش أسعار ما قبل الافتتاح من المصدر")
     out["generated_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out["preopenUpdated"] = upd
     p = os.path.join(a.site, "data", "api", "scan_preopen.json")

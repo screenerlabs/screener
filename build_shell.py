@@ -13,6 +13,8 @@ html = open(app, encoding="utf-8").read()
 shell = html.replace("<head>", '<head>\n<base href="%s/">' % basepath, 1)
 os.makedirs(os.path.join(site, build), exist_ok=True)
 open(os.path.join(site, build, "index.html"), "w", encoding="utf-8").write(shell)
+with open(os.path.join(site, "build.txt"), "w", encoding="utf-8") as fh:
+    fh.write(build + "\n")
 
 root = """<!doctype html>
 <html lang="ar" dir="rtl"><head>
@@ -32,13 +34,34 @@ a{{color:#ff6b35;font-size:18px}}</style>
 <p style="font-size:11px;opacity:.6">{b}</p>
 <script>
 /* التحويل مكتوب فوق كـ meta refresh ولينك حقيقي، فالجافاسكريبت مش شرط.
-   السكربت ده بس بيدوّر على نسخة أحدث من version.json لو النشر حصل بعد ما الصفحة دي اتخزنت. */
+   السكربت ده بس بيدوّر على نسخة أحدث من version.json لو النشر حصل بعد ما الصفحة دي اتخزنت.
+   قواعد الأمان: (1) بنروح للنسخة اللي المؤشر بيشاور عليها بس لو مجلدها بيخدم صفحة كاملة
+   (مش صفحة تحويل صغيرة) — عشان المؤشر لو اتأخر أو النسخة لسه مش مكتملة ما نلفّش في حلقة؛
+   (2) تحويل واحد بالكتير في نفس التاب. */
 (function () {{
+  var KEY = "bh.ptr";
+  try {{ if (sessionStorage.getItem(KEY)) return; }} catch (e) {{}}
+  function realPage(url) {{
+    return fetch(url, {{ method: "HEAD", cache: "no-store" }}).then(function (r) {{
+      if (!r.ok) return false;
+      var n = parseInt(r.headers.get("content-length") || "0", 10);
+      if (n > 20000) return true;
+      if (n > 0) return false;
+      return fetch(url, {{ cache: "no-store" }}).then(function (r2) {{
+        return r2.ok ? r2.text().then(function (t) {{ return t.length > 20000; }}) : false;
+      }}).catch(function () {{ return false; }});
+    }}).catch(function () {{ return false; }});
+  }}
   try {{
     fetch("version.json?t=" + Date.now(), {{ cache: "no-store" }})
       .then(function (r) {{ return r.json(); }})
       .then(function (j) {{
-        if (j && j.v && j.v !== "{b}") {{ location.replace("./" + j.v + "/" + location.search + location.hash); }}
+        if (!j || !j.v || j.v === "{b}") return null;
+        return realPage("./" + j.v + "/index.html").then(function (ok) {{
+          if (!ok) return;                       // المؤشر بيشاور على نسخة مش مكتملة — نفضل على النسخة اللي في إيدينا
+          try {{ sessionStorage.setItem(KEY, "1"); }} catch (e) {{}}
+          location.replace("./" + j.v + "/" + location.search + location.hash);
+        }});
       }})
       .catch(function () {{}});
   }} catch (e) {{}}
