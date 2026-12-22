@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+import bh_session
 import bh_yahoo as _bh_yahoo
 
 try:
@@ -224,6 +225,8 @@ def build_table(quotes, cfg, avgvol20=None):
             "hi": r2(q.get("regularMarketDayHigh")), "lo": r2(q.get("regularMarketDayLow")),
             "mcap": mcap, "dollar": dollar20, "dollarBasis": basis,
             "dollarToday": price * vol,
+            # جلسة السعر والنسبة من وقت السعر عند Yahoo نفسه، مش من ساعة التشغيل
+            "priceAt": num(q.get("regularMarketTime")),
         })
     df = pd.DataFrame(rows)
     if df.empty:
@@ -1776,7 +1779,8 @@ def _attach_sessions(payload, rows, now_et):
     fixed = 0
     for s in payload.get("stocks") or []:
         b = bars.get(s.get("ticker"))
-        if not b:
+        # وقت السعر من المصدر أدق من مقارنة السعر بآخر إقفال (فرق تقريب بيخلي إقفال أمس يتحسب سعر النهارده)
+        if not b or s.get("priceAt"):
             continue
         bs = session_px.basis(s.get("price"), b, now_et)
         if not bs:
@@ -1793,6 +1797,18 @@ def _attach_sessions(payload, rows, now_et):
     return payload
 
 
+def _row_session(r, date):
+    """(وقت السعر ISO، تاريخ جلسته). صف من غير وقت سعر بياخد تاريخ جلسة الملف."""
+    t = num(r.get("priceAt"))
+    return (bh_session.iso(dt.datetime.fromtimestamp(t, dt.timezone.utc)) if t else None,
+            bh_session.local_date("US", t) or date)
+
+
+def _day_chg(r, date):
+    """نسبة اليوم بس لو سعر السهم من جلسة الملف — سهم موقوف من يومين نسبته مش بتاعة النهارده."""
+    return r.get("chg") if _row_session(r, date)[1] == date else None
+
+
 def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ranked=None, detailed_tickers=None):
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
@@ -1800,6 +1816,17 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
     # وقت البيانات اللي استُخدمت فعلاً، مش وقت توليد الملف
     _last = last_session_date(now)
     _stamp = (_last.strftime("%Y-%m-%d") + " 16:00") if state == "closed" else now.strftime("%Y-%m-%d %H:%M")
+    _cur, _phase = bh_session.current("US", now)
+    # تاريخ الجلسة من أوقات الأسعار نفسها: فحص جاب أسعاره 09:20 وكتب الملف 09:40 أسعاره لسه بتاعة أمس
+    _dates = [d for d in (bh_session.local_date("US", num(r.get("priceAt"))) for r in rows) if d]
+    _date = max(set(_dates), key=_dates.count) if _dates else _cur.isoformat()
+    if _date < _cur.isoformat():
+        _phase, state = "closed", ("premarket" if state == "premarket" else "closed")
+        _last = dt.date.fromisoformat(_date)
+        note = note if state == "premarket" else _session_label(_last)
+        _stamp = _date + " 16:00" if state == "closed" else _stamp
+    _times = [t for t in (num(r.get("priceAt")) for r in rows) if t]
+    _pt = dt.datetime.fromtimestamp(max(_times), dt.timezone.utc) if _times else None
     # إجراءات مؤسسية: للأسهم اللي ممكن تدخل قايمة ما قبل الفتح (10%+ وسعر 1–20) بنجيب السبليت من مصدره
     _cand = [r for r in rows if not r.get("split") and (r.get("chg") or 0) >= 10 and 1 <= (r.get("price") or 0) <= 20]
     for _r in _cand[:30]:
@@ -1815,6 +1842,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         "rulesVersion": RULES_VERSION, "levelsRule": LEVELS_RULE,
         "asOf": _stamp + " ET — " + note,
         "session": state,
+        # الأسعار هنا regularMarketPrice: قبل الفتح دي أسعار الجلسة اللي فاتت، والتاريخ بيقول كده
+        "dataSession": bh_session.block("US", _date, "closed" if _phase == "premarket" else _phase, _pt),
         "spy20d": spy20,
         "universe": universe_total if universe_total is not None else len(rows),
         "published": len(rows),
@@ -1823,7 +1852,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         "ranked": ranked,
         "unranked": unranked or [],
         "picks": [{
-            "t": r["t"], "name": r.get("name") or "", "price": r.get("price"), "chg": r.get("chg"),
+            "t": r["t"], "name": r.get("name") or "", "price": r.get("price"), "chg": _day_chg(r, _date),
+            "priceDate": _row_session(r, _date)[1], "chgDate": _date,
             "grade": r.get("grade"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),
             "atr": (r.get("plan") or {}).get("riskPerShare", 0) / 2 if r.get("plan") else r.get("atr"),
             "stop": (r.get("plan") or {}).get("stop"), "target": (r.get("plan") or {}).get("target"),
@@ -1845,7 +1875,9 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         } for r in sorted([x for x in rows if x.get("grade") in ("A", "B") and x.get("newsChecked")],
                           key=lambda x: (-(x.get("newRank") or 0), -(x.get("newScore") or 0)))[:5]],
         "stocks": [{
-            "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
+            "ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": _day_chg(r, _date),
+            "priceAt": _row_session(r, _date)[0], "priceDate": _row_session(r, _date)[1], "chgDate": _date,
+            "pxSession": _row_session(r, _date)[1], "chgRef": bh_session.ref_session("US", _row_session(r, _date)[1]),
             "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"], "marketCap": r["mcap"],
             "headline": "", "newsUrl": None,
             "newScore": r.get("newScore"), "newRank": r.get("newRank"), "score": r.get("score"),
@@ -2226,9 +2258,8 @@ def publish_json(path, payload, rows=None, min_rows=1, min_ratio=None, board=Fal
     asof = str(payload.get("asOf") or "")
     if board and old and n_old >= 200:
         if "ما قبل الافتتاح" in asof or "premarket" in asof.lower():
-            side = path[:-5] + "_preopen.json" if path.endswith(".json") else path + "_preopen.json"
-            write_json(side, payload)
-            log(f"  بيانات ما قبل الافتتاح اتحفظت في {os.path.basename(side)} — لوحة الجلسة المغلقة ({n_old} سهم) فضلت منشورة")
+            # البايلود ده أسعاره إغلاق أمس، فما بيتكتبش كملف ما قبل فتح: preopen_light.py هو الكاتب الوحيد له
+            log(f"  فحص قبل الافتتاح: لوحة الجلسة المغلقة ({n_old} سهم) فضلت منشورة")
             return False
         if min_ratio is not None and n_new < n_old * min_ratio:
             side = path[:-5] + "_partial.json" if path.endswith(".json") else path + "_partial.json"
@@ -2577,14 +2608,25 @@ def __plan_adv(price):
     return {"shares": sh, "cost": round(sh * p, 2), "stop": round(p * 0.95, 4), "maxDays": 20}
 
 
+def _session_now(market):
+    d, ph = bh_session.current(market)
+    return d, ("closed" if ph == "premarket" else ph)
+
+
 def write_json(path, payload):
     """كل ملف بيتنشر بيحمل generated_at. لو المنتج حط الختم بنفسه بنسيبه، ولو لأ بنختم بوقت الكتابة،
     عشان حاجز النشر والـwatchdog يقدروا يحكموا على أي ملف من غير ما كل كاتب يفتكر يختمه."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if isinstance(payload, dict) and not payload.get("generated_at"):
         payload = {"generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **payload}
-    with open(path, "w", encoding="utf-8") as f:
+    # كل ملف بيقول هو من أنهي جلسة. اللي بيعرف جلسته (اللوحات) بيكتبها بنفسه، والباقي بياخد الجلسة الحالية لسوقه
+    if isinstance(payload, dict) and not payload.get("dataSession"):
+        _mk = "EGX" if "/egx/" in path.replace(os.sep, "/") else "US"
+        payload = {**payload, "dataSession": bh_session.block(_mk, *_session_now(_mk))}
+    # كتابة ذرّية: تشغيل اتقطع في النص ما بيسيبش ملف نصه مكتوب
+    with open(path + ".part", "w", encoding="utf-8") as f:
         json.dump(clean(payload), f, ensure_ascii=False)
+    os.replace(path + ".part", path)
 
 
 def stamp():
@@ -2882,18 +2924,14 @@ def main():
         except Exception as e:
             log("  تحذير: سجل التجميد ما اتكتبش: %s" % e)
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), _scan, rows=rows, min_ratio=0.5, board=True)
-        # ملف ما قبل الفتح: نفس البايلود بالحرف، بيخرج في نافذة ما قبل الافتتاح بس، وبختم generated_at
-        # زي باقي الملفات. كان بييجي من نسخة قديمة من السكريبت (اتشالت)، فالقسم كان بيطلع فاضي/404.
-        try:
-            _sess = session_state(dt.datetime.now(ET))[0]
-        except Exception:
-            _sess = ""
-        if _sess == "premarket":
-            _pre = dict(_scan)
-            _pre["session"] = "premarket"
-            publish_json(os.path.join(args.site, "data", "api", "scan_preopen.json"), _pre,
-                         rows=rows, min_ratio=0.5, board=False)
-            log("  ملف ما قبل الافتتاح: scan_preopen.json اتكتب بختم generated_at")
+        # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.
+        # لو المصدر ما رجّعش أسعار النهارده، مفيش ملف جديد والصفحة بتقول «مفيش بيانات ما قبل الافتتاح».
+        if bh_session.current("US")[1] == "premarket":
+            try:
+                import preopen_light
+                preopen_light.write(args.site, clean(_scan), log=log)
+            except Exception as e:
+                log("::warning::ملف ما قبل الافتتاح ما اتكتبش: %s" % e)
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
         _tech_done = set()

@@ -9,6 +9,8 @@ import json, os, sys, time, urllib.parse, urllib.request
 import datetime as dt
 from zoneinfo import ZoneInfo
 
+import bh_session
+
 ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "site")
@@ -78,7 +80,8 @@ def main():
     if not ps:
         return 0
     delay = 2.1  # 30 طلب في الدقيقة
-    out = {"updated": dt.datetime.now(ET).isoformat(), "days": DAYS,
+    out = {"generated_at": bh_session.iso(dt.datetime.now(ET)), "dataSession": bh_session.block("US", *bh_session.current("US")),
+           "updated": dt.datetime.now(ET).isoformat(), "days": DAYS,
            "sources": {"headlines": "instnews.net", "filings": "xoomar.com (8-K)"},
            "note": ("newest item only, with its time and source. An empty entry means the source returned nothing in the window, "
                     "not that nothing happened."),

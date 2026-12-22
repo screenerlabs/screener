@@ -3,7 +3,7 @@
 
 مصدر واحد للإجابة: bh-data-manifest.json. المفتاح متوقع لو:
   - الـworkflow بتاعه هو الـworkflow الحالي،
-  - ووضع التشغيل بيكتب الملف ده (inputs.mode في الـmanifest، لو موجود، لازم يطابق)،
+  - ووضع التشغيل بيكتب الملف ده (inputs.mode في الـmanifest، أو modes لو أكتر من وضع بيكتبه)،
   - ونافذته مفتوحة دلوقتي (نفس النافذة اللي الـwatchdog بيحكم بيها).
 بنفس القاعدة، حاجز النشر (--strict) والبوابة والـwatchdog بيتفقوا على نفس التوقع.
 
@@ -36,8 +36,8 @@ def expected(man, workflow, mode, now):
     for f in man.get("files", []):
         if f.get("workflow") != workflow:
             continue
-        want = (f.get("inputs") or {}).get("mode")
-        if want and mode and want != mode:
+        want = f.get("modes") or [(f.get("inputs") or {}).get("mode")]
+        if want[0] and mode and mode not in want:
             continue
         if in_window(f.get("window"), now):
             out.append(f.get("key") or f["file"])

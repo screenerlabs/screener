@@ -59,22 +59,21 @@ class VersionPointer(unittest.TestCase):
 
 
 class RedirectPageNeverLoops(unittest.TestCase):
-    """صفحة التحويل في الجذر: ما تروحش لنسخة مش مكتملة، وتحوّل مرة واحدة بالكتير."""
+    """السلوك نفسه بيتجرب في متصفح (ci/session_smoke.mjs)؛ هنا القواعد اللي مايرجعش عنها."""
 
     def setUp(self):
         self.src = open(os.path.join(ROOT, "build_shell.py"), encoding="utf-8").read()
 
-    def test_it_checks_the_target_is_a_real_page_before_redirecting(self):
-        self.assertIn('method: "HEAD"', self.src)
-        self.assertIn("content-length", self.src)
-        self.assertIn("t.length > 20000", self.src, "لازم فحص حجم الصفحة لو الهيدر مش موجود")
+    def test_it_checks_the_whole_target_page_arrived_before_redirecting(self):
+        self.assertIn('h.indexOf("bh-build-complete:" + v) < 0', self.src)
 
-    def test_it_redirects_at_most_once_per_tab(self):
-        self.assertIn('sessionStorage.setItem(KEY, "1")', self.src)
-        self.assertIn("if (sessionStorage.getItem(KEY)) return;", self.src)
+    def test_meta_refresh_only_without_javascript(self):
+        """meta refresh بصفر ثانية كان بيسبق فحص version.json، فالفحص ما كانش بيلحق يمنع اللفة."""
+        self.assertEqual(self.src.count('http-equiv="refresh"'), 1)
+        self.assertIn('<noscript><meta http-equiv="refresh"', self.src)
 
-    def test_it_does_not_redirect_when_the_pointer_is_the_current_build(self):
-        self.assertIn('j.v === "{b}"', self.src)
+    def test_old_builds_never_bounce_to_the_root(self):
+        self.assertNotIn("url=../", self.src)
 
 
 if __name__ == "__main__":

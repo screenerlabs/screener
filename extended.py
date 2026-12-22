@@ -13,6 +13,8 @@ import sys
 import urllib.request
 from zoneinfo import ZoneInfo
 
+import bh_session
+
 ET = ZoneInfo("America/New_York")
 UA = "Mozilla/5.0 (compatible; BessHawk/1.0; +https://screenerlabs.github.io/screener/)"
 TOP = 8
@@ -235,6 +237,7 @@ def main():
         p["newsKind"] = cls["kind"]
     out["stocks"] = picked
     out["count"] = len(picked)
+    out.update(generated_at=bh_session.iso(dt.datetime.now(dt.timezone.utc)), dataSession=bh_session.block("US", *bh_session.current("US")))
     os.makedirs(os.path.join(site, "data", "api"), exist_ok=True)
     with open(os.path.join(site, "data", "api", "extended.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

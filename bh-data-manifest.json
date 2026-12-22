@@ -25,7 +25,7 @@
           "2027-01-01",
           "2027-01-18",
           "2027-02-15",
-          "2027-04-03",
+          "2027-03-26",
           "2027-05-31"
         ]
       },
@@ -33,7 +33,10 @@
       "inputs": {
         "mode": "full"
       },
-      "_why": "scan.json is refreshed only by full runs during the regular session (pre-market data goes to scan_preopen.json); outside 09:40-16:30 ET it is expected to be old"
+      "_why": "scan.json is refreshed only by full runs during the regular session (pre-market data goes to scan_preopen.json); outside 09:40-16:30 ET it is expected to be old",
+      "market": "US",
+      "session": "board",
+      "graceMin": 60
     },
     {
       "key": "us_preopen",
@@ -43,7 +46,7 @@
       "minRows": 20,
       "maxAgeMin": 45,
       "required": false,
-      "_why": "written by full runs before the open; not required for a deploy (an old copy without generated_at must not block publishing), but watched in its window",
+      "_why": "written only from today's 5-minute pre-market bars (preopen_light.py); not required for a deploy, but watched in its window",
       "window": {
         "tz": "America/New_York",
         "days": [
@@ -60,14 +63,20 @@
           "2027-01-01",
           "2027-01-18",
           "2027-02-15",
-          "2027-04-03",
+          "2027-03-26",
           "2027-05-31"
         ]
       },
       "workflow": "screener.yml",
       "inputs": {
         "mode": "full"
-      }
+      },
+      "market": "US",
+      "session": "preopen",
+      "modes": [
+        "full",
+        "preopen"
+      ]
     },
     {
       "key": "egx_board",
@@ -89,7 +98,20 @@
         "to": "15:00"
       },
       "workflow": "egx.yml",
-      "inputs": {}
+      "inputs": {},
+      "market": "EGX",
+      "session": "board",
+      "graceMin": 60
+    }
+  ],
+  "daily": [
+    {
+      "file": "data/api/news.json",
+      "maxAgeHours": 80
+    },
+    {
+      "file": "data/api/events.json",
+      "maxAgeHours": 200
     }
   ]
 }

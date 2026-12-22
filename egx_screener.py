@@ -20,6 +20,7 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+import bh_session
 from us_screener import (CONFIG, clean, forecast_ranges, log, monte_carlo_touch, num,
                          publish_json, r2, rebound_block, score_metrics, stamp,
                          support_resistance, write_json, _bars, _support_history, LEVELS_RULE, RULES_VERSION,
@@ -230,7 +231,7 @@ def egx_row(tv, cfg, idx):
         value = price * vol
     return {
         "t": sym, "name": tv.get("description") or sym, "sector": tv.get("sector"), "exchange": "EGX",
-        "price": r2(price), "chg": r2(tv.get("change")), "vol": vol, "avg": r2(avg, 0), "rel": rel,
+        "price": r2(price), "chg": r2(tv.get("change")), "priceAt": num(tv.get("time")), "vol": vol, "avg": r2(avg, 0), "rel": rel,
         "mcap": num(tv.get("market_cap_basic")), "dollar": r2(value, 0),
         "pmH": None, "pmL": None, "dayH": day_h, "dayL": day_l, "h52": h52, "l52": l52, "pos": pos,
         "score": score, "cat": None, "catKey": None, "items": [[n, s, w] for n, s, w in items],
@@ -406,14 +407,26 @@ def _near(levels, price, side):
 
 def api_scan(rows, idx, now, moves=None):
     state, note = session_state(now)
+    # جلسة الملف من وقت بيانات TradingView نفسها، مش من ساعة التشغيل
+    cur, phase = bh_session.current("EGX", now)
+    dates = [d for d in (bh_session.local_date("EGX", r.get("priceAt")) for r in rows) if d]
+    date = max(set(dates), key=dates.count) if dates else cur.isoformat()
+    if date < cur.isoformat():
+        phase = "closed"
+    times = [t for t in (num(r.get("priceAt")) for r in rows) if t]
+    pt = dt.datetime.fromtimestamp(max(times), dt.timezone.utc) if times else None
+    row_date = lambda r: bh_session.local_date("EGX", r.get("priceAt")) or date
     return {
+        "dataSession": bh_session.block("EGX", date, phase, pt),
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "rulesVersion": RULES_VERSION, "levelsRule": LEVELS_RULE,
         "asOf": now.strftime("%Y-%m-%d %H:%M") + " القاهرة — " + note,
         "spy20d": None,
         "index": idx,
         "session": state,
-        "stocks": [{"ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"],
+        "stocks": [{"ticker": r["t"], "name": r["name"], "price": r["price"], "changePct": r["chg"] if row_date(r) == date else None,
+                    "priceDate": row_date(r), "chgDate": date,
+                    "pxSession": row_date(r), "chgRef": bh_session.ref_session("EGX", row_date(r)),
                     "volume": r["vol"], "avgVolume": r["avg"], "relVolume": r["rel"],
                     "marketCap": r["mcap"], "valueTraded": r["dollar"],
                     "headline": "", "newsUrl": None,

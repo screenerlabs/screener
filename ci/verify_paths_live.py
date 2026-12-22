@@ -31,10 +31,6 @@ def main(argv=None):
     a = ap.parse_args(argv)
     base = a.base.rstrip("/")
     lits, tmpl = verify_page.page_reads(a.site)
-    try:
-        session = json.load(open(os.path.join(a.site, "data/api/scan.json"), encoding="utf-8")).get("session") or ""
-    except Exception:
-        session = ""
     t = verify_page.first_ticker(a.site, a.market)
     paths = []
     for rel in lits:
@@ -43,8 +39,8 @@ def main(argv=None):
         if rel.startswith("data/api/egx/") and a.market != "egx":
             print("SKIP %s — لوحة مصر مش من مسؤولية تشغيل الأمريكي" % rel)
             continue
-        if rel.endswith("scan_preopen.json") and session != "premarket":
-            print("SKIP %s — الجلسة %s مش ما قبل الافتتاح" % (rel, session or "?"))
+        if rel.endswith("scan_preopen.json"):
+            print("SKIP %s — اختياري، من غيره الصفحة بتقول مفيش بيانات ما قبل الافتتاح" % rel)
             continue
         paths.append(rel)
     # تشغيل الأمريكي لازم يسيب شموع المصري زي ما هي (قاعدة التوارث في مسار النشر)
@@ -87,6 +83,16 @@ def main(argv=None):
         print("%-5s %s -> %s (%s)" % ("OK" if ok else "FAIL", rel, code, why))
         if not ok:
             bad += 1
+    # البناء اللي الموقع الحي بيشاور عليه: كامل فعلاً؟
+    try:
+        t = int(time.time())
+        v = json.loads(get("%s/version.json?cb=%d" % (base, t))[1])["v"]
+        page = get("%s/%s/?cb=%d" % (base, v, t))[1].decode("utf-8")
+        whole = "bh-build-complete:%s" % v in page[-400:]
+    except Exception as e:
+        v, whole = "؟ (%s)" % e, False
+    print("%-5s live build %s complete" % ("OK" if whole else "FAIL", v))
+    bad += not whole
     print("مسارات الصفحة الحي: %d، فشل %d" % (len(paths), bad))
     if bad:
         print("::error::فيه %d ملف من ملفات الصفحة مش راجع 200 من الحي" % bad)

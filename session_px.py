@@ -119,6 +119,8 @@ def violations(payload, now_et):
         if pxd > today:
             out.append((t, "جلسة السعر %s في المستقبل" % px))
             continue
+        if pxd < lcs and s.get("changePct") is None:
+            continue                                   # سهم موقوف: سعره القديم بتاريخه، ومن غير نسبة
         if pxd < lcs:
             out.append((t, "السعر من جلسة %s أقدم من آخر جلسة مكتملة %s" % (px, lcs.isoformat())))
             continue

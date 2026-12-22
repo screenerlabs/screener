@@ -9,7 +9,9 @@
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
+
+import bh_session
 
 ET_OFFSET = "-05:00"
 
@@ -51,7 +53,8 @@ def main(site):
                       "target": (r.get("plan") or {}).get("target"), "atr": r.get("atr"),
                       "size": (r.get("plan") or {}).get("size"),
                       "newsChecked": bool(r.get("newsChecked"))} for r in allA]}
-    out = {"days": [rec], "baseline": top5.get("baseline", "sec"),
+    out = {"generated_at": bh_session.iso(datetime.now(timezone.utc)), "dataSession": bh_session.block("US", *bh_session.current("US")),
+           "days": [rec], "baseline": top5.get("baseline", "sec"),
            "freeze": top5.get("freeze"), "updated": datetime.now().astimezone().isoformat()}
     path = os.path.join(site, "data", "api", "paper_allA.json")
     with open(path, "w", encoding="utf-8") as f:

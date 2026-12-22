@@ -4,7 +4,7 @@
   "description": "BessHawk screener: page, rules and the data worker",
   "scripts": {
     "build:worker": "node worker/build-worker.mjs",
-    "test": "node bh-ma.test.js && node bh-ma-card.test.js && node bh-ma-render.test.js && node bh-rules.test.js && node bh-adv.test.js && node bh-day.test.js && node bh-playbook.test.js && node bh-data-reliability.test.js && node bh-backup.test.js",
+    "test": "node bh-ma.test.js && node bh-ma-card.test.js && node bh-ma-render.test.js && node bh-rules.test.js && node bh-adv.test.js && node bh-day.test.js && node bh-playbook.test.js && node bh-data-reliability.test.js && node bh-backup.test.js && node bh-session.test.js",
     "test:py": "python3 -m unittest discover -s tests",
     "ci": "bash ci/run_ci.sh"
   }

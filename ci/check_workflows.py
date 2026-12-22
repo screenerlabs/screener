@@ -14,7 +14,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACTION = os.path.join(ROOT, ".github", "actions", "prepare-site", "action.yml")
-OWN = ("verify_page.py", "bh-publish.js", "build_shell.py", "publish_check.py", "inline_libs.py", "drop_stale_preopen.py")
+OWN = ("verify_page.py", "bh-publish.js", "build_shell.py", "publish_check.py", "inline_libs.py", "drop_stale_preopen.py", "seal_build.py")
 
 
 def steps(text):
@@ -75,6 +75,7 @@ def check_action():
                       ("--strict", "the publish guard in strict mode"),
                       ("ci/no_rollback.sh", "the no-rollback check"),
                       ("ci/assemble_site.sh", "the single app-files step"),
+                      ("ci/seal_build.py", "the completeness seal"),
                       ("publish_check.py", "the publish check")):
         if need not in a:
             errs.append("prepare-site: missing %s (%s)" % (need, why))

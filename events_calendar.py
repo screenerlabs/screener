@@ -16,6 +16,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import yfinance as yf
 
+import bh_session
+
 ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "site")
@@ -58,6 +60,7 @@ def read_json(p, d=None):
 
 def write_json(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    d = {**d, "generated_at": bh_session.iso(dt.datetime.now(dt.timezone.utc)), "dataSession": bh_session.block("US", *bh_session.current("US"))}
     with open(p, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 

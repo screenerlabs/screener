@@ -10,6 +10,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import bh_session  # noqa: E402
+
 site = sys.argv[1] if len(sys.argv) > 1 else "site"
 now = dt.datetime.now(dt.timezone.utc)
 gen = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -44,7 +47,7 @@ REF = {"entry": 100.0, "stop": 94.0, "target": 115.0, "rr": 2.5, "riskPerShare":
 rows = [stock(0, 100.0, "A", dict(REF))] + [stock(i, 20.0 + i % 50) for i in range(1, 250)]
 rows[0]["ticker"] = "REFA"
 rows[0]["atr"] = 3.0
-us = {"generated_at": gen, "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)", "asOf": asof, "session": "open",
+us = {"generated_at": gen, "dataSession": bh_session.block("US", *bh_session.current("US")), "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)", "asOf": asof, "session": "open",
       "spy20d": 1.1, "universe": 250, "published": 250, "detailed": 6, "detailedTickers": ["REFA"] + ["ZZ%03d" % i for i in range(1, 6)], "ranked": 250, "unranked": [],
       "picks": [{"t": "REFA", "name": "Fixture 0", "price": 100.0, "chg": 1.2, "grade": "A", "newScore": 0.9, "newRank": 0.95,
                  "atr": 3.0, "stop": 94.0, "target": 115.0, "rr": 2.5, "horizon": 20, "targetFrame": "1d", "capital": 1000,
@@ -52,7 +55,7 @@ us = {"generated_at": gen, "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)"
                  "noData": False, "newsChecked": True, "fin": 70, "noFundWhy": None, "dilution": False, "newsNegative": False}],
       "top5": [], "stocks": rows, "sources": []}
 egx_rows = [stock(900 + i, 10.0 + i) for i in range(12)]
-egx = {"generated_at": gen, "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)", "asOf": asof, "spy20d": None,
+egx = {"generated_at": gen, "dataSession": bh_session.block("EGX", *bh_session.current("EGX")), "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)", "asOf": asof, "spy20d": None,
        "index": {"close": 30000, "chg": 0.4}, "session": "open", "stocks": egx_rows, "picks": [], "sources": []}
 api = os.path.join(site, "data", "api")
 os.makedirs(os.path.join(api, "egx"), exist_ok=True)

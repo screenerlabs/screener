@@ -33,7 +33,7 @@ api_get() {  # api_get <path> -> يطبع الجسم؛ يرجّع 1 لو الـA
 LIVE="${BH_LIVE_VERSION:-}"
 if [ -z "$LIVE" ]; then
   LIVE=$(curl -fsSL --max-time 20 "https://$OWNER_LC.github.io${BASEPATH}/version.json?t=$(date +%s)" 2>&1 \
-    | python3 -c "import sys,json;print(json.load(sys.stdin).get('v',''))" 2>&1) || {
+    | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('commit') or d.get('v',''))" 2>&1) || {
       echo "::error::مش قادر أقرا version.json المنشور: $LIVE"; LIVE="__unreadable__"; }
 fi
 HEAD_JSON=$(api_get "/commits/main") || fail "ما قدرتش أتأكد من آخر كوميت على main — وقفت النشر."

@@ -12,6 +12,7 @@
 // node bh-watchdog.js --manifest bh-data-manifest.json [--dry]
 const fs = require('fs');
 const B = require('./bh-data.js');
+const S = require('./bh-session.js');
 const LABEL = 'bh-stale-data';
 
 function gh(fetchFn, token, repo) {
@@ -49,17 +50,27 @@ async function check(opt) {
   const report = [];
   const dispatched = new Set();
 
+  let board = null;
   for (const f of man.files) {
     const key = f.key || f.file;
     const res = await getLive(f.file);
+    if (key === 'us_board') board = res.data || null;
     const v = res.data ? B.validate(res.data, f, now) : { ok: false, error: res.error };
     const fr = v.ok ? B.freshness(v.t, f, now) : { state: B.inWindow(f.window, now) ? 'stale' : 'closed', age: null };
+    // عمر الملف لوحده مش كفاية: يوم 22 ديسمبر الملف كان مكتوب من 5 دقايق وأسعاره بتاعة أمس
+    let sess = null;
+    if (v.ok && f.session && B.inWindow(f.window, now)) {
+      if (f.session === 'preopen') sess = S.preopenRefusal(res.data, board, now);
+      else { const b = S.boardStale(res.data, f.market || 'US', now, f.graceMin); if (b.stale) sess = `${b.date} instead of ${b.want}`; }
+      if (sess) fr.state = 'stale';
+    }
     const s = status[key] || {};
     const title = `[BessHawk] ${key} data is stale`;
     const issue = openIssues.find(i => i.title === title);
     const row = { key, state: fr.state, age: fr.age, error: v.ok ? null : v.error, lastAttemptError: s.ok === false ? s.error : null };
     if (fr.state === 'stale') {
       const why = !v.ok ? `live file invalid/unreachable: ${v.error}`
+        : sess ? `wrong session in the live file: ${sess}`
         : s.ok === false ? `last scan attempt failed at ${s.attempt_at}: ${s.error}`
         : (s.attempt_at && B.ageMin(B.parseTime(s.attempt_at), now) > (f.maxAgeMin || 10)) ? `no scan attempt since ${s.attempt_at} (schedule skipped or deploy failed)`
         : 'no new data reached the site';
@@ -109,4 +120,4 @@ if (require.main === module) {
     if (bad.length && process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, bad.map(x => `- ❌ ${x.key}: ${x.why}`).join('\n') + '\n');
   }).catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { check, LABEL };
+module.exports = { check, gh, LABEL };

@@ -13,6 +13,19 @@
 const fs = require('fs');
 const path = require('path');
 const B = require('./bh-data.js');
+const S = require('./bh-session.js');
+
+// صلاحية الملف = شكله (bh-data) + جلسته: ملف ما قبل الفتح لازم يكون من شموع ما قبل الفتح ومش نسخة من لوحة أمس
+function judge(data, f, now, board) {
+  const v = B.validate(data, f, now);
+  if (v.ok && f.session === 'preopen') {
+    const why = S.preopenProblem(data, board);
+    if (why) return { ok: false, t: v.t, rows: v.rows, error: 'session: ' + why };
+  }
+  return v;
+}
+// ملف أحدث في وقت الكتابة بس من جلسة أقدم ما يستبدلش الحي (بس لو الاتنين مكتوب جواهم الجلسة)
+const olderSession = (a, b) => !!(a && b && a.dataSession && b.dataSession && a.dataSession.date < b.dataSession.date);
 
 function args(argv) {
   const a = { expect: [] };
@@ -52,23 +65,29 @@ async function publish(opt) {
   const status = { built_at: new Date(now).toISOString(), run_id: opt.runId || process.env.GITHUB_RUN_ID || null, files: {} };
   const problems = [];
 
+  let board = null;
   for (const f of man.files) {
     const key = f.key || f.file;
     const p = path.join(opt.site, f.file);
     const localText = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
     const local = localText == null ? undefined : parse(localText);
-    const vl = localText == null ? { ok: false, error: 'not produced by this run' } : B.validate(local, f, now);
+    const vl = localText == null ? { ok: false, error: 'not produced by this run' } : judge(local, f, now, board);
     const lv = await fetchLive(live, f.file, fetchFn);
     const liveData = lv && lv.text != null ? parse(lv.text) : undefined;
-    const vv = liveData === undefined ? { ok: false, error: (lv && lv.error) || 'no live copy' } : B.validate(liveData, f, now);
+    const vv = liveData === undefined ? { ok: false, error: (lv && lv.error) || 'no live copy' } : judge(liveData, f, now, board);
 
     let source, chosen;
-    if (vl.ok && (!vv.ok || vl.t >= vv.t)) { source = 'this-run'; chosen = vl; }
+    if (vl.ok && (!vv.ok || (vl.t >= vv.t && !olderSession(local, liveData)))) { source = 'this-run'; chosen = vl; }
     else if (vv.ok) {
       source = 'kept-live'; chosen = vv;
       fs.mkdirSync(path.dirname(p), { recursive: true });
       fs.writeFileSync(p, lv.text);
-    } else { source = 'none'; chosen = vl; }
+    } else {
+      source = 'none'; chosen = vl;
+      if (localText != null && f.required === false) fs.unlinkSync(p);   // ملف مرفوض ما يتنشرش: الصفحة بتقول «مفيش بيانات»
+    }
+    const shipped = source === 'this-run' ? local : source === 'kept-live' ? liveData : null;
+    if (key === 'us_board') board = shipped;
 
     const p0 = (prev.files && prev.files[key]) || {};
     const expected = expect.has(key);
@@ -76,8 +95,8 @@ async function publish(opt) {
     const iso = t => (Number.isFinite(t) ? new Date(t).toISOString() : null);
     let ok, error, attempt_at, last_success_at;
     if (expected) {                       // this run was supposed to refresh this file
-      ok = source === 'this-run';
-      error = ok ? null : (vl.ok ? 'scan output older than live copy' : vl.error);
+      ok = source === 'this-run' && !local.lastGood;
+      error = ok ? null : local && local.lastGood ? 'restored from the last good copy' : (vl.ok ? 'scan output older than live copy' : vl.error);
       attempt_at = iso(now);
       last_success_at = ok ? iso(now) : (p0.last_success_at || null);
     } else {                              // not this run's file: keep what the last attempt said
@@ -88,6 +107,8 @@ async function publish(opt) {
     }
     status.files[key] = {
       file: f.file, generated_at: iso(chosen.t), rows: chosen.rows == null ? null : chosen.rows,
+      session_date: shipped ? S.sessionOf(shipped, f.market || 'US') : null,
+      stale_since: (shipped && shipped.lastGood && shipped.lastGood.staleSince) || null,
       source, ok, attempt_at, last_success_at, error
     };
     if (expected && !ok) problems.push(`${key}: ${error}`);

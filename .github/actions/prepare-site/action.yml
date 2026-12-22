@@ -32,6 +32,15 @@ runs:
       with:
         node-version: 20
 
+    # الاختبارات الأول: بعدها الحاجز بيقارن بالموقع الحي على طول قبل الرفع، فالفرق بين المقارنة والنشر أقل ما يمكن
+    - name: JS tests before publishing (cards, rules, page source)
+      shell: bash
+      run: npm test
+
+    - name: Tests before publishing (financial pipeline + freeze + guard)
+      shell: bash
+      run: python3 -W ignore -m unittest discover -s tests
+
     - name: Add app files (one copy of the rules library, inlined from the repo files)
       shell: bash
       run: bash ci/assemble_site.sh "${{ inputs.site }}"
@@ -51,7 +60,7 @@ runs:
       if: inputs.mode == 'preview'
       shell: bash
       run: |
-        python3 -c "import json,os,datetime;s=json.load(open('${{ inputs.site }}/data/api/scan.json'));n=len(s.get('stocks') or []);d={'v':os.environ['GITHUB_SHA'][:7],'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'stocks':n,'build':'preview'};json.dump(d,open('${{ inputs.site }}/version.json','w'),ensure_ascii=False);print('preview stamp',d)"
+        python3 ci/build_info.py stamp --site "${{ inputs.site }}" --label preview
 
     - name: Check the site folder before publishing
       shell: bash
@@ -110,14 +119,6 @@ runs:
       shell: bash
       run: python3 ci/version_pointer.py --site "${{ inputs.site }}"
 
-    - name: JS tests before publishing (cards, rules, page source)
-      shell: bash
-      run: npm test
-
-    - name: Tests before publishing (financial pipeline + freeze + guard)
-      shell: bash
-      run: python3 -W ignore -m unittest discover -s tests
-
     - name: Do not roll the site back to an older commit
       id: rollback
       shell: bash
@@ -130,3 +131,9 @@ runs:
       if: steps.rollback.outputs.publish == 'true'
       shell: bash
       run: python3 ci/last_good.py --save --site "${{ inputs.site }}"
+
+    # آخر خطوة دايماً: الفحص على الملفات النهائية. لو فشلت، الـjob بيقف قبل الرفع والموقع يفضل على آخر بناء مكتمل
+    - name: Seal the build (only a complete, consistent site may be uploaded)
+      if: steps.rollback.outputs.publish == 'true'
+      shell: bash
+      run: python3 ci/seal_build.py --site "${{ inputs.site }}"

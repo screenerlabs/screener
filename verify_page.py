@@ -27,6 +27,8 @@ import os
 import re
 import sys
 
+import bh_session
+
 EXTRA_FILES = ["data/api/scan.json", "data/api/scan_preopen.json", "data/api/egx/scan.json"]
 # ملفات الصفحة بتقراها بنفسها. القايمة بتتطلّع من كود الصفحة المنشورة (site_index.html) مش مكتوبة بإيد،
 # فأي مسار جديد يتضاف في الصفحة بيتفحص لوحده. القوالب (زي tech/<الرمز>.json) بتتحل برمز حقيقي من البايلود.
@@ -78,6 +80,16 @@ def check_file(rel, j, expected=False):
         check(False, rel, "generated_at", "الملف من غير generated_at — حاجز النشر والـwatchdog مش هيقدروا يحكموا عليه",
               soft=not expected)
 
+    # الجلسة: كل ملف يقول هو من أنهي جلسة، ومفيش نسبة من جلسة جنب سعر من جلسة تانية
+    mk = "EGX" if "egx" in rel else "US"
+    if not j.get("dataSession"):
+        check(False, rel, "dataSession", "الملف مش مكتوب جواه هو من أنهي جلسة", soft=not expected)
+    fdate = bh_session.session_of(j, mk)
+    for r in (j.get("stocks") or []):
+        if isinstance(r, dict) and j.get("dataSession") and not bh_session.row_ok(r, fdate):
+            check(False, r.get("ticker") or "?", "changePct", "نسبة جلسة %s جنب سعر جلسة %s" % (r.get("chgDate") or fdate, r.get("priceDate")))
+
+    us_file = "egx" not in rel
     v2 = (num(j.get("rulesVersion")) or 0) >= 2
     us = "egx" not in rel
     n_plan = 0
@@ -133,8 +145,13 @@ def check_file(rel, j, expected=False):
     # جلسة كل رقم: سعر من جلسة مع تغيّر محسوب على إقفال أقدم منها = مخالفة مانعة
     try:
         import session_px
-        _now = datetime.datetime.now(session_px.ET)
-        for tk, why in session_px.violations(j, _now):
+        # بالنسبة لوقت الملف نفسه مش ساعة الفحص: ملف سليم اتكتب الصبح ما يبقاش مخالفة بعد 16:00 ويوقف كل نشر.
+        # (ملف من جلسة أقدم الصفحة بتكتب عليه «قديم من» والـwatchdog بيبلّغ عنه، مش البوابة)
+        try:
+            _now = datetime.datetime.fromisoformat(str(j.get("generated_at")).replace("Z", "+00:00")).astimezone(session_px.ET)
+        except ValueError:
+            _now = datetime.datetime.now(session_px.ET)
+        for tk, why in (session_px.violations(j, _now) if us_file else []):     # إجازات session_px أمريكية بس
             check(False, tk, "session", why)
         # ملف ما قبل الافتتاح لازم يقول لكل صف هو تابع لأنهي جلسة (باقي اللوحة: تحذير بس،
         # لأن معظم صفوف الترتيب ملهاش شموع عندنا فمش عارفين مرجع تغيّرها)
@@ -149,8 +166,13 @@ def check_file(rel, j, expected=False):
     return fails, warns, {"plans": n_plan, "rows": len(j.get("stocks") or [])}
 
 
-def gate(site, files, expect_files=()):
+def gate(site, files, expect_files=(), now=None):
     fails, warns, out_files = [], [], []
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    try:
+        board = json.load(open(os.path.join(site, "data/api/scan.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        board = None
     for rel in files:
         p = os.path.join(site, rel)
         if not os.path.exists(p):
@@ -165,6 +187,13 @@ def gate(site, files, expect_files=()):
         if not isinstance(j, dict):
             continue
         f, w, st = check_file(rel, j, expected=rel in expect_files)
+        if rel.endswith("scan_preopen.json"):
+            # ملف ما قبل الفتح: ممنوع يتنشر لو مش من شموع ما قبل الفتح، أو نسخة من لوحة أمس
+            why = bh_session.preopen_problem(j, board)
+            if not why and rel in expect_files and bh_session.session_of(j, "US") != bh_session.local_date("US", now):
+                why = "olddate"
+            if why:
+                f.append({"file": rel, "card": rel, "field": "dataSession", "why": "ملف ما قبل الافتتاح مرفوض: %s" % why})
         fails += f
         warns += w
         out_files.append({"file": rel, **st})
@@ -213,10 +242,6 @@ def page_path_fails(site, market):
     """(فحوص, مخالفات): كل ملف بتقراه الصفحة لازم يكون منشور ومش فاضي."""
     lits, tmpl = page_reads(site)
     checks, fails, paths = [], [], []
-    try:
-        session = json.load(open(os.path.join(site, "data/api/scan.json"), encoding="utf-8")).get("session") or ""
-    except Exception:
-        session = ""
     for rel in lits:
         if rel == "data/api/verify.json":
             checks.append((rel, "SKIP", "البوابة نفسها بتكتبه في آخر الفحص"))
@@ -224,8 +249,8 @@ def page_path_fails(site, market):
         if rel.startswith("data/api/egx/") and market != "egx":
             checks.append((rel, "SKIP", "لوحة مصر مش من مسؤولية تشغيل الأمريكي"))
             continue
-        if rel.endswith("scan_preopen.json") and session != "premarket":
-            checks.append((rel, "SKIP", "الجلسة %s مش ما قبل الافتتاح، والملف بيتكتب في نافذة الفتح بس" % (session or "?")))
+        if rel.endswith("scan_preopen.json"):
+            checks.append((rel, "SKIP", "اختياري: من غيره الصفحة بتقول «مفيش بيانات ما قبل الافتتاح»"))
             continue
         paths.append(rel)
     # قاعدة التوارث: تشغيل الأمريكي مابيمسحش ملفات المصري — ولو لوحة مصر موجودة في الموقع،

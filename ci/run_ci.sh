@@ -13,12 +13,13 @@ echo "::group::Fixture build through the same steps as a real deploy"
 SITE=$(mktemp -d)/site
 REF=$(python3 ci/make_fixture_site.py "$SITE")
 export GITHUB_SHA="${GITHUB_SHA:-ci00000000000}" GITHUB_REPOSITORY="${GITHUB_REPOSITORY:-screenerlabs/screener}"
-BUILD=$(echo "$GITHUB_SHA" | cut -c1-7)
+BUILD=$(python3 ci/build_info.py id)
 bash ci/assemble_site.sh "$SITE"
 python3 publish_check.py "$SITE" --only=US
 SITE_DIR="$SITE" python3 drop_stale_preopen.py
 node bh-publish.js --manifest bh-data-manifest.json --site "$SITE" --expect us_board --strict --live http://127.0.0.1:9/
 python3 verify_page.py --site "$SITE" --manifest bh-data-manifest.json --expect us_board --market us
+python3 ci/seal_build.py --site "$SITE"
 echo "::endgroup::"
 
 echo "::group::Page smoke test in a real browser"
@@ -26,6 +27,7 @@ CHROME="${CHROME_PATH:-$(command -v google-chrome || command -v chromium || true
 if [ -n "$CHROME" ] && node -e "require.resolve('puppeteer-core')" >/dev/null 2>&1; then
   REPONAME="${GITHUB_REPOSITORY#*/}"
   CHROME_PATH="$CHROME" node ci/page_smoke.mjs --site "$SITE" --build "$BUILD" --base "/$REPONAME" --ref "$REF"
+  CHROME_PATH="$CHROME" node ci/session_smoke.mjs --site "$SITE" --build "$BUILD"
 else
   echo "skipped: no Chrome or no puppeteer-core here (npm install --no-save puppeteer-core@23)"
   [ -n "${CI:-}" ] && { echo "::error::the smoke test must run in CI"; exit 1; }

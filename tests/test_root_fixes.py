@@ -48,13 +48,12 @@ class PublishedFilesAreStamped(unittest.TestCase):
             us.write_json(p, {"generated_at": "2026-12-21T14:27:00Z", "stocks": []})
             self.assertEqual(json.load(open(p))["generated_at"], "2026-12-21T14:27:00Z")
 
-    def test_preopen_side_file_carries_the_stamp(self):
+    def test_a_premarket_scan_never_writes_the_preopen_file_from_board_prices(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "scan.json")
             json.dump({"asOf": "2026-12-20 16:00 ET — closed", "stocks": [{}] * 300}, open(p, "w"))
-            us.publish_json(p, {"asOf": "2026-12-21 08:00 ET — ما قبل الافتتاح", "stocks": [{}] * 300}, board=True)
-            side = json.load(open(os.path.join(d, "scan_preopen.json")))
-            self.assertIn("generated_at", side)
+            self.assertFalse(us.publish_json(p, {"asOf": "2026-12-21 08:00 ET — ما قبل الافتتاح", "stocks": [{}] * 300}, board=True))
+            self.assertEqual(os.listdir(d), ["scan.json"])
 
     def test_preopen_is_in_the_manifest_but_does_not_block_a_deploy(self):
         man = json.load(open(os.path.join(ROOT, "bh-data-manifest.json")))

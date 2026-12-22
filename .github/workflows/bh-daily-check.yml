@@ -1,0 +1,28 @@
+# الفحص اليومي على الموقع الحي. لو لقى ملف مش من جلسة النهارده: issue + job فاشل = إيميل من GitHub.
+name: bh-daily-check
+on:
+  schedule:
+    # كل موعد مكتوب بـUTC لتوقيت الشتا والصيف مع بعض، والسكربت بيحدد المتوقع من ساعة نيويورك والقاهرة
+    - cron: '5 13,14 * * 1-5'      # 09:05 نيويورك: ملف ما قبل الفتح لازم يكون من النهارده
+    - cron: '40 15 * * 1-5'        # بعد الفتح بساعة على الأقل: اللوحة لازم تكون على جلسة النهارده
+    - cron: '45 21 * * 1-5'        # بعد الإقفال
+    - cron: '30 10 * * 0-4'        # وسط الجلسة المصرية
+  workflow_dispatch:
+concurrency:
+  group: bh-daily-check
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node bh-daily-check.js --manifest bh-data-manifest.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BH_LIVE: ${{ vars.BH_LIVE }}
