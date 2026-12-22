@@ -221,6 +221,17 @@ await t("شارت الكارت: كل المستويات المنشورة مست�
   assert.ok(ctx.svgChart(bars, { t: "TST", price: 54.4, x: {} }).indexOf("مفيش مستويات دعم أو مقاومة منشورة") >= 0, "من غير مستويات لازم يتقال");
 });
 
+await t("لينك الـlayout: بيتقبل لينك layout بس، مش فكرة منشورة ولا رمز", () => {
+  const f = v => vm.runInContext("tvLayoutId(" + JSON.stringify(v) + ")", ctx);
+  let ok = true; try { f(""); } catch (e) { ok = false; }
+  if (!ok) { const src = /const tvLayoutId = .*;/.exec(page)[0]; vm.runInContext(src.replace("const ", "var "), ctx); }
+  assert.strictEqual(f("https://www.tradingview.com/chart/3jUkqZqY/"), "3jUkqZqY");
+  assert.strictEqual(f(" https://ar.tradingview.com/chart/3jUkqZqY/?symbol=EGX%3ACOMI "), "3jUkqZqY");
+  assert.strictEqual(f("https://www.tradingview.com/chart/AAPL/3jUkqZqY-idea/"), null);
+  assert.strictEqual(f("https://evil.example/tradingview.com/chart/3jUkqZqY/"), null);
+  assert.strictEqual(f("https://www.tradingview.com/chart/?symbol=AAPL"), null);
+});
+
 console.log(n + " tests passed");
 process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -418,6 +418,9 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
 </div>
 <div class="wrap" id="bk">
+  <div style="margin-bottom:14px"><label for="tvLayout" id="tvLab" style="display:block;font-weight:700;margin-bottom:6px">لينك الـlayout بتاعك على TradingView</label>
+    <input id="tvLayout" type="url" inputmode="url" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.tradingview.com/chart/xxxxxxxx/" style="width:100%;box-sizing:border-box;font-size:16px">
+    <div class="small" id="tvMsg" role="status"></div></div>
   <div class="small">نسخة الصفحة: <b id="buildv">__BUILD__</b> · <span id="bkmsg"></span></div>
   <div class="bkrow">
     <button type="button" id="bkExport">تصدير بياناتي</button>
@@ -3507,7 +3510,11 @@ const dayWhy = k => L(...(DAY_WHY[k] || ["—", "—"]));
 const TF_COL = { "5m": "#8a63d2", "30m": "#1f8fd6", "1h": "#0f9d8a", D: "#e08a00", W: "#d0453f" }, TF_AR = { "5m": "5د", "30m": "30د", "1h": "ساعة", D: "يومي", W: "أسبوعي", "1d": "يومي", "1w": "أسبوعي" };
 const tfName = t => L(TF_AR[t] || t, t);
 /* السهم المصري لازم بادئة EGX: وإلا TradingView يفتح رمز شبهه في بورصة تانية، وBRK-B عندهم BRK.B */
-const tvLink = (t, mk) => "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent((mk || cfg().mkt) === "EGX" ? "EGX:" + t : String(t).replace("-", "."));
+/* الـlayout بتاع المستخدم (اللي عليه مؤشر BessHawk Levels): محفوظ على جهازه بس، ومش مكتوب في الكود لأن الموقع عام */
+const TVL = "bh.tvLayout";
+const tvLayoutId = v => { const m = /^(?:https?:\/\/)?(?:[a-z]+\.)?tradingview\.com\/chart\/([A-Za-z0-9]{8})\/?(?:[?#].*)?$/.exec(String(v || "").trim()); return m ? m[1] : null; };
+let TV_LAYOUT = null; try { const v = localStorage.getItem(TVL); if (/^[A-Za-z0-9]{8}$/.test(v || "")) TV_LAYOUT = v; } catch (e) {}
+const tvLink = (t, mk) => "https://www.tradingview.com/chart/" + (TV_LAYOUT ? TV_LAYOUT + "/" : "") + "?symbol=" + encodeURIComponent((mk || cfg().mkt) === "EGX" ? "EGX:" + t : String(t).replace("-", "."));
 const dayWatch = () => (state.daypre?.rows || []).filter(r => r.ok && !(r.cat && (r.cat.offering || r.cat.bankrupt))).slice(0, 10).map(r => r.t);
 function momScanPrompt() {
   const w = dayWatch();
@@ -4828,6 +4835,20 @@ $("sort").addEventListener("change", render);
 $("minGrade").addEventListener("change", render);
 ["capital", "riskPct"].forEach(id => $(id).addEventListener("change", () => { try { localStorage.setItem(KEY + "." + id, $(id).value); } catch (e) {} state.stocks.forEach(s => { if (s.st === "done") { try { analyze(s); } catch (e) {} } }); render(); }));
 try { ["capital", "riskPct"].forEach(id => { const v = localStorage.getItem(KEY + "." + id); if (v) $(id).value = v; }); } catch (e) {}
+function tvPaint(bad) {
+  $("tvLab").textContent = L("لينك الـlayout بتاعك على TradingView", "Your TradingView layout link");
+  $("tvMsg").textContent = bad ? L("ده مش لينك layout. لازم يكون فيه /chart/ وبعدها 8 حروف وأرقام، زي المثال.", "That is not a layout link. It needs /chart/ followed by 8 letters and digits, like the example.")
+    : TV_LAYOUT ? L("اتحفظ على الجهاز ده: كل لينكات TradingView بتفتح الـlayout ده.", "Saved on this device: every TradingView link opens this layout.")
+    : L("حط لينك الـlayout اللي عليه المؤشر، عشان الكروت تفتحه دايماً.", "Paste the link of the layout that has the indicator, so cards always open it.");
+}
+$("tvLayout").value = TV_LAYOUT ? "https://www.tradingview.com/chart/" + TV_LAYOUT + "/" : "";
+$("tvLayout").addEventListener("change", () => {
+  const raw = $("tvLayout").value.trim(), id = tvLayoutId(raw);
+  if (raw && !id) { tvPaint(true); return; }   /* لينك غلط: المحفوظ بيفضل زي ما هو */
+  TV_LAYOUT = id; try { if (id) localStorage.setItem(TVL, id); else localStorage.removeItem(TVL); } catch (e) {}
+  tvPaint(); render();
+});
+tvPaint();
 $("hideNA").addEventListener("change", () => { try { localStorage.setItem(KEY + ".hideNA", $("hideNA").value); } catch (e) {} render(); });
 try { const v = localStorage.getItem(KEY + ".hideNA"); if (v === "1" || v === "0") $("hideNA").value = v; } catch (e) {}
 addEventListener("claude:export", e => e.detail.setRows("#list", state.stocks.map(s => ({ [L("السهم", "Ticker")]: s.t, [L("الشركة", "Company")]: s.name, [L("السعر", "Price")]: f2(s.price), [L("التغير", "Change")]: pct(s.chg), [L("الحجم النسبي", "Rel. volume")]: s.rel == null ? "" : n(s.rel).toFixed(1), [L("التصنيف", "Category")]: CAT[s.cat] || "", [L("الدرجة", "Score")]: s.score ?? "", [L("أقرب دعم", "Nearest support")]: f2(s.x?.sup), [L("احتمال الارتداد", "Bounce probability")]: pp(s.x?.pBounce), [L("العائد للمخاطرة", "Reward to risk")]: s.x?.rr != null ? s.x.rr.toFixed(2) : "", [L("درجة الارتداد", "Bounce score")]: s.x?.bounce ?? "", [L("الخبر", "News")]: s.d?.newsVerdict || "" }))));
@@ -4854,6 +4875,7 @@ function applyStatic() {
   syncControls();
   try { applyTheme(); } catch (e) {}
   try { filtLabel(); } catch (e) {}
+  try { tvPaint(); } catch (e) {}
   $("foot").innerHTML = L(
     "<b>كيف يعمل؟</b> البيانات تُجمع بالبحث على الويب لحظة الفحص، وقد تتأخر عن السوق دقائق. الدرجة المالية والاتجاه والـ ATR والـ RSI والمحاكاة تُحسب داخل التطبيق. المحاكاة تعيد سحب حركة آخر 40 يوماً للسهم نفسه (1000 مسار، بعد إلغاء اتجاه الفترة حتى لا يُفترض استمراره)، وتستخدم التذبذب الضمني من الـ options عند توفره. احتمال الارتداد = متوسط مرجّح بين المحاكاة (وزنها 10 حالات) وتاريخ لمسات الدعم (وزنها عدد اللمسات)، ثم يُعدَّل بإشارات التأكيد. مقارنة الحالات المشابهة عبر السوق كله غير متاحة هنا لأنها تحتاج قاعدة بيانات تاريخية للسوق.<br><br>أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.",
     "<b>How it works</b> Data is gathered by web search at scan time and may lag the market by minutes. The financial score, trend, ATR, RSI and simulation are computed in the app. The simulation resamples the stock's own last 40 days (1000 paths, with the period's drift removed so it isn't assumed to continue), and uses options implied volatility when available. Bounce probability = a weighted average of the simulation (weight 10) and the support's touch history (weight = number of touches), then adjusted by confirmation signals. Comparing similar setups across the whole market isn't available here, since it needs a historical market database.<br><br>A screening and filtering tool only, not a recommendation to buy or sell. Probabilities come from history, and the market can behave differently. Always use a stop. Before short selling, check borrow availability and cost with your broker.");
