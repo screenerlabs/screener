@@ -758,6 +758,9 @@ def rank_pool(rows, cfg):
         # المتوسطات من شموع السنة اليومية اللي اتجابت لكل سهم في الترتيب — لكل صف على اللوحة،
         # مش بس الأسهم اللي بين 1 و20 دولار (كان 412 من 1200 بس)
         r["_sma"] = daily_sma(st.get("bars"))
+        # آخر 40 شمعة لكل صف على اللوحة، عشان ملف الشموع المنشور (data/api/tech/<t>.json) يغطي كل كارت
+        # الصفحة بتفتحه، مش الأسهم العميقة بس (SHOP مثلًا كان مالوش ملف شموع خالص)
+        r["_hist40"] = (st.get("bars") or [])[-40:]
         # الخطة: الستوب = الأكبر بين 2 ATR و2% من السعر (أرضية ضد الستوبات الضيقة)، والهدف أول مقاومة تحقق 1:2
         A = num(r.get("atr"))
         if P and A and P > 0:
@@ -2863,12 +2866,12 @@ def main():
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
                        api_tech(r, r.get("bars40") or [], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
             _tech_done.add(r["t"])
-        # كل سهم على اللوحة عنده شمعات محفوظة بيتنشر له ملف شموع برضه، عشان كارت «الأكثر نشاطاً» يلاقي شارته
+        # كل سهم على اللوحة بيتنشر له ملف شموع، عشان كارت «الأكثر نشاطاً» يلاقي شارته زي كارت الطويل
         for r in rows:
-            if r.get("t") in _tech_done or not r.get("bars40"):
+            if r.get("t") in _tech_done or not r.get("_hist40"):
                 continue
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
-                       api_tech(r, r.get("bars40") or [], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
+                       api_tech(r, r["_hist40"], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
     if args.site:
         store = load_perf(args.site)
         perf_log(store, results)
