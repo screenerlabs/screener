@@ -612,7 +612,7 @@ async function stockRoute(sym) {
   const stock = { ticker: t, name: meta.longName || meta.shortName || "", exchange: meta.fullExchangeName || "", price, prevClose, open: reg.length ? reg[0][1] : null,
     changePct: prevClose > 0 ? (price / prevClose - 1) * 100 : null, session, priceTime: new Date(at * 1000).toISOString(),
     avgVol10d: l10.length ? l10.reduce((a, r) => a + r[5], 0) / l10.length : null,
-    bars5m: b5.status === "fulfilled" ? b5.value.rows : [], daily: daily.slice(-60),
+    bars5m: b5.status === "fulfilled" ? b5.value.rows : [], daily: daily.slice(-60), dailyOld: daily,   /* dailyOld: سنة، لرسم شمعة الجاب بس */
     news: mergeHeads([wh, yh].map(x => x.status === "fulfilled" ? x.value : []), Date.now(), t, meta.longName || meta.shortName), filings: sf.status === "fulfilled" ? sf.value.rows : [] };
   if (session === "pre") Object.assign(stock, { prePrice: price, preTime: stock.priceTime, preHigh: Math.max(...pre.map(r => r[2])), preLow: Math.min(...pre.map(r => r[3])), preVol: pre.reduce((a, r) => a + (r[5] || 0), 0) });
   return { ok: true, asOf: new Date().toISOString(), missing, stocks: [stock] };

@@ -46,6 +46,7 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   is(s.prevClose === 2.2 && Math.abs(s.changePct - 22.727) < 0.01, "change is against yesterday's close, not today's bar");
   is(s.open === 2.48 && s.prePrice === undefined, "open: same fields as a Gainers row (no pre-market price)");
   is(s.daily.length === 2 && s.daily[1][0] === "2026-12-21", "daily bars end yesterday");
+  is(s.dailyOld.length === 2 && s.dailyOld[0][0] === "2026-12-18", "the longer daily history for the gap-candle drawing");
   is(s.news.length === 2 && s.news[0].title.startsWith("Acme Mining"), "the company's own news first, duplicates merged");
   is(s.filings.length === 1 && !j.missing.length, "filings through the published CIK map");
 
