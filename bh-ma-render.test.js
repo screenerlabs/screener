@@ -313,6 +313,39 @@ await t("VWAP والدعم المشترك: الجملة والأرقام من ن
   assert.ok(h.includes("أمر شراء محدد عند الدعم المشترك") && !h.includes("أمر شراء محدد عند الـ VWAP"));
 });
 
+/* ---------- رسم شمعة الجاب: للاسترشاد بس ---------- */
+const GDAY = [];
+for (let k = 0; k < 80; k++) { const day = new Date(Date.UTC(2026, 7, 3) + k * 864e5).toISOString().slice(0, 10); GDAY.push([day, 8, 8.2, 7.8, 8.05, 1e6]); }
+GDAY[20] = [GDAY[20][0], 9.9, 10.1, 9.6, 9.95, 1e6].map((v, i) => i === 3 ? 7.0 : v);
+GDAY[40] = [GDAY[40][0], 10.4, 11.2, 7.8, 10.6, 1e6];
+const gapStock = (o) => { const t0 = Date.UTC(2026, 11, 22, 14, 30) / 1000, bars5m = [];
+  for (let k = 0; k < 12; k++) bars5m.push([t0 + k * 300, 10 + k * .02, 10.8 + k * .02, 9.7 + k * .02, 10.2 + k * .02, 5000]);
+  return Object.assign({ ticker: "GAPX", name: "Gap X", prevClose: 8, price: 10.4, open: 10, bars5m, daily: GDAY.slice(-60), dailyOld: GDAY, news: [{ title: "Gap X wins contract", time: null }], filings: [] }, o || {}); };
+await t("شمعة الجاب: الرسم موجود والخطة والترتيب ما اتغيروش", () => {
+  const row = ctx.dayLongRow(gapStock());
+  assert.ok(row.gapz && row.gapz.res && row.gapz.res.date === GDAY[40][0] && row.gapz.res.cross, "مقاومة قديمة متقاطعة");
+  const h = ctx.dayLongCard(row, 0, "long");
+  assert.ok(h.includes("data-gapchart") && h.includes('data-gz="candle"') && h.includes('data-gz="res"') && h.includes("data-gapcandle"));
+  assert.ok(h.includes("للاسترشاد بس"));
+  const bare = Object.assign({}, row, { gapz: null }), h0 = ctx.dayLongCard(bare, 0, "long");
+  assert.ok(!h0.includes("data-gapchart"));
+  assert.strictEqual(JSON.stringify(ctx.dayLongPlanParts(row)), JSON.stringify(ctx.dayLongPlanParts(bare)), "الخطة اتغيرت");
+  const keys = x => (x.match(/<div class="keys">[\s\S]*?<div class="dayform">/) || [""])[0];
+  assert.strictEqual(keys(h), keys(h0));
+  const noOld = ctx.dayLongRow(gapStock({ dailyOld: undefined }));
+  for (const f of ["g", "zone", "orb", "vw", "main", "ok", "atrF"]) assert.strictEqual(JSON.stringify(noOld[f]), JSON.stringify(row[f]), f + " اتأثر بالسنة الزيادة");
+});
+await t("من غير جاب 10% أو من غير شمعة 9:30: مفيش رسم", () => {
+  assert.strictEqual(ctx.dayLongRow(gapStock({ prevClose: 9.8 })).gapz, null);
+  const s = gapStock(); s.bars5m = s.bars5m.slice(1);
+  assert.strictEqual(ctx.dayLongRow(s).gapz, null);
+});
+await t("الصفقة الورقية بتسجل الدعم القديم من غير ما تغير الأرقام", () => {
+  assert.strictEqual(ctx.oldSupOf({}).state, "unknown");
+  assert.strictEqual(ctx.oldSupOf({ gapz: { sup: null } }).state, "none");
+  assert.strictEqual(ctx.oldSupOf({ gapz: { sup: { cross: true, date: "2026-10-01", lo: 1, hi: 2 } } }).state, "cross");
+});
+
 console.log(n + " tests passed");
 process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

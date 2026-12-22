@@ -109,5 +109,21 @@ P.RULES.gainers.skipBuyoutTarget = true;
 chk("switch on: takeover target is out, FDA stock and the buyer stay", P.gainers(gk).why.includes("buyoutTarget") && P.gainers(g0).ok && !P.gainers(Object.assign({}, gk, { name: "Knutsen NYK", ticker: "KNYK" })).why.includes("buyoutTarget"), P.gainers(gk).why);
 P.RULES.gainers.skipBuyoutTarget = false;
 
+// gap candle drawing: which old zones it finds
+{ const t0 = Date.UTC(2026, 11, 22, 14, 30), bar = [{ t: t0, o: 10, h: 11, l: 9.5, c: 10.5, v: 1 }];
+  const mk = ch => { const d = []; for (let i = 0; i < 60; i++) d.push(["d" + i, 5, 5.2, 4.8, 5.1]); for (const [i, r] of Object.entries(ch)) d[i] = ["d" + i, ...r]; return d; };
+  // the days round a swing low sit above it, so it is a real low
+  const dip = (at, r) => { const o = {}; for (let k = -3; k <= 3; k++) o[at + k] = [10.4, 10.5, 10.2, 10.3]; o[at] = r; return o; };
+  const Z = d => P.gapZones({ bars: bar, daily: d, prevClose: 8 });
+  const a = Z(mk(Object.assign(dip(10, [9.9, 10.1, 9.2, 10]), dip(30, [9.8, 10.1, 9.3, 9.9]))));
+  chk("gap zones: most recent old support that crosses the candle low", a.sup && a.sup.date === "d30" && a.sup.cross && a.sup.lo === 9.3 && a.sup.hi === 9.8, a.sup);
+  const b = Z(mk(dip(20, [9.1, 9.6, 8.7, 9.2])));
+  chk("gap zones: none crosses -> the nearest one under it, marked as not crossing", b.sup && b.sup.cross === false && b.sup.hi === 9.1, b.sup);
+  const c = Z(mk({ 25: [10.2, 11.5, 4.8, 10.8] }));
+  chk("gap zones: old resistance that crosses the candle high", c.res && c.res.cross && c.res.lo === 10.8 && c.res.hi === 11.5, c.res);
+  const e = Z(mk({}));
+  chk("gap zones: nothing near -> none", e.sup === null && e.res === null, e);
+  chk("gap zones: small gap or no data -> null", P.gapZones({ bars: bar, daily: [], prevClose: 9.5 }) === null && P.gapZones(null) === null && Z([]).sup === null, 0); }
+
 console.log(`${checks - bad}/${checks} playbook checks passed`, { gainer: [g.status, g.orHigh, g.orLow, g.plan && [g.plan.entry, g.plan.stop, g.plan.target, g.plan.shares]] });
 process.exit(bad ? 1 : 0);
