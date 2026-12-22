@@ -365,9 +365,14 @@ SEC_ANNUAL_FORMS = ("10-K", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F", "40-F/A
 SEC_MAX_AGE_DAYS = 550         # نفس حد bh-rules.js: سنة مالية أقدم من كده = مش متاح
 SEC_REV = [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
            ("us-gaap", "SalesRevenueNet"), ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
-           ("ifrs-full", "Revenue"), ("ifrs-full", "RevenueFromContractsWithCustomers")]
+           ("ifrs-full", "Revenue"), ("ifrs-full", "RevenueFromContractsWithCustomers"),
+           ("us-gaap", "RegulatedAndUnregulatedOperatingRevenue"), ("us-gaap", "RevenuesNetOfInterestExpense")]
 SEC_DEPOSITS = [("us-gaap", "Deposits")]          # ودايع عملاء = بنك
-SEC_NI = [("us-gaap", "NetIncomeLoss"), ("ifrs-full", "ProfitLoss")]
+SEC_NET_INTEREST = [("us-gaap", "InterestIncomeExpenseNet")]
+SEC_NONINTEREST = [("us-gaap", "NoninterestIncome")]
+# شركات كتير بطّلت NetIncomeLoss (CF من 2012، VTR من 2011): نصيب المساهمين الأول، وبعده الربح الكلي
+SEC_NI = [("us-gaap", "NetIncomeLoss"), ("us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic"),
+          ("us-gaap", "ProfitLoss"), ("ifrs-full", "ProfitLoss")]
 SEC_OCF = [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
            ("ifrs-full", "CashFlowsFromUsedInOperatingActivities")]
 SEC_CAPEX = [("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
@@ -425,6 +430,9 @@ def fundamentals_from_facts(facts, today=None):
     # البنوك: وسم «إيرادات من عقود العملاء» جزء من الإيراد بس (من غير الفوايد)، فالربح كان بيطلع أكبر منه (COLB 311%)
     bank = bool(get(SEC_DEPOSITS, False))
     rev = get([t for t in SEC_REV if not (bank and "FromContract" in t[1])], True)
+    if bank and not rev:                                # إيراد البنك = صافي الفوايد + الدخل من غير الفوايد
+        nii, other = get(SEC_NET_INTEREST, True), get(SEC_NONINTEREST, True)
+        rev = {e: nii[e] + other[e] for e in set(nii) & set(other)}
     ni, ocf, capex = (get(t, True) for t in (SEC_NI, SEC_OCF, SEC_CAPEX))
     eq, ca, cl, liab, cash = (get(t, False) for t in (SEC_EQUITY, SEC_CUR_ASSETS, SEC_CUR_LIAB, SEC_LIAB, SEC_CASH))
     last = lambda x: x[max(x)] if x else None

@@ -44,6 +44,17 @@ class SecFacts(unittest.TestCase):
         self.assertNotIn("pm", read(**bank))
         self.assertAlmostEqual(read(**bank, **{REV: [year(2025, 9300e6)]})["pm"], 2750 / 9300, places=6)
 
+    def test_a_bank_without_total_revenue_adds_interest_and_other_income(self):
+        f = read(**{REV_NEW: [year(2025, 1600e6)], "Deposits": [at(2025, 160e9)], NI: [year(2025, 2750e6)],
+                    "InterestIncomeExpenseNet": [year(2025, 6900e6)], "NoninterestIncome": [year(2025, 2400e6)]})
+        self.assertAlmostEqual(f["pm"], 2750 / 9300, places=6)
+
+    def test_profit_moves_to_the_tag_the_company_uses_now(self):
+        """CF وVTR بطّلوا NetIncomeLoss من سنين، ونصيب المساهمين بيتقدّم على الربح الكلي."""
+        f = read(**{REV: [year(2025, 1000e6)], NI: [year(2011, 50e6)], "ProfitLoss": [year(2025, 300e6)],
+                    "NetIncomeLossAvailableToCommonStockholdersBasic": [year(2025, 200e6)]})
+        self.assertAlmostEqual(f["pm"], 0.2, places=6)
+
     def test_a_quarter_in_the_annual_report_is_not_the_year(self):
         f = read(**{REV: [quarter4(2025, 1260e6), year(2024, 4898e6), year(2025, 5129e6)],
                     NI: [quarter4(2025, 100e6), year(2025, 600e6)]})

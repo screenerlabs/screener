@@ -6,6 +6,7 @@
   python3 ci/check_sec_margins.py [--sample 100]
 """
 import argparse
+import datetime
 import json
 import os
 import random
@@ -57,6 +58,14 @@ def ends(facts):
         for unit, rows in ((facts.get(ns, {}).get(tag) or {}).get("units") or {}).items():
             r = max(rows, key=lambda x: x.get("end") or "")
             out.append("%s[%s] %s..%s %s" % (tag[:40], unit, r.get("start"), r.get("end"), r.get("form")))
+    cut = str(datetime.date.today() - datetime.timedelta(days=U.SEC_MAX_AGE_DAYS))
+    known = {t for _ns, t in U.SEC_REV + U.SEC_NI + U.SEC_DEPOSITS}
+    for ns, tags in facts.items():
+        for tag, v in tags.items():
+            if "Revenue" in tag and tag not in known and any(
+                    (r.get("end") or "") >= cut and r.get("form") in U.SEC_ANNUAL_FORMS
+                    for rows in v.get("units", {}).values() for r in rows):
+                out.append("other:" + tag)
     return "; ".join(out) or "no tags"
 
 
