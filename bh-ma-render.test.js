@@ -210,6 +210,17 @@ await t("نتايج الشركة الجاية من تغذية الأحداث ا�
     "لسه بيقول غير متاح مع إن التاريخ منشور في الأحداث");
 });
 
+await t("شارت الكارت: كل المستويات المنشورة مستطيلات + متوسط 20 يوم", () => {
+  const bars = Array.from({ length: 40 }, (_, i) => ["d" + i, 50 + i * 0.1, 51 + i * 0.1, 49 + i * 0.1, 50.5 + i * 0.1, 1000]);
+  const x = { atr: 1, levelsSrc: { dS: [[52, 3], [50, 2]], dR: [[56, 1]], wS: [], wR: [[300, 2]] }, sup: 52, res: 56 };
+  const html = ctx.svgChart(bars, { t: "TST", price: 54.4, x });
+  assert.strictEqual((html.match(/data-zone="sup"/g) || []).length, 2, "الدعوم");
+  assert.strictEqual((html.match(/data-zone="res"/g) || []).length, 1, "المقاومات");
+  assert.strictEqual((html.match(/<polyline/g) || []).length, 1, "متوسط السعر");
+  assert.ok(html.indexOf("مقاومة أسبوعي 300.00") >= 0, "المستوى البعيد لازم يتكتب تحت الشارت");
+  assert.ok(ctx.svgChart(bars, { t: "TST", price: 54.4, x: {} }).indexOf("مفيش مستويات دعم أو مقاومة منشورة") >= 0, "من غير مستويات لازم يتقال");
+});
+
 console.log(n + " tests passed");
 process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

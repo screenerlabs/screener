@@ -2418,20 +2418,47 @@ function rrReal(P, stop, target) {
   return rew / risk;
 }
 /* ---------- شارت داخل الصفحة بالدعوم والمقاومة (نفس أرقام الكارت) ---------- */
-const CH_LBL = { sup: ["الدعم", "Support", "#1a9e5c"], res: ["المقاومة", "Resistance", "#d0342c"],
-  entry: ["الدخول", "Entry", "#2a6df4"], stop: ["الستوب", "Stop", "#d0342c"], target: ["الهدف", "Target", "#1a9e5c"] };
+const CH_LBL = { sup: ["دعم", "Support", "#1a9e5c"], res: ["مقاومة", "Resistance", "#d0342c"],
+  price: ["السعر", "Price", "#2a6df4"], entry: ["الدخول", "Entry", "#2a6df4"], stop: ["الستوب", "Stop", "#d0342c"], target: ["الهدف", "Target", "#1a9e5c"] };
+/* نص عرض مستطيل المستوى: 0.4% من السعر أو 0.15 ATR، الأكبر. رقم واحد لكل الشارتات (ومؤشر TradingView بنفس الرقم) */
+const zoneHalf = (v, atr) => Math.max(v * 0.004, atr ? atr * 0.15 : 0);
+/* كل مستويات السهم كمستطيلات {kind, tf, lo, hi, v}: المنشورة يومي وأسبوعي، وإلا أقرب دعم ومقاومة على الكارت */
+function chartZones(s) {
+  if (Array.isArray(s.zones)) return s.zones.map(z => ({ kind: z.kind, tf: z.tf, lo: n(z.lo), hi: n(z.hi), v: (n(z.lo) + n(z.hi)) / 2, band: true })).filter(z => z.lo > 0 && z.hi >= z.lo);
+  const x = s.x || {}, S = x.levelsSrc || {}, atr = n(x.atr), P = n(s.price), out = [];
+  const add = (v, kind, tf) => { v = Array.isArray(v) ? n(v[0]) : n(v); if (!(v > 0) || out.some(z => z.kind === kind && Math.abs(z.v / v - 1) < 0.001)) return; if (P != null && (kind === "sup" ? v >= P : v <= P)) return; const h = zoneHalf(v, atr); out.push({ kind, tf, v, lo: v - h, hi: v + h }); };
+  (S.dS || []).forEach(v => add(v, "sup", "1d")); (S.dR || []).forEach(v => add(v, "res", "1d"));
+  (S.wS || []).forEach(v => add(v, "sup", "1w")); (S.wR || []).forEach(v => add(v, "res", "1w"));
+  add(x.sup, "sup", "1d"); add(x.res, "res", "1d");
+  return out;
+}
+/* متوسط متحرك بسيط على الإقفال؛ null لحد ما يبقى فيه شموع كفاية */
+function smaSeries(cl, k) {
+  let sum = 0;
+  return cl.map((v, i) => { sum += v; if (i >= k) sum -= cl[i - k]; return i >= k - 1 ? sum / k : null; });
+}
+const maPath = (vals, X, Y, col) => {
+  const pts = vals.map((v, i) => v == null ? null : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean);
+  return pts.length > 1 ? `<polyline fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" points="${pts.join(" ")}"/>` : "";
+};
+const MA_COL = "#e08a00";
 function svgChart(bars, s) {
   const x = s.x || {};
   const lv = [];
   const add = (v, k) => { const nv = n(v); if (nv != null) lv.push([nv, k]); };
-  add(x.sup, "sup"); add(x.res, "res"); add(n(s.price), "entry"); add(x.stop, "stop"); add(x.target, "target");
+  add(n(s.price), x.stop != null && x.target != null ? "entry" : "price"); add(x.stop, "stop"); add(x.target, "target");
   const pts = (bars || []).map(b => ({ o: n(b[1]), h: n(b[2]), l: n(b[3]), c: n(b[4]) })).filter(p => p.c != null);
   const use = pts.slice(-90);
   if (!use.length) return `<p class="small">${L("مفيش تاريخ سعري منشور للسهم ده.", "No published price history for this name.")}</p>`;
   let lo = Math.min(...use.map(p => p.l ?? p.c)), hi = Math.max(...use.map(p => p.h ?? p.c));
   for (const [v] of lv) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  /* مستوى بعيد جداً عن الشموع كان هيضغطها: بيتكتب تحت الشارت بدل ما يتساب من غير ذكر */
+  const span = hi - lo || hi * 0.02, all = chartZones(s);
+  const zones = all.filter(z => z.hi >= lo - span * 0.35 && z.lo <= hi + span * 0.35), far = all.filter(z => !zones.includes(z));
+  for (const z of zones) { lo = Math.min(lo, z.lo); hi = Math.max(hi, z.hi); }
+  const ma = smaSeries(pts.map(p => p.c), 20).slice(-use.length), maLast = ma[ma.length - 1];
   const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
-  const W = 780, H = 320, PL = 10, PR = 190, PT = 12, PB = 18, iw = W - PL - PR, ih = H - PT - PB;
+  const W = 600, H = 320, PL = 4, PR = 152, PT = 10, PB = 12, iw = W - PL - PR, ih = H - PT - PB;
   const X = i => PL + iw * (i + 0.5) / use.length;
   const Y = v => PT + ih * (1 - (v - lo) / (hi - lo));
   const bw = Math.max(1.4, iw / use.length * 0.6);
@@ -2442,59 +2469,52 @@ function svgChart(bars, s) {
     const y1 = Y(Math.max(p.o ?? p.c, p.c)), y2 = Y(Math.min(p.o ?? p.c, p.c));
     g += `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y2 - y1).toFixed(1)}" fill="${col}"/>`;
   });
-  /* الدعوم والمقاومات مناطق سعرية، وعرض المنطقة من السعر نفسه أو من الـATR */
-  const atrS = n(x.atr);
+  /* الدعوم والمقاومات مستطيلات: المليان دعم والمتقطع مقاومة، زي شارت الجاينرز */
   const marks = [];
+  for (const z of zones) {
+    const [ar, en, col] = CH_LBL[z.kind], y1 = Y(z.hi), y2 = Y(z.lo);
+    g += `<rect data-zone="${z.kind}" x="${PL}" y="${y1.toFixed(1)}" width="${iw}" height="${Math.max(5, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity="${z.kind === "sup" ? ".22" : ".13"}" stroke="${col}" stroke-opacity=".9" stroke-width="1.1"${z.kind === "sup" ? "" : ' stroke-dasharray="6 3"'}/>`;
+    marks.push({ v: z.v, y: Y(z.v), col, name: `${L(ar, en)} ${tfName(z.tf)}`, txt: z.band && z.hi - z.lo >= 0.01 ? `${f2(z.lo)}–${f2(z.hi)}` : f2(z.v) });
+  }
+  g += maPath(ma, X, Y, MA_COL);
+  if (maLast != null) marks.push({ v: maLast, y: Y(maLast), col: MA_COL, name: L("متوسط 20", "MA20") });
   for (const [v, k] of lv) {
-    const [ar, en, col] = CH_LBL[k] || ["", "", "#888"];
-    const isZone = (k === "sup" || k === "res");
-    if (isZone) {
-      const half = Math.max(v * 0.004, atrS ? atrS * 0.15 : 0);
-      const y1 = Y(v + half), y2 = Y(v - half);
-      g += `<rect x="${PL}" y="${Math.min(y1, y2).toFixed(1)}" width="${iw}" height="${Math.max(2, Math.abs(y2 - y1)).toFixed(1)}" fill="${col}" opacity=".18"/>`;
-      g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="4 3" opacity=".55"/>`;
-    } else {
-      g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1.2" opacity=".9"/>`;
-    }
-    marks.push({ v, y: Y(v), k, col, name: L(ar, en) });
+    const [ar, en, col] = CH_LBL[k];
+    g += `<line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${PL + iw}" y2="${Y(v).toFixed(1)}" stroke="${col}" stroke-width="1.2" opacity=".9"/>`;
+    marks.push({ v, y: Y(v), col, name: L(ar, en) });
   }
-  /* تجميع المستويات المتقاربة (أقل من 0.8% من بعض) في لابل واحد */
-  marks.sort((a, b) => a.v - b.v);
-  const groups = [];
-  for (const m of marks) {
-    const last = groups[groups.length - 1];
-    if (last && Math.abs(m.v - last[last.length - 1].v) / Math.max(m.v, 1e-9) <= 0.008) last.push(m);
-    else groups.push([m]);
-  }
-  const items = groups.map(gr => ({
-    y: gr.reduce((a, m) => a + m.y, 0) / gr.length,
-    col: gr[0].col,
-    txt: gr.length === 1 ? `${gr[0].name} ${f2(gr[0].v)}`
-      : gr.length === 2 ? `${gr[0].name} ${f2(gr[0].v)} · ${gr[1].name} ${f2(gr[1].v)}`
-      : `${gr[0].name} ${f2(gr[0].v)} · ${gr[gr.length - 1].name} ${f2(gr[gr.length - 1].v)} (+${gr.length - 2})`
-  }));
-  /* ترتيب رأسي بمسافة 15px على الأقل، وخط دلالة من اللابل للمنطقة */
-  items.sort((a, b) => a.y - b.y);
-  const minGap = 20, top = PT + 8, bot = H - PB - 6;
-  for (let i = 0; i < items.length; i++) {
-    items[i].ly = Math.max(items[i].y, i ? items[i - 1].ly + minGap : top);
-  }
-  const overflow = items.length ? items[items.length - 1].ly - bot : 0;
-  if (overflow > 0) for (const it of items) it.ly -= overflow;
-  for (let i = items.length - 2; i >= 0; i--) items[i].ly = Math.min(items[i].ly, items[i + 1].ly - minGap);
+  /* الليبلات على اليمين بمسافة ثابتة، وخط دلالة من الليبل لمكانه لو اتزق */
+  const items = marks.sort((a, b) => a.y - b.y), minGap = 17, top = PT + 6, bot = H - PB;
+  items.forEach((it, i) => { it.ly = Math.max(it.y, i ? items[i - 1].ly + minGap : top); });
+  for (let i = items.length - 1; i >= 0; i--) items[i].ly = Math.min(items[i].ly, i === items.length - 1 ? bot : items[i + 1].ly - minGap);
   for (const it of items) {
-    if (Math.abs(it.ly - it.y) > 1.5) g += `<line x1="${PL + iw}" y1="${it.y.toFixed(1)}" x2="${PL + iw + 4}" y2="${it.ly.toFixed(1)}" stroke="${it.col}" stroke-width=".7" opacity=".45"/>`;
-    g += `<rect x="${PL + iw + 4}" y="${(it.ly - 7).toFixed(1)}" width="${Math.min(PR - 10, 10 + it.txt.length * 8.6).toFixed(0)}" height="15" fill="#0d1117" opacity=".78" rx="2"/>`;
-    g += `<text x="${PL + iw + 8}" y="${(it.ly + 4).toFixed(1)}" font-size="12" text-anchor="start" direction="ltr" unicode-bidi="plaintext" fill="${it.col}" stroke="#0d1117" stroke-width="3" paint-order="stroke">${esc(it.txt)}</text>`;
+    g += `<line x1="${PL + iw}" y1="${it.y.toFixed(1)}" x2="${PL + iw + 9}" y2="${it.ly.toFixed(1)}" stroke="${it.col}" stroke-width="1" opacity=".6"/>`;
+    g += `<text x="${PL + iw + 12}" y="${(it.ly + 4.5).toFixed(1)}" font-size="13.5" font-weight="700" text-anchor="start" direction="ltr" fill="${it.col}">${esc(`${it.txt || f2(it.v)} ${it.name}`)}</text>`;
   }
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block;min-height:240px" role="img" aria-label="${esc(s.t)}">${g}</svg>`;
+  return `<div class="chart"><svg dir="ltr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.t)}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
+    <div class="lg"><span><i style="background:${CH_LBL.sup[2]}"></i>${L("دعم", "Support")}</span> <span><i style="background:${CH_LBL.res[2]}"></i>${L("مقاومة (متقطع)", "Resistance (dashed)")}</span>${maLast != null ? ` <span><i style="background:${MA_COL}"></i>${L("متوسط السعر 20 يوم", "20-day average price")}</span>` : ""}${n(x.sma50) != null ? ` <span>${L("متوسط 50 يوم", "50-day average")} ${f2(x.sma50)}</span>` : ""}</div></div>`
+    + (all.length ? "" : `<p class="small">${L("مفيش مستويات دعم أو مقاومة منشورة للسهم ده.", "No published support or resistance levels for this name.")}</p>`)
+    + (far.length ? `<p class="small">${L("مستويات أبعد من مدى الشارت: ", "Levels outside the chart range: ")}${far.map(z => `${L(...CH_LBL[z.kind])} ${tfName(z.tf)} ${f2(z.v)}`).join(" · ")}</p>` : "");
 }
 
+/* كارت «الأكثر نشاطاً» صفه من اللوحة المنشورة مباشرة: بنحوّله لشكل اللي الشارت بيقراه */
+function maChartRow(q) {
+  const lv = q.levels || {}, p = q.plan || {};
+  return { t: String(q.ticker || "").toUpperCase(), m: "US", price: n(q.price),
+    x: { levelsSrc: { dS: lv.dS, dR: lv.dR, wS: lv.wS, wR: lv.wR }, atr: q.atr, sma50: q.sma50, stop: n(p.stop), target: n(p.target) } };
+}
+/* شارت من شموع يومية متخزنة على الصف نفسه (كروت ما قبل الفتح) بنفس مستطيلات الصف */
+function rowDailyChart(r) {
+  if (!Array.isArray(r.dly) || r.dly.length < 5) return "";
+  return `<details class="chw"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox">${svgChart(r.dly, { t: r.t, price: r.price, zones: (r.zone && r.zone.near) || [], x: {} })}<p class="small">${L("شموع يومية لحد إقفال امبارح، والمستطيلات من فريمات 5 دقايق لحد الأسبوعي.", "Daily candles up to yesterday's close; rectangles come from the 5-minute to weekly frames.")}</p></div></details>`;
+}
 function chartWrap(s) {
   return `<details class="chw" data-chart="${esc(s.t)}"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox" data-box="${esc(s.t)}"><span class="spin"></span></div></details>`;
 }
 async function loadChart(box, t) {
-  const s = state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt); if (!s) return;
+  const isMA = box.dataset.src === "board";
+  const q = isMA ? (state.boardStocks || []).find(z => String(z.ticker || "").toUpperCase() === t) : null;
+  const s = isMA ? (q && maChartRow(q)) : state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt); if (!s) return;
   try {
     /* المسار اللي السيرفر بينشر عليه فعلاً: data/api/tech/<الرمز>.json (us_screener.py:2860) */
     const p = dataURL((mOf(s) === "EGX" ? "data/api/egx/tech/" : "data/api/tech/") + encodeURIComponent(t) + ".json");
@@ -2502,11 +2522,14 @@ async function loadChart(box, t) {
     if (!r.ok) throw new Error(String(r.status));
     const j = await r.json();
     const bars = j.bars || (j.tech && j.tech.bars) || [];
+    if (isMA && bars.length < 5) return;   /* رسم المستويات اللي على الكارت بيفضل مكانه */
+    if (j.levels && !(s.x && s.x.levelsSrc && ["dS", "dR", "wS", "wR"].some(k => (s.x.levelsSrc[k] || []).length))) s.x = Object.assign({}, s.x, { levelsSrc: j.levels });
     const srcNote = j.barsSource === "ranking"
       ? `<p class="small">${L("الشموع دي من مجموعة الترتيب (40 جلسة)، مش من التحليل العميق — التحليل العميق للسهم ده مرجّعش شموع في الفحص الأخير.", "These bars come from the ranking set (40 sessions), not the deep analysis — the deep pass returned no bars for this name in the last scan.")}</p>`
       : "";
     box.innerHTML = svgChart(bars, s) + `<p class="small">${L("الدعوم والمقاومة والدخول والستوب والهدف هي نفس الأرقام اللي على الكارت. بيانات يومية، مش لحظية.", "Support, resistance, entry, stop and target are the same numbers as the card. Daily data, not live.")}</p>` + srcNote;
   } catch (e) {
+    if (isMA) return;
     box.innerHTML = `<p class="small">${mOf(s) === "EGX"
       ? L("البيانات الفنية لسه ما وصلتش — لوحة مصر بتتحدث في جلسة البورصة المصرية.", "Technical data has not arrived yet — the Egyptian board updates during its session.")
       : L("مفيش تاريخ سعري منشور للسهم ده لسه.", "No published price history for this name yet.")}</p>`;
@@ -2634,7 +2657,7 @@ function pickAsDay(s, i) {
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>`}
     ${chartWrap(s)}
-    <div class="dayform">${stop && target ? `<button type="button" data-paper="${esc(s.t)}">${L("صفقة ورقية", "Paper trade")}</button>` : ""}<button type="button" data-focus="${esc(s.t)}">${L("كل التفاصيل", "All details")}</button><a class="tvl" href="${tvLink(s.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
+    <div class="dayform">${stop && target ? `<button type="button" data-paper="${esc(s.t)}">${L("صفقة ورقية", "Paper trade")}</button>` : ""}<button type="button" data-focus="${esc(s.t)}">${L("كل التفاصيل", "All details")}</button><a class="tvl" href="${tvLink(s.t, mOf(s))}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
 function applyPicks(list, payload) {
@@ -3194,7 +3217,8 @@ function hawkHTML() {
 /* ---------- الشارت: شموع ومناطق دعم ومقاومة ---------- */
 function chartHTML(s) {
   const d = s.d || {}, x = s.x || {}, P = n(s.price);
-  let b = parseBars(s.b?.bars).slice(-45);
+  const full = parseBars(s.b?.bars);
+  let b = full.slice(-45), ma = smaSeries(full.map(z => z.c), 20).slice(-45);
   if (b.length < 5 || !P) return "";
   const lb = b[b.length - 1], dh = n(d.dayHigh), dl = n(d.dayLow);
   if (lb.d !== today() && dh != null && dl != null && dh >= dl) b = [...b, { d: today(), o: lb.c, h: Math.max(dh, P), l: Math.min(dl, P), c: P }];
@@ -3206,18 +3230,18 @@ function chartHTML(s) {
   [plan.t, plan.st].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
   const pad = (hi - lo) * .08 || P * .02; lo -= pad; hi += pad;
   const W = 600, Hh = 280, pr = 64, cw = (W - pr - 8) / b.length, Y = v => 10 + (hi - v) / (hi - lo) * (Hh - 30);
-  const zh = (x.atr ? x.atr * .25 : P * .004);
   let g = "";
   for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W - pr + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
-  const zone = (v, col, lab) => { if (v - zh > hi || v + zh < lo) return ""; const y1 = Y(v + zh), y2 = Y(v - zh); return `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(3, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-opacity=".55"/><text x="6" y="${(y1 + 13).toFixed(1)}" font-size="12" font-weight="700" fill="${col}">${lab} ${f2(v)}</text>`; };
+  const zone = (v, col, lab) => { const zh = zoneHalf(v, n(x.atr)); if (v - zh > hi || v + zh < lo) return ""; const y1 = Y(v + zh), y2 = Y(v - zh); return `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(3, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-opacity=".55"/><text x="6" y="${(y1 + 13).toFixed(1)}" font-size="12" font-weight="700" fill="${col}">${lab} ${f2(v)}</text>`; };
   sup.forEach(v => g += zone(v, "var(--up)", L("دعم", "Support")));
   res.forEach(v => g += zone(v, "var(--down)", L("مقاومة", "Resistance")));
   b.forEach((z, i) => { const o = z.o ?? (i ? b[i - 1].c : z.c), upc = z.c >= o, col = upc ? "var(--up)" : "var(--down)", cx = i * cw + cw / 2, t = Y(Math.max(o, z.c)), hh = Math.max(1.5, Math.abs(Y(o) - Y(z.c))); g += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(z.h).toFixed(1)}" y2="${Y(z.l).toFixed(1)}" stroke="${col}"/><rect x="${(cx - cw * .35).toFixed(1)}" y="${t.toFixed(1)}" width="${(cw * .7).toFixed(1)}" height="${hh.toFixed(1)}" fill="${col}"/>`; });
   const line = (v, col, lab) => { if (v == null) return ""; const y = Y(v); return `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="${col}"/><text x="${W - pr + 5}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" fill="#fff">${lab} ${f2(v)}</text>`; };
+  g += maPath(ma, i => i * cw + cw / 2, Y, MA_COL);
   g += line(plan.t, "var(--up)", L("هدف", "TP")) + line(plan.st, "var(--down)", L("ستوب", "SL"));
   { const y = Y(P); g += `<rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="var(--acc)"/><text x="${W - pr + 5}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" fill="#fff">${f2(P)}</text>`; }
   return `<div class="chart"><svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("شارت الشموع اليومي مع مناطق الدعم والمقاومة", "Daily candle chart with support and resistance zones")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
-    <div class="lg" style="font-size:12px;line-height:1.6"><span><i style="background:var(--up);opacity:.5"></i>${L("منطقة دعم", "Support zone")}</span><span><i style="background:var(--down);opacity:.5"></i>${L("منطقة مقاومة", "Resistance zone")}</span><span class="up">- - ${L("الهدف", "Target")}</span><span class="down">- - ${L("الستوب", "Stop")}</span>${useSh ? `<span class="down">${L("خطة مكشوف", "Short plan")}</span>` : ""}</div>
+    <div class="lg" style="font-size:12px;line-height:1.6"><span><i style="background:var(--up);opacity:.5"></i>${L("منطقة دعم", "Support zone")}</span><span><i style="background:var(--down);opacity:.5"></i>${L("منطقة مقاومة", "Resistance zone")}</span>${ma.some(v => v != null) ? `<span><i style="background:${MA_COL}"></i>${L("متوسط السعر 20 يوم", "20-day average price")}</span>` : ""}<span class="up">- - ${L("الهدف", "Target")}</span><span class="down">- - ${L("الستوب", "Stop")}</span>${useSh ? `<span class="down">${L("خطة مكشوف", "Short plan")}</span>` : ""}</div>
     <p class="small">${L(`شموع يومي · آخر ${b.length} جلسة · السعر بيتحدث مع كل «تحديث» للسهم.`, `Daily candles · last ${b.length} sessions · price updates on every “Refresh”.`)}</p></div>`;
 }
 
@@ -3451,9 +3475,10 @@ const DAY_WHY = { noBars: ["مفيش شموع 5 دقايق", "No 5-minute bars"]
   noAvgVol: ["مفيش متوسط حجم للمقارنة", "No average volume to compare"], noBurst: ["مفيش سيولة مفاجئة (أقل من 5 أضعاف)", "No volume burst (under 5x)"], offHigh: ["بعيد عن أعلى سعر في اليوم بأكتر من 3%", "More than 3% off the high of day"], thin: ["تداوله ضعيف", "Thin trading"],
   gapSmall: ["فتح طالع أقل من 10%", "Opened up less than 10%"], under3: ["فتح تحت 3$", "Opened under $3"], earnings: ["عليه نتايج أرباح جديدة (الفجوة دي ما بترجعش)", "Fresh earnings (these gaps don't fade)"], noBorrow: ["مفيش أسهم للاقتراض", "No shares to borrow"], noDrop: ["نازل أقل من 10% النهارده", "Down less than 10% today"], noNews: ["مفيش خبر", "No headline"], badNews: ["خبر بيضرب السهم (طرح/إفلاس/تخفيض) — مفيش ارتداد", "Bad news (offering, bankruptcy, cut) — no bounce"], noSupport: ["مفيش دعم مؤكد تحت السعر", "No confirmed support under the price"], noBounce: ["مفيش ارتداد مؤكد (لازم شمعة ترجع فوق الدعم بحجم)", "No confirmed bounce (a bar back above the level on volume)"], noTarget: ["مفيش هدف يوصل 1:2", "No target that reaches 1:2"], noGap: ["مفيش فجوة 10%+ قبل الفتح", "No 10%+ pre-market gap"], noFilings: ["مفيش ملفات منشورة", "No filings available"], noAtr: ["مفيش ATR", "No ATR"], badAtr: ["ATR غريب (40% من السعر أو أكتر)، غالباً بيانات غلط", "Odd ATR (40%+ of the price), likely bad data"], riskTooBig: ["حتى سهم واحد مخاطرته أكتر من 25$", "Even one share risks more than $25"], tooHigh: ["سعره عالي", "Price too high"] };
 const dayWhy = k => L(...(DAY_WHY[k] || ["—", "—"]));
-const TF_COL = { "5m": "#8a63d2", "30m": "#1f8fd6", "1h": "#0f9d8a", D: "#e08a00", W: "#d0453f" }, TF_AR = { "5m": "5د", "30m": "30د", "1h": "ساعة", D: "يومي", W: "أسبوعي" };
+const TF_COL = { "5m": "#8a63d2", "30m": "#1f8fd6", "1h": "#0f9d8a", D: "#e08a00", W: "#d0453f" }, TF_AR = { "5m": "5د", "30m": "30د", "1h": "ساعة", D: "يومي", W: "أسبوعي", "1d": "يومي", "1w": "أسبوعي" };
 const tfName = t => L(TF_AR[t] || t, t);
-const tvLink = t => "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(t);
+/* السهم المصري لازم بادئة EGX: وإلا TradingView يفتح رمز شبهه في بورصة تانية، وBRK-B عندهم BRK.B */
+const tvLink = (t, mk) => "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent((mk || cfg().mkt) === "EGX" ? "EGX:" + t : String(t).replace("-", "."));
 const dayWatch = () => (state.daypre?.rows || []).filter(r => r.ok && !(r.cat && (r.cat.offering || r.cat.bankrupt))).slice(0, 10).map(r => r.t);
 function momScanPrompt() {
   const w = dayWatch();
@@ -3474,7 +3499,7 @@ function dayPreRow(s) {
   const c = BHDay.preCheck(s), dly = Array.isArray(s.daily) ? s.daily : [];
   const px = n(s.preHigh) || n(s.prePrice);
   const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: dly, price: px });
-  return Object.assign({ t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), prevClose: n(s.prevClose), session: s.session === "post" ? "post" : "pre", preTime: s.preTime || null,
+  return Object.assign({ t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), prevClose: n(s.prevClose), session: s.session === "post" ? "post" : "pre", preTime: s.preTime || null, dly: dly.slice(-40),
     trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) }, resM: dayMonthlyRes(dly, px) }, c);
 }
 const dayTk = v => String(v || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
@@ -3689,7 +3714,7 @@ function maLevelsSVG(s) {
   let g = "";
   for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); g += `<line x1="0" x2="${iw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${iw + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--mute)">${f2(v)}</text>`; }
   const band = (x) => {
-    const half = Math.max(x.v * 0.004, atr ? atr * 0.15 : 0);
+    const half = zoneHalf(x.v, atr);
     const y1 = Y(x.v + half), y2 = Y(x.v - half), col = x.kind === "sup" ? "var(--up)" : "var(--down)";
     const lab = `${x.kind === "sup" ? L("دعم", "sup") : L("مقاومة", "res")} ${tfName(x.tf)} ${f2(x.v)}${x.touches != null ? " · " + x.touches : ""}`;
     return `<rect x="0" y="${Math.min(y1, y2).toFixed(1)}" width="${iw}" height="${Math.max(6, Math.abs(y2 - y1)).toFixed(1)}" fill="${col}" fill-opacity="${x.kind === "sup" ? ".22" : ".13"}" stroke="${col}" stroke-opacity=".9" stroke-width="1.1" ${x.kind === "sup" ? "" : 'stroke-dasharray="6 3"'}/>`
@@ -3701,7 +3726,7 @@ function maLevelsSVG(s) {
   if (px > 0) { const y = Y(px); g += `<rect x="${iw}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="var(--acc)"/><text x="${iw + 4}" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#fff">${f2(px)}</text>`; }
   return `<div class="chart"><svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("مستويات الدعم والمقاومة من البايلود المنشور", "Support and resistance levels from the published payload")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
     <div class="lg" style="font-size:12px;line-height:1.6"><span><i style="background:var(--up);opacity:.6"></i>${L("دعم", "support")}</span><span><i style="background:var(--down);opacity:.6"></i>${L("مقاومة", "resistance")}</span><span>${L("الرقم على الشريط = عدد اللمسات", "the number on a band = touches")}</span></div>
-    <p class="small">${L("مستطيلات المستويات من البايلود المنشور (يومي وأسبوعي). البايلود مافيهوش شموع، فالرسم ده مستويات مش شموع — الشموع بتظهر على كارت الجاينرز لأن الفحص هناك بيجيب شموع 5 دقايق.", "Level bands come from the published payload (daily and weekly). The payload carries no candles, so this is a levels chart, not a candle chart — Gainers cards show candles because that scan fetches 5-minute bars.")}</p></div>`;
+    <p class="small">${L("مستطيلات المستويات من البايلود المنشور (يومي وأسبوعي). ملف الشموع اليومية للسهم ده لسه ما وصلش، فالرسم مستويات من غير شموع.", "Level bands come from the published payload (daily and weekly). This name's daily candle file has not arrived, so this shows levels without candles.")}</p></div>`;
 }
 /* خطة الكارت = خطة البايلود زي ما هي؛ سعر الدخول اللي المستخدم بيكتبه بيغيّر عدد الأسهم بس */
 function maPlanFor(s, entryOverride) {
@@ -3733,7 +3758,7 @@ function maCard(s, i) {
     ${cat ? `<p>${dayCatHTML(cat)}</p>${dayHeadsHTML(cat)}` : ""}
     ${maSetupHTML(s)}
     ${maNotAvailHTML()}
-    ${maLevelsSVG(s)}
+    <details class="chw" open data-chart="${esc(String(s.ticker || "").toUpperCase())}"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox" data-src="board" data-box="${esc(s.ticker || "")}">${maLevelsSVG(s)}</div></details>
     ${maLevelsHTML(s)}
     ${planHTML}
     ${earnLine(s.ticker, pp, s)}
@@ -3781,7 +3806,7 @@ function openMoveCard(r) {
       <div><small>${L("آخر سعر", "Last")}</small><span class="num">${cur}${f2(r.price)}</span></div>
       <div><small>${L("من الافتتاح", "From open")}</small><span class="num ${(r.fromOpen ?? 0) >= 0 ? "up" : "down"}">${(r.fromOpen ?? 0) >= 0 ? "+" : ""}${f2(r.fromOpen)}%</span></div>
       <div><small>${L("حجم نسبي", "Rel. volume")}</small><span class="num">${r.rel != null ? f2(r.rel) + "×" : "—"}</span></div>
-    </div></article>`;
+    </div><div class="dayform"><a class="tvl" href="${tvLink(r.t, "EGX")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></article>`;
 }
 /* ---------- الجاينرز: صفقة ورقية تلقائية على الكسر، وإقفال على الستوب/الهدف/إقفال اليوم ---------- */
 async function gainersPaper(rows) {
@@ -4222,6 +4247,7 @@ function dayPreCard(r) {
     <p>${tr.known ? (tr.ok ? `<span class="chip good">${L("اتجاه يومي صاعد ✓", "Daily uptrend ✓")}</span>` : `<span class="chip bad">${L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span>`) : ""} ${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     <p class="small">${L(`إقفال امبارح ${f2(r.prevClose)}`, `Yesterday's close ${f2(r.prevClose)}`)}${r.preHigh ? ` · ${L(r.session === "post" ? "أعلى سعر بعد الإقفال" : "أعلى سعر قبل الفتح", r.session === "post" ? "After-hours high" : "Pre-market high")} ${f2(r.preHigh)}` : ""}${r.preVol ? ` · ${L("الحجم", "Volume")} ${Math.round(r.preVol).toLocaleString("en-US")}${r.preVolPct != null ? ` (${f2(r.preVolPct)}% ${L("من يوم عادي", "of a normal day")})` : ""}` : ""}${r.float ? ` · ${L("الفلوت", "Float")} ${(r.float / 1e6).toFixed(1)}M` : ""}</p>
     ${dayPreProvHTML(r)}
+    ${rowDailyChart(r)}
     <p class="small"><b>${L("عند الفتح: استنى أول شمعة 5 دقايق (9:30–9:35 نيويورك = 4:30–4:35 القاهرة). لو السهم فتح +10% واتكسرت قمتها، ادخل والستوب تحت قاعها. لو ما اتكسرتش لحد 11 نيويورك، سيبه.", "At the open: wait for the first 5-minute candle (9:30–9:35 New York). If it opened +10% and its high breaks, enter with the stop under its low. If it doesn't break by 11:00 New York, skip it.")}</b></p>
     <div class="dayform"><button type="button" data-focus="${esc(r.t)}">${L("كل التفاصيل", "All details")}</button><a class="tvl" href="${tvLink(r.t)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
@@ -4582,7 +4608,7 @@ async function fadeRows(list) {
     const entry = (z.best && z.best.top) || n(s.preLow) || px, stop = (z.best && z.best.bot ? z.best.bot * 0.995 : entry * 0.95);
     const row = { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price: n(s.prePrice), prevClose: n(s.prevClose), chg: n(s.preChgPct),
       preHigh: n(s.preHigh), preLow: n(s.preLow), preVol: n(s.preVol), session: s.session === "post" ? "post" : "pre", at: s.preTime || null,
-      sev, cov, fin, bars: Array.isArray(s.bars5m) ? s.bars5m : [], news: Array.isArray(s.news) ? s.news : [],
+      sev, cov, fin, dly: (Array.isArray(s.daily) ? s.daily : []).slice(-40), bars: Array.isArray(s.bars5m) ? s.bars5m : [], news: Array.isArray(s.news) ? s.news : [],
       zone: { status: z.status, best: z.best, near: dayZonesNear(z.zones, px) }, entry, stop, resM: dayMonthlyRes(Array.isArray(s.daily) ? s.daily : [], px) };
     const tp = dayPlanTarget(row, entry, stop);
     row.tp = tp; row.plan = tp.plan;
@@ -4650,6 +4676,7 @@ function fadeCard(r, i) {
       : `${r.tp && r.tp.hi ? `<p class="small">${L(`فوقها مقاومة ${r.tp.hi.tf === "W" ? "أسبوعي" : r.tp.hi.tf === "M" ? "شهري" : "يومي"} عند $${f2(r.tp.hi.res)} — للقراءة بس، مش هدف.`, `Above it there is a ${r.tp.hi.tf === "W" ? "weekly" : r.tp.hi.tf === "M" ? "monthly" : "daily"} resistance at $${f2(r.tp.hi.res)} — for reading only, not the target.`)}</p>` : ""}<p class="small"><b class="down">${r.tp && r.tp.src === "nores" ? L("مفيش مقاومة فوق الدخول — مفيش هدف محدد، فمفيش خطة.", "No resistance above the entry — no target, so no plan.") : r.tp && r.tp.src === "tight" ? L(`الهدف عند أول مقاومة $${f2(r.tp.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(r.tp.res)} is too close — the risk is bigger than the reward.`) : L("مفيش خطة: محتاج دعم مشترك تحت السعر ومقاومة فوقه.", "No plan: needs shared support under the price and a resistance above it.")}</b></p>`) : `<p class="small"><b class="warn">${L("بانتظار السيولة — الشرط بيتقاس بعد الفتح على حجم الجلسة، ومش صفقة قبل ما يتحقق.","Waiting for liquidity — the trigger is checked after the open on session volume, and it is not a trade until it fires.")}</b></p>`}
     ${!r.ok && r.why ? `<p class="small down"><b>${esc(r.why)}</b></p>` : ""}
     ${earnLine(r.t, p)}
+    ${rowDailyChart(r)}
     <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="fade:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
       <span class="small" data-dayout="fade:${i}"></span>
       ${p ? `<button type="button" data-daylog="fade:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="fade:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>` : `<span class="small down"><b>${L("مفيش خطة على السهم ده — مفيش زرار صفقة.", "No plan on this stock — no trade button.")}</b></span>`}
