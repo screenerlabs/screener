@@ -357,6 +357,10 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 <style>
 footer{border-top:1px solid var(--line);margin-top:24px;padding:18px 0 34px;font-size:13px;color:var(--mute)}
 footer b{color:var(--ink)}
+.bk{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bkrow button,.bkimp{height:40px;display:inline-flex;align-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;font:inherit;cursor:pointer}
+.bktext{width:100%;min-height:120px;margin-top:8px;font:12px/1.4 monospace;direction:ltr}
 .strat{margin:4px 0 6px}
 .strat button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .pick .nm{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
@@ -398,8 +402,17 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
 <footer><div class="wrap" id="foot">
   <b>كيف يعمل؟</b> البيانات تُجمع بالبحث على الويب لحظة الفحص، وقد تتأخر عن السوق دقائق. الدرجة المالية والاتجاه والـ ATR والـ RSI والمحاكاة تُحسب داخل التطبيق. المحاكاة تعيد سحب حركة آخر 40 يوماً للسهم نفسه (1000 مسار، بعد إلغاء اتجاه الفترة حتى لا يُفترض استمراره)، وتستخدم التذبذب الضمني من الـ options عند توفره. احتمال الارتداد = متوسط مرجّح بين المحاكاة (وزنها 10 حالات) وتاريخ لمسات الدعم (وزنها عدد اللمسات)، ثم يُعدَّل بإشارات التأكيد. مقارنة الحالات المشابهة عبر السوق كله غير متاحة هنا لأنها تحتاج قاعدة بيانات تاريخية للسوق.<br><br>
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
+  <div class="bk" id="bk">
+    <div class="small">نسخة الصفحة: <b id="buildv">__BUILD__</b> · <span id="bkmsg"></span></div>
+    <div class="bkrow">
+      <button type="button" id="bkExport">تصدير بياناتي</button>
+      <label class="bkimp">استيراد<input type="file" id="bkImport" accept="application/json,.json" hidden></label>
+    </div>
+    <textarea id="bkText" class="bktext" readonly hidden></textarea>
+  </div>
 </div></footer>
 
+<script src="bh-backup.js?v=__BUILD__" data-inline></script>
 <script src="bh-ma.js?v=__BUILD__" data-inline></script>
 <script src="bh-rules.js?v=__BUILD__" data-inline></script>
 <script src="bh-adv.js?v=__BUILD__" data-inline></script>
@@ -4810,6 +4823,72 @@ async function refreshRegime(force) {
   if (!busy) setStatus(readyMsg());
 }
 }
+</script>
+<script>
+/* تصدير/استيراد بيانات المستخدم — بيستخدم BHBackup (bh-backup.js) */
+(function () {
+  var B = window.BHBackup; if (!B) return;
+  var bv = document.getElementById('buildv');
+  if (bv) { var full = (bv.textContent || '').trim(); if (/^[0-9a-f]{7,40}$/i.test(full)) { bv.title = full; bv.textContent = full.slice(0, 7); } }
+  var msg = document.getElementById('bkmsg'), ta = document.getElementById('bkText');
+  function say(t) { if (msg) msg.textContent = t; }
+  function cloud() {
+    var w = [];
+    try { Object.keys(WL || {}).forEach(function (k) { w.push(WL[k]); }); } catch (e) {}
+    return {
+      trades: (typeof TR !== 'undefined' && TR) ? TR.slice() : [],
+      watch: w,
+      log: (typeof logRows !== 'undefined' && logRows) ? logRows.slice() : []
+    };
+  }
+  document.getElementById('bkExport').addEventListener('click', function () {
+    var data = B.build(localStorage, cloud(), new Date().toISOString());
+    var txt = JSON.stringify(data, null, 1);
+    var name = 'besshawk-backup-' + data.exported_at.slice(0, 10) + '.json';
+    try {
+      var url = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+      var a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 3000);
+    } catch (e) {}
+    if (ta) { ta.hidden = false; ta.value = txt; }
+    say(L('اتصدّر: ' + name + ' — لو التحميل ماشتغلش، انسخ النص اللي تحت.',
+           'Exported ' + name + ' — if the download did not start, copy the text below.'));
+  });
+  document.getElementById('bkImport').addEventListener('change', async function (ev) {
+    var f = ev.target.files && ev.target.files[0]; if (!f) return;
+    var data;
+    try { data = JSON.parse(await f.text()); } catch (e) { say(L('الملف مش JSON صالح', 'Not valid JSON')); ev.target.value = ''; return; }
+    var sum = B.summarize(data);
+    if (!sum.ok) { say(sum.why); ev.target.value = ''; return; }
+    var q = L('الملف: ' + sum.settings + ' إعداد · ' + sum.trades + ' صفقة · ' + sum.watch + ' سهم في القايمة · ' + sum.log + ' سطر سجل\nتاريخ التصدير: ' + (sum.exported_at || '—') + '\n\nالاستيراد بيضيف الناقص بس، ومش بيمسح أي حاجة موجودة عندك.\nنكمّل؟',
+              'File: ' + sum.settings + ' settings · ' + sum.trades + ' trades · ' + sum.watch + ' watch · ' + sum.log + ' log rows\nExported: ' + (sum.exported_at || '—') + '\n\nImport only adds missing items; nothing you have now is deleted.\nContinue?');
+    if (!window.confirm(q)) { say(L('اتلغى — مفيش حاجة اتغيرت', 'Canceled — nothing changed')); ev.target.value = ''; return; }
+    var out = B.merge({ local: {}, cloud: cloud() }, data);
+    Object.keys(out.local).forEach(function (k) { try { localStorage.setItem(k, out.local[k]); } catch (e) {} });
+    var addT = 0, addW = 0, addL = 0, skipL = 0;
+    if (db) {
+      var seenT = {}; (TR || []).forEach(function (x) { seenT[x.id] = 1; });
+      for (var i = 0; i < (data.cloud.trades || []).length; i++) {
+        var t = data.cloud.trades[i];
+        if (t && t.id && !seenT[t.id]) { try { await db.doc('trades/' + t.id).set(t); addT++; } catch (e) {} }
+      }
+      for (var j = 0; j < (data.cloud.watch || []).length; j++) {
+        var w = data.cloud.watch[j]; if (!w || !w.t || !w.m) continue;
+        var k = wid(w.m, w.t);
+        if (!(WL && WL[k])) { try { await db.doc('watch/' + k).set(w); addW++; } catch (e) {} }
+      }
+      for (var m = 0; m < (data.cloud.log || []).length; m++) {
+        var r = data.cloud.log[m]; if (!r || !r.t || !r.date) continue;
+        try { await db.doc('log/' + rid(r)).set(r); addL++; } catch (e) { skipL++; }
+      }
+    }
+    say(L('تم: ' + Object.keys(out.local).length + ' إعداد · ' + addT + ' صفقة · ' + addW + ' سهم · ' + addL + ' سطر سجل' + (skipL ? ' (' + skipL + ' فشل)' : '') + ' — الصفحة هتعيد التحميل',
+           'Done: ' + Object.keys(out.local).length + ' settings · ' + addT + ' trades · ' + addW + ' watch · ' + addL + ' log rows' + (skipL ? ' (' + skipL + ' failed)' : '') + ' — reloading'));
+    ev.target.value = '';
+    setTimeout(function () { location.reload(); }, 1200);
+  });
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#mkt,#minP,#maxP,#cnt,#minRel,#minDV,#longT,#shortT,#sort,#hideNA,#minGrade,#riskPct').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

@@ -88,6 +88,41 @@ try {
   ok(card.includes(money(REF.stop)), `card stop = published stop ${money(REF.stop)}`);
   ok(card.includes(Number(REF.rr).toFixed(2) + '×'), `card rr = published rr ${REF.rr}`);
   ok(!a.text.includes('نسخة محفوظة'), 'the board is the published file, not a saved copy');
+  // ---- 5: رقم النسخة ظاهر على الصفحة + أدوات النسخ الاحتياطي موجودة ----
+  const bv = await safeEval(a.p, () => { const e = document.getElementById('buildv'); return e ? { shown: e.textContent.trim(), title: e.title } : null; });
+  ok(!!bv && bv.shown && BUILD.startsWith(bv.shown), `the page shows its build number (${bv && bv.shown} vs build ${BUILD})`);
+  ok(!!(await safeEval(a.p, () => !!(document.getElementById('bkExport') && document.getElementById('bkImport') && window.BHBackup))),
+    'export/import controls and BHBackup are on the page');
+  // ---- 6: دورة تصدير→استيراد كاملة في المتصفح: الإعدادات بترجع زي ما هي ----
+  const rt = await safeEval(a.p, () => {
+    const B = window.BHBackup;
+    localStorage.setItem('bh.lang', 'en');
+    localStorage.setItem('us-screener.v1.capital', '1234');
+    const d = B.build(localStorage, { trades: [{ id: 'x1', t: 'AAPL' }], watch: [{ m: 'US', t: 'SHOP' }], log: [] }, '2026-01-01T00:00:00Z');
+    const json = JSON.stringify(d);
+    localStorage.clear();
+    const sum = B.summarize(JSON.parse(json));
+    const out = B.merge({ local: {}, cloud: {} }, JSON.parse(json));
+    Object.keys(out.local).forEach(k => localStorage.setItem(k, out.local[k]));
+    return { cap: localStorage.getItem('us-screener.v1.capital'), lang: localStorage.getItem('bh.lang'),
+      trades: out.trades.length, watch: out.watch.length, sumOk: sum.ok, sumSettings: sum.settings };
+  });
+  ok(!!rt && rt.sumOk && rt.cap === '1234' && rt.lang === 'en' && rt.trades === 1 && rt.watch === 1,
+    'export -> import round trip in a browser restores settings, trades and watchlist');
+  // ---- 7: أمان الشاشة (safe-area) مش صفر: 44px فوق و34px تحت — مفيش سحب أفقي ----
+  for (const w of [360, 390]) {
+    await a.p.setViewport({ width: w, height: 780, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    await a.p.evaluate(() => {
+      let st = document.getElementById('sa-test'); if (st) return;
+      st = document.createElement('style'); st.id = 'sa-test';
+      st.textContent = '.wrap{padding-left:44px;padding-right:44px;padding-bottom:34px}.hero{padding-top:calc(18px + 44px)}';
+      document.head.appendChild(st);
+    });
+    await sleep(600);
+    const m = await safeEval(a.p, () => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    ok(m && m.sw <= m.cw + 1, `no horizontal scroll with 44/34 safe-area at ${w}px (scrollWidth ${m && m.sw} vs clientWidth ${m && m.cw})`);
+  }
+  await a.p.evaluate(() => { const st = document.getElementById('sa-test'); if (st) st.remove(); });
   await a.ctx.close();
 
   // ---- 4: الملف المنشور مش موجود: لازم الصفحة تقول كده ----

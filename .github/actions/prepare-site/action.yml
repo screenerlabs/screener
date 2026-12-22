@@ -36,6 +36,12 @@ runs:
       shell: bash
       run: bash ci/assemble_site.sh "${{ inputs.site }}"
 
+    # النسخة السليمة الأخيرة: لو رن فاشل ضيّع ملف، بيتكمّل من اللي محفوظ في data/last-good/.
+    # (الحاجز لسه بيقارن تاريخ الملف المنشور، فالنُسخ القديمة ما بتعدّيش كأنها جديدة)
+    - name: Restore the last good copy of any missing or broken board file
+      shell: bash
+      run: python3 ci/last_good.py --restore --site "${{ inputs.site }}"
+
     - name: Publish check
       if: inputs.mode != 'preview'
       shell: bash
@@ -114,3 +120,8 @@ runs:
         BH_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         GITHUB_TOKEN: ${{ github.token }}
       run: bash ci/no_rollback.sh
+
+    - name: Keep the last good copy of the board files
+      if: steps.rollback.outputs.publish == 'true'
+      shell: bash
+      run: python3 ci/last_good.py --save --site "${{ inputs.site }}"
