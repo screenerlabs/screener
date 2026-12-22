@@ -39,4 +39,7 @@ assert.strictEqual(otherCompany('Morgan Stanley Maintains Price Target on Royalt
 // لينك TradingView: المصري لازم EGX:
 assert.deepStrictEqual(rules({ type: 'long', market: 'EGX', ticker: 'CCAP', tv: tv('CCAP'), text: 'x' }), ['tvLink']);
 assert.deepStrictEqual(rules({ type: 'long', market: 'EGX', ticker: 'CCAP', tv: tv('EGX:CCAP'), text: 'x' }), []);
+// COSG يوم 22/12: سعر النهارده مع مدى أمس
+assert.ok(rules({ type: 'details', market: 'EGX', ticker: 'COSG', text: 'آخر سعر ج.م 1.55 · أعلى اليوم 1.35 وأقل 1.28' }).includes('dayRange'));
+assert.ok(!rules({ type: 'details', market: 'EGX', ticker: 'COSG', text: 'آخر سعر ج.م 1.55 · أعلى اليوم 1.58 وأقل 1.40' }).includes('dayRange'));
 console.log('card_rules: all tests passed');
