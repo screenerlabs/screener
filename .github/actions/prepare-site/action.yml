@@ -97,7 +97,7 @@ runs:
 
     - name: Correctness gate on exactly what will be published (same blocking rules for both markets)
       shell: bash
-      run: python3 verify_page.py --site "${{ inputs.site }}" --manifest bh-data-manifest.json --expect "${{ steps.expect.outputs.keys }}"
+      run: python3 verify_page.py --site "${{ inputs.site }}" --manifest bh-data-manifest.json --expect "${{ steps.expect.outputs.keys }}" --market "${{ inputs.market }}"
 
     - name: JS tests before publishing (cards, rules, page source)
       shell: bash

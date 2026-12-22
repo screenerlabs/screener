@@ -227,6 +227,18 @@ jobs:
           done
           exit $FAIL
 
+      - name: Verify every file the page reads is live
+        if: always() && steps.prep.outputs.publish == 'true' && (steps.deploy1.outcome == 'success' || steps.deploy2.outcome == 'success')
+        run: |
+          set -uo pipefail
+          for i in 1 2 3; do
+            if python3 ci/verify_paths_live.py --site site --base "https://screenerlabs.github.io/screener" --market us; then exit 0; fi
+            echo "::notice::محاولة $i فشلت — استنى 20 ثانية وأعيد"
+            sleep 20
+          done
+          echo "::error::ملفات الصفحة مش كلها راجعة 200 من الحي بعد النشر"
+          exit 1
+
       - name: Report the deploy
         if: always()
         run: |

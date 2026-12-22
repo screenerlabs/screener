@@ -24,9 +24,14 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 EXTRA_FILES = ["data/api/scan.json", "data/api/scan_preopen.json", "data/api/egx/scan.json"]
+# ملفات الصفحة بتقراها بنفسها. القايمة بتتطلّع من كود الصفحة المنشورة (site_index.html) مش مكتوبة بإيد،
+# فأي مسار جديد يتضاف في الصفحة بيتفحص لوحده. القوالب (زي tech/<الرمز>.json) بتتحل برمز حقيقي من البايلود.
+PAGE_READ = re.compile(r'"(data/(?:api|one|freeze)/[^"\s]*?\.json)"')
+PAGE_TEMPLATE = re.compile(r'"(data/api/(?:egx/)?tech/)"')
 RES_MIN_PCT = 0.005
 RULES_VERSION = 2
 
@@ -150,11 +155,98 @@ def gate(site, files, expect_files=()):
     return fails, warns, out_files
 
 
+def page_reads(site):
+    """المسارات الحرفية اللي الصفحة المنشورة بتقراها، والقوالب اللي بتتحل برمز سهم."""
+    # الصفحة الحقيقية بتتحط في مجلد البناء (site/<sha>/index.html) والجذر صفحة تحويل صغيرة
+    cands = [os.path.join(site, "index.html")]
+    try:
+        for d in sorted(os.listdir(site)):
+            if os.path.isdir(os.path.join(site, d)):
+                cands.append(os.path.join(site, d, "index.html"))
+    except OSError:
+        pass
+    src = ""
+    for p in sorted(cands, key=lambda x: -(os.path.getsize(x) if os.path.exists(x) else 0)):
+        if not os.path.exists(p):
+            continue
+        t = open(p, encoding="utf-8").read()
+        if "data/api/" in t:   # صفحة البناء الحقيقية، مش صفحة التحويل الصغيرة
+            src = t
+            break
+    if not src:
+        return [], []   # مفيش صفحة مبنية في الفولدر ده (اختبار وحدة مثلًا) — مفيش حاجة نفحصها
+    return sorted(set(PAGE_READ.findall(src))), sorted(set(PAGE_TEMPLATE.findall(src)))
+
+
+def first_ticker(site, market):
+    """أول رمز حقيقي من البايلود المنشور، عشان القوالب تتحل على ملف المفروض يكون موجود."""
+    rel = "data/api/egx/scan.json" if market == "egx" else "data/api/scan.json"
+    try:
+        j = json.load(open(os.path.join(site, rel), encoding="utf-8"))
+    except Exception:
+        return None
+    for key in ("detailedTickers", "stocks"):
+        for it in j.get(key) or []:
+            t = it if isinstance(it, str) else (it.get("t") or it.get("ticker"))
+            if t:
+                return str(t)
+    return None
+
+
+def page_path_fails(site, market):
+    """(فحوص, مخالفات): كل ملف بتقراه الصفحة لازم يكون منشور ومش فاضي."""
+    lits, tmpl = page_reads(site)
+    checks, fails, paths = [], [], []
+    try:
+        session = json.load(open(os.path.join(site, "data/api/scan.json"), encoding="utf-8")).get("session") or ""
+    except Exception:
+        session = ""
+    for rel in lits:
+        if rel == "data/api/verify.json":
+            checks.append((rel, "SKIP", "البوابة نفسها بتكتبه في آخر الفحص"))
+            continue
+        if rel.startswith("data/api/egx/") and market != "egx":
+            checks.append((rel, "SKIP", "لوحة مصر مش من مسؤولية تشغيل الأمريكي"))
+            continue
+        if rel.endswith("scan_preopen.json") and session != "premarket":
+            checks.append((rel, "SKIP", "الجلسة %s مش ما قبل الافتتاح، والملف بيتكتب في نافذة الفتح بس" % (session or "?")))
+            continue
+        paths.append(rel)
+    t = first_ticker(site, market)
+    for pre in tmpl:
+        if pre.startswith("data/api/egx/") and market != "egx":
+            checks.append((pre + "<t>.json", "SKIP", "لوحة مصر مش من مسؤولية تشغيل الأمريكي"))
+            continue
+        if not t:
+            checks.append((pre + "<t>.json", "SKIP", "مفيش رمز في البايلود المنشور"))
+            continue
+        paths.append(pre + t + ".json")
+    for rel in paths:
+        p = os.path.join(site, rel)
+        if not os.path.exists(p):
+            checks.append((rel, "FAIL", "الصفحة بتقرا الملف ده ومش منشور"))
+            fails.append(rel)
+            continue
+        try:
+            j = json.load(open(p, encoding="utf-8"))
+        except Exception as e:
+            checks.append((rel, "FAIL", "مش JSON صالح: %s" % e))
+            fails.append(rel)
+            continue
+        if not (j or {}):
+            checks.append((rel, "FAIL", "منشور وفاضي"))
+            fails.append(rel)
+            continue
+        checks.append((rel, "OK", "%d مفتاح" % len(j)))
+    return checks, fails
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--site", default=os.environ.get("SITE_DIR", "site"))
     ap.add_argument("--manifest", default="bh-data-manifest.json")
     ap.add_argument("--expect", default="", help="مفاتيح الـmanifest اللي التشغيل ده مسؤول عنها")
+    ap.add_argument("--market", default=os.environ.get("MARKET", "us"), choices=["us", "egx"])
     a = ap.parse_args(argv)
     man = {}
     if a.manifest and os.path.exists(a.manifest):
@@ -165,6 +257,14 @@ def main(argv=None):
     expect_files = {f["file"] for f in man.get("files", []) if (f.get("key") or f.get("file")) in keys}
 
     fails, warns, out_files = gate(a.site, files, expect_files)
+    pchecks, pfails = page_path_fails(a.site, a.market)
+    if pchecks:
+        print("ملفات الصفحة بتقراها (%d):" % len(pchecks))
+    for rel, st, why in pchecks:
+        print("  %-4s %s — %s" % (st, rel, why))
+    for rel in pfails:
+        fails.append({"file": rel, "card": "page", "field": "read",
+                      "why": "الصفحة بتقرا الملف ده ومش منشور بعد النشر"})
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report = {"at": now, "generated_at": now, "files": out_files, "expect": sorted(keys),
               "fails": fails, "warnings": warns, "ok": not fails, "blocking": len(fails), "warn_count": len(warns)}

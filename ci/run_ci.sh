@@ -18,7 +18,7 @@ bash ci/assemble_site.sh "$SITE"
 python3 publish_check.py "$SITE" --only=US
 SITE_DIR="$SITE" python3 drop_stale_preopen.py
 node bh-publish.js --manifest bh-data-manifest.json --site "$SITE" --expect us_board --strict --live http://127.0.0.1:9/
-python3 verify_page.py --site "$SITE" --manifest bh-data-manifest.json --expect us_board
+python3 verify_page.py --site "$SITE" --manifest bh-data-manifest.json --expect us_board --market us
 echo "::endgroup::"
 
 echo "::group::Page smoke test in a real browser"

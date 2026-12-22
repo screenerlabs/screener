@@ -56,6 +56,16 @@ egx = {"generated_at": gen, "rulesVersion": 2, "levelsRule": "dR>=max(1ATR,0.5%)
        "index": {"close": 30000, "chg": 0.4}, "session": "open", "stocks": egx_rows, "picks": [], "sources": []}
 api = os.path.join(site, "data", "api")
 os.makedirs(os.path.join(api, "egx"), exist_ok=True)
+os.makedirs(os.path.join(api, "tech"), exist_ok=True)
+os.makedirs(os.path.join(api, "egx", "tech"), exist_ok=True)
+os.makedirs(os.path.join(api, "fund"), exist_ok=True)
+for _t, _px in [("REFA", 100.0)] + [("ZZ%03d" % i, 20.0 + i % 50) for i in range(1, 6)]:
+    json.dump({"generated_at": gen, "bars": bars(_px, 40), "atr14": round(_px * 0.03, 2), "ma50": round(_px * 0.95, 2),
+               "ma200": None, "sources": ["fixture"]}, open(os.path.join(api, "tech", _t + ".json"), "w"))
+    json.dump({"generated_at": gen, "ticker": _t, "fin": 70, "pe": 18.4, "pb": 2.1, "roe": 0.21,
+               "sources": ["fixture"]}, open(os.path.join(api, "fund", _t + ".json"), "w"))
+json.dump({"generated_at": gen, "bars": bars(10.0, 40), "atr14": 0.3, "ma50": 9.8, "ma200": None, "sources": ["fixture"]},
+          open(os.path.join(api, "egx", "tech", egx_rows[0]["ticker"] + ".json"), "w"))
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
 json.dump({"generated_at": gen, "updated_et": asof, "rows": [{"t": r["ticker"], "price": r["price"]} for r in rows]},

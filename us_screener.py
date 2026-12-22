@@ -2855,8 +2855,16 @@ def main():
             log("  ملف ما قبل الافتتاح: scan_preopen.json اتكتب بختم generated_at")
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
+        _tech_done = set()
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
+            write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
+                       api_tech(r, r.get("bars40") or [], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
+            _tech_done.add(r["t"])
+        # كل سهم على اللوحة عنده شمعات محفوظة بيتنشر له ملف شموع برضه، عشان كارت «الأكثر نشاطاً» يلاقي شارته
+        for r in rows:
+            if r.get("t") in _tech_done or not r.get("bars40"):
+                continue
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
                        api_tech(r, r.get("bars40") or [], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
     if args.site:

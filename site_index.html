@@ -2436,7 +2436,8 @@ function chartWrap(s) {
 async function loadChart(box, t) {
   const s = state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt); if (!s) return;
   try {
-    const p = dataURL((mOf(s) === "EGX" ? "data/api/egx/tech/" : "data/api/us/tech/") + encodeURIComponent(t) + ".json");
+    /* المسار اللي السيرفر بينشر عليه فعلاً: data/api/tech/<الرمز>.json (us_screener.py:2860) */
+    const p = dataURL((mOf(s) === "EGX" ? "data/api/egx/tech/" : "data/api/tech/") + encodeURIComponent(t) + ".json");
     const r = await fetch(p + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" });
     if (!r.ok) throw new Error(String(r.status));
     const j = await r.json();
