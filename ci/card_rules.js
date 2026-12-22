@@ -21,6 +21,7 @@ const RULES = {
   scoreTwice: 'درجتين ماليتين مختلفتين على نفس الكارت',
   ratio: 'نسبة مالية مستحيلة (أكتر من 1000%)',
   tvLink: 'لينك TradingView غلط',
+  dayRange: 'السعر بره أعلى وأقل اليوم',
   clipped: 'كلام مقصوص برّه الشاشة'
 };
 
@@ -101,6 +102,9 @@ function checkCard(c, ctx) {
   if (c.type === 'details') {
     const a = t.match(/الدرجة المالية (\d+(?:\.\d+)?) من 100/), b = c.score;
     if (a && b != null && num(a[1]) !== b) bad('scoreTwice', `${a[1]} و${b}`);
+    // المدى والسعر من جلستين مختلفتين: COSG بسعر 1.55 ومدى اليوم 1.28–1.35 (بتاع أمس)
+    const q = c.market === 'EGX' && t.match(/آخر سعر (?:ج\.م|\$)\s?([\d.,]+) · أعلى اليوم ([\d.,]+) وأقل ([\d.,]+)/), [px, hi, lo] = q ? q.slice(1).map(num) : [];
+    if (q && (px > hi * 1.005 || px < lo * 0.995)) bad('dayRange', `السعر ${px} والمدى ${lo}–${hi}`);
     for (const m of t.matchAll(/(-?[\d.]+)%/g)) if (Math.abs(num(m[1])) > 1000) { bad('ratio', m[0]); break; }
   }
   return out;

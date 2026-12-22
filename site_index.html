@@ -211,7 +211,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
       <button class="btn main" id="scan" disabled>ابدأ الفحص</button>
       <div class="one"><input id="one" placeholder="أو حلّل سهم: MEI" autocomplete="off" maxlength="8"><button class="btn ghost" id="oneBtn" disabled>حلّل</button></div>
     </div>
-    <div id="staleBar" class="small" style="text-align:center;margin:2px 0 6px"></div>
+    <div id="staleBar" class="small" style="text-align:center;margin:10px 0 6px;color:#e9e1dd"></div>
   <div class="status" id="status">جاري التحميل…</div>
     <p class="small autonote" id="autoLine"></p>
     <div class="bar" id="bar"><i></i></div>
@@ -1356,8 +1356,29 @@ setInterval(paintStale, 10000);
 function paintStale() {
   const el = document.getElementById("staleBar");
   if (!el) return;
-  const w = staleWarn().replace(/ · $/, "");
+  const w = freshHTML();
   if (el.innerHTML !== w) el.innerHTML = w;
+}
+/* التاريخ كامل بتوقيت القاهرة: «الثلاثاء 22 ديسمبر · 10:36 م». الساعة لوحدها خلّت قايمة امبارح تبان بتاعة النهارده */
+function dayTxt(v, time) {
+  const d = new Date(v); if (!v || isNaN(d)) return "";
+  const p = {};
+  for (const x of new Intl.DateTimeFormat(LANG === "en" ? "en-US" : "ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(d)) p[x.type] = x.value;
+  return `${p.weekday} ${p.day} ${p.month}` + (time === false ? "" : ` · ${p.hour}:${p.minute} ${p.dayPeriod}`);
+}
+/* سطر «آخر تحديث» تحت زرار الفحص في كل مود: وقت البيانات المعروضة نفسها، وبالأحمر لو قديمة */
+function freshHTML() {
+  const line = (at, old, extra) => `<span${old ? ' class="down"' : ""}><b>${L("آخر تحديث:", "Last update:")} ${dayTxt(at)} ${L("بتوقيت القاهرة", "Cairo time")}</b>${extra ? ` · ${extra}` : ""}</span>`;
+  if (STRAT === "advanced" && !isEG()) {
+    const pre = state.daypre && !state.daypre.none && dayPreTime() ? state.daypre.dataAt || state.daypre.at : 0;
+    const at = Math.max(pre || 0, (state.daylong && state.daylong.at) || 0) || (state.dayone && state.dayone.at);
+    if (!at) return `<b>${L("لسه مفيش فحص للجلسة دي. دوس زرار الفحص.", "No scan for this session yet. Press the scan button.")}</b>`;
+    const late = nySession() === "regular" && Date.now() - at > 30 * 60e3;
+    return line(at, late, late ? L("قديمة، دوس الفحص", "old, press scan") : "");
+  }
+  const w = staleWarn().replace(/ · $/, "");
+  if (!state.boardGen || state.boardMkt !== cfg().mkt) return w;
+  return line(state.boardGen, !!w, `${L("أسعار جلسة", "prices from the session of")} ${dayTxt(state.boardSession + "T12:00:00Z", false)}`) + (w ? `<br>${w}` : "");
 }
 function boardAge() {
   if (cfg().mkt !== "EGX") return "";
@@ -1578,11 +1599,10 @@ async function analyzeLive(t) {
     state.dayone = { at: Date.now(), date: today(), src, missing: Array.isArray(r.missing) ? r.missing : [], news: Array.isArray(s.news) ? s.news : [],
       price: n(s.price), chg: n(s.changePct), priceTime: s.priceTime || null, session: s.session || "", rows: [oneRow(s, src)] };
     state.tab = src === "fade" ? "dfade" : "dlong"; $("one").value = ""; render();
-    setStatus(`<b>${esc(t)}</b> ${L("اتحلل ببيانات لحظية", "analyzed with live data")} · ${esc(cairoTime(state.dayone.at))} ${L("بتوقيت القاهرة", "Cairo")}`);
+    setStatus(`<b>${esc(t)}</b> ${L("اتحلل ببيانات لحظية", "analyzed with live data")} · ${dayTxt(state.dayone.at)} ${L("بتوقيت القاهرة", "Cairo")}`);
   } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
   finally { busy = false; lock(); }
 }
-const cairoTime = v => { const d = new Date(v); return isNaN(d) ? "—" : d.toLocaleTimeString("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit" }); };
 function agoTxt(v) {
   const m = Math.round((Date.now() - Date.parse(v || "")) / 60e3);
   if (!(m >= 0)) return "";
@@ -1595,7 +1615,8 @@ function liveOneHTML() {
   const why = (r.why || []).map(k => DAY_WHY[k] ? dayWhy(k) : k).join(L("، ", ", "));
   const ses = a.session === "pre" ? L("قبل الفتح", "pre-market") : a.session === "open" ? L("الجلسة شغالة", "session open") : L("السوق مقفول، ده آخر سعر", "market closed, last price");
   const link = h && safeUrl(h.url);
-  return `<section class="advbox" id="liveOne"><h2>${L("تحليل لحظي", "Live analysis")}: <bdi>${esc(r.t)}</bdi><small style="display:block"><bdi>$${f2(a.price)}</bdi> · <bdi>${pct2(a.chg)}</bdi> · ${ses} · ${L("السعر الساعة", "price at")} ${esc(cairoTime(a.priceTime))} ${L("القاهرة", "Cairo")}</small></h2>
+  return `<section class="advbox" id="liveOne"><h2>${L("تحليل لحظي", "Live analysis")}: <bdi>${esc(r.t)}</bdi><small style="display:block"><bdi>$${f2(a.price)}</bdi> · <bdi>${pct2(a.chg)}</bdi> · ${ses}</small></h2>
+    <p class="small${BHSession.scanExpired("US", Date.parse(a.priceTime)) ? " down" : ""}"><b>${L("آخر سعر:", "Last price:")} ${dayTxt(a.priceTime) || "—"} ${L("بتوقيت القاهرة", "Cairo time")}</b></p>
     <p class="small"><b>${L("آخر خبر", "Latest news")}</b> ${h ? `<span dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(String(h.title || "").slice(0, 160))}</a>` : esc(String(h.title || "").slice(0, 160))}</span> <small>· ${esc(agoTxt(h.time))}${h.publisher ? ` · <bdi>${esc(h.publisher)}</bdi>` : ""}</small>`
       : miss("news") ? `<b class="down">${L("مصدر الأخبار ما ردّش، فمش معروف لو فيه خبر.", "The news source didn't answer, so it's unknown whether there is news.")}</b>` : L("المصادر ما رجعتش خبر في آخر 4 أيام.", "The sources returned no news in the last 4 days.")}</p>
     <p class="small">${r.ok ? `<span class="chip good">${L(`داخل شروط ${mode}`, `Meets the ${mode} rules`)}</span>` : `<span class="chip">${L(`بره شروط ${mode}`, `Outside the ${mode} rules`)}</span> ${esc(why)}`}</p>
@@ -1628,7 +1649,7 @@ async function analyzeOne() {
       const hit = list.find(x => String(x.t || "").toUpperCase() === t);
       state.tab = "all"; render();   /* الرسم الأول: render بيمسح القايمة، فالنتيجة بتتكتب بعده */
       if (hit) {
-        $("list").innerHTML = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${esc(mv.dataTime || "—")} · 15-minute delay`)}</p>` + openMoveCard(hit);
+        $("list").innerHTML = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · 15-minute delay`)}</p>` + openMoveCard(hit);
         setStatus(`<b>${L("السهم في قايمة ", "The name is on the ")}${STRAT === "fade" ? L("النازلة", "losers") : L("الصاعدة", "gainers")}${L(" النهارده.", " list today.")}</b>`);
       } else {
         $("list").innerHTML = `<div class="empty"><b>${L(`مش في قايمة ${STRAT === "fade" ? "النازلة" : "الصاعدة"} النهارده`, `Not on today's ${STRAT === "fade" ? "losers" : "gainers"} list`)}</b>${L("القايمة بتشترط سعر 5–20 ج.م وحركة 10%+ من الافتتاح. مفيش حساب تاني من طريق مختلف.", "The list requires 5–20 EGP and a 10%+ move from the open. There is no second calculation.")}${mv.stale ? "<br>" + esc(mv.note || "") : ""}</div>`;
@@ -1813,8 +1834,10 @@ function renderTabs() {
 function render() {
   dayExpire();
   applyStrat();
+  paintStale();
   try { bandDefault(); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "trades"].includes(state.tab)) state.tab = "dlong";
+  if (STRAT === "fade" && !["dfade", "trades"].includes(state.tab)) state.tab = "dfade";   /* من غيرها أول فتح للأكثر نشاطاً كان بيعرض كروت Long */
   if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
@@ -1824,7 +1847,6 @@ function render() {
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
-  paintStale();
   $("meta").innerHTML = state.stocks.length ? ((state.asOf ? esc(L("البيانات: ", "Data ")) + esc(state.asOf) : "") + (freshLine() ? " · " + esc(freshLine()) : "") + " · " + esc(bandLine())) : "";
   if (!PRO && !["hawk", "opps", "wl", "trades"].includes(state.tab)) state.tab = "opps";
   if (state.tab === "hawk") { $("meta").textContent = state.stocks.length ? bandLine() : ""; $("list").innerHTML = calNote(cfg().mkt) + (cfg().mkt === "US" ? marketEventsLine() : "") + hawkHTML(); return; }
@@ -2014,7 +2036,7 @@ function cardHTML(s) {
       : `<p class="note">${L("مش متاح: محتاج دعم تحت السعر وATR.", "Not available: needs a support below price and an ATR.")}</p>`}
 
       <h3>${L("القوة المالية", "Financial strength")}</h3>
-      <div class="score"><span class="num">${s.score ?? sc.score ?? "—"}</span><div class="meter"><i style="width:${s.score ?? sc.score ?? 0}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>
+      ${(s.score ?? sc.score) == null ? "" : `<div class="score"><span class="num">${s.score ?? sc.score}</span><div class="meter"><i style="width:${s.score ?? sc.score}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>`}
       <ul class="facts">
         <li><span>${L("هامش الربح", "Profit margin")}</span><span class="num">${finTxt(f.profitMargin, fr)}</span></li>
         <li><span>${L("نمو الإيرادات", "Revenue growth")}</span><span class="num">${finTxt(f.revenueGrowth, fr)}</span></li>
@@ -3058,6 +3080,7 @@ async function hydrateBoard(h) {
     /* السوق اتغيّر والملف في السكة: ده ملف السوق اللي فات. قبل كده كان بيتحط على السوق الجديد (أسهم أمريكي بالجنيه) */
     if (cfg().mkt !== mk0) return hydratePicks();
     state.boardSession = BHSession.sessionOf(j, cfg().mkt === "EGX" ? "EGX" : "US");
+    state.boardGen = j.generated_at || ""; state.boardMkt = mk0;
     state.boardSaved = (j.lastGood && j.lastGood.staleSince) || (missErr ? j.generated_at || j.asOf || "?" : "");
     /* ختم الملف اللي اتعرض فعلًا: نفس الرقم اللي على الكروت، مش ختم نسخة محفوظة */
     state.boardAt = (j.dayMoves && j.dayMoves.dataTime) || j.asOf || "";
@@ -3101,7 +3124,7 @@ async function hydrateBoard(h) {
             preHigh: n(q.pmHigh), preLow: n(q.pmLow), preVol: null, avgVol10d: n(q.avgVol10d),
             session: "pre", ok: !why.length, why, whyText, corp, gap: ch, trend: {}, cat: {}, pats: null };
         }).filter(r => r && r.t);
-        state.daypre = { at: Date.now(), date: today(), asOf: pj.asOf || "", session: "pre", src: "file", rows: pr.sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0) || (b.gap || -99) - (a.gap || -99)) };
+        state.daypre = { at: Date.now(), date: today(), asOf: pj.asOf || "", dataAt: Date.parse(pj.generated_at || "") || 0, session: "pre", src: "file", rows: pr.sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0) || (b.gap || -99) - (a.gap || -99)) };
       } catch (e) {}
     }
     if (_hyd === h) _hyd = null;   /* خلص: الرسمة الجاية مش «بتتحمّل» */
@@ -3527,7 +3550,7 @@ function pointsHTML(s, body) {
     [(z => L(`أقرب دعم ${z(x.sup, "مفيش")} · أقرب مقاومة ${z(x.res ?? x.target ?? x.sh?.res, "مفيش")}`, `Nearest support ${z(x.sup, "none")} · nearest resistance ${z(x.res ?? x.target ?? x.sh?.res, "none")}`))((v, no) => n(v) == null ? no : f2(v)), ""],
     [L(`التقدير الجديد ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join("، ") : ""}`, `New score ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join(", ") : ""}`), x.grade === "A" ? "g" : x.grade === "B" ? "y" : "r"],
     [x.sup && x.pBounce != null ? L(`احتمال الارتداد ${pp(x.pBounce)} · العائد ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · الدعم مكسور" : ""}`, `Bounce odds ${pp(x.pBounce)} · reward ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · support broken" : ""}`) : x.sup && s.price ? L(`السعر فوق أقرب دعم بـ${f2((s.price / x.sup - 1) * 100)}%`, `Price is ${f2((s.price / x.sup - 1) * 100)}% above the nearest support`) : L("مش متاح", "Not available"), x.broken ? "r" : x.near && x.pBounce >= .5 ? "g" : "y"],
-    [L(`الدرجة المالية ${s.score ?? "—"} من 100 ${dqPct(s) == null ? "" : `· البيانات ${dqTxt(s)}`}`, `Financial score ${s.score ?? "—"} of 100 ${dqPct(s) == null ? "" : `· data ${dqTxt(s)}`}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
+    [s.score == null ? L("مفيش درجة مالية: بيانات الشركة المنشورة مش كفاية", "No financial score: not enough published company data") : L(`الدرجة المالية ${s.score} من 100 ${dqPct(s) == null ? "" : `· البيانات ${dqTxt(s)}`}`, `Financial score ${s.score} of 100 ${dqPct(s) == null ? "" : `· data ${dqTxt(s)}`}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
     [L(`${x.trend ? `الاتجاه ${tr} · ` : ""}ATR ${f2(x.atr)}${(x.red || []).length ? " · فيه تحذيرات" : ""}`, `${x.trend ? `Trend ${tr} · ` : ""}ATR ${f2(x.atr)}${(x.red || []).length ? " · has warnings" : ""}`), x.trend === "up" ? "g" : x.trend === "down" ? "r" : "y"],
     [news.length ? L(`${news.length} خبر · ${({ positive: "إيجابي", negative: "سلبي", neutral: "محايد" })[d.newsVerdict] || "من غير حكم"}`, `${news.length} news · ${d.newsVerdict || "no verdict"}`) : L("مفيش خبر حديث", "No recent news"), d.newsVerdict === "positive" ? "g" : d.newsVerdict === "negative" ? "r" : ""]
   ];
@@ -4058,7 +4081,7 @@ async function egOpenMoves(kind) {
   const mv = (j && j.dayMoves) || null;
   if (!mv) { box.innerHTML = `<div class="empty"><b>${L("مفيش بيانات مصرية منشورة.", "No Egyptian data published.")}</b></div>`; return; }
   const cur = CUR("EGX");
-  const head = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${esc(mv.dataTime || "—")} · 15-minute delay`)}</p>`;
+  const head = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · 15-minute delay`)}</p>`;
   if (mv.stale) {
     box.innerHTML = head + `<div class="empty"><b>${L("البيانات لسه على جلسة قديمة — مفيش قايمة النهارده", "The data is still on an older session — no list for today")}</b><br>${esc(mv.note || "")}</div>`;
     return;
@@ -4117,11 +4140,6 @@ async function gainersPaper(rows, openNew = true) {
 function dayExpire() {
   for (const k of ["daylong", "dayshort", "dayfade", "daypre", "dayone"]) if (state[k] && BHSession.scanExpired("US", state[k].at)) delete state[k];
 }
-/* وقت الفحص، ومعاه التاريخ لو مش النهارده */
-function dayWhen(at) {
-  const d = new Date(at), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  return ymd(d) === today() ? t : `${d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit" })} ${t}`;
-}
 /* auto: فحص من غير ما المستخدم يدوس، فمش بيغيّر التاب، ومش بيفتح صفقة ورقية بعد 11 نيويورك على كسر حصل من بدري */
 async function dayScan(kind, auto) {
   if (isEG()) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); await egOpenMoves(kind === "fade" ? "fade" : "gainers"); return; }
@@ -4158,12 +4176,11 @@ function dayStatusLine(kind) {
   const d = state["day" + kind];
   if (!d || !Array.isArray(d.rows)) return L("دوس الفحص عشان أجيب الأسهم.", "Press scan to fetch the stocks.");
   const okN = d.rows.filter(x => x.ok && dayFilt(x)).length;
-  const when = d.at ? dayWhen(d.at) : "";
   const cap = (d.universe != null && d.scanned != null && d.universe > d.scanned)
     ? L(` · الفحص شاف ${d.scanned} من ${d.universe} سهم`, ` · checked ${d.scanned} of ${d.universe}`) : "";
   return okN
-    ? L(`على الشاشة ${okN} سهم ✓ · آخر فحص ${when}`, `Showing ${okN} stock(s) ✓ · last scan ${when}`) + cap
-    : L(`آخر فحص ${when}: اتفحص ${d.rows.length} سهم ومفيش حاجة مطابقة.`, `Last scan ${when}: checked ${d.rows.length} stocks, nothing matched.`) + cap;
+    ? L(`على الشاشة ${okN} سهم ✓`, `Showing ${okN} stock(s) ✓`) + cap
+    : L(`اتفحص ${d.rows.length} سهم ومفيش حاجة مطابقة.`, `Checked ${d.rows.length} stocks, nothing matched.`) + cap;
 }
 const nyTime = ms => { try { return new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { return ""; } };
 function dayZonesWide(Z, price) {   /* نفس مستطيلات bh-day، بمدى أوسع عشان الدعم والمقاومة يظهروا الاتنين على الشارت */
@@ -4602,7 +4619,7 @@ function dayPreHTML() {
     copy: L("الملف المنشور فيه أرقام الجلسة اللي فاتت، فمش بنعرضه.", "The published file holds the previous session's figures, so it is not shown.")
   }[a.none] || L("الملف المنشور مش مكتوب جواه أسعار ما قبل فتح النهارده، فمش بنعرضه.", "The published file does not carry today's pre-market prices, so it is not shown.")}</div>${btn}</section>`;
   const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok), stale = a.date !== today();
-  return `<section class="advbox"><h2>${L("قايمة ما قبل الفتح", "Pre-market watchlist")}<small>${a.session === "post" ? L("بأسعار بعد الإقفال (لسه ما بدأش ما قبل الفتح)", "After-hours prices (the pre-market hasn't started)") : L("بأسعار ما قبل الفتح", "Pre-market prices")}${a.asOf ? ` · ${esc(a.asOf)}` : ""} · ${dayWhen(a.at)}</small></h2>
+  return `<section class="advbox"><h2>${L("قايمة ما قبل الفتح", "Pre-market watchlist")}<small>${a.session === "post" ? L("بأسعار بعد الإقفال (لسه ما بدأش ما قبل الفتح)", "After-hours prices (the pre-market hasn't started)") : L("بأسعار ما قبل الفتح", "Pre-market prices")}${a.asOf ? ` · ${esc(a.asOf)}` : ""} · ${dayTxt(a.at)}</small></h2>
     ${stale ? `<p class="down small"><b>${L("القايمة دي من يوم فات. جهّزها تاني.", "This list is from an earlier day. Prepare it again.")}</b></p>` : ""}
     <p class="small">${L("الترتيب: الاتجاه اليومي الصاعد الأول، وبعده الخبر الإيجابي، وبعده أكبر طلعة. اللي عليه طرح أسهم أو إفلاس في الآخر ومش بيدخل الفحص عند الفتح. السعر قبل الفتح لوحده ما اتختبرش، الاختبار كان على سعر الافتتاح.", "Order: daily uptrend first, then positive news, then the biggest gain. Offerings or bankruptcy go last and are left out of the scan at the open. The pre-market price alone wasn't tested; the test used the opening price.")}</p>
     ${ok.length ? ok.slice(0, 10).map(dayPreCard).join("") : `<div class="empty"><b>${L("مفيش سهم طالع 10% دلوقتي", "No stock up 10% right now")}</b></div>`}
@@ -4618,7 +4635,7 @@ function dayLongHTML() {
       <li>${L("الترتيب: اللي عليه طرح أسهم أو إفلاس في الآخر، والاتجاه الصاعد الأول، وبعدين الأقرب لسعر الدخول. الشارت فيه كمان مستطيلات الدعوم على 5 فريمات.", "Order: offerings or bankruptcy last, uptrend first, then the closest to its entry. The chart also shows support rectangles on 5 timeframes.")}</li>
       <li class="down"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("تأثير الخبر تقدير ثابت حسب نوعه، مش مقاس على السهم ده. وباك تست القاعدة دي (كسر أعلى أول 15 دقيقة): 65 صفقة، 51% كسبانة، +6.37$ صافي للصفقة، t = 1.98 — وديسمبر لوحده −2.88$ للصفقة، ونسخة السنتين على شموع الساعة كانت +0.5$ تقريباً ومش معنوية. العينة صغيرة، فجرّبها على الورق الأول. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "The news impact is a fixed estimate by type, not measured on this stock. The backtest behind this rule (break of the first 15-minute high): 65 trades, 51% winners, +6.37 dollars net a trade, t = 1.98 — but December alone was -2.88 dollars a trade, and the two-year hourly version came to about +0.5 and is not significant. The sample is small, so paper-trade it first. A screening tool only, not a buy or sell recommendation.")}</li></ul>
     ${dayBarHTML()}
-    <p class="small"><label><input type="checkbox" id="dayAuto" ${state.dayAuto !== false ? "checked" : ""}> ${L("فحص تلقائي كل 5 دقايق وقت الجلسة (Long و Gainers و Losers)", "Auto-check every 5 minutes during the session (Long, Gainers and Losers)open")}</label>${a ? ` · ${L("آخر فحص", "Last scan")}: ${dayWhen(a.at)}` : ""}</p></section>`;
+    <p class="small"><label><input type="checkbox" id="dayAuto" ${state.dayAuto !== false ? "checked" : ""}> ${L("فحص تلقائي كل 5 دقايق وقت الجلسة (Long و Gainers و Losers)", "Auto-check every 5 minutes during the session (Long, Gainers and Losers)open")}</label>${a ? ` · ${L("آخر فحص", "Last scan")}: ${dayTxt(a.at)}` : ""}</p></section>`;
   const pre = dayPreHTML();
   if (!a) return head + pre + `<div class="empty"><b>${L("دوس «افحص الأسهم الطايرة»", "Tap “Scan flying stocks”")}</b>${L("الفحص بيشتغل كل ما تدوس، وقت السوق الأمريكي (4:30 العصر لـ 11 بالليل بتوقيت القاهرة).", "The scan runs each time you tap it, during US market hours.")}</div>`;
   const _vis = a.rows.filter(dayFilt), _hid = a.rows.length - _vis.length;

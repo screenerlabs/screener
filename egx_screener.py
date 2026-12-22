@@ -193,14 +193,19 @@ def egx_row(tv, cfg, idx):
         h52, l52 = r2(float(src["High"].max())), r2(float(src["Low"].min()))
         if price and h52 and l52 and h52 > l52:
             pos = r2((price - l52) / (h52 - l52) * 100, 1)
+    # أعلى وأقل اليوم من نفس مصدر السعر: شموع Yahoo المصرية بتتأخر يوم، فالكارت كان بيعرض مدى أمس جنب سعر النهارده
+    day_h, day_l = num(tv.get("high")), num(tv.get("low"))
+    if day_h and h52:
+        h52 = r2(max(h52, day_h))
+    if day_l and l52:
+        l52 = r2(min(l52, day_l))
+    if price and h52 and l52 and h52 > l52:
+        pos = r2((price - l52) / (h52 - l52) * 100, 1)
     avg = None
     if not daily.empty and len(daily) >= 20:
         avg = float(daily["Volume"].tail(20).mean())
     vol = num(tv.get("volume"))
     rel = r2(vol / avg) if (vol and avg) else None
-    day_h = day_l = None
-    if not daily.empty:
-        day_h, day_l = r2(float(daily["High"].iloc[-1])), r2(float(daily["Low"].iloc[-1]))
     m = metrics(tv, tech, (idx or {}).get("chg1m"))
     score, items, got_w, total_w = score_metrics(m)
     hist = year if not year.empty else daily
