@@ -271,6 +271,48 @@ await t("لينك TradingView بيفتح على نفس فريم شارت الك�
   assert.ok(ctx.dayLongCard(scanRow(), 0, "long").includes("&interval=5\""), "الجاينرز 5 دقايق");
 });
 
+/* ---------- الخطة ماشية مع حالة الكارت ---------- */
+const VW = { status: "above", vwap: 47, distPct: 2, plan: { entry: 47, stop: 45.59 } };
+const NOLIVE = { main: null, orb: {}, vw: { status: "late", vwap: 47, plan: VW.plan }, zone: { status: "noZone", best: null, plan: null, near: [{ tf: "D", kind: "res", lo: 54, hi: 55 }] } };
+const RES = { zone: { status: "noZone", best: null, plan: null, near: [{ tf: "D", kind: "res", lo: 54, hi: 55 }] } };
+const g15 = (o) => Object.assign({}, scanRow().g, o);
+const noTrade = (h, m) => { assert.ok(!h.includes("data-daylog="), m + ": زرار صفقة"); assert.ok(!h.includes('class="keys"'), m + ": أرقام خطة"); };
+
+await t("الفرصة خلصت (ما كسرش لحد 11): مفيش خطة ولا زرار حتى لو VWAP شغال", () => {
+  for (const st of ["noBreak", "stopTooWide", "noShares", "buildingRange"]) {
+    const r = scanRow(Object.assign({}, RES, { main: "vwap", vw: VW, g: g15({ status: st, plan: null }) }));
+    const h = ctx.dayLongCard(r, 0, "long");
+    noTrade(h, st);
+    assert.ok(h.includes("مفيش خطة"), st + ": السبب مش مكتوب");
+    assert.strictEqual(ctx.dayLongPlanParts(r, 48).plan, null, st + ": سعر مكتوب باليد ما يرجعش الخطة");
+  }
+});
+await t("مفيش إشارة شغالة: السعر الحالي مش بيتحط دخول", () => {
+  const h = ctx.dayLongCard(scanRow(Object.assign({}, NOLIVE, { g: g15({ status: undefined, plan: null, why: ["gapSmall"] }) })), 0, "long");
+  noTrade(h, "no setup");
+  assert.ok(!h.includes("أمر شراء محدد عند الـ VWAP"));
+});
+await t("كسر أول 15 دقيقة: الدخول والستوب من أول 15 دقيقة مش من VWAP ولا أول 5 دقايق", () => {
+  for (const main of ["orb", "vwap", null]) for (const st of ["waitBreak", "triggered"]) {
+    const r = scanRow(Object.assign({}, RES, { main, vw: VW, g: g15({ status: st, plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }));
+    const p = ctx.dayLongPlanParts(r).plan, h = ctx.dayLongCard(r, 0, "long");
+    assert.ok(p, main + "/" + st);
+    assert.strictEqual(p.entry, 48.2); assert.strictEqual(p.stop, 47.1);
+    assert.ok(h.includes("أول 15 دقيقة") && !h.includes("أمر شراء محدد عند الـ VWAP") && !h.includes("أمر شراء عند كسر قمة أول 5 دقايق"), "الكلام مش عن نفس الإشارة");
+    assert.ok(h.includes("data-daylog="));
+  }
+});
+await t("VWAP والدعم المشترك: الجملة والأرقام من نفس الإشارة", () => {
+  const none = g15({ status: undefined, plan: null, why: ["gapSmall"] });
+  const v = scanRow(Object.assign({}, RES, { main: "vwap", vw: VW, g: none }));
+  assert.strictEqual(ctx.dayLongPlanParts(v).plan.entry, 47);
+  assert.ok(ctx.dayLongCard(v, 0, "long").includes("أمر شراء محدد عند الـ VWAP"));
+  const z = scanRow({ main: null, vw: { status: "late" }, orb: {}, g: none, zone: { status: "ok", best: { bot: 46.5, top: 46.9, tfs: ["D", "1h", "30m"] }, plan: { entry: 46.9, stop: 46.2 }, near: RES.zone.near } });
+  const h = ctx.dayLongCard(z, 0, "long");
+  assert.strictEqual(ctx.dayLongPlanParts(z).plan.entry, 46.9);
+  assert.ok(h.includes("أمر شراء محدد عند الدعم المشترك") && !h.includes("أمر شراء محدد عند الـ VWAP"));
+});
+
 console.log(n + " tests passed");
 process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
