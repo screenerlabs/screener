@@ -10,6 +10,7 @@ import datetime as dt
 from zoneinfo import ZoneInfo
 
 import bh_session
+import news_ratings
 
 ET = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +18,9 @@ SITE = os.path.join(HERE, "site")
 OUT = os.path.join(HERE, "data", "news.json")
 PUB = os.path.join(SITE, "data", "api", "news.json")
 BOARD = "https://screenerlabs.github.io/screener/data/api/scan.json"
+PREOPEN = "https://screenerlabs.github.io/screener/data/api/scan_preopen.json"
+RATINGS = os.environ.get("NEWS_RATINGS") or ""      # ملف تقييمات Claude، لو الـworkflow لقاه
+GAINERS = {"minGap": 10.0, "minPrice": 1, "maxPrice": 20, "max": 25}   # نفس حدود كروت Gainers في bh-playbook.js
 UA = {"User-Agent": "BessHawk screener (news field)"}
 DAYS = 7
 
@@ -30,14 +34,57 @@ def get_json(url, timeout=20):
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
+def gainers(board, today):
+    """الأسهم الطالعة 10%+ بسعر 1-20$ في لوحة النهارده، الأعلى الأول. لوحة يوم تاني = ولا سهم."""
+    if str(board.get("generated_at") or "")[:10] != today:
+        return []
+    out = []
+    for s in board.get("stocks") or []:
+        px, pc = s.get("price"), s.get("prevClose")
+        if not (s.get("ticker") and isinstance(px, (int, float)) and isinstance(pc, (int, float)) and pc > 0):
+            continue
+        gap = (px / pc - 1) * 100
+        if gap >= GAINERS["minGap"] and GAINERS["minPrice"] <= px <= GAINERS["maxPrice"]:
+            out.append((gap, {"t": s["ticker"]}))
+    return [p for _, p in sorted(out, key=lambda x: -x[0])[:GAINERS["max"]]]
+
+
 def picks():
     try:
-        with urllib.request.urlopen(urllib.request.Request(BOARD, headers=UA), timeout=30) as r:
-            d = json.loads(r.read().decode("utf-8", "replace"))
+        d = get_json(BOARD, 30)
     except Exception as e:
         log(f"  board unavailable: {e}")
         return []
-    return [p for p in (d.get("picks") or []) if p.get("t")]
+    today = dt.datetime.now(ET).date().isoformat()
+    try:
+        pre = get_json(PREOPEN, 30)
+    except Exception:
+        pre = {}                    # الملف موجود قبل الفتح بس
+    out, seen = [], set()
+    for p in [p for p in (d.get("picks") or []) if p.get("t")] + gainers(pre, today) + gainers(d, today):
+        t = str(p["t"]).upper()
+        if t not in seen:
+            seen.add(t)
+            out.append(p)
+    return out
+
+
+def attach_ratings(tickers, rated, old):
+    """يحط تقييم Claude على الخبر بتاعه. لو ملف التقييمات مش متاح، التقييم المنشور قبل كده بيفضل."""
+    before = {}
+    for t, rec in ((old or {}).get("tickers") or {}).items():
+        for x in rec.get("items") or []:
+            if x.get("ai"):
+                before[news_ratings.news_id(t, x.get("headline"))] = x["ai"]
+    k = 0
+    for t, rec in tickers.items():
+        for x in rec["items"]:
+            i = news_ratings.news_id(t, x["headline"])
+            ai = news_ratings.public(rated[i]) if i in rated else before.get(i)
+            if ai:
+                x["ai"] = ai
+                k += 1
+    return k
 
 
 def fresh(iso, days=DAYS):
@@ -93,6 +140,12 @@ def main():
             log(f"  {i}/{len(ps)}")
     got = sum(1 for v in out["tickers"].values() if v["count"])
     log(f"  tickers with news: {got} of {len(out['tickers'])}")
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = {}
+    log(f"  items with a Claude rating: {attach_ratings(out['tickers'], news_ratings.load(RATINGS), old)}")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

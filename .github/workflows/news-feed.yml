@@ -22,6 +22,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # تقييمات Claude على فرع بيانات لوحده. مش موجود أو بايظ = الأخبار بتنزل من غير تقييم
+      - name: Get Claude's news ratings
+        run: |
+          if git fetch --depth 1 origin claude/news-ratings && git show FETCH_HEAD:news_ratings.json > "$RUNNER_TEMP/news_ratings.json"; then
+            echo "NEWS_RATINGS=$RUNNER_TEMP/news_ratings.json" >> "$GITHUB_ENV"
+          else
+            echo "::notice::no news ratings branch yet"
+          fi
       - name: Fetch the newest item per pick
         run: python news_feed.py
       - name: Commit
