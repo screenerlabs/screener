@@ -379,7 +379,7 @@ footer b{color:var(--ink)}
 .strat button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .pick .nm{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .stratnote{margin:0 0 10px;text-align:center}
-body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-adv #alerts,body.strat-adv #report{display:none!important}
+body.strat-adv #filt,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-adv #alerts,body.strat-adv #report{display:none!important}
 .advbox h2{font-size:21px;margin:14px 0 6px}.advbox h2 small{font-size:13px;color:var(--mute);font-weight:500;margin-inline-start:6px}
 .advbox .rules{margin:0 0 10px;padding-inline-start:18px;font-size:13.5px;line-height:1.7}
 .advbox .why{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}.advbox .why li{padding:6px 0;border-bottom:1px dashed var(--line)}
@@ -464,8 +464,8 @@ try {
 /* الحفظ: في المتصفح، ونسخة احتياطية من آخر فحص في حسابك، عشان النتايج ما تضيعش لما التطبيق يتحدّث أو تفتحه من جهاز تاني */
 let cloudT = null;
 const save = () => {
-  try { state.snapV = SNAP_V; localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-  if (typeof db !== "undefined" && db && state.stocks.length) { clearTimeout(cloudT); cloudT = setTimeout(() => { try { Promise.resolve(db.doc("cfg/lastScan").set({ v: 1, ts: Date.now(), state: JSON.stringify(state) })).catch(() => {}); } catch (e) {} }, 4000); }
+  try { state.snapV = SNAP_V; localStorage.setItem(KEY, JSON.stringify(Object.assign({}, state, { dayone: null }))); } catch (e) {}
+  if (typeof db !== "undefined" && db && state.stocks.length) { clearTimeout(cloudT); cloudT = setTimeout(() => { try { Promise.resolve(db.doc("cfg/lastScan").set({ v: 1, ts: Date.now(), state: JSON.stringify(Object.assign({}, state, { dayone: null })) })).catch(() => {}); } catch (e) {} }, 4000); }
 };
 try { if (localStorage.getItem("bh.hawk") !== "1") { state.tab = "hawk"; state.focus = null; localStorage.setItem("bh.hawk", "1"); } } catch (e) {}
 
@@ -1544,12 +1544,73 @@ async function detail(s) {
   save(); renderCard(s); renderTabs();
 }
 
+/* ---------- «حلّل» في Gainers وMost Active: سهم واحد بسعر لحظي، بنفس صف وكارت الجاينرز ----------
+   برة Claude: الـWorker (/stock). جوه Claude: نفس الطلب بالبحث على الويب. النتيجة في الذاكرة بس، مش بتتحفظ. */
+function oneStockPrompt(t) {
+  return `[BH:stock ${t}] Today is ${today()} (user is in Cairo). US stock ${t} only. Use web search for its LIVE data right now.
+Give: company name, latest price and its time (ISO), previous close, open, change %, "session" ("pre" before 9:30 New York, "open" during regular hours, "closed" after), today's 5-minute bars [unix seconds, open, high, low, close, volume] (regular hours, oldest first; empty if not available), the last 60 daily bars ["YYYY-MM-DD",o,h,l,c,v] ending yesterday, before the open also the pre-market price, high, low and volume, news headlines of the last 4 days newest first (title, time ISO, publisher, url, tone "pos"/"neg"/"neutral" for the stock), and SEC filings of the last 30 days (form, filed date, 8-K items) so share offerings and bankruptcy show.
+Put in "missing" any of "bars5m","daily","news","filings" you could not check. Only real numbers and items from sources; never invent; null or [] when unknown. No buy or sell advice.
+If the ticker does not exist return {"ok":false,"reason":"not_found"}.
+Return ONLY JSON: {"ok":true,"asOf":"","missing":[],"stocks":[{"ticker":"${t}","name":"","price":null,"priceTime":"","prevClose":null,"open":null,"changePct":null,"session":"open","prePrice":null,"preHigh":null,"preLow":null,"preVol":null,"bars5m":[[0,0,0,0,0,0]],"daily":[["YYYY-MM-DD",0,0,0,0,0]],"news":[{"title":"","time":"","publisher":"","url":"","tone":"neutral"}],"filings":[{"form":"","filed":"YYYY-MM-DD","items":""}]}]}`;
+}
+function oneRow(s, src) {
+  if (s.session === "pre") return Object.assign(dayPreRow(s), { pre: true, g: BHPlay.gainers({ ticker: s.ticker, name: s.name, prevClose: n(s.prevClose), prePrice: n(s.prePrice), preHigh: n(s.preHigh), daily: s.daily, news: s.news, filings: s.filings, bars5m: [], session: "pre" }) });
+  const row = dayLongRow(s);
+  if (src === "fade") { const m = maRow(s); row.ok = m.ok; row.why = m.why; }
+  return row;
+}
+async function analyzeLive(t) {
+  if (!sample) { setStatus("<b>" + L("مصدر البيانات مش جاهز.", "The data source isn't ready.") + "</b>"); return; }
+  const src = STRAT;
+  busy = true; lock();
+  setStatus(`<span class="spin"></span> ${L("بجيب سعر وأخبار", "Fetching the live price and news of")} ${esc(t)} ${L("اللحظية…", "…")}`, .3);
+  try {
+    const r = await ask(oneStockPrompt(t)), s = r && r.ok !== false && (r.stocks || [])[0];
+    if (!s || !(n(s.price) > 0)) {
+      state.dayone = null; render();
+      setStatus(`<b>${esc(t)}</b>: ${r && r.reason === "not_found" ? L("مفيش سهم أمريكي بالتكر ده. راجع الحروف.", "no US stock with this ticker. Check the letters.")
+        : r && r.reason === "not_equity" ? L("ده مش سهم شركة (صندوق أو مؤشر)، والقواعد هنا للأسهم بس.", "this isn't a company stock (a fund or an index); these rules are for stocks only.")
+        : L("المصدر اللحظي ما ردّش. جرّب تاني بعد شوية.", "the live source didn't answer. Try again shortly.")}`);
+      return;
+    }
+    state.dayone = { at: Date.now(), date: today(), src, missing: Array.isArray(r.missing) ? r.missing : [], news: Array.isArray(s.news) ? s.news : [],
+      price: n(s.price), chg: n(s.changePct), priceTime: s.priceTime || null, session: s.session || "", rows: [oneRow(s, src)] };
+    state.tab = src === "fade" ? "dfade" : "dlong"; $("one").value = ""; render();
+    setStatus(`<b>${esc(t)}</b> ${L("اتحلل ببيانات لحظية", "analyzed with live data")} · ${esc(cairoTime(state.dayone.at))} ${L("بتوقيت القاهرة", "Cairo")}`);
+  } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
+  finally { busy = false; lock(); }
+}
+const cairoTime = v => { const d = new Date(v); return isNaN(d) ? "—" : d.toLocaleTimeString("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit" }); };
+function agoTxt(v) {
+  const m = Math.round((Date.now() - Date.parse(v || "")) / 60e3);
+  if (!(m >= 0)) return "";
+  return m < 60 ? L(`من ${m} دقيقة`, `${m} min ago`) : m < 1440 ? L(`من ${Math.round(m / 60)} ساعة`, `${Math.round(m / 60)} h ago`) : L(`من ${Math.round(m / 1440)} يوم`, `${Math.round(m / 1440)} d ago`);
+}
+function liveOneHTML() {
+  const a = state.dayone, r = a && a.rows && a.rows[0];
+  if (!r || a.src !== STRAT || a.date !== today() || isEG()) return "";
+  const mode = a.src === "fade" ? "Most Active" : "Gainers", h = a.news[0], miss = k => a.missing.includes(k);
+  const why = (r.why || []).map(k => DAY_WHY[k] ? dayWhy(k) : k).join(L("، ", ", "));
+  const ses = a.session === "pre" ? L("قبل الفتح", "pre-market") : a.session === "open" ? L("الجلسة شغالة", "session open") : L("السوق مقفول، ده آخر سعر", "market closed, last price");
+  const link = h && safeUrl(h.url);
+  return `<section class="advbox" id="liveOne"><h2>${L("تحليل لحظي", "Live analysis")}: <bdi>${esc(r.t)}</bdi><small style="display:block"><bdi>$${f2(a.price)}</bdi> · <bdi>${pct2(a.chg)}</bdi> · ${ses} · ${L("السعر الساعة", "price at")} ${esc(cairoTime(a.priceTime))} ${L("القاهرة", "Cairo")}</small></h2>
+    <p class="small"><b>${L("آخر خبر", "Latest news")}</b> ${h ? `<span dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(String(h.title || "").slice(0, 160))}</a>` : esc(String(h.title || "").slice(0, 160))}</span> <small>· ${esc(agoTxt(h.time))}${h.publisher ? ` · <bdi>${esc(h.publisher)}</bdi>` : ""}</small>`
+      : miss("news") ? `<b class="down">${L("مصدر الأخبار ما ردّش، فمش معروف لو فيه خبر.", "The news source didn't answer, so it's unknown whether there is news.")}</b>` : L("المصادر ما رجعتش خبر في آخر 4 أيام.", "The sources returned no news in the last 4 days.")}</p>
+    <p class="small">${r.ok ? `<span class="chip good">${L(`داخل شروط ${mode}`, `Meets the ${mode} rules`)}</span>` : `<span class="chip">${L(`بره شروط ${mode}`, `Outside the ${mode} rules`)}</span> ${esc(why)}`}</p>
+    ${miss("filings") ? `<p class="small down"><b>${L("إفصاحات SEC ما اتقرتش: ممكن يكون فيه طرح أسهم مش ظاهر هنا.", "SEC filings weren't read: a share offering may exist that isn't shown here.")}</b></p>` : ""}
+    ${miss("bars5m") || miss("daily") ? `<p class="small down"><b>${L("جزء من الشموع ما رجعش، فالمستويات والخطة ناقصة.", "Some price bars are missing, so the levels and plan are incomplete.")}</b></p>` : ""}
+    <div class="dayform"><button type="button" data-liveone="${esc(r.t)}">${L("حدّث", "Refresh")}</button><button type="button" data-liveone="">${L("اقفل", "Close")}</button></div></section>
+    ${r.pre ? dayPreCard(r) : dayLongCard(r, 0, "one")}
+    <p class="small" style="margin-bottom:16px">${L("شرح بالقواعد، مش نصيحة شراء أو بيع.", "An explanation by the rules, not advice to buy or sell.")}</p>`;
+}
+
 async function analyzeOne() {
   /* «حلل سهم» بيقرا اللوحة المنشورة بس — نفس الدرجة والخطة والدعم والمقاومة، من غير حساب تاني */
   const t = $("one").value.trim().toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
   if (!t) return;
   if (busy) { setStatus("<b>" + L("فيه شغل شغال دلوقتي، استنى ثانية.", "Something is running, give it a second.") + "</b>"); return; }
   const mk = cfg().mkt;
+  if (mk !== "EGX" && (STRAT === "advanced" || STRAT === "fade")) return analyzeLive(t);
   busy = true; lock();
   setStatus(`<span class="spin"></span> ${L("بقرا ", "Reading ")} ${esc(t)} ${L("من اللوحة المنشورة…", "from the published board…")}`, .3);
   try {
@@ -1563,7 +1624,7 @@ async function analyzeOne() {
       const mv = j.dayMoves || {};
       const list = STRAT === "fade" ? (mv.losers || []) : (mv.gainers || []);
       const hit = list.find(x => String(x.t || "").toUpperCase() === t);
-      state.tab = "all";
+      state.tab = "all"; render();   /* الرسم الأول: render بيمسح القايمة، فالنتيجة بتتكتب بعده */
       if (hit) {
         $("list").innerHTML = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${esc(mv.dataTime || "—")} · 15-minute delay`)}</p>` + openMoveCard(hit);
         setStatus(`<b>${L("السهم في قايمة ", "The name is on the ")}${STRAT === "fade" ? L("النازلة", "losers") : L("الصاعدة", "gainers")}${L(" النهارده.", " list today.")}</b>`);
@@ -1571,7 +1632,6 @@ async function analyzeOne() {
         $("list").innerHTML = `<div class="empty"><b>${L(`مش في قايمة ${STRAT === "fade" ? "النازلة" : "الصاعدة"} النهارده`, `Not on today's ${STRAT === "fade" ? "losers" : "gainers"} list`)}</b>${L("القايمة بتشترط سعر 5–20 ج.م وحركة 10%+ من الافتتاح. مفيش حساب تاني من طريق مختلف.", "The list requires 5–20 EGP and a 10%+ move from the open. There is no second calculation.")}${mv.stale ? "<br>" + esc(mv.note || "") : ""}</div>`;
         setStatus(`<b>${esc(t)}</b> ${L("مش في قايمة المود النهارده.", "is not on this mode's list today.")}`);
       }
-      render();
       busy = false; lock(); $("one").value = "";
       return;
     }
@@ -1755,8 +1815,8 @@ function render() {
   if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
-  if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = dayLongHTML(); lock(); return; }
-  if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = punchHTML(); lock(); return; }
+  if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = liveOneHTML() + dayLongHTML(); lock(); return; }
+  if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = liveOneHTML() + punchHTML(); lock(); return; }
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
@@ -4245,9 +4305,9 @@ function dayLongCard(r, i, kind) {
   const zoneTxt = z.status === "ok" ? L(`الدعم المشترك ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.map(tfName).join(" + ")}) · تحت السعر بـ ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}%`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.join(" + ")}) · ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}% below the price`)
     : z.status === "stopTooWide" ? L(`فيه دعم مشترك ${f2(z.best.bot)}–${f2(z.best.top)}، بس الستوب تحته ${z.riskPct}% (أكتر من 5%). مش مناسب.`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)}, but the stop under it is ${z.riskPct}% (over 5%). Doesn't fit.`)
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
-  return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
+  return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="${n(r.chg) < 0 ? "down" : "up"}">${pct2(r.chg)}</small></span></div>
 
-    ${r.g ? newsHTML(r.g, r) + aiNewsHTML(r.t, true) + orbHTML(r.g) : ""}
+    ${r.g ? newsHTML(r.g, r) + aiNewsHTML(r.t, true) + (r.g.status || _k !== "one" ? orbHTML(r.g) : "") : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     ${daySetupHTML(r, !!p)}
     ${dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) })}
@@ -4308,7 +4368,8 @@ function dayPreProvHTML(r) {
 }
 function dayPreCard(r) {
   const tr = r.trend || {};
-  return `<div class="pick pre"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">+${f2(r.gap)}%</small></span></div>
+  return `<div class="pick pre"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="${r.gap < 0 ? "down" : "up"}">${r.gap < 0 ? "" : "+"}${f2(r.gap)}%</small></span></div>
+    ${r.pre && r.g && r.g.news ? newsHTML(r.g, r) + aiNewsHTML(r.t, true) : ""}
     <p>${tr.known ? (tr.ok ? `<span class="chip good">${L("اتجاه يومي صاعد ✓", "Daily uptrend ✓")}</span>` : `<span class="chip bad">${L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span>`) : ""} ${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     <p class="small">${L(`إقفال امبارح ${f2(r.prevClose)}`, `Yesterday's close ${f2(r.prevClose)}`)}${r.preHigh ? ` · ${L(r.session === "post" ? "أعلى سعر بعد الإقفال" : "أعلى سعر قبل الفتح", r.session === "post" ? "After-hours high" : "Pre-market high")} ${f2(r.preHigh)}` : ""}${r.preVol ? ` · ${L("الحجم", "Volume")} ${Math.round(r.preVol).toLocaleString("en-US")}${r.preVolPct != null ? ` (${f2(r.preVolPct)}% ${L("من يوم عادي", "of a normal day")})` : ""}` : ""}${r.float ? ` · ${L("الفلوت", "Float")} ${(r.float / 1e6).toFixed(1)}M` : ""}</p>
     ${dayPreProvHTML(r)}
@@ -4518,6 +4579,8 @@ function dayPlanFor(kind, i, entryOverride) {
   return t.plan || null;
 }
 async function dayClick(e) {
+  const lo = e.target.closest("[data-liveone]");
+  if (lo) { if (lo.dataset.liveone) { if (!busy) await analyzeLive(lo.dataset.liveone); } else { state.dayone = null; render(); } return true; }
   if (e.target.closest("[data-dayprescan]")) { dayScan("pre"); return true; }
   const lb = e.target.closest("[data-daylog]"); if (!lb) return false;
   const [kind, i, type] = lb.dataset.daylog.split(":"), r = state["day" + kind]?.rows?.[+i]; if (!r) return true;
@@ -4536,8 +4599,9 @@ async function dayClick(e) {
     _fb(L("مفيش صفقة: ", "No trade: ") + why);
     setStatus("<b>" + L("مفيش صفقة: ", "No trade: ") + why + "</b>"); return true;
   }
-  const z = { id: "d_" + Date.now().toString(36), type, strat: (kind === "fade" || kind === "ma") ? "fade" : "advanced", kind: (kind === "fade" || kind === "ma") ? "fade" : "day", side: "long", t: r.t, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
-    borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : (kind === "short" || kind === "ma") ? "maActive" : r.main === "orb" ? "dayOrb" : r.main === "vwap" ? "dayVwap" : (r.zone?.status === "ok" && Math.abs(p.entry - r.zone.plan.entry) < 1e-6 ? "dayZone" : "dayLong"), status: "open", last: p.entry, lastAt: Date.now(), note: "" };
+  const maOne = kind === "one" && state.dayone.src === "fade";   /* سهم «حلّل» اللحظي بيتسجل في دفتر المود اللي اتحلل منه */
+  const z = { id: "d_" + Date.now().toString(36), type, strat: (kind === "fade" || kind === "ma" || maOne) ? "fade" : "advanced", kind: (kind === "fade" || kind === "ma" || maOne) ? "fade" : "day", side: "long", t: r.t, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
+    borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : (kind === "short" || kind === "ma" || maOne) ? "maActive" : r.main === "orb" ? "dayOrb" : r.main === "vwap" ? "dayVwap" : (r.zone?.status === "ok" && Math.abs(p.entry - r.zone.plan.entry) < 1e-6 ? "dayZone" : "dayLong"), status: "open", last: p.entry, lastAt: Date.now(), note: "" };
   if (await trSave(z)) {
     setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(r.t)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(r.t)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
     render();
@@ -4802,14 +4866,14 @@ $("status").addEventListener("click", e => { if (e.target.closest("[data-scansho
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; try { bandDefault(); } catch (er2) {} save(); render();
   if (!busy && state.tab === "dlong") { try { setStatus(dayStatusLine("long")); } catch (er) {} } });
-$("list").addEventListener("input", e => { if (STRAT === "advanced") dayInput(e); });
+$("list").addEventListener("input", e => { if (STRAT === "advanced" || e.target.closest('[data-dayentry^="one:"]')) dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
 $("list").addEventListener("click", async e => {
   if (e.target.closest("[data-retryboard]")) { hydratePicks(); return; }
   if (e.target.closest("[data-fadecheck]")) { fadeCheck(); return; }
   if (e.target.closest("[data-fadescan]")) { fadeScan(); return; }
   const xb = e.target.closest("[data-exit]"); if (xb) { state.tab = "trades"; state.trMode = "paper"; render(); return; }
-  if (STRAT === "advanced" && await dayClick(e)) return;
+  if ((STRAT === "advanced" || e.target.closest('[data-liveone],[data-daylog^="one:"]')) && await dayClick(e)) return;
   const ab = e.target.closest("[data-accbtn]");
   const asd = e.target.closest("[data-accside]");
   if (asd) { accSide = asd.dataset.accside === "short" ? "short" : "long"; try { localStorage.setItem("bh.accSide", accSide); } catch (e2) {} render(); return; }

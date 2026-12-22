@@ -239,7 +239,19 @@ let SEC_UA = "BessHawk research screenerlabs@users.noreply.github.com";   /* ove
 const SEC_FORMS = ["S-1", "S-1/A", "S-3", "S-3/A", "424B3", "424B5", "424B4", "424B2", "F-1", "F-3"];
 let SEC_CIK = null;
 
+/* www.sec.gov بيرفض الـWorker (403)، فقايمة التكر ← CIK بتيجي من الموقع: الفحص الكامل بينشرها من نفس ملف SEC */
+async function siteCiks() {
+  try {
+    const r = await fetch(ALLOWED_ORIGIN + "/screener/data/api/cik.json", { cf: { cacheTtl: 3600 } });
+    if (!r.ok) return null;
+    const c = (await r.json()).ciks, out = {};
+    for (const t in c || {}) out[t] = String(c[t]).padStart(10, "0");
+    return Object.keys(out).length ? out : null;
+  } catch (e) { return null; }
+}
+
 async function secCik(sym) {
+  if (!SEC_CIK) SEC_CIK = await siteCiks();
   if (!SEC_CIK) {
     const r = await fetch("https://www.sec.gov/files/company_tickers.json", { headers: { "user-agent": SEC_UA, "accept": "application/json" } });
     if (!r.ok) throw new Error("sec tickers " + r.status);
@@ -531,6 +543,81 @@ async function shortScanRoute() {
   return { ok: true, asOf: new Date().toISOString(), stocks, universe: all.length, checked: g.length, capped: DAY_MAX };
 }
 
+/* ---------- سهم واحد لحظي (خانة «حلّل» في Gainers وMost Active): أي تكر، مش بس اللي في القوايم ----------
+   نفس شكل صفوف momScan عشان الكارت يتحسب بنفس القواعد. أي مصدر ما ردّش بيتكتب في missing بدل ما يبان إنه «مفيش». */
+async function dayChartFull(t, interval, range, pre) {
+  const j = await yget(`${YAHOO}/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=${pre ? "true" : "false"}`);
+  const c = (((j || {}).chart || {}).result || [])[0];
+  if (!c) throw new Error("no chart");
+  const q = (((c.indicators || {}).quote || [])[0]) || {}, ts = c.timestamp || [];
+  const rows = ts.map((x, i) => [x, (q.open || [])[i], (q.high || [])[i], (q.low || [])[i], (q.close || [])[i], (q.volume || [])[i]]).filter(r => r.slice(1, 5).every(v => v != null));
+  return { meta: c.meta || {}, rows };
+}
+const nyHM = sec => new Date(sec * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const FEED_DAYS = 4;
+async function yahooHeads(t) {
+  const r = await yget(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(t)}&newsCount=10&quotesCount=0`, 5000);
+  return (r.news || []).filter(n => !n.relatedTickers || n.relatedTickers.includes(t))
+    .map(n => ({ title: n.title, time: n.providerPublishTime ? new Date(n.providerPublishTime * 1000).toISOString() : null, publisher: n.publisher || null, url: n.link || null }));
+}
+/* نفس مصدر news_feed.py: عناوينه هي اللي Claude بيقيّمها في مواعيده */
+async function wireHeads(t) {
+  const r = await yget(`https://www.instnews.net/api/news?tickers=${encodeURIComponent(t)}&limit=5`, 5000);
+  return (r.items || []).map(x => ({ title: (x.title || String(x.summary || "").slice(0, 160)).trim(), time: x.published || x.fetched_at || null, publisher: x.source || null, url: x.link || null }));
+}
+/* الأحدث الأول، بس الخبر اللي بيسمّي الشركة أو التكر قبل أخبار القطاع والشركات التانية */
+function mergeHeads(lists, now, sym, name) {
+  const word = (String(name || "").toLowerCase().match(/[a-z0-9]{3,}/g) || []).find(w => !["the", "inc", "corp", "united", "american", "first", "global", "international", "new", "national", "general"].includes(w));
+  const names = h => new RegExp("(^|[^A-Za-z0-9])" + sym.replace(/[^A-Z0-9]/g, ".") + "([^A-Za-z0-9]|$)").test(h.title) || (!!word && new RegExp("\\b" + word + "\\b", "i").test(h.title));
+  const seen = new Set(), out = [];
+  for (const h of [].concat(...lists)) {
+    const at = Date.parse(h.time || ""), k = String(h.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (!k || seen.has(k) || !(now - at < FEED_DAYS * 864e5)) continue;
+    seen.add(k); out.push(h);
+  }
+  return out.sort((a, b) => names(b) - names(a) || Date.parse(b.time) - Date.parse(a.time)).slice(0, 8);
+}
+async function stockFilings(t) {
+  const cik = await secCik(t.replace("-", ".")) || await secCik(t);
+  if (!cik) return { rows: [], known: false };
+  const r = await dayJ(`https://data.sec.gov/submissions/CIK${cik}.json`, { "User-Agent": SEC_UA, "Accept-Encoding": "gzip" });
+  const f = r.filings.recent, from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), out = [];
+  for (let i = 0; i < f.form.length && f.filingDate[i] >= from; i++) out.push({ form: f.form[i], filed: f.filingDate[i], accepted: f.acceptanceDateTime[i] || null, items: f.items ? f.items[i] : "" });
+  return { rows: out, known: true };
+}
+async function stockRoute(sym) {
+  const t = sym.replace(/\./g, "-");
+  const [day, b5, d1, yh, wh, sf] = await Promise.allSettled([dayChartFull(t, "5m", "1d", true), dayChartFull(t, "5m", "15d", false),
+    dayChartFull(t, "1d", "1y", false), yahooHeads(t), wireHeads(t), stockFilings(t)]);
+  if (day.status !== "fulfilled") {
+    if (/yahoo 404/.test(String(day.reason && day.reason.message))) return { ok: false, reason: "not_found", ticker: sym };
+    throw day.reason;
+  }
+  const { meta, rows } = day.value, missing = [];
+  if (meta.instrumentType && meta.instrumentType !== "EQUITY") return { ok: false, reason: "not_equity", ticker: sym };
+  if ((meta.currency && meta.currency !== "USD") || !(meta.regularMarketPrice > 0)) return { ok: false, reason: "not_found", ticker: sym };
+  const last = rows[rows.length - 1] || null;
+  const useBar = !!last && last[0] > (meta.regularMarketTime || 0);
+  const price = useBar ? last[4] : meta.regularMarketPrice, at = useBar ? last[0] : meta.regularMarketTime;
+  const sday = dayNy(at), today = rows.filter(r => dayNy(r[0]) === sday);
+  const pre = today.filter(r => nyHM(r[0]) < "09:30"), reg = today.filter(r => nyHM(r[0]) >= "09:30" && nyHM(r[0]) < "16:00");
+  const session = !reg.length ? (pre.length ? "pre" : "closed") : nyHM(at) >= "16:00" || sday !== dayNy(Date.now() / 1000) ? "closed" : "open";
+  const daily = d1.status === "fulfilled" ? d1.value.rows.map(r => [dayNy(r[0]), r[1], r[2], r[3], r[4], r[5] ?? 0]).filter(r => r[0] < sday) : [];
+  if (!daily.length) missing.push("daily");
+  if (b5.status !== "fulfilled" || !b5.value.rows.length) missing.push("bars5m");
+  if (yh.status !== "fulfilled" && wh.status !== "fulfilled") missing.push("news");
+  if (sf.status !== "fulfilled" || !sf.value.known) missing.push("filings");
+  const prevClose = daily.length ? daily[daily.length - 1][4] : meta.chartPreviousClose ?? null;
+  const l10 = daily.slice(-10);
+  const stock = { ticker: t, name: meta.longName || meta.shortName || "", exchange: meta.fullExchangeName || "", price, prevClose, open: reg.length ? reg[0][1] : null,
+    changePct: prevClose > 0 ? (price / prevClose - 1) * 100 : null, session, priceTime: new Date(at * 1000).toISOString(),
+    avgVol10d: l10.length ? l10.reduce((a, r) => a + r[5], 0) / l10.length : null,
+    bars5m: b5.status === "fulfilled" ? b5.value.rows : [], daily: daily.slice(-60),
+    news: mergeHeads([wh, yh].map(x => x.status === "fulfilled" ? x.value : []), Date.now(), t, meta.longName || meta.shortName), filings: sf.status === "fulfilled" ? sf.value.rows : [] };
+  if (session === "pre") Object.assign(stock, { prePrice: price, preTime: stock.priceTime, preHigh: Math.max(...pre.map(r => r[2])), preLow: Math.min(...pre.map(r => r[3])), preVol: pre.reduce((a, r) => a + (r[5] || 0), 0) });
+  return { ok: true, asOf: new Date().toISOString(), missing, stocks: [stock] };
+}
+
 /* ---------- pre-market watchlist ---------- */
 async function preScanRoute() {
   /* The custom screener endpoint needs a Yahoo crumb and refuses ours (401), so the pool comes from the
@@ -735,6 +822,7 @@ export default {
     try {
       if (path === "/advScan") { body = await advScanRoute(); ttl = 900; }
       else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w); ttl = 60; }
+      else if (path === "/stock") { body = await stockRoute(sym); ttl = 15; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
       else if (path === "/fadeScan") { body = await fadeScanRoute(url); ttl = 60; }

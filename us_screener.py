@@ -2290,6 +2290,12 @@ def publish_json(path, payload, rows=None, min_rows=1, min_ratio=None, board=Fal
     return True
 
 
+def publish_ciks(site):
+    """قايمة التكر ← CIK من ملف SEC اللي الفحص نزّله أصلاً: الـWorker بيقراها من الموقع لأن www.sec.gov بيرفضه."""
+    if SEC_TICKERS:
+        write_json(os.path.join(site, "data", "api", "cik.json"), {"ciks": SEC_TICKERS})
+
+
 def publish_board(site, scan, rows):
     """ينشر اللوحة، وبعدها بس يسجّل الجلسة في سجل التجميد: قايمة اترفضت ما تتسجلش."""
     if not publish_json(os.path.join(site, "data", "api", "scan.json"), scan, rows=rows, min_ratio=0.5, board=True):
@@ -2947,6 +2953,7 @@ def main():
         log(f"  أعلى وأقل ما قبل الفتح لـ {add_premarket_range(rows)} سهم من A وB")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
         publish_board(args.site, _scan, rows)
+        publish_ciks(args.site)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.
         # لو المصدر ما رجّعش أسعار النهارده، مفيش ملف جديد والصفحة بتقول «مفيش بيانات ما قبل الافتتاح».
         if bh_session.current("US")[1] == "premarket":
