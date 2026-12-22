@@ -402,14 +402,14 @@ body.strat-adv #filt,body.strat-adv .one,body.strat-adv .row.rep,body.strat-adv 
 <footer><div class="wrap" id="foot">
   <b>كيف يعمل؟</b> البيانات تُجمع بالبحث على الويب لحظة الفحص، وقد تتأخر عن السوق دقائق. الدرجة المالية والاتجاه والـ ATR والـ RSI والمحاكاة تُحسب داخل التطبيق. المحاكاة تعيد سحب حركة آخر 40 يوماً للسهم نفسه (1000 مسار، بعد إلغاء اتجاه الفترة حتى لا يُفترض استمراره)، وتستخدم التذبذب الضمني من الـ options عند توفره. احتمال الارتداد = متوسط مرجّح بين المحاكاة (وزنها 10 حالات) وتاريخ لمسات الدعم (وزنها عدد اللمسات)، ثم يُعدَّل بإشارات التأكيد. مقارنة الحالات المشابهة عبر السوق كله غير متاحة هنا لأنها تحتاج قاعدة بيانات تاريخية للسوق.<br><br>
   أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع. الاحتمالات مبنية على التاريخ، والسوق ممكن يتصرف بشكل مختلف. حط ستوب دايماً. قبل البيع على المكشوف تأكد من إمكانية الاقتراض وتكلفته عند وسيطك.
-  <div class="bk" id="bk">
-    <div class="small">نسخة الصفحة: <b id="buildv">__BUILD__</b> · <span id="bkmsg"></span></div>
-    <div class="bkrow">
-      <button type="button" id="bkExport">تصدير بياناتي</button>
-      <label class="bkimp">استيراد<input type="file" id="bkImport" accept="application/json,.json" hidden></label>
-    </div>
-    <textarea id="bkText" class="bktext" readonly hidden></textarea>
+</div>
+<div class="wrap" id="bk">
+  <div class="small">نسخة الصفحة: <b id="buildv">__BUILD__</b> · <span id="bkmsg"></span></div>
+  <div class="bkrow">
+    <button type="button" id="bkExport">تصدير بياناتي</button>
+    <label class="bkimp">استيراد<input type="file" id="bkImport" accept="application/json,.json" hidden></label>
   </div>
+  <textarea id="bkText" class="bktext" readonly hidden></textarea>
 </div></footer>
 
 <script src="bh-backup.js?v=__BUILD__" data-inline></script>
@@ -4830,6 +4830,8 @@ async function refreshRegime(force) {
   var B = window.BHBackup; if (!B) return;
   var bv = document.getElementById('buildv');
   if (bv) { var full = (bv.textContent || '').trim(); if (/^[0-9a-f]{7,40}$/i.test(full)) { bv.title = full; bv.textContent = full.slice(0, 7); } }
+  var ex = document.getElementById('bkExport'), im = document.getElementById('bkImport');
+  if (!ex || !im) return;
   var msg = document.getElementById('bkmsg'), ta = document.getElementById('bkText');
   function say(t) { if (msg) msg.textContent = t; }
   function cloud() {
@@ -4841,7 +4843,7 @@ async function refreshRegime(force) {
       log: (typeof logRows !== 'undefined' && logRows) ? logRows.slice() : []
     };
   }
-  document.getElementById('bkExport').addEventListener('click', async function () {
+  ex.addEventListener('click', async function () {
     var data = B.build(localStorage, cloud(), new Date().toISOString());
     var txt = JSON.stringify(data, null, 1);
     var name = 'besshawk-backup-' + data.exported_at.slice(0, 10) + '.json';
@@ -4866,7 +4868,7 @@ async function refreshRegime(force) {
     say(L('اتصدّر: ' + name + ' — لو التحميل ماشتغلش، انسخ النص اللي تحت.',
            'Exported ' + name + ' — if the download did not start, copy the text below.'));
   });
-  document.getElementById('bkImport').addEventListener('change', async function (ev) {
+  im.addEventListener('change', async function (ev) {
     var f = ev.target.files && ev.target.files[0]; if (!f) return;
     var data;
     try { data = JSON.parse(await f.text()); } catch (e) { say(L('الملف مش JSON صالح', 'Not valid JSON')); ev.target.value = ''; return; }
