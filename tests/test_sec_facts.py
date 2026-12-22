@@ -40,7 +40,7 @@ class SecFacts(unittest.TestCase):
 
     def test_a_bank_does_not_use_contract_revenue_as_its_revenue(self):
         """MTB: 172% بدل 30% — إيراد العقود من غير الفوايد."""
-        bank = {REV_NEW: [year(2025, 1600e6)], "InterestIncomeExpenseNet": [year(2025, 7000e6)], NI: [year(2025, 2750e6)]}
+        bank = {REV_NEW: [year(2025, 1600e6)], "Deposits": [at(2025, 160e9)], NI: [year(2025, 2750e6)]}
         self.assertNotIn("pm", read(**bank))
         self.assertAlmostEqual(read(**bank, **{REV: [year(2025, 9300e6)]})["pm"], 2750 / 9300, places=6)
 

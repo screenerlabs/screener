@@ -366,7 +366,7 @@ SEC_MAX_AGE_DAYS = 550         # نفس حد bh-rules.js: سنة مالية أق
 SEC_REV = [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
            ("us-gaap", "SalesRevenueNet"), ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
            ("ifrs-full", "Revenue"), ("ifrs-full", "RevenueFromContractsWithCustomers")]
-SEC_NET_INTEREST = [("us-gaap", "InterestIncomeExpenseNet")]
+SEC_DEPOSITS = [("us-gaap", "Deposits")]          # ودايع عملاء = بنك
 SEC_NI = [("us-gaap", "NetIncomeLoss"), ("ifrs-full", "ProfitLoss")]
 SEC_OCF = [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
            ("ifrs-full", "CashFlowsFromUsedInOperatingActivities")]
@@ -423,14 +423,15 @@ def fundamentals_from_facts(facts, today=None):
     today = today or dt.datetime.now(dt.timezone.utc).date()
     get = lambda tags, annual: _fact_series(facts, tags, annual, today)
     # البنوك: وسم «إيرادات من عقود العملاء» جزء من الإيراد بس (من غير الفوايد)، فالربح كان بيطلع أكبر منه (COLB 311%)
-    bank = bool(get(SEC_NET_INTEREST, True))
+    bank = bool(get(SEC_DEPOSITS, False))
     rev = get([t for t in SEC_REV if not (bank and "FromContract" in t[1])], True)
     ni, ocf, capex = (get(t, True) for t in (SEC_NI, SEC_OCF, SEC_CAPEX))
     eq, ca, cl, liab, cash = (get(t, False) for t in (SEC_EQUITY, SEC_CUR_ASSETS, SEC_CUR_LIAB, SEC_LIAB, SEC_CASH))
     last = lambda x: x[max(x)] if x else None
     out = {}
-    if rev and rev[max(rev)] and max(rev) in ni:
-        out["pm"] = ni[max(rev)] / rev[max(rev)]
+    both = max(set(rev) & set(ni), default=None)        # آخر سنة منشور فيها الاتنين
+    if both and rev[both] and (_days_between(both, today.isoformat()) or 0) <= SEC_MAX_AGE_DAYS:
+        out["pm"] = ni[both] / rev[both]
     for k, v in (("ni", last(ni)), ("eq", last(eq) or None), ("liab", last(liab)), ("cash", last(cash)),
                  ("rg", _yearly_growth(rev)), ("eg", _yearly_growth(ni))):
         if v is not None:
@@ -447,18 +448,23 @@ def fundamentals_from_facts(facts, today=None):
     return out or None
 
 
-def sec_fundamentals(sym):
-    """الأرقام اللي نقدر نستخرجها بالحرف من XBRL بتاع 20-F/10-K — بدون أي تخمين."""
+def sec_facts(sym):
+    """companyfacts الخام من SEC، أو None."""
     cik = sec_cik(sym)
     if not cik:
         return None
     try:
         req = urllib.request.Request("https://data.sec.gov/api/xbrl/companyfacts/CIK%010d.json" % cik,
                                      headers={"User-Agent": SEC_UA_HEADER})
-        facts = json.load(urllib.request.urlopen(req, timeout=30)).get("facts", {})
+        return json.load(urllib.request.urlopen(req, timeout=30)).get("facts", {})
     except Exception:
         return None
-    return fundamentals_from_facts(facts)
+
+
+def sec_fundamentals(sym):
+    """الأرقام اللي نقدر نستخرجها بالحرف من XBRL بتاع 20-F/10-K — بدون أي تخمين."""
+    facts = sec_facts(sym)
+    return fundamentals_from_facts(facts) if facts else None
 
 
 def rules_bridge(stocks, spy20d, top_n=12):
