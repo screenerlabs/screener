@@ -226,11 +226,13 @@ try {
   const p = await open('US', 'simple');
   const got = await p.evaluate(async base => {
     const g = f => fetch(base + f + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-    return { v: await g('version.json'), us: await g('data/api/scan.json'), eg: await g('data/api/egx/scan.json'), news: await g('data/api/news.json') };
+    return { v: await g('version.json'), us: await g('data/api/scan.json'), eg: await g('data/api/egx/scan.json'), news: await g('data/api/news.json'), news2: await fetch('https://raw.githubusercontent.com/screenerlabs/screener/main/data/news.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null) };
   }, BASE);
   await done(p);
   version = got.v || {};
-  files.news = got.news;
+  // الصفحة بتاخد أحدث نسخة أخبار من الاتنين (loadNews)، فالمقارنة لازم تبقى بنفس النسخة
+  const at = x => Date.parse((x && (x.generated_at || x.updated)) || '') || 0;
+  files.news = at(got.news2) > at(got.news) && got.news2.tickers ? got.news2 : got.news;
   files.names = ((got.us && got.us.stocks) || []).map(r => [r.ticker, r.name]);
   for (const [m, d] of [['US', got.us], ['EGX', got.eg]]) {
     files[m] = { rows: new Map(((d && d.stocks) || []).map(r => [r.ticker, Object.assign({}, r, m === 'US' ? { plan: r.plan } : {})])), date: S.sessionOf(d, m) };

@@ -1815,6 +1815,7 @@ function render() {
   applyStrat();
   try { bandDefault(); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "trades"].includes(state.tab)) state.tab = "dlong";
+  if (STRAT === "fade" && !["dfade", "trades"].includes(state.tab)) state.tab = "dfade";   /* من غيرها أول فتح للأكثر نشاطاً كان بيعرض كروت Long */
   if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
@@ -3451,7 +3452,7 @@ function pointsHTML(s, body) {
     [(z => L(`أقرب دعم ${z(x.sup, "مفيش")} · أقرب مقاومة ${z(x.res ?? x.target ?? x.sh?.res, "مفيش")}`, `Nearest support ${z(x.sup, "none")} · nearest resistance ${z(x.res ?? x.target ?? x.sh?.res, "none")}`))((v, no) => n(v) == null ? no : f2(v)), ""],
     [L(`التقدير الجديد ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join("، ") : ""}`, `New score ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join(", ") : ""}`), x.grade === "A" ? "g" : x.grade === "B" ? "y" : "r"],
     [x.sup && x.pBounce != null ? L(`احتمال الارتداد ${pp(x.pBounce)} · العائد ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · الدعم مكسور" : ""}`, `Bounce odds ${pp(x.pBounce)} · reward ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · support broken" : ""}`) : x.sup && s.price ? L(`السعر فوق أقرب دعم بـ${f2((s.price / x.sup - 1) * 100)}%`, `Price is ${f2((s.price / x.sup - 1) * 100)}% above the nearest support`) : L("مش متاح", "Not available"), x.broken ? "r" : x.near && x.pBounce >= .5 ? "g" : "y"],
-    [L(`الدرجة المالية ${s.score ?? "—"} من 100 ${dqPct(s) == null ? "" : `· البيانات ${dqTxt(s)}`}`, `Financial score ${s.score ?? "—"} of 100 ${dqPct(s) == null ? "" : `· data ${dqTxt(s)}`}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
+    [s.score == null ? L("مفيش درجة مالية: بيانات الشركة المنشورة مش كفاية", "No financial score: not enough published company data") : L(`الدرجة المالية ${s.score} من 100 ${dqPct(s) == null ? "" : `· البيانات ${dqTxt(s)}`}`, `Financial score ${s.score} of 100 ${dqPct(s) == null ? "" : `· data ${dqTxt(s)}`}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
     [L(`${x.trend ? `الاتجاه ${tr} · ` : ""}ATR ${f2(x.atr)}${(x.red || []).length ? " · فيه تحذيرات" : ""}`, `${x.trend ? `Trend ${tr} · ` : ""}ATR ${f2(x.atr)}${(x.red || []).length ? " · has warnings" : ""}`), x.trend === "up" ? "g" : x.trend === "down" ? "r" : "y"],
     [news.length ? L(`${news.length} خبر · ${({ positive: "إيجابي", negative: "سلبي", neutral: "محايد" })[d.newsVerdict] || "من غير حكم"}`, `${news.length} news · ${d.newsVerdict || "no verdict"}`) : L("مفيش خبر حديث", "No recent news"), d.newsVerdict === "positive" ? "g" : d.newsVerdict === "negative" ? "r" : ""]
   ];
