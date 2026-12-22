@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-22T06:54:37.465Z",
+  "symbols": 246,
+  "from": "2024-12-17",
+  "to": "2026-12-21",
+  "rank_top_bottom_vs_spy": {
+    "5": {
+      "sessions": 5,
+      "days": 499,
+      "top": {
+        "n": 499,
+        "meanPct": 0.049,
+        "hitPct": 55.1,
+        "sePct": 0.07,
+        "t": 0.7,
+        "note": "أعلى 10% في الترتيب: متوسط عائد النافذة لكل يوم"
+      },
+      "bottom": {
+        "n": 499,
+        "meanPct": 0.866,
+        "hitPct": 61.9,
+        "sePct": 0.156,
+        "t": 5.57,
+        "note": "أقل 10% في الترتيب"
+      },
+      "spy": {
+        "n": 499,
+        "meanPct": 0.209,
+        "hitPct": 56.3,
+        "sePct": 0.098,
+        "t": 2.13
+      },
+      "spread_top_minus_bottom": {
+        "n": 499,
+        "meanPct": -0.817,
+        "hitPct": 37.1,
+        "sePct": 0.145,
+        "t": -5.63
+      },
+      "top_excess_vs_spy": {
+        "n": 499,
+        "meanPct": -0.16,
+        "hitPct": 43.9,
+        "sePct": 0.094,
+        "t": -1.69
+      },
+      "bottom_excess_vs_spy": {
+        "n": 499,
+        "meanPct": 0.657,
+        "hitPct": 58.7,
+        "sePct": 0.128,
+        "t": 5.14
+      },
+      "avg_names_top": 23,
+      "avg_names_bottom": 23
+    },
+    "20": {
+      "sessions": 20,
+      "days": 484,
+      "top": {
+        "n": 484,
+        "meanPct": 0.499,
+        "hitPct": 59.1,
+        "sePct": 0.128,
+        "t": 3.91,
+        "note": "أعلى 10% في الترتيب: متوسط عائد النافذة لكل يوم"
+      },
+      "bottom": {
+        "n": 484,
+        "meanPct": 3.333,
+        "hitPct": 66.1,
+        "sePct": 0.327,
+        "t": 10.18,
+        "note": "أقل 10% في الترتيب"
+      },
+      "spy": {
+        "n": 484,
+        "meanPct": 0.904,
+        "hitPct": 62.8,
+        "sePct": 0.185,
+        "t": 4.88
+      },
+      "spread_top_minus_bottom": {
+        "n": 484,
+        "meanPct": -2.834,
+        "hitPct": 34.5,
+        "sePct": 0.314,
+        "t": -9.02
+      },
+      "top_excess_vs_spy": {
+        "n": 484,
+        "meanPct": -0.405,
+        "hitPct": 44.6,
+        "sePct": 0.196,
+        "t": -2.07
+      },
+      "bottom_excess_vs_spy": {
+        "n": 484,
+        "meanPct": 2.429,
+        "hitPct": 58.7,
+        "sePct": 0.315,
+        "t": 7.72
+      },
+      "avg_names_top": 23,
+      "avg_names_bottom": 23
+    }
+  }
+}

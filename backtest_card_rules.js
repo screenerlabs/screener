@@ -138,6 +138,8 @@ const stats = xs => {
   const syms = fs.readFileSync(listFile, "utf8").split(/\s+/).map(s => s.trim().toUpperCase()).filter(Boolean);
   const map = await secMap();
   const spy = await bars("SPY");
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const fwdOf = (D, i, h) => (i + h < D.b.length ? D.b[i + h][4] / D.b[i][4] - 1 : null);
   const data = {};
   for (const s of syms) {
     try {
@@ -151,6 +153,10 @@ const stats = xs => {
   const spyIdx = new Map(spy.map((r, i) => [r[0], i]));
   const start = spy.length - YEARS * 252;
   const card = { A: [], B: [] }, legacy = { A: [], B: [] }, byYear = {}, deciles = Array.from({ length: 10 }, () => []);
+  /* سؤال المستخدم: هل ترتيب اللوحة بيمشي مع الأداء الحقيقي؟ أعلى 10% مقابل أقل 10%، على 5 و20 جلسة،
+     والفرق عن SPY في نفس النافذة. بيقيس الترتيب نفسه اللي الصفحة بتعرضه (newRank)، من غير أي تغيير في القواعد. */
+  const HZ = [5, 20];
+  const topBot = {}; HZ.forEach(h => { topBot[h] = []; });
   const busyUntil = {}, busyLegacy = {};   // one open trade per name at a time (no stacking the same name)
   let noPlan = 0, skippedOpen = 0;
   for (let di = Math.max(260, start); di < spy.length - 1; di++) {
@@ -166,6 +172,23 @@ const stats = xs => {
       U.push({ t: s, i, x, dilution: !!(f && f.dil) });
     }
     R.rankList(U);
+    /* عائد كل نافذة للـSPY من نفس اليوم، عشان المقارنة تبقى على نفس الجلسات */
+    const spyH = {}; HZ.forEach(h => { spyH[h] = di + h < spy.length ? spy[di + h][4] / spy[di][4] - 1 : null; });
+    const ranked = U.filter(s => s.x.newRank != null);
+    if (ranked.length >= 20) {
+      const ord = ranked.slice().sort((a, b) => b.x.newRank - a.x.newRank);
+      const k = Math.max(1, Math.floor(ord.length / 10));
+      const topSet = ord.slice(0, k), botSet = ord.slice(ord.length - k);
+      HZ.forEach(h => {
+        const sp = spyH[h];
+        if (sp == null) return;
+        const rTop = [], rBot = [];
+        for (const s of topSet) { const v = fwdOf(data[s.t], s.i, h); if (v != null) rTop.push(v); }
+        for (const s of botSet) { const v = fwdOf(data[s.t], s.i, h); if (v != null) rBot.push(v); }
+        if (!rTop.length || !rBot.length) return;
+        topBot[h].push({ day, top: mean(rTop), bottom: mean(rBot), spy: sp, nTop: rTop.length, nBot: rBot.length });
+      });
+    }
     for (const s of U) {
       s.x.grade = R.gradeBuy(s);
       const D = data[s.t], j = s.i + 20;
@@ -196,6 +219,22 @@ const stats = xs => {
     legacy_same_signals: { A: stats(legacy.A), B: stats(legacy.B) },
     card_by_year: Object.fromEntries(Object.entries(byYear).map(([y, v]) => [y, stats(v)])),
     rank_deciles_fwd20: deciles.map((v, k) => Object.assign({ decile: k + 1 }, stats(v))),
+    rank_top_bottom_vs_spy: Object.fromEntries(HZ.map(h => {
+      const rowsH = topBot[h];
+      const top = rowsH.map(r => r.top), bottom = rowsH.map(r => r.bottom), sp = rowsH.map(r => r.spy);
+      const spread = rowsH.map(r => r.top - r.bottom), topEx = rowsH.map(r => r.top - r.spy), botEx = rowsH.map(r => r.bottom - r.spy);
+      return [String(h), {
+        sessions: h, days: rowsH.length,
+        top: Object.assign(stats(top), { note: "أعلى 10% في الترتيب: متوسط عائد النافذة لكل يوم" }),
+        bottom: Object.assign(stats(bottom), { note: "أقل 10% في الترتيب" }),
+        spy: stats(sp),
+        spread_top_minus_bottom: stats(spread),
+        top_excess_vs_spy: stats(topEx),
+        bottom_excess_vs_spy: stats(botEx),
+        avg_names_top: rowsH.length ? +(rowsH.reduce((a, r) => a + r.nTop, 0) / rowsH.length).toFixed(1) : 0,
+        avg_names_bottom: rowsH.length ? +(rowsH.reduce((a, r) => a + r.nBot, 0) / rowsH.length).toFixed(1) : 0
+      }];
+    })),
     signals_without_plan: noPlan, skipped_at_open: skippedOpen,
     caveats: ["universe = today's listed names: survivorship bias, results are too high",
       "news is not available historically, so the negative-news block is never applied",
