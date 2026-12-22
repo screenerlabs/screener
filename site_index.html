@@ -2618,7 +2618,7 @@ function pickAsDay(s, i) {
       ${(x.missingFin || (x.noFundWhy && x.grade == null)) ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
     ${(x.noFundWhy && !x.grade) ? `<p class="small"><b class="down">${esc(x.noFundWhy)}</b></p>` : ""}
     ${evLine(s)}
-    ${newsLine(s)}
+    ${newsLine(s)}${mOf(s) === "US" ? aiNewsHTML(s.t) : ""}
     ${noPlan ? `<p class="small"><b class="down">${L(`مفيش خطة: ${x.noTarget || x.planWhy || "مفيش مقاومة فوق الدخول تحقق 1:2 على أي فريم"} — مفيش دخول ولا هدف ولا ستوب.`, `No plan: ${x.noTarget || "no resistance above the entry reaches 1:2 on any frame"} — no entry, no target, no stop.`)}</b></p>` : ""}
     <p class="small"${noPlan ? ' style="display:none"' : ""}><b>${L(`${x.frame ? "الهدف: أول مقاومة تحقق 1:2 — فريم " + FRN(x.frame) : (tgtIs4Atr ? "الهدف: 4 ATR فوق الدخول" : "الهدف: ضعف مسافة الستوب")} · أقصى مدة ${x.maxDays || 20} جلسة`, `${x.frame ? "Target: first resistance at 1:2 — " + FRN(x.frame) : (tgtIs4Atr ? "Target: 4 ATR above entry" : "Target: 2x the stop distance")} · max ${x.maxDays || 20} sessions`)}</b>
       · ${L("الدخول عند السعر الحالي، والستوب تحت الدخول بـ 2 ATR (بأرضية 2%):", "Entry at the current price, stop 2 ATR under it (2% floor):")}</p>
@@ -2756,6 +2756,21 @@ function marketEventsLine() {
   if (!nx.length) return "";
   const txt = nx.map(e => `${esc(e.date.slice(5))} ${esc(e.event.slice(0, 34))}`).join(" · ");
   return `<div class="calnote">${L("أحداث السوق الجاية: ", "Upcoming market events: ")}${txt}<br><span class="small">${L("تقويم وقياس تاريخي — مش توقع لنتيجة الخبر.", "A calendar and a historical measurement — not a forecast of the outcome.")}</span></div>`;
+}
+/* قراية Claude للخبر (news_ratings.py): أهم خبر متقيّم عند السهم. عرض بس، ومالهاش أي تأثير على الاختيار أو الخطة أو الترتيب */
+const AI_IMP = { high: ["مهم جداً", "High importance"], medium: ["أهمية متوسطة", "Medium importance"], low: ["أهمية ضعيفة", "Low importance"], routine: ["خبر روتيني", "Routine"] };
+const AI_DIR = { up: ["دعم للسعر ▲", "Supports the price ▲"], down: ["ضغط على السعر ▼", "Weighs on the price ▼"], unclear: ["الاتجاه مش واضح", "Direction unclear"], none: ["من غير تأثير متوقع", "No effect expected"] };
+function aiNewsHTML(t) {
+  const rank = ["high", "medium", "low", "routine"];
+  const it = ((newsOf(t) || {}).items || []).filter(x => x && x.ai && AI_IMP[x.ai.imp] && AI_DIR[x.ai.dir])
+    .sort((a, b) => rank.indexOf(a.ai.imp) - rank.indexOf(b.ai.imp) || String(b.at || "").localeCompare(String(a.at || "")))[0];
+  if (!it) return "";
+  const a = it.ai, link = /^https?:\/\//i.test(it.link || "") ? it.link : "";
+  const head = esc(String(it.headline || "").slice(0, 150));
+  return `<div class="small newsx" data-ainews="${esc(a.imp)}"><b>${L("Claude قرا الخبر", "Claude read the news")}</b> <span class="chip ${a.imp === "high" ? "warn" : ""}">${L(...AI_IMP[a.imp])}</span> <span class="chip">${L(...AI_DIR[a.dir])}</span>
+    <div dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${head}</a>` : head} <small>· ${esc(String(it.at || "").slice(0, 10))}</small></div>
+    <div><b>${L("ليه:", "Why:")}</b> ${esc(L(a.why_ar, a.why_en))}</div>
+    <small>${a.basis === "article" ? L("من نص الخبر.", "From the full story.") : L("من عنوان الخبر بس.", "From the headline only.")} ${L("شرح للخبر، مش توقع للحركة ولا نصيحة شراء أو بيع.", "It explains the news. Not a forecast of the move, and not advice to buy or sell.")}</small></div>`;
 }
 const newsOf = t => ((state.news && state.news.tickers) ? state.news.tickers[String(t || "").toUpperCase()] : null) || null;
 function newsLine(s) {
@@ -4157,7 +4172,7 @@ function dayLongCard(r, i, kind) {
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
   return `<div class="pick" data-dayrow="${i}">${daySignalLine(r)}<div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="up">${pct2(r.chg)}</small></span></div>
 
-    ${r.g ? newsHTML(r.g, r) + orbHTML(r.g) : ""}
+    ${r.g ? newsHTML(r.g, r) + aiNewsHTML(r.t) + orbHTML(r.g) : ""}
     <p>${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
     ${daySetupHTML(r, !!p)}
     ${dayChartHTML(r, { plan: r.g && r.g.plan, lines: (r.g && r.g.orHigh != null ? [{ v: r.g.orHigh, col: "#8a63d2", label: L("أعلى 15د", "15m high") }, { v: r.g.orLow, col: "#8a63d2", label: L("أقل 15د", "15m low") }] : []) })}
