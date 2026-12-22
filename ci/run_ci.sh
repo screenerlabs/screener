@@ -29,6 +29,7 @@ if [ -n "$CHROME" ] && node -e "require.resolve('puppeteer-core')" >/dev/null 2>
   CHROME_PATH="$CHROME" node ci/page_smoke.mjs --site "$SITE" --build "$BUILD" --base "/$REPONAME" --ref "$REF"
   CHROME_PATH="$CHROME" node ci/session_smoke.mjs --site "$SITE" --build "$BUILD"
   CHROME_PATH="$CHROME" node ci/mobile_overflow.mjs --site "$SITE" --build "$BUILD" --base "/$REPONAME"
+  CHROME_PATH="$CHROME" node ci/resume_smoke.mjs --site "$SITE" --build "$BUILD" --base "/$REPONAME"
 else
   echo "skipped: no Chrome or no puppeteer-core here (npm install --no-save puppeteer-core@23)"
   [ -n "${CI:-}" ] && { echo "::error::the smoke test must run in CI"; exit 1; }

@@ -1269,6 +1269,24 @@ async function pollBoard() {
 setTimeout(pollBoard, 1500);
 try { buildLine(""); } catch (e) {}
 setInterval(pollBoard, 60000);
+/* أيقونة الموبايل: الآيفون بيجمّد الصفحة وهي في الخلفية ويرجّعها زي ما كانت من غير تحميل، فالعدّاد اللي فوق بيكون واقف
+   والداتا القديمة بتفضل على الشاشة. أول ما الصفحة ترجع قدامك (أو النت يرجع) بنجيب النسخة واللوحة والأخبار على طول.
+   الاختبار: ci/resume_smoke.mjs */
+let _hiddenAt = 0, _wokeAt = 0;
+async function wakeUp() {
+  const now = Date.now();
+  if (document.hidden || now - _wokeAt < 3000) return;
+  _wokeAt = now;
+  const away = _hiddenAt ? now - _hiddenAt : 0;
+  _hiddenAt = 0;
+  await pollBoard();                          /* لو فيه نسخة أحدث من الصفحة نفسها بيتنقل عليها */
+  if (!busy) hydratePicks();
+  loadNews(); loadEvents();
+  if (away > 600000) requestRefresh(false);   /* غاب أكتر من 10 دقايق = فتحة جديدة: نطلب فحص زي أول فتح */
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) _hiddenAt = Date.now(); else wakeUp(); });
+addEventListener("pageshow", e => { if (e.persisted) wakeUp(); });
+addEventListener("online", wakeUp);
 function ageText(iso) {
   const t = Date.parse(iso || "");
   if (!t) return "";
