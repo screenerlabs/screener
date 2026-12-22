@@ -266,6 +266,11 @@ await t("ملخص كل قسم تحت عنوانه", () => {
   assert.ok(of("الأخبار").includes("خبر"), of("الأخبار"));
 });
 
+await t("لينك TradingView بيفتح على نفس فريم شارت الكارت", () => {
+  assert.ok(ctx.maCard(payloadRow(), 0).includes("?symbol=OHI&interval=D"), "الأكثر نشاطاً يومي");
+  assert.ok(ctx.dayLongCard(scanRow(), 0, "long").includes("&interval=5\""), "الجاينرز 5 دقايق");
+});
+
 console.log(n + " tests passed");
 process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
