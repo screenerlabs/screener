@@ -4815,9 +4815,8 @@ async function autoStep() {
   autoLast = Date.now(); autoErr = "";
   try {
     if (isEG()) {
-      /* المصري: Long بيقرا اللوحة المصرية؛ Gainers أمريكي بالكامل وLosers محتاج مصدر خمس دقايق مصري */
       if (STRAT === "simple") await autoBoard();
-      else { autoErr = STRAT === "advanced" ? L("Gainers أمريكي بس", "Gainers is US-only") : L("Losers مستني مصدر مصري", "Losers has no EG source yet"); }
+      else render();   /* صاعدة ونازلة مصر: الرسمة نفسها بتجيب آخر ملف منشور */
     }
     else if (STRAT === "fade") { if (isEG()) await fadeCheck({ quiet: true }); else await dayScan("short", true); }
     else if (STRAT === "advanced") {
