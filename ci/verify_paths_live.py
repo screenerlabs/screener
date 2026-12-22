@@ -48,10 +48,15 @@ def main(argv=None):
             continue
         paths.append(rel)
     # تشغيل الأمريكي لازم يسيب شموع المصري زي ما هي (قاعدة التوارث في مسار النشر)
+    egx_soft = False
     if a.market != "egx":
         et = verify_page.first_ticker(a.site, "egx")
         if et:
-            paths.append("data/api/egx/tech/" + et + ".json")
+            if os.path.isdir(os.path.join(a.site, "data", "api", "egx", "tech")):
+                paths.append("data/api/egx/tech/" + et + ".json")
+            else:
+                egx_soft = True
+                print("WARN data/api/egx/tech — لوحة مصر منشورة من غير شموع (عطل عندها) — تحذير مش مانع")
     for pre in tmpl:
         if pre.startswith("data/api/egx/") and a.market != "egx":
             print("SKIP %s<t>.json — لوحة مصر مش من مسؤولية تشغيل الأمريكي" % pre)

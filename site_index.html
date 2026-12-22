@@ -1284,6 +1284,12 @@ function boardAge() {
   if (mins < 1) return L("بيانات اللوحة حالاً", "Board data just now");
   if (mins < 60) return L(`بيانات اللوحة من ${mins} دقيقة`, `Board data ${mins} min old`);
   const h = Math.floor(mins / 60), r = mins % 60;
+  if (mins >= 180) {
+    /* لوحة قديمة: بنقول التاريخ نفسه مش «من كام ساعة» بس */
+    const d = `${m[3]}-${m[2]} ${m[4]}:${m[5]}`;
+    return L(`⚠️ بيانات اللوحة قديمة — آخر تحديث ناجح ${d} (منذ ${h} ساعة). مش بيانات النهارده.`,
+             `⚠️ Board data is stale — last successful update ${d} (${h}h ago). This is not today's data.`);
+  }
   return L(`بيانات اللوحة من ${h} ساعة${r ? " و" + r + " دقيقة" : ""}`, `Board data ${h}h${r ? " " + r + "m" : ""} old`);
 }
 /* الحالة بكلمتين واضحتين: الاتجاه، وفين السعر من المتوسطين، وحركة النهارده — عشان ما يبانش تناقض */
@@ -2442,7 +2448,10 @@ async function loadChart(box, t) {
     if (!r.ok) throw new Error(String(r.status));
     const j = await r.json();
     const bars = j.bars || (j.tech && j.tech.bars) || [];
-    box.innerHTML = svgChart(bars, s) + `<p class="small">${L("الدعوم والمقاومة والدخول والستوب والهدف هي نفس الأرقام اللي على الكارت. بيانات يومية، مش لحظية.", "Support, resistance, entry, stop and target are the same numbers as the card. Daily data, not live.")}</p>`;
+    const srcNote = j.barsSource === "ranking"
+      ? `<p class="small">${L("الشموع دي من مجموعة الترتيب (40 جلسة)، مش من التحليل العميق — التحليل العميق للسهم ده مرجّعش شموع في الفحص الأخير.", "These bars come from the ranking set (40 sessions), not the deep analysis — the deep pass returned no bars for this name in the last scan.")}</p>`
+      : "";
+    box.innerHTML = svgChart(bars, s) + `<p class="small">${L("الدعوم والمقاومة والدخول والستوب والهدف هي نفس الأرقام اللي على الكارت. بيانات يومية، مش لحظية.", "Support, resistance, entry, stop and target are the same numbers as the card. Daily data, not live.")}</p>` + srcNote;
   } catch (e) {
     box.innerHTML = `<p class="small">${L("مفيش تاريخ سعري منشور للسهم ده لسه.", "No published price history for this name yet.")}</p>`;
   }

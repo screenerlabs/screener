@@ -2864,16 +2864,18 @@ def main():
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             # لو التحليل العميق رجّع شموع فاضية، بنستخدم شموع الترتيب (نفس المصدر اللي اللوحة بتتحسب منه)
+            _src = "deep" if r.get("bars40") else "ranking"
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
-                       api_tech(r, r.get("bars40") or r.get("_hist40") or [], spy20,
-                                (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
+                       {**api_tech(r, r.get("bars40") or r.get("_hist40") or [], spy20,
+                                   (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")), "barsSource": _src})
             _tech_done.add(r["t"])
         # كل سهم على اللوحة بيتنشر له ملف شموع، عشان كارت «الأكثر نشاطاً» يلاقي شارته زي كارت الطويل
         for r in rows:
             if r.get("t") in _tech_done or not r.get("_hist40"):
                 continue
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
-                       api_tech(r, r["_hist40"], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
+                       {**api_tech(r, r["_hist40"], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")),
+                        "barsSource": "ranking"})
     if args.site:
         store = load_perf(args.site)
         perf_log(store, results)

@@ -214,10 +214,16 @@ def page_path_fails(site, market):
         paths.append(rel)
     # قاعدة التوارث: تشغيل الأمريكي مابيمسحش ملفات المصري — ولو لوحة مصر موجودة في الموقع،
     # شموعها لازم تكون منشورة كمان (كل workflow بيستبدل اللي هو مسؤول عنه بس)
+    egx_tech_soft = False
     if market != "egx":
         et = first_ticker(site, "egx")
         if et:
-            paths.append("data/api/egx/tech/" + et + ".json")
+            if os.path.isdir(os.path.join(site, "data", "api", "egx", "tech")):
+                paths.append("data/api/egx/tech/" + et + ".json")
+            else:
+                # مصر لسه مش بتنشر شموعها (عطل مصدر عندها) — تحذير مش مانع، ولما ترجع تنشر يبقى مانع تاني
+                egx_tech_soft = True
+                checks.append(("data/api/egx/tech/<t>.json", "WARN", "لوحة مصر منشورة من غير شموع — تحذير لحد ما رنها ينجح"))
         else:
             checks.append(("data/api/egx/tech/<t>.json", "SKIP", "مفيش لوحة مصر في الموقع ده"))
     t = first_ticker(site, market)
