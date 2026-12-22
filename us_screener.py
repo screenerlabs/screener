@@ -2788,8 +2788,19 @@ def main():
         try:
             import freeze_log
             _build = (os.environ.get("GITHUB_SHA") or "")[:7] or "local"
-            _p = freeze_log.write(args.site, _scan, _build)
-            log("  سجل التجميد: %s" % os.path.basename(_p))
+            # ملفات السجل المنشورة بتتنقل قبل الكتابة — المجلد بيتولد من جديد كل رن
+            _n, _skip, _err = freeze_log.carry(args.site, os.environ.get("BH_LIVE_BASE") or freeze_log.LIVE_BASE)
+            if _err:
+                log("  ::notice:: سجل التجميد: النقل من الحي ما اشتغلش (%s) — الملفات القديمة مش معانا في البناء ده" % _err)
+            elif _n or _skip:
+                log("  سجل التجميد: نقلت %d ملف من الحي · تخطيت %d" % (_n, len(_skip)))
+                for _s in _skip[:5]:
+                    log("    متخطي: %s" % _s)
+            _p, _why = freeze_log.write(args.site, _scan, _build)
+            if _p:
+                log("  سجل التجميد: %s" % os.path.basename(_p))
+            else:
+                log("  سجل التجميد: مفيش تسجيل — %s" % _why)
         except Exception as e:
             log("  تحذير: سجل التجميد ما اتكتبش: %s" % e)
         publish_json(os.path.join(args.site, "data", "api", "scan.json"), _scan, rows=rows, min_ratio=0.5, board=True)

@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""سجل التجميد: صورة يومية من البايلود المنشور، append-only.
+"""سجل التجميد: صورة أول جلسة لكل يوم من البايلود المنشور، append-only.
 
-- ملف لكل يوم في data/freeze/YYYY-MM-DD.NN.json — إعادة نفس اليوم تعمل NN جديد، مفيش overwrite
-  (الملف بيتفتح بـ"x" فلو موجود الكتابة بترفض من نظام الملفات نفسه).
-- كل صف: وقت UTC والقاهرة، الجلسة، الرمز، التقدير، الدرجة المالية، السعر وقت التسجيل، ومرجع البايلود.
+القواعد:
+- تاريخ الجلسة بيتحدد من توقيت البيانات نفسها (generated_at) في توقيت نيويورك،
+  مش من تاريخ القاهرة. UTC والقاهرة حقول عرض/تدقيق بس.
+- السناب شوت اللي مش جلسة شغالة (مقفولة/قبل الفتح/بعد الإغلاق) ما بيتسجلش خالص — بيتخطى.
+  السناب شوت لجلسة قديمة (أقدم من آخر جلسة مسجلة) بيتخطى هو كمان.
+- أول تسجيل لكل (سوق، جلسة، سهم) بس. أي محاولة تانية لنفس المفتاح بتترفض.
+- الملف بيتفتح بـ"x" فمستحيل يكتب فوق ملف موجود.
+- التخزين دائم: carry() بينقل ملفات السجل المنشورة من الموقع الحي قبل الكتابة،
+  ومفيش backfill ومفيش صف بيتخترع.
 """
 import datetime as dt
 import json
 import os
+import urllib.request
 
 try:
     from zoneinfo import ZoneInfo
+    ET = ZoneInfo("America/New_York")
     CAIRO = ZoneInfo("Africa/Cairo")
 except Exception:                                    # احتياطي لو zoneinfo مش متاح
+    ET = dt.timezone(dt.timedelta(hours=-5), "ET")
     CAIRO = dt.timezone(dt.timedelta(hours=2), "Cairo")
+
+LIVE_BASE = "https://screenerlabs.github.io/screener"
+LIVE_STATE = "open"                                  # الحالة الوحيدة اللي بتتسجل
 
 
 def _iso(when):
@@ -25,48 +37,166 @@ def _cairo(when):
     return when.astimezone(CAIRO).strftime("%Y-%m-%dT%H:%M:%S%z")
 
 
-def snapshot(payload, build, when=None):
-    """الصفوف اللي بتتكتب في ملف اليوم."""
+def _parse_ts(v):
+    """ISO 8601 UTC من البايلود -> datetime واعي. None لو مش صالح."""
+    if not isinstance(v, str) or not v.strip():
+        return None
+    s = v.strip().replace("Z", "+00:00")
+    try:
+        d = dt.datetime.fromisoformat(s)
+    except Exception:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)
+    return d.astimezone(dt.timezone.utc)
+
+
+def _is_trading_day(d):
+    try:
+        import market_calendar as mc
+        return bool(mc.us_is_trading_day(d))
+    except Exception:
+        return d.weekday() < 5
+
+
+def session_date(payload, when=None):
+    """تاريخ الجلسة اللي البيانات دي بتمثلها — من generated_at نفسه، مش من ساعة الكتابة.
+
+    البيانات اللي بعد الإغلاق بتمثل آخر جلسة تداول اتنفذت، واللي جوه الجلسة بتمثل جلسة
+    نفس اليوم في نيويورك. لو مفيش generated_at صالح -> None (ومنكتبش حاجة).
+    """
+    gen = _parse_ts((payload or {}).get("generated_at"))
+    if gen is None:
+        return None
+    d = gen.astimezone(ET).date()
+    while not _is_trading_day(d):
+        d -= dt.timedelta(days=1)
+    return d.isoformat()
+
+
+def snapshot(payload, build, when=None, market="US"):
+    """الصفوف اللي بتتكتب في ملف الجلسة."""
     when = when or dt.datetime.now(dt.timezone.utc)
+    sess = session_date(payload)
     rows = []
     for s in (payload or {}).get("stocks") or []:
         t = s.get("ticker")
         if not t:
             continue
         rows.append({
-            "t": t, "grade": s.get("grade"), "fin": s.get("fin"), "price": s.get("price"),
-            "at_utc": _iso(when), "at_cairo": _cairo(when), "session": (payload or {}).get("session"),
+            "t": t, "market": market, "session": sess,
+            "grade": s.get("grade"), "fin": s.get("fin"), "price": s.get("price"),
+            "plan": ({"target": (s.get("plan") or {}).get("target"),
+                      "stop": (s.get("plan") or {}).get("stop")} if s.get("plan") else None),
+            "at_utc": _iso(when), "at_cairo": _cairo(when),
+            "state": (payload or {}).get("session"),
             "build": build, "generated_at": (payload or {}).get("generated_at"),
         })
-    return {"day": when.astimezone(CAIRO).strftime("%Y-%m-%d"), "written_at": _iso(when),
-            "build": build, "generated_at": (payload or {}).get("generated_at"),
-            "session": (payload or {}).get("session"), "rows": rows}
+    return {"session": sess, "market": market, "written_at": _iso(when), "build": build,
+            "generated_at": (payload or {}).get("generated_at"),
+            "state": (payload or {}).get("session"), "rows": rows}
 
 
-def write(site, payload, build, when=None):
-    """يكتب ملف اليوم ويرجّع مساره. ممنوع يكتب فوق ملف موجود — بيروح لـseq جديد."""
-    when = when or dt.datetime.now(dt.timezone.utc)
-    snap = snapshot(payload, build, when)
-    folder = os.path.join(site, "data", "freeze")
+def _folder(site):
+    return os.path.join(site, "data", "freeze")
+
+
+def _write_index(site):
+    """فهرس الملفات — عشان النشر اللي بعده يعرف ينقل إيه من غير ما يخمّن أسماء."""
+    folder = _folder(site)
+    names = sorted(n for n in os.listdir(folder) if n.endswith(".json") and n != "index.json")
+    with open(os.path.join(folder, "index.json"), "w", encoding="utf-8") as f:
+        json.dump({"files": names, "updated": _iso(dt.datetime.now(dt.timezone.utc))}, f, ensure_ascii=False)
+    return names
+
+
+def write(site, payload, build, when=None, market="US"):
+    """يكتب ملف الجلسة ويرجّع (المسار, None) أو (None, سبب التخطي)."""
+    state = (payload or {}).get("session")
+    if state != LIVE_STATE:
+        return None, "skipped: session=%s — مش جلسة شغالة" % (state,)
+    sess = session_date(payload)
+    if not sess:
+        return None, "skipped: مفيش generated_at صالح في البايلود"
+    snaps = load_all(site)
+    for sn in snaps:
+        if sn.get("market") == market and sn.get("session") == sess:
+            return None, "skipped: %s %s متسجلة خلاص (أول تسجيل بس)" % (market, sess)
+    prev = [sn.get("session") for sn in snaps if sn.get("market") == market and sn.get("session")]
+    if prev and sess < max(prev):
+        return None, "skipped: جلسة %s أقدم من آخر جلسة مسجلة %s" % (sess, max(prev))
+    snap = snapshot(payload, build, when, market)
+    folder = _folder(site)
     os.makedirs(folder, exist_ok=True)
     seq = 1
     while True:
-        path = os.path.join(folder, "%s.%02d.json" % (snap["day"], seq))
+        path = os.path.join(folder, "%s.%02d.json" % (sess, seq))
         try:
             with open(path, "x", encoding="utf-8") as f:      # x = ممنوع الكتابة على موجود
                 json.dump(snap, f, ensure_ascii=False)
-            return path
+            _write_index(site)
+            return path, None
         except FileExistsError:
             seq += 1
 
 
+def _http_get(url, timeout=20):
+    try:
+        req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "besshawk-freeze"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+    except Exception:
+        return None
+
+
+def carry(site, base=None, fetch=None):
+    """بينقل ملفات السجل المنشورة من الموقع الحي للمجلد الجديد قبل الكتابة.
+
+    بيرجّع (عدد اللي اتنقل, قايمة أسماء اتخطت, سبب فشل أو None).
+    الملف اللي مش سناب شوت جلسة شغالة (أو اسمه مش تاريخ جلسته) بيتخطى — مفيش backfill.
+    """
+    base = (base or LIVE_BASE).rstrip("/")
+    fetch = fetch or _http_get
+    folder = _folder(site)
+    os.makedirs(folder, exist_ok=True)
+    idx = fetch(base + "/data/freeze/index.json")
+    if not idx:
+        return 0, [], None                       # مفيش سجل منشور لسه — أول مرة
+    try:
+        names = json.loads(idx.decode("utf-8")).get("files") or []
+    except Exception:
+        return 0, [], "فهرس السجل المنشور مش مقروء"
+    got, skipped = 0, []
+    for name in names:
+        if not name.endswith(".json") or "/" in name:
+            continue
+        body = fetch(base + "/data/freeze/" + name)
+        if not body:
+            skipped.append(name)
+            continue
+        try:
+            snap = json.loads(body.decode("utf-8"))
+        except Exception:
+            skipped.append(name)
+            continue
+        if snap.get("state") != LIVE_STATE or snap.get("session") != name.split(".")[0]:
+            skipped.append(name)
+            continue
+        with open(os.path.join(folder, name), "wb") as f:
+            f.write(body)
+        got += 1
+    if got:
+        _write_index(site)
+    return got, skipped, None
+
+
 def load_all(site):
-    folder = os.path.join(site, "data", "freeze")
+    folder = _folder(site)
     out = []
     if not os.path.isdir(folder):
         return out
     for name in sorted(os.listdir(folder)):
-        if not name.endswith(".json"):
+        if not name.endswith(".json") or name == "index.json":
             continue
         try:
             with open(os.path.join(folder, name), encoding="utf-8") as f:
@@ -77,23 +207,23 @@ def load_all(site):
 
 
 def first_per_day(snaps):
-    """أول تسجيل لكل يوم لكل سهم — عشان العينة ما تتحسبش مرتين."""
+    """أول تسجيل لكل (سوق، جلسة، سهم) — عشان العينة ما تتحسبش مرتين."""
     seen, rows = set(), []
-    for sn in sorted(snaps, key=lambda z: z.get("written_at") or ""):
+    for sn in sorted(snaps, key=lambda z: (z.get("session") or "", z.get("written_at") or "")):
         for r in sn.get("rows") or []:
-            key = (sn.get("day"), r.get("t"))
+            key = (sn.get("market") or "US", sn.get("session"), r.get("t"))
             if key in seen:
                 continue
             seen.add(key)
-            rows.append(dict(r, day=sn.get("day")))
+            rows.append(dict(r, session=sn.get("session"), market=sn.get("market") or "US"))
     return rows
 
 
 def performance(snaps, price_after, spy_after, min_samples=10):
     """مقارنة بعد N جلسة: متوسط العائد لكل تقدير من نفس سعر التسجيل، ونتيجة الخطة، ومقارنة SPY.
 
-    price_after(ticker, day) -> السعر بعد 20 جلسة أو None.
-    spy_after(day) -> عائد SPY في نفس الفترة أو None.
+    price_after(ticker, session) -> السعر بعد 20 جلسة أو None.
+    spy_after(session) -> عائد SPY في نفس الفترة أو None.
     """
     rows = first_per_day(snaps)
     out = {}
@@ -101,7 +231,7 @@ def performance(snaps, price_after, spy_after, min_samples=10):
         g = [r for r in rows if str(r.get("grade") or "").upper() == grade]
         got = []
         for r in g:
-            p0, p1 = r.get("price"), price_after(r.get("t"), r.get("day"))
+            p0, p1 = r.get("price"), price_after(r.get("t"), r.get("session"))
             if p0 and p1:
                 got.append((p1 / p0 - 1, r))
         if len(got) < min_samples:
@@ -109,7 +239,7 @@ def performance(snaps, price_after, spy_after, min_samples=10):
                           "why": "مش متاح: العينة %d أقل من %d" % (len(got), min_samples)}
             continue
         avg = sum(x[0] for x in got) / len(got)
-        spy = [spy_after(r.get("day")) for _ret, r in got]
+        spy = [spy_after(r.get("session")) for _ret, r in got]
         spy = [v for v in spy if v is not None]
         out[grade] = {"n": len(got), "avg": avg, "vs_spy": (avg - sum(spy) / len(spy)) if spy else None,
                       "why": ""}
@@ -121,7 +251,7 @@ def plan_outcome(rows, price_after):
     hit, miss, none = 0, 0, 0
     for r in rows:
         plan = r.get("plan") or {}
-        p1 = price_after(r.get("t"), r.get("day"))
+        p1 = price_after(r.get("t"), r.get("session"))
         if not plan or p1 is None:
             none += 1
             continue
