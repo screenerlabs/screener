@@ -124,6 +124,42 @@ class FinPipeline(unittest.TestCase):
         self.assertIsNone(U.next_earnings_date({}))
 
 
+    def test_levels_for_most_active_change_no_grade_plan_or_score(self):
+        """المستويات اللي بتنشر لمرشحي الأكثر نشاطاً عرض بس: مفيش تقدير ولا خطة ولا درجة اتغيّرت."""
+        def rows():
+            r = self._rows()
+            for x in r:                      # الاتنين مرشحين لقاعدة النشاط
+                x["dollar"] = 3e8
+                x["rel"] = 2.0
+                x["chg"] = 5.0
+            return r
+        a, b = rows(), rows()
+        U.rank_pool(a, dict(CFG))
+        real = U._ma_candidate
+        U._ma_candidate = lambda r: False        # من غير المستويات بتاعة الأكثر نشاطاً
+        try:
+            U.rank_pool(b, dict(CFG))
+        finally:
+            U._ma_candidate = real
+        for x, y in zip(a, b):
+            for k in ("grade", "gradeWhy", "plan", "score", "rulesFin", "newScore", "newRank", "atrPct", "hi52"):
+                self.assertEqual(x.get(k), y.get(k), "%s اتغيّر في %s" % (k, x["t"]))
+        # والفرق الوحيد المسموح: المستويات نفسها
+        self.assertTrue(all(r.get("levels") for r in a), "المستويات مش اتنشرت للمرشحين")
+        ctrl = {r["t"]: bool(r.get("levels")) for r in b}
+        self.assertTrue(ctrl["AAA"], "صف A لازم يفضل له مستويات زي الأول")
+        self.assertFalse(ctrl["BBB"], "المستويات ظهرت لسهم C في المجموعة الضابطة")
+
+    def test_ma_candidate_matches_the_page_rule(self):
+        row = {"price": 10.0, "dollar": 2e8, "rel": 1.5, "chg": 5.0}
+        self.assertTrue(U._ma_candidate(row))
+        self.assertFalse(U._ma_candidate(dict(row, price=1.9)))
+        self.assertFalse(U._ma_candidate(dict(row, dollar=1e8)))
+        self.assertFalse(U._ma_candidate(dict(row, rel=0.9)))
+        self.assertFalse(U._ma_candidate(dict(row, chg=-2.9)))
+        self.assertTrue(U._ma_candidate(dict(row, chg=-4.0)))
+
+
 
 if __name__ == "__main__":
     unittest.main()

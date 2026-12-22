@@ -537,6 +537,24 @@ def _sec_metrics(f, price, above):
             "above": above, "rsSpy": None}
 
 
+MA_RULE = {"minPrice": 2.0, "minDollar20": 150e6, "minRel": 1.0, "minAbsChg": 3.0}
+
+
+def _ma_candidate(r):
+    """نفس شروط «الأكثر نشاطاً» اللي في الصفحة (BHMA.RULES) — عرض بس.
+
+    بيدخل بس عشان المستويات تتنشر لأسهم الكارت ده كمان. مش بيدخل التقدير ولا الخطة ولا الدرجة.
+    """
+    px = num(r.get("price"))
+    dv = num(r.get("dollar"))
+    rel = num(r.get("rel"))
+    ch = abs(num(r.get("chg")) or 0.0)
+    return bool(px is not None and px >= MA_RULE["minPrice"]
+                and dv is not None and dv >= MA_RULE["minDollar20"]
+                and rel is not None and rel >= MA_RULE["minRel"]
+                and ch >= MA_RULE["minAbsChg"])
+
+
 def rank_pool(rows, cfg):
     """يرتّب كل أسهم القائمة بـ newScore: الدرجة المالية + التذبذب (ATR%) + القرب من أعلى 52 أسبوع."""
     syms = [r["t"] for r in rows]
@@ -660,7 +678,8 @@ def rank_pool(rows, cfg):
     # مستويات الدعم/المقاومة للاختيارات: نفس الدالة ونفس المصدر اللي اللوحة الكاملة بتستخدمه،
     # عشان كارت ما قبل الفتح يعرض «قريب من دعم يومي … (بعيد x%)» بدل ما السطر يختفي.
     for r in rows:
-        if r.get("grade") not in ("A", "B") or r.get("levels"):
+        # A/B للاختيارات، ومرشحو «الأكثر نشاطاً» كمان (عرض بس: المستويات مش مدخل تقدير ولا خطة)
+        if r.get("levels") or (r.get("grade") not in ("A", "B") and not _ma_candidate(r)):
             continue
         st = stats.get(r["t"]) or {}
         px = num(r.get("price"))
@@ -2789,13 +2808,14 @@ def main():
             import freeze_log
             _build = (os.environ.get("GITHUB_SHA") or "")[:7] or "local"
             # ملفات السجل المنشورة بتتنقل قبل الكتابة — المجلد بيتولد من جديد كل رن
-            _n, _skip, _err = freeze_log.carry(args.site, os.environ.get("BH_LIVE_BASE") or freeze_log.LIVE_BASE)
-            if _err:
-                log("  ::notice:: سجل التجميد: النقل من الحي ما اشتغلش (%s) — الملفات القديمة مش معانا في البناء ده" % _err)
-            elif _n or _skip:
-                log("  سجل التجميد: نقلت %d ملف من الحي · تخطيت %d" % (_n, len(_skip)))
-                for _s in _skip[:5]:
-                    log("    متخطي: %s" % _s)
+            # المخزن الدائم: data/freeze جوه الريبو (بيتكوميت على main) — مش مجلد الموقع
+            _store = freeze_log.default_store()
+            if not freeze_log.index_files(_store):
+                _n, _skip, _err = freeze_log.carry(_store, os.environ.get("BH_LIVE_BASE") or freeze_log.LIVE_BASE)
+                if _err:
+                    log("  ::notice:: سجل التجميد: المخزن فاضي والنقل من الحي ما اشتغلش (%s)" % _err)
+                elif _n or _skip:
+                    log("  سجل التجميد: bootstrap — نقلت %d من الحي · تخطيت %d" % (_n, len(_skip)))
             _p, _why = freeze_log.write(args.site, _scan, _build)
             if _p:
                 log("  سجل التجميد: %s" % os.path.basename(_p))

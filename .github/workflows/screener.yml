@@ -21,7 +21,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write        # عشان سجل التجميد يتكوميت في data/freeze بعد كل نشر
   actions: read
   pages: write
   id-token: write
@@ -188,6 +188,44 @@ jobs:
           if [ "$M" -ge 5 ] && [ "$M" -lt 30 ]; then echo "not the half-hour slot - no dispatch"; exit 0; fi
           gh workflow run egx.yml --ref main && echo "dispatched the EGX screener"
           exit 0
+
+      - name: Commit the freeze log
+        if: always()
+        run: |
+          git config user.name screenerlabs
+          git config user.email 370407756+screenerlabs@users.noreply.github.com
+          git add data/freeze
+          if git diff --cached --quiet; then
+            echo "no new freeze record in this run"
+            exit 0
+          fi
+          git commit -m "freeze log: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 5
+          done
+          echo "::error::سجل التجميد ما اتكوميتش على main"
+          exit 1
+
+      - name: Verify the freeze log is live
+        if: always() && steps.prep.outputs.publish == 'true'
+        run: |
+          set -uo pipefail
+          BASE="https://screenerlabs.github.io/screener"
+          if [ ! -f data/freeze/index.json ]; then
+            echo "::notice::مفيش فهرس سجل تجميد في الريبو — مفيش حاجة تتحقق"
+            exit 0
+          fi
+          FAIL=0
+          for f in $(python3 -c "import json;print(' '.join(json.load(open('data/freeze/index.json')).get('files') or []))"); do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/data/freeze/$f?cb=$(date +%s)")
+            echo "freeze live: $f -> $CODE"
+            if [ "$CODE" != "200" ]; then
+              echo "::error::ملف سجل التجميد $f مش منشور على الحي ($CODE)"
+              FAIL=1
+            fi
+          done
+          exit $FAIL
 
       - name: Report the deploy
         if: always()

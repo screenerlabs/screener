@@ -25,6 +25,11 @@ CLOSED_21 = payload("2026-12-21T22:43:00Z", "closed")  # 17:43 نيويورك ا
 WHEN_CAIRO_22 = dt.datetime(2026, 12, 22, 0, 43, tzinfo=dt.timezone.utc)   # 02:43 القاهرة
 
 
+def w(site, pay, build, *a, **kw):
+    """الكتابة بتم في مخزن دائم جوه مجلد التيست، وبتتنسخ لمجلد الموقع."""
+    return F.write(site, pay, build, *a, store=os.path.join(site, "store"), **kw)
+
+
 class SessionDate(unittest.TestCase):
     def test_session_date_comes_from_the_data_not_the_cairo_day(self):
         """البيانات بتاعة 21 ديسمبر: الجلسة 2026-12-21 حتى لو الكتابة بعد نص الليل بالقاهرة."""
@@ -46,14 +51,14 @@ class SessionDate(unittest.TestCase):
 class Write(unittest.TestCase):
     def test_closed_session_is_skipped_not_recorded(self):
         with tempfile.TemporaryDirectory() as d:
-            path, why = F.write(d, CLOSED_21, "abc1234", WHEN_CAIRO_22)
+            path, why = w(d, CLOSED_21, "abc1234", WHEN_CAIRO_22)
             self.assertIsNone(path)
             self.assertIn("مش جلسة شغالة", why)
-            self.assertEqual(os.listdir(os.path.join(d, "data", "freeze")) if os.path.isdir(os.path.join(d, "data", "freeze")) else [], [])
+            self.assertEqual(F.index_files(os.path.join(d, "store")), [])
 
     def test_open_session_writes_the_session_file_with_the_row_fields(self):
         with tempfile.TemporaryDirectory() as d:
-            path, why = F.write(d, OPEN_22, "abc1234")
+            path, why = w(d, OPEN_22, "abc1234")
             self.assertIsNone(why)
             self.assertEqual(os.path.basename(path), "2026-12-22.01.json")
             snap = json.load(open(path, encoding="utf-8"))
@@ -68,9 +73,9 @@ class Write(unittest.TestCase):
 
     def test_same_session_is_not_recorded_twice(self):
         with tempfile.TemporaryDirectory() as d:
-            p1, _ = F.write(d, OPEN_22, "abc1234")
+            p1, _ = w(d, OPEN_22, "abc1234")
             before = open(p1, encoding="utf-8").read()
-            p2, why = F.write(d, OPEN_22, "abc1234")
+            p2, why = w(d, OPEN_22, "abc1234")
             self.assertIsNone(p2)
             self.assertIn("متسجلة خلاص", why)
             self.assertEqual(open(p1, encoding="utf-8").read(), before, "الملف الأول اتغيّر")
@@ -78,24 +83,25 @@ class Write(unittest.TestCase):
 
     def test_an_older_session_is_refused_after_a_newer_one(self):
         with tempfile.TemporaryDirectory() as d:
-            F.write(d, OPEN_22, "abc1234")
+            w(d, OPEN_22, "abc1234")
             old = payload("2026-12-18T15:00:00Z")
-            path, why = F.write(d, old, "abc1234")
+            path, why = w(d, old, "abc1234")
             self.assertIsNone(path)
             self.assertIn("أقدم", why)
 
     def test_existing_file_is_never_truncated(self):
         with tempfile.TemporaryDirectory() as d:
-            folder = os.path.join(d, "data", "freeze")
+            folder = os.path.join(d, "store")
             os.makedirs(folder)
             first = os.path.join(folder, "2026-12-22.01.json")
             with open(first, "w", encoding="utf-8") as f:
                 f.write("محتوى قديم ممنوع يتلمس")
             before = open(first, encoding="utf-8").read()
-            path, why = F.write(d, OPEN_22, "abc1234", market="EG")
+            path, why = w(d, OPEN_22, "abc1234", market="EG")
             self.assertIsNone(why)
             self.assertTrue(os.path.basename(path).endswith(".02.json"))
             self.assertEqual(open(first, encoding="utf-8").read(), before)
+            self.assertEqual(os.path.dirname(path), folder, "الكتابة لازم تكون في المخزن الدائم مش مجلد الموقع")
 
 
 class Durability(unittest.TestCase):
@@ -116,14 +122,14 @@ class Durability(unittest.TestCase):
 
     def test_second_publish_keeps_the_first_record(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
-            pa, _ = F.write(a, OPEN_22, "buildA")
+            pa, _ = w(a, OPEN_22, "buildA")
             body_a = open(pa, encoding="utf-8").read()
-            got, skipped, err = F.carry(b, "https://example.test", fetch=self._live_fetch(os.path.join(a, "data", "freeze")))
+            got, skipped, err = F.carry(os.path.join(b, "data", "freeze"), "https://example.test", fetch=self._live_fetch(os.path.join(a, "data", "freeze")))
             self.assertIsNone(err)
             self.assertEqual(got, 1)
             carried = os.path.join(b, "data", "freeze", "2026-12-22.01.json")
             self.assertEqual(open(carried, encoding="utf-8").read(), body_a)
-            pb, why = F.write(b, OPEN_22, "buildB")
+            pb, why = w(b, OPEN_22, "buildB")
             self.assertIsNone(pb, "النشر التاني سجل نفس الجلسة تاني")
             self.assertIn("متسجلة خلاص", why)
             self.assertEqual(open(carried, encoding="utf-8").read(), body_a)
@@ -134,7 +140,7 @@ class Durability(unittest.TestCase):
             bad2 = {"session": "2026-12-20", "state": "open", "rows": []}   # اسمه مش تاريخ جلسته
             fetch = self._live_fetch(d, extra={"2026-12-22.01.json": json.dumps(bad).encode(),
                                                "2026-12-21.01.json": json.dumps(bad2).encode()})
-            got, skipped, err = F.carry(d, "https://example.test", fetch=fetch)
+            got, skipped, err = F.carry(os.path.join(d, "data", "freeze"), "https://example.test", fetch=fetch)
             self.assertIsNone(err)
             self.assertEqual(got, 0)
             self.assertEqual(sorted(skipped), ["2026-12-21.01.json", "2026-12-22.01.json"])
@@ -142,22 +148,22 @@ class Durability(unittest.TestCase):
 
     def test_carry_without_a_published_log_is_not_an_error(self):
         with tempfile.TemporaryDirectory() as d:
-            got, skipped, err = F.carry(d, "https://example.test", fetch=lambda url: None)
+            got, skipped, err = F.carry(os.path.join(d, "data", "freeze"), "https://example.test", fetch=lambda url: None)
             self.assertEqual((got, skipped, err), (0, [], None))
 
 
 class Compare(unittest.TestCase):
     def test_first_per_day_keyed_by_market_session_and_ticker(self):
         with tempfile.TemporaryDirectory() as d:
-            F.write(d, OPEN_22, "abc1234")
-            F.write(d, OPEN_22, "abc1234")
+            w(d, OPEN_22, "abc1234")
+            w(d, OPEN_22, "abc1234")
             rows = F.first_per_day(F.load_all(d))
             self.assertEqual(len(rows), 2, "السهم اتحسب مرتين")
             self.assertTrue(all(r["session"] == "2026-12-22" for r in rows))
 
     def test_performance_needs_ten_samples(self):
         with tempfile.TemporaryDirectory() as d:
-            F.write(d, OPEN_22, "abc1234")
+            w(d, OPEN_22, "abc1234")
             res = F.performance(F.load_all(d), lambda t, s: 105.0, lambda s: 0.01)
             self.assertIsNone(res["A"]["avg"])
             self.assertIn("مش متاح", res["A"]["why"])

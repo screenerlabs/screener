@@ -9,12 +9,15 @@
   السناب شوت لجلسة قديمة (أقدم من آخر جلسة مسجلة) بيتخطى هو كمان.
 - أول تسجيل لكل (سوق، جلسة، سهم) بس. أي محاولة تانية لنفس المفتاح بتترفض.
 - الملف بيتفتح بـ"x" فمستحيل يكتب فوق ملف موجود.
-- التخزين دائم: carry() بينقل ملفات السجل المنشورة من الموقع الحي قبل الكتابة،
-  ومفيش backfill ومفيش صف بيتخترع.
+- التخزين دائم في data/freeze/ جوه الريبو (بيتكوميت على main)، ومابيتلمسش لما مجلد
+  الموقع يتولد من جديد. بعد الكتابة بيتنسخ نسخة في مجلد البناء عشان تتنشر في نفس الرن.
+- مفيش backfill ومفيش صف بيتخترع.
 """
 import datetime as dt
 import json
 import os
+import re
+import shutil
 import urllib.request
 
 try:
@@ -27,6 +30,19 @@ except Exception:                                    # احتياطي لو zonei
 
 LIVE_BASE = "https://screenerlabs.github.io/screener"
 LIVE_STATE = "open"                                  # الحالة الوحيدة اللي بتتسجل
+_DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def default_store():
+    """المكان الدائم: data/freeze جوه الريبو (مش مجلد الموقع اللي بيتولد من جديد)."""
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "freeze")
+
+
+def _folder(path):
+    """بيقبل مجلد موقع أو مجلد السجل نفسه."""
+    if not path:
+        return None
+    return path if os.path.basename(os.path.normpath(path)) == "freeze" else os.path.join(path, "data", "freeze")
 
 
 def _iso(when):
@@ -74,6 +90,19 @@ def session_date(payload, when=None):
     return d.isoformat()
 
 
+def _snap_session(sn):
+    """تاريخ الجلسة لملف محفوظ — الشكل الجديد session، والقديم day."""
+    s = (sn or {}).get("session")
+    if isinstance(s, str) and _DATE_RX.match(s):
+        return s
+    d = (sn or {}).get("day")
+    return d if isinstance(d, str) and _DATE_RX.match(d) else None
+
+
+def _snap_market(sn):
+    return (sn or {}).get("market") or "US"
+
+
 def snapshot(payload, build, when=None, market="US"):
     """الصفوف اللي بتتكتب في ملف الجلسة."""
     when = when or dt.datetime.now(dt.timezone.utc)
@@ -97,47 +126,61 @@ def snapshot(payload, build, when=None, market="US"):
             "state": (payload or {}).get("session"), "rows": rows}
 
 
-def _folder(site):
-    return os.path.join(site, "data", "freeze")
+def index_files(folder):
+    """فولدر السجل نفسه (مش مجلد موقع)."""
+    if not folder or not os.path.isdir(folder):
+        return []
+    return sorted(n for n in os.listdir(folder) if n.endswith(".json") and n != "index.json")
 
 
-def _write_index(site):
-    """فهرس الملفات — عشان النشر اللي بعده يعرف ينقل إيه من غير ما يخمّن أسماء."""
-    folder = _folder(site)
-    names = sorted(n for n in os.listdir(folder) if n.endswith(".json") and n != "index.json")
+def _write_index(folder):
+    """فهرس الملفات — بياخد مكانه مع الملفات في الريبو وفي الموقع."""
+    os.makedirs(folder, exist_ok=True)
+    names = index_files(folder)
     with open(os.path.join(folder, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"files": names, "updated": _iso(dt.datetime.now(dt.timezone.utc))}, f, ensure_ascii=False)
     return names
 
 
-def write(site, payload, build, when=None, market="US"):
-    """يكتب ملف الجلسة ويرجّع (المسار, None) أو (None, سبب التخطي)."""
+def write(site, payload, build, when=None, market="US", store=None):
+    """يكتب ملف الجلسة في المخزن الدائم وينسخه للبناء. بيرجّع (المسار, None) أو (None, سبب التخطي)."""
     state = (payload or {}).get("session")
     if state != LIVE_STATE:
         return None, "skipped: session=%s — مش جلسة شغالة" % (state,)
     sess = session_date(payload)
     if not sess:
         return None, "skipped: مفيش generated_at صالح في البايلود"
-    snaps = load_all(site)
+    store = store or default_store()
+    os.makedirs(store, exist_ok=True)
+    site_folder = _folder(site)
+    snaps = load_all(store)
+    if site_folder and os.path.abspath(site_folder) != os.path.abspath(store):
+        snaps += load_all(site_folder)
     for sn in snaps:
-        if sn.get("market") == market and sn.get("session") == sess:
+        if _snap_market(sn) == market and _snap_session(sn) == sess:
             return None, "skipped: %s %s متسجلة خلاص (أول تسجيل بس)" % (market, sess)
-    prev = [sn.get("session") for sn in snaps if sn.get("market") == market and sn.get("session")]
+    prev = [_snap_session(sn) for sn in snaps if _snap_market(sn) == market and _snap_session(sn)]
     if prev and sess < max(prev):
         return None, "skipped: جلسة %s أقدم من آخر جلسة مسجلة %s" % (sess, max(prev))
     snap = snapshot(payload, build, when, market)
-    folder = _folder(site)
-    os.makedirs(folder, exist_ok=True)
     seq = 1
     while True:
-        path = os.path.join(folder, "%s.%02d.json" % (sess, seq))
+        path = os.path.join(store, "%s.%02d.json" % (sess, seq))
         try:
             with open(path, "x", encoding="utf-8") as f:      # x = ممنوع الكتابة على موجود
                 json.dump(snap, f, ensure_ascii=False)
-            _write_index(site)
-            return path, None
+            break
         except FileExistsError:
             seq += 1
+    names = _write_index(store)
+    if site_folder:
+        os.makedirs(site_folder, exist_ok=True)
+        for n in names:
+            dst = os.path.join(site_folder, n)
+            if not os.path.exists(dst):          # ممنوع نكتب فوق ملف موجود، حتى في النسخة
+                shutil.copyfile(os.path.join(store, n), dst)
+        _write_index(site_folder)
+    return path, None
 
 
 def _http_get(url, timeout=20):
@@ -149,15 +192,15 @@ def _http_get(url, timeout=20):
         return None
 
 
-def carry(site, base=None, fetch=None):
-    """بينقل ملفات السجل المنشورة من الموقع الحي للمجلد الجديد قبل الكتابة.
+def carry(store, base=None, fetch=None):
+    """bootstrap: لو المخزن الدائم فاضي، بينقل السجل المنشور من الحي.
 
     بيرجّع (عدد اللي اتنقل, قايمة أسماء اتخطت, سبب فشل أو None).
-    الملف اللي مش سناب شوت جلسة شغالة (أو اسمه مش تاريخ جلسته) بيتخطى — مفيش backfill.
+    الملف اللي مش سناب شوت جلسة شغالة بيتخطى — مفيش backfill.
     """
     base = (base or LIVE_BASE).rstrip("/")
     fetch = fetch or _http_get
-    folder = _folder(site)
+    folder = store
     os.makedirs(folder, exist_ok=True)
     idx = fetch(base + "/data/freeze/index.json")
     if not idx:
@@ -179,21 +222,24 @@ def carry(site, base=None, fetch=None):
         except Exception:
             skipped.append(name)
             continue
-        if snap.get("state") != LIVE_STATE or snap.get("session") != name.split(".")[0]:
+        if snap.get("state") != LIVE_STATE or _snap_session(snap) != name.split(".")[0]:
             skipped.append(name)
             continue
         with open(os.path.join(folder, name), "wb") as f:
             f.write(body)
         got += 1
     if got:
-        _write_index(site)
+        _write_index(folder)
     return got, skipped, None
 
 
-def load_all(site):
-    folder = _folder(site)
+def load_all(path):
+    """path = مجلد موقع أو مجلد سجل. بيدوّر في الاتنين."""
+    folder = _folder(path)
+    if folder and not os.path.isdir(folder):
+        folder = path if os.path.isdir(path or "") else folder
     out = []
-    if not os.path.isdir(folder):
+    if not folder or not os.path.isdir(folder):
         return out
     for name in sorted(os.listdir(folder)):
         if not name.endswith(".json") or name == "index.json":
@@ -209,13 +255,13 @@ def load_all(site):
 def first_per_day(snaps):
     """أول تسجيل لكل (سوق، جلسة، سهم) — عشان العينة ما تتحسبش مرتين."""
     seen, rows = set(), []
-    for sn in sorted(snaps, key=lambda z: (z.get("session") or "", z.get("written_at") or "")):
+    for sn in sorted(snaps, key=lambda z: (_snap_session(z) or "", z.get("written_at") or "")):
         for r in sn.get("rows") or []:
-            key = (sn.get("market") or "US", sn.get("session"), r.get("t"))
+            key = (_snap_market(sn), _snap_session(sn), r.get("t"))
             if key in seen:
                 continue
             seen.add(key)
-            rows.append(dict(r, session=sn.get("session"), market=sn.get("market") or "US"))
+            rows.append(dict(r, session=_snap_session(sn), market=_snap_market(sn)))
     return rows
 
 
