@@ -89,6 +89,11 @@ def main():
         for s, f, y in bad:
             print("  %-6s %s sec %.3f yahoo %.3f (%s) published %s" % (
                 s["ticker"], s.get("grade"), f["pm"], y[1], y[0], (s.get("fundamentals") or {}).get("profitMargin")))
+            facts = U.sec_facts(s["ticker"]) or {}
+            for t in U.SEC_REV + U.SEC_NI + U.SEC_NET_INTEREST + U.SEC_NONINTEREST:
+                v = U._fact_series(facts, [t], True, datetime.date.today())
+                if v:
+                    print("         %s %s" % (t[1], {e: round(v[e] / 1e6, 1) for e in sorted(v)[-3:]}))
         for s, f, y in got:
             if f.get("pm") is None:
                 print("  no margin: %-6s published %s yahoo %.3f | %s" % (
