@@ -44,9 +44,9 @@ jobs:
         run: |
           set -e
           # الأحدث من شغلة السوق الأمريكي الأول: هي اللي بتكتب لوحة أمريكا وما قبل الافتتاح
-          RUN_ID=$(gh run list --limit 15 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "Stock Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId')
+          RUN_ID=$(gh run list --limit 40 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "Stock Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId')
           if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
-            RUN_ID=$(gh run list --limit 15 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "EGX Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId')
+            RUN_ID=$(gh run list --limit 40 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "EGX Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId')
           fi
           test -n "$RUN_ID" || { echo "::error::no successful run to restore the site from"; exit 1; }
           rm -rf /tmp/art && mkdir -p /tmp/art
