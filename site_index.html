@@ -1896,9 +1896,9 @@ function cardHTML(s) {
       <h3>${L("الدعوم والمقاومات", "Support and resistance")}</h3>
       <div class="lv">
         <div><small>${L("مقاومات يومي", "Daily resistance")}</small>${lvls(d.levels?.dailyResistance, "r")}</div>
-        <div><small>${L("مقاومات أسبوعي", "Weekly resistance")}</small>${lvls(d.levels?.weeklyResistance, "r")}</div>
+        ${(d.levels?.weeklyResistance || []).length ? `<div><small>${L("مقاومات أسبوعي", "Weekly resistance")}</small>${lvls(d.levels?.weeklyResistance, "r")}</div>` : ""}
         <div><small>${L("دعوم يومي", "Daily support")}</small>${lvls(d.levels?.dailySupport, "s")}</div>
-        <div><small>${L("دعوم أسبوعي", "Weekly support")}</small>${lvls(d.levels?.weeklySupport, "s")}</div>
+        ${(d.levels?.weeklySupport || []).length ? `<div><small>${L("دعوم أسبوعي", "Weekly support")}</small>${lvls(d.levels?.weeklySupport, "s")}</div>` : ""}
       </div>
       ${d.levelsBasis ? `<p class="small" dir="auto">${esc(d.levelsBasis)}</p>` : ""}
 
@@ -1923,7 +1923,7 @@ function cardHTML(s) {
       : `<p class="note">${L("مش متاح: محتاج دعم تحت السعر وATR.", "Not available: needs a support below price and an ATR.")}</p>`}
 
       <h3>${L("القوة المالية", "Financial strength")}</h3>
-      <div class="score"><span class="num">${sc.score ?? "—"}</span><div class="meter"><i style="width:${sc.score ?? 0}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>
+      <div class="score"><span class="num">${s.score ?? sc.score ?? "—"}</span><div class="meter"><i style="width:${s.score ?? sc.score ?? 0}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>
       <ul class="facts">
         <li><span>${L("هامش الربح", "Profit margin")}</span><span class="num">${finTxt(f.profitMargin, fr)}</span></li>
         <li><span>${L("نمو الإيرادات", "Revenue growth")}</span><span class="num">${finTxt(f.revenueGrowth, fr)}</span></li>
@@ -2715,7 +2715,7 @@ function applyPicks(list, payload) {
     }
     /* النسب المالية المنشورة على الصف نفسه: الكارت يعرضها من الملف، مش شرطات لحد ما التحليل يحصل */
     if (q && q.fundamentals) st.d = Object.assign({}, st.d || {}, { fundamentals: q.fundamentals });
-    if (q && q.fin != null && st.score == null) st.score = q.fin;
+    if (q && q.fin != null) st.score = q.fin;
     /* تصنيف «بيانات ناقصة» محفوظ في المتصفح من قبل ما الدرجة المالية تتنشر: مالوش معنى جنب درجة موجودة */
     if (q && q.fin != null && st.cat === "na") st.cat = null;
     /* مدى اليوم والسنة وما قبل الفتح والمستويات من الصف المنشور، مع سعره. null في الملف بيمسح رقم جلسة قديمة */
@@ -2739,7 +2739,7 @@ function applyPicks(list, payload) {
         hi52: q.hi52 ?? (st.x && st.x.hi52), atr: q.atr ?? (st.x && st.x.atr),
         atrPct: q.atrPct ?? (st.x && st.x.atrPct), dollar: q.dollar20 ?? (st.x && st.x.dollar),
         ma50: q.sma50 ?? (st.x && st.x.ma50),
-        levelsSrc: { dS: _dS, dR: _dR, wS: _wS, wR: _wR }, planWhy: q.planWhy || null,
+        levelsSrc: { dS: _dS, dR: _dR, wS: _wS, wR: _wR }, rankFrom: "server", planWhy: q.planWhy || null,
         sup: st.x && st.x.supPublished ? st.x.sup : (_below.length ? Math.max(..._below) : (st.x && st.x.sup)),
         res: st.x && st.x.supPublished ? st.x.res : (_above.length ? Math.min(..._above) : (st.x && st.x.res))
       });

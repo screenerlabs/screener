@@ -237,6 +237,8 @@ await t("كارت لوحة الصقر: المدى والمستويات والم�
   for (const v of ["239.31", "237.00", "249.92", "194.11", "236.50", "247.97", "232.05", "Yahoo Finance"]) assert.ok(html.includes(v), "مش ظاهر: " + v);
   assert.ok(html.includes("أقرب دعم 232.05 · أقرب مقاومة 247.97"), "ملخص المستويات");
   assert.ok(html.includes(WM.planWhy), "سبب عدم وجود خطة");
+  assert.ok(html.includes('<div class="score"><span class="num">81</span>'), "الدرجة المالية المنشورة مش درجة تانية محسوبة في الصفحة");
+  assert.ok(html.includes("كل الأسهم (السيرفر)"), "الترتيب من اللوحة كلها");
 });
 await t("كارت لوحة الصقر: تصنيف ناقص محفوظ من قبل ورقم جلسة قديمة ما بيفضلوش", () => {
   const html = wmCard({ dayHigh: null, dayLow: null, pmHigh: null, pmLow: null },
