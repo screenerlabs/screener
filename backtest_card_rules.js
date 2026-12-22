@@ -139,6 +139,28 @@ const stats = xs => {
   const map = await secMap();
   const spy = await bars("SPY");
   const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  /* Newey-West: نوافذ 20 جلسة بتتداخل كل يوم، فالـt العادي مضخّم. بنصححه ببيانات بارتليت. */
+  const nwT = (xs, lag) => {
+    const n = xs.length; if (n < 5) return null;
+    const m = xs.reduce((a, c) => a + c, 0) / n;
+    let g0 = 0; for (const x of xs) g0 += (x - m) * (x - m); g0 /= n;
+    let v = g0;
+    for (let l = 1; l <= lag; l++) {
+      let gl = 0; for (let i = l; i < n; i++) gl += (xs[i] - m) * (xs[i - l] - m); gl /= n;
+      v += 2 * (1 - l / (lag + 1)) * gl;
+    }
+    const se = Math.sqrt(Math.max(v, 0) / n);
+    return se ? +(m / se).toFixed(2) : null;
+  };
+  const statsNW = (xs, lag) => Object.assign(stats(xs), { tNW: nwT(xs, lag), nwLag: lag });
+  const pctRank = vals => {
+    const ok = vals.map((v, i) => [v, i]).filter(p => p[0] != null && isFinite(p[0])).sort((a, b) => a[0] - b[0]);
+    const out = vals.map(() => null), N = ok.length;
+    for (let i = 0; i < N;) { let j = i; while (j + 1 < N && ok[j + 1][0] === ok[i][0]) j++;
+      const avg = (i + 1 + j + 1) / 2; for (let k = i; k <= j; k++) out[ok[k][1]] = avg / N; i = j + 1; }
+    return out;
+  };
+  const Y1_END = "2025-12-17";   // التظبيط على السنة الأولى، والقياس على التانية (من غير أي اختيار بعد رؤية النتيجة)
   const fwdOf = (D, i, h) => (i + h < D.b.length ? D.b[i + h][4] / D.b[i][4] - 1 : null);
   const data = {};
   for (const s of syms) {
@@ -153,10 +175,24 @@ const stats = xs => {
   const spyIdx = new Map(spy.map((r, i) => [r[0], i]));
   const start = spy.length - YEARS * 252;
   const card = { A: [], B: [] }, legacy = { A: [], B: [] }, byYear = {}, deciles = Array.from({ length: 10 }, () => []);
+  const gradeDays = { A: [], B: [], AB: [] };
   /* سؤال المستخدم: هل ترتيب اللوحة بيمشي مع الأداء الحقيقي؟ أعلى 10% مقابل أقل 10%، على 5 و20 جلسة،
      والفرق عن SPY في نفس النافذة. بيقيس الترتيب نفسه اللي الصفحة بتعرضه (newRank)، من غير أي تغيير في القواعد. */
   const HZ = [5, 20];
   const topBot = {}; HZ.forEach(h => { topBot[h] = []; });
+  /* كل مكوّن لوحده على نفس العينة ونفس النوافذ، ومعاه خط أساس عشوائي ببذرة ثابتة:
+     من غيره مفيش طريقة نعرف الانعكاس حقيقي ولا ضوضاء. */
+  /* اتجاه كل مكوّن زي ما الترتيب بيستخدمه بالظبط: rankList = (pct(fin) + pct(-atrPct) + pct(hi52)) / 3
+     فـ atrp_inv (الأقل تقلباً) هو اللي الترتيب بيكافئه، و atrp الخام مقلوب عنه ومكتوب هنا للمقارنة بس. */
+  const COMPS = { fin: s => s.x.fin, atrp_inv: s => (s.x.atrPct == null ? null : -s.x.atrPct),
+                  atrp_raw: s => s.x.atrPct, hi52: s => s.x.hi52, random: null };
+  /* مرشحين الترتيب (محاكاة جوه الاختبار، مش تغيير في القواعد): نفس وزن rankList بالحرف */
+  const CANDS = { no_hi52: ["fin", "atrp_inv"], inv_hi52: ["fin", "atrp_inv", "hi52_inv"] };
+  const candDays = {}; Object.keys(CANDS).forEach(k => { candDays[k] = []; });
+  const compDays = {}; Object.keys(COMPS).forEach(k => { compDays[k] = []; });
+  const geom = { top: [], bottom: [] };
+  let rngState = 123456789;
+  const rnd = () => { rngState = (rngState * 1664525 + 1013904223) >>> 0; return rngState / 4294967296; };
   const busyUntil = {}, busyLegacy = {};   // one open trade per name at a time (no stacking the same name)
   let noPlan = 0, skippedOpen = 0;
   for (let di = Math.max(260, start); di < spy.length - 1; di++) {
@@ -179,6 +215,53 @@ const stats = xs => {
       const ord = ranked.slice().sort((a, b) => b.x.newRank - a.x.newRank);
       const k = Math.max(1, Math.floor(ord.length / 10));
       const topSet = ord.slice(0, k), botSet = ord.slice(ord.length - k);
+      /* مكوّنات الترتيب: أعلى 10% وأقل 10% لكل مكوّن، ونفس الحجم للخط العشوائي */
+      const f5 = s => fwdOf(data[s.t], s.i, 5), f20 = s => fwdOf(data[s.t], s.i, 20);
+      if (spyH[5] != null && spyH[20] != null) {
+        for (const [cname, fn] of Object.entries(COMPS)) {
+          let tSet, bSet;
+          if (!fn) {
+            const sh = ranked.slice();
+            for (let q = sh.length - 1; q > 0; q--) { const j = Math.floor(rnd() * (q + 1)); const tmp = sh[q]; sh[q] = sh[j]; sh[j] = tmp; }
+            tSet = sh.slice(0, k); bSet = sh.slice(sh.length - k);
+          } else {
+            const arr = ranked.filter(s => fn(s) != null).sort((a, b) => fn(b) - fn(a));
+            if (arr.length < 20) continue;
+            tSet = arr.slice(0, k); bSet = arr.slice(arr.length - k);
+          }
+          const t5 = tSet.map(f5).filter(v => v != null), b5 = bSet.map(f5).filter(v => v != null);
+          const t20 = tSet.map(f20).filter(v => v != null), b20 = bSet.map(f20).filter(v => v != null);
+          if (!t5.length || !t20.length) continue;
+          compDays[cname].push({ day, top5: mean(t5), bot5: b5.length ? mean(b5) : null,
+            top20: mean(t20), bot20: b20.length ? mean(b20) : null, spy5: spyH[5], spy20: spyH[20] });
+        }
+        /* المرشحين: نفس العينة ونفس الحجم، بوزن متساوي زي rankList */
+        for (const [cname, parts] of Object.entries(CANDS)) {
+          const src = { fin: s => s.x.fin, atrp_inv: s => (s.x.atrPct == null ? null : -s.x.atrPct), hi52_inv: s => (s.x.hi52 == null ? null : -s.x.hi52) };
+          const cols = parts.map(p => pctRank(ranked.map(src[p])));
+          const sc = ranked.map((s, i) => (cols.every(c => c[i] != null) ? cols.reduce((a, c) => a + c[i], 0) / cols.length : null));
+          const arr = ranked.map((s, i) => ({ s, v: sc[i] })).filter(o => o.v != null).sort((a, b) => b.v - a.v);
+          if (arr.length < 20) continue;
+          const tSet = arr.slice(0, k).map(o => o.s), bSet = arr.slice(arr.length - k).map(o => o.s);
+          const t5 = tSet.map(f5).filter(v => v != null), t20 = tSet.map(f20).filter(v => v != null);
+          const b5 = bSet.map(f5).filter(v => v != null), b20 = bSet.map(f20).filter(v => v != null);
+          if (!t5.length || !t20.length) continue;
+          candDays[cname].push({ day, top5: mean(t5), top20: mean(t20),
+            bot5: b5.length ? mean(b5) : null, bot20: b20.length ? mean(b20) : null, spy5: spyH[5], spy20: spyH[20] });
+        }
+        /* هندسة الستوب: القمة بتتختار قريبة من الدعم فالستوب قريب؟ (2 ATR لكل سهم) */
+        for (const [side, set] of [["top", ord.slice(0, k)], ["bottom", ord.slice(ord.length - k)]]) {
+          for (const s of set) {
+            const atr = s.x.atr, px = s.x.price;
+            if (!atr || !px) continue;
+            const D = data[s.t], stopPx = px - 2 * atr;
+            let hit = false;
+            for (let j = s.i + 1; j <= Math.min(s.i + 20, D.b.length - 1); j++) { if (D.b[j][3] <= stopPx) { hit = true; break; } }
+            const sup = s.x.levels && s.x.levels.dS ? (px - s.x.levels.dS) / px * 100 : null;
+            geom[side].push({ stopPct: 2 * atr / px, hit: hit ? 1 : 0, supPct: sup == null ? null : sup / 100 });
+          }
+        }
+      }
       HZ.forEach(h => {
         const sp = spyH[h];
         if (sp == null) return;
@@ -193,6 +276,10 @@ const stats = xs => {
       s.x.grade = R.gradeBuy(s);
       const D = data[s.t], j = s.i + 20;
       if (s.x.newRank != null && j < D.b.length) deciles[Math.min(9, Math.floor(s.x.newRank * 10))].push(D.b[j][4] / D.b[s.i][4] - 1);
+      if (s.x.grade === "A" || s.x.grade === "B") {
+        const g5 = fwdOf(D, s.i, 5), g20 = fwdOf(D, s.i, 20);
+        if (g5 != null && g20 != null) gradeDays[s.x.grade].push({ day, r5: g5, r20: g20 });
+      }
       if (s.x.grade !== "A" && s.x.grade !== "B") continue;
       const after = D.b.slice(s.i + 1, s.i + 1 + R.RULES.maxDays);
       if (!after.length) continue;
@@ -219,6 +306,61 @@ const stats = xs => {
     legacy_same_signals: { A: stats(legacy.A), B: stats(legacy.B) },
     card_by_year: Object.fromEntries(Object.entries(byYear).map(([y, v]) => [y, stats(v)])),
     rank_deciles_fwd20: deciles.map((v, k) => Object.assign({ decile: k + 1 }, stats(v))),
+    candidate_rankings: (() => {
+      const out = {};
+      for (const [k2, days] of Object.entries(candDays)) {
+        const seg = d => d.day < Y1_END;
+        const calc = rows => {
+          const e5 = rows.map(d => d.top5 - d.spy5), e20 = rows.map(d => d.top20 - d.spy20);
+          return { days: rows.length, top5: statsNW(rows.map(d => d.top5), 4), top20: statsNW(rows.map(d => d.top20), 19),
+                   top5_excess_vs_spy: statsNW(e5, 4), top20_excess_vs_spy: statsNW(e20, 19) };
+        };
+        out[k2] = { all: calc(days), y1_fit: calc(days.filter(seg)), y2_test: calc(days.filter(d => !seg(d))) };
+      }
+      return out;
+    })(),
+    components_vs_spy_and_random: (() => {
+      const out = {};
+      const rndByDay = Object.fromEntries((compDays.random || []).map(d => [d.day, d]));
+      for (const [k2, days] of Object.entries(compDays)) {
+        const ex5 = [], ex20 = [], rnd5 = [], rnd20 = [];
+        for (const d of days) {
+          ex5.push(d.top5 - d.spy5); ex20.push(d.top20 - d.spy20);
+          const r = rndByDay[d.day];
+          if (r && k2 !== "random") { rnd5.push(d.top5 - r.top5); rnd20.push(d.top20 - r.top20); }
+        }
+        const seg = d => d.day < Y1_END;
+        const side = (rows) => {
+          const r5 = rows.map(d => d.top5), r20 = rows.map(d => d.top20);
+          const s5 = rows.map(d => d.top5 - d.spy5), s20 = rows.map(d => d.top20 - d.spy20);
+          const rr = rows.map(d => (rndByDay[d.day] ? d.top5 - rndByDay[d.day].top5 : null)).filter(v => v != null);
+          const rr20 = rows.map(d => (rndByDay[d.day] ? d.top20 - rndByDay[d.day].top20 : null)).filter(v => v != null);
+          return { days: rows.length, top5: statsNW(r5, 4), top20: statsNW(r20, 19),
+                   top5_excess_vs_spy: statsNW(s5, 4), top20_excess_vs_spy: statsNW(s20, 19),
+                   top5_minus_random: k2 === "random" ? { n: 0 } : statsNW(rr, 4),
+                   top20_minus_random: k2 === "random" ? { n: 0 } : statsNW(rr20, 19) };
+        };
+        out[k2] = Object.assign(side(days), { y1_fit: side(days.filter(seg)), y2_test: side(days.filter(d => !seg(d))),
+          bottom5: stats(days.filter(d => d.bot5 != null).map(d => d.bot5)) });
+      }
+      return out;
+    })(),
+    grades_forward: (() => {
+      const sp = {}; HZ.forEach(h => { sp[h] = new Map(topBot[h].map(r => [r.day, r.spy])); });
+      const one = (rows, label) => {
+        const r5 = [], r20 = [], e5 = [], e20 = [];
+        for (const r of rows) { r5.push(r.r5); r20.push(r.r20); const s5 = sp[5].get(r.day), s20 = sp[20].get(r.day);
+          if (s5 != null) e5.push(r.r5 - s5); if (s20 != null) e20.push(r.r20 - s20); }
+        return { label, n: rows.length, h5: stats(r5), h20: stats(r20), h5_excess_vs_spy: stats(e5), h20_excess_vs_spy: stats(e20) };
+      };
+      return { A: one(gradeDays.A, "A"), B: one(gradeDays.B, "B"), AB: one(gradeDays.A.concat(gradeDays.B), "A+B") };
+    })(),
+    stop_geometry: {
+      top: { n: geom.top.length, stopPct: stats(geom.top.map(g => g.stopPct)), hitRate: stats(geom.top.map(g => g.hit)),
+             supportDistPct: stats(geom.top.filter(g => g.supPct != null).map(g => g.supPct)) },
+      bottom: { n: geom.bottom.length, stopPct: stats(geom.bottom.map(g => g.stopPct)), hitRate: stats(geom.bottom.map(g => g.hit)),
+                supportDistPct: stats(geom.bottom.filter(g => g.supPct != null).map(g => g.supPct)) }
+    },
     rank_top_bottom_vs_spy: Object.fromEntries(HZ.map(h => {
       const rowsH = topBot[h];
       const top = rowsH.map(r => r.top), bottom = rowsH.map(r => r.bottom), sp = rowsH.map(r => r.spy);
