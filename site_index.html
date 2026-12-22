@@ -4841,10 +4841,21 @@ async function refreshRegime(force) {
       log: (typeof logRows !== 'undefined' && logRows) ? logRows.slice() : []
     };
   }
-  document.getElementById('bkExport').addEventListener('click', function () {
+  document.getElementById('bkExport').addEventListener('click', async function () {
     var data = B.build(localStorage, cloud(), new Date().toISOString());
     var txt = JSON.stringify(data, null, 1);
     var name = 'besshawk-backup-' + data.exported_at.slice(0, 10) + '.json';
+    // على الآيفون من الأيقونة (standalone) مشاركة الملف أضمن من التحميل: بتفتح «حفظ في الملفات»
+    try {
+      var f = new File([txt], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: name });
+        if (ta) { ta.hidden = false; ta.value = txt; }
+        say(L('اتصدّر: ' + name + ' — احفظه في «الملفات» أو ابعته لنفسك.',
+               'Exported ' + name + ' — save it to Files or send it to yourself.'));
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
     try {
       var url = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
       var a = document.createElement('a'); a.href = url; a.download = name;
