@@ -30,6 +30,10 @@ except Exception:                                    # احتياطي لو zonei
 
 LIVE_BASE = "https://screenerlabs.github.io/screener"
 LIVE_STATE = "open"                                  # الحالة الوحيدة اللي بتتسجل
+# ملفات محفوظة زي ما هي بس بره القياس، ومش بتمنع تسجيل الجلسة: المفتاح (الجلسة، written_at)
+EXCLUDED = {
+    ("2026-12-22", "2026-12-22T14:34:58Z"): "429 سهم بس بعد الفتح بـ5 دقايق، واللوحة نفسها اترفضت وما اتنشرتش",
+}
 _DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -99,6 +103,10 @@ def _snap_session(sn):
     return d if isinstance(d, str) and _DATE_RX.match(d) else None
 
 
+def is_excluded(sn):
+    return (_snap_session(sn), (sn or {}).get("written_at")) in EXCLUDED
+
+
 def _snap_market(sn):
     return (sn or {}).get("market") or "US"
 
@@ -158,7 +166,7 @@ def write(site, payload, build, when=None, market="US", store=None):
     if site_folder and os.path.abspath(site_folder) != os.path.abspath(store):
         snaps += load_all(site_folder)
     for sn in snaps:
-        if _snap_market(sn) == market and _snap_session(sn) == sess:
+        if _snap_market(sn) == market and _snap_session(sn) == sess and not is_excluded(sn):
             return None, "skipped: %s %s متسجلة خلاص (أول تسجيل بس)" % (market, sess)
     prev = [_snap_session(sn) for sn in snaps if _snap_market(sn) == market and _snap_session(sn)]
     if prev and sess < max(prev):
@@ -271,7 +279,7 @@ def first_per_day(snaps):
     """أول تسجيل لكل (سوق، جلسة، سهم) من الجلسات الشغالة بس — عشان العينة ما تتحسبش مرتين."""
     seen, rows = set(), []
     for sn in sorted(snaps, key=lambda z: (_snap_session(z) or "", z.get("written_at") or "")):
-        if not is_live_snap(sn):
+        if not is_live_snap(sn) or is_excluded(sn):
             continue
         for r in sn.get("rows") or []:
             key = (_snap_market(sn), _snap_session(sn), r.get("t"))

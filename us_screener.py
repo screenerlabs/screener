@@ -106,16 +106,17 @@ def fetch_universe(cfg):
         q = EQ("and", [
             EQ("eq", ["region", "us"]),
             EQ("gte", ["intradayprice", cfg["MIN_PRICE"]]),
-            EQ("gt", ["dayvolume", 100000]),
+            # متوسط 3 شهور مش حجم النهارده: حجم أول دقايق بعد الفتح كان بيطلّع 429 سهم بدل 1,200
+            EQ("gt", ["avgdailyvol3m", 100000]),
         ])
         want = int(cfg["UNIVERSE_SIZE"])
         got = 0
         while got < want:
             page = min(250, want - got)
             try:
-                res = _screen_call(q, page, offset=got, sortField="dayvolume", sortAsc=False)
+                res = _screen_call(q, page, offset=got, sortField="avgdailyvol3m", sortAsc=False)
             except TypeError:
-                res = _screen_call(q, page, sortField="dayvolume", sortAsc=False)
+                res = _screen_call(q, page, sortField="avgdailyvol3m", sortAsc=False)
             qs = (res or {}).get("quotes", [])
             if not qs:
                 break
@@ -199,12 +200,10 @@ def build_table(quotes, cfg, avgvol20=None):
         if not is_plain_equity(q):
             continue
         price = num(q.get("regularMarketPrice"))
-        vol = num(q.get("regularMarketVolume"))
+        vol = max(num(q.get("regularMarketVolume")) or 0, 0)     # لسه ما اتداولش النهارده = صفر، مش سبب لاستبعاده
         avg = num(q.get("averageDailyVolume3Month")) or num(q.get("averageDailyVolume10Day"))
         mcap = num(q.get("marketCap"))
         if price is None or price < cfg["MIN_PRICE"]:
-            continue
-        if vol is None or vol <= 0:
             continue
         v20 = num(avgvol20.get(q.get("symbol")))
         basis = "20d"
@@ -221,7 +220,7 @@ def build_table(quotes, cfg, avgvol20=None):
             "t": q.get("symbol").upper(),
             "name": q.get("longName") or q.get("shortName") or q.get("symbol"),
             "price": r2(price), "chg": r2(q.get("regularMarketChangePercent")),
-            "vol": int(vol), "avg": int(v20), "rel": r2(rel) if rel else None,
+            "vol": int(vol), "avg": int(v20), "rel": r2(rel),
             "hi": r2(q.get("regularMarketDayHigh")), "lo": r2(q.get("regularMarketDayLow")),
             "mcap": mcap, "dollar": dollar20, "dollarBasis": basis,
             "dollarToday": price * vol,
@@ -354,29 +353,6 @@ def sec_cik(sym):
     return SEC_TICKERS.get(sym.upper())
 
 
-def _xbrl_last(facts, ns, tags, unit="USD", annual_only=True):
-    """آخر قيمة سنوية لوسم من companyfacts."""
-    for t in tags:
-        node = facts.get(ns, {}).get(t)
-        if not node:
-            continue
-        for u, rows in (node.get("units") or {}).items():
-            if u != unit:
-                continue
-            best = None
-            for r in rows:
-                if annual_only and not (r.get("form") in ("10-K", "20-F", "40-F")):
-                    continue
-                if annual_only and r.get("fp") not in ("FY", None):
-                    continue
-                d = r.get("end") or ""
-                if not best or d > best[0]:
-                    best = (d, r.get("val"))
-            if best and best[1] is not None:
-                return float(best[1]), best[0]
-    return None, None
-
-
 def _days_between(a, b):
     try:
         import datetime as _dt
@@ -385,105 +361,118 @@ def _days_between(a, b):
         return None
 
 
-def annual_pairs(rows):
-    """وقائع سنوية بس: مدة الفترة 350–380 يوم. من غير الفلتر ده ربع بيتقارن بسنة
-    (ADT طلع 306.9% بدل 4.70% لأن المقام كان ربع 1,260M مش سنة 4,898M)."""
-    out = []
-    for r in rows or []:
-        if r.get("val") in (None, 0):
-            continue
-        d = _days_between(r.get("start"), r.get("end"))
-        if d is None or not (350 <= d <= 380):
-            continue
-        out.append((r.get("end") or "", float(r["val"])))
-    return sorted(set(out), key=lambda z: z[0])
+SEC_ANNUAL_FORMS = ("10-K", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F", "40-F/A")
+SEC_MAX_AGE_DAYS = 550         # نفس حد bh-rules.js: سنة مالية أقدم من كده = مش متاح
+SEC_REV = [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+           ("us-gaap", "SalesRevenueNet"), ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
+           ("ifrs-full", "Revenue"), ("ifrs-full", "RevenueFromContractsWithCustomers"),
+           ("us-gaap", "RegulatedAndUnregulatedOperatingRevenue"), ("us-gaap", "RevenuesNetOfInterestExpense")]
+SEC_DEPOSITS = [("us-gaap", "Deposits")]          # ودايع عملاء = بنك
+SEC_NET_INTEREST = [("us-gaap", "InterestIncomeExpenseNet")]
+SEC_NONINTEREST = [("us-gaap", "NoninterestIncome")]
+# شركات كتير بطّلت NetIncomeLoss (CF من 2012، VTR من 2011): نصيب المساهمين الأول، وبعده الربح الكلي
+SEC_NI = [("us-gaap", "NetIncomeLoss"), ("us-gaap", "NetIncomeLossAvailableToCommonStockholdersBasic"),
+          ("us-gaap", "ProfitLoss"), ("ifrs-full", "ProfitLoss")]
+SEC_OCF = [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
+           ("ifrs-full", "CashFlowsFromUsedInOperatingActivities")]
+SEC_CAPEX = [("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
+             ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities")]
+SEC_EQUITY = [("us-gaap", "StockholdersEquity"), ("ifrs-full", "Equity")]
+SEC_CUR_ASSETS = [("us-gaap", "AssetsCurrent"), ("ifrs-full", "CurrentAssets")]
+SEC_CUR_LIAB = [("us-gaap", "LiabilitiesCurrent"), ("ifrs-full", "CurrentLiabilities")]
+SEC_LIAB = [("us-gaap", "Liabilities"), ("ifrs-full", "Liabilities")]
+SEC_CASH = [("us-gaap", "CashAndCashEquivalentsAtCarryingValue"),
+            ("us-gaap", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"),
+            ("ifrs-full", "CashAndCashEquivalents")]
 
 
-def sec_fundamentals(sym):
-    """الأرقام اللي نقدر نستخرجها بالحرف من XBRL بتاع 20-F/10-K — بدون أي تخمين."""
+def _fact_series(facts, tags, annual, today):
+    """{نهاية الفترة: القيمة} من الوسم اللي آخر فترة فيه هي الأحدث، من التقارير السنوية بس.
+
+    الشركات بتغيّر الوسم مع السنين (META بطّلت Revenues بعد 2017)، فأول وسم موجود مش بالضرورة الحالي.
+    annual=True: فترات 350–380 يوم بس، عشان ربع منشور في نفس الـ10-K ما يتاخدش على إنه السنة.
+    نفس الفترة منشورة أكتر من مرة = آخر تقديم. آخر فترة أقدم من الحد = مفيش بيانات.
+    """
+    best = {}
+    for ns, tag in tags:
+        got = {}
+        for r in ((facts.get(ns, {}).get(tag) or {}).get("units") or {}).get("USD") or []:
+            if r.get("form") not in SEC_ANNUAL_FORMS or r.get("val") is None or not r.get("end"):
+                continue
+            if annual:
+                d = _days_between(r.get("start"), r["end"])
+                if d is None or not 350 <= d <= 380:
+                    continue
+            filed = r.get("filed") or ""
+            if r["end"] not in got or filed >= got[r["end"]][0]:
+                got[r["end"]] = (filed, float(r["val"]))
+        if got and (not best or max(got) > max(best)):
+            best = got
+    if not best or (_days_between(max(best), today.isoformat()) or 0) > SEC_MAX_AGE_DAYS:
+        return {}
+    return {end: v for end, (_f, v) in best.items()}
+
+
+def _yearly_growth(series):
+    """نمو آخر سنة على السنة اللي قبلها بالظبط. سنة ناقصة في النص = مفيش رقم."""
+    if not series:
+        return None
+    last = max(series)
+    prev = [e for e in series if 350 <= (_days_between(e, last) or 0) <= 380]
+    base = series[max(prev)] if prev else None
+    return series[last] / base - 1 if base and base > 0 else None
+
+
+def fundamentals_from_facts(facts, today=None):
+    """الأرقام من companyfacts بالحرف. أي نسبة: البسط والمقام من نفس الفترة، وإلا الرقم مش موجود."""
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    get = lambda tags, annual: _fact_series(facts, tags, annual, today)
+    # البنوك: وسم «إيرادات من عقود العملاء» جزء من الإيراد بس (من غير الفوايد)، فالربح كان بيطلع أكبر منه (COLB 311%)
+    bank = bool(get(SEC_DEPOSITS, False))
+    rev = get([t for t in SEC_REV if not (bank and "FromContract" in t[1])], True)
+    if bank and not rev:                                # إيراد البنك = صافي الفوايد + الدخل من غير الفوايد
+        nii, other = get(SEC_NET_INTEREST, True), get(SEC_NONINTEREST, True)
+        rev = {e: nii[e] + other[e] for e in set(nii) & set(other)}
+    ni, ocf, capex = (get(t, True) for t in (SEC_NI, SEC_OCF, SEC_CAPEX))
+    eq, ca, cl, liab, cash = (get(t, False) for t in (SEC_EQUITY, SEC_CUR_ASSETS, SEC_CUR_LIAB, SEC_LIAB, SEC_CASH))
+    last = lambda x: x[max(x)] if x else None
+    out = {}
+    both = max(set(rev) & set(ni), default=None)        # آخر سنة منشور فيها الاتنين
+    if both and rev[both] and (_days_between(both, today.isoformat()) or 0) <= SEC_MAX_AGE_DAYS:
+        out["pm"] = ni[both] / rev[both]
+    for k, v in (("ni", last(ni)), ("eq", last(eq) or None), ("liab", last(liab)), ("cash", last(cash)),
+                 ("rg", _yearly_growth(rev)), ("eg", _yearly_growth(ni))):
+        if v is not None:
+            out[k] = v
+    shares = [r for r in ((facts.get("dei", {}).get("EntityCommonStockSharesOutstanding") or {}).get("units") or {}).get("shares") or []
+              if r.get("val") and r.get("end")]
+    if shares:
+        out["shares"] = float(max(shares, key=lambda r: (r["end"], r.get("filed") or ""))["val"])
+    if ca and cl and ca[max(ca)] and cl.get(max(ca)):
+        out["cr"] = ca[max(ca)] / cl[max(ca)]
+    if ocf:
+        out["ocf"] = last(ocf)
+        out["fcf"] = last(ocf) - capex.get(max(ocf), 0.0)
+    return out or None
+
+
+def sec_facts(sym):
+    """companyfacts الخام من SEC، أو None."""
     cik = sec_cik(sym)
     if not cik:
         return None
     try:
         req = urllib.request.Request("https://data.sec.gov/api/xbrl/companyfacts/CIK%010d.json" % cik,
                                      headers={"User-Agent": SEC_UA_HEADER})
-        facts = json.load(urllib.request.urlopen(req, timeout=30)).get("facts", {})
+        return json.load(urllib.request.urlopen(req, timeout=30)).get("facts", {})
     except Exception:
         return None
-    out = {}
-    rev, _ = _xbrl_last(facts, "us-gaap", ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"])
-    if rev is None:
-        rev, _ = _xbrl_last(facts, "ifrs-full", ["Revenue"])
-    ni, _ = _xbrl_last(facts, "us-gaap", ["NetIncomeLoss"])
-    if ni is None:
-        ni, _ = _xbrl_last(facts, "ifrs-full", ["ProfitLoss"])
-    eq, _ = _xbrl_last(facts, "us-gaap", ["StockholdersEquity"])
-    if eq is None:
-        eq, _ = _xbrl_last(facts, "ifrs-full", ["Equity"])
-    ca, _ = _xbrl_last(facts, "us-gaap", ["AssetsCurrent"])
-    if ca is None:
-        ca, _ = _xbrl_last(facts, "ifrs-full", ["CurrentAssets"])
-    cl, _ = _xbrl_last(facts, "us-gaap", ["LiabilitiesCurrent"])
-    if cl is None:
-        cl, _ = _xbrl_last(facts, "ifrs-full", ["CurrentLiabilities"])
-    ocf, _ = _xbrl_last(facts, "us-gaap", ["NetCashProvidedByUsedInOperatingActivities"])
-    if ocf is None:
-        ocf, _ = _xbrl_last(facts, "ifrs-full", ["CashFlowsFromUsedInOperatingActivities"])
-    capex, _ = _xbrl_last(facts, "us-gaap", ["PaymentsToAcquirePropertyPlantAndEquipment"])
-    if capex is None:
-        capex, _ = _xbrl_last(facts, "ifrs-full", ["PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"])
-    liab, _ = _xbrl_last(facts, "us-gaap", ["Liabilities"])
-    if liab is None:
-        liab, _ = _xbrl_last(facts, "ifrs-full", ["Liabilities"])
-    cash, _ = _xbrl_last(facts, "us-gaap", ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"])
-    if cash is None:
-        cash, _ = _xbrl_last(facts, "ifrs-full", ["CashAndCashEquivalents"])
-    shares, _ = _xbrl_last(facts, "dei", ["EntityCommonStockSharesOutstanding"], unit="shares", annual_only=False)
-    if rev and ni is not None:
-        out["pm"] = ni / rev
-    # أرقام خام من نفس الـXBRL — منها بتتحسب النسب اللي الكارت بيعرضها
-    if ni is not None:
-        out["ni"] = ni
-    if eq:
-        out["eq"] = eq
-    if liab is not None:
-        out["liab"] = liab
-    if cash is not None:
-        out["cash"] = cash
-    if shares:
-        out["shares"] = shares
-    if ca and cl:
-        out["cr"] = ca / cl
-    if ocf is not None:
-        out["ocf"] = ocf
-        out["fcf"] = ocf - (capex or 0.0)
-    # نمو الإيرادات: سنتين متتاليتين من نفس الوسم
-    for ns, tags in (("us-gaap", ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]), ("ifrs-full", ["Revenue"])):
-        node = facts.get(ns, {})
-        for t in tags:
-            rows = (node.get(t) or {}).get("units", {}).get("USD") or []
-            ann = annual_pairs(rows)
-            if len(ann) >= 2:
-                last, prev = ann[-1][1], ann[-2][1]
-                if prev and prev > 0:
-                    out["rg"] = last / prev - 1
-                break
-        if "rg" in out:
-            break
-    # نمو الأرباح: نفس الطريقة على صافي الدخل
-    for ns, tags in (("us-gaap", ["NetIncomeLoss"]), ("ifrs-full", ["ProfitLoss"])):
-        node = facts.get(ns, {})
-        for t in tags:
-            rows = (node.get(t) or {}).get("units", {}).get("USD") or []
-            ann = annual_pairs(rows)
-            if len(ann) >= 2:
-                last, prev = ann[-1][1], ann[-2][1]
-                if prev and prev > 0:
-                    out["eg"] = last / prev - 1
-                break
-        if "eg" in out:
-            break
-    return out or None
+
+
+def sec_fundamentals(sym):
+    """الأرقام اللي نقدر نستخرجها بالحرف من XBRL بتاع 20-F/10-K — بدون أي تخمين."""
+    facts = sec_facts(sym)
+    return fundamentals_from_facts(facts) if facts else None
 
 
 def rules_bridge(stocks, spy20d, top_n=12):
@@ -2277,12 +2266,40 @@ def publish_json(path, payload, rows=None, min_rows=1, min_ratio=None, board=Fal
     return True
 
 
+def publish_board(site, scan, rows):
+    """ينشر اللوحة، وبعدها بس يسجّل الجلسة في سجل التجميد: قايمة اترفضت ما تتسجلش."""
+    if not publish_json(os.path.join(site, "data", "api", "scan.json"), scan, rows=rows, min_ratio=0.5, board=True):
+        log("  سجل التجميد: مفيش تسجيل — اللوحة نفسها ما اتنشرتش")
+        return False
+    try:
+        import freeze_log
+        build = (os.environ.get("GITHUB_SHA") or "")[:7] or "local"
+        # المخزن الدائم: data/freeze جوه الريبو (بيتكوميت على main بعد النشر) — مش مجلد الموقع
+        store = freeze_log.default_store()
+        if not freeze_log.index_files(store):
+            n, skip, err = freeze_log.carry(store, os.environ.get("BH_LIVE_BASE") or freeze_log.LIVE_BASE)
+            if err:
+                log("  ::notice:: سجل التجميد: المخزن فاضي والنقل من الحي ما اشتغلش (%s)" % err)
+            elif n or skip:
+                log("  سجل التجميد: bootstrap — نقلت %d من الحي · تخطيت %d" % (n, len(skip)))
+        path, why = freeze_log.write(site, scan, build)
+        log("  سجل التجميد: %s" % (os.path.basename(path) if path else "مفيش تسجيل — %s" % why))
+    except Exception as e:
+        log("  تحذير: سجل التجميد ما اتكتبش: %s" % e)
+    return True
+
+
 def _plus_months(d, n=2):
     y = d.year + (d.month - 1 + n) // 12
     m = (d.month - 1 + n) % 12 + 1
     leap = (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0))
     last = [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
     return dt.date(y, m, min(d.day, last))
+
+
+# بيتغيّر لما مدخلات التقدير تتغيّر: السجل القديم بيتأرشف والقياس بيبدأ من جديد.
+# sec-2 = هامش الربح والنمو من آخر سنة مالية فعلاً (قبل كده 17 من 48 سهم A/B هامشهم كان بعيد عن المنشور في ياهو)
+BASELINE = "sec-2"
 
 
 def _freeze(day):
@@ -2320,7 +2337,7 @@ def _book_open(site, path, day, published_name=None):
         if remote and remote.get("days"):
             logd = remote
             log(f"  سجل الورق: قريت {len(remote['days'])} جلسة منشورة قبل الإضافة")
-    if logd.get("days") and logd.get("baseline") != "sec":
+    if logd.get("days") and logd.get("baseline") != BASELINE:
         hist_path = os.path.join(site, "data", "api", "paper_history.json")
         try:
             with open(hist_path, encoding="utf-8") as f:
@@ -2328,11 +2345,12 @@ def _book_open(site, path, day, published_name=None):
         except Exception:
             hist = {"archives": []}
         hist.setdefault("archives", []).append({"file": os.path.basename(path), "archived_at": dt.datetime.now(ET).isoformat(),
-                                                "why": "produced while Yahoo was the primary financials source", "log": logd})
+                                                "why": "graded on an earlier financials baseline (%s)" % logd.get("baseline"), "log": logd})
         write_json(hist_path, hist)
         logd = {"days": []}
-    logd["baseline"] = "sec"
-    logd["freeze"] = _freeze(day)
+    logd["baseline"] = BASELINE
+    if not logd.get("freeze"):            # بداية الفترة بتتكتب مرة واحدة — كانت بتتجدد كل تشغيل فالشهرين ما بيخلصوش
+        logd["freeze"] = _freeze(day)
     return logd
 
 
@@ -2903,27 +2921,7 @@ def main():
         _n_sma = sum(1 for _r in rows if _r.get("_sma"))
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
-        # سجل التجميد: صورة اليوم، append-only (ملف جديد لو اليوم اتسجل قبل كده)
-        try:
-            import freeze_log
-            _build = (os.environ.get("GITHUB_SHA") or "")[:7] or "local"
-            # ملفات السجل المنشورة بتتنقل قبل الكتابة — المجلد بيتولد من جديد كل رن
-            # المخزن الدائم: data/freeze جوه الريبو (بيتكوميت على main) — مش مجلد الموقع
-            _store = freeze_log.default_store()
-            if not freeze_log.index_files(_store):
-                _n, _skip, _err = freeze_log.carry(_store, os.environ.get("BH_LIVE_BASE") or freeze_log.LIVE_BASE)
-                if _err:
-                    log("  ::notice:: سجل التجميد: المخزن فاضي والنقل من الحي ما اشتغلش (%s)" % _err)
-                elif _n or _skip:
-                    log("  سجل التجميد: bootstrap — نقلت %d من الحي · تخطيت %d" % (_n, len(_skip)))
-            _p, _why = freeze_log.write(args.site, _scan, _build)
-            if _p:
-                log("  سجل التجميد: %s" % os.path.basename(_p))
-            else:
-                log("  سجل التجميد: مفيش تسجيل — %s" % _why)
-        except Exception as e:
-            log("  تحذير: سجل التجميد ما اتكتبش: %s" % e)
-        publish_json(os.path.join(args.site, "data", "api", "scan.json"), _scan, rows=rows, min_ratio=0.5, board=True)
+        publish_board(args.site, _scan, rows)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.
         # لو المصدر ما رجّعش أسعار النهارده، مفيش ملف جديد والصفحة بتقول «مفيش بيانات ما قبل الافتتاح».
         if bh_session.current("US")[1] == "premarket":
