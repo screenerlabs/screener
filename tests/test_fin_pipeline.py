@@ -98,6 +98,29 @@ class FinPipeline(unittest.TestCase):
             self.assertIn(k[0], b["fundamentals"], "المفتاح %s لازم يبقى موجود ولو null" % k[0])
             self.assertIsNone(b["fundamentals"][k[0]])
 
+    def test_day_and_year_range_are_on_every_row(self):
+        """كارت WM كان بشرط: المدى كان في ملف التحليل العميق (12 سهم) مش في صف اللوحة."""
+        stats = U.one_year_stats
+        U.one_year_stats = lambda t: dict(stats(t) or {}, high52=120.0, low52=80.0)
+        rows = [dict(r, hi=101.0, lo=99.0) for r in self._rows()]
+        U.rank_pool(rows, dict(CFG))
+        for s in U.api_scan(rows, 1.1)["stocks"]:
+            self.assertEqual([s[k] for k in ("dayHigh", "dayLow", "week52High", "week52Low")], [101.0, 99.0, 120.0, 80.0])
+
+    def test_premarket_range_comes_from_todays_bars_only(self):
+        import pandas as pd
+        idx = pd.DatetimeIndex(["2026-12-21 09:00", "2026-12-22 08:00", "2026-12-22 09:25", "2026-12-22 09:30"], tz="America/New_York")
+        bars = pd.DataFrame({"High": [90.0, 101.0, 102.0, 110.0], "Low": [80.0, 100.0, 99.0, 95.0], "Close": [85.0, 100.5, 101.5, 105.0]}, index=idx)
+        rows = [{"t": "AAA", "grade": "A"}, {"t": "BBB", "grade": "B"}, {"t": "CCC", "grade": "C"}]
+        saved, U._frame_panel = U._frame_panel, lambda tk, kw: {"AAA": bars}
+        try:
+            n = U.add_premarket_range(rows, U.dt.datetime(2026, 12, 22, 16, 0, tzinfo=U.dt.timezone.utc))
+        finally:
+            U._frame_panel = saved
+        self.assertEqual(n, 1)
+        self.assertEqual((rows[0]["pmH"], rows[0]["pmL"]), (102.0, 99.0))
+        self.assertNotIn("pmH", rows[1])
+
     def _scan_with_resistance(self, level):
         """AAA بسعر 100 وATR 3: الستوب على بعد 6 (2 ATR)، مش 2."""
         saved = U.support_resistance, U.target_from_frames

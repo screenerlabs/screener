@@ -272,7 +272,7 @@ def one_year_stats(sym):
             if any(math.isnan(z) or math.isinf(z) for z in (o_, highs[i], lows[i], c_)):
                 continue
             bars.append([str(h.index[i])[:10], o_, highs[i], lows[i], c_, (None if math.isnan(v_) else v_)])
-        return {"high52": max(highs[-252:]), "atr": atr, "above": above, "bars": bars[-260:]}
+        return {"high52": max(highs[-252:]), "low52": min(lows[-252:]), "atr": atr, "above": above, "bars": bars[-260:]}
     except Exception:
         return None
 
@@ -741,7 +741,7 @@ def rank_pool(rows, cfg):
         r["finFacts"] = _facts_count(finm.get(r["t"]))
         r["nextEarnings"] = EARN_DATES.get(str(r["t"]).upper())   # النتايج الجاية — بتتنشر مع الصف
         r["atr"] = st.get("atr")
-        r["high52"] = st.get("high52")
+        r["high52"], r["low52"] = st.get("high52"), st.get("low52")
         r["atrPct"] = (r["atr"] / P * 100) if (r["atr"] and P) else None
         r["hi52"] = (P / r["high52"]) if (r["high52"] and P) else None
         r["score"] = scores.get(r["t"])
@@ -1798,6 +1798,28 @@ def _day_chg(r, date):
     return r.get("chg") if _row_session(r, date)[1] == date else None
 
 
+def add_premarket_range(rows, now=None):
+    """أعلى وأقل ما قبل فتح النهارده لأسهم A وB، من شموع 5 دقايق. سهم ما اتداولش قبل الفتح بيفضل من غير رقم."""
+    import preopen_light
+    now = now or dt.datetime.now(dt.timezone.utc)
+    today = now.astimezone(ET).date()
+    if not _is_session_day(today):
+        return 0
+    picks = [r for r in rows if r.get("grade") in ("A", "B") and r.get("pmH") is None]
+    panel = _frame_panel([r["t"] for r in picks], dict(period="1d", interval="5m", prepost=True)) if picks else {}
+    done = 0
+    for r in picks:
+        try:
+            q = preopen_light.premarket_quote(panel.get(r["t"]), today)
+        except Exception as e:
+            log(f"  تحذير: ما قبل الفتح لـ {r['t']}: {e}")
+            continue
+        if q:
+            r["pmH"], r["pmL"] = r2(q["pmHigh"]), r2(q["pmLow"])
+            done += 1
+    return done
+
+
 def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ranked=None, detailed_tickers=None):
     """شكل scanPrompt: قائمة الأسهم + SPY 20 يوم."""
     now = dt.datetime.now(ET)
@@ -1881,6 +1903,8 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "sma50": (r.get("_sma") or {}).get("sma50"),
             # ما قبل الافتتاح: الكارت محتاجها عشان يعرض قايمة قبل الفتح من اللوحة نفسها
             "pmHigh": r.get("pmH"), "pmLow": r.get("pmL"), "split": r.get("split"),
+            # مدى اليوم والسنة لكل صف: كانوا في ملف التحليل العميق بس (12 سهم)، والكارت بيقرا من اللوحة
+            "dayHigh": r.get("hi"), "dayLow": r.get("lo"), "week52High": r2(r.get("high52")), "week52Low": r2(r.get("low52")),
             "levels": {k: (r.get("levels") or {}).get(k) for k in ("dS", "dR", "wS", "wR")},
             "planWhy": r.get("planWhy"),
             "avgVol10d": r.get("avg"), "session": r.get("session"),
@@ -2920,6 +2944,7 @@ def main():
                 continue
         _n_sma = sum(1 for _r in rows if _r.get("_sma"))
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
+        log(f"  أعلى وأقل ما قبل الفتح لـ {add_premarket_range(rows)} سهم من A وB")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
         publish_board(args.site, _scan, rows)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.
