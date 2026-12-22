@@ -356,7 +356,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .keys{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
 .keys div{padding:6px 6px;text-align:center;min-width:0}
 .keys small{font-size:11px;line-height:1.3}
-.keys .num{font-size:clamp(14px,4.2vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.keys .num{font-size:clamp(14px,4.2vw,18px);line-height:1.25;display:block}
 @media(min-width:520px){.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}}
 .accbtns button{height:40px;padding:0 12px;font-size:14px}
 .brow{grid-template-columns:6.5em minmax(0,1fr) auto!important;font-size:13px}.brow>span:last-child{white-space:nowrap}
@@ -562,7 +562,7 @@ function bandLine() {
 const EGX_DAY_NOTE = () => L("Gainers وMost Active على السوق الأمريكي بس: مفيش جلسة قبل الفتح في البورصة المصرية، ومفيش بيع على المكشوف، ومصدر بيانات الخمس دقايق عندنا أمريكي. اختار US.Market للوضعين دول، أو استخدم Long للسوق المصري.", "Gainers and Most Active are US-only: the Egyptian exchange has no pre-market session and no short selling, and our five-minute data source is US. Pick US.Market for these two modes, or use Long for the Egyptian market.");
 
 const mOf = s => s && s.m === "EGX" ? "EGX" : "US";
-const CUR = m => m === "EGX" ? L("ج.م ", "EGP ") : "$";
+const CUR = m => m === "EGX" ? L("ج.م \u200e", "EGP ") : "$";   /* العلامة المخفية بتمنع «ج.م» تقلب السعر والنسبة اللي بعدها */
 const BENCH = m => m === "EGX" ? "EGX30" : "SPY";
 const catLabel = (cat, m) => cat === "short" && m === "EGX" ? L("تجنّب", "Avoid") : CAT[cat];
 /* طلب فحص جديد عند كل فتح أو تحديث للصفحة: الوركر بيبعت الفحص في الخلفية،
@@ -2016,7 +2016,7 @@ function cardHTML(s) {
       ${d.levelsBasis ? `<p class="small" dir="auto">${esc(d.levelsBasis)}</p>` : ""}
 
       <h3>${L("التقدير", "Grade")} ${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}</h3>
-      <ul class="facts"><li><span>${L("التقدير الجديد", "New score")}</span><span class="num">${x.newScore ?? "—"}${x.newRank != null ? ` · ${L("أعلى", "top")} ${Math.max(1, Math.round((1 - x.newRank) * 100))}%` : ""}</span></li>
+      <ul class="facts"><li><span>${L("التقدير الجديد", "New score")}</span><span class="num">${x.newScore ?? "—"}${x.newRank != null ? ` · ${L("أعلى\u200e", "top")} ${Math.max(1, Math.round((1 - x.newRank) * 100))}%` : ""}</span></li>
         <li><span>${L("الدرجة المالية", "Financial score")}</span><span class="num">${s.score ?? L("غير متاح", "Not available")}</span></li>
         <li><span>ATR %</span><span class="num">${x.atrPct != null ? x.atrPct.toFixed(1) + "%" : "—"}</span></li>
         <li><span>${L("السعر ÷ أعلى سعر في 52 أسبوع", "Price ÷ 52-week high")}</span><span class="num">${x.hi52 != null ? Math.round(x.hi52 * 100) + "%" : "—"}</span></li>
@@ -4073,7 +4073,7 @@ async function dayScan(kind, auto) {
     const r = await ask(kind === "pre" ? preScanPrompt() : kind === "short" ? punchScanPrompt() : momScanPrompt());
     const list = (Array.isArray(r?.stocks) ? r.stocks : []).filter(s => dayTk(s.ticker));
     DAYRAW[kind] = list;
-    const rows = list.map(s => { try { return kind === "pre" ? dayPreRow(s) : kind === "short" ? maRow(s) : dayLongRow(s); } catch (e) { return null; } }).filter(Boolean);
+    const rows = list.map(s => { try { return kind === "pre" ? dayPreRow(r.session === "post" ? Object.assign({}, s, { session: "post" }) : s) : kind === "short" ? maRow(s) : dayLongRow(s); } catch (e) { return null; } }).filter(Boolean);
     const _scanInfo = { scanned: list.length, universe: (r && r.universe != null) ? r.universe : null };
     if (kind === "pre") {
       const ranked = BHDay.preRank(rows);
@@ -4502,7 +4502,7 @@ function dayPreProvPlan(r) { return dayPreProvParts(r).plan; }
 function dayPreProvHTML(r) {
   const t = dayPreProvParts(r), p = t.plan;
   if (t.src === "tight") return `<p class="small"><b class="down">${L(`الهدف عند أول مقاومة $${f2(t.res)} قريب جداً — المخاطرة أكبر من المكسب.`, `The first resistance at $${f2(t.res)} is too close — the risk is bigger than the reward.`)}</b> ${L("مفيش خطة مبدئية معروضة للسهم ده.", "No provisional plan is shown for this stock.")}</p>`;
-  if (!p) return `<p class="small"><b>${L("الخطة المبدئية: مش متاحة", "Provisional plan: not available")}</b> ${L("محتاج أعلى سعر قبل الفتح عشان أحسبها.", "It needs a pre-market high to size it.")}</p>`;
+  if (!p) return `<p class="small"><b>${L("الخطة المبدئية: مش متاحة", "Provisional plan: not available")}</b> ${t.src === "none" ? L("محتاج أعلى سعر قبل الفتح عشان أحسبها.", "It needs a pre-market high to size it.") : dayTargetLabel(t)}</p>`;
   const cur = CUR("US");
   return `<div class="prov"><div class="pvtag">${L("مبدئي — يتأكد بعد أول شمعة 5 دقايق", "Provisional — confirmed after the first 5-minute candle")}</div>
     <div class="keys"><div><small>${L("الدخول", "Entry")}</small><span class="num">${cur}${f2(p.entry)}</span></div>
@@ -4522,7 +4522,7 @@ function dayPreCard(r) {
   return `<div class="pick pre"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(r.t)}</span>${r.name ? `<span class="nm" dir="auto">${esc(r.name)}</span>` : ""}</span></div><span class="num">$${f2(r.price)} <small class="${r.gap < 0 ? "down" : "up"}">${r.gap < 0 ? "" : "+"}${f2(r.gap)}%</small></span></div>
     ${r.pre && r.g && r.g.news ? newsHTML(r.g, r) : ""}${aiNewsHTML(r.t, true)}
     <p>${tr.known ? (tr.ok ? `<span class="chip good">${L("اتجاه يومي صاعد ✓", "Daily uptrend ✓")}</span>` : `<span class="chip bad">${L("الاتجاه اليومي مش صاعد", "Daily trend not up")}</span>`) : ""} ${dayCatHTML(r.cat)}</p>${dayHeadsHTML(r.cat)}
-    <p class="small">${L(`إقفال امبارح ${f2(r.prevClose)}`, `Yesterday's close ${f2(r.prevClose)}`)}${r.preHigh ? ` · ${L(r.session === "post" ? "أعلى سعر بعد الإقفال" : "أعلى سعر قبل الفتح", r.session === "post" ? "After-hours high" : "Pre-market high")} ${f2(r.preHigh)}` : ""}${r.preVol ? ` · ${L("الحجم", "Volume")} ${Math.round(r.preVol).toLocaleString("en-US")}${r.preVolPct != null ? ` (${f2(r.preVolPct)}% ${L("من يوم عادي", "of a normal day")})` : ""}` : ""}${r.float ? ` · ${L("الفلوت", "Float")} ${(r.float / 1e6).toFixed(1)}M` : ""}</p>
+    <p class="small">${L(`إقفال امبارح ${f2(r.prevClose)}`, `Yesterday's close ${f2(r.prevClose)}`)}${r.preHigh ? ` · ${L(r.session === "post" ? "أعلى سعر برّه الجلسة" : "أعلى سعر قبل الفتح", r.session === "post" ? "Extended-hours high" : "Pre-market high")} ${f2(r.preHigh)}` : ""}${r.preVol ? ` · ${L("الحجم", "Volume")} ${Math.round(r.preVol).toLocaleString("en-US")}${r.preVolPct != null ? ` (${f2(r.preVolPct)}% ${L("من يوم عادي", "of a normal day")})` : ""}` : ""}${r.float ? ` · ${L("الفلوت", "Float")} ${(r.float / 1e6).toFixed(1)}M` : ""}</p>
     ${dayPreProvHTML(r)}
     ${rowDailyChart(r)}
     <p class="small"><b>${L("عند الفتح: استنى أول شمعة 5 دقايق (9:30–9:35 نيويورك = 4:30–4:35 القاهرة). لو السهم فتح +10% واتكسرت قمتها، ادخل والستوب تحت قاعها. لو ما اتكسرتش لحد 11 نيويورك، سيبه.", "At the open: wait for the first 5-minute candle (9:30–9:35 New York). If it opened +10% and its high breaks, enter with the stop under its low. If it doesn't break by 11:00 New York, skip it.")}</b></p>
