@@ -277,6 +277,34 @@
     }
     return out;
   }
+  /* drop the block that hasn't ended by `asOf`; the last block of the day ends at the 16:00 close */
+  function closedBlocks(g, k, asOf) {
+    return g.filter(x => {
+      const slot = Math.floor((nyParts(x.t).min - 570) / 5), end = Math.min((Math.floor(slot / k) + 1) * k, 78);
+      return x.t + (end - slot) * 300e3 <= asOf;
+    });
+  }
+  /* Rectangles for DRAWING only (the plan keeps using mtfZones with the live price). Same rule as the TradingView indicator:
+     only candles closed by `asOf`, picked with the last closed 5-minute close, and a rectangle stays while the price is inside it.
+     price = used only when today has no closed candle yet (pre-market, weekend). */
+  function drawZones(input) {
+    input = input || {};
+    const asOf = num(input.asOf) ?? Date.now();
+    const b = parseBars(input.bars5m).filter(r => r.t + 300e3 <= asOf), last = b[b.length - 1];
+    const price = last && nyParts(last.t).day === nyParts(asOf).day ? last.c : num(input.price) ?? (last ? last.c : null);
+    const near = [];
+    if (!(price > 0)) return { price: null, near };
+    const Z = mtfZones({ bars5m: b, daily: input.daily, price, asOf }).zones;
+    const closest = (list, far) => list.reduce((m, z) => (m && far(m) < far(z) ? m : z), null);   // on a tie the newer one wins
+    for (const tf of TF_ORDER) {
+      if (!Z[tf]) continue;
+      const s = closest(Z[tf].sup.filter(z => z.lo < price && z.lo > price * 0.85), z => Math.max(price - z.hi, 0));
+      const r = closest(Z[tf].res.filter(z => z.hi > price && z.hi < price * 1.2), z => Math.max(z.lo - price, 0));
+      if (s) near.push({ tf, kind: "sup", lo: +s.lo.toFixed(4), hi: +s.hi.toFixed(4) });
+      if (r) near.push({ tf, kind: "res", lo: +r.lo.toFixed(4), hi: +r.hi.toFixed(4) });
+    }
+    return { price, near };
+  }
   function parseDaily(raw) {
     if (!Array.isArray(raw)) return [];
     return raw.map(r => Array.isArray(r) ? { d: String(r[0]).slice(0, 10), o: num(r[1]), h: num(r[2]), l: num(r[3]), c: num(r[4]) } : r && { d: String(r.d ?? r.date).slice(0, 10), o: num(r.o ?? r.open), h: num(r.h ?? r.high), l: num(r.l ?? r.low), c: num(r.c ?? r.close) })
@@ -299,6 +327,7 @@
   function mtfZones(input) {
     input = input || {};
     const b = parseBars(input.bars5m), dly = parseDaily(input.daily).slice(-160);
+    const asOf = num(input.asOf), done = (g, k) => asOf == null ? g : closedBlocks(g, k, asOf);   // asOf (drawings only): blocks still forming are left out
     const price = num(input.price) ?? (b.length ? b[b.length - 1].c : null);
     const Z = {};
     if (b.length) {
@@ -306,7 +335,7 @@
       const last3 = new Set(days.slice(-3)), last11 = new Set(days.slice(-11));
       Z["5m"] = pivZones(b.filter(r => last3.has(nyParts(r.t).day)), 2);
       const b11 = b.filter(r => last11.has(nyParts(r.t).day));
-      const m30 = blocks(b11, 6), h1 = blocks(b11, 12);
+      const m30 = done(blocks(b11, 6), 6), h1 = done(blocks(b11, 12), 12);
       if (m30.length > 5) Z["30m"] = pivZones(m30, 2);
       if (h1.length > 5) Z["1h"] = pivZones(h1, 2);
     }
@@ -622,5 +651,5 @@
   const BASELINE = { longAuto: -6.0, random: -6.2, longZone: -0.3, shortRule2326: 0.4, shortRule1922: 2.9,
     chase: -7.5, orbUp: 4.7, orbUpN: 42, vwapUp90: -0.4, vwapUp90N: 85, bothUp: 0.5, bothUpN: 109, orbAll: -7.5, vwapAll: -4.0, partial: -8.3 };
 
-  return { RULES, BASELINE, TF_ORDER, rsi, patternSignals, confirmUp, pendingEntry, pendingShortEntry, preCheck, preRank, trendUp, flagBar, orbSetup, vwapSetup, mainSetup, setupRank, slotOf, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
+  return { RULES, BASELINE, TF_ORDER, rsi, patternSignals, confirmUp, pendingEntry, pendingShortEntry, preCheck, preRank, trendUp, flagBar, orbSetup, vwapSetup, mainSetup, setupRank, slotOf, avgVol5m, todayBars, atr14, dv20, earningsFresh, catalyst, zoneRank, mtfZones, drawZones, pivZones, blocks, weekly, nyParts, fee, shares, plan, net, parseBars, vwap, momCheck, momRank, levels, patterns, gapShort, shortRank, dayState };
 });

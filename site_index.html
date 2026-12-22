@@ -2231,7 +2231,7 @@ async function paperShort(s) {
   const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? 25000 / px : 500 / px) : null);
   if (!(qty > 0) || !(n(sh.stop) > 0) || !(n(sh.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px, shares: qty, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: px, note: "" };
-  if (await trSave(z)) { setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`)); try { render(); } catch (e) {} }
+  if (await logTrade(z, s)) { setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`) + tvCopiedMsg()); try { render(); } catch (e) {} }
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
 }
@@ -2246,13 +2246,77 @@ function trBar(z) {
     <div class="tlab"><span class="down">${L("الستوب", "Stop")} <span class="num">${f2(z.stop)}</span></span><span>${z.side === "short" ? L("بعت", "Sold") : L("دخلت", "Entry")} <span class="num">${f2(z.entry)}</span></span><span class="up">${L("الهدف", "Target")} <span class="num">${f2(z.target)}</span></span></div>
     ${s && s.st === "done" ? `<div class="cl"><button type="button" data-focus="${esc(z.t)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("ليه؟ (كل التفاصيل)", "Why? (all details)")}</button></div>` : ""}`;
 }
+/* ---------- تثبيت الدعم والمقاومة مع الصفقة ----------
+   اللي مرسوم على الكارت وقت التسجيل بيتحفظ على الصفقة نفسها، ويفضل هو المرسوم لحد ما تتقفل. ما بيغيّرش دخول أو ستوب أو هدف.
+   zauto: صفقة فتحتها الصفحة لوحدها؛ بتحفظ مستوياتها بس ما بتثبتش شارت الكارت */
+function tradeZones(r) {
+  if (!r) return [];
+  let list;
+  if (Array.isArray(r.bars) || r.zone) {
+    list = dayZonesForChart(r);
+    const best = frozenTrade(r.t, "US") ? null : r.zone && r.zone.best, bt = (best && best.tfs) || [];
+    if (best && best.top > 0) list = list.filter(z => !(z.kind === "sup" && bt.includes(z.tf))).concat(bt.map(tf => ({ tf, kind: "sup", lo: best.bot, hi: best.top })));
+  } else list = chartZones(r.ticker && !r.t ? maChartRow(r) : r);
+  return list.map(z => ({ kind: z.kind, tf: z.tf, lo: n(z.lo), hi: n(z.hi) })).filter(z => z.lo > 0 && z.hi >= z.lo);
+}
+function withZones(z, r, auto) {
+  let zones = []; try { zones = tradeZones(r); } catch (e) {}
+  return Object.assign(z, { openedAt: Date.now() }, zones.length ? { zones } : {}, zones.length && auto ? { zauto: true } : {});
+}
+/* الصفقة المفتوحة اللي شارت السهم بيتثبت عليها: الحقيقية قبل الورقية، والأحدث قبل الأقدم */
+function frozenTrade(t, m) {
+  if (!t) return null;
+  return TR.filter(z => z.status === "open" && z.t === t && (z.m || "US") === m && !z.zauto && Array.isArray(z.zones) && z.zones.length)
+    .sort((a, b) => (b.type === "real") - (a.type === "real") || (b.openedAt || 0) - (a.openedAt || 0))[0] || null;
+}
+const frozenNote = z => z ? `<p class="small" data-frozen="${esc(z.id)}"><b>${L("المستطيلات مثبتة", "Rectangles are fixed")}</b> ${L(`من وقت تسجيل صفقتك (${dayTxt(z.openedAt)} القاهرة)، وهترجع تتحدث لما تقفلها.`, `from when you logged your trade (${dayTxt(z.openedAt)} Cairo). They update again once you close it.`)}</p>` : "";
+/* الصف اللي المستخدم شايفه للسهم ده، عشان الصفقة اللي بتتكتب بإيده */
+function rowForTicker(t, m) {
+  const day = m === "US" && STRAT !== "simple" ? [state.dayone, state.daylong, state.dayfade, state.dayshort, state.daypre].flatMap(a => (a && a.rows) || []) : [];
+  return day.find(x => (x.t || x.ticker) === t) || (state.stocks || []).find(x => x.t === t && mOf(x) === m) || null;
+}
+/* سطر الصفقة لخانة «صفقاتي المفتوحة» في مؤشر TradingView */
+function tvTradeLine(z) {
+  const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(z.openedAt)).forEach(x => { p[x.type] = x.value; });
+  const px = v => n(v) > 0 ? " " + +n(v).toFixed(4) : "";
+  return `${z.t.replace("-", ".")} ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}${px(z.entry)}${px(z.stop)}${px(z.target)}`;
+}
+/* كل الصفقات المفتوحة اللي سجلها المستخدم، سطر لكل سهم: اللصق بيستبدل الخانة كلها، فالمقفولة بتتشال لوحدها */
+function tvTradeLines(extra) {
+  const by = new Map();
+  TR.filter(z => z.status === "open" && z.openedAt && !z.zauto && !(extra && z.id === extra.id)).concat(extra || [])
+    .sort((a, b) => (a.type === "real") - (b.type === "real") || a.openedAt - b.openedAt).forEach(z => by.set(z.t, tvTradeLine(z)));
+  return [...by.values()].join("\n");
+}
+const copyText = async v => { try { await navigator.clipboard.writeText(v); return true; } catch (e) { return false; } };
+/* تسجيل صفقة من إيد المستخدم. النسخ لازم يبدأ قبل أي await: الآيفون بيقبله جوه الدوسة نفسها بس.
+   بيتنسخ لوحده لو لينك الـlayout محفوظ (يعني المستخدم شغال بالمؤشر) */
+let TV_COPIED = null;
+async function logTrade(z, row) {
+  withZones(z, row);
+  const c = TV_LAYOUT ? copyText(tvTradeLines(z)) : null, ok = await trSave(z);
+  TV_COPIED = ok && c ? await c : null;
+  return ok;
+}
+const tvCopiedMsg = () => TV_COPIED == null ? "" : "<br>" + (TV_COPIED ? L("اتنسخ لـ TradingView ✓ الصقه في خانة «صفقاتي المفتوحة» في إعدادات المؤشر مكان اللي فيها.", "Copied for TradingView ✓ Paste it over what's in “صفقاتي المفتوحة” in the indicator settings.") : L("المتصفح ما سمحش بالنسخ. انسخه من «صفقاتي».", "The browser blocked the copy. Copy it from My trades."));
+const tvCopiedTag = () => TV_COPIED ? L(" · اتنسخ لـ TradingView", " · copied for TradingView") : "";
+function tradeZonesHTML(z) {
+  if (!Array.isArray(z.zones) || !z.zones.length) return "";
+  const e = n(z.entry), one = q => `${tfName(q.tf)} <span class="num" dir="ltr">${q.hi - q.lo >= 0.005 ? `${f2(q.lo)}–${f2(q.hi)}` : f2(q.lo)}</span>`;
+  const side = k => {
+    const far = q => k === "sup" ? Math.max(e - q.hi, 0) : Math.max(q.lo - e, 0), by = new Map();
+    for (const q of z.zones.filter(q => q.kind === k).sort((a, b) => far(a) - far(b))) { const key = q.lo + "|" + q.hi; by.has(key) ? by.get(key).push(q) : by.set(key, [q]); }
+    return [...by.values()].slice(0, 3).map(g => g.length > 1 ? `${g.slice(0, -1).map(q => tfName(q.tf)).join("+")}+${one(g[g.length - 1])}` : one(g[0])).join(" · ") || L("مفيش", "none");
+  };
+  return `<div class="meta2" data-tzones="${esc(z.id)}"><b>${z.status === "open" ? L("مستويات وقت الدخول (مثبتة)", "Levels at entry (fixed)") : L("مستويات وقت الدخول", "Levels at entry")}</b><br><span class="up">${L("دعم:", "Support:")}</span> ${side("sup")}<br><span class="down">${L("مقاومة:", "Resistance:")}</span> ${side("res")}</div>`;
+}
 async function paperOpen(s, btn) {
-  const say = msg => {
+  const say = (msg, short) => {
     setStatus(msg);
     /* الرد لازم يبان عند الإصبع: على الزرار نفسه */
     if (btn) {
       const old = btn.textContent;
-      btn.textContent = String(msg).replace(/<[^>]*>/g, "").slice(0, 40);
+      btn.textContent = short || String(msg).replace(/<[^>]*>/g, "").slice(0, 40);
       setTimeout(() => { btn.textContent = old; }, 2500);
     }
   };
@@ -2263,7 +2327,7 @@ async function paperOpen(s, btn) {
   const px0 = n(s.price), qty0 = n((pl.size && pl.size.shares) || (x.size && x.size.shares)) ?? (px0 > 0 ? (mOf(s) === "EGX" ? 25000 / px0 : 500 / px0) : null);
   if (!(qty0 > 0) || !(_stop > 0) || !(_target > 0)) { say("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px0, shares: qty0, stop: _stop, target: _target, atr: x.atr ?? pl.atr ?? null, maxDays: pl.maxDays || x.maxDays || 20, signalDate: today(), newScore: x.newScore ?? null, reason: x.grade === "A" || x.grade === "B" ? "grade" + x.grade : x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
-  if (await trSave(z)) { say(L(`فتحت صفقة ورقية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`)); try { render(); } catch (e) {} }
+  if (await logTrade(z, s)) { say(L(`فتحت صفقة ورقية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`) + tvCopiedMsg(), TV_COPIED ? L("✓ اتسجلت", "✓ logged") + tvCopiedTag() : null); try { render(); } catch (e) {} }
   else say("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
 }
@@ -2334,8 +2398,9 @@ function tradesHTML() {
   const row = z => { const pl = trPL(z); return `<div class="trow"><div class="top"><span><span class="tk">${esc(z.t)}</span> <span class="small">${z.side === "short" ? `<span class="chip shside">${L("مكشوف", "Short")}</span> ` : ""}${rsn(z.reason)}${z.grade ? ` · <span class="grade ${esc(z.grade)}">${esc(z.grade)}</span>` : ""}</span></span><span class="num ${pl && pl.pct >= 0 ? "up" : "down"}" style="font-weight:800">${pl ? pct2(pl.pct) : "—"}${pl && pl.amt ? ` <small class="num">${pl.amt >= 0 ? "+" : "−"}${cur}${f2(Math.abs(pl.amt))}</small>` : ""}</span></div>
     <div class="meta2">${z.pending ? `<b>${L("مستني فتح الجلسة الجاية", "Waiting for the next open")}</b> · ` : ""}${z.auto ? `${L("أوتوماتيك", "Auto")} · ` : ""}${L("دخول", "Entry")} <span class="num">${cur}${f2(z.entry)}</span>${z.days ? ` · ${L(`يوم ${z.days} من ${z.maxDays || 20}`, `day ${z.days} of ${z.maxDays || 20}`)}` : ""} · <span class="num">${z.shares || 0}</span> ${L("سهم", "shares")} · ${esc(z.opened)}${z.status === "open" ? ` · ${z._noPx ? `<span class="down">${L("مفيش سعر حالي للسهم ده", "no live price for this ticker")}</span>` : `${L("آخر سعر", "last")} <span class="num">${f2(z.last)}</span>${z.lastAt ? "" : ` <span class="small">(${L("لسه ما اتحدّثش", "not refreshed yet")})</span>`}`}` : ` · ${L("خروج", "exit")} <span class="num">${f2(z.exit)}</span> ${esc(z.closed || "")}${z.closeWhy ? " · " + esc({ target: L("وصل الهدف", "hit target"), stop: L("ضرب الإلغاء", "stopped out"), manual: L("قفلتها", "closed by you") }[z.closeWhy] || "") : ""}`}${z.stop ? ` · ${L("الإلغاء", "stop")} <span class="num">${f2(z.stop)}</span>` : ""}${z.target ? ` · ${L("الهدف", "target")} <span class="num">${f2(z.target)}</span>` : ""}${pl && pl.amt ? ` · <span class="num">${cur}${f2(pl.amt)}</span>` : ""}</div>
     ${trBar(z)}
+    ${tradeZonesHTML(z)}
     ${z.note ? `<div class="meta2" dir="auto">${esc(z.note)}</div>` : ""}
-    ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
+    ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button>${z.openedAt ? `<button type="button" data-tvline="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("انسخ لـ TradingView", "Copy for TradingView")}</button>` : ""}<button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
   const dr = state.trDraft || {};
   const form = mode === "real" ? `<form class="tform" id="tform"><b class="full">${L("سجّل صفقة حقيقية", "Log a real trade")}</b>
     <div><label for="tfT">${L("الرمز", "Ticker")}</label><input id="tfT" required maxlength="10" value="${esc(dr.t || "")}" autocomplete="off"></div>
@@ -2384,6 +2449,14 @@ async function tradesClick(e) {
     if (px) { await trSave(Object.assign({}, z, { status: "closed", exit: px, closed: today(), closeWhy: "manual", last: px, lastAt: Date.now() })); const pl = trPL(Object.assign({}, z, { exit: px })); setStatus(L(`قفلت ${esc(z.t)} على ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`, `Closed ${esc(z.t)} at ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`) + (pl && Math.abs(pl.pct) < .5 ? "<br>" + L("السعر تقريباً ما اتحركش من وقت ما فتحت، عشان كده الربح أو الخسارة قريبين من صفر.", "The price barely moved since you opened, so the result is close to zero.") : "")); render(); }
     return true;
   }
+  const tvb = e.target.closest("[data-tvline]");
+  if (tvb) {
+    const z = TR.find(y => y.id === tvb.dataset.tvline); if (!z) return true;
+    const lines = tvTradeLines(z.status === "open" ? null : z), ok = await copyText(lines);
+    setStatus((ok ? L("اتنسخ ✓ الصقه في خانة «صفقاتي المفتوحة» في إعدادات المؤشر مكان اللي فيها:", "Copied ✓ Paste it over what's in “صفقاتي المفتوحة” in the indicator settings:") : L("انسخه بإيدك:", "Copy this yourself:")) + `<br><b dir="ltr" style="white-space:pre-line">${esc(lines)}</b>`);
+    const old = tvb.textContent; tvb.textContent = ok ? L("✓ اتنسخ", "✓ Copied") : L("النسخ ما اشتغلش", "Copy failed"); setTimeout(() => { if (tvb.isConnected) tvb.textContent = old; }, 2500);
+    return true;
+  }
   const db2 = e.target.closest("[data-tdel]");
   if (db2) { const z = TR.find(y => y.id === db2.dataset.tdel); if (z) { try { await db.doc("trades/" + z.id).delete(); TR = TR.filter(y => y.id !== z.id); } catch (er) {} render(); } return true; }
   if (e.target.closest("[data-trefresh]")) { trRefresh(); return true; }
@@ -2395,7 +2468,7 @@ $("list").addEventListener("submit", async e => {
   const t = $("tfT").value.trim().toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 10), p = n($("tfP").value), sh = n($("tfS").value);
   if (!t || !p || !sh) { setStatus("<b>" + L("اكتب الرمز وسعر الدخول وعدد الأسهم.", "Enter the ticker, entry price and shares.") + "</b>"); return; }
   const z = { id: "r_" + Date.now().toString(36), type: "real", strat: STRAT, t, m: cfg().mkt, opened: $("tfD").value || today(), entry: p, shares: sh, stop: n($("tfStop").value), target: n($("tfTg").value), reason: $("tfR").value, side: $("tfSide")?.value === "short" ? "short" : "long", grade: (state.trDraft && state.trDraft.t === t) ? state.trDraft.grade : null, note: $("tfN").value.slice(0, 500), status: "open", last: p };
-  if (await trSave(z)) { state.trDraft = null; save(); setStatus(L(`سجّلت صفقة ${esc(t)} ✓`, `Logged the ${esc(t)} trade ✓`)); render(); }
+  if (await logTrade(z, rowForTicker(t, cfg().mkt))) { state.trDraft = null; save(); setStatus(L(`سجّلت صفقة ${esc(t)} ✓`, `Logged the ${esc(t)} trade ✓`) + tvCopiedMsg()); render(); }
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
 });
 async function trRefresh() {
@@ -2549,6 +2622,8 @@ const CH_LBL = { sup: ["دعم", "Support", "#1a9e5c"], res: ["مقاومة", "R
 const zoneHalf = (v, atr) => Math.max(v * 0.004, atr ? atr * 0.15 : 0);
 /* كل مستويات السهم كمستطيلات {kind, tf, lo, hi, v}: المنشورة يومي وأسبوعي، وإلا أقرب دعم ومقاومة على الكارت */
 function chartZones(s) {
+  const fz = frozenTrade(s.t, mOf(s));
+  if (fz) s = { zones: fz.zones };
   if (Array.isArray(s.zones)) return s.zones.map(z => ({ kind: z.kind, tf: z.tf, lo: n(z.lo), hi: n(z.hi), v: (n(z.lo) + n(z.hi)) / 2, band: true })).filter(z => z.lo > 0 && z.hi >= z.lo);
   const x = s.x || {}, S = x.levelsSrc || {}, atr = n(x.atr), P = n(s.price), out = [];
   const add = (v, kind, tf) => { v = Array.isArray(v) ? n(v[0]) : n(v); if (!(v > 0) || out.some(z => z.kind === kind && Math.abs(z.v / v - 1) < 0.001)) return; if (P != null && (kind === "sup" ? v >= P : v <= P)) return; const h = zoneHalf(v, atr); out.push({ kind, tf, v, lo: v - h, hi: v + h }); };
@@ -2618,6 +2693,7 @@ function svgChart(bars, s) {
   }
   return `<div class="chart"><svg dir="ltr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.t)}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
     <div class="lg"><span><i style="background:${CH_LBL.sup[2]}"></i>${L("دعم", "Support")}</span> <span><i style="background:${CH_LBL.res[2]}"></i>${L("مقاومة (متقطع)", "Resistance (dashed)")}</span>${maLast != null ? ` <span><i style="background:${MA_COL}"></i>${L("متوسط السعر 20 يوم", "20-day average price")}</span>` : ""}${n(x.sma50) != null ? ` <span>${L("متوسط 50 يوم", "50-day average")} ${f2(x.sma50)}</span>` : ""}</div></div>`
+    + frozenNote(frozenTrade(s.t, mOf(s)))
     + (all.length ? "" : `<p class="small">${L("مفيش مستويات دعم أو مقاومة منشورة للسهم ده.", "No published support or resistance levels for this name.")}</p>`)
     + (far.length ? `<p class="small">${L("مستويات أبعد من مدى الشارت: ", "Levels outside the chart range: ")}${far.map(z => `${L(...CH_LBL[z.kind])} ${tfName(z.tf)} ${f2(z.v)}`).join(" · ")}</p>` : "");
 }
@@ -2631,7 +2707,7 @@ function maChartRow(q) {
 /* شارت من شموع يومية متخزنة على الصف نفسه (كروت ما قبل الفتح) بنفس مستطيلات الصف */
 function rowDailyChart(r) {
   if (!Array.isArray(r.dly) || r.dly.length < 5) return "";
-  return `<details class="chw"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox">${svgChart(r.dly, { t: r.t, price: r.price, zones: (r.zone && r.zone.near) || [], x: {} })}<p class="small">${L("شموع يومية لحد إقفال امبارح، والمستطيلات من فريمات 5 دقايق لحد الأسبوعي.", "Daily candles up to yesterday's close; rectangles come from the 5-minute to weekly frames.")}</p></div></details>`;
+  return `<details class="chw"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox">${svgChart(r.dly, { t: r.t, price: r.price, zones: (Array.isArray(r.draw) && r.draw.length ? r.draw : r.zone && r.zone.near) || [], x: {} })}<p class="small">${L("شموع يومية لحد إقفال امبارح، والمستطيلات من فريمات 5 دقايق لحد الأسبوعي.", "Daily candles up to yesterday's close; rectangles come from the 5-minute to weekly frames.")}</p></div></details>`;
 }
 function chartWrap(s) {
   return `<details class="chw" data-chart="${esc(s.t)}"${CH_OPEN.has(s.t) ? " open" : ""}><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox" data-box="${esc(s.t)}"><span class="spin"></span></div></details>`;
@@ -3702,9 +3778,11 @@ function dayPreRow(s) {
   const px = n(s.preHigh) || n(s.prePrice);
   const z = BHDay.mtfZones({ bars5m: Array.isArray(s.bars5m) ? s.bars5m : [], daily: dly, price: px });
   return Object.assign({ t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), prevClose: n(s.prevClose), session: s.session === "post" ? "post" : "pre", preTime: s.preTime || null, dly: dly.slice(-40),
-    trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) }, resM: dayMonthlyRes(dly, px) }, c);
+    trend: BHDay.trendUp(dly), cat: BHDay.catalyst(s), zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, px) }, draw: dayDraw(s.bars5m, dly, px), resM: dayMonthlyRes(dly, px) }, c);
 }
 const dayTk = v => String(v || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
+/* مستطيلات الرسم بس: من شموع مقفولة، والمستطيل بيفضل والسعر جواه. الخطة بتقرا zone.near زي ما هي */
+const dayDraw = (bars5m, daily, price) => { try { return BHDay.drawZones({ bars5m: Array.isArray(bars5m) ? bars5m : [], daily, price, asOf: Date.now() }).near; } catch (e) { return null; } };
 function dayZonesNear(Z, price) {   // per timeframe: the nearest support rectangle under the price and the nearest resistance above it
   const out = [];
   for (const tf of BHDay.TF_ORDER) {
@@ -3731,7 +3809,7 @@ function dayLongRow(s) {
     pats2: BHDay.patternSignals(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
     conf: BHDay.confirmUp(tb, avg), avgVol5m: avg,
     pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
-    zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, resM: dayMonthlyRes(dly, price),
+    zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, draw: dayDraw(s.bars5m, dly, price), resM: dayMonthlyRes(dly, price),
     atrF: dayFrameAtr(s.bars5m, dly),
     cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
   row.main = BHDay.mainSetup(row);
@@ -3789,7 +3867,7 @@ function punchRow(s) {
   const zz = tb.length ? BHDay.mtfZones({ bars5m: s.bars5m, daily: dly, price: pl.price ?? last }) : { zones: {} };
   return Object.assign(pl, { t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), dropPct: pl.chg, price: pl.price ?? last, prevClose: n(s.prevClose),
     bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup,
-    zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, zoneAll: zz.zones, avgVol5m: BHDay.avgVol5m(s.bars5m), cat: BHDay.catalyst(s) });
+    zone: { near: dayZonesNear(zz.zones, pl.price ?? last) }, draw: dayDraw(s.bars5m, dly, pl.price ?? last), zoneAll: zz.zones, avgVol5m: BHDay.avgVol5m(s.bars5m), cat: BHDay.catalyst(s) });
 }
 
 /* أنواع الدعم اللي بتتفق على المستوى (Punch) */
@@ -4055,7 +4133,7 @@ async function gainersPaper(rows, openNew = true) {
     const z = { id: "d_" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100), type: "paper", strat: "advanced", kind: "day", side: "long",
       t: r.t, m: "US", name: r.name || "", opened: day, entry: p.entry, shares: p.shares, stop: p.stop, target: p.target, borrow: 0,
       planLoss: p.loss, planProfit: p.profit, reason: "dayOrb15", status: "open", last: g.trigger.price, lastAt: Date.now(), oldSup: oldSupOf(r), note: "opening-range break at the 15-minute high" };
-    await trSave(z);
+    await trSave(withZones(z, r, true));
   }
 }
 /* قوايم الفحص محفوظة في المتصفح. قايمة من جلسة قديمة بتترمي قبل أي رسم، عشان حركة امبارح ما تتعرضش على إنها النهارده */
@@ -4129,7 +4207,10 @@ function zonesFromLevels(r) {   /* المستويات المنشورة في ال
   return out;
 }
 function dayZonesForChart(r) {   /* نفس المناطق اللي الشارت بيرسمها: القريبة + الأوسع لو ناحية ناقصة */
-  let near0 = (r.zone && r.zone.near) || [];
+  const _fz = frozenTrade(r.t, "US");
+  if (_fz) return _fz.zones.map(z => ({ ...z }));
+  const drawn = Array.isArray(r.draw) && r.draw.length > 0;
+  let near0 = drawn ? r.draw : (r.zone && r.zone.near) || [];
   if (!near0.length) near0 = zonesFromLevels(r);
   let Z = r.zoneAll;
   if (!Z) { try { Z = BHDay.mtfZones({ bars5m: (r.bars || []), daily: [], price: n(r.price) }).zones || {}; } catch (e) { Z = null; } }
@@ -4138,7 +4219,7 @@ function dayZonesForChart(r) {   /* نفس المناطق اللي الشارت 
   const wide = dayZonesWide(Z, n(r.price));
   const key = z => `${z.tf}|${z.kind}|${((z.lo + z.hi) / 2).toFixed(2)}`;
   const seen = new Set(near0.map(key));
-  return near0.concat(wide.filter(z => !seen.has(key(z))));
+  return near0.concat(wide.filter(z => !seen.has(key(z)) && !(drawn && near0.some(q => q.kind === z.kind))));
 }
 const GAP_COL = "#d81b72";
 /* شارت يومي: مستطيل شمعة الجاب راجع لورا لحد ما يقابل دعم قديم ومقاومة قديمة. للاسترشاد بس، مالوش علاقة بالخطة */
@@ -4177,8 +4258,8 @@ function gapChartHTML(r) {
 }
 function dayChartHTML(r, opt) {
   opt = opt || {};
-  const _near = dayZonesForChart(r);
-  r = Object.assign({}, r, { zone: Object.assign({}, r.zone, { near: _near }) });
+  const _near = dayZonesForChart(r), _fz = frozenTrade(r.t, "US");
+  r = Object.assign({}, r, { zone: Object.assign({}, r.zone, { near: _near }, _fz ? { best: null } : {}) });
   const b = (r.bars || []).map(x => ({ t: x[0] * 1000, o: x[1], h: x[2], l: x[3], c: x[4], v: x[5] }));
   if (b.length < 3) return `<p class="small">${L("مفيش شموع 5 دقايق للشارت.", "No 5-minute bars for the chart.")}</p>`;
   const p = opt.plan !== undefined ? opt.plan : dayMainPlan(r);
@@ -4250,7 +4331,7 @@ function dayChartHTML(r, opt) {
   const tfs = [...new Set((r.zone?.near || []).map(z => z.tf))];
   return `<div class="chart"><svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("شارت 5 دقايق مع مستطيلات الدعم والمقاومة على 5 فريمات", "5-minute chart with support and resistance rectangles on 5 timeframes")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
     <div class="lg" style="font-size:12px;line-height:1.6">${tfs.map(t => `<span><i style="background:${TF_COL[t]};opacity:.6"></i>${tfName(t)}</span>`).join("")}<span><i style="background:var(--acc)"></i>VWAP</span>${r.gapz ? `<span><i style="background:${GAP_COL};opacity:.6"></i>${L("شمعة الجاب", "Gap candle")}</span>` : ""}<span>${L("المليان دعم، المتقطع مقاومة", "Solid = support, dashed = resistance")}</span></div>
-    <p class="small">${L("شموع 5 دقايق النهارده بتوقيت نيويورك.", "Today's 5-minute candles, New York time.")}</p></div>`;
+    <p class="small">${L("شموع 5 دقايق النهارده بتوقيت نيويورك.", "Today's 5-minute candles, New York time.")}</p>${frozenNote(_fz)}</div>`;
 }
 const PAT = { bullFlag: ["علم صاعد", "Bull flag"], flatTop: ["سقف مستوي (اختراق محتمل)", "Flat top (possible breakout)"], doubleTop: ["قمة مزدوجة", "Double top"], aboveVwap: ["فوق VWAP", "Above VWAP"], vwapReclaim: ["رجع فوق VWAP", "Reclaimed VWAP"], vwapLost: ["كسر تحت VWAP", "Lost VWAP"], belowVwap: ["تحت VWAP", "Below VWAP"], higherLows: ["قيعان أعلى", "Higher lows"], extended: ["بعيد جداً عن VWAP (مطاردة)", "Far above VWAP (chasing)"] };
 function dayPatHTML(pats) {
@@ -4412,7 +4493,7 @@ function daySignalLine(r) {
   const nSup = near.filter(z => z.kind === "sup").length, nRes = near.filter(z => z.kind === "res").length;
   /* أقرب دعم/مقاومة بنفس مناطق الشارت بالظبط: الدعم المشترك بياخد مكان فريماته زي ما المستطيل بيعمل */
   const _px = n(r.price) ?? (bars.length ? n(bars[bars.length - 1][4]) : null);
-  const _best = r.zone && r.zone.best;
+  const _best = frozenTrade(r.t, "US") ? null : r.zone && r.zone.best;
   const _bt = (_best && _best.tfs) || [];
   let _drawn = near.filter(z => z.kind === "sup" && !_bt.includes(z.tf)).map(z => ({ lo: n(z.lo), hi: n(z.hi), tfs: [z.tf] }));
   if (_best && n(_best.top) > 0) _drawn.push({ lo: n(_best.bot), hi: n(_best.top), tfs: _bt.slice() });
@@ -4767,11 +4848,11 @@ async function dayClick(e) {
   }
   const z = { id: "d_" + Date.now().toString(36), type, strat: (kind === "fade" || kind === "ma" || maOne) ? "fade" : "advanced", kind: book, side: "long", t: tk, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
     borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : (kind === "short" || kind === "ma" || maOne) ? "maActive" : ({ orb15: "dayOrb15", orb: "dayOrb", vwap: "dayVwap", zone: "dayZone" })[daySetup(r).k] || "dayLong", status: "open", last: p.entry, lastAt: Date.now(), note: "" };
-  if (await trSave(z)) {
-    setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(tk)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(tk)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
+  if (await logTrade(z, r)) {
+    setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(tk)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(tk)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`) + tvCopiedMsg());
     render();
     const nb = document.querySelector(`[data-daylog="${kind}:${i}:${type}"]`);
-    if (nb) { const old = nb.textContent; nb.textContent = L(`✓ اتسجلت بسعر ${f2(p.entry)}`, `✓ logged at ${f2(p.entry)}`); setTimeout(() => { try { if (nb.isConnected) nb.textContent = old; } catch (e2) {} }, 3200); }
+    if (nb) { const old = nb.textContent; nb.textContent = L(`✓ اتسجلت بسعر ${f2(p.entry)}`, `✓ logged at ${f2(p.entry)}`) + tvCopiedTag(); setTimeout(() => { try { if (nb.isConnected) nb.textContent = old; } catch (e2) {} }, 3200); }
     return true;
   }
   _fb(L("مش اتحفظت — جرّب تاني", "not saved — try again"));

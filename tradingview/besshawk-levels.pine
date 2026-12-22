@@ -2,7 +2,7 @@
 // BessHawk: مستطيلات الدعم والمقاومة ومتوسط السعر، محسوبة لأي سهم مفتوح على الشارت.
 // بيتضاف مرة واحدة ويتحفظ مع الـlayout، وبعدها أي لينك من الكروت يفتح السهم والرسم موجود.
 //   شارت يومي: نفس قاعدة support_resistance في us_screener.py + متوسط 20 و50
-//   شارت أقل من يومي:  نفس قاعدة pivZones/dayZonesNear في الصفحة (أقرب مستطيل على كل فريم) + VWAP
+//   شارت أقل من يومي:  نفس مستطيلات pivZones في الصفحة (أقرب واحد على كل فريم) + VWAP
 // الأسعار من TradingView مش من Yahoo، ففرق قروش عن الكارت وارد. أداة قراية مش توصية.
 indicator("BessHawk Levels", overlay = true, max_boxes_count = 50, max_labels_count = 50, max_bars_back = 500)
 
@@ -13,6 +13,7 @@ resCol   = input.color(#d0342c, "لون المقاومة")
 showGap  = input.bool(true, "شمعة الجاب (استرشاد بس، مش خطة)")
 gapMin   = input.float(10, "أقل جاب في الافتتاح %", minval = 1)
 gapCol   = input.color(#7c4dff, "لون شمعة الجاب")
+tradesIn = input.text_area("", "صفقاتي المفتوحة", tooltip = "سطر لكل صفقة: السهم، وقت الدخول بتوقيت القاهرة، الدخول، الستوب، الهدف. مثال: MP 21:30 40.90 39.30 42.10 . المستطيلات بتثبت على وقت الدخول للسهم ده بس. امسح السطر لما تقفل الصفقة. لو الصفقة هتبات اكتب التاريخ كمان: MP 2026-12-22 21:30 40.90 39.30 42.10")
 
 // ---------- القاعدة اليومية ----------
 RES_PCT = 0.005
@@ -20,33 +21,103 @@ bool isEgx = syminfo.prefix == "EGX"
 // نفس المدة اللي كل لوحة بتحسب عليها: الأمريكي سنة، والمصري 6 شهور
 int dailyBars = isEgx ? 126 : 252
 
+// ---------- الصفقة المفتوحة على السهم ده ----------
+TRADE_TZ = "Africa/Cairo"
+// السطر اللي بيبدأ باسم السهم المفتوح، متقسم كلمات. الأرقام العربي بتتحول
+tradeParts() =>
+    array<string> found = array.new_string()
+    string txt = tradesIn
+    array<string> arabic = str.split("٠,١,٢,٣,٤,٥,٦,٧,٨,٩", ",")
+    for [i, digit] in arabic
+        txt := str.replace_all(txt, digit, str.tostring(i))
+    array<string> rows = str.split(txt, "\n")
+    for row in rows
+        array<string> parts = str.split(str.trim(row), " ")
+        if parts.size() > 1
+            if str.upper(parts.get(0)) == str.upper(syminfo.ticker)
+                found := parts
+    found
+
+// وقت الدخول، أو na لو مفيش صفقة أو مفيش وقت
+tradeTime() =>
+    int yy = year(timenow, TRADE_TZ)
+    int mo = month(timenow, TRADE_TZ)
+    int dd = dayofmonth(timenow, TRADE_TZ)
+    int hr = na
+    int mi = na
+    bool dated = false
+    bool short12 = false
+    array<string> parts = tradeParts()
+    for [i, part] in parts
+        if i > 0 and str.contains(part, ":")
+            array<string> c = str.split(part, ":")
+            if c.size() == 2
+                hr := int(str.tonumber(c.get(0)))
+                short12 := str.length(c.get(0)) == 1 or hr == 10
+                mi := int(str.tonumber(c.get(1)))
+        else if i > 0 and str.contains(part, "-")
+            array<string> c = str.split(part, "-")
+            if c.size() == 3
+                yy := int(str.tonumber(c.get(0)))
+                mo := int(str.tonumber(c.get(1)))
+                dd := int(str.tonumber(c.get(2)))
+                dated := true
+    int t = na
+    if not na(hr) and not na(mi)
+        // الموبايل بنظام 12 ساعة: 9:30 والسوق شغال معناها 21:30. السطر المنسوخ من الموقع (09:30) بيتقري زي ما هو
+        if short12 and hr >= 1 and hr <= (isEgx ? 4 : 10)
+            hr += 12
+        t := timestamp(TRADE_TZ, yy, mo, dd, hr, mi)
+        if not dated and t > timenow
+            t -= 24 * 60 * 60 * 1000
+    t
+
+// الدخول والستوب والهدف بالترتيب، واللي ناقص بيبقى na
+tradePrices() =>
+    array<float> nums = array.new_float()
+    array<string> parts = tradeParts()
+    for [i, part] in parts
+        if i > 0 and not str.contains(part, ":") and not str.contains(part, "-")
+            float v = str.tonumber(part)
+            if not na(v)
+                nums.push(v)
+    while nums.size() < 3
+        nums.push(float(na))
+    nums
+
+var int frozenAt = tradeTime()
+var array<float> tradeLines = tradePrices()
+
+// كل القمم والقيعان بتتحسب من شموع مقفولة بس ([1] في كل حاجة)، فالمستوى ما بيتحركش والشمعة لسه بتتكون.
+// ولو فيه صفقة ليها وقت دخول، الحساب بيقف عند الوقت ده (stopAt).
+// وبترجع على آخر شمعة بس، عشان الذاكرة.
 levelsOf(simple int win, float tol, int bars) =>
     var array<float> pv = array.new_float()
     var array<int>   pb = array.new_int()
-    float hh = ta.highest(high, 2 * win + 1)
-    float ll = ta.lowest(low, 2 * win + 1)
-    if bar_index >= 2 * win
-        if high[win] == hh
-            pv.push(high[win])
-            pb.push(bar_index - win)
-        if low[win] == ll
-            pv.push(low[win])
-            pb.push(bar_index - win)
-    while pb.size() > 0 and pb.first() < bar_index - (bars - win - 1)
+    var int stopAt = tradeTime()
+    bool live = na(stopAt) or time <= stopAt
+    float hh = ta.highest(high[1], 2 * win + 1)
+    float ll = ta.lowest(low[1], 2 * win + 1)
+    if live and bar_index >= 2 * win + 1
+        if high[win + 1] == hh
+            pv.push(high[win + 1])
+            pb.push(bar_index - win - 1)
+        if low[win + 1] == ll
+            pv.push(low[win + 1])
+            pb.push(bar_index - win - 1)
+    while live and pb.size() > 0 and pb.first() < bar_index - (bars - win)
         pb.shift()
         pv.shift()
-    float s1 = na
-    float s2 = na
-    float s3 = na
-    float r1 = na
-    float r2 = na
-    float r3 = na
     float a = ta.atr(14)
-    float gap = math.max(RES_PCT * close, nz(a))
-    if pv.size() > 0
+    float aPrev = a[1]
+    var float aDone = na
+    if live
+        aDone := aPrev
+    array<float> means = na
+    if barstate.islast and pv.size() > 0
+        means := array.new_float()
         array<float> v = pv.copy()
         v.sort()
-        // المستويات طالعة من الأصغر للأكبر: الدعم بيتزق (الأخير هو الأقرب)، والمقاومة أول 3 بس
         float sum = v.get(0)
         int cnt = 1
         for i = 1 to v.size()
@@ -59,74 +130,69 @@ levelsOf(simple int win, float tol, int bars) =>
                 sum += x
                 cnt += 1
             else
-                if mean < close
-                    s3 := s2
-                    s2 := s1
-                    s1 := mean
-                else if mean >= close + gap
-                    if na(r1)
-                        r1 := mean
-                    else if na(r2)
-                        r2 := mean
-                    else if na(r3)
-                        r3 := mean
+                means.push(mean)
                 if not last
                     sum := x
                     cnt := 1
-    [s1, s2, s3, r1, r2, r3, a]
+    [means, aDone]
 
-// ---------- أقرب مستطيل دعم ومقاومة على فريم واحد ----------
-nearestZones(int k, int keep) =>
+// ---------- مستطيلات القمم والقيعان على فريم واحد ----------
+pivotZones(int k, int keep) =>
     var array<float> sLo = array.new_float()
     var array<float> sHi = array.new_float()
     var array<int>   sB  = array.new_int()
     var array<float> rLo = array.new_float()
     var array<float> rHi = array.new_float()
     var array<int>   rB  = array.new_int()
-    float hh = ta.highest(high, 2 * k + 1)
-    float ll = ta.lowest(low, 2 * k + 1)
-    if bar_index >= 2 * k
-        if low[k] == ll
-            sLo.push(low[k])
-            sHi.push(math.min(open[k], close[k]))
-            sB.push(bar_index - k)
-        if high[k] == hh
-            rLo.push(math.max(open[k], close[k]))
-            rHi.push(high[k])
-            rB.push(bar_index - k)
-    while sB.size() > 0 and sB.first() < bar_index - keep
+    var int stopAt = tradeTime()
+    bool live = na(stopAt) or time <= stopAt
+    float hh = ta.highest(high[1], 2 * k + 1)
+    float ll = ta.lowest(low[1], 2 * k + 1)
+    if live and bar_index >= 2 * k + 1
+        if low[k + 1] == ll
+            sLo.push(low[k + 1])
+            sHi.push(math.min(open[k + 1], close[k + 1]))
+            sB.push(bar_index - k - 1)
+        if high[k + 1] == hh
+            rLo.push(math.max(open[k + 1], close[k + 1]))
+            rHi.push(high[k + 1])
+            rB.push(bar_index - k - 1)
+    while live and sB.size() > 0 and sB.first() < bar_index - keep - 1
         sB.shift()
         sLo.shift()
         sHi.shift()
-    while rB.size() > 0 and rB.first() < bar_index - keep
+    while live and rB.size() > 0 and rB.first() < bar_index - keep - 1
         rB.shift()
         rLo.shift()
         rHi.shift()
-    float a = na
-    float b = na
-    float c = na
-    float d = na
-    for [i, hi] in sHi
-        if hi < close and sLo.get(i) > close * 0.85 and (na(b) or hi > b)
-            a := sLo.get(i)
-            b := hi
-    for [i, lo] in rLo
-        if lo > close and rHi.get(i) < close * 1.2 and (na(c) or lo < c)
-            c := lo
-            d := rHi.get(i)
-    [a, b, c, d]
+    [barstate.islast ? sLo : na, barstate.islast ? sHi : na, barstate.islast ? rLo : na, barstate.islast ? rHi : na]
 
 // فريم أصغر من الشارت مينفعش يتطلب، فبيتحسب على فريم الشارت وما بيترسمش
 fits(simple string tf) => timeframe.in_seconds(tf) >= timeframe.in_seconds()
 pick(simple string tf) => fits(tf) ? tf : timeframe.period
 
-[s1, s2, s3, r1, r2, r3, dAtr] = request.security(syminfo.tickerid, pick("1D"), levelsOf(3, 0.02, dailyBars))
-[ws1, ws2, ws3, wr1, wr2, wr3, wAtr] = request.security(syminfo.tickerid, pick("1W"), levelsOf(2, 0.035, 156))
-[a5, b5, c5, d5]     = request.security(syminfo.tickerid, pick("5"),  nearestZones(2, 234))
-[a30, b30, c30, d30] = request.security(syminfo.tickerid, pick("30"), nearestZones(2, 143))
-[a60, b60, c60, d60] = request.security(syminfo.tickerid, pick("60"), nearestZones(2, 77))
-[aD, bD, cD, dD]     = request.security(syminfo.tickerid, pick("1D"), nearestZones(2, 160))
-[aW, bW, cW, dW]     = request.security(syminfo.tickerid, pick("1W"), nearestZones(1, 32))
+[dMeans, dAtr] = request.security(syminfo.tickerid, pick("1D"), levelsOf(3, 0.02, dailyBars), lookahead = barmerge.lookahead_on)
+[wMeans, wAtr] = request.security(syminfo.tickerid, pick("1W"), levelsOf(2, 0.035, 156), lookahead = barmerge.lookahead_on)
+[sl5, sh5, rl5, rh5]     = request.security(syminfo.tickerid, pick("5"),  pivotZones(2, 234), lookahead = barmerge.lookahead_on)
+[sl30, sh30, rl30, rh30] = request.security(syminfo.tickerid, pick("30"), pivotZones(2, 143), lookahead = barmerge.lookahead_on)
+[sl60, sh60, rl60, rh60] = request.security(syminfo.tickerid, pick("60"), pivotZones(2, 77), lookahead = barmerge.lookahead_on)
+[slD, shD, rlD, rhD]     = request.security(syminfo.tickerid, pick("1D"), pivotZones(2, 160), lookahead = barmerge.lookahead_on)
+[slW, shW, rlW, rhW]     = request.security(syminfo.tickerid, pick("1W"), pivotZones(1, 32), lookahead = barmerge.lookahead_on)
+
+// السعر اللي بنختار بيه المستطيل: إقفال آخر شمعة مقفولة.
+// على اليومي والأسبوعي إقفال امبارح قديم، فبناخد السعر الحالي ونحدثه كل 5 دقايق بس
+varip float held = na
+varip int heldAt = na
+if barstate.islast and (na(held) or timenow - nz(heldAt) >= 5 * 60 * 1000)
+    held := close
+    heldAt := timenow
+float lastClosed = barstate.isconfirmed ? close : close[1]
+// مع الصفقة: إقفال آخر شمعة قبل الدخول، وعلى اليومي سعر الدخول نفسه
+var float atEntry = na
+if not na(frozenAt) and timeframe.isintraday and time_close <= frozenAt
+    atEntry := close
+float livePrice = timeframe.isintraday ? lastClosed : held
+float price = na(frozenAt) ? livePrice : nz(atEntry, nz(tradeLines.get(0), livePrice))
 
 // ---------- شمعة الجاب (استرشاد) ----------
 // أول 5 دقايق في الجلسة لو السهم فاتح بجاب، ومعاها الدعم والمقاومة القدام اللي بتتقاطع معاهم.
@@ -243,7 +309,7 @@ var array<Zone>  zones  = array.new<Zone>()
 var array<box>   drawn  = array.new_box()
 var array<label> texts  = array.new_label()
 // ارتفاع الشموع اللي ظاهرة تقريبا، والمسافة بين سطر كتابة والتاني نسبة منه
-float span = ta.highest(high, 120) - ta.lowest(low, 120)
+float span = ta.highest(high[1], 120) - ta.lowest(low[1], 120)
 
 rangeText(float lo, float hi) => str.tostring(lo, format.mintick) + " لـ " + str.tostring(hi, format.mintick)
 
@@ -269,7 +335,7 @@ flush() =>
         array<float> mid = array.new_float()
         for z in zones
             bool dashed = z.kind == "مقاومة"
-            drawn.push(box.new(z.left, z.hi, bar_index, z.lo, border_color = z.col, border_width = z.guide ? 2 : 1, border_style = z.guide ? line.style_dotted : dashed ? line.style_dashed : line.style_solid, extend = extend.right, bgcolor = color.new(z.col, 85)))
+            drawn.push(box.new(z.left, z.hi, bar_index, z.lo, border_color = z.col, border_width = z.guide ? 2 : 1, border_style = z.lo == z.hi ? line.style_solid : z.guide ? line.style_dotted : dashed ? line.style_dashed : line.style_solid, extend = extend.right, bgcolor = color.new(z.col, 85)))
             mid.push((z.lo + z.hi) / 2)
         // من تحت لفوق: كل سطر لازم يبعد عن اللي تحته بالمسافة دي
         float step = nz(span) * 0.05
@@ -278,24 +344,49 @@ flush() =>
             Zone z = zones.get(k)
             float y = na(prev) ? mid.get(k) : math.max(mid.get(k), prev + step)
             prev := y
-            texts.push(label.new(math.max(0, bar_index - 120), y, z.kind + " " + z.name + " " + z.px, style = label.style_label_left, color = color.new(chart.bg_color, 20), textcolor = z.col, size = size.small))
+            texts.push(label.new(math.max(0, bar_index - 120), y, z.kind + " " + z.name + (z.name == "" ? "" : " ") + z.px + (na(frozenAt) or z.guide ? "" : " (مثبت)"), style = label.style_label_left, color = color.new(chart.bg_color, 20), textcolor = z.col, size = size.small))
 
 level(float v, bool isSup, string frame) =>
     // نفس zoneHalf في الصفحة: 0.4% من السعر أو 0.15 ATR، الأكبر
     float half = math.max(v * 0.004, nz(dAtr) * 0.15)
     zone(v - half, v + half, isSup, frame, str.tostring(v, format.mintick))
 
-side(float v1, float v2, float v3, bool isSup, string frame) =>
-    level(v1, isSup, frame)
-    if perSide >= 2
-        level(v2, isSup, frame)
-    if perSide >= 3
-        level(v3, isSup, frame)
+// أقرب مستويات تحت السعر وفوقه. المستويات طالعة من الأصغر للأكبر
+side(array<float> means, float atr, string frame) =>
+    if not na(means)
+        float gap = math.max(RES_PCT * price, nz(atr))
+        int below = 0
+        int above = 0
+        for i = means.size() - 1 to 0
+            if means.get(i) < price and below < perSide
+                level(means.get(i), true, frame)
+                below += 1
+        for v in means
+            if v >= price + gap and above < perSide
+                level(v, false, frame)
+                above += 1
 
-pair(simple string tf, string name, float a, float b, float c, float d) =>
-    if fits(tf)
-        zone(a, b, true, name, rangeText(a, b))
-        zone(c, d, false, name, rangeText(c, d))
+// أقرب دعم وأقرب مقاومة. المستطيل بيفضل مرسوم والسعر جواه، ويتشال لما شمعة تقفل برة الناحية التانية
+pair(simple string tf, string name, array<float> sLo, array<float> sHi, array<float> rLo, array<float> rHi) =>
+    if fits(tf) and not na(sLo) and not na(rLo)
+        int si = na
+        int ri = na
+        float best = na
+        for [i, lo] in sLo
+            float far = math.max(price - sHi.get(i), 0)
+            if lo < price and lo > price * 0.85 and (na(best) or far <= best)
+                best := far
+                si := i
+        best := na
+        for [i, lo] in rLo
+            float far = math.max(lo - price, 0)
+            if rHi.get(i) > price and rHi.get(i) < price * 1.2 and (na(best) or far <= best)
+                best := far
+                ri := i
+        if not na(si)
+            zone(sLo.get(si), sHi.get(si), true, name, rangeText(sLo.get(si), sHi.get(si)))
+        if not na(ri)
+            zone(rLo.get(ri), rHi.get(ri), false, name, rangeText(rLo.get(ri), rHi.get(ri)))
 
 gapZone(int left, float lo, float hi, color col, string sideName, string name) =>
     zones.push(Zone.new(lo, hi, col, sideName, name, rangeText(lo, hi) + " (استرشاد)", true, left))
@@ -333,6 +424,10 @@ drawGap() =>
     if not na(ri)
         gapZone(left, gRLo.get(ri), gRHi.get(ri), resCol, "مقاومة", gapName(rCross, gRT.get(ri)))
 
+tradeLine(float v, string kindName, color col) =>
+    if not na(v)
+        zones.push(Zone.new(v, v, col, kindName, "", str.tostring(v, format.mintick), true, math.max(0, bar_index - 120)))
+
 if barstate.islast
     while drawn.size() > 0
         box.delete(drawn.pop())
@@ -340,20 +435,21 @@ if barstate.islast
         label.delete(texts.pop())
     zones.clear()
     if timeframe.isintraday
-        pair("5", "5د", a5, b5, c5, d5)
-        pair("30", "30د", a30, b30, c30, d30)
-        pair("60", "ساعة", a60, b60, c60, d60)
-        pair("1D", "يومي", aD, bD, cD, dD)
-        pair("1W", "أسبوعي", aW, bW, cW, dW)
-        if showGap and gapFrame and not na(gBar) and not na(gSLo) and (gOpen / gPrev - 1) * 100 >= gapMin
+        pair("5", "5د", sl5, sh5, rl5, rh5)
+        pair("30", "30د", sl30, sh30, rl30, rh30)
+        pair("60", "ساعة", sl60, sh60, rl60, rh60)
+        pair("1D", "يومي", slD, shD, rlD, rhD)
+        pair("1W", "أسبوعي", slW, shW, rlW, rhW)
+        if showGap and gapFrame and not na(gBar) and not na(gSLo) and (na(frozenAt) or gTime <= frozenAt) and (gOpen / gPrev - 1) * 100 >= gapMin
             drawGap()
     else if fits("1D")
-        side(s1, s2, s3, true, "يومي")
-        side(r1, r2, r3, false, "يومي")
+        side(dMeans, dAtr, "يومي")
         // الكارت المصري بس هو اللي بينشر مستويات أسبوعية
         if isEgx
-            side(ws1, ws2, ws3, true, "أسبوعي")
-            side(wr1, wr2, wr3, false, "أسبوعي")
+            side(wMeans, wAtr, "أسبوعي")
+    tradeLine(tradeLines.get(0), "دخول", color.gray)
+    tradeLine(tradeLines.get(1), "ستوب", resCol)
+    tradeLine(tradeLines.get(2), "هدف", supCol)
     flush()
 
 float ma20 = ta.sma(close, 20)
