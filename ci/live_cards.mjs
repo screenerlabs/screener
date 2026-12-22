@@ -26,6 +26,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const found = [], skipped = [], counts = {};
 const add = (rule, type, market, ticker, why) => found.push({ rule, type, market, ticker, why });
 Object.assign(RULES, {
+  noDate: 'مفيش سطر «آخر تحديث» بيوم وساعة البيانات',
   deadButton: 'زرار الصفقة الورقية بيندس ومفيش رد',
   jsError: 'خطأ JavaScript في الصفحة', oldList: 'قايمة جلسة فاتت محفوظة في المتصفح وبتتعرض على إنها دلوقتي', load: 'القسم ما حمّلش', staleSession: 'اللوحة من جلسة قديمة', mood: 'حالة السوق مش معروفة',
   mixedMarket: 'أسهم أمريكي بتظهر في لوحة مصر لو بدّلت السوق بسرعة', nearTab: 'تاب «قرب الدعم» فاضي وفيه أسهم لازقة في الدعم', wrongMarket: 'صفحة السوق المصري بتعرض قواعد وأسعار الأمريكي', missingFile: 'ملف الصفحة بتطلبه ومش منشور'
@@ -131,6 +132,7 @@ async function longBoard(market) {
     await p.screenshot({ path: path.join(OUT, `${market}-mood.png`) });
   }
   const hawk = await p.$eval('#list', e => e.innerText);
+  await dated(p, market, 'Long');
   if (/بعيد —%/.test(hawk)) add('dash', 'page', market, 'تحت المراقبة', 'بعيد —% عن الدعم');
   await tab(p, 'all');
   // فحص تلقائي ممكن يكون شغال بعد تبديل السوق: بنستنى الكروت قبل ما نقول إنها مش موجودة
@@ -165,6 +167,12 @@ async function longBoard(market) {
   await done(p);
 }
 
+/* كل مود لازم يقول بياناته من إمتى باليوم والساعة */
+async function dated(p, market, name) {
+  const t = await p.$eval('#staleBar', e => e.innerText).catch(() => '');
+  if (!/آخر تحديث: \S+ \d{1,2} \S+ · \d{1,2}:\d{2} [صم] بتوقيت القاهرة/.test(t)) add('noDate', 'page', market, name, t.slice(0, 80) || 'السطر فاضي');
+}
+
 /* موبايل راجع من امبارح: القايمة المحفوظة بترجع بتاريخ الجلسة اللي فاتت وبسهم مش موجود، والمفروض ما تظهرش */
 async function returning(p) {
   const at = Date.parse(S.prevSession('US', S.scanSession('US')) + 'T18:15:00Z'), old = 'ZZOLD';
@@ -189,6 +197,7 @@ async function usDay(strat, type, sel) {
   await sleep(1500);
   await p.waitForFunction(s => [...document.querySelectorAll(s)].every(c => [...c.querySelectorAll('svg')].some(v => v.querySelectorAll('rect:not([data-zone])').length >= 10)), { timeout: 10000, polling: 500 }, sel).catch(() => {});
   const cards = await p.evaluate(readCards, sel, type, 'US');
+  await dated(p, 'US', TYPE_AR[type]);
   const status = await p.$eval('#status', e => e.innerText).catch(() => '');
   if (cards.length) { judge(cards, 'US', type); await shoot(p, sel, cards, type, 'US'); }
   else if (/على الشاشة/.test(status)) skipped.push(`${TYPE_AR[type]} (US): مفيش سهم مطابق دلوقتي`);
@@ -214,6 +223,7 @@ async function egxDay(strat, name) {
   const p = await open('EGX', strat);
   await p.evaluate(() => document.querySelector('#tabs .tab')?.click());       // أول تاب: زي أي حد بيرجع له من «صفقاتي»
   await sleep(800);
+  await dated(p, 'EGX', name);
   const t = await p.$eval('#list', e => e.innerText);
   if (/نيويورك|السوق الأمريكي|\d\$/.test(t)) { add('wrongMarket', 'egx-moves', 'EGX', name, t.replace(/\s+/g, ' ').slice(0, 90)); await p.screenshot({ path: path.join(OUT, `EGX-${name}.png`) }); }
   const cards = await p.evaluate(readCards, '#list article.pick', 'egx-moves', 'EGX');
