@@ -503,6 +503,7 @@ def api_tech(row, idx):
         "vwapToday": None, "atr14": tech.get("atr"), "rsi14": tech.get("rsi14"),
         "sectorEtf": "", "sectorEtf20d": None, "spy20d": None,
         "indexChg1m": (idx or {}).get("chg1m"), "impliedVol": None,
+        "levels": row.get("levels") or {},      # شارت الكارت بيرسم كل المستويات مستطيلات، مش الأقرب بس
         "sources": [{"title": "Yahoo Finance historical", "url": f"https://finance.yahoo.com/quote/{row['t']}.CA/history"}],
     }
 
