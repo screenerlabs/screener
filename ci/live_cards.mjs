@@ -26,7 +26,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const found = [], skipped = [], counts = {};
 const add = (rule, type, market, ticker, why) => found.push({ rule, type, market, ticker, why });
 Object.assign(RULES, {
-  jsError: 'خطأ JavaScript في الصفحة', load: 'القسم ما حمّلش', staleSession: 'اللوحة من جلسة قديمة', mood: 'حالة السوق مش معروفة',
+  jsError: 'خطأ JavaScript في الصفحة', oldList: 'قايمة جلسة فاتت محفوظة في المتصفح وبتتعرض على إنها دلوقتي', load: 'القسم ما حمّلش', staleSession: 'اللوحة من جلسة قديمة', mood: 'حالة السوق مش معروفة',
   mixedMarket: 'أسهم أمريكي بتظهر في لوحة مصر لو بدّلت السوق بسرعة', nearTab: 'تاب «قرب الدعم» فاضي وفيه أسهم لازقة في الدعم', wrongMarket: 'صفحة السوق المصري بتعرض قواعد وأسعار الأمريكي', missingFile: 'ملف الصفحة بتطلبه ومش منشور'
 });
 
@@ -164,6 +164,22 @@ async function longBoard(market) {
   await done(p);
 }
 
+/* موبايل راجع من امبارح: القايمة المحفوظة بترجع بتاريخ الجلسة اللي فاتت وبسهم مش موجود، والمفروض ما تظهرش */
+async function returning(p) {
+  const at = Date.parse(S.prevSession('US', S.scanSession('US')) + 'T18:15:00Z'), old = 'ZZOLD';
+  const seeded = await p.evaluate((at, old) => {
+    const k = 'us-screener.v1', s = JSON.parse(localStorage.getItem(k) || '{}');
+    if (!s.daylong || !s.daylong.rows.length) return false;
+    s.daylong.at = at; s.daylong.date = new Date(at).toISOString().slice(0, 10); s.daylong.rows.forEach(r => { r.t = old; });
+    const v = JSON.stringify(s); addEventListener('pagehide', () => localStorage.setItem(k, v)); return true;
+  }, at, old);
+  if (!seeded) { skipped.push('قايمة امبارح المحفوظة: مفيش قايمة نجرّب بيها دلوقتي'); return; }
+  await p.goto(BASE, { waitUntil: 'load', timeout: 60000 });
+  await p.waitForFunction(() => document.querySelector('#tabs [data-k="dlong"]'), { timeout: 40000 });
+  await sleep(1000);
+  if ((await p.$eval('#list', e => e.textContent)).includes(old)) { add('oldList', 'page', 'US', 'Gainers', 'فحص الجلسة اللي فاتت لسه معروض بعد ما الصفحة اتفتحت'); await p.screenshot({ path: path.join(OUT, 'US-oldList.png') }); }
+}
+
 async function usDay(strat, type, sel) {
   const p = await open('US', strat);
   await p.evaluate(() => document.getElementById('scan').click());
@@ -181,6 +197,7 @@ async function usDay(strat, type, sel) {
     const pc = pre ? await p.evaluate(readCards, '.pick.pre', 'premarket', 'US') : [];
     if (pc.length) { judge(pc, 'US', 'premarket'); await shoot(p, '.pick.pre', pc, 'premarket', 'US'); }
     else skipped.push(pre ? 'ما قبل الفتح: مفيش سهم مطابق دلوقتي' : 'ما قبل الفتح: بيتفحص من 05:10 لـ 09:25 نيويورك بس');
+    await returning(p);
   }
   await done(p);
 }

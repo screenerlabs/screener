@@ -1286,6 +1286,7 @@ async function wakeUp() {
   await pollBoard();                          /* لو فيه نسخة أحدث من الصفحة نفسها بيتنقل عليها */
   if (!busy) hydratePicks();
   loadNews(); loadEvents();
+  render(); dayFreshen();                     /* الصفحة ممكن تكون نايمة من امبارح: قايمة الجاينرز القديمة تتشال وتتفحص تاني */
   if (away > 600000) requestRefresh(false);   /* غاب أكتر من 10 دقايق = فتحة جديدة: نطلب فحص زي أول فتح */
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) _hiddenAt = Date.now(); else wakeUp(); });
@@ -1750,6 +1751,7 @@ function renderTabs() {
 }
 
 function render() {
+  dayExpire();
   applyStrat();
   try { bandDefault(); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "trades"].includes(state.tab)) state.tab = "dlong";
@@ -3898,7 +3900,7 @@ function openMoveCard(r) {
     </div><div class="dayform"><a class="tvl" href="${tvLink(r.t, "EGX")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></article>`;
 }
 /* ---------- الجاينرز: صفقة ورقية تلقائية على الكسر، وإقفال على الستوب/الهدف/إقفال اليوم ---------- */
-async function gainersPaper(rows) {
+async function gainersPaper(rows, openNew = true) {
   if (!db || !Array.isArray(rows) || !rows.length) return;
   const day = today(), afterClose = nySession() === "closed" || nySession() === "post";
   for (const z of TR.slice()) {
@@ -3911,6 +3913,7 @@ async function gainersPaper(rows) {
     else if (afterClose && z.opened === day) out = { exit: px, closeWhy: "close" };
     if (out) await trSave(Object.assign({}, z, { status: "closed", closed: day, last: px, lastAt: Date.now() }, out));
   }
+  if (!openNew) return;
   for (const r of rows) {
     const g = r.g; if (!g || g.status !== "triggered" || !g.trigger) continue;
     if (TR.some(z => z.t === r.t && z.opened === day && z.reason === "dayOrb15")) continue;
@@ -3922,7 +3925,17 @@ async function gainersPaper(rows) {
     await trSave(z);
   }
 }
-async function dayScan(kind) {
+/* قوايم الفحص محفوظة في المتصفح. قايمة من جلسة قديمة بتترمي قبل أي رسم، عشان حركة امبارح ما تتعرضش على إنها النهارده */
+function dayExpire() {
+  for (const k of ["daylong", "dayshort", "dayfade", "daypre"]) if (state[k] && BHSession.scanExpired("US", state[k].at)) delete state[k];
+}
+/* وقت الفحص، ومعاه التاريخ لو مش النهارده */
+function dayWhen(at) {
+  const d = new Date(at), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  return ymd(d) === today() ? t : `${d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit" })} ${t}`;
+}
+/* auto: فحص من غير ما المستخدم يدوس، فمش بيغيّر التاب، ومش بيفتح صفقة ورقية بعد 11 نيويورك على كسر حصل من بدري */
+async function dayScan(kind, auto) {
   if (isEG()) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); await egOpenMoves(kind === "fade" ? "fade" : "gainers"); return; }
   if (busy) { setStatus("<b>" + L("فيه فحص شغال دلوقتي. استنى لحد ما يخلص.", "A scan is already running. Wait for it to finish.") + "</b>"); return; }
   if (!sample) { setStatus("<b>" + L("مصدر البيانات مش جاهز.", "The data source isn't ready.") + "</b>"); return; }
@@ -3945,8 +3958,9 @@ async function dayScan(kind) {
     const ranked = kind === "short" ? rows.slice().sort((a, b) => ((b.ma && b.ma.dv) || 0) - ((a.ma && a.ma.dv) || 0)) : BHDay.setupRank(rows);
     state["day" + kind] = { at: Date.now(), date: today(), asOf: r?.asOf || "", rows: ranked,
       scanned: _scanInfo.scanned, universe: _scanInfo.universe };
-    if (kind === "long") { try { await gainersPaper(ranked); } catch (e) {} }
-    state.tab = kind === "short" ? "dfade" : "dlong"; save(); render();
+    if (kind === "long") { try { await gainersPaper(ranked, !auto || inGainersWindow()); } catch (e) {} }
+    if (!auto) state.tab = kind === "short" ? "dfade" : "dlong";
+    save(); render();
     setStatus(dayStatusLine(kind));
   } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
   finally { busy = false; lock(); }
@@ -3956,7 +3970,7 @@ function dayStatusLine(kind) {
   const d = state["day" + kind];
   if (!d || !Array.isArray(d.rows)) return L("دوس الفحص عشان أجيب الأسهم.", "Press scan to fetch the stocks.");
   const okN = d.rows.filter(x => x.ok && dayFilt(x)).length;
-  const when = d.at ? new Date(d.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "";
+  const when = d.at ? dayWhen(d.at) : "";
   const cap = (d.universe != null && d.scanned != null && d.universe > d.scanned)
     ? L(` · الفحص شاف ${d.scanned} من ${d.universe} سهم`, ` · checked ${d.scanned} of ${d.universe}`) : "";
   return okN
@@ -4350,7 +4364,7 @@ function dayPreHTML() {
     copy: L("الملف المنشور فيه أرقام الجلسة اللي فاتت، فمش بنعرضه.", "The published file holds the previous session's figures, so it is not shown.")
   }[a.none] || L("الملف المنشور مش مكتوب جواه أسعار ما قبل فتح النهارده، فمش بنعرضه.", "The published file does not carry today's pre-market prices, so it is not shown.")}</div>${btn}</section>`;
   const ok = a.rows.filter(r => r.ok), rest = a.rows.filter(r => !r.ok), stale = a.date !== today();
-  return `<section class="advbox"><h2>${L("قايمة ما قبل الفتح", "Pre-market watchlist")}<small>${a.session === "post" ? L("بأسعار بعد الإقفال (لسه ما بدأش ما قبل الفتح)", "After-hours prices (the pre-market hasn't started)") : L("بأسعار ما قبل الفتح", "Pre-market prices")}${a.asOf ? ` · ${esc(a.asOf)}` : ""} · ${new Date(a.at).toLocaleTimeString()}</small></h2>
+  return `<section class="advbox"><h2>${L("قايمة ما قبل الفتح", "Pre-market watchlist")}<small>${a.session === "post" ? L("بأسعار بعد الإقفال (لسه ما بدأش ما قبل الفتح)", "After-hours prices (the pre-market hasn't started)") : L("بأسعار ما قبل الفتح", "Pre-market prices")}${a.asOf ? ` · ${esc(a.asOf)}` : ""} · ${dayWhen(a.at)}</small></h2>
     ${stale ? `<p class="down small"><b>${L("القايمة دي من يوم فات. جهّزها تاني.", "This list is from an earlier day. Prepare it again.")}</b></p>` : ""}
     <p class="small">${L("الترتيب: الاتجاه اليومي الصاعد الأول، وبعده الخبر الإيجابي، وبعده أكبر طلعة. اللي عليه طرح أسهم أو إفلاس في الآخر ومش بيدخل الفحص عند الفتح. السعر قبل الفتح لوحده ما اتختبرش، الاختبار كان على سعر الافتتاح.", "Order: daily uptrend first, then positive news, then the biggest gain. Offerings or bankruptcy go last and are left out of the scan at the open. The pre-market price alone wasn't tested; the test used the opening price.")}</p>
     ${ok.length ? ok.slice(0, 10).map(dayPreCard).join("") : `<div class="empty"><b>${L("مفيش سهم طالع 10% دلوقتي", "No stock up 10% right now")}</b></div>`}
@@ -4366,7 +4380,7 @@ function dayLongHTML() {
       <li>${L("الترتيب: اللي عليه طرح أسهم أو إفلاس في الآخر، والاتجاه الصاعد الأول، وبعدين الأقرب لسعر الدخول. الشارت فيه كمان مستطيلات الدعوم على 5 فريمات.", "Order: offerings or bankruptcy last, uptrend first, then the closest to its entry. The chart also shows support rectangles on 5 timeframes.")}</li>
       <li class="down"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("تأثير الخبر تقدير ثابت حسب نوعه، مش مقاس على السهم ده. وباك تست القاعدة دي (كسر أعلى أول 15 دقيقة): 65 صفقة، 51% كسبانة، +6.37$ صافي للصفقة، t = 1.98 — وديسمبر لوحده −2.88$ للصفقة، ونسخة السنتين على شموع الساعة كانت +0.5$ تقريباً ومش معنوية. العينة صغيرة، فجرّبها على الورق الأول. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "The news impact is a fixed estimate by type, not measured on this stock. The backtest behind this rule (break of the first 15-minute high): 65 trades, 51% winners, +6.37 dollars net a trade, t = 1.98 — but December alone was -2.88 dollars a trade, and the two-year hourly version came to about +0.5 and is not significant. The sample is small, so paper-trade it first. A screening tool only, not a buy or sell recommendation.")}</li></ul>
     ${dayBarHTML()}
-    <p class="small"><label><input type="checkbox" id="dayAuto" ${state.dayAuto !== false ? "checked" : ""}> ${L("فحص تلقائي كل 5 دقايق وقت الجلسة (Long و Gainers و Losers)", "Auto-check every 5 minutes during the session (Long, Gainers and Losers)open")}</label>${a ? ` · ${L("آخر فحص", "Last scan")}: ${new Date(a.at).toLocaleTimeString()}` : ""}</p></section>`;
+    <p class="small"><label><input type="checkbox" id="dayAuto" ${state.dayAuto !== false ? "checked" : ""}> ${L("فحص تلقائي كل 5 دقايق وقت الجلسة (Long و Gainers و Losers)", "Auto-check every 5 minutes during the session (Long, Gainers and Losers)open")}</label>${a ? ` · ${L("آخر فحص", "Last scan")}: ${dayWhen(a.at)}` : ""}</p></section>`;
   const pre = dayPreHTML();
   if (!a) return head + pre + `<div class="empty"><b>${L("دوس «افحص الأسهم الطايرة»", "Tap “Scan flying stocks”")}</b>${L("الفحص بيشتغل كل ما تدوس، وقت السوق الأمريكي (4:30 العصر لـ 11 بالليل بتوقيت القاهرة).", "The scan runs each time you tap it, during US market hours.")}</div>`;
   const _vis = a.rows.filter(dayFilt), _hid = a.rows.length - _vis.length;
@@ -4614,6 +4628,13 @@ async function autoBoard() {
   if (j.asOf) state.asOf = j.asOf;
   save(); render();
 }
+const inGainersWindow = () => { const m = BHSession.clock("US").min; return m >= 570 && m <= 660; };
+/* فتح الجاينرز أو الرجوع للصفحة وقت الجلسة: لو القايمة مش موجودة أو أقدم من 5 دقايق بنفحص على طول، مش بنستنى الدورة */
+function dayFreshen() {
+  if (STRAT !== "advanced" || isEG() || busy || nySession() !== "regular") return;
+  dayExpire();
+  if (!state.daylong || Date.now() - state.daylong.at > AUTO_MS) autoStep();
+}
 async function autoStep() {
   autoNext = Date.now() + AUTO_MS;
   const open = isEG() ? egxSession() === "regular" : nySession() === "regular";
@@ -4625,12 +4646,10 @@ async function autoStep() {
       if (STRAT === "simple") await autoBoard();
       else { autoErr = STRAT === "advanced" ? L("Gainers أمريكي بس", "Gainers is US-only") : L("Losers مستني مصدر مصري", "Losers has no EG source yet"); }
     }
-    else if (STRAT === "fade") { if (isEG()) await fadeCheck({ quiet: true }); else await dayScan("short"); }
+    else if (STRAT === "fade") { if (isEG()) await fadeCheck({ quiet: true }); else await dayScan("short", true); }
     else if (STRAT === "advanced") {
-      const t = nyTime(Date.now()), [hh, mm] = t.split(":").map(Number);
-      const mins = hh * 60 + mm;
-      if (mins >= 570 && mins <= 660) { if (sample) await dayScan("long"); else throw new Error("no model link"); }
-      else autoErr = L("بره نافذة الجاينرز (9:30–11:00 نيويورك)", "outside the gainers window (09:30-11:00 New York)");
+      /* طول الجلسة: القايمة لازم تفضل بتاعة دلوقتي حتى بعد ما نافذة الدخول (11:00) تقفل */
+      if (sample) await dayScan("long", true); else throw new Error("no model link");
     }
     else await autoBoard();
   } catch (e) { autoErr = String((e && e.message) || e).slice(0, 60); }
@@ -4638,7 +4657,7 @@ async function autoStep() {
 }
 function autoStart() { if (autoTimer) clearInterval(autoTimer); autoNext = Date.now() + AUTO_MS; autoTimer = setInterval(autoStep, AUTO_MS); autoRender(); }
 autoStart();
-setTimeout(() => { hydratePicks(); }, 1200);
+setTimeout(() => { hydratePicks(); dayFreshen(); }, 1200);
 
 
 /* ---------- FADE: أسهم نازلة قبل الفتح، الهدف ارتداد المكشوف ---------- */
@@ -4818,7 +4837,7 @@ $("stratSel").addEventListener("change", () => {
   const _v = $("stratSel").value;
   STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple";
   try { localStorage.setItem("bh.strat", STRAT); } catch (e) {}
-  applyStrat(); save(); render(); lock();
+  applyStrat(); save(); render(); lock(); dayFreshen();
 });
 $("oneBtn").addEventListener("click", analyzeOne);
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });

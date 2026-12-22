@@ -42,6 +42,15 @@ eq(S.boardStale(board, 'US', PRE, 60).stale, false);
   r = await run({ [US]: { ...board, generated_at: '2026-12-22T14:04:00Z' } }, { [US]: today }, []);
   eq(r.status.files.us_board.source, 'kept-live', 'ملف مكتوب أحدث من جلسة أقدم ما يستبدلش الحي');
 
+  // ---- قايمة محفوظة في المتصفح: CARS 21/12 20:15 القاهرة اتعرضت يوم 22 على إنها النهارده ----
+  const CARS = T('2026-12-21T18:15:19Z');
+  eq(S.scanExpired('US', CARS, T('2026-12-22T17:35:00Z')), true, 'قايمة امبارح وقت جلسة النهارده');
+  eq(S.scanExpired('US', CARS, T('2026-12-22T09:30:00Z')), true, 'وقبل فتح النهارده');
+  eq(S.scanExpired('US', CARS, T('2026-12-21T23:30:00Z')), false, 'بعد نص الليل في القاهرة لسه نفس الجلسة');
+  eq(S.scanExpired('US', T('2026-12-22T13:00:00Z'), T('2026-12-22T15:00:00Z')), false, 'قايمة ما قبل الفتح تفضل لجلسة نفس اليوم');
+  eq(S.scanExpired('US', T('2026-12-18T19:00:00Z'), T('2026-12-20T12:00:00Z')), false, 'الويك إند: آخر جلسة هي الجمعة');
+  eq(S.scanExpired('US', undefined, CARS), true, 'من غير وقت فحص');
+
   // ---- الـwatchdog: الملف مكتوب من دقيقة بس أسعاره أمس ----
   let w = await W.check({ manifest: man, dry: true, now: PRE, fetch: reply({ [US]: board, [PO]: bad }) });
   eq(w.find(x => x.key === 'us_preopen').state, 'stale');
