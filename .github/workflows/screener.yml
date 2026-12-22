@@ -86,10 +86,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
-          RUN_ID=$(gh run list --limit 40 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "Stock Screener" or .workflowName == "EGX Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId') || RUN_ID=""
+          RUN_ID=$(gh run list --limit 40 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "Stock Screener" or .workflowName == "EGX Screener")] | sort_by(.createdAt) | reverse | .[0:3] | .[].databaseId') || RUN_ID=""
           if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then echo "::notice::مفيش تشغيل ناجح قبله — أول نشر، مفيش حاجة تتوارث"; exit 0; fi
           rm -rf /tmp/prev && mkdir -p /tmp/prev
-          AID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false) | .id' | head -1) || AID=""
+          AID=""
+          for id in $RUN_ID; do
+            AID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false) | .id' | head -1) || AID=""
+            if [ -n "$AID" ]; then RUN_ID="$id"; break; fi
+          done
           if [ -z "$AID" ]; then echo "::notice::الأرتيفاكت مش متاح للتشغيل $RUN_ID — النشر هيكمل بالملفات الجديدة بس"; exit 0; fi
           if curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" -o /tmp/prev.zip && unzip -q -o /tmp/prev.zip -d /tmp/prev; then
             [ -f /tmp/prev/artifact.tar ] && tar -xf /tmp/prev/artifact.tar -C /tmp/prev
