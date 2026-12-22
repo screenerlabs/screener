@@ -4822,39 +4822,69 @@ async function refreshRegime(force) {
   save(); render();
   if (!busy) setStatus(readyMsg());
 }
+
+/* ---- تصدير/استيراد بياناتي: الدوال دي جوه البلوك عشان تشوف TR و WL و logRows و db ---- */
+window.BHPage = {
+  t: (a, e) => L(a, e),
+  exportData: () => window.BHBackup.build(localStorage, {
+    trades: (TR || []).slice(),
+    watch: (() => { const o = []; try { Object.keys(WL || {}).forEach(k => o.push(WL[k])); } catch (e) {} return o; })(),
+    log: (logRows || []).slice()
+  }, new Date().toISOString()),
+  importData: async (data) => {
+    const cur = { local: {}, cloud: {
+      trades: (TR || []).slice(),
+      watch: (() => { const o = []; try { Object.keys(WL || {}).forEach(k => o.push(WL[k])); } catch (e) {} return o; })(),
+      log: (logRows || []).slice()
+    } };
+    const out = window.BHBackup.merge(cur, data);
+    Object.keys(out.local).forEach(k => { try { localStorage.setItem(k, out.local[k]); } catch (e) {} });
+    let addT = 0, addW = 0, addL = 0, fail = 0;
+    const seen = {}; (TR || []).forEach(x => { if (x && x.id) seen[x.id] = 1; });
+    for (const t of (data.cloud && data.cloud.trades) || []) {
+      if (!t || !t.id || seen[t.id]) continue;
+      if (!db) { fail++; continue; }
+      try { await db.doc("trades/" + t.id).set(t); addT++; } catch (e) { fail++; }
+    }
+    for (const w of (data.cloud && data.cloud.watch) || []) {
+      if (!w || !w.t || !w.m) continue;
+      const k = wid(w.m, w.t);
+      if (WL && WL[k]) continue;
+      if (!db) { fail++; continue; }
+      try { await db.doc("watch/" + k).set(w); addW++; } catch (e) { fail++; }
+    }
+    for (const r of (data.cloud && data.cloud.log) || []) {
+      if (!r || !r.t || !r.date) continue;
+      if (!db) { fail++; continue; }
+      const id = (sideOf(r) === "short" ? "SH-" : "") + (mOf(r) === "EGX" ? "EGX-" : "") + r.t + "_" + r.date;
+      try { await db.doc("log/" + id).set(r); addL++; } catch (e) { fail++; }
+    }
+    return { settings: Object.keys(out.local).length, trades: addT, watch: addW, log: addL, fail: fail, db: !!db };
+  }
+};
 }
 </script>
 <script>
-/* تصدير/استيراد بيانات المستخدم — بيستخدم BHBackup (bh-backup.js) */
+/* تصدير/استيراد بياناتي — الواجهة بس؛ القراءة والكتابة في BHPage جوه بلوك الصفحة */
 (function () {
-  var B = window.BHBackup; if (!B) return;
+  var B = window.BHBackup, P = window.BHPage;
   var bv = document.getElementById('buildv');
   if (bv) { var full = (bv.textContent || '').trim(); if (/^[0-9a-f]{7,40}$/i.test(full)) { bv.title = full; bv.textContent = full.slice(0, 7); } }
   var ex = document.getElementById('bkExport'), im = document.getElementById('bkImport');
-  if (!ex || !im) return;
+  if (!ex || !im || !B || !P) return;
   var msg = document.getElementById('bkmsg'), ta = document.getElementById('bkText');
-  function say(t) { if (msg) msg.textContent = t; }
-  function cloud() {
-    var w = [];
-    try { Object.keys(WL || {}).forEach(function (k) { w.push(WL[k]); }); } catch (e) {}
-    return {
-      trades: (typeof TR !== 'undefined' && TR) ? TR.slice() : [],
-      watch: w,
-      log: (typeof logRows !== 'undefined' && logRows) ? logRows.slice() : []
-    };
-  }
+  var t = P.t;
+  function say(s) { if (msg) msg.textContent = s; }
   ex.addEventListener('click', async function () {
-    var data = B.build(localStorage, cloud(), new Date().toISOString());
+    var data = P.exportData();
     var txt = JSON.stringify(data, null, 1);
-    var name = 'besshawk-backup-' + data.exported_at.slice(0, 10) + '.json';
-    // على الآيفون من الأيقونة (standalone) مشاركة الملف أضمن من التحميل: بتفتح «حفظ في الملفات»
+    var name = 'besshawk-backup-' + String(data.exported_at).slice(0, 10) + '.json';
     try {
       var f = new File([txt], name, { type: 'application/json' });
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
         await navigator.share({ files: [f], title: name });
         if (ta) { ta.hidden = false; ta.value = txt; }
-        say(L('اتصدّر: ' + name + ' — احفظه في «الملفات» أو ابعته لنفسك.',
-               'Exported ' + name + ' — save it to Files or send it to yourself.'));
+        say(t('اتصدّر: ' + name + ' — احفظه في «الملفات» أو ابعته لنفسك.', 'Exported ' + name + ' — save it to Files or send it to yourself.'));
         return;
       }
     } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -4865,41 +4895,23 @@ async function refreshRegime(force) {
       setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 3000);
     } catch (e) {}
     if (ta) { ta.hidden = false; ta.value = txt; }
-    say(L('اتصدّر: ' + name + ' — لو التحميل ماشتغلش، انسخ النص اللي تحت.',
-           'Exported ' + name + ' — if the download did not start, copy the text below.'));
+    say(t('اتصدّر: ' + name + ' — لو التحميل ماشتغلش، انسخ النص اللي تحت.', 'Exported ' + name + ' — if the download did not start, copy the text below.'));
   });
   im.addEventListener('change', async function (ev) {
     var f = ev.target.files && ev.target.files[0]; if (!f) return;
     var data;
-    try { data = JSON.parse(await f.text()); } catch (e) { say(L('الملف مش JSON صالح', 'Not valid JSON')); ev.target.value = ''; return; }
+    try { data = JSON.parse(await f.text()); } catch (e) { say(t('الملف مش JSON صالح', 'Not valid JSON')); ev.target.value = ''; return; }
     var sum = B.summarize(data);
     if (!sum.ok) { say(sum.why); ev.target.value = ''; return; }
-    var q = L('الملف: ' + sum.settings + ' إعداد · ' + sum.trades + ' صفقة · ' + sum.watch + ' سهم في القايمة · ' + sum.log + ' سطر سجل\nتاريخ التصدير: ' + (sum.exported_at || '—') + '\n\nالاستيراد بيضيف الناقص بس، ومش بيمسح أي حاجة موجودة عندك.\nنكمّل؟',
+    var q = t('الملف: ' + sum.settings + ' إعداد · ' + sum.trades + ' صفقة · ' + sum.watch + ' سهم في القايمة · ' + sum.log + ' سطر سجل\nتاريخ التصدير: ' + (sum.exported_at || '—') + '\n\nالاستيراد بيضيف الناقص بس، ومش بيمسح أي حاجة موجودة عندك.\nنكمّل؟',
               'File: ' + sum.settings + ' settings · ' + sum.trades + ' trades · ' + sum.watch + ' watch · ' + sum.log + ' log rows\nExported: ' + (sum.exported_at || '—') + '\n\nImport only adds missing items; nothing you have now is deleted.\nContinue?');
-    if (!window.confirm(q)) { say(L('اتلغى — مفيش حاجة اتغيرت', 'Canceled — nothing changed')); ev.target.value = ''; return; }
-    var out = B.merge({ local: {}, cloud: cloud() }, data);
-    Object.keys(out.local).forEach(function (k) { try { localStorage.setItem(k, out.local[k]); } catch (e) {} });
-    var addT = 0, addW = 0, addL = 0, skipL = 0;
-    if (db) {
-      var seenT = {}; (TR || []).forEach(function (x) { seenT[x.id] = 1; });
-      for (var i = 0; i < (data.cloud.trades || []).length; i++) {
-        var t = data.cloud.trades[i];
-        if (t && t.id && !seenT[t.id]) { try { await db.doc('trades/' + t.id).set(t); addT++; } catch (e) {} }
-      }
-      for (var j = 0; j < (data.cloud.watch || []).length; j++) {
-        var w = data.cloud.watch[j]; if (!w || !w.t || !w.m) continue;
-        var k = wid(w.m, w.t);
-        if (!(WL && WL[k])) { try { await db.doc('watch/' + k).set(w); addW++; } catch (e) {} }
-      }
-      for (var m = 0; m < (data.cloud.log || []).length; m++) {
-        var r = data.cloud.log[m]; if (!r || !r.t || !r.date) continue;
-        try { await db.doc('log/' + rid(r)).set(r); addL++; } catch (e) { skipL++; }
-      }
-    }
-    say(L('تم: ' + Object.keys(out.local).length + ' إعداد · ' + addT + ' صفقة · ' + addW + ' سهم · ' + addL + ' سطر سجل' + (skipL ? ' (' + skipL + ' فشل)' : '') + ' — الصفحة هتعيد التحميل',
-           'Done: ' + Object.keys(out.local).length + ' settings · ' + addT + ' trades · ' + addW + ' watch · ' + addL + ' log rows' + (skipL ? ' (' + skipL + ' failed)' : '') + ' — reloading'));
+    if (!window.confirm(q)) { say(t('اتلغى — مفيش حاجة اتغيرت', 'Canceled — nothing changed')); ev.target.value = ''; return; }
+    var r;
+    try { r = await P.importData(data); } catch (e) { say(t('الاستيراد وقف: ', 'Import stopped: ') + (e && e.message ? e.message : e)); ev.target.value = ''; return; }
     ev.target.value = '';
-    setTimeout(function () { location.reload(); }, 1200);
+    say(t('تم: ' + r.settings + ' إعداد · ' + r.trades + ' صفقة · ' + r.watch + ' سهم · ' + r.log + ' سطر سجل' + (r.fail ? ' (' + r.fail + ' ما اتحفظوش)' : '') + (r.db ? ' — الصفحة هتعيد التحميل' : ' — الصفقات والقايمة محتاجة تسجيل دخول'),
+           'Done: ' + r.settings + ' settings · ' + r.trades + ' trades · ' + r.watch + ' watch · ' + r.log + ' log rows' + (r.fail ? ' (' + r.fail + ' not saved)' : '') + (r.db ? ' — reloading' : ' — trades and watchlist need a signed-in session')));
+    if (r.db) setTimeout(function () { location.reload(); }, 1500);
   });
 })();
 </script>

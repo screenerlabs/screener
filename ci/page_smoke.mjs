@@ -91,8 +91,8 @@ try {
   // ---- 5: رقم النسخة ظاهر على الصفحة + أدوات النسخ الاحتياطي موجودة ----
   const bv = await safeEval(a.p, () => { const e = document.getElementById('buildv'); return e ? { shown: e.textContent.trim(), title: e.title } : null; });
   ok(!!bv && bv.shown && BUILD.startsWith(bv.shown), `the page shows its build number (${bv && bv.shown} vs build ${BUILD})`);
-  ok(!!(await safeEval(a.p, () => !!(document.getElementById('bkExport') && document.getElementById('bkImport') && window.BHBackup))),
-    'export/import controls and BHBackup are on the page');
+  ok(!!(await safeEval(a.p, () => !!(document.getElementById('bkExport') && document.getElementById('bkImport') && window.BHBackup && window.BHPage && window.BHPage.exportData && window.BHPage.importData))),
+    'export/import controls, BHBackup and BHPage are on the page');
   // ---- 6: دورة تصدير→استيراد كاملة في المتصفح: الإعدادات بترجع زي ما هي ----
   const rt = await safeEval(a.p, () => {
     const B = window.BHBackup;
@@ -109,6 +109,31 @@ try {
   });
   ok(!!rt && rt.sumOk && rt.cap === '1234' && rt.lang === 'en' && rt.trades === 1 && rt.watch === 1,
     'export -> import round trip in a browser restores settings, trades and watchlist');
+  // ---- 6ب: نفس الدورة من الزرار نفسه: تصدير → ملف → استيراد في جهاز فاضي ----
+  await a.p.evaluate(() => { localStorage.setItem('us-screener.v1.capital', '4321'); localStorage.setItem('bh.theme', 'light'); });
+  await a.p.click('#bkExport');
+  await sleep(800);
+  const exported = await a.p.evaluate(() => { const t = document.getElementById('bkText'); return t && t.value ? t.value : null; });
+  ok(!!exported && JSON.parse(exported).app === 'besshawk', 'the export button produces a BessHawk backup JSON');
+  const c2 = await browser.createBrowserContext();
+  const p2 = await c2.newPage();
+  await p2.setRequestInterception(true);
+  p2.on('request', r => (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
+  await p2.goto(`${ORIGIN}${BASE}/${BUILD}/index.html`, { waitUntil: 'networkidle2', timeout: 30000 });
+  await sleep(5000);
+  const ui = await p2.evaluate(async (txt) => {
+    window.confirm = () => true;                                  // زي ما المستخدم دوس «نكمّل»
+    const f = new File([txt], 'besshawk-backup.json', { type: 'application/json' });
+    const dt = new DataTransfer(); dt.items.add(f);
+    const inp = document.getElementById('bkImport'); inp.files = dt.files;
+    inp.dispatchEvent(new Event('change'));
+    await new Promise(r => setTimeout(r, 1500));
+    return { cap: localStorage.getItem('us-screener.v1.capital'), theme: localStorage.getItem('bh.theme'),
+      msg: (document.getElementById('bkmsg') || {}).textContent || '' };
+  }, exported);
+  ok(ui && ui.cap === '4321' && ui.theme === 'light', `importing the exported file in a fresh device restores the settings (capital ${ui && ui.cap})`);
+  ok(!!ui && /تم:|Done:/.test(ui.msg), 'the import reports what it did');
+  await c2.close();
   // ---- 7: أمان الشاشة (safe-area) مش صفر: 44px فوق و34px تحت — مفيش سحب أفقي ----
   for (const w of [360, 390]) {
     await a.p.setViewport({ width: w, height: 780, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
