@@ -36,7 +36,8 @@ def get_json(url, timeout=20):
 
 def gainers(board, today):
     """الأسهم الطالعة 10%+ بسعر 1-20$ في لوحة النهارده، الأعلى الأول. لوحة يوم تاني = ولا سهم."""
-    if str(board.get("generated_at") or "")[:10] != today:
+    made = news_ratings.when(board.get("generated_at"))
+    if not made or made.astimezone(ET).date().isoformat() != today:
         return []
     out = []
     for s in board.get("stocks") or []:
