@@ -1,5 +1,13 @@
 {
- "updated": "2026-12-22T09:52:36.395971-05:00",
+ "generated_at": "2026-12-22T15:48:41Z",
+ "dataSession": {
+  "market": "US",
+  "date": "2026-12-22",
+  "phase": "open",
+  "priceTime": null,
+  "fetchedAt": "2026-12-22T15:48:41Z"
+ },
+ "updated": "2026-12-22T10:48:41.130463-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -7,87 +15,48 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "VLTO": {
+  "RPRX": {
    "items": [
     {
-     "at": "2026-12-18T15:45:14+00:00",
-     "headline": "Rep. Gilbert Ray Cisneros Trims Veralto Holdings Again, Selling Up To $50,000",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/politics/26/12/64296699/rep-gilbert-ray-cisneros-trims-veralto-holdings-again-selling-up-to-50000"
-    },
-    {
-     "at": "2026-12-16T13:04:51+00:00",
-     "headline": "Veralto raises dividend by 15.4% to $0.15",
+     "at": "2026-12-16T18:35:44+00:00",
+     "headline": "Royalty Pharma wins new Buy at Truist on diminished binary risk",
      "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683288-veralto-raises-dividend-by-154-to-015?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+     "link": "https://seekingalpha.com/news/4683489-royalty-pharma-wins-new-buy-truist?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
     },
     {
-     "at": "2026-12-16T13:03:15+00:00",
-     "headline": "Veralto Increases Quarterly Dividend From $0.13 To $0.15 Per Share, Payable January 29, 2027",
+     "at": "2026-12-16T11:52:02+00:00",
+     "headline": "Truist Securities Initiates Coverage On Royalty Pharma with Buy Rating, Announces Price Target of $77",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64198429/veralto-increases-quarterly-dividend-0-13-0-15-share-payable-january-29-2027"
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-18T15:45:14+00:00",
-   "note": null
-  },
-  "OHI": {
-   "items": [
+     "link": "https://www.benzinga.com/news/26/12/64196349/truist-securities-initiates-coverage-royalty-pharma-buy-rating-announces-price-target-77"
+    },
     {
-     "at": "2026-12-18T20:00:00+00:00",
-     "headline": "Omega Announces Fourth Quarter Earnings Release Date and Conference Call - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaDZnQkFsaklZMlFod3MwdVR1RDRKd2QtUE9QTE1VOE9nSWxoTlgxMTJtd2IzTEIwa1B4UzZIOEtHQjcyZUpVa1F0cG9NOW14cnR5a20tbEM0djFhYmlyVFdhRmtjTVR4RmY0N2tlU3gyS2w0cURUMTVtd3V6aXA0Q3plN3NCeElPX0lvUE1tUE9WWkJUX1dDdmdjdFdGLTBNel91TlUzTjM4bTVUNFo3YTJ2em5DSnM2V1dqU1JjSUZ1R2VrRkZlZw?oc=5"
+     "at": "2026-12-15T17:10:50+00:00",
+     "headline": "Morgan Stanley Downgrades Royalty Pharma to Equal-Weight, Maintains Price Target to $75",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64173336/morgan-stanley-downgrades-royalty-pharma-equal-weight-maintains-price-target-75"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-18T20:00:00+00:00",
+   "count": 3,
+   "newest": "2026-12-16T18:35:44+00:00",
    "note": null
   },
   "TW": {
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 7 days"
+   "note": "instnews failed: The read operation timed out"
   },
-  "CART": {
+  "WM": {
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "EXR": {
-   "items": [
-    {
-     "at": "2026-12-21T12:56:43+00:00",
-     "headline": "Mizuho Maintains Outperform on Extra Space Storage, Raises Price Target to $170",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64333105/mizuho-maintains-outperform-extra-space-storage-raises-price-target-170"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T12:56:43+00:00",
-   "note": null
+   "note": "instnews failed: The read operation timed out"
   },
   "VRNS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
-  },
-  "ADP": {
-   "items": [
-    {
-     "at": "2026-12-21T14:03:19+00:00",
-     "headline": "ADP Announces Partnership With Remote For Global Employer Of Record Service In More Than 90 Countries",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64335262/adp-announces-partnership-remote-global-employer-record-service-more-90-countries"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T14:03:19+00:00",
-   "note": null
   },
   "PGR": {
    "items": [
@@ -114,18 +83,11 @@
    "newest": "2026-12-22T12:20:02+00:00",
    "note": null
   },
-  "UDR": {
-   "items": [
-    {
-     "at": "2026-12-21T18:25:02+00:00",
-     "headline": "UDR: 3 Key Takeaways for Long-Term Investors",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/udr-3-key-takeaways-long-term-investors"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T18:25:02+00:00",
-   "note": null
+  "ADP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
   },
   "FAST": {
    "items": [
@@ -140,173 +102,82 @@
    "newest": "2026-12-15T21:05:00+00:00",
    "note": null
   },
-  "EXLS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
+  "UDR": {
+   "items": [
+    {
+     "at": "2026-12-21T18:25:02+00:00",
+     "headline": "UDR: 3 Key Takeaways for Long-Term Investors",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/udr-3-key-takeaways-long-term-investors"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T18:25:02+00:00",
+   "note": null
   },
-  "BMRN": {
+  "CART": {
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 7 days"
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
   },
   "CHD": {
-   "items": [
-    {
-     "at": "2026-12-16T19:57:16+00:00",
-     "headline": "Citigroup Maintains Neutral on Church & Dwight Co, Raises Price Target to $115",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64226669/citigroup-maintains-neutral-church-dwight-co-raises-price-target-115"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-16T19:57:16+00:00",
-   "note": null
-  },
-  "WM": {
-   "items": [
-    {
-     "at": "2026-12-21T21:30:00+00:00",
-     "headline": "WM Sets Date for Fourth Quarter and Full-Year 2026 Earnings Call - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNY2pZZXhkaFF1dXh4SGdXMlFNaVpnMmVBR253UlBFck5MbU9pT2JLM1VHZ1FZTmRzUVdGR1RmMTlzZnRqRUNuOTdWblFERS11OF9CM3oyNGpONjlmQzFaZVY1TU5WbFlRRFhXSXRHeGxaVDZ3UjZCX096dkFoSjRIaW56U2IwQVdScWxnUXNxVzM3TU9JWks2VEZsc243dEpQM2EzWmlYTEJQYWdpNWJVLTd2UGVZWTU0d01ZV1dR?oc=5"
-    },
-    {
-     "at": "2026-12-16T13:41:36+00:00",
-     "headline": "Barclays Downgrades Waste Management to Equal-Weight, Lowers Price Target to $258",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64199854/barclays-downgrades-waste-management-equal-weight-lowers-price-target-258"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T21:30:00+00:00",
-   "note": null
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
   },
   "VTR": {
-   "items": [
-    {
-     "at": "2026-12-21T17:36:45+00:00",
-     "headline": "Mizuho Maintains Outperform on Ventas, Lowers Price Target to $99",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64350749/mizuho-maintains-outperform-ventas-lowers-price-target-99"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T17:36:45+00:00",
-   "note": null
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
+  },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
   },
   "ADT": {
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "ICE": {
-   "items": [
-    {
-     "at": "2026-12-18T19:06:48+00:00",
-     "headline": "Intercontinental Exchange's Commodity Tracebility Service Approved By NVWA",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/intercontinental-exchanges-commodity-tracebility-service-approved-nvwa"
-    },
-    {
-     "at": "2026-12-18T13:45:00+00:00",
-     "headline": "Intercontinental Exchange Completes Acquisition of MarketAxess, Creating a Premier Fixed Income Marketplace - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOdlBGZnZ5OTh5Sm5zSVFLcUhRbTVEbDhHOGpneUQ3UkJfLW1nbG15V3VKUEZuR2V0bFVJVzFKbExiWE11S1pHTnlVY3RNNjhVTklnTEgwbTUtM05LQ1laZ2pWVndKYWFDVlNBbEMxTy1kT0xpbGFoNUQ0VkUwdFZLSGo0ZkR6ZHBXcm9BeFI2elkzb3FsOS1KQVJmNGNHY010U0pQVndKQ3pMR3hEbFl0YnhmejV1TGhQMWFOcXRDVTdjdmJwQ3hmd2pEQlFVNS1USFJ4elVtYWRwYmFpTHpvWmdlVXFybWM4eGF6Qk9DeFNnSHA2N2c?oc=5"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-18T19:06:48+00:00",
-   "note": null
-  },
-  "ALL": {
-   "items": [
-    {
-     "at": "2026-12-18T15:08:56+00:00",
-     "headline": "Keefe Bruyette cuts Allstate stock price target to $232 on higher loss ratio outlook",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/keefe-bruyette-cuts-allstate-stock-price-target-to-232-on-higher-loss-ratio-outlook-93CH-5095269"
-    },
-    {
-     "at": "2026-12-18T14:32:38+00:00",
-     "headline": "Wells Fargo Maintains Equal-Weight on Allstate, Raises Price Target to $253",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64288940/wells-fargo-maintains-equal-weight-allstate-raises-price-target-253"
-    },
-    {
-     "at": "2026-12-17T14:53:09+00:00",
-     "headline": "Allstate Board Approves $5 Bln Share Repurchase Program",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/allstate-board-approves-5-bln-share-repurchase-program"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-18T15:08:56+00:00",
-   "note": null
-  },
-  "OKE": {
-   "items": [
-    {
-     "at": "2026-12-16T16:59:30+00:00",
-     "headline": "Truist Securities Maintains Hold on ONEOK, Lowers Price Target to $100",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64215608/truist-securities-maintains-hold-oneok-lowers-price-target-100"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-16T16:59:30+00:00",
-   "note": null
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
   },
   "ZBH": {
-   "items": [
-    {
-     "at": "2026-12-18T21:36:00+00:00",
-     "headline": "Zimmer Biomet Announces Quarterly Dividend for Fourth Quarter of 2026 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ2pXejBfNmJxQVBqU1p3SEJGMENfN3hFVVpMZUpTdzR4cWhDWVZyLWpyMUVSN0ltdzRDa0ZxU1Y4cE9lMzFZY21YUkQzQ0I5MUlVaDZrME9vQ3hpcGlRMmFjeVJNTlI2WmtwekdrSUQ0QUVOTEduR0wwQjd6aXY3NTd5VTAzMGh0eDBrdFZWNlY2YnFUZW81XzNiV2V1djhfX1JRWWZ5Yjg3SkNiUElER1gxemlpdHZMNjdNTFdjYW15VGs?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T21:36:00+00:00",
-   "note": null
-  },
-  "CP": {
-   "items": [
-    {
-     "at": "2026-12-18T13:43:05+00:00",
-     "headline": "RBC Capital Maintains Outperform on Canadian Pacific Kansas, Raises Price Target to C$150",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64287348/rbc-capital-maintains-outperform-canadian-pacific-kansas-raises-price-target-c-150"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T13:43:05+00:00",
-   "note": null
-  },
-  "PLD": {
-   "items": [
-    {
-     "at": "2026-12-15T15:59:54+00:00",
-     "headline": "Barclays Maintains Overweight on Prologis, Lowers Price Target to $140",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64167949/barclays-maintains-overweight-prologis-lowers-price-target-140"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T15:59:54+00:00",
-   "note": null
-  },
-  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 7 days"
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
+  },
+  "NNN": {
+   "items": [
+    {
+     "at": "2026-12-21T15:57:19+00:00",
+     "headline": "Stifel Maintains Buy on NNN REIT, Lowers Price Target to $47.5",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64344452/stifel-maintains-buy-nnn-reit-lowers-price-target-47-5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T15:57:19+00:00",
+   "note": null
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
   },
   "META": {
    "items": [
+    {
+     "at": "2026-12-22T15:23:28+00:00",
+     "headline": "Meta's Muse Shows Promise, but Growing AI Costs Squeeze Earnings Outlook, Analyst Says",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64376618/metas-muse-shows-promise-but-growing-ai-costs-squeeze-earnings-outlook-analyst-says"
+    },
     {
      "at": "2026-12-22T13:40:05+00:00",
      "headline": "Meta To $880? Here Are 10 Top Analyst Forecasts For Tuesday",
@@ -318,55 +189,17 @@
      "headline": "Keybanc Maintains Overweight on Meta Platforms, Lowers Price Target to $880",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64370157/keybanc-maintains-overweight-meta-platforms-lowers-price-target-880"
-    },
-    {
-     "at": "2026-12-22T11:25:59+00:00",
-     "headline": "Meta faces competition scrutiny in India over WhatsApp AI policy",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685616-meta-faces-competition-scrutiny-in-india-over-whatsapp-ai-policy?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
     }
    ],
    "count": 5,
-   "newest": "2026-12-22T13:40:05+00:00",
+   "newest": "2026-12-22T15:23:28+00:00",
    "note": null
   },
-  "SU": {
-   "items": [
-    {
-     "at": "2026-12-15T18:36:27+00:00",
-     "headline": "JP Morgan Maintains Overweight on Suncor Energy, Raises Price Target to C$109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64178965/jp-morgan-maintains-overweight-suncor-energy-raises-price-target-c-109"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T18:36:27+00:00",
-   "note": null
-  },
-  "BILL": {
+  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
-  },
-  "REG": {
-   "items": [
-    {
-     "at": "2026-12-16T22:56:45+00:00",
-     "headline": "Regency Centers ends blackout period for 401(k) plan participants",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/regency-centers-ends-blackout-period-for-401k-plan-participants-93CH-5091228"
-    },
-    {
-     "at": "2026-12-16T22:52:26+00:00",
-     "headline": "Regency Centers ends blackout period for employee benefit plan participants",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/regency-centers-ends-blackout-period-for-employee-benefit-plan-participants-93CH-5091226"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-16T22:56:45+00:00",
-   "note": null
   },
   "SPGI": {
    "items": [],
@@ -387,6 +220,37 @@
    "newest": "2026-12-19T21:35:02+00:00",
    "note": null
   },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "TEL": {
+   "items": [
+    {
+     "at": "2026-12-17T18:51:00+00:00",
+     "headline": "Telcoin Network Connects to 110+ Blockchains Through LayerZero, With TEL Adopting the OFT Standard - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZzlmdEt1ajJsaGtjbnlEOWxtUVpNVk5vUDBNLUFic3dsVnJvaEd3UWdrdUh1UGRWOVctd3J4M2VlX1lEVE5fZ2NaYTJwWHJsQkM0Tkl2aVVKVkpiM2JHR2FDR010UEsycExoR1NGRE5fYkE0T0FVa05rYjMxSmlpSm85VkJwcmNzU0ptZ3BIWmdEaTBpRk5zTGtoMkozNWpDazRXa05wbmxiZ3V2SGlRSGoxUDJ2bGtEUWJUYUlfWTBvc3dpQ21lMTB3YUNBOFVldFZvR0RVNWlmY1hOMk1WVnVIZEVtQlk?oc=5"
+    },
+    {
+     "at": "2026-12-16T19:48:10+00:00",
+     "headline": "Barclays Downgrades TE Connectivity to Equal-Weight, Lowers Price Target to $242",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64226120/barclays-downgrades-te-connectivity-equal-weight-lowers-price-target-242"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-17T18:51:00+00:00",
+   "note": null
+  },
+  "D": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
+  },
   "PEG": {
    "items": [
     {
@@ -406,75 +270,48 @@
    "newest": "2026-12-22T13:34:35+00:00",
    "note": null
   },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "WPC": {
+  "HRMY": {
    "items": [
     {
-     "at": "2026-12-17T13:13:58+00:00",
-     "headline": "JP Morgan Downgrades W.P. Carey to Neutral, Lowers Price Target to $75",
+     "at": "2026-12-17T17:15:48+00:00",
+     "headline": "Oppenheimer Maintains Outperform on Harmony Biosciences Hldgs, Raises Price Target to $80",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64241329/jp-morgan-downgrades-w-p-carey-neutral-lowers-price-target-75"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-17T13:13:58+00:00",
-   "note": null
-  },
-  "NNN": {
-   "items": [
-    {
-     "at": "2026-12-21T15:57:19+00:00",
-     "headline": "Stifel Maintains Buy on NNN REIT, Lowers Price Target to $47.5",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64344452/stifel-maintains-buy-nnn-reit-lowers-price-target-47-5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T15:57:19+00:00",
-   "note": null
-  },
-  "REXR": {
-   "items": [
-    {
-     "at": "2026-12-15T16:01:29+00:00",
-     "headline": "Barclays Maintains Underweight on Rexford Industrial Realty, Lowers Price Target to $35",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64168167/barclays-maintains-underweight-rexford-industrial-realty-lowers-price-target-35"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T16:01:29+00:00",
-   "note": null
-  },
-  "ABBV": {
-   "items": [
-    {
-     "at": "2026-12-22T13:20:24+00:00",
-     "headline": "AbbVie resubmits FDA application for glabellar lines treatment",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/abbvie-resubmits-fda-application-for-glabellar-lines-treatment-93CH-5100241"
+     "link": "https://www.benzinga.com/news/26/12/64261584/oppenheimer-maintains-outperform-harmony-biosciences-hldgs-raises-price-target-80"
     },
     {
-     "at": "2026-12-22T13:05:18+00:00",
-     "headline": "AbbVie Resubmits FDA Biologics License Application For TrenibotulinumtoxinE Botulinum Neurotoxin Serotype E To Treat Moderate To Severe Glabellar Lines",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369747/abbvie-resubmits-fda-biologics-license-application-trenibotulinumtoxine-botulinum-neurotoxin-serotyp"
+     "at": "2026-12-16T12:59:27+00:00",
+     "headline": "Harmony Biosciences To Acquire Neurelis For $585 Mln Upfront",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/harmony-biosciences-acquire-neurelis-585-mln-upfront"
     },
     {
-     "at": "2026-12-21T15:19:25+00:00",
-     "headline": "UK MHRA Approves AbbVie's Boey, A Type E Botulinum Toxin, For Moderate To Severe Frown Lines",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/government/26/12/64341118/uk-mhra-approves-abbvie-s-boey-type-e-botulinum-toxin-moderate-severe-frown-lines"
+     "at": "2026-12-16T12:49:26+00:00",
+     "headline": "Harmony Biosciences to buy Neurelis in $1.14B Epilepsy deal",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683243-harmony-biosciences-to-buy-neurelis-in-114b-epilepsy-deal?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
     }
    ],
    "count": 5,
-   "newest": "2026-12-22T13:20:24+00:00",
+   "newest": "2026-12-17T17:15:48+00:00",
    "note": null
+  },
+  "XEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
+  },
+  "WES": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS"
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: The read operation timed out"
   },
   "QSR": {
    "items": [
@@ -495,24 +332,30 @@
    "newest": "2026-12-17T17:48:00+00:00",
    "note": null
   },
-  "APH": {
+  "TRMD": {
+   "items": [
+    {
+     "at": "2026-12-21T07:29:00+00:00",
+     "headline": "TORM plc: Financial Calendar 2027 - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQLUZCRjBzQUpnTG91VzRES1lBc3l1M1IyUjFHa045TUx0OWpDcXZkdFRadWtkcHVUaG16aDN3aGpCc3pmb1Y1ZjZJeFp0NE1xWFRCNF9yMzM4QWhBYk9VcTY0bzFIS2V4c0ZnT3F4V0dxQjl0TktzdUdWSUR1aGdPU2Z4eFR3Y3R2T0hNR0FwR21CZw?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T07:29:00+00:00",
+   "note": null
+  },
+  "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "HLT": {
-   "items": [
-    {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
-   "note": null
+  "ADC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "AM": {
    "items": [],
@@ -520,79 +363,17 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "INCY": {
+  "AQN": {
    "items": [
     {
-     "at": "2026-12-22T14:15:55+00:00",
-     "headline": "Truist Securities Maintains Hold on Incyte, Raises Price Target to $122",
+     "at": "2026-12-22T13:01:03+00:00",
+     "headline": "Barclays Maintains Overweight on Algonquin Power, Raises Price Target to $7",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64372078/truist-securities-maintains-hold-incyte-raises-price-target-122"
-    },
-    {
-     "at": "2026-12-22T14:02:49+00:00",
-     "headline": "Incyte stock rating reiterated by BMO Capital on mixed HS trial data",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/incyte-stock-rating-reiterated-by-bmo-capital-on-mixed-hs-trial-data-93CH-5100388"
-    },
-    {
-     "at": "2026-12-22T12:48:01+00:00",
-     "headline": "Canaccord Genuity Maintains Buy on Incyte, Lowers Price Target to $151",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369129/canaccord-genuity-maintains-buy-incyte-lowers-price-target-151"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-22T14:15:55+00:00",
-   "note": null
-  },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "UBS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days"
-  },
-  "TVTX": {
-   "items": [
-    {
-     "at": "2026-12-21T21:23:48+00:00",
-     "headline": "Travere Therapeutics appoints John Torell as chief accounting officer",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/travere-therapeutics-appoints-john-torell-as-chief-accounting-officer-93CH-5098930"
+     "link": "https://www.benzinga.com/news/26/12/64369497/barclays-maintains-overweight-algonquin-power-raises-price-target-7"
     }
    ],
    "count": 1,
-   "newest": "2026-12-21T21:23:48+00:00",
-   "note": null
-  },
-  "XEL": {
-   "items": [
-    {
-     "at": "2026-12-21T17:00:58+00:00",
-     "headline": "Trump administration orders Sherco coal plant unit to keep operating beyond planned Dec. 31 closure - MPR News",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaXdEUUdLaFRvMmR1SHh2X1l5aXBNSXVpVlJDcXJ1MlJMaTU5bldvdkc4U2VMdW1xU1ZjaGxQekxMMS1TaTduakt5emxld3hyRkUtSEZNbkt3YnBWRzFUS2xPVXNMcFlPTDNFU3pCaHhZT2tOSTEza29md1hqVUV4akU5b0FEOFBRLVFlS0U1OG5UcUlPQ0xfVXptU3BmSlY0NGhYcVBUcw?oc=5"
-    },
-    {
-     "at": "2026-12-20T23:54:57+00:00",
-     "headline": "Xcel confirms power shutoffs in Boulder County Monday as wildfire danger rises - The Boulder Reporting Lab",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNODF1M044ZEUxbjFyOEFxa1RrQUFNQmVCaW5ndTc5ajhlWVpZSkxraUZzMWxENmxlRk8wUkRVYTNQQUUzR0p2V1djczkxQXlYeG9mYWhheEZ3Mi1HZjNrRUp5ci1VNjJfYkdSSlFfRG5EU3FrYjFyejhES3I2VC1WMEl3UW5Ja1pMemc4Y29pb2Nybkc1aWVCcS1heHR6Wmtqcy1Ic0FJNXZNSE91N0tCc0ZJXzh4YzgxZWpQQ004Zw?oc=5"
-    },
-    {
-     "at": "2026-12-16T18:47:00+00:00",
-     "headline": "Xcel Energy Inc. Board Declares Dividend on Common Stock - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUnpncURTbWFoZHNZYlZNZXVBNkEwU2k5MUE0UkJHamFCcEk0Z1diZ0hKemItNHE2MG9PSzhEcWNjclhRN19VU1JvRWtDRC1TSDduTFlWQU9NckhWNWd2bkVwRFFfMjJkRUJ4bThiaG42WU9rUnQ1ZjZBS1FhLWw2VEE0a3FDTC1tWEJ3Z2R2UmhFbVlyZ001Uy0tSE1rZjhlNUtYaFN2aFpxSDV0S0Y4TlF4WQ?oc=5"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-21T17:00:58+00:00",
+   "newest": "2026-12-22T13:01:03+00:00",
    "note": null
   },
   "DLTR": {
@@ -601,62 +382,48 @@
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "D": {
-   "items": [
-    {
-     "at": "2026-12-15T15:38:29+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Dominion Energy, Lowers Price Target to $67",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64165753/morgan-stanley-maintains-equal-weight-dominion-energy-lowers-price-target-67"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-15T15:38:29+00:00",
-   "note": null
-  },
-  "PPG": {
-   "items": [
-    {
-     "at": "2026-12-18T20:15:23+00:00",
-     "headline": "PPG raised to Buy at Citi on attractive earnings setup for 2027; Celanese top sector pick",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4684697-ppg-raised-to-buy-at-citi-on-attractive-earnings-setup-for-2027-celanese-top-sector-pick?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    },
-    {
-     "at": "2026-12-18T13:43:36+00:00",
-     "headline": "PPG Industries To Rally Over 22%? Here Are 10 Top Analyst Forecasts For Friday",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64287369/ppg-industries-to-rally-over-22-here-are-10-top-analyst-forecasts-for-friday"
-    },
-    {
-     "at": "2026-12-18T12:54:16+00:00",
-     "headline": "Citigroup Upgrades PPG Indus to Buy, Raises Price Target to $140",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64285654/citigroup-upgrades-ppg-indus-buy-raises-price-target-140"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-18T20:15:23+00:00",
-   "note": null
-  },
-  "MNST": {
-   "items": [
-    {
-     "at": "2026-12-18T13:13:55+00:00",
-     "headline": "BTIG Initiates Coverage On Monster Beverage with Buy Rating, Announces Price Target of $53",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286514/btig-initiates-coverage-monster-beverage-buy-rating-announces-price-target-53"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T13:13:55+00:00",
-   "note": null
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   },
   "BNY": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
+  },
+  "ITW": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "TSN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "EPD": {
+   "items": [
+    {
+     "at": "2026-12-16T16:51:31+00:00",
+     "headline": "Truist Securities Maintains Hold on Enterprise Prods Partners, Lowers Price Target to $40",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64214855/truist-securities-maintains-hold-enterprise-prods-partners-lowers-price-target-40"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-16T16:51:31+00:00",
+   "note": null
+  },
+  "EOG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: The read operation timed out"
   },
   "TOST": {
    "items": [
@@ -671,49 +438,124 @@
    "newest": "2026-12-16T22:15:55+00:00",
    "note": null
   },
-  "BOX": {
-   "items": [
-    {
-     "at": "2026-12-21T15:00:41+00:00",
-     "headline": "Box (BOX) Transitions from Legacy Content Vendor to High-Growth Enterprise AI Platform",
-     "source": "Yahoo_Finance",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/box-box-transitions-legacy-content-150041820.html?.tsrc=rss"
-    },
-    {
-     "at": "2026-12-17T17:11:21+00:00",
-     "headline": "Box, Anthropic Expand Partnership To Power Secure Agentic Work Across Enterprise Content",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64261220/box-anthropic-expand-partnership-power-secure-agentic-work-across-enterprise-content"
-    },
-    {
-     "at": "2026-12-16T11:53:47+00:00",
-     "headline": "'Things Will Actually Start to Get Wild': Box CEO Predicts AI Agents Will Upend Software Built for Human Users",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/tech/26/12/64196393/things-will-actually-start-to-get-wild-box-ceo-predicts-ai-agents-will-upend-software-built-for-human-users"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-21T15:00:41+00:00",
-   "note": null
-  },
-  "VNT": {
+  "WPM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days"
   },
-  "GMAB": {
+  "ISRG": {
    "items": [
     {
-     "at": "2026-12-21T13:43:17+00:00",
-     "headline": "Leerink Partners Maintains Outperform on Genmab, Raises Price Target to $87",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64334654/leerink-partners-maintains-outperform-genmab-raises-price-target-87"
+     "at": "2026-12-17T06:15:58+00:00",
+     "headline": "Intuitive Surgical controller sells $2.37M in stock",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/insider-trading-news/intuitive-surgical-controller-sells-237m-in-stock-93CH-5091700"
     }
    ],
    "count": 1,
-   "newest": "2026-12-21T13:43:17+00:00",
+   "newest": "2026-12-17T06:15:58+00:00",
    "note": null
+  },
+  "PYPL": {
+   "items": [
+    {
+     "at": "2026-12-17T15:05:33+00:00",
+     "headline": "PayPal evaluates strategic alternatives for Zettle: Axios Pro",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683878-paypal-evaluates-strategic-alternatives-for-zettle-axios-pro?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-16T21:44:28+00:00",
+     "headline": "'PayPal weighs strategic alternatives for Zettle'- Axios",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64233017/paypal-weighs-strategic-alternatives-zettle-axios"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-17T15:05:33+00:00",
+   "note": null
+  },
+  "CF": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "NWSA": {
+   "items": [
+    {
+     "at": "2026-12-18T11:12:45+00:00",
+     "headline": "News Corp provides update on stock repurchase program in SEC filing",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-provides-update-on-stock-repurchase-program-in-sec-filing-93CH-5094764"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-18T11:12:45+00:00",
+   "note": null
+  },
+  "ALV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: The read operation timed out"
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "instnews failed: The read operation timed out"
+  },
+  "BAX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "HASI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "RRC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
+  },
+  "GNTX": {
+   "items": [
+    {
+     "at": "2026-12-17T06:14:34+00:00",
+     "headline": "Gentex secures five-year, $145.8M DLA contract for Army, Air Force, Navy helmets",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683645-gentex-secures-five-year-1458m-dla-contract-for-army-air-force-navy-helmets?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-17T06:14:34+00:00",
+   "note": null
+  },
+  "AEP": {
+   "items": [
+    {
+     "at": "2026-12-16T13:17:59+00:00",
+     "headline": "Scotiabank Upgrades American Electric Power to Sector Outperform, Announces $147 Price Target",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64199017/scotiabank-upgrades-american-electric-power-sector-outperform-announces-147-price-target"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-16T13:17:59+00:00",
+   "note": null
+  },
+  "TAL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days"
   }
  }
 }
