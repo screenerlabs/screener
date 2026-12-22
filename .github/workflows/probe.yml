@@ -33,3 +33,19 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python3 ci/check_sec_margins.py
+  sec-filings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Offering filings for the whole market
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python3 ci/check_filings.py

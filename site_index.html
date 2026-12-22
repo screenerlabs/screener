@@ -1575,7 +1575,7 @@ async function analyzeLive(t) {
         : L("المصدر اللحظي ما ردّش. جرّب تاني بعد شوية.", "the live source didn't answer. Try again shortly.")}`);
       return;
     }
-    state.dayone = { at: Date.now(), date: today(), src, missing: Array.isArray(r.missing) ? r.missing : [], news: Array.isArray(s.news) ? s.news : [],
+    state.dayone = { at: Date.now(), date: today(), src, filingsAt: s.filingsAt || null, missing: Array.isArray(r.missing) ? r.missing : [], news: Array.isArray(s.news) ? s.news : [],
       price: n(s.price), chg: n(s.changePct), priceTime: s.priceTime || null, session: s.session || "", rows: [oneRow(s, src)] };
     state.tab = src === "fade" ? "dfade" : "dlong"; $("one").value = ""; render();
     setStatus(`<b>${esc(t)}</b> ${L("اتحلل ببيانات لحظية", "analyzed with live data")} · ${esc(cairoTime(state.dayone.at))} ${L("بتوقيت القاهرة", "Cairo")}`);
@@ -1599,7 +1599,8 @@ function liveOneHTML() {
     <p class="small"><b>${L("آخر خبر", "Latest news")}</b> ${h ? `<span dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(String(h.title || "").slice(0, 160))}</a>` : esc(String(h.title || "").slice(0, 160))}</span> <small>· ${esc(agoTxt(h.time))}${h.publisher ? ` · <bdi>${esc(h.publisher)}</bdi>` : ""}</small>`
       : miss("news") ? `<b class="down">${L("مصدر الأخبار ما ردّش، فمش معروف لو فيه خبر.", "The news source didn't answer, so it's unknown whether there is news.")}</b>` : L("المصادر ما رجعتش خبر في آخر 4 أيام.", "The sources returned no news in the last 4 days.")}</p>
     <p class="small">${r.ok ? `<span class="chip good">${L(`داخل شروط ${mode}`, `Meets the ${mode} rules`)}</span>` : `<span class="chip">${L(`بره شروط ${mode}`, `Outside the ${mode} rules`)}</span> ${esc(why)}`}</p>
-    ${miss("filings") ? `<p class="small down"><b>${L("إفصاحات SEC ما اتقرتش: ممكن يكون فيه طرح أسهم مش ظاهر هنا.", "SEC filings weren't read: a share offering may exist that isn't shown here.")}</b></p>` : ""}
+    ${miss("filings") ? `<p class="small down"><b>${L("إفصاحات SEC ما اتقرتش: ممكن يكون فيه طرح أسهم مش ظاهر هنا.", "SEC filings weren't read: a share offering may exist that isn't shown here.")}</b></p>`
+      : a.filingsAt ? `<p class="small">${L(`إفصاحات SEC من آخر فحص مجدول، ${esc(agoTxt(a.filingsAt))}. أي إفصاح نزل بعده مش ظاهر هنا.`, `SEC filings are from the last scheduled scan, ${esc(agoTxt(a.filingsAt))}. Anything filed after it isn't shown here.`)}</p>` : ""}
     ${miss("bars5m") || miss("daily") ? `<p class="small down"><b>${L("جزء من الشموع ما رجعش، فالمستويات والخطة ناقصة.", "Some price bars are missing, so the levels and plan are incomplete.")}</b></p>` : ""}
     <div class="dayform"><button type="button" data-liveone="${esc(r.t)}">${L("حدّث", "Refresh")}</button><button type="button" data-liveone="">${L("اقفل", "Close")}</button></div></section>
     ${r.pre ? dayPreCard(r) : dayLongCard(r, 0, "one")}

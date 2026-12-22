@@ -577,7 +577,18 @@ function mergeHeads(lists, now, sym, name) {
   }
   return out.sort((a, b) => names(b) - names(a) || Date.parse(b.time) - Date.parse(a.time)).slice(0, 8);
 }
+/* SEC لحظياً الأول. لو رفضت: آخر قراية نشرها الفحص المجدول (filings_feed.py) ومعاها وقتها في at. */
 async function stockFilings(t) {
+  try { return await liveFilings(t); }
+  catch (e) {
+    const r = await fetch(ALLOWED_ORIGIN + "/screener/data/api/filings.json", { cf: { cacheTtl: 300 } });
+    if (!r.ok) throw e;
+    const v = ((await r.json()).stocks || {})[t];
+    if (!v || !Array.isArray(v.rows) || !(Date.now() - Date.parse(v.at) < 96 * 36e5)) throw e;
+    return { rows: v.rows, known: true, at: v.at };
+  }
+}
+async function liveFilings(t) {
   const cik = await secCik(t.replace("-", ".")) || await secCik(t);
   if (!cik) return { rows: [], known: false };
   const r = await dayJ(`https://data.sec.gov/submissions/CIK${cik}.json`, { "User-Agent": SEC_UA, "Accept-Encoding": "gzip" });
@@ -613,7 +624,7 @@ async function stockRoute(sym) {
     changePct: prevClose > 0 ? (price / prevClose - 1) * 100 : null, session, priceTime: new Date(at * 1000).toISOString(),
     avgVol10d: l10.length ? l10.reduce((a, r) => a + r[5], 0) / l10.length : null,
     bars5m: b5.status === "fulfilled" ? b5.value.rows : [], daily: daily.slice(-60), dailyOld: daily,   /* dailyOld: سنة، لرسم شمعة الجاب بس */
-    news: mergeHeads([wh, yh].map(x => x.status === "fulfilled" ? x.value : []), Date.now(), t, meta.longName || meta.shortName), filings: sf.status === "fulfilled" ? sf.value.rows : [] };
+    news: mergeHeads([wh, yh].map(x => x.status === "fulfilled" ? x.value : []), Date.now(), t, meta.longName || meta.shortName), filings: sf.status === "fulfilled" ? sf.value.rows : [], filingsAt: sf.status === "fulfilled" && sf.value.at || null };   /* filingsAt: وقت القراية لما تكون من الفحص المجدول، مش لحظية */
   if (session === "pre") Object.assign(stock, { prePrice: price, preTime: stock.priceTime, preHigh: Math.max(...pre.map(r => r[2])), preLow: Math.min(...pre.map(r => r[3])), preVol: pre.reduce((a, r) => a + (r[5] || 0), 0) });
   return { ok: true, asOf: new Date().toISOString(), missing, stocks: [stock] };
 }

@@ -25,6 +25,8 @@ globalThis.fetch = async u => {
   if (u.includes("/v1/finance/search")) return S.newsDown ? reply({}, 500) : reply({ news: [head("Sector rallies on metals", 9, 20), head("Acme Mining wins contract", 8, 10)] });
   if (u.includes("instnews")) return S.newsDown ? reply({}, 500) : reply({ items: [{ title: "Acme Mining Wins Contract!", published: new Date(at(8, 5) * 1000).toISOString(), source: "W", link: "https://w.test" }] });
   if (u.includes("cik.json")) return S.cikDown ? reply({}, 404) : reply({ ciks: { ACME: 77 } });
+  if (u.includes("data/api/filings.json")) return S.feed ? reply({ stocks: { ACME: S.feed } }) : reply({}, 404);
+  if (u.includes("data.sec.gov") && S.secDown) return reply({}, 403);
   if (u.includes("company_tickers")) return reply({}, 403);
   if (u.includes("data.sec.gov/submissions/CIK0000000077")) return reply({ filings: { recent: { form: ["424B5"], filingDate: ["2026-12-21"], acceptanceDateTime: [null], items: [""] } } });
   throw new Error("unexpected " + u);
@@ -49,6 +51,17 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   is(s.dailyOld.length === 2 && s.dailyOld[0][0] === "2026-12-18", "the longer daily history for the gap-candle drawing");
   is(s.news.length === 2 && s.news[0].title.startsWith("Acme Mining"), "the company's own news first, duplicates merged");
   is(s.filings.length === 1 && !j.missing.length, "filings through the published CIK map");
+
+  is(s.filingsAt === null, "live filings carry no scan time");
+  const off = [{ form: "S-1", filed: "2026-12-20", accepted: null, items: "" }], iso = t => new Date(t * 1000).toISOString();
+  S = { day: pre.concat(reg), b5: reg, last: 2.7, lastAt: at(9, 41), secDown: true, feed: { at: iso(at(8, 30)), rows: off } };
+  j = await get(w, at(9, 42)); s = j.stocks[0];
+  is(s.filings.length === 1 && s.filings[0].form === "S-1" && s.filingsAt === iso(at(8, 30)) && !j.missing.includes("filings"), "SEC refuses: the scheduled scan's filings, with their time");
+  S.feed = { at: iso(at(8, 30) - 5 * 86400), rows: off };
+  j = await get(w, at(9, 42));
+  is(j.missing.includes("filings") && !j.stocks[0].filings.length, "a five-day-old reading is not used");
+  S.feed = null;
+  is((await get(w, at(9, 42))).missing.includes("filings"), "no published reading: filings stay missing");
 
   S = { day: pre, b5: [bar(at(9, 30) - 86400, 2.2)], last: 2.2, lastAt: at(16, 0) - 86400 };
   j = await get(w, at(9, 5)); s = j.stocks[0];
