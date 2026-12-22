@@ -2958,12 +2958,14 @@ def main():
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
         _tech_done = set()
+        # شموع الترتيب متخزنة على صف اللوحة، مش على صف التحليل العميق: من غيرها أعلى أسهم اللوحة كانت بتتنشر من غير شارت
+        _ranked_bars = {r["t"]: r.get("_hist40") or [] for r in rows}
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             # لو التحليل العميق رجّع شموع فاضية، بنستخدم شموع الترتيب (نفس المصدر اللي اللوحة بتتحسب منه)
             _src = "deep" if r.get("bars40") else "ranking"
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
-                       {**api_tech(r, r.get("bars40") or r.get("_hist40") or [], spy20,
+                       {**api_tech(r, r.get("bars40") or _ranked_bars.get(r["t"]) or [], spy20,
                                    (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")), "barsSource": _src})
             _tech_done.add(r["t"])
         # كل سهم على اللوحة بيتنشر له ملف شموع، عشان كارت «الأكثر نشاطاً» يلاقي شارته زي كارت الطويل

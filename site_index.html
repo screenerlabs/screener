@@ -285,6 +285,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .up{color:var(--up)}.down{color:var(--down)}
 .chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;min-width:0}
 .chip{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--soft);white-space:nowrap;flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.small>.chip{white-space:normal;display:inline-block;border-radius:14px}
 #gateLine .chip{display:inline;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}   /* جوه سطر نص: ينزل سطر بدل ما يتقص */
 .chip.long,.chip.good{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up);font-weight:700}
 .chip.short,.chip.bad{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down);font-weight:700}
@@ -448,7 +449,7 @@ const L = (a, e) => LANG === "en" ? e : a;
 let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null, shares: {} };
 /* النسخة اللي بتتبني عليها اللقطة المحفوظة. أي تغيير في شكل الكارت أو الخطة بيرمي اللقطة القديمة،
    عشان ما نعرضش خطة أو دعم قديم على إنه من اللوحة المنشورة. */
-const SNAP_V = 5;   /* 5: كل سعر ونسبة معاهم تاريخ جلستهم */
+const SNAP_V = 6;   /* 6: بيرمي لقطة ممكن يكون دخل فيها أسهم أمريكي على إنها مصري */
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
   if (s && Array.isArray(s.stocks)) {
@@ -1755,6 +1756,7 @@ function render() {
   if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender();
+  if (isEG() && ((STRAT === "advanced" && state.tab === "dlong") || (STRAT === "fade" && state.tab === "dfade"))) { $("meta").textContent = ""; egOpenMoves(STRAT === "fade" ? "fade" : "gainers"); lock(); return; }
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = dayLongHTML(); lock(); return; }
   if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = punchHTML(); lock(); return; }
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
@@ -1831,9 +1833,15 @@ function renderCard(s) {
   if (state.tab !== "hawk" && !inTab(s, state.tab)) render();
 }
 
+/* أخبار التحليل لو موجودة، وإلا نفس الأخبار المنشورة اللي على كارت اللوحة */
+function cardNews(s) {
+  const own = s.d && Array.isArray(s.d.news) ? s.d.news : [];
+  if (own.length || mOf(s) !== "US") return own;
+  return ((newsOf(s.t) || {}).items || []).map(z => ({ title: z.headline, url: z.link, date: String(z.at || "").slice(0, 10) }));
+}
 function lvls(a, cls) {
   const v = (Array.isArray(a) ? a : []).map(n).filter(x => x != null);
-  return v.length ? v.map(x => `<span class="num ${cls}">${f2(x)}</span>`).join("") : `<span class="num">—</span>`;
+  return v.length ? v.map(x => `<span class="num ${cls}">${f2(x)}</span>`).join("") : `<span class="small">${L("مفيش مستوى منشور", "none published")}</span>`;
 }
 const yn = v => v == null ? "—" : v ? L("نعم", "Yes") : L("لا", "No");
 
@@ -1860,7 +1868,7 @@ function cardHTML(s) {
   if (s.vol != null) chips += `<span class="chip"><span class="num">${big(s.vol)}</span> ${L("سهم", "shares")}</span>`;
   const verdict = d.newsVerdict;
   if (verdict && verdict !== "none") chips += `<span class="chip news">${LANG === "en" ? ({ positive: "Positive", negative: "Negative", neutral: "Neutral" }[verdict] || "") + " news" : "خبر " + ({ positive: "إيجابي", negative: "سلبي", neutral: "محايد" }[verdict] || "")}</span>`;
-  else if (s.st === "done") chips += `<span class="chip">${L("بدون خبر", "No news")}</span>`;
+  else if (s.st === "done" && !cardNews(s).length) chips += `<span class="chip">${L("بدون خبر", "No news")}</span>`;
   if (x.dilution) chips += `<span class="chip bad">${L("طرح أسهم", "Share offering")}</span>`;
   if (x.revSplit) chips += `<span class="chip bad">${L("تجميع أسهم", "Reverse split")}</span>`;
   if (x.halted) chips += `<span class="chip bad">${L("إيقاف تداول", "Trading halt")}</span>`;
@@ -1900,7 +1908,7 @@ function cardHTML(s) {
     }
     const sc = scoreOf(d.fundamentals, x), f = d.fundamentals || {};
     const col = s.cat === "long" ? "var(--up)" : s.cat === "short" ? "var(--down)" : "var(--warn)";
-    const news = Array.isArray(d.news) ? d.news : [];
+    const news = cardNews(s);
     const sec = d.sec || {}, fil = Array.isArray(sec.filings) ? sec.filings : [];
     const allSrc = [...(Array.isArray(d.sources) ? d.sources : []), ...(Array.isArray(t.sources) ? t.sources : [])];
     const srcs = allSrc.map(z => safeUrl(z && z.url) ? `<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.title || new URL(z.url).hostname)}</a>` : "").join("");
@@ -1967,7 +1975,7 @@ function cardHTML(s) {
       </ul>
       ${fil.length ? `<p class="small" dir="auto">${mOf(s) === "EGX" ? L("إفصاحات البورصة: ", "EGX disclosures: ") : L("مستندات SEC: ", "SEC filings: ")}${fil.map(z => `${safeUrl(z.url) ? `<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.form)}</a>` : esc(z.form)} <span class="num">${esc(z.date || "")}</span>${z.note ? " " + esc(z.note) : ""}`).join(" · ")}</p>` : ""}
 
-      <h3>${L("الأخبار (آخر 3 أيام)", "News (last 3 days)")}</h3>
+      <h3>${L("الأخبار", "News")}</h3>
       ${news.length ? `<ul class="news" dir="auto">${news.map(z => `<li><span class="dot ${esc(newsSgn(z))}"></span>${newsTag(z)}${safeUrl(z.url) ? `<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.title)}</a>` : esc(z.title)}${z.why ? ` <small>· ${esc(z.why)}</small>` : ""} <small>${n(z.hoursAgo) != null ? L(`من <span class="num">${Math.round(n(z.hoursAgo))}</span> ساعة`, `<span class="num">${Math.round(n(z.hoursAgo))}</span>h ago`) : esc(z.date || "")}</small></li>`).join("")}</ul>` : `<p class="note">${L("لا يوجد خبر حديث.", "No recent news.")}</p>`}
       ${d.newsImpactFinancials ? `<div class="impact" dir="auto"><b>${L("الأثر على القوائم المالية", "Impact on financials")}</b>${esc(d.newsImpactFinancials)}</div>` : ""}
       ${d.newsImpactPrice ? `<div class="impact" dir="auto"><b>${L("الأثر على السعر", "Impact on price")}</b>${esc(d.newsImpactPrice)}</div>` : ""}
@@ -2695,6 +2703,8 @@ function pickAsDay(s, i) {
 /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
 function applyPicks(list, payload) {
   const U = v => String(v || "").toUpperCase();
+  const pm = payload && payload.dataSession && payload.dataSession.market;
+  if (pm && pm !== (cfg().mkt === "EGX" ? "EGX" : "US")) return;   /* ملف سوق تاني */
   const stocks = (payload && payload.stocks) || [];
   state.boardStocks = stocks;   /* اللوحة المنشورة كاملة — الأكثر نشاطاً بيتحسب منها مش من الاختيارات */
   const pk = new Map((((payload && payload.picks) || [])).map(p => [U(p.t), p]));
@@ -2765,6 +2775,13 @@ function applyPicks(list, payload) {
         res: st.x && st.x.supPublished ? st.x.res : (_above.length ? Math.min(..._above) : (st.x && st.x.res))
       });
     }
+    /* المسافة من الدعم اللي مكتوب على الكارت. من غيرها «بعيد —%» وتاب «قرب الدعم» فاضي دايماً */
+    const nearOf = x => {
+      const P = n(st.price), S = n(x.sup), A = n(x.atr);
+      if (!(P > 0) || !(S > 0) || S >= P) return { dist: null, distPct: null, near: false };
+      return { distPct: (P / S - 1) * 100, dist: A > 0 ? (P - S) / A : null, near: A > 0 && (P - S) / A < 1 };
+    };
+    if (st.x) Object.assign(st.x, nearOf(st.x));
     if (!plan) {
       /* السيرفر مبيبعش خطة لما مفيش مقاومة 1:2 — فمينفعش نعرض أرقام قديمة من جلسة فاتت */
       if (st.x && (st.x.stop != null || st.x.target != null)) {
@@ -2789,9 +2806,10 @@ function applyPicks(list, payload) {
       fromBoard: true,
       rr: rrReal(price, plan.stop, plan.target) ?? plan.rr,
       maxDays: plan.horizon || plan.maxDays || 20, size: plan.size,
-      atr: plan.atr ?? (q && q.atr), near: !!st.nearSup,
+      atr: plan.atr ?? (q && q.atr),
       noFin: !!(p ? p.noData : (q && q.noFin)), missingFin: !!(p ? p.noData : (q && q.noFin)),
       factors: (st.x && st.x.factors) || [] });
+    Object.assign(st.x, nearOf(st.x));
     if (st.st === "wait" || st.st === "todo" || !st.st) st.st = "done";
   }
 }
@@ -2867,6 +2885,7 @@ async function loadEvents() {
 }
 
 async function hydratePicks() {
+  const mk0 = cfg().mkt;
   try {
     const path = dataURL(cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
     const grab = u => fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -2878,6 +2897,8 @@ async function hydratePicks() {
       missErr = String((e && e.message) || e).slice(0, 120);
       j = await grab(dataURL("data/last-good/" + (cfg().mkt === "EGX" ? "egx-scan.json" : "scan.json")) + "?t=" + Date.now()).catch(() => { throw e; });
     }
+    /* السوق اتغيّر والملف في السكة: ده ملف السوق اللي فات. قبل كده كان بيتحط على السوق الجديد (أسهم أمريكي بالجنيه) */
+    if (cfg().mkt !== mk0) return hydratePicks();
     state.boardSession = BHSession.sessionOf(j, cfg().mkt === "EGX" ? "EGX" : "US");
     state.boardSaved = (j.lastGood && j.lastGood.staleSince) || (missErr ? j.generated_at || j.asOf || "?" : "");
     /* ختم الملف اللي اتعرض فعلًا: نفس الرقم اللي على الكروت، مش ختم نسخة محفوظة */
@@ -2892,6 +2913,7 @@ async function hydratePicks() {
     let pj = null;
     if (cfg().mkt !== "EGX" && nySession() === "pre") {
       try { pj = await grab(dataURL("data/api/scan_preopen.json") + "?t=" + Date.now()); } catch (e) {}
+      if (cfg().mkt !== mk0) return hydratePicks();
       /* الملف مرفوض لو مش من شموع ما قبل فتح النهارده: بنقول مفيش بيانات بدل ما نعرض رقم أمس */
       const no = BHSession.preopenRefusal(pj, j);
       if (no) {
@@ -2927,6 +2949,7 @@ async function hydratePicks() {
     save(); render(); paintStale();
     if (missErr) setStatus("<b>" + L(`مش قادر أجيب الملف الحالي (${esc(missErr)}). دي آخر نسخة سليمة، قديمة من ${whenTxt(state.boardSaved)} `, `The current file could not be fetched (${esc(missErr)}). This is the last good copy, stale since ${whenTxt(state.boardSaved)} `) + `<button type="button" class="linkbtn" data-retryboard="1">${L("حاول تاني", "Try again")}</button></b>`);
   } catch (e) {
+    if (cfg().mkt !== mk0) return hydratePicks();
     /* الملف الحالي مش جاي: بنقولها صريح، مش بنقدم النسخة المحفوظة على إنها اللوحة المنشورة */
     state.boardLive = false;
     state.boardErr = String((e && e.message) || e).slice(0, 120);
@@ -3262,7 +3285,7 @@ function hawkHTML() {
       : H.soft.length ? `<div class="softnote">${H.softC ? `<b>${L("مفيش سهم تقديره A أو B النهارده.", "No grade A or B stock today.")}</b> ${L("دول في أعلى 20% في التقدير الجديد ومفيش عليهم مانع، بس لسه مش قريبين من الدعم (تقدير C). استنى لحد ما السعر ينزل قريب من الدعم المكتوب، وما تدخلش قبلها.", "These are in the top 20% of the new score with no blockers, but not near support yet (grade C). Wait until the price comes near the support shown; don't enter before that.")}` : `<b>${L("مفيش سهم تقديره A النهارده.", "No grade-A stock today.")}</b> ${L("دول أقرب فرص (تقدير B)، إشاراتهم أضعف. لو دخلت، صغّر حجم الصفقة والتزم بالستوب.", "These are the closest setups (grade B), with weaker signals. If you enter, trade smaller and respect the stop.")}`}</div>` + H.soft.map(s => pickHTML(s, "long", true)).join("")
       : `<div class="empty"><b>${L("الصقر مالقاش صيد النهارده، استنى", "The hawk found nothing today, wait")}</b>${L("ودي في حد ذاتها معلومة: مفيش سهم إشاراته متفقة كفاية.", "That's useful in itself: no stock has signals that agree enough.")}</div>`;
     if (H.spikes.length) h += `<h2>${L("طلعوا جامد، ما تشتريش", "Spiked, don't buy")}<small>${L("15% النهارده أو 25% في 5 جلسات", "15% today or 25% in 5 sessions")}</small></h2><p class="small" dir="auto" style="margin:-4px 0 8px">${L("السهم اللي طلع كده بيعمل في المتوسط أقل من السوق بعدها (−2.2% في 5 جلسات).", "Stocks that spike like this lag the market afterwards on average (−2.2% over 5 sessions).")}</p><div class="pills">${H.spikes.slice(0, 12).map(z => `<span class="pill" style="background:color-mix(in srgb,var(--down) 12%,transparent)"><i style="background:var(--down)"></i><span class="tk num">${esc(z.t)}</span><span class="num">${pct(z.chg)}${sessTag(z.d, mk)}</span></span>`).join("")}</div>`;
-    if (H.watch.length) h += `<h2>${L("تحت المراقبة", "On watch")}<small>${L("قربت تبقى فرصة", "close to a setup")}</small></h2><div class="pills">${H.watch.map(s => `<button type="button" class="pill" data-focus="${esc(s.t)}"><i></i><span class="tk num">${esc(s.t)}</span><span>${s.cat === "na" && !s.x.sup ? L("بياناته ناقصة، دوس «تحديث»", "incomplete data, tap Refresh") : s.cat === "na" ? L("بياناته المالية ناقصة", "financials incomplete") : s.x.near ? L("قريب من الدعم", "near support") : L(`بعيد ${s.x.distPct != null ? s.x.distPct.toFixed(1) : "—"}% عن الدعم`, `${s.x.distPct != null ? s.x.distPct.toFixed(1) : "—"}% above support`)}</span></button>`).join("")}</div>`;
+    if (H.watch.length) h += `<h2>${L("تحت المراقبة", "On watch")}<small>${L("قربت تبقى فرصة", "close to a setup")}</small></h2><div class="pills">${H.watch.map(s => `<button type="button" class="pill" data-focus="${esc(s.t)}"><i></i><span class="tk num">${esc(s.t)}</span><span>${s.cat === "na" && !s.x.sup ? L("بياناته ناقصة، دوس «تحديث»", "incomplete data, tap Refresh") : s.cat === "na" ? L("بياناته المالية ناقصة", "financials incomplete") : s.x.near ? L("قريب من الدعم", "near support") : s.x.distPct != null ? L(`بعيد ${s.x.distPct.toFixed(1)}% عن الدعم`, `${s.x.distPct.toFixed(1)}% above support`) : L("مفيش دعم منشور تحت السعر", "no published support below the price")}</span></button>`).join("")}</div>`;
     if (H.excl.length) h += `<button type="button" class="excl" ${H.shorts.length || H.shWatch.length ? `data-hawkside="short"` : ""}><span class="down">⚠</span><span>${L(`استبعدت ${H.excl.length + H.shorts.length} أسهم خطرة للشراء`, `Excluded ${H.excl.length + H.shorts.length} risky stocks for buying`)}${H.shorts.length ? `، <b class="down">${L(`منهم ${H.shorts.length} فرص مكشوف ←`, `${H.shorts.length} of them are short setups →`)}</b>` : H.shWatch.length ? `، <b class="down">${L(`و${H.shWatch.length} مرشحين للمكشوف ←`, `${H.shWatch.length} short candidates →`)}</b>` : ""}</span></button>`;
   } else {
     h += `<h2>${L("صيد المكشوف", "Short hunt")}<small>${L("أسهم متوقع تنزل", "stocks likely to fall")}</small></h2>`;
@@ -3335,13 +3358,13 @@ function pointsHTML(s, body) {
   const x = s.x || {}, d = s.d || {}, cur = CUR(mOf(s));
   const parts = body.split("<h3>"); if (parts.length < 2) return body;
   const hi = n(d.week52High), lo = n(d.week52Low), pos = hi != null && lo != null && s.price && hi > lo ? clamp((s.price - lo) / (hi - lo) * 100, 0, 100) : null;
-  const okN = (x.factors || []).filter(f => f[1] === true).length, news = Array.isArray(d.news) ? d.news : [];
+  const okN = (x.factors || []).filter(f => f[1] === true).length, news = cardNews(s);
   const tr = x.trend ? (LANG === "en" ? { up: "up", side: "sideways", down: "down" } : { up: "صاعد", side: "عرضي", down: "هابط" })[x.trend] : "—";
   /* ملخص لكل عنوان h3 في cardHTML وبنفس ترتيبه: اتنين زيادة هنا كانوا بيزحلقوا ملخص «القوة المالية» و«الأخبار» */
   const S = [
     [L(`آخر سعر ${cur}${f2(s.price)}`, `Last ${cur}${f2(s.price)}`) + (n(d.dayHigh) != null && n(d.dayLow) != null ? L(` · أعلى اليوم ${f2(d.dayHigh)} وأقل ${f2(d.dayLow)}`, ` · day high ${f2(d.dayHigh)}, low ${f2(d.dayLow)}`) : ""), ""],
     [pos == null ? L("غير متاح", "Not available") : L(`واقف عند ${pos.toFixed(0)}% من نطاق السنة${pos > 80 ? "، قريب من القمة" : pos < 20 ? "، قريب من القاع" : ""}`, `At ${pos.toFixed(0)}% of the 52-week range${pos > 80 ? ", near the high" : pos < 20 ? ", near the low" : ""}`), pos == null ? "" : pos > 80 ? "y" : "g"],
-    [L(`أقرب دعم ${f2(x.sup)} · أقرب مقاومة ${f2(x.res ?? x.target ?? x.sh?.res)}`, `Nearest support ${f2(x.sup)} · nearest resistance ${f2(x.res ?? x.target ?? x.sh?.res)}`), ""],
+    [(z => L(`أقرب دعم ${z(x.sup, "مفيش")} · أقرب مقاومة ${z(x.res ?? x.target ?? x.sh?.res, "مفيش")}`, `Nearest support ${z(x.sup, "none")} · nearest resistance ${z(x.res ?? x.target ?? x.sh?.res, "none")}`))((v, no) => n(v) == null ? no : f2(v)), ""],
     [L(`التقدير الجديد ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join("، ") : ""}`, `New score ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join(", ") : ""}`), x.grade === "A" ? "g" : x.grade === "B" ? "y" : "r"],
     [x.sup && x.pBounce != null ? L(`احتمال الارتداد ${pp(x.pBounce)} · العائد ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · الدعم مكسور" : ""}`, `Bounce odds ${pp(x.pBounce)} · reward ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · support broken" : ""}`) : x.sup && s.price ? L(`السعر فوق أقرب دعم بـ${f2((s.price / x.sup - 1) * 100)}%`, `Price is ${f2((s.price / x.sup - 1) * 100)}% above the nearest support`) : L("مش متاح", "Not available"), x.broken ? "r" : x.near && x.pBounce >= .5 ? "g" : "y"],
     [L(`الدرجة المالية ${s.score ?? "—"} من 100 ${dqPct(s) == null ? "" : `· البيانات ${dqTxt(s)}`}`, `Financial score ${s.score ?? "—"} of 100 ${dqPct(s) == null ? "" : `· data ${dqTxt(s)}`}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
@@ -3842,10 +3865,11 @@ Return ONLY JSON: {"asOf":"","stocks":[{"ticker":"","name":"","price":null,"prev
 
 /* ---------- المصري: Gainers وLosers من افتتاح الجلسة (بيانات TradingView، بتتأخر 15 دقيقة) ---------- */
 async function egOpenMoves(kind) {
-  const box = $("list");
+  const box = $("list"), here = () => isEG() && STRAT === (kind === "fade" ? "fade" : "advanced") && state.tab !== "trades";
   box.innerHTML = `<div class="empty"><span class="spin"></span> ${L("بقرا الحركة من الافتتاح…", "Reading the move from the open…")}</div>`;
   let j = null;
   try { j = await fetch(dataURL("data/api/egx/scan.json") + "?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()); } catch (e) {}
+  if (!here()) return;   /* السوق أو التاب اتغيّر والملف في السكة */
   const mv = (j && j.dayMoves) || null;
   if (!mv) { box.innerHTML = `<div class="empty"><b>${L("مفيش بيانات مصرية منشورة.", "No Egyptian data published.")}</b></div>`; return; }
   const cur = CUR("EGX");
@@ -4135,7 +4159,7 @@ const newsHTML = (g, row) => {
   return `<p class="small"><b>${L("الخبر", "News")}</b> <span class="chip">${esc(L(BHPlay.NEWS_AR[m.type] || m.type, m.type))}</span> <span class="chip ${m.impact === "high" ? "good" : ""}">${L(...(NEWS_IMPACT_AR[nw.impact] || [nw.impact, nw.impact]))}</span> ${esc(String(m.title || "").slice(0, 150))}${m.publisher ? ` <small>· ${esc(m.publisher)}</small>` : ""}</p>${newsExplainHTML(g, row || g)}`;
 };
 const orbHTML = g => {
-  const st = g.status, tr = g.trigger, p = g.plan;
+  const st = g.status || String((g.why || [])[0] || "").split(":")[0], tr = g.trigger, p = g.plan;   /* مفيش حالة = السهم وقع في شرط الاختيار: نكتب السبب */
   const rng = g.orHigh != null ? `<p class="small"><b>${L("أول 15 دقيقة", "First 15 minutes")}</b> ${L("أعلى", "high")} $${f2(g.orHigh)} · ${L("أقل", "low")} $${f2(g.orLow)}</p>` : "";
   const status = `<p class="small"><b>${L("الحالة", "Status")}</b> ${esc(L(BHPlay.WHY_AR[st] || st || "—", st || "—"))}${tr ? ` · ${L("اتكسر عند", "broke at")} $${f2(tr.price)}` : ""}</p>`;
   return rng + status;
@@ -4258,7 +4282,7 @@ function dayLongCard(r, i, kind) {
       const txt = c.k === "aboveVwap" ? L(`فوق VWAP ${v != null ? "$" + f2(v) : "—"}`, `above VWAP ${v != null ? "$" + f2(v) : "—"}`)
         : c.k === "brokeHigh" ? L(`كسر أعلى سعر الجلسة ${v != null ? "$" + f2(v) : "—"}`, `broke the session high ${v != null ? "$" + f2(v) : "—"}`)
         : c.k === "rsiUp" ? L(`RSI(5 دقايق) ${v != null ? f2(v) : "—"} فوق 50 وصاعد`, `5-minute RSI ${v != null ? f2(v) : "—"} above 50 and rising`)
-        : c.k === "greenVol" ? L(`شمعة خضراء بحجم أعلى من متوسط الحجم ${v != null ? v.toLocaleString("en-US") : "—"} سهم لكل شمعة 5 دقايق (متوسط آخر 10 جلسات)`, `green bar on volume above the average volume ${v != null ? v.toLocaleString("en-US") : "—"} shares per 5-minute bar (last 10 sessions)`)
+        : c.k === "greenVol" ? L(`شمعة خضراء بحجم أعلى من متوسط الحجم ${v != null ? Math.round(v).toLocaleString("en-US") : "—"} سهم لكل شمعة 5 دقايق (متوسط آخر 10 جلسات)`, `green bar on volume above the average volume ${v != null ? Math.round(v).toLocaleString("en-US") : "—"} shares per 5-minute bar (last 10 sessions)`)
         : (CONFL[c.k] || c.k);
       return `<span class="chip ${c.ok ? "good" : ""}">${c.ok ? "✓" : "✗"} ${txt}</span>`; }).join(" ")}</p>` : ""}
     ${r.pend ? `<p class="small"><b>${L(`الدخول المعلّق: ${r.pend.kind === "support" ? "عند الدعم" : "عند VWAP"} $${f2(r.pend.level)} — تحت السعر بـ ${Math.abs(r.pend.distPct)}%`, `Pending entry: ${r.pend.kind === "support" ? "at support" : "at VWAP"} $${f2(r.pend.level)} — ${Math.abs(r.pend.distPct)}% under the price`)}</b></p>` : ""}
