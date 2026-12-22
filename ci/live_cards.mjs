@@ -134,8 +134,8 @@ async function longBoard(market) {
   await tab(p, 'all');
   // فحص تلقائي ممكن يكون شغال بعد تبديل السوق: بنستنى الكروت قبل ما نقول إنها مش موجودة
   await p.waitForFunction(() => document.querySelector('#list .pick') && !document.querySelector('#status .spin'), { timeout: 30000, polling: 500 }).catch(() => {});
-  await p.evaluate(() => document.querySelectorAll('details.chw').forEach(d => { d.open = true; }));
-  await p.waitForFunction(() => !document.querySelector('.chbox .spin'), { timeout: 40000 }).catch(() => add('chart', 'long', market, '-', 'شارتات لسه بتحمّل بعد 40 ثانية'));
+  // الصفحة بترسم اللوحة من جديد مع كل تحديث والشارت بيرجع مقفول: بنفتحه تاني لحد ما الكل يحمّل
+  await p.waitForFunction(() => { document.querySelectorAll('#list details.chw:not([open])').forEach(d => { d.open = true; }); return !document.querySelector('#list .chbox .spin'); }, { timeout: 40000, polling: 500 }).catch(() => add('chart', 'long', market, '-', 'شارتات لسه بتحمّل بعد 40 ثانية'));
   const cards = await p.evaluate(readCards, '#list .pick', 'long', market);
   if (!cards.length) add('load', 'long', market, '-', 'مفيش ولا كارت');
   judge(cards, market, 'long');

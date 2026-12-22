@@ -449,6 +449,7 @@ const L = (a, e) => LANG === "en" ? e : a;
 let state = { stocks: [], asOf: "", sources: [], tab: "hawk", spy20: null, shares: {} };
 /* النسخة اللي بتتبني عليها اللقطة المحفوظة. أي تغيير في شكل الكارت أو الخطة بيرمي اللقطة القديمة،
    عشان ما نعرضش خطة أو دعم قديم على إنه من اللوحة المنشورة. */
+let _hyd = null;   /* تحميل اللوحة الشغال دلوقتي: hydratePicks */
 const SNAP_V = 6;   /* 6: بيرمي لقطة ممكن يكون دخل فيها أسهم أمريكي على إنها مصري */
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -1833,7 +1834,7 @@ function render() {
   const wbar = state.tab === "wl" ? `<div class="wlbar"><button type="button" data-wl="refresh">${L("حدّث كل قايمتي", "Refresh my watchlist")}</button></div><p class="small">${L("الأسهم اللي بتضيفها هنا بتتحفظ في حسابك، ومش بتتمسح مع الفحص الجديد. دوس «حدّث» عشان تعرف مين قرب من الدعم أو وصل الهدف.", "Stocks you add here are saved to your account and survive new scans. Tap “Refresh” to see which ones are near support or hit their target.")}</p>` : "";
   if (state.tab === "wl" && !rows.length) { $("list").innerHTML = wbar + `<div class="empty"><b>${L("قايمتك فاضية", "Your watchlist is empty")}</b>${L("افتح أي سهم ودوس «+ قايمتي» عشان تحفظه.", "Open any stock and tap “+ Watchlist” to save it.")}</div>`; return; }
   if (!state.stocks.some(s => mOf(s) === cfg().mkt)) {
-    $("list").innerHTML = `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`;
+    $("list").innerHTML = (_hyd ? `<div class="empty"><b>${L("اللوحة بتتحمّل…", "Loading the board…")}</b></div>` : `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`);
     return;
   }
   $("list").innerHTML = wbar + (rows.length ? rows.map((s, i) => (s.x && state.tab !== "trades"
@@ -2611,7 +2612,7 @@ function rowDailyChart(r) {
   return `<details class="chw"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox">${svgChart(r.dly, { t: r.t, price: r.price, zones: (r.zone && r.zone.near) || [], x: {} })}<p class="small">${L("شموع يومية لحد إقفال امبارح، والمستطيلات من فريمات 5 دقايق لحد الأسبوعي.", "Daily candles up to yesterday's close; rectangles come from the 5-minute to weekly frames.")}</p></div></details>`;
 }
 function chartWrap(s) {
-  return `<details class="chw" data-chart="${esc(s.t)}"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox" data-box="${esc(s.t)}"><span class="spin"></span></div></details>`;
+  return `<details class="chw" data-chart="${esc(s.t)}"${CH_OPEN.has(s.t) ? " open" : ""}><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox" data-box="${esc(s.t)}"><span class="spin"></span></div></details>`;
 }
 async function loadChart(box, t) {
   const isMA = box.dataset.src === "board";
@@ -2637,9 +2638,13 @@ async function loadChart(box, t) {
       : L("مفيش تاريخ سعري منشور للسهم ده لسه.", "No published price history for this name yet.")}</p>`;
   }
 }
+/* اللوحة بتترسم من جديد كل دقيقة: الشارت اللي فتحته بيفضل مفتوح */
+const CH_OPEN = new Set();
 document.addEventListener("toggle", function (ev) {
   const d = ev.target;
-  if (!d || !d.classList || !d.classList.contains("chw") || !d.open) return;
+  if (!d || !d.classList || !d.classList.contains("chw")) return;
+  if (d.dataset.chart && d.isConnected) CH_OPEN[d.open ? "add" : "delete"](d.dataset.chart);
+  if (!d.open) return;
   const box = d.querySelector("[data-box]");
   if (box && !box.dataset.done) { box.dataset.done = "1"; loadChart(box, d.dataset.chart); }
 }, true);
@@ -2947,11 +2952,21 @@ async function loadEvents() {
   } catch (e) {}
 }
 
-async function hydratePicks() {
-  const mk0 = cfg().mkt;
+/* طلب واحد في نفس الوقت: كذا مكان بينادي في أول ثواني، واللوحة الأمريكي 270 كيلو. ولو السوق اتبدّل، تحميل السوق اللي فات بيتلغي */
+function hydratePicks() {
+  const mk = cfg().mkt;
+  if (_hyd && _hyd.mk === mk) return _hyd.p;
+  if (_hyd) _hyd.ctl.abort();
+  const h = _hyd = { mk, ctl: new AbortController(), late: false };
+  const tm = setTimeout(() => { h.late = true; h.ctl.abort(); }, 30000);
+  h.p = hydrateBoard(h).finally(() => { clearTimeout(tm); if (_hyd === h) _hyd = null; });
+  return h.p;
+}
+async function hydrateBoard(h) {
+  const mk0 = h.mk;
   try {
     const path = dataURL(cfg().mkt === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000);
-    const grab = u => fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    const grab = u => fetch(u, { cache: "no-store", signal: h.ctl.signal }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(x => { if (!x || !Array.isArray(x.stocks) || !x.stocks.length) throw new Error(L("ملف فاضي", "empty file")); return x; });
     let j, missErr = "";
     try { j = await grab(path + "&t=" + Date.now()); }
@@ -3009,11 +3024,13 @@ async function hydratePicks() {
         state.daypre = { at: Date.now(), date: today(), asOf: pj.asOf || "", session: "pre", src: "file", rows: pr.sort((a, b) => (b.ok ? 1 : 0) - (a.ok ? 1 : 0) || (b.gap || -99) - (a.gap || -99)) };
       } catch (e) {}
     }
+    if (_hyd === h) _hyd = null;   /* خلص: الرسمة الجاية مش «بتتحمّل» */
     save(); render(); paintStale();
     if (missErr) setStatus("<b>" + L(`مش قادر أجيب الملف الحالي (${esc(missErr)}). دي آخر نسخة سليمة، قديمة من ${whenTxt(state.boardSaved)} `, `The current file could not be fetched (${esc(missErr)}). This is the last good copy, stale since ${whenTxt(state.boardSaved)} `) + `<button type="button" class="linkbtn" data-retryboard="1">${L("حاول تاني", "Try again")}</button></b>`);
   } catch (e) {
-    if (cfg().mkt !== mk0) return hydratePicks();
+    if (cfg().mkt !== mk0 || (h.ctl.signal.aborted && !h.late)) return hydratePicks();
     /* الملف الحالي مش جاي: بنقولها صريح، مش بنقدم النسخة المحفوظة على إنها اللوحة المنشورة */
+    if (_hyd === h) _hyd = null;
     state.boardLive = false;
     state.boardErr = String((e && e.message) || e).slice(0, 120);
     try { render(); } catch (e2) {}
@@ -3313,7 +3330,7 @@ function hawkHTML() {
     if (s) return `<button type="button" class="back" data-unfocus="1">${L("→ رجوع للوحة الصقر", "← Back to the Hawk board")}</button><details class="card" open id="c-${esc(s.t)}">${cardHTML(s)}</details>`;
     state.focus = null;
   }
-  if (!state.stocks.some(s => mOf(s) === mk)) return `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`;
+  if (!state.stocks.some(s => mOf(s) === mk)) return (_hyd ? `<div class="empty"><b>${L("اللوحة بتتحمّل…", "Loading the board…")}</b></div>` : `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`);
   const H = hawkSets(), g = state.regime?.[mk], rs = g?.state;
   const mood = rs === "up" ? [L("السوق النهارده رايق", "The market is calm today"), L("ينفع تشتغل بحجم صفقة عادي.", "Normal position sizes are fine.")]
     : rs === "down" ? [L("السوق النهارده نازل، خليك حذر", "The market is falling today, be careful"), L("المخاطرة أعلى من العادي.", "Risk is higher than usual.")]

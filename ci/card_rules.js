@@ -78,7 +78,7 @@ function checkCard(c, ctx) {
   const rec = c.market === 'US' && ctx.news && ctx.news.tickers ? ctx.news.tickers[c.ticker] : null;
   const items = (rec && rec.items) || [];
   if (c.market === 'US') {
-    if (c.type === 'long' && !/آخر خبر:|مفيش خبر/.test(t)) bad('newsMissing', rec ? 'فيه سجل ومش معروض' : 'السهم مش في ملف الأخبار');
+    if (c.type === 'long' && !/آخر خبر:|مفيش خبر|أخباره لسه ما اتراجعتش|ما قدرناش نراجع أخبار/.test(t)) bad('newsMissing', rec ? 'فيه سجل ومش معروض' : 'السهم مش في ملف الأخبار');
     if (c.type === 'long' && rec && !items.length && /failed/.test(rec.note || '') && /مفيش خبر/.test(t)) bad('newsFailed', rec.note.slice(0, 60));
     if (c.type === 'details' && items.length && /لا يوجد خبر حديث|بدون خبر/.test(t)) bad('newsContradiction', items[0].headline.slice(0, 70));
     const o = c.news && !/اسم الشركة( دي)? مش مكتوب في العنوان/.test(t) && otherCompany(c.news, c.ticker, c.name, ctx.names);
