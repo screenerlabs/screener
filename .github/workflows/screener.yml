@@ -155,6 +155,13 @@ jobs:
             curl -fsSL "$BASE/data/one/$f" -o "site/data/one/$f" || echo "::notice::ملف فردي مش موجود على الحي: $f"
           done
 
+      # تشخيص المصادر من نفس الرنر (أكواد الرد والأحجام والحقول اللي رجعت فعلًا) — مش بيمنع النشر
+      - name: Probe the data sources from this runner
+        continue-on-error: true
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python3 ci/probe_sources.py --contact "${SEC_UA:-screenerlabs@users.noreply.github.com}"
+
       - name: Run screener
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

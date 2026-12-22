@@ -32,6 +32,12 @@ button,input,select{font:inherit}
 <body>
 
 <style>
+/* حماية من السحب الأفقي على الموبايل: مفيش عنصر يمدد الصفحة، والطويل يتقص أو يتسحب جوه حاويته */
+img,svg,video,canvas{max-width:100%}
+.nm,.sigline,.small,.meta,.calnote,.winfo,.newsLine,.planWhy{overflow-wrap:anywhere}
+.card summary,.card>*,main.wrap,.wrap{min-width:0}
+.chbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{max-width:100%}
 .hero{background:#0a090a;color:#fff;padding:18px 0 6px;text-align:center;position:relative}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 0 8px}
 .topbar .grp{display:flex;gap:6px}

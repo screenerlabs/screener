@@ -58,6 +58,13 @@ try {
   const a = await open();
   ok(a.errs.length === 0, 'no JavaScript error on load' + (a.errs.length ? ': ' + a.errs.slice(0, 3).join(' | ') : ''));
   ok(a.navs.length === 1, `no reload loop on a fresh device (${a.navs.length} navigation(s) in 6s)`);
+  // ---- 4: مفيش سحب أفقي: الموبايل 390px والديسكتوب 1280px ----
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
+    await a.p.setViewport({ width: w, height: h, deviceScaleFactor: w < 500 ? 3 : 1, isMobile: w < 500, hasTouch: w < 500 });
+    await sleep(1500);
+    const m = await safeEval(a.p, () => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    ok(m && m.sw <= m.cw + 1, `no horizontal scroll at ${w}px (scrollWidth ${m && m.sw} vs clientWidth ${m && m.cw})`);
+  }
   const rules = await safeEval(a.p, () => window.BHRules && JSON.stringify(window.BHRules.RULES));
   ok(rules === JSON.stringify(require(path.join(ROOT, 'bh-rules.js')).RULES), 'the page runs the same bh-rules.js as the server');
   ok(!!(await safeEval(a.p, () => !!(window.BHAdv && window.BHDay))), 'bh-adv.js and bh-day.js are loaded');

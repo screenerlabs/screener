@@ -1951,10 +1951,13 @@ def session_state(now_et):
 def analyze(sym, cfg, base=None):
     base = dict(base or {})
     t = yf.Ticker(sym)
+    # إعادة محاولة بفاصل زمني قبل ما نستسلم: الحقول المالية كلها بتيجي من النداء ده
     try:
-        info = t.info or {}
+        info = yf_retry(lambda: (t.info or {}), tries=3, wait=8, what="info " + str(sym))
     except Exception:
         info = {}
+    if not info:
+        log(f"  ⚠️ info فاضي لـ {sym} بعد 3 محاولات — الحقول المالية هتطلع غير متاحة للسهم ده")
     price = num(base.get("price")) or num(info.get("currentPrice")) or num(info.get("regularMarketPrice"))
 
     m = {

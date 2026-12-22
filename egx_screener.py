@@ -41,10 +41,26 @@ def tv_scan(limit=300):
                        {"left": "type", "operation": "equal", "right": "stock"}],
             "options": {"lang": "en"}, "markets": ["egypt"], "columns": TV_COLS,
             "sort": {"sortBy": "Value.Traded", "sortOrder": "desc"}, "range": [0, limit]}
-    r = requests.post(TV, headers=UA, json=body, timeout=25)
-    r.raise_for_status()
+    # إعادة محاولة بفاصل زمني متزايد (من غير انتحال UA): الطلب الفاشل ≠ الرد الفاضي
+    last = None
+    for attempt in range(1, 4):
+        try:
+            r = requests.post(TV, headers=UA, json=body, timeout=25)
+            r.raise_for_status()
+            last = r
+            break
+        except Exception as e:
+            last = e
+            log(f"  محاولة {attempt}/3 لقراءة قائمة TradingView فشلت: {e}")
+            if attempt < 3:
+                time.sleep(3 * attempt)
+    if isinstance(last, Exception) or last is None:
+        raise RuntimeError(f"قائمة TradingView فشلت بعد 3 محاولات: {last}")
+    r = last
+    j = r.json() or {}
     out = []
-    for row in (r.json() or {}).get("data", []) or []:
+    log(f"  TradingView: {len((j.get('data') or []))} صف · {len(j.get('columns') or TV_COLS)} عمود · {len(r.content or b'')} بايت")
+    for row in j.get("data", []) or []:
         d = dict(zip(TV_COLS, row["d"]))
         d["sym"] = row["s"].split(":")[-1]
         out.append(d)
