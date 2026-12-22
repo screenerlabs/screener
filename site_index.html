@@ -2841,12 +2841,14 @@ function aiNewsHTML(t, gainer) {
 const newsOf = t => ((state.news && state.news.tickers) ? state.news.tickers[String(t || "").toUpperCase()] : null) || null;
 function newsLine(s) {
   const n = newsOf(s.t);
-  if (!n) return "";
+  if (!n) return state.news && mOf(s) === "US" ? `<p class="small">${L("السهم ده دخل اللوحة بعد آخر تحديث للأخبار، فأخباره لسه ما اتراجعتش.", "This stock joined the board after the last news update, so its news hasn't been checked yet.")}</p>` : "";
+  const miss = n.failed ? L("مصدر الأخبار ما ردش في آخر تحديث، فممكن يكون فيه خبر أحدث.", "The news source didn't answer in the last update, so there may be newer news.") : "";
   const it = (n.items || [])[0];
   if (it) {
     const d = String(it.at || "").slice(5, 16).replace("T", " ");
-    return `<p class="small"><b>${L("آخر خبر:", "Latest:")}</b> ${esc(d)} · <a href="${esc(it.link || "#")}" target="_blank" rel="noopener">${esc(String(it.headline || "").slice(0, 130))}</a>${it.source ? ` <span class="small">(${esc(it.source)})</span>` : ""}</p>`;
+    return `<p class="small"><b>${L("آخر خبر:", "Latest:")}</b> ${esc(d)} · <a href="${esc(it.link || "#")}" target="_blank" rel="noopener">${esc(String(it.headline || "").slice(0, 130))}</a>${it.source ? ` <span class="small">(${esc(it.source)})</span>` : ""}${miss ? ` <span class="small">${miss}</span>` : ""}</p>`;
   }
+  if (miss) return `<p class="small">${L("ما قدرناش نراجع أخبار السهم ده: ", "We couldn't check this stock's news: ")}${miss}</p>`;
   return `<p class="small">${L(`مفيش خبر في آخر ${state.news?.days || 7} أيام (المصدر رجّع صفر — ده مش معناه إن مفيش حاجة حصلت).`, `No news in the last ${state.news?.days || 7} days (the source returned nothing — that is not proof nothing happened).`)}</p>`;
 }
 async function loadNews() {

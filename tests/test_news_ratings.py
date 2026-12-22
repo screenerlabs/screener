@@ -101,5 +101,29 @@ class Feed(unittest.TestCase):
         self.assertEqual(nr.public(rating())["about"], "company")
 
 
+class SourceFailure(unittest.TestCase):
+    def rec(self, *heads, **kw):
+        at = dt.datetime.now(dt.timezone.utc).isoformat()
+        return dict({"items": [{"at": at, "headline": h} for h in heads], "count": len(heads), "newest": at if heads else None, "note": None}, **kw)
+
+    def test_failed_request_is_retried_then_keeps_the_last_news_and_says_so(self):
+        old = {"tickers": {"ZBH": self.rec("Before"), "ICE": self.rec("Before")}}
+        old["tickers"]["ZBH"]["items"].append({"at": "2026-01-01T00:00:00+00:00", "headline": "Too old"})
+        t = {"OK": self.rec("Fine", name="Ok Inc"), **{k: self.rec(failed=True, note="timeout", name=k) for k in ("ZBH", "ICE", "MPLX")}}
+        bad, still = news_feed.recover(t, old, lambda k: self.rec("New") if k == "ICE" else self.rec(failed=True, note="429"), wait=0)
+        self.assertEqual((bad, still), (["ZBH", "ICE", "MPLX"], ["ZBH", "MPLX"]))
+        self.assertEqual([x["headline"] for x in t["ZBH"]["items"]], ["Before"])
+        self.assertEqual([x["headline"] for x in t["ICE"]["items"]], ["New"])
+        self.assertNotIn("failed", t["ICE"])
+        self.assertTrue(t["MPLX"]["failed"])
+        self.assertEqual((t["MPLX"]["items"], t["MPLX"]["name"], t["OK"]["items"][0]["headline"]), ([], "MPLX", "Fine"))
+
+    def test_no_retry_when_the_whole_source_is_down(self):
+        t = {k: self.rec(failed=True, note="timeout", name=k) for k in ("A", "B", "C")}
+        bad, still = news_feed.recover(t, {"tickers": {"A": self.rec("Before")}}, lambda k: self.fail("retried"), wait=0, most=2)
+        self.assertEqual((bad, still), (["A", "B", "C"], ["A", "B", "C"]))
+        self.assertEqual((t["A"]["items"][0]["headline"], t["A"]["name"]), ("Before", "A"))
+
+
 if __name__ == "__main__":
     unittest.main()
