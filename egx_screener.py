@@ -44,7 +44,7 @@ def tv_scan(limit=300):
     r = requests.post(TV, headers=UA, json=body, timeout=25)
     r.raise_for_status()
     out = []
-    for row in r.json().get("data", []):
+    for row in (r.json() or {}).get("data", []) or []:
         d = dict(zip(TV_COLS, row["d"]))
         d["sym"] = row["s"].split(":")[-1]
         out.append(d)
@@ -219,6 +219,9 @@ def egx_row(tv, cfg, idx):
         "pmH": None, "pmL": None, "dayH": day_h, "dayL": day_l, "h52": h52, "l52": l52, "pos": pos,
         "score": score, "cat": None, "catKey": None, "items": [[n, s, w] for n, s, w in items],
         "weightAvail": r2(got_w, 1), "weightTotal": r2(total_w, 1),
+        # حالة الجلب نفسها: المصدر رد وقال مفيش (ok-null) ≠ المصدر رد فاضي (empty) ≠ الطلب فشل (error)
+        "finFetch": "ok" if any(v is not None for v in (m or {}).values()) else "ok-null",
+        "barsFetch": "ok" if (hist is not None and len(hist)) else ("empty" if hist is not None else "error"),
         "m": m, "news": [], "levels": levels, "bars40": _bars(hist, 40), "supportHistory": sup_hist,
         "sectorEtf20d": None, "rebound": (rebound or {}).get("score"), "reboundDetail": rebound,
         "forecast": forecast, "mc": mc, "tech": tech, "filings": [], "offeringForms": [],
@@ -396,7 +399,8 @@ def api_scan(rows, idx, now, moves=None):
                     "score": r.get("newScore"), "newScore": r.get("newScore"), "newRank": r.get("newRank"),
                     "grade": r.get("grade"), "gradeWhy": r.get("gradeWhy") or [],
                     "fin": (r.get("finBits") or {}).get("pts") if r.get("hasFin") else None,
-                    "noFin": not r.get("hasFin"), "pe": (r.get("finBits") or {}).get("pe"),
+                    "noFin": not r.get("hasFin"), "finFetch": r.get("finFetch"), "barsFetch": r.get("barsFetch"),
+                    "pe": (r.get("finBits") or {}).get("pe"),
                     "pb": (r.get("finBits") or {}).get("pb"), "roe": (r.get("finBits") or {}).get("roe"),
                     "sector": r.get("sector"), "atr": r.get("atr"), "plan": r.get("egxPlan"),
                     "planWhy": "" if r.get("egxPlan") else egx_plan_why(r),

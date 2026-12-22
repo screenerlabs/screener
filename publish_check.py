@@ -29,7 +29,7 @@ CARD_FIN_KEYS = ("pe", "pb", "roe", "profitMargin", "revenueGrowth", "earningsGr
                  "debtToEquity", "currentRatio", "freeCashFlow")
 
 
-def fin_gaps(stocks):
+def fin_gaps(stocks, market=""):
     """صفوف A/B اللي الحقل المالي نفسه مش موجود فيها خالص. فاضية = تمام.
 
     الفرق المهم: حقل موجود بقيمة null معناه إن المصدر ماعندهوش الرقم (بنك من غير
@@ -40,9 +40,15 @@ def fin_gaps(stocks):
     for s in stocks or []:
         if str(s.get("grade") or "").upper() not in ("A", "B"):
             continue
+        # مصر: لو المصدر رد فعلًا وقال «مفيش بيانات» (ok-null) بنقبل الصف. لو الرد فاضي أو الطلب فشل، بنمنع.
+        fetch = s.get("finFetch")
+        if market == "EGX" and fetch == "ok-null":
+            continue
         f = s.get("fundamentals")
         if not isinstance(f, dict):
-            gaps.append("%s(كل الحقول المالية مش موجودة)" % (s.get("ticker") or "?"))
+            why = ("المصدر رد فاضي" if fetch == "empty" else "الطلب فشل أو اتخنق" if fetch == "error"
+                   else "كل الحقول المالية مش موجودة")
+            gaps.append("%s(%s)" % (s.get("ticker") or "?", why))
             continue
         miss = [k for k in CARD_FIN_KEYS if k not in f]
         if miss:
@@ -66,7 +72,7 @@ def check_market(site, sub, mk):
     no_price = [s.get("ticker") for s in stocks if s.get("price") in (None, "")]
     if no_price:
         errs.append("%s: أسهم من غير سعر: %s" % (mk, ", ".join(str(t) for t in no_price[:6])))
-    gaps = fin_gaps(stocks)
+    gaps = fin_gaps(stocks, mk)
     if gaps:
         errs.append("%s: صفوف A/B ناقصة حقول مالية بتظهر على الكارت: %s" % (mk, ", ".join(gaps[:8])))
     missing = []
