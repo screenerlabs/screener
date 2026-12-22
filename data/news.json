@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-22T17:44:26Z",
+ "generated_at": "2026-12-22T18:24:50Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-22",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-22T17:44:26Z"
+  "fetchedAt": "2026-12-22T18:24:50Z"
  },
- "updated": "2026-12-22T12:44:26.943632-05:00",
+ "updated": "2026-12-22T13:24:50.108455-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -59,6 +59,44 @@
    "newest": "2026-12-22T16:52:14+00:00",
    "note": null,
    "name": "Edwards Lifesciences Corporation"
+  },
+  "ICE": {
+   "items": [
+    {
+     "at": "2026-12-18T19:06:48+00:00",
+     "headline": "Intercontinental Exchange's Commodity Tracebility Service Approved By NVWA",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/intercontinental-exchanges-commodity-tracebility-service-approved-nvwa",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "موافقة على خدمة تتبّع سلع. جزء صغير من نشاط الشركة على حسب العنوان.",
+      "why_en": "Approval of a commodity tracing service, which looks like a small part of the business.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T13:45:00+00:00",
+     "headline": "Intercontinental Exchange Completes Acquisition of MarketAxess, Creating a Premier Fixed Income Marketplace - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOdlBGZnZ5OTh5Sm5zSVFLcUhRbTVEbDhHOGpneUQ3UkJfLW1nbG15V3VKUEZuR2V0bFVJVzFKbExiWE11S1pHTnlVY3RNNjhVTklnTEgwbTUtM05LQ1laZ2pWVndKYWFDVlNBbEMxTy1kT0xpbGFoNUQ0VkUwdFZLSGo0ZkR6ZHBXcm9BeFI2elkzb3FsOS1KQVJmNGNHY010U0pQVndKQ3pMR3hEbFl0YnhmejV1TGhQMWFOcXRDVTdjdmJwQ3hmd2pEQlFVNS1USFJ4elVtYWRwYmFpTHpvWmdlVXFybWM4eGF6Qk9DeFNnSHA2N2c?oc=5",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "قفلت صفقة شراء MarketAxess. الإتمام غالباً متوقع من ساعة الإعلان، فالمفاجأة قليلة.",
+      "why_en": "It closed its purchase of MarketAxess. Closing is usually expected once a deal is announced, so there is little surprise.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-18T19:06:48+00:00",
+   "note": null,
+   "name": "Intercontinental Exchange, Inc."
   },
   "VLTO": {
    "items": [
@@ -126,6 +164,44 @@
    "newest": "2026-12-16T16:55:05+00:00",
    "note": null,
    "name": "MPLX LP"
+  },
+  "RPRX": {
+   "items": [
+    {
+     "at": "2026-12-16T18:35:44+00:00",
+     "headline": "Royalty Pharma wins new Buy at Truist on diminished binary risk",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683489-royalty-pharma-wins-new-buy-truist?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "بنك Truist بدأ يغطي السهم بتقييم شراء، وشايف إن خطر النتيجة الواحدة الفاصلة قل. ده رأي محلل مش خبر من الشركة.",
+      "why_en": "Truist started coverage with a Buy rating, citing less all-or-nothing risk. This is an analyst's opinion, not company news.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-16T11:52:02+00:00",
+     "headline": "Truist Securities Initiates Coverage On Royalty Pharma with Buy Rating, Announces Price Target of $77",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64196349/truist-securities-initiates-coverage-royalty-pharma-buy-rating-announces-price-target-77",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "بنك Truist بدأ يغطي السهم بتقييم شراء وسعر مستهدف 77 دولار. ده رأي محلل جديد ومفيش تغيير في الشركة نفسها.",
+      "why_en": "Truist started coverage with a Buy rating and a $77 price target. It is a new analyst opinion, not a change at the company.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-16T18:35:44+00:00",
+   "note": null,
+   "name": "Royalty Pharma plc"
   },
   "WEC": {
    "items": [],
@@ -270,44 +346,6 @@
    "note": null,
    "name": "The Allstate Corporation"
   },
-  "RPRX": {
-   "items": [
-    {
-     "at": "2026-12-16T18:35:44+00:00",
-     "headline": "Royalty Pharma wins new Buy at Truist on diminished binary risk",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683489-royalty-pharma-wins-new-buy-truist?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "بنك Truist بدأ يغطي السهم بتقييم شراء، وشايف إن خطر النتيجة الواحدة الفاصلة قل. ده رأي محلل مش خبر من الشركة.",
-      "why_en": "Truist started coverage with a Buy rating, citing less all-or-nothing risk. This is an analyst's opinion, not company news.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-16T11:52:02+00:00",
-     "headline": "Truist Securities Initiates Coverage On Royalty Pharma with Buy Rating, Announces Price Target of $77",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64196349/truist-securities-initiates-coverage-royalty-pharma-buy-rating-announces-price-target-77",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "بنك Truist بدأ يغطي السهم بتقييم شراء وسعر مستهدف 77 دولار. ده رأي محلل جديد ومفيش تغيير في الشركة نفسها.",
-      "why_en": "Truist started coverage with a Buy rating and a $77 price target. It is a new analyst opinion, not a change at the company.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-16T18:35:44+00:00",
-   "note": null,
-   "name": "Royalty Pharma plc"
-  },
   "UDR": {
    "items": [
     {
@@ -335,14 +373,30 @@
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS",
+   "note": "no news in the last 7 days",
    "name": "ExlService Holdings, Inc."
   },
   "FAST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS",
+   "items": [
+    {
+     "at": "2026-12-15T21:05:00+00:00",
+     "headline": "Fastenal Celebrates 25 Years in Singapore - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRlpNdkdwcVdQUWhqcDlMWVVUcXZScmtwUTZLdXVPLWRKVmxGUjN5VjdQdEVBeEFXa2V5T3ZyanU5ZlphM0Jzd3o3UGlGUkNTX3FtWURpdkRScExYWl9KSmUteGpFQlZzSllVOVZSck5PUy1fYkJIT0JqRUVzMV94Z1NIbm1TUURQZVJmQlFYSGk1MXI5SGgtMG5jd3lNLU0?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "احتفال بـ 25 سنة في سنغافورة، مش حدث مالي.",
+      "why_en": "A 25-year anniversary in Singapore, not a financial event.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-15T21:05:00+00:00",
+   "note": null,
    "name": "Fastenal Company"
   },
   "CHD": {
@@ -449,29 +503,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "STAG Industrial, Inc."
-  },
-  "CP": {
-   "items": [
-    {
-     "at": "2026-12-18T13:43:05+00:00",
-     "headline": "RBC Capital Maintains Outperform on Canadian Pacific Kansas, Raises Price Target to C$150",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64287348/rbc-capital-maintains-outperform-canadian-pacific-kansas-raises-price-target-c-150",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T13:43:05+00:00",
-   "note": null,
-   "name": "Canadian Pacific Kansas City Limited"
   },
   "PFGC": {
    "items": [],
@@ -639,13 +670,6 @@
    "note": null,
    "name": "NNN REIT, Inc."
   },
-  "REXR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Rexford Industrial Realty, Inc."
-  },
   "AM": {
    "items": [],
    "count": 0,
@@ -659,6 +683,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sotera Health Company"
+  },
+  "TRV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Travelers Companies, Inc."
   },
   "BILL": {
    "items": [],
@@ -765,35 +796,12 @@
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
   },
-  "ZTO": {
-   "items": [
-    {
-     "at": "2026-12-16T08:38:10+00:00",
-     "headline": "3 Things Investors Should Know About ZTO Express' Q3 Earnings",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/3-things-investors-should-know-about-zto-express-q3-earnings",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيشرح نتايج الربع التالت بعد إعلانها. العنوان مفيهوش أرقام ولا بيقول النتايج كانت كويسة ولا لأ.",
-      "why_en": "An article looking back at third-quarter earnings. The headline gives no figures and does not say if results were good or bad.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-16T08:38:10+00:00",
-   "note": null,
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "SPGI": {
+  "REXR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "S&P Global Inc."
+   "name": "Rexford Industrial Realty, Inc."
   },
   "SU": {
    "items": [
@@ -818,6 +826,52 @@
    "note": null,
    "name": "Suncor Energy Inc."
   },
+  "PEG": {
+   "items": [
+    {
+     "at": "2026-12-22T13:34:35+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Public Service Enterprise, Raises Price Target to $78",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64370719/barclays-maintains-equal-weight-public-service-enterprise-raises-price-target-78",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
+      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T13:34:35+00:00",
+   "note": null,
+   "name": "Public Service Enterprise Group Incorporated"
+  },
+  "ZTO": {
+   "items": [
+    {
+     "at": "2026-12-16T08:38:10+00:00",
+     "headline": "3 Things Investors Should Know About ZTO Express' Q3 Earnings",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/3-things-investors-should-know-about-zto-express-q3-earnings",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيشرح نتايج الربع التالت بعد إعلانها. العنوان مفيهوش أرقام ولا بيقول النتايج كانت كويسة ولا لأ.",
+      "why_en": "An article looking back at third-quarter earnings. The headline gives no figures and does not say if results were good or bad.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-16T08:38:10+00:00",
+   "note": null,
+   "name": "ZTO Express (Cayman) Inc."
+  },
   "WMB": {
    "items": [
     {
@@ -840,29 +894,6 @@
    "newest": "2026-12-19T21:35:02+00:00",
    "note": null,
    "name": "The Williams Companies, Inc."
-  },
-  "MNST": {
-   "items": [
-    {
-     "at": "2026-12-18T13:13:55+00:00",
-     "headline": "BTIG Initiates Coverage On Monster Beverage with Buy Rating, Announces Price Target of $53",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286514/btig-initiates-coverage-monster-beverage-buy-rating-announces-price-target-53",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "BTIG بدأ تغطية السهم بتقييم شراء. رأي محلل واحد.",
-      "why_en": "BTIG started coverage with a Buy rating. One analyst view.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T13:13:55+00:00",
-   "note": null,
-   "name": "Monster Beverage Corporation"
   },
   "AME": {
    "items": [
@@ -946,29 +977,6 @@
    "newest": "2026-12-16T16:59:30+00:00",
    "note": null,
    "name": "ONEOK, Inc."
-  },
-  "PEG": {
-   "items": [
-    {
-     "at": "2026-12-22T13:34:35+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Public Service Enterprise, Raises Price Target to $78",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64370719/barclays-maintains-equal-weight-public-service-enterprise-raises-price-target-78",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:34:35+00:00",
-   "note": null,
-   "name": "Public Service Enterprise Group Incorporated"
   },
   "XEL": {
    "items": [
@@ -1061,58 +1069,12 @@
    "note": null,
    "name": "TE Connectivity plc"
   },
-  "ARMK": {
-   "items": [
-    {
-     "at": "2026-12-17T16:19:38+00:00",
-     "headline": "Aramark pulls the M&A lever in Europe",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683940-aramark-pulls-the-ma-lever-in-europe?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الشركة بتعمل صفقة استحواذ في أوروبا. العنوان مش قايل اسم الشركة التانية ولا قيمة الصفقة.",
-      "why_en": "The company is making an acquisition in Europe. The headline does not name the target or give the price.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T15:45:47+00:00",
-     "headline": "Aramark's Avendra Acquires Spain's Coperama, Adding ~$500M In Procurement Spend; Terms Not Disclosed",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64253397/aramark-s-avendra-acquires-spain-s-coperama-adding-500m-procurement-spend-terms-not-disclosed",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "شركة Avendra التابعة لأرامارك اشترت Coperama الإسبانية، وده بيضيف حوالي 500 مليون دولار مشتريات. سعر الصفقة مش معلن.",
-      "why_en": "Aramark's Avendra acquired Spain's Coperama, adding about $500M in procurement spend. The price was not disclosed.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T15:40:26+00:00",
-     "headline": "Aramark acquires Spanish procurement firm Coperama",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/aramark-acquires-spanish-procurement-firm-coperama-93CH-5093073",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "أرامارك اشترت شركة المشتريات الإسبانية Coperama. العنوان مش قايل السعر ولا تأثيرها على الأرباح.",
-      "why_en": "Aramark acquired the Spanish procurement firm Coperama. The headline does not give the price or the effect on profit.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-17T16:19:38+00:00",
-   "note": null,
-   "name": "Aramark"
+  "LIN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Linde plc"
   },
   "BALL": {
    "items": [],
@@ -1127,13 +1089,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
-  },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
   },
   "INCY": {
    "items": [
@@ -1194,6 +1149,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Fortive Corporation"
+  },
+  "VIK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viking Holdings Ltd"
   },
   "HSIC": {
    "items": [
@@ -1256,13 +1218,6 @@
    "note": null,
    "name": "Algonquin Power & Utilities Corp."
   },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
   "SSNC": {
    "items": [
     {
@@ -1316,6 +1271,59 @@
    "note": null,
    "name": "SS&C Technologies Holdings, Inc."
   },
+  "LNT": {
+   "items": [
+    {
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T13:13:25+00:00",
+     "headline": "Jefferies Downgrades Alliant Energy to Hold, Lowers Price Target to $76",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64286503/jefferies-downgrades-alliant-energy-hold-lowers-price-target-76",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "جيفريز خفّض تقييم السهم لاحتفاظ ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
+      "why_en": "Jefferies cut its rating to Hold and lowered its price target to $76. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T10:12:58+00:00",
+     "headline": "Jefferies downgrades Alliant Energy stock rating, cuts price target to $76",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/jefferies-downgrades-alliant-energy-stock-rating-cuts-price-target-to-76-93CH-5094626",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "جيفريز خفّض تقييم السهم ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
+      "why_en": "Jefferies cut its rating on the stock and lowered its price target to $76. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-22T13:03:58+00:00",
+   "note": null,
+   "name": "Alliant Energy Corporation"
+  },
   "DOC": {
    "items": [],
    "count": 0,
@@ -1343,6 +1351,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Valvoline Inc."
+  },
+  "BNY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Bank of New York Mellon Corporation"
+  },
+  "TSN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Tyson Foods, Inc."
   },
   "EPD": {
    "items": [
@@ -1449,13 +1471,6 @@
    "newest": "2026-12-16T13:17:59+00:00",
    "note": null,
    "name": "American Electric Power Company, Inc."
-  },
-  "BNY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Bank of New York Mellon Corporation"
   },
   "VNT": {
    "items": [],
@@ -1678,6 +1693,14 @@
    "name": "KLX Energy Services Holdings, I",
    "gainer": true
   },
+  "WPAC-UN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "White Pearl Acquisition Corp.",
+   "gainer": true
+  },
   "SKIL": {
    "items": [],
    "count": 0,
@@ -1713,6 +1736,12 @@
   "FLO": {
    "items": [
     {
+     "at": "2026-12-22T18:12:45+00:00",
+     "headline": "Sector Update: Consumer",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-181245826.html"
+    },
+    {
      "at": "2026-12-22T16:46:14+00:00",
      "headline": "FLO Stock On Track For Biggest Single-Day Gain In Over 20 Years As Hestia Pushes For Board Changes",
      "source": "Stocktwits",
@@ -1741,35 +1770,12 @@
       "at": "2026-12-22T17:17:10+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-22T16:00:00+00:00",
-     "headline": "Activist investor pushes for overhaul at Wonder bread maker",
-     "source": "Food Dive",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/activist-investor-pushes-overhaul-flowers-160000530.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "مستثمر اسمه Hestia بيضغط لتغيير في الشركة. السوق ممكن يشوفها فرصة تحسين، بس لسه مفيش قرار من الشركة.",
-      "why_en": "An investor, Hestia, is pushing for changes. The market may see room for improvement, but the company has decided nothing yet.",
-      "basis": "headline",
-      "at": "2026-12-22T17:17:10+00:00",
-      "about": "company"
-     }
     }
    ],
    "count": 8,
-   "newest": "2026-12-22T16:46:14+00:00",
+   "newest": "2026-12-22T18:12:45+00:00",
    "note": null,
    "name": "Flowers Foods, Inc.",
-   "gainer": true
-  },
-  "KOS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Kosmos Energy Ltd.",
    "gainer": true
   },
   "PEPG": {
@@ -1811,6 +1817,14 @@
    "name": "PepGen Inc.",
    "gainer": true
   },
+  "KOS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Kosmos Energy Ltd.",
+   "gainer": true
+  },
   "AUTL": {
    "items": [
     {
@@ -1835,19 +1849,12 @@
    "name": "Autolus Therapeutics plc",
    "gainer": true
   },
-  "FEAM": {
-   "items": [
-    {
-     "at": "2026-12-22T13:30:00+00:00",
-     "headline": "5E Advanced Materials Publishes Searles Valley S-K 1300 Initial Assessment Identifying 37.4M Tons of Measured and Indicated Five-Mol Borax Equivalent Resources",
-     "source": "ACCESS Newswire",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/5e-advanced-materials-publishes-searles-133000688.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:30:00+00:00",
-   "note": null,
-   "name": "5E Advanced Materials, Inc.",
+  "BGSF": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "BGSF, Inc.",
    "gainer": true
   }
  }
