@@ -94,6 +94,9 @@ const cases = [
   ["Acme wins $40M contract with the Navy", "Acme Corp", "ACME", "contract"],
   ["Why Acme stock is moving today", "Acme Corp", "ACME", "other"]];
 for (const [t, nm, tk, want] of cases) chk("explain: " + t + " / " + (tk || "no name"), kd(t, nm, tk) === want, kd(t, nm, tk));
+const MP = "MP Materials Is Up 7% as Traders Bet China Could Retaliate With Rare Earths. What Will It Take to Get MP Stock Back to $50?";
+chk("headline about another company -> says the company isn't named", ex(MP, { name: "United States Antimony Corporat", ticker: "UAMY" }).kind === "notNamed" && ex(MP, { name: "MP Materials Corp", ticker: "MP" }).kind === "other" && ex(MP).kind === "other", 0);
+chk("known news type without the company's name -> warns", ex("MP Materials reports quarterly results", { name: "United States Antimony", ticker: "UAMY" }).facts.length === 1 && ex("UAMY reports quarterly results", { ticker: "UAMY" }).facts.length === 0, 0);
 chk("no headline -> no explanation", P.explain(P.newsRead({ news: [] })) === null && P.explain(null) === null, 0);
 chk("every news type has a text", P.TYPES.every(t => t[0] === "merger" || P.EXPLAIN[t[0]]), 0);
 const allTxt = Object.values(P.EXPLAIN).flatMap(e => [e.what, e.move, e.watch]);
