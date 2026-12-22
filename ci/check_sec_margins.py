@@ -70,6 +70,8 @@ def main():
         for s, f, y in bad:
             print("  %-6s %s sec %.3f yahoo %.3f (%s) published %s" % (
                 s["ticker"], s.get("grade"), f["pm"], y[1], y[0], (s.get("fundamentals") or {}).get("profitMargin")))
+        print("  no margin now (ticker, published, yahoo):", [
+            (s["ticker"], (s.get("fundamentals") or {}).get("profitMargin"), round(y[1], 3)) for s, f, y in got if f.get("pm") is None])
         g = [(s["ticker"], round(f["rg"], 3), round(y[2], 3)) for s, f, y in got
              if f.get("rg") is not None and y[2] is not None and abs(f["rg"] - y[2]) > 0.1]
         print("  revenue growth off by more than 10 points: %d %s" % (len(g), g[:15]))

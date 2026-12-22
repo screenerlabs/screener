@@ -38,6 +38,12 @@ class SecFacts(unittest.TestCase):
         self.assertAlmostEqual(f["pm"], 60458 / 198382, places=6)
         self.assertAlmostEqual(f["rg"], 198382 / 162779 - 1, places=6)
 
+    def test_a_bank_does_not_use_contract_revenue_as_its_revenue(self):
+        """MTB: 172% بدل 30% — إيراد العقود من غير الفوايد."""
+        bank = {REV_NEW: [year(2025, 1600e6)], "InterestIncomeExpenseNet": [year(2025, 7000e6)], NI: [year(2025, 2750e6)]}
+        self.assertNotIn("pm", read(**bank))
+        self.assertAlmostEqual(read(**bank, **{REV: [year(2025, 9300e6)]})["pm"], 2750 / 9300, places=6)
+
     def test_a_quarter_in_the_annual_report_is_not_the_year(self):
         f = read(**{REV: [quarter4(2025, 1260e6), year(2024, 4898e6), year(2025, 5129e6)],
                     NI: [quarter4(2025, 100e6), year(2025, 600e6)]})

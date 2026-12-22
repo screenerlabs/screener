@@ -366,6 +366,7 @@ SEC_MAX_AGE_DAYS = 550         # نفس حد bh-rules.js: سنة مالية أق
 SEC_REV = [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
            ("us-gaap", "SalesRevenueNet"), ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
            ("ifrs-full", "Revenue"), ("ifrs-full", "RevenueFromContractsWithCustomers")]
+SEC_NET_INTEREST = [("us-gaap", "InterestIncomeExpenseNet")]
 SEC_NI = [("us-gaap", "NetIncomeLoss"), ("ifrs-full", "ProfitLoss")]
 SEC_OCF = [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
            ("ifrs-full", "CashFlowsFromUsedInOperatingActivities")]
@@ -421,7 +422,10 @@ def fundamentals_from_facts(facts, today=None):
     """الأرقام من companyfacts بالحرف. أي نسبة: البسط والمقام من نفس الفترة، وإلا الرقم مش موجود."""
     today = today or dt.datetime.now(dt.timezone.utc).date()
     get = lambda tags, annual: _fact_series(facts, tags, annual, today)
-    rev, ni, ocf, capex = (get(t, True) for t in (SEC_REV, SEC_NI, SEC_OCF, SEC_CAPEX))
+    # البنوك: وسم «إيرادات من عقود العملاء» جزء من الإيراد بس (من غير الفوايد)، فالربح كان بيطلع أكبر منه (COLB 311%)
+    bank = bool(get(SEC_NET_INTEREST, True))
+    rev = get([t for t in SEC_REV if not (bank and "FromContract" in t[1])], True)
+    ni, ocf, capex = (get(t, True) for t in (SEC_NI, SEC_OCF, SEC_CAPEX))
     eq, ca, cl, liab, cash = (get(t, False) for t in (SEC_EQUITY, SEC_CUR_ASSETS, SEC_CUR_LIAB, SEC_LIAB, SEC_CASH))
     last = lambda x: x[max(x)] if x else None
     out = {}
