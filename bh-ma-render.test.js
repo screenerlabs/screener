@@ -232,6 +232,40 @@ await t("لينك الـlayout: بيتقبل لينك layout بس، مش فكر�
   assert.strictEqual(f("https://www.tradingview.com/chart/?symbol=AAPL"), null);
 });
 
+/* WM يوم 22 ديسمبر: كارت A بشرط مكان المدى والمصادر، وعليه «بيانات ناقصة · 81» */
+const WM = { ticker: "WM", name: "Waste Management, Inc.", price: 237.75, changePct: 0.99, priceDate: "2026-12-22", chgDate: "2026-12-22",
+  grade: "A", fin: 81, atr: 3.93, atrPct: 1.65, hi52: 0.9513, plan: null, planWhy: "أقرب مقاومة يومي 247.97 بعيدة 4.3% — مفيش خطة",
+  dayHigh: 239.31, dayLow: 237, week52High: 249.92, week52Low: 194.11, pmHigh: 239, pmLow: 236.5,
+  levels: { dS: [[232.05, 14]], dR: [[247.97, 6]], wS: [], wR: [] }, fundamentals: { profitMargin: 0.187 } };
+const wmCard = (over, saved) => {
+  const list = saved ? [saved] : [];
+  ctx.applyPicks(list, { generated_at: "2026-12-22T15:38:00Z", dataSession: { market: "US", date: "2026-12-22" },
+    stocks: [Object.assign({}, WM, over)], picks: [{ t: "WM", price: 237.75, chg: 0.99, grade: "A", fin: 81, planWhy: WM.planWhy }] });
+  return ctx.cardHTML(list[0]);
+};
+await t("كارت لوحة الصقر: المدى والمستويات والمصدر من اللوحة المنشورة", () => {
+  const html = wmCard();
+  for (const v of ["239.31", "237.00", "249.92", "194.11", "236.50", "247.97", "232.05", "Yahoo Finance"]) assert.ok(html.includes(v), "مش ظاهر: " + v);
+  assert.ok(html.includes("أقرب دعم 232.05 · أقرب مقاومة 247.97"), "ملخص المستويات");
+  assert.ok(html.includes(WM.planWhy), "سبب عدم وجود خطة");
+  assert.ok(html.includes('<div class="score"><span class="num">81</span>'), "الدرجة المالية المنشورة مش درجة تانية محسوبة في الصفحة");
+  assert.ok(html.includes("كل الأسهم (السيرفر)"), "الترتيب من اللوحة كلها");
+});
+await t("كارت لوحة الصقر: تصنيف ناقص محفوظ من قبل ورقم جلسة قديمة ما بيفضلوش", () => {
+  const html = wmCard({ dayHigh: null, dayLow: null, pmHigh: null, pmLow: null },
+    { t: "WM", m: "US", st: "done", cat: "na", score: null, price: 200, priceDate: "2026-12-21", d: { dayHigh: 201.23, dayLow: 198.76 }, x: {} });
+  assert.ok(!html.includes("بيانات ناقصة"), "درجة 81 وعليها بيانات ناقصة");
+  assert.ok(!html.includes("201.23") && !html.includes("198.76"), "مدى جلسة فاتت");
+  assert.ok(!html.includes("أعلى ما قبل الافتتاح"), "خانة فاضية");
+});
+await t("ملخص كل قسم تحت عنوانه", () => {
+  const sum = [...wmCard().matchAll(/<small>([^<]*)(?:<span[^>]*>[^<]*<\/span>)?<\/small><em>([^<]*)<\/em>/g)].map(m => [m[1].trim(), m[2]]);
+  const of = k => (sum.find(z => z[0].startsWith(k)) || [])[1] || "";
+  assert.ok(of("القوة المالية").startsWith("الدرجة المالية 81"), of("القوة المالية"));
+  assert.ok(of("الفحوصات الفنية").includes("ATR 3.93"), of("الفحوصات الفنية"));
+  assert.ok(of("الأخبار").includes("خبر"), of("الأخبار"));
+});
+
 console.log(n + " tests passed");
 process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
