@@ -284,13 +284,18 @@ def egx_grade(rows, idx):
     for i, r in enumerate(order):
         r["newRank"] = round(1 - (i / n), 4)
         rk = r["newRank"]
+        # من غير حقول مالية مفيش تقدير خالص (null مش C): السهم بيتنشر بالسعر والشموع والمستويات،
+        # والتقدير على الكارت بيبقى «غير متاح» بسبب واضح — بدل ما يبان سهم مقدّر وخلاص
+        if not r.get("hasFin"):
+            r["grade"] = None
+            r["gradeWhy"] = ["noFin"]
+            continue
         r["grade"] = "A" if rk > 0.9 else "B" if rk > 0.8 else "C"
         why = []
         if not r.get("nearSup"):
             why.append("notNear")
         if r["grade"] == "C":
             why.append("lowRank")
-        why.append("noFin")
         r["gradeWhy"] = why
     return rows
 

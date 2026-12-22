@@ -44,6 +44,11 @@ class EgyptianFinancialGate(unittest.TestCase):
         gaps = publish_check.fin_gaps([row(None)], "EGX")
         self.assertEqual(len(gaps), 1, "صف من غير حالة جلب مش معروف — ممنوع")
 
+    def test_ungraded_row_publishes(self):
+        """سهم من غير حقول مالية: يتنشر بالسعر والشموع، وتقديره null — مش يوقف النشر كله."""
+        gaps = publish_check.fin_gaps([row("empty", grade=None)], "EGX")
+        self.assertEqual(gaps, [], "صف من غير تقدير المفروض يتنشر مش يمنع النشر")
+
     def test_us_is_unchanged(self):
         gaps = publish_check.fin_gaps([row("ok-null", ticker="AAPL")], "US")
         self.assertEqual(len(gaps), 1, "الأمريكي: صف A من غير حقول مالية يفضل ممنوع")
