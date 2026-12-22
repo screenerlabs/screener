@@ -3565,7 +3565,14 @@ const tfName = t => L(TF_AR[t] || t, t);
 /* السهم المصري لازم بادئة EGX: وإلا TradingView يفتح رمز شبهه في بورصة تانية، وBRK-B عندهم BRK.B */
 /* الـlayout بتاع المستخدم (اللي عليه مؤشر BessHawk Levels): محفوظ على جهازه بس، ومش مكتوب في الكود لأن الموقع عام */
 const TVL = "bh.tvLayout";
-const tvLayoutId = v => { const m = /^(?:https?:\/\/)?(?:[a-z]+\.)?tradingview\.com\/chart\/([A-Za-z0-9]{8})\/?(?:[?#].*)?$/.exec(String(v || "").trim()); return m ? m[1] : null; };
+/* اللصق من الموبايل ممكن ييجي معاه حروف مخفية أو كلام حوالين اللينك أو اللينك مرتين: بناخد رقم الـlayout منه أينما كان.
+   فكرة منشورة (/chart/AAPL/xxxxxxxx-title) مش layout، وبتترفض. */
+const tvLayoutId = v => {
+  const s = String(v || "").replace(/[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, "").trim();
+  if (/^[A-Za-z0-9]{8}$/.test(s)) return s;
+  const m = /\/chart\/([A-Za-z0-9]{8})(?:$|\/$|\/?(?:[^A-Za-z0-9\/_-]|https?:))/i.exec(s);
+  return m ? m[1] : null;
+};
 let TV_LAYOUT = null; try { const v = localStorage.getItem(TVL); if (/^[A-Za-z0-9]{8}$/.test(v || "")) TV_LAYOUT = v; } catch (e) {}
 const tvLink = (t, mk, iv) => "https://www.tradingview.com/chart/" + (TV_LAYOUT ? TV_LAYOUT + "/" : "") + "?symbol=" + encodeURIComponent((mk || cfg().mkt) === "EGX" ? "EGX:" + t : String(t).replace("-", ".")) + "&interval=" + (iv || "D");   /* نفس فريم شارت الكارت: يومي، والجاينرز 5 دقايق */
 const dayWatch = () => (state.daypre?.rows || []).filter(r => r.ok && !(r.cat && (r.cat.offering || r.cat.bankrupt))).slice(0, 10).map(r => r.t);
@@ -4917,6 +4924,7 @@ $("tvLayout").addEventListener("change", () => {
   const raw = $("tvLayout").value.trim(), id = tvLayoutId(raw);
   if (raw && !id) { tvPaint(true); return; }   /* لينك غلط: المحفوظ بيفضل زي ما هو */
   TV_LAYOUT = id; try { if (id) localStorage.setItem(TVL, id); else localStorage.removeItem(TVL); } catch (e) {}
+  $("tvLayout").value = id ? "https://www.tradingview.com/chart/" + id + "/" : "";
   tvPaint(); render();
 });
 tvPaint();

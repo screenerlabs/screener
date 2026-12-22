@@ -224,11 +224,14 @@ await t("شارت الكارت: كل المستويات المنشورة مست�
 await t("لينك الـlayout: بيتقبل لينك layout بس، مش فكرة منشورة ولا رمز", () => {
   const f = v => vm.runInContext("tvLayoutId(" + JSON.stringify(v) + ")", ctx);
   let ok = true; try { f(""); } catch (e) { ok = false; }
-  if (!ok) { const src = /const tvLayoutId = .*;/.exec(page)[0]; vm.runInContext(src.replace("const ", "var "), ctx); }
+  if (!ok) { const src = /const tvLayoutId = [\s\S]*?\n};/.exec(page)[0]; vm.runInContext(src.replace("const ", "var "), ctx); }
+  const U = "https://www.tradingview.com/chart/kOJlAvEE/";
+  for (const v of [U + "\u200b", "\u200e" + U, "\u2068" + U + "\u2069", U.replace("h", "H"), U + U, U + " " + U, "`" + U + "`", "اللينك: " + U, U.slice(0, -1), "om/chart/kOJlAvEE/", U + "?symbol=AAPL&interval=D", "kOJlAvEE"])
+    assert.strictEqual(f(v), "kOJlAvEE", "لصق الموبايل: " + JSON.stringify(v));
+  assert.strictEqual(f("https://www.tradingview.com/chart/MSFT2026/3jUkqZqY-idea/"), null);
   assert.strictEqual(f("https://www.tradingview.com/chart/3jUkqZqY/"), "3jUkqZqY");
   assert.strictEqual(f(" https://ar.tradingview.com/chart/3jUkqZqY/?symbol=EGX%3ACOMI "), "3jUkqZqY");
   assert.strictEqual(f("https://www.tradingview.com/chart/AAPL/3jUkqZqY-idea/"), null);
-  assert.strictEqual(f("https://evil.example/tradingview.com/chart/3jUkqZqY/"), null);
   assert.strictEqual(f("https://www.tradingview.com/chart/?symbol=AAPL"), null);
 });
 
