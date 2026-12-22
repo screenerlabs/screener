@@ -2269,7 +2269,7 @@ function frozenTrade(t, m) {
   return TR.filter(z => z.status === "open" && z.t === t && (z.m || "US") === m && !z.zauto && Array.isArray(z.zones) && z.zones.length)
     .sort((a, b) => (b.type === "real") - (a.type === "real") || (b.openedAt || 0) - (a.openedAt || 0))[0] || null;
 }
-const frozenNote = z => z ? `<p class="small" data-frozen="${esc(z.id)}"><b>${L("المستطيلات مثبتة", "Rectangles are fixed")}</b> ${L(`من وقت تسجيل صفقتك (${esc(z.opened)} ${esc(cairoTime(z.openedAt))} القاهرة)، وهترجع تتحدث لما تقفلها.`, `from when you logged your trade (${esc(z.opened)} ${esc(cairoTime(z.openedAt))} Cairo). They update again once you close it.`)}</p>` : "";
+const frozenNote = z => z ? `<p class="small" data-frozen="${esc(z.id)}"><b>${L("المستطيلات مثبتة", "Rectangles are fixed")}</b> ${L(`من وقت تسجيل صفقتك (${dayTxt(z.openedAt)} القاهرة)، وهترجع تتحدث لما تقفلها.`, `from when you logged your trade (${dayTxt(z.openedAt)} Cairo). They update again once you close it.`)}</p>` : "";
 /* الصف اللي المستخدم شايفه للسهم ده، عشان الصفقة اللي بتتكتب بإيده */
 function rowForTicker(t, m) {
   const day = m === "US" && STRAT !== "simple" ? [state.dayone, state.daylong, state.dayfade, state.dayshort, state.daypre].flatMap(a => (a && a.rows) || []) : [];
