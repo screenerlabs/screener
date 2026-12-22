@@ -15,6 +15,7 @@ const T = [{ kind: "day", type: "real", opened: "2026-12-18", status: "closed", 
 let s = D.dayState(T, "2026-12-18", "real"); is(s.locked && s.n === 2, "2 trades lock the day"); is(s.pnl < -40, "day pnl");
 s = D.dayState(T.slice(0, 1).concat([{ kind: "day", type: "real", opened: "2026-12-18", status: "open", side: "long", entry: 5, shares: 100 }]), "2026-12-18", "real"); is(s.locked && s.why === "full", "full");
 s = D.dayState([{ kind: "day", type: "real", opened: "2026-12-18", status: "closed", side: "long", entry: 10, shares: 50, exit: 8.9 }], "2026-12-18", "real"); is(s.locked && s.why === "loss", "loss lock after -$50");
+s = D.dayState([1, 2].map(() => ({ kind: "fade", type: "paper", opened: "2026-12-22", status: "open", side: "long", entry: 5, shares: 100 })), "2026-12-22", "paper", "fade"); is(s.locked && s.n === 2, "Most Active has its own two-trade lock");
 s = D.dayState(T, "2026-12-19", "real"); is(!s.locked && s.left === 2, "new day");
 // 3) flying-stock filter vs the Python backtest (real 5-min bars)
 for (const c of F.mom) { const r = D.momCheck(c); is(r.ok === c.exp.ok, `mom ok ${c.t} ${r.why}`); eq(r.chg, c.exp.chg, 0.011, "chg " + c.t); eq(r.rvol, c.exp.rvol, 0.011, "rvol " + c.t); eq(r.hod, c.exp.hod, 0.011, "hod " + c.t); }

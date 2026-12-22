@@ -4262,7 +4262,7 @@ function dayKeys(p, side) {
     <div><small>${L("المخاطرة : العائد (صافي)", "Risk : reward (net)")}</small><span class="num">1 : ${p.rr != null ? p.rr.toFixed(1) : "—"}</span></div></div>`;
 }
 function dayBarHTML() {
-  const mode = state.trMode === "real" ? "real" : "paper", ds = BHDay.dayState(TR, today(), mode);
+  const mode = state.trMode === "real" ? "real" : "paper", ds = BHDay.dayState(TR, today(), mode, STRAT === "fade" ? "fade" : "day");
   return `<div class="mood daybar ${ds.locked ? "lockd" : ""}"><i></i><div><b>${L(`النهارده (${mode === "real" ? "حقيقي" : "ورقي"}): ${ds.n} من ${BHDay.RULES.maxTrades} صفقة · صافي ${ds.pnl < 0 ? "−" : "+"}$${f2(Math.abs(ds.pnl))}`, `Today (${mode}): ${ds.n} of ${BHDay.RULES.maxTrades} trades · net ${ds.pnl < 0 ? "−" : "+"}$${f2(Math.abs(ds.pnl))}`)}</b>
     <span class="small">${ds.locked ? (ds.why === "loss" ? L("اليوم اتقفل: الخسارة وصلت 50$. ارجع بكرة.", "Day locked: the loss reached $50. Come back tomorrow.") : L("اليوم اتقفل: عملت صفقتين.", "Day locked: two trades done.")) : L("500$ للصفقة، صفقتين في اليوم، واليوم بيتقفل لو الخسارة وصلت 50$.", "$500 a trade, two trades a day, the day locks at a $50 loss.")}</span></div></div>`;
 }
@@ -4734,7 +4734,9 @@ async function dayClick(e) {
   /* كل دوسة بترد على الزرار نفسه، نجاح أو رفض بسبب مكتوب */
   const _fb = msg => { const old = lb.textContent; lb.textContent = String(msg).slice(0, 44); setTimeout(() => { try { if (lb.isConnected) lb.textContent = old; } catch (e2) {} }, 3200); };
   if (!db) { const m = L("الصفقات محتاجة تسجيل دخول من جوه Claude", "Trades need a sign-in inside Claude"); _fb(m); setStatus("<b>" + m + "</b>"); return true; }
-  const ds = BHDay.dayState(TR, today(), type);
+  const maOne = kind === "one" && state.dayone.src === "fade";   /* سهم «حلّل» اللحظي بيتسجل في دفتر المود اللي اتحلل منه */
+  const book = (kind === "fade" || kind === "ma" || maOne) ? "fade" : "day", tk = r.t || r.ticker;   /* صف الأكثر نشاطاً جاي من الملف المنشور باسم ticker */
+  const ds = BHDay.dayState(TR, today(), type, book);
   if (ds.locked) { const m = ds.why === "loss" ? L("اليوم مقفول: الخسارة وصلت 50$ — ارجع بكرة", "day locked: the loss reached $50 — come back tomorrow") : L("اليوم مقفول: عملت صفقتين خلاص — ارجع بكرة", "day locked: two trades already — come back tomorrow"); _fb(m); setStatus("<b>" + m + "</b>"); return true; }
   const inp = document.querySelector(`[data-dayentry="${kind}:${i}"]`), ent = n(inp?.value);
   const p = dayPlanFor(kind, +i, ent);
@@ -4746,11 +4748,10 @@ async function dayClick(e) {
     _fb(L("مفيش صفقة: ", "No trade: ") + why);
     setStatus("<b>" + L("مفيش صفقة: ", "No trade: ") + why + "</b>"); return true;
   }
-  const maOne = kind === "one" && state.dayone.src === "fade";   /* سهم «حلّل» اللحظي بيتسجل في دفتر المود اللي اتحلل منه */
-  const z = { id: "d_" + Date.now().toString(36), type, strat: (kind === "fade" || kind === "ma" || maOne) ? "fade" : "advanced", kind: (kind === "fade" || kind === "ma" || maOne) ? "fade" : "day", side: "long", t: r.t, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
+  const z = { id: "d_" + Date.now().toString(36), type, strat: (kind === "fade" || kind === "ma" || maOne) ? "fade" : "advanced", kind: book, side: "long", t: tk, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
     borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : (kind === "short" || kind === "ma" || maOne) ? "maActive" : ({ orb15: "dayOrb15", orb: "dayOrb", vwap: "dayVwap", zone: "dayZone" })[daySetup(r).k] || "dayLong", status: "open", last: p.entry, lastAt: Date.now(), note: "" };
   if (await trSave(z)) {
-    setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(r.t)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(r.t)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
+    setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(tk)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(tk)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
     render();
     const nb = document.querySelector(`[data-daylog="${kind}:${i}:${type}"]`);
     if (nb) { const old = nb.textContent; nb.textContent = L(`✓ اتسجلت بسعر ${f2(p.entry)}`, `✓ logged at ${f2(p.entry)}`); setTimeout(() => { try { if (nb.isConnected) nb.textContent = old; } catch (e2) {} }, 3200); }
@@ -5017,14 +5018,15 @@ $("status").addEventListener("click", e => { if (e.target.closest("[data-scansho
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
 $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = null; try { bandDefault(); } catch (er2) {} save(); render();
   if (!busy && state.tab === "dlong") { try { setStatus(dayStatusLine("long")); } catch (er) {} } });
-$("list").addEventListener("input", e => { if (STRAT === "advanced" || e.target.closest('[data-dayentry^="one:"]')) dayInput(e); });
+$("list").addEventListener("input", e => { if (STRAT !== "simple" || e.target.closest('[data-dayentry^="one:"]')) dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
 $("list").addEventListener("click", async e => {
   if (e.target.closest("[data-retryboard]")) { hydratePicks(); return; }
   if (e.target.closest("[data-fadecheck]")) { fadeCheck(); return; }
   if (e.target.closest("[data-fadescan]")) { fadeScan(); return; }
   const xb = e.target.closest("[data-exit]"); if (xb) { state.tab = "trades"; state.trMode = "paper"; render(); return; }
-  if ((STRAT === "advanced" || e.target.closest('[data-liveone],[data-daylog^="one:"]')) && await dayClick(e)) return;
+  /* كروت الأكثر نشاطاً عليها نفس زراير الصفقة: من غيرها الزرار كان بيندس ومفيش حاجة بتحصل */
+  if ((STRAT !== "simple" || e.target.closest('[data-liveone],[data-daylog^="one:"]')) && await dayClick(e)) return;
   const ab = e.target.closest("[data-accbtn]");
   const asd = e.target.closest("[data-accside]");
   if (asd) { accSide = asd.dataset.accside === "short" ? "short" : "long"; try { localStorage.setItem("bh.accSide", accSide); } catch (e2) {} render(); return; }

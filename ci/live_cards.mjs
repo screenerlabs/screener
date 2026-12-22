@@ -26,6 +26,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const found = [], skipped = [], counts = {};
 const add = (rule, type, market, ticker, why) => found.push({ rule, type, market, ticker, why });
 Object.assign(RULES, {
+  deadButton: 'زرار الصفقة الورقية بيندس ومفيش رد',
   jsError: 'خطأ JavaScript في الصفحة', oldList: 'قايمة جلسة فاتت محفوظة في المتصفح وبتتعرض على إنها دلوقتي', load: 'القسم ما حمّلش', staleSession: 'اللوحة من جلسة قديمة', mood: 'حالة السوق مش معروفة',
   mixedMarket: 'أسهم أمريكي بتظهر في لوحة مصر لو بدّلت السوق بسرعة', nearTab: 'تاب «قرب الدعم» فاضي وفيه أسهم لازقة في الدعم', wrongMarket: 'صفحة السوق المصري بتعرض قواعد وأسعار الأمريكي', missingFile: 'ملف الصفحة بتطلبه ومش منشور'
 });
@@ -192,6 +193,13 @@ async function usDay(strat, type, sel) {
   if (cards.length) { judge(cards, 'US', type); await shoot(p, sel, cards, type, 'US'); }
   else if (/على الشاشة/.test(status)) skipped.push(`${TYPE_AR[type]} (US): مفيش سهم مطابق دلوقتي`);
   else { add('load', type, 'US', '-', status.slice(0, 120) || 'الفحص ما رجعش'); await p.screenshot({ path: path.join(OUT, `US-${type}-load.png`) }); }
+  // الصفقة بتتسجل في متصفح الفحص بس. أي رد مكتوب مقبول (اتسجلت أو مرفوضة بسبب)، السكوت هو العطل
+  const answered = await p.evaluate(async () => {
+    const b = document.querySelector('#list [data-daylog$=":paper"]'); if (!b) return null;
+    b.click(); await new Promise(r => setTimeout(r, 900));
+    return /سجّلت|مفيش صفقة|مقفول|مش اتحفظت/.test(document.getElementById('status').innerText);
+  });
+  if (answered === false) { add('deadButton', type, 'US', cards[0].ticker, 'دوسنا «صفقة ورقية» والصفحة ما قالتش حاجة'); await p.screenshot({ path: path.join(OUT, `US-${type}-deadButton.png`) }); }
   if (type === 'gainers') {
     const c = S.clock('US'), pre = S.isSession('US', c.date) && c.min >= 310 && c.min < 565;
     const pc = pre ? await p.evaluate(readCards, '.pick.pre', 'premarket', 'US') : [];
