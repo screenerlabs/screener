@@ -79,6 +79,19 @@ class Filings(unittest.TestCase):
             g.read_market(js, txt, log=quiet)
             self.assertFalse([u for u in asked[n:] if u.endswith(".idx")])      # يوم اتقرا ما بيتقريش تاني
 
+    def test_the_live_list_stops_at_the_last_indexed_day(self):
+        page = "".join('<entry><title>424B2 - Bank (0000000009) (Filer)</title><summary>Filed: %s</summary><category term="424B2"/></entry>' % d for d in [day(0)] * 60 + [day(1)] * 40)
+        name = "form.%s.idx" % day(1).replace("-", "")
+        asked = []
+
+        def txt(u):
+            asked.append(u)
+            return "" if u.endswith(".idx") else page if "type=424B" in u else ""
+        with tempfile.TemporaryDirectory() as d:
+            f = FF.Feed(d)
+            self.assertTrue(f.read_market(lambda u: {"directory": {"item": [{"name": name}]}}, txt, log=quiet))
+            self.assertEqual(len([u for u in asked if "type=424B" in u]), 1)
+
     def test_advanced_scan_records_what_it_already_fetched(self):
         with tempfile.TemporaryDirectory() as d:
             f = FF.Feed(d)

@@ -70,7 +70,8 @@ def parse_index(text):
 
 
 def parse_current(xml):
-    """قايمة SEC اللحظية (atom): (النموذج، CIK، التاريخ، بنود 8-K)، وعدد كل الإفصاحات في الصفحة."""
+    """قايمة SEC اللحظية (atom): (النموذج، CIK، التاريخ، بنود 8-K)، وعدد كل الإفصاحات في الصفحة، وأقدم تاريخ فيها."""
+    dates = []
     out, entries = [], re.findall(r"<entry>(.*?)</entry>", xml, re.S)
     for e in entries:
         form = re.search(r'<category[^>]*\bterm="([^"]+)"', e)
@@ -79,11 +80,12 @@ def parse_current(xml):
         filed = re.search(r"Filed:\s*(?:</b>)?\s*(\d{4}-\d\d-\d\d)", body)
         if not (form and cik and filed):
             continue
+        dates.append(filed.group(1))
         f = form.group(1).upper()
         items = ",".join(re.findall(r"Item\s+(\d+\.\d\d)", body))
         if OFFER.match(f) or (f.startswith("8-K") and re.search(r"\b(3\.02|1\.03)\b", items)):
             out.append((f, int(cik.group(1)), filed.group(1), items))
-    return out, len(entries)
+    return out, len(entries), min(dates, default="")
 
 
 class Feed:
@@ -162,14 +164,17 @@ class Feed:
         except Exception as e:
             ok = False
             log("  إفصاحات الطرح: الفهرس اليومي ما اتقراش كله (%s)" % str(e)[:80])
-        seen = 0
+        # القايمة بترجع لأيام ورا: نقف عند آخر يوم الفهرس غطّاه. بنود 8-K مش في الفهرس، فبتقف عند آخر قراية كاملة
+        seen, last = 0, max(self.market["days"], default="")
+        prev = _parse(self.market["at"])
+        stop8 = (prev - dt.timedelta(days=1)).date().isoformat() if prev else ""
         for form in CURRENT:
             try:
                 for page in range(PAGES):
-                    rows, count = parse_current(get_text("https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=%s&owner=include&count=100&start=%d&output=atom" % (form, page * 100)))
+                    rows, count, oldest = parse_current(get_text("https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=%s&owner=include&count=100&start=%d&output=atom" % (form, page * 100)))
                     self._add(rows)
                     seen += count
-                    if count < 100:
+                    if count < 100 or (oldest and oldest <= (stop8 if form == "8-K" else last)):
                         break
                 else:
                     if form != "8-K":
