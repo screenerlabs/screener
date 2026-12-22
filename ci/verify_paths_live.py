@@ -47,6 +47,11 @@ def main(argv=None):
             print("SKIP %s — الجلسة %s مش ما قبل الافتتاح" % (rel, session or "?"))
             continue
         paths.append(rel)
+    # تشغيل الأمريكي لازم يسيب شموع المصري زي ما هي (قاعدة التوارث في مسار النشر)
+    if a.market != "egx":
+        et = verify_page.first_ticker(a.site, "egx")
+        if et:
+            paths.append("data/api/egx/tech/" + et + ".json")
     for pre in tmpl:
         if pre.startswith("data/api/egx/") and a.market != "egx":
             print("SKIP %s<t>.json — لوحة مصر مش من مسؤولية تشغيل الأمريكي" % pre)

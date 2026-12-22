@@ -7,6 +7,8 @@ on:
     - cron: "*/10 9-11 * * 1-5"
     - cron: "*/5 12-21 * * 1-5"    # فحص سريع كل 5 دقايق
     - cron: "7,37 12-21 * * 1-5"   # تحليل كامل كل 30 دقيقة
+    # رن خفيف لما قبل الفتح: 13:45 UTC = 15:45 القاهرة (08:45 نيويورك) — بيكتب ملف ما قبل الفتح بس
+    - cron: "45 13 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
@@ -43,6 +45,12 @@ jobs:
       - name: Pick mode
         id: m
         run: |
+          # الرن الخفيف بتاع 15:45 القاهرة: بيكتب ملف ما قبل الفتح بس، مش فحص كامل
+          if [ "${{ github.event.schedule }}" = "45 13 * * 1-5" ]; then
+            echo "mode=preopen" >> "$GITHUB_OUTPUT"; echo "ticker=" >> "$GITHUB_OUTPUT"
+            echo "::notice::رن ما قبل الفتح الخفيف (15:45 القاهرة) — ملف ما قبل الفتح بس"
+            exit 0
+          fi
           # حارس الطزاجة: لو الملف المنشور أقدم من الحد، نفحص كامل مهما كان اللي شغّلنا
           OWNER=$(echo "${GITHUB_REPOSITORY%%/*}" | tr 'A-Z' 'a-z'); REPO="${GITHUB_REPOSITORY#*/}"
           if [ "$(echo "$REPO" | tr 'A-Z' 'a-z')" = "$OWNER.github.io" ]; then BASE="https://$OWNER.github.io"; else BASE="https://$OWNER.github.io/$REPO"; fi
@@ -68,6 +76,34 @@ jobs:
           else
             echo "mode=quick" >> "$GITHUB_OUTPUT"
             echo "ticker=" >> "$GITHUB_OUTPUT"
+          fi
+
+      # القاعدة: كل تشغيل بيستبدل الفولدرات اللي هو مسؤول عنها بس، وأي حاجة مش بتاعته بتفضل زي ما هي.
+      # من غير الخطوة دي كل نشر أمريكي بيمسح ملفات شموع المصري (مش في الـmanifest فمش بترجع من الحي).
+      - name: Carry the previous published site (only the run's own files get replaced later)
+        if: steps.m.outputs.mode != 'restore' && steps.m.outputs.mode != 'book'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          RUN_ID=$(gh run list --limit 15 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "Stock Screener" or .workflowName == "EGX Screener")] | sort_by(.createdAt) | reverse | .[0].databaseId') || RUN_ID=""
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then echo "::notice::مفيش تشغيل ناجح قبله — أول نشر، مفيش حاجة تتوارث"; exit 0; fi
+          rm -rf /tmp/prev && mkdir -p /tmp/prev
+          AID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.name=="github-pages" and .expired==false) | .id' | head -1) || AID=""
+          if [ -z "$AID" ]; then echo "::notice::الأرتيفاكت مش متاح للتشغيل $RUN_ID — النشر هيكمل بالملفات الجديدة بس"; exit 0; fi
+          if curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$AID/zip" -o /tmp/prev.zip && unzip -q -o /tmp/prev.zip -d /tmp/prev; then
+            [ -f /tmp/prev/artifact.tar ] && tar -xf /tmp/prev/artifact.tar -C /tmp/prev
+            SCAN=$(find /tmp/prev -name scan.json -path '*/data/api/*' -not -path '*/data/api/egx/*' | head -1) || SCAN=""
+            if [ -n "$SCAN" ]; then
+              SRC=${SCAN%/data/api/scan.json}
+              mkdir -p site && cp -a "$SRC"/. site/
+              echo "carried forward the site from run $RUN_ID ($SRC)"
+              ls site/data/api | head -20
+            else
+              echo "::notice::الأرتيفاكت مفيهوش scan.json — مفيش حاجة تتوارث"
+            fi
+          else
+            echo "::notice::ما قدرتش أنزّل الأرتيفاكت — النشر هيكمل بالملفات الجديدة بس"
           fi
 
       - uses: actions/setup-python@v5
@@ -126,6 +162,11 @@ jobs:
         run: |
           if [ "${{ steps.m.outputs.mode }}" = "restore" ] || [ "${{ steps.m.outputs.mode }}" = "book" ]; then
             echo "${{ steps.m.outputs.mode }} mode: deploying the saved payload, no scan"
+            exit 0
+          fi
+          if [ "${{ steps.m.outputs.mode }}" = "preopen" ]; then
+            echo "preopen mode: light pass — refresh the pre-market prices and write scan_preopen.json only"
+            python preopen_light.py --site site
             exit 0
           fi
           if [ "${{ steps.m.outputs.mode }}" = "preview" ]; then

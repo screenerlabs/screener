@@ -212,6 +212,14 @@ def page_path_fails(site, market):
             checks.append((rel, "SKIP", "الجلسة %s مش ما قبل الافتتاح، والملف بيتكتب في نافذة الفتح بس" % (session or "?")))
             continue
         paths.append(rel)
+    # قاعدة التوارث: تشغيل الأمريكي مابيمسحش ملفات المصري — ولو لوحة مصر موجودة في الموقع،
+    # شموعها لازم تكون منشورة كمان (كل workflow بيستبدل اللي هو مسؤول عنه بس)
+    if market != "egx":
+        et = first_ticker(site, "egx")
+        if et:
+            paths.append("data/api/egx/tech/" + et + ".json")
+        else:
+            checks.append(("data/api/egx/tech/<t>.json", "SKIP", "مفيش لوحة مصر في الموقع ده"))
     t = first_ticker(site, market)
     for pre in tmpl:
         if pre.startswith("data/api/egx/") and market != "egx":
