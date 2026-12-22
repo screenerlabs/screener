@@ -2863,8 +2863,10 @@ def main():
         _tech_done = set()
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
+            # لو التحليل العميق رجّع شموع فاضية، بنستخدم شموع الترتيب (نفس المصدر اللي اللوحة بتتحسب منه)
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
-                       api_tech(r, r.get("bars40") or [], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
+                       api_tech(r, r.get("bars40") or r.get("_hist40") or [], spy20,
+                                (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")))
             _tech_done.add(r["t"])
         # كل سهم على اللوحة بيتنشر له ملف شموع، عشان كارت «الأكثر نشاطاً» يلاقي شارته زي كارت الطويل
         for r in rows:
