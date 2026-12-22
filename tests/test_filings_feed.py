@@ -53,6 +53,32 @@ class Filings(unittest.TestCase):
             self.assertEqual(get.call_count, FF.MAX_FAILS)
             self.assertEqual(f.stocks["T0"]["at"], FF._iso(NOW - dt.timedelta(hours=5)))
 
+    def test_whole_market_offering_forms_and_the_time_only_moves_when_complete(self):
+        d0, d1 = day(2), day(1)
+        idx = "Form Type   Company Name      CIK   Date Filed  File Name\n---\n" \
+              "424B5            ACME MINING CORP                 1234567     %s    edgar/data/1234567/0001.txt\n" \
+              "10-Q             OTHER 8 INC                      7654321     %s    edgar/data/7654321/0002.txt\n" % ((d0.replace("-", ""),) * 2)
+        entry = '<entry><title>8-K - Beta (Holdings) Inc (0000000042) (Filer)</title><summary type="html"> &lt;b&gt;Filed:&lt;/b&gt; %s &lt;b&gt;AccNo:&lt;/b&gt; 1 &lt;br&gt;Item 3.02: Unregistered Sales&lt;br&gt;Item 9.01: x</summary><category scheme="s" label="form type" term="8-K"/></entry>' % d1
+        asked = []
+
+        def js(u):
+            return {"directory": {"item": [{"name": "form.%s.idx" % d0.replace("-", "")}, {"name": "company.idx"}]}} if FF._parse(d0) else {}
+
+        def txt(u):
+            asked.append(u)
+            return idx if u.endswith(".idx") else "<feed>%s</feed>" % (entry if "type=8-K" in u else "")
+        with tempfile.TemporaryDirectory() as d:
+            f = FF.Feed(d)
+            self.assertTrue(f.read_market(js, txt, log=quiet))
+            self.assertEqual(f.market["byCik"], {"1234567": [["424B5", d0, ""]], "42": [["8-K", d1, "3.02,9.01"]]})
+            at = f.market["at"]
+            f.save(U.write_json)
+            g, n = FF.Feed(d), len(asked)
+            self.assertFalse(g.read_market(js, mock.Mock(side_effect=OSError("403")), log=quiet))
+            self.assertEqual((g.market["at"], g.market["byCik"]), (at, f.market["byCik"]))
+            g.read_market(js, txt, log=quiet)
+            self.assertFalse([u for u in asked[n:] if u.endswith(".idx")])      # يوم اتقرا ما بيتقريش تاني
+
     def test_advanced_scan_records_what_it_already_fetched(self):
         with tempfile.TemporaryDirectory() as d:
             f = FF.Feed(d)

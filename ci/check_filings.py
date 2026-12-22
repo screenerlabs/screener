@@ -15,7 +15,7 @@ feed = filings_feed.Feed(site)
 full = feed.read_market(U._sec_get, lambda u: U._sec_get(u, as_json=False))
 U.sec_cik("AAPL")
 movers = U.movers_now()
-feed.refresh(movers[:40], [], set(), U.SEC_TICKERS.get, U._sec_get)
+feed.refresh(movers[:200], [], set(), U.SEC_TICKERS.get, U._sec_get)
 feed.save(U.write_json)
 path = os.path.join(site, filings_feed.FILE)
 doc = json.load(open(path))
@@ -37,4 +37,15 @@ for t, v in doc["stocks"].items():
     if a or t in sys.argv[1:]:
         print(t, "submissions", sorted(a), "index", sorted(b))
 print("offering forms matched", hit, "missed", miss)
+# والعكس: عينة من شركات الفهرس، نفس النموذج لازم يكون في ملفها عند SEC
+wrong = 0
+sample = [c for c, v in sorted(by.items()) if any(filings_feed.OFFER.match(x[0]) for x in v)][::max(1, len(by) // 25)]
+for c in sample:
+    rec = U._sec_get("https://data.sec.gov/submissions/CIK%010d.json" % int(c))["filings"]["recent"]
+    have = set(zip(rec["form"], rec["filingDate"]))
+    bad = [x for x in by[c] if filings_feed.OFFER.match(x[0]) and (x[0], x[1]) not in have]
+    wrong += len(bad)
+    if bad:
+        print("not in submissions:", c, bad)
+print("index sample", len(sample), "companies, not confirmed", wrong)
 sys.exit(0 if full and not miss else 1)

@@ -1575,7 +1575,7 @@ async function analyzeLive(t) {
         : L("المصدر اللحظي ما ردّش. جرّب تاني بعد شوية.", "the live source didn't answer. Try again shortly.")}`);
       return;
     }
-    state.dayone = { at: Date.now(), date: today(), src, filingsAt: s.filingsAt || null, missing: Array.isArray(r.missing) ? r.missing : [], news: Array.isArray(s.news) ? s.news : [],
+    state.dayone = { at: Date.now(), date: today(), src, filingsAt: s.filingsAt || null, filings: Array.isArray(s.filings) ? s.filings : [], offerNews: Array.isArray(s.offerNews) ? s.offerNews : [], missing: Array.isArray(r.missing) ? r.missing : [], news: Array.isArray(s.news) ? s.news : [],
       price: n(s.price), chg: n(s.changePct), priceTime: s.priceTime || null, session: s.session || "", rows: [oneRow(s, src)] };
     state.tab = src === "fade" ? "dfade" : "dlong"; $("one").value = ""; render();
     setStatus(`<b>${esc(t)}</b> ${L("اتحلل ببيانات لحظية", "analyzed with live data")} · ${esc(cairoTime(state.dayone.at))} ${L("بتوقيت القاهرة", "Cairo")}`);
@@ -1588,6 +1588,19 @@ function agoTxt(v) {
   if (!(m >= 0)) return "";
   return m < 60 ? L(`من ${m} دقيقة`, `${m} min ago`) : m < 1440 ? L(`من ${Math.round(m / 60)} ساعة`, `${Math.round(m / 60)} h ago`) : L(`من ${Math.round(m / 1440)} يوم`, `${Math.round(m / 1440)} d ago`);
 }
+/* طرح الأسهم في التحليل اللحظي: نماذج SEC في آخر 30 يوم، وعناوين الأخبار، ولينك SEC نفسه للمراجعة */
+const OFFER_FORM = /^(424B\d|S-1|S-3|S-3ASR|F-1|F-3|F-3ASR)(\/A)?$/i;
+function offerHTML(a, t) {
+  const rows = a.filings.filter(x => x && x.filed && (OFFER_FORM.test(x.form || "") || (/^8-K/i.test(x.form || "") && /3\.02/.test(x.items || "")))).slice(0, 4);
+  const what = f => /^424B/i.test(f) ? L("تفاصيل بيع أوراق مالية", "terms of a securities sale") : /^8-K/i.test(f) ? L("بيع أسهم من غير طرح عام", "unregistered share sale") : L("تسجيل يسمح ببيع أوراق مالية", "registration to sell securities");
+  const sec = `<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(t)}&owner=exclude&count=40" target="_blank" rel="noopener">${L("راجعها عند SEC", "check at SEC")}</a>`;
+  const when = a.filingsAt ? L(` القراية من آخر فحص مجدول، ${esc(agoTxt(a.filingsAt))}، وأي إفصاح نزل بعدها مش ظاهر هنا.`, ` Read by the last scheduled scan, ${esc(agoTxt(a.filingsAt))}; anything filed after it isn't shown here.`) : "";
+  const heads = a.offerNews.map(h => { const u = safeUrl(h.url), x = esc(String(h.title || "").slice(0, 160)); return `<li dir="auto">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${x}</a>` : x} <small>· ${esc(agoTxt(h.time))}</small></li>`; }).join("");
+  const head = a.missing.includes("filings") ? `<p class="small down"><b>${L("إفصاحات SEC ما اتقرتش: ممكن يكون فيه طرح أسهم مش ظاهر هنا.", "SEC filings weren't read: a share offering may exist that isn't shown here.")}</b> ${sec}</p>`
+    : rows.length ? `<p class="small down"><b>${L("فيه إفصاح طرح عند SEC في آخر 30 يوم:", "Offering filing at SEC in the last 30 days:")}</b> ${rows.map(x => `<bdi>${esc(x.form)}</bdi> (<bdi>${esc(x.filed)}</bdi>، ${what(x.form)})`).join(" · ")}.${when} ${sec}</p>`
+    : `<p class="small">${L("مفيش إفصاح طرح عند SEC في آخر 30 يوم.", "No offering filing at SEC in the last 30 days.")}${when} ${sec}</p>`;
+  return `<div data-offer>${head}${heads ? `<p class="small down"><b>${L("عناوين بتذكر طرح أو بيع أسهم:", "Headlines that mention an offering:")}</b></p><ul class="small">${heads}</ul>` : ""}</div>`;
+}
 function liveOneHTML() {
   const a = state.dayone, r = a && a.rows && a.rows[0];
   if (!r || a.src !== STRAT || a.date !== today() || isEG()) return "";
@@ -1599,8 +1612,7 @@ function liveOneHTML() {
     <p class="small"><b>${L("آخر خبر", "Latest news")}</b> ${h ? `<span dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(String(h.title || "").slice(0, 160))}</a>` : esc(String(h.title || "").slice(0, 160))}</span> <small>· ${esc(agoTxt(h.time))}${h.publisher ? ` · <bdi>${esc(h.publisher)}</bdi>` : ""}</small>`
       : miss("news") ? `<b class="down">${L("مصدر الأخبار ما ردّش، فمش معروف لو فيه خبر.", "The news source didn't answer, so it's unknown whether there is news.")}</b>` : L("المصادر ما رجعتش خبر في آخر 4 أيام.", "The sources returned no news in the last 4 days.")}</p>
     <p class="small">${r.ok ? `<span class="chip good">${L(`داخل شروط ${mode}`, `Meets the ${mode} rules`)}</span>` : `<span class="chip">${L(`بره شروط ${mode}`, `Outside the ${mode} rules`)}</span> ${esc(why)}`}</p>
-    ${miss("filings") ? `<p class="small down"><b>${L("إفصاحات SEC ما اتقرتش: ممكن يكون فيه طرح أسهم مش ظاهر هنا.", "SEC filings weren't read: a share offering may exist that isn't shown here.")}</b></p>`
-      : a.filingsAt ? `<p class="small">${L(`إفصاحات SEC من آخر فحص مجدول، ${esc(agoTxt(a.filingsAt))}. أي إفصاح نزل بعده مش ظاهر هنا.`, `SEC filings are from the last scheduled scan, ${esc(agoTxt(a.filingsAt))}. Anything filed after it isn't shown here.`)}</p>` : ""}
+    ${offerHTML(a, r.t)}
     ${miss("bars5m") || miss("daily") ? `<p class="small down"><b>${L("جزء من الشموع ما رجعش، فالمستويات والخطة ناقصة.", "Some price bars are missing, so the levels and plan are incomplete.")}</b></p>` : ""}
     <div class="dayform"><button type="button" data-liveone="${esc(r.t)}">${L("حدّث", "Refresh")}</button><button type="button" data-liveone="">${L("اقفل", "Close")}</button></div></section>
     ${r.pre ? dayPreCard(r) : dayLongCard(r, 0, "one")}
