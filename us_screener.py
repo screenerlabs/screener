@@ -537,6 +537,18 @@ def _sec_metrics(f, price, above):
             "above": above, "rsSpy": None}
 
 
+SCORE_INPUT_KEYS = ("pm", "rg", "eg", "de", "cr", "fcf", "ocf", "egFwd", "rec")
+
+
+def _facts_count(m):
+    """عدد مدخلات الدرجة المالية اللي كانت موجودة فعلاً في نفس القاموس اللي الدرجة اتحسبت منه.
+
+    الفكرة: لو التغطية اتغيّرت بين جلسة وجلسة، الرقم ده بيتغيّر — فمقارنة العائد بعد 20 جلسة
+    تقدر تفصل الأسهم اللي تغطيتها ثابتة وتقيس عليها وحدها.
+    """
+    return sum(1 for k in SCORE_INPUT_KEYS if (m or {}).get(k) is not None)
+
+
 MA_RULE = {"minPrice": 2.0, "minDollar20": 150e6, "minRel": 1.0, "minAbsChg": 3.0}
 
 
@@ -601,6 +613,7 @@ def rank_pool(rows, cfg):
     for t, (sc, m) in sec_hits.items():
         scores[t] = sc
         finm[t] = m
+    _fin_src = {t: "sec" for t in sec_hits}
     log(f"  SEC (أساسي): درجة مالية لـ {len(sec_hits)} من {len(rows)}")
     for r in rows:
         r["finSource"] = "sec" if r["t"] in sec_hits else ("yahoo" if scores.get(r["t"]) is not None else None)
@@ -731,6 +744,9 @@ def rank_pool(rows, cfg):
         st = stats.get(r["t"]) or {}
         P = num(r["price"])
         r["_fund"] = fund_pub(finm.get(r["t"]))   # النسب المالية من نفس مصدر الدرجة (finm محلي هنا)
+        # مصدر الدرجة المالية وعدد مدخلاتها — بيتكتبوا في السجل عشان نقيس تغطية ثابتة بعد 20 جلسة
+        r["finSource"] = _fin_src.get(r["t"]) or ("yahoo" if scores.get(r["t"]) is not None else "none")
+        r["finFacts"] = _facts_count(finm.get(r["t"]))
         r["nextEarnings"] = EARN_DATES.get(str(r["t"]).upper())   # النتايج الجاية — بتتنشر مع الصف
         r["atr"] = st.get("atr")
         r["high52"] = st.get("high52")
@@ -1801,6 +1817,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
             "atr": r.get("atr"), "plan": r.get("plan"),
             "nextEarnings": r.get("nextEarnings"),
+            "finSource": r.get("finSource"), "finFacts": r.get("finFacts"),
             # متوسطات السهم نفسه من تاريخه اليومي المنشور، عشان الكارت يعرض رقم منشور مش محسوب في الصفحة
             "close": (r.get("_sma") or {}).get("close"), "sma20": (r.get("_sma") or {}).get("sma20"),
             "sma50": (r.get("_sma") or {}).get("sma50"),

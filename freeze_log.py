@@ -117,6 +117,7 @@ def snapshot(payload, build, when=None, market="US"):
             "grade": s.get("grade"), "fin": s.get("fin"), "price": s.get("price"),
             "plan": ({"target": (s.get("plan") or {}).get("target"),
                       "stop": (s.get("plan") or {}).get("stop")} if s.get("plan") else None),
+            "finSource": s.get("finSource"), "finFacts": s.get("finFacts"),
             "at_utc": _iso(when), "at_cairo": _cairo(when),
             "state": (payload or {}).get("session"),
             "build": build, "generated_at": (payload or {}).get("generated_at"),
@@ -265,13 +266,34 @@ def first_per_day(snaps):
     return rows
 
 
-def performance(snaps, price_after, spy_after, min_samples=10):
-    """مقارنة بعد N جلسة: متوسط العائد لكل تقدير من نفس سعر التسجيل، ونتيجة الخطة، ومقارنة SPY.
+def row_fin(r):
+    """(مصدر المالية, عدد الوقائع) — الحقل الغايب أو غير المعروف = غير متاح (None, None)."""
+    src = (r or {}).get("finSource")
+    src = src if src in ("sec", "yahoo", "none") else None
+    n = (r or {}).get("finFacts")
+    n = n if isinstance(n, int) and not isinstance(n, bool) else None
+    return src, n
 
-    price_after(ticker, session) -> السعر بعد 20 جلسة أو None.
-    spy_after(session) -> عائد SPY في نفس الفترة أو None.
-    """
-    rows = first_per_day(snaps)
+
+def stable_sec_tickers(rows):
+    """الأسهم اللي مصدرها SEC وعدد وقائعها ما اتغيرش من أول تسجيل لحد آخر تسجيل."""
+    by = {}
+    for r in rows:
+        t = r.get("t")
+        if t:
+            by.setdefault(t, []).append(r)
+    keep = set()
+    for t, rs in by.items():
+        rs = sorted(rs, key=lambda r: (r.get("session") or ""))
+        src, n = row_fin(rs[0])
+        if src != "sec" or n is None:
+            continue
+        if all(row_fin(r) == ("sec", n) for r in rs):
+            keep.add(t)
+    return keep
+
+
+def _grade_stats(rows, price_after, spy_after, min_samples):
     out = {}
     for grade in ("A", "B", "C"):
         g = [r for r in rows if str(r.get("grade") or "").upper() == grade]
@@ -285,10 +307,25 @@ def performance(snaps, price_after, spy_after, min_samples=10):
                           "why": "مش متاح: العينة %d أقل من %d" % (len(got), min_samples)}
             continue
         avg = sum(x[0] for x in got) / len(got)
-        spy = [spy_after(r.get("session")) for _ret, r in got]
-        spy = [v for v in spy if v is not None]
+        spy = [v for v in (spy_after(r.get("session")) for _ret, r in got) if v is not None]
         out[grade] = {"n": len(got), "avg": avg, "vs_spy": (avg - sum(spy) / len(spy)) if spy else None,
                       "why": ""}
+    return out
+
+
+def performance(snaps, price_after, spy_after, min_samples=10):
+    """مقارنة بعد N جلسة: العائد لكل تقدير من نفس سعر التسجيل، ونتيجة الخطة، ومقارنة SPY.
+
+    بيرجّع الأرقام الكاملة + شريحة stable_sec: نفس الحساب على الأسهم اللي مصدرها SEC
+    وعدد وقائعها ثابت من أول تسجيل — عشان نفصل أثر القواعد عن أثر تغيّر التغطية.
+    """
+    rows = first_per_day(snaps)
+    out = _grade_stats(rows, price_after, spy_after, min_samples)
+    keep = stable_sec_tickers(rows)
+    sub = [r for r in rows if r.get("t") in keep]
+    out["stable_sec"] = _grade_stats(sub, price_after, spy_after, min_samples)
+    out["stable_sec"]["tickers"] = len(keep)
+    out["all"] = {"tickers": len({r.get("t") for r in rows})}
     return out
 
 

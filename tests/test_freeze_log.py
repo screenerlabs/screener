@@ -175,6 +175,72 @@ class Compare(unittest.TestCase):
         self.assertEqual(out["target"], 1)
         self.assertEqual(out["stop"], 1)
 
+class FinCoverage(unittest.TestCase):
+    """مصدر المالية وعدد الوقائع: بيتكتبوا في الصفوف الجديدة، والقارئ بيفهم الغياب."""
+
+    def test_snapshot_carries_the_two_fields(self):
+        pay = payload("2026-12-22T15:00:00Z")
+        pay["stocks"][0]["finSource"] = "sec"
+        pay["stocks"][0]["finFacts"] = 6
+        pay["stocks"][1]["finSource"] = "yahoo"
+        pay["stocks"][1]["finFacts"] = 4
+        snap = F.snapshot(pay, "abc1234")
+        self.assertEqual(snap["rows"][0]["finSource"], "sec")
+        self.assertEqual(snap["rows"][0]["finFacts"], 6)
+        self.assertEqual(snap["rows"][1]["finSource"], "yahoo")
+        self.assertEqual(snap["rows"][1]["finFacts"], 4)
+
+    def test_a_row_without_the_fields_does_not_break_the_reader(self):
+        old = {"session": "2026-12-21", "market": "US", "rows": [
+            {"t": "AAA", "grade": "A", "price": 100.0, "session": "2026-12-21"},
+            {"t": "BBB", "grade": "C", "price": 20.0, "session": "2026-12-21"}]}
+        rows = F.first_per_day([old])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(F.row_fin(rows[0]), (None, None))
+        self.assertEqual(F.stable_sec_tickers(rows), set(), "صف من غير الحقلين مايدخلش شريحة SEC")
+        res = F.performance([old], lambda t, s: 110.0, lambda s: 0.01, min_samples=1)
+        self.assertIsNotNone(res["A"]["avg"])
+        self.assertIsNone(res["stable_sec"]["A"]["avg"])
+        self.assertEqual(res["stable_sec"]["tickers"], 0)
+
+    def test_unknown_source_value_is_treated_as_not_available(self):
+        self.assertEqual(F.row_fin({"finSource": "bloomberg", "finFacts": 3}), (None, 3))  # المصدر مجهول، العدد مقروء
+        self.assertEqual(F.row_fin({"finSource": "sec", "finFacts": "6"}), ("sec", None))
+
+    def test_sec_and_yahoo_rows_land_in_the_right_slices(self):
+        rows = []
+        for i in range(6):                       # SEC ثابت التغطية
+            rows.append({"t": "S%d" % i, "grade": "A", "price": 100.0, "session": "2026-12-22",
+                         "finSource": "sec", "finFacts": 6})
+        for i in range(6):                       # ياهو
+            rows.append({"t": "Y%d" % i, "grade": "A", "price": 100.0, "session": "2026-12-22",
+                         "finSource": "yahoo", "finFacts": 4})
+        snaps = [{"session": "2026-12-22", "market": "US", "rows": rows}]
+        res = F.performance(snaps, lambda t, s: 110.0, lambda s: 0.01, min_samples=5)
+        self.assertEqual(res["A"]["n"], 12)
+        self.assertEqual(res["stable_sec"]["A"]["n"], 6)
+        self.assertEqual(res["stable_sec"]["tickers"], 6)
+
+    def test_a_changed_facts_count_drops_the_ticker_from_the_stable_slice(self):
+        snaps = [
+            {"session": "2026-12-22", "market": "US", "rows": [
+                {"t": "S1", "grade": "A", "price": 100.0, "session": "2026-12-22", "finSource": "sec", "finFacts": 6},
+                {"t": "S2", "grade": "A", "price": 100.0, "session": "2026-12-22", "finSource": "sec", "finFacts": 6}]},
+            {"session": "2026-12-23", "market": "US", "rows": [
+                {"t": "S1", "grade": "A", "price": 101.0, "session": "2026-12-23", "finSource": "sec", "finFacts": 6},
+                {"t": "S2", "grade": "A", "price": 101.0, "session": "2026-12-23", "finSource": "sec", "finFacts": 5}]}]
+        self.assertEqual(F.stable_sec_tickers(F.first_per_day(snaps)), {"S1"})
+
+    def test_the_restored_artifact_is_untouched(self):
+        """ملف 21 ديسمبر المسترجع ما بيتعدلش — immutable."""
+        import hashlib
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "data", "freeze", "2026-12-21.01.json")
+        self.assertTrue(os.path.exists(path), "الملف المسترجع مش موجود")
+        h = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        self.assertEqual(h, "cd7901fc7d2a6f3a33ab739aa9dcf58bcd1bdd57de39f4ac7074a249dcd97e67")
+
+
 
 if __name__ == "__main__":
     unittest.main()
