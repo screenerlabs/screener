@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave;\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.__bhLog = logTrade; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -387,6 +387,17 @@ await t("صفقة أوتوماتيك بتحفظ مستوياتها ومش بتث
   await ctx.trSave(mk("r", "real")); await ctx.trSave(mk("p", "paper"));
   assert.strictEqual(ctx.frozenTrade(ZF[0].t, "US").id, "r"); assert.strictEqual(ctx.frozenTrade(ZF[0].t, "EGX"), null);
   ctx.__bhTrades([]);
+});
+await t("تسجيل الصفقة بينسخ سطور TradingView لوحده، قبل الحفظ، ولو الـlayout محفوظ بس", async () => {
+  const row = zRow(ZF[0]), log = [], nav = ctx.navigator;
+  ctx.navigator = { userAgent: "node", language: "ar", clipboard: { writeText: async v => { log.push(v); } } };
+  const mk = (id, t, o) => Object.assign({ id, type: "paper", status: "open", t, m: "US", opened: "2026-12-22", entry: 2, stop: 1, target: 4, shares: 1 }, o);
+  ctx.__bhTrades([]); ctx.__bhLayout(""); await ctx.__bhLog(mk("1", "AAA"), row); assert.strictEqual(log.length, 0, "نسخ من غير layout");
+  ctx.__bhLayout("kOJlAvEE"); const p = ctx.__bhLog(mk("2", "BBB"), row); assert.strictEqual(log.length, 1, "النسخ لازم يبدأ جوه الدوسة"); await p;
+  assert.strictEqual(log[0].split("\n").map(x => x.split(" ")[0]).join(), "AAA,BBB");
+  await ctx.trSave(mk("1", "AAA", { status: "closed", openedAt: 1 })); await ctx.__bhLog(mk("3", "CCC", { type: "real" }), row);
+  assert.strictEqual(log[1].split("\n").map(x => x.split(" ")[0]).join(), "BBB,CCC", "المقفولة لسه في السطور");
+  ctx.navigator = nav; ctx.__bhLayout(""); ctx.__bhTrades([]);
 });
 await t("شارت اللوحة بيتثبت على مستويات الصفقة", async () => {
   const s = { t: "TST", m: "US", price: 10, x: { atr: .2, levelsSrc: { dS: [9.5], dR: [10.8], wS: [], wR: [] } } };

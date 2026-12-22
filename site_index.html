@@ -2209,7 +2209,7 @@ async function paperShort(s) {
   const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? 25000 / px : 500 / px) : null);
   if (!(qty > 0) || !(n(sh.stop) > 0) || !(n(sh.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px, shares: qty, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: px, note: "" };
-  if (await trSave(withZones(z, s))) { setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`)); try { render(); } catch (e) {} }
+  if (await logTrade(z, s)) { setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`) + tvCopiedMsg()); try { render(); } catch (e) {} }
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
 }
@@ -2259,6 +2259,25 @@ function tvTradeLine(z) {
   const px = v => n(v) > 0 ? " " + +n(v).toFixed(4) : "";
   return `${z.t.replace("-", ".")} ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}${px(z.entry)}${px(z.stop)}${px(z.target)}`;
 }
+/* كل الصفقات المفتوحة اللي سجلها المستخدم، سطر لكل سهم: اللصق بيستبدل الخانة كلها، فالمقفولة بتتشال لوحدها */
+function tvTradeLines(extra) {
+  const by = new Map();
+  TR.filter(z => z.status === "open" && z.openedAt && !z.zauto && !(extra && z.id === extra.id)).concat(extra || [])
+    .sort((a, b) => (a.type === "real") - (b.type === "real") || a.openedAt - b.openedAt).forEach(z => by.set(z.t, tvTradeLine(z)));
+  return [...by.values()].join("\n");
+}
+const copyText = async v => { try { await navigator.clipboard.writeText(v); return true; } catch (e) { return false; } };
+/* تسجيل صفقة من إيد المستخدم. النسخ لازم يبدأ قبل أي await: الآيفون بيقبله جوه الدوسة نفسها بس.
+   بيتنسخ لوحده لو لينك الـlayout محفوظ (يعني المستخدم شغال بالمؤشر) */
+let TV_COPIED = null;
+async function logTrade(z, row) {
+  withZones(z, row);
+  const c = TV_LAYOUT ? copyText(tvTradeLines(z)) : null, ok = await trSave(z);
+  TV_COPIED = ok && c ? await c : null;
+  return ok;
+}
+const tvCopiedMsg = () => TV_COPIED == null ? "" : "<br>" + (TV_COPIED ? L("اتنسخ لـ TradingView ✓ الصقه في خانة «صفقاتي المفتوحة» في إعدادات المؤشر مكان اللي فيها.", "Copied for TradingView ✓ Paste it over what's in “صفقاتي المفتوحة” in the indicator settings.") : L("المتصفح ما سمحش بالنسخ. انسخه من «صفقاتي».", "The browser blocked the copy. Copy it from My trades."));
+const tvCopiedTag = () => TV_COPIED ? L(" · اتنسخ لـ TradingView", " · copied for TradingView") : "";
 function tradeZonesHTML(z) {
   if (!Array.isArray(z.zones) || !z.zones.length) return "";
   const e = n(z.entry), one = q => `${tfName(q.tf)} <span class="num" dir="ltr">${q.hi - q.lo >= 0.005 ? `${f2(q.lo)}–${f2(q.hi)}` : f2(q.lo)}</span>`;
@@ -2270,12 +2289,12 @@ function tradeZonesHTML(z) {
   return `<div class="meta2" data-tzones="${esc(z.id)}"><b>${z.status === "open" ? L("مستويات وقت الدخول (مثبتة)", "Levels at entry (fixed)") : L("مستويات وقت الدخول", "Levels at entry")}</b><br><span class="up">${L("دعم:", "Support:")}</span> ${side("sup")}<br><span class="down">${L("مقاومة:", "Resistance:")}</span> ${side("res")}</div>`;
 }
 async function paperOpen(s, btn) {
-  const say = msg => {
+  const say = (msg, short) => {
     setStatus(msg);
     /* الرد لازم يبان عند الإصبع: على الزرار نفسه */
     if (btn) {
       const old = btn.textContent;
-      btn.textContent = String(msg).replace(/<[^>]*>/g, "").slice(0, 40);
+      btn.textContent = short || String(msg).replace(/<[^>]*>/g, "").slice(0, 40);
       setTimeout(() => { btn.textContent = old; }, 2500);
     }
   };
@@ -2286,7 +2305,7 @@ async function paperOpen(s, btn) {
   const px0 = n(s.price), qty0 = n((pl.size && pl.size.shares) || (x.size && x.size.shares)) ?? (px0 > 0 ? (mOf(s) === "EGX" ? 25000 / px0 : 500 / px0) : null);
   if (!(qty0 > 0) || !(_stop > 0) || !(_target > 0)) { say("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px0, shares: qty0, stop: _stop, target: _target, atr: x.atr ?? pl.atr ?? null, maxDays: pl.maxDays || x.maxDays || 20, signalDate: today(), newScore: x.newScore ?? null, reason: x.grade === "A" || x.grade === "B" ? "grade" + x.grade : x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
-  if (await trSave(withZones(z, s))) { say(L(`فتحت صفقة ورقية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`)); try { render(); } catch (e) {} }
+  if (await logTrade(z, s)) { say(L(`فتحت صفقة ورقية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)} at ${f2(z.entry)} ✓`) + tvCopiedMsg(), TV_COPIED ? L("✓ اتسجلت", "✓ logged") + tvCopiedTag() : null); try { render(); } catch (e) {} }
   else say("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
   renderTabs();
 }
@@ -2359,7 +2378,7 @@ function tradesHTML() {
     ${trBar(z)}
     ${tradeZonesHTML(z)}
     ${z.note ? `<div class="meta2" dir="auto">${esc(z.note)}</div>` : ""}
-    ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button>${z.openedAt ? `<button type="button" data-tvline="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("انسخ سطر TradingView", "Copy TradingView line")}</button>` : ""}<button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
+    ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button>${z.openedAt ? `<button type="button" data-tvline="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("انسخ لـ TradingView", "Copy for TradingView")}</button>` : ""}<button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
   const dr = state.trDraft || {};
   const form = mode === "real" ? `<form class="tform" id="tform"><b class="full">${L("سجّل صفقة حقيقية", "Log a real trade")}</b>
     <div><label for="tfT">${L("الرمز", "Ticker")}</label><input id="tfT" required maxlength="10" value="${esc(dr.t || "")}" autocomplete="off"></div>
@@ -2411,8 +2430,9 @@ async function tradesClick(e) {
   const tvb = e.target.closest("[data-tvline]");
   if (tvb) {
     const z = TR.find(y => y.id === tvb.dataset.tvline); if (!z) return true;
-    const line = tvTradeLine(z); let ok = false; try { await navigator.clipboard.writeText(line); ok = true; } catch (er) {}
-    setStatus((ok ? L("اتنسخ ✓ الصقه في خانة «صفقاتي المفتوحة» في إعدادات المؤشر: ", "Copied ✓ Paste it in “صفقاتي المفتوحة” in the indicator settings: ") : L("انسخ السطر ده بإيدك: ", "Copy this line yourself: ")) + `<b dir="ltr">${esc(line)}</b>`);
+    const lines = tvTradeLines(z.status === "open" ? null : z), ok = await copyText(lines);
+    setStatus((ok ? L("اتنسخ ✓ الصقه في خانة «صفقاتي المفتوحة» في إعدادات المؤشر مكان اللي فيها:", "Copied ✓ Paste it over what's in “صفقاتي المفتوحة” in the indicator settings:") : L("انسخه بإيدك:", "Copy this yourself:")) + `<br><b dir="ltr" style="white-space:pre-line">${esc(lines)}</b>`);
+    const old = tvb.textContent; tvb.textContent = ok ? L("✓ اتنسخ", "✓ Copied") : L("النسخ ما اشتغلش", "Copy failed"); setTimeout(() => { if (tvb.isConnected) tvb.textContent = old; }, 2500);
     return true;
   }
   const db2 = e.target.closest("[data-tdel]");
@@ -2426,7 +2446,7 @@ $("list").addEventListener("submit", async e => {
   const t = $("tfT").value.trim().toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 10), p = n($("tfP").value), sh = n($("tfS").value);
   if (!t || !p || !sh) { setStatus("<b>" + L("اكتب الرمز وسعر الدخول وعدد الأسهم.", "Enter the ticker, entry price and shares.") + "</b>"); return; }
   const z = { id: "r_" + Date.now().toString(36), type: "real", strat: STRAT, t, m: cfg().mkt, opened: $("tfD").value || today(), entry: p, shares: sh, stop: n($("tfStop").value), target: n($("tfTg").value), reason: $("tfR").value, side: $("tfSide")?.value === "short" ? "short" : "long", grade: (state.trDraft && state.trDraft.t === t) ? state.trDraft.grade : null, note: $("tfN").value.slice(0, 500), status: "open", last: p };
-  if (await trSave(withZones(z, rowForTicker(t, cfg().mkt)))) { state.trDraft = null; save(); setStatus(L(`سجّلت صفقة ${esc(t)} ✓`, `Logged the ${esc(t)} trade ✓`)); render(); }
+  if (await logTrade(z, rowForTicker(t, cfg().mkt))) { state.trDraft = null; save(); setStatus(L(`سجّلت صفقة ${esc(t)} ✓`, `Logged the ${esc(t)} trade ✓`) + tvCopiedMsg()); render(); }
   else setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
 });
 async function trRefresh() {
@@ -4811,11 +4831,11 @@ async function dayClick(e) {
   }
   const z = { id: "d_" + Date.now().toString(36), type, strat: (kind === "fade" || kind === "ma" || maOne) ? "fade" : "advanced", kind: book, side: "long", t: tk, m: "US", name: r.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target,
     borrow: 0, planLoss: p.loss, planProfit: p.profit, reason: kind === "fade" ? "fadeBounce" : (kind === "short" || kind === "ma" || maOne) ? "maActive" : ({ orb15: "dayOrb15", orb: "dayOrb", vwap: "dayVwap", zone: "dayZone" })[daySetup(r).k] || "dayLong", status: "open", last: p.entry, lastAt: Date.now(), note: "" };
-  if (await trSave(withZones(z, r))) {
-    setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(tk)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(tk)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`));
+  if (await logTrade(z, r)) {
+    setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(tk)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(tk)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`) + tvCopiedMsg());
     render();
     const nb = document.querySelector(`[data-daylog="${kind}:${i}:${type}"]`);
-    if (nb) { const old = nb.textContent; nb.textContent = L(`✓ اتسجلت بسعر ${f2(p.entry)}`, `✓ logged at ${f2(p.entry)}`); setTimeout(() => { try { if (nb.isConnected) nb.textContent = old; } catch (e2) {} }, 3200); }
+    if (nb) { const old = nb.textContent; nb.textContent = L(`✓ اتسجلت بسعر ${f2(p.entry)}`, `✓ logged at ${f2(p.entry)}`) + tvCopiedTag(); setTimeout(() => { try { if (nb.isConnected) nb.textContent = old; } catch (e2) {} }, 3200); }
     return true;
   }
   _fb(L("مش اتحفظت — جرّب تاني", "not saved — try again"));
