@@ -1173,20 +1173,19 @@ Report: index level (live if the market is open now), its 50-day and 200-day mov
 ${eg ? `Also: is the Egyptian Exchange open today (${today()})? If it is closed for a public holiday give holiday (its Arabic name); if it closes early give earlyClose (Cairo time).\n` : ""}Return ONLY JSON: {"index":"${eg ? "EGX30" : "S&P 500"}","level":0,"ma50":null,"ma200":null,"chg1":null,"chg5":null,"prevClose":null,"dowChg1":null,"nasdaqChg1":null,"chg20":null,"vix":null,"marketOpenToday":null,"holiday":null,"earlyClose":null,"note":"one short line in ${LANG === "en" ? "English" : "Arabic"} on what drives the market now"}`;
 }
 async function fetchRegime(mk) {
-  /* المصري: الحالة محسوبة على السيرفر من EGX30 — بنقراها من اللوحة المنشورة قبل أي سؤال */
-  if (mk === "EGX") {
-    try {
-      const j = await fetch(dataURL("data/api/egx/scan.json") + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.json());
-      const g = j && j.regime;
-      if (g && g.state) {
-        state.regime = state.regime || {};
-        state.regime.EGX = { date: today(), at: Date.now(), state: g.state, level: n(g.level), ma50: n(g.ma50), ma200: n(g.ma200),
-          chg1: n(g.chg1), chg5: n(g.chg5), chg20: n(g.chg20), vix: null, index: g.index || "EGX30", note: g.note || "" };
-        save(); renderRegime();
-        return;
-      }
-    } catch (e) {}
-  }
+  /* الحالة محسوبة على السيرفر من المؤشر نفسه (EGX30 أو S&P 500) ومنشورة مع اللوحة. لوحة من جلسة قديمة = حالة مش معروفة */
+  try {
+    const j = await fetch(dataURL(mk === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.json());
+    const g = j && j.regime;
+    if (g && g.state && !BHSession.boardStale(j, mk, Date.now(), 60).stale) {
+      state.regime = state.regime || {};
+      state.regime[mk] = { date: today(), at: Date.now(), state: g.state, level: n(g.level), ma50: n(g.ma50), ma200: n(g.ma200),
+        chg1: n(g.chg1), chg5: n(g.chg5), chg20: n(g.chg20), vix: n(g.vix), index: g.index || "", note: g.note || "" };
+      save(); renderRegime();
+      return;
+    }
+  } catch (e) {}
+  if (OUTSIDE) return;   /* برة Claude مفيش مصدر تاني */
   try {
     const r = await ask(regimePrompt(mk));
     if (!r || typeof r !== "object") return;
@@ -3255,9 +3254,9 @@ function hawkHTML() {
   if (!state.stocks.some(s => mOf(s) === mk)) return `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`;
   const H = hawkSets(), g = state.regime?.[mk], rs = g?.state;
   const mood = rs === "up" ? [L("السوق النهارده رايق", "The market is calm today"), L("ينفع تشتغل بحجم صفقة عادي.", "Normal position sizes are fine.")]
-    : rs === "down" ? [L("السوق النهارده نازل، خليك حذر", "The market is falling today, be careful"), L("قلل حجم الصفقات، والمكشوف ممكن يبقى أنسب.", "Trade smaller; shorts may fit better.")]
+    : rs === "down" ? [L("السوق النهارده نازل، خليك حذر", "The market is falling today, be careful"), L("المخاطرة أعلى من العادي.", "Risk is higher than usual.")]
     : rs === "side" ? [L("السوق النهارده محايد", "The market is mixed today"), L("اشتغل على الأقوى بس.", "Stick to the strongest setups.")]
-    : [L("حالة السوق لسه مش معروفة", "Market state not known yet"), L("اعمل فحص عشان أعرف.", "Run a scan so I can check.")];
+    : [L("حالة السوق لسه مش معروفة", "Market state not known yet"), L("رقم المؤشر لسه ما وصلش من المصدر.", "The index figure has not arrived from the source yet.")];
   const side = "long";   /* صيد المكشوف اتشال من اللوحة (المكشوف بالدرجة المالية خسران في الباك تست) */
   /* سطر واحد، مصدر واحد: اللوحة المنشورة. مفيش عدادات فحص ولا وقت تاني متلزق فيه. */
   const _mine = state.stocks.filter(s => mOf(s) === mk);

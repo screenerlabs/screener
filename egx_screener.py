@@ -20,6 +20,7 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+import bh_regime
 import bh_session
 from us_screener import (CONFIG, clean, forecast_ranges, log, monte_carlo_touch, num,
                          publish_json, r2, rebound_block, score_metrics, stamp,
@@ -72,24 +73,7 @@ def index_regime(idx):
     """حالة السوق المصري بنفس حساب الأمريكي: المستوى مقابل متوسط 50 و200 + حركة 5 جلسات + حركة النهارده."""
     lv, m50, m200 = num(idx.get("close")), num(idx.get("ma50")), num(idx.get("ma200"))
     c1, c5, c20 = num(idx.get("chg")), num(idx.get("chg5")), num(idx.get("chg1m"))
-    parts = []
-    if lv is not None and m50 is not None:
-        parts.append(1 if lv > m50 else -1)
-    if lv is not None and m200 is not None:
-        parts.append(1 if lv > m200 else -1)
-    if c5 is not None:
-        parts.append(1 if c5 >= 1.5 else -1 if c5 <= -1.5 else 0)
-    if c1 is not None:
-        parts.append(2 if c1 >= 1.5 else 1 if c1 >= .5 else -2 if c1 <= -1.5 else -1 if c1 <= -.5 else 0)
-    st = None
-    if len(parts) >= 2:
-        sc = sum(parts)
-        st = "up" if sc >= 2 else "down" if sc <= -2 else "side"
-        if c1 is not None and c5 is not None:
-            if c1 >= 1 and c5 >= 1.5:
-                st = "up"
-            elif c1 <= -1 and c5 <= -1.5:
-                st = "down"
+    st = bh_regime.state(lv, m50, m200, c1, c5)
     return {"index": "EGX30", "state": st, "level": lv, "ma50": m50, "ma200": m200,
             "chg1": c1, "chg5": c5, "chg20": c20,
             "note": "من EGX30 — بيانات TradingView (بتتأخر 15 دقيقة وقت الجلسة)"}

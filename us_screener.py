@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+import bh_regime
 import bh_session
 import bh_yahoo as _bh_yahoo
 
@@ -1738,6 +1739,20 @@ def _spy20():
     return None
 
 
+def us_regime():
+    """حالة السوق الأمريكي من S&P 500 وVIX. None لو المصدر ما رجّعش: الصفحة بتقول مش معروفة، من غير تخمين."""
+    try:
+        closes = lambda s, p: [float(x) for x in yf.Ticker(s).history(period=p, interval="1d")["Close"].dropna()]
+        try:
+            vix = r2(closes("^VIX", "5d")[-1])
+        except Exception:
+            vix = None
+        return bh_regime.from_closes(closes("^GSPC", "1y"), vix, note="من S&P 500 وVIX — بيانات Yahoo")
+    except Exception as e:
+        log(f"  مؤشر S&P 500 مش متاح: {e}")
+        return None
+
+
 CARD_FIN = (("pe", "pe"), ("pb", "pb"), ("roe", "roe"), ("profitMargin", "pm"), ("revenueGrowth", "rg"),
             ("earningsGrowth", "eg"), ("debtToEquity", "de"), ("currentRatio", "cr"), ("freeCashFlow", "fcf"),
             ("cash", "cash"))
@@ -1856,6 +1871,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         # الأسعار هنا regularMarketPrice: قبل الفتح دي أسعار الجلسة اللي فاتت، والتاريخ بيقول كده
         "dataSession": bh_session.block("US", _date, "closed" if _phase == "premarket" else _phase, _pt),
         "spy20d": spy20,
+        "regime": us_regime(),
         "universe": universe_total if universe_total is not None else len(rows),
         "published": len(rows),
         "detailed": detailed,
