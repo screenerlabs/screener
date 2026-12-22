@@ -117,6 +117,9 @@
     product: { what: ["الشركة أعلنت منتج جديد أو براءة اختراع أو إصدار.", "The company announced a new product, patent or release."],
       move: ["التأثير غالباً محدود لحد ما يبان في المبيعات.", "Usually a limited effect until it shows in sales."],
       watch: ["الخبر فيه أرقام أو عملاء حقيقيين، ولا كلام دعاية.", "Whether it has numbers or real customers, or is just promotion."] },
+    notNamed: { what: ["اسم الشركة دي مش مكتوب في العنوان. ممكن الخبر يكون عن شركة تانية أو عن القطاع كله.", "This company isn't named in the headline. The story may be about another company or the whole sector."],
+      move: ["العنوان ده لوحده مش بيفسر حركة السهم.", "This headline alone doesn't explain the stock's move."],
+      watch: ["دوّر على خبر أو إفصاح من الشركة نفسها.", "Look for news or a filing from the company itself."] },
     other: { what: ["العنوان مش داخل تحت نوع معروف عندنا.", "The headline doesn't match a type we know."],
       move: ["مانقدرش نقول تأثيره من العنوان لوحده.", "Its effect can't be told from the headline alone."],
       watch: ["افتح الخبر واقراه، واتأكد إنه عن الشركة دي فعلاً.", "Open the story, read it, and check it is really about this company."] }
@@ -178,6 +181,10 @@
       if (price > 0 && pc > 0 && pc < price) facts.push([`لو رجع لإقفال امبارح ($${f(pc)}): نزول ${pct(pc / price - 1)}.`, `Back to yesterday's close ($${f(pc)}) would be a ${pct(pc / price - 1)} drop.`]);
       if (target > offer) facts.push([`هدف الخطة ($${f(target)}) أعلى من سعر العرض.`, `The plan's target ($${f(target)}) is above the offer price.`]);
     }
+    // the company isn't named in the headline: say so, and don't explain another company's news as this one's
+    const named = kind.startsWith("buyout") || /^SEC filing:/.test(String(m.title || "")) || !(o.name || o.ticker) || nameHits(String(m.title || ""), o).length > 0;
+    if (!named && kind === "other") kind = "notNamed";
+    else if (!named) facts.push(["اسم الشركة مش مكتوب في العنوان، فممكن الخبر يكون عن شركة تانية.", "The company isn't named in the headline, so the story may be about another company."]);
     const t = EXPLAIN[kind] || EXPLAIN.other;
     return { kind: EXPLAIN[kind] ? kind : "other", what: t.what, move: t.move, watch: t.watch, facts, offer };
   }

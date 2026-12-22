@@ -4,7 +4,7 @@
 التقييمات بيكتبها تشغيل Claude بمواعيد على فرع بيانات لوحده (claude/news-ratings)، وnews_feed.py بيقراها من هناك.
 الملف ده هو الباب الوحيد بينهم: أي تقييم شكله غلط أو فيه كلام نصيحة بيترفض، والعنوان نفسه ما بيتاخدش من ملف التقييمات.
 
-  python3 news_ratings.py todo  --news data/news.json --ratings news_ratings.json   -> الأخبار اللي لسه ما اتقيّمتش
+  python3 news_ratings.py todo  --news data/news.json [gainers.json] --ratings news_ratings.json   -> الأخبار اللي لسه ما اتقيّمتش
   python3 news_ratings.py merge --ratings news_ratings.json --add new.json          -> يفحص الجديد ويضيفه ويشيل القديم
   python3 news_ratings.py check --ratings news_ratings.json                         -> كود خروج 1 لو فيه تقييم مرفوض
 """
@@ -19,6 +19,7 @@ import sys
 IMPORTANCE = ("high", "medium", "low", "routine")
 DIRECTION = ("up", "down", "unclear", "none")
 BASIS = ("headline", "article")
+ABOUT = ("company", "other")          # other = الخبر عن شركة تانية أو القطاع، مش عن السهم ده
 MAX_WHY = 240
 KEEP_DAYS = 10
 # كلام نصيحة أو توقع مضمون: الكارت بيشرح بس. ("Buy rating" و"بتشتري شركة" عاديين ومش ممنوعين)
@@ -47,6 +48,8 @@ def problem(r):
         return "bad direction"
     if r.get("basis") not in BASIS:
         return "bad basis"
+    if r.get("about", "company") not in ABOUT:
+        return "bad about"
     if when(r.get("at")) is None:
         return "bad time"
     for k in ("why_ar", "why_en"):
@@ -74,7 +77,7 @@ def when(v):
 
 def public(r):
     """الحقول اللي بتوصل للصفحة بس."""
-    return {k: r[k] for k in ("imp", "dir", "why_ar", "why_en", "basis", "at")}
+    return dict({k: r[k] for k in ("imp", "dir", "why_ar", "why_en", "basis", "at")}, about=r.get("about", "company"))
 
 
 def load(path):
@@ -93,7 +96,7 @@ def todo(news, rated):
         for x in rec.get("items") or []:
             i = news_id(t, x.get("headline"))
             if x.get("headline") and i not in rated and not x.get("ai"):
-                out.append({"id": i, "t": t, "at": x.get("at"), "source": x.get("source"),
+                out.append({"id": i, "t": t, "name": rec.get("name") or "", "at": x.get("at"), "source": x.get("source"),
                             "headline": x["headline"], "link": x.get("link")})
     return out
 
@@ -114,13 +117,16 @@ def merge(old, new, now):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=("todo", "merge", "check"))
-    ap.add_argument("--news", default="data/news.json")
+    ap.add_argument("--news", nargs="+", default=["data/news.json"])
     ap.add_argument("--ratings", default="news_ratings.json")
     ap.add_argument("--add")
     a = ap.parse_args(argv)
     if a.cmd == "todo":
-        with open(a.news, encoding="utf-8") as f:
-            print(json.dumps(todo(json.load(f), load(a.ratings)), ensure_ascii=False, indent=1))
+        rows = {}
+        for p in a.news:
+            with open(p, encoding="utf-8") as f:
+                rows.update((x["id"], x) for x in todo(json.load(f), load(a.ratings)))
+        print(json.dumps(list(rows.values()), ensure_ascii=False, indent=1))
         return 0
     if a.cmd == "check":
         with open(a.ratings, encoding="utf-8") as f:

@@ -5,7 +5,7 @@
 المصدر الثاني: xoomar.com (إفصاحات 8-K بأرقام بنود وتسميات مقروءة، 10 طلبات/دقيقة بدون مفتاح).
 مفيش خبر ≠ مفيش أحداث: السجل بيسجّل «مفيش خبر في آخر 7 أيام» بدل ما يسيب خانة فاضية.
 """
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 import datetime as dt
 from zoneinfo import ZoneInfo
 
@@ -22,32 +22,102 @@ PREOPEN = "https://screenerlabs.github.io/screener/data/api/scan_preopen.json"
 RATINGS = os.environ.get("NEWS_RATINGS") or ""      # ملف تقييمات Claude، لو الـworkflow لقاه
 GAINERS = {"minGap": 10.0, "minPrice": 1, "maxPrice": 20, "max": 25}   # نفس حدود كروت Gainers في bh-playbook.js
 UA = {"User-Agent": "BessHawk screener (news field)"}
+YUA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}      # نفس هيدر الـworker
 DAYS = 7
 
 
 def log(m): print(m, flush=True)
 
 
-def get_json(url, timeout=20):
-    req = urllib.request.Request(url, headers=UA)
+def get_json(url, timeout=20, ua=UA):
+    req = urllib.request.Request(url, headers=ua)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8", "replace"))
 
 
-def gainers(board, today):
-    """الأسهم الطالعة 10%+ بسعر 1-20$ في لوحة النهارده، الأعلى الأول. لوحة يوم تاني = ولا سهم."""
+def in_range(px):
+    return isinstance(px, (int, float)) and GAINERS["minPrice"] <= px <= GAINERS["maxPrice"]
+
+
+def preopen_gainers(board, today):
+    """الأسهم الطالعة 10%+ في ملف ما قبل الفتح، الأعلى الأول. ملف يوم تاني = ولا سهم."""
     made = news_ratings.when(board.get("generated_at"))
     if not made or made.astimezone(ET).date().isoformat() != today:
         return []
     out = []
     for s in board.get("stocks") or []:
         px, pc = s.get("price"), s.get("prevClose")
-        if not (s.get("ticker") and isinstance(px, (int, float)) and isinstance(pc, (int, float)) and pc > 0):
-            continue
-        gap = (px / pc - 1) * 100
-        if gap >= GAINERS["minGap"] and GAINERS["minPrice"] <= px <= GAINERS["maxPrice"]:
-            out.append((gap, {"t": s["ticker"]}))
-    return [p for _, p in sorted(out, key=lambda x: -x[0])[:GAINERS["max"]]]
+        if s.get("ticker") and in_range(px) and isinstance(pc, (int, float)) and pc > 0 and (px / pc - 1) * 100 >= GAINERS["minGap"]:
+            out.append((px / pc, {"t": s["ticker"], "name": s.get("name") or ""}))
+    return [p for _, p in sorted(out, key=lambda x: -x[0])]
+
+
+def live_gainers(lists):
+    """نفس اختيار كروت Gainers في الـworker (momScanRoute): طالع 10%+ دلوقتي أو فتح على فجوة 10%+، والسعر 1-20$."""
+    pool = {}
+    for quotes in lists:
+        for q in quotes:
+            t = str(q.get("symbol") or "")
+            if re.fullmatch(r"[A-Z.\-]+", t) and q.get("quoteType", "EQUITY") == "EQUITY":
+                pool[t] = q
+    out = []
+    for t, q in pool.items():
+        op, pc, chg = q.get("regularMarketOpen"), q.get("regularMarketPreviousClose"), q.get("regularMarketChangePercent") or 0
+        gap = (op / pc - 1) * 100 if op and pc else 0
+        if in_range(q.get("regularMarketPrice")) and max(chg, gap) >= GAINERS["minGap"]:
+            out.append((chg, {"t": t, "name": q.get("shortName") or q.get("longName") or ""}))
+    return [p for _, p in sorted(out, key=lambda x: -x[0])]
+
+
+def yahoo_lists():
+    out = []
+    for k in ("day_gainers", "small_cap_gainers", "most_actives"):
+        try:
+            d = get_json("https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=" + k + "&count=100", ua=YUA)
+            out.append(d["finance"]["result"][0].get("quotes") or [])
+        except Exception as e:
+            log(f"  yahoo {k}: {str(e)[:60]}")
+    return out
+
+
+def gainers():
+    try:
+        pre = get_json(PREOPEN, 30)
+    except Exception:
+        pre = {}                    # الملف موجود قبل الفتح بس
+    out, seen = [], set()
+    for p in preopen_gainers(pre, dt.datetime.now(ET).date().isoformat()) + live_gainers(yahoo_lists()):
+        if p["t"] not in seen:
+            seen.add(p["t"])
+            out.append(p)
+    return out[:GAINERS["max"]]
+
+
+def yahoo_items(t, rows, now):
+    """نفس فلتر أخبار كارت Gainers (dayNews في الـworker): مربوط بالسهم وعمره أقل من 4 أيام."""
+    out = []
+    for x in rows:
+        at = x.get("providerPublishTime") or 0
+        rel = x.get("relatedTickers")
+        if x.get("title") and (not rel or t in rel) and now - at < 4 * 86400:
+            out.append({"at": dt.datetime.fromtimestamp(at, dt.timezone.utc).isoformat(), "headline": x["title"].strip(),
+                        "source": x.get("publisher") or "", "link": x.get("link") or ""})
+    return out
+
+
+def one_gainer(p):
+    """أخبار سهم من كروت Gainers، من نفس مصدر الكارت، عشان التقييم يبقى على نفس العنوان."""
+    rec = {"items": [], "count": 0, "newest": None, "note": None, "name": p["name"], "gainer": True}
+    try:
+        d = get_json("https://query2.finance.yahoo.com/v1/finance/search?q=" + urllib.parse.quote(p["t"]) + "&newsCount=8&quotesCount=0", ua=YUA)
+        items = yahoo_items(p["t"], d.get("news") or [], time.time())
+        rec.update(items=items[:3], count=len(items), newest=items[0]["at"] if items else None)
+        if not items:
+            rec["note"] = "no news in the last 4 days"
+    except Exception as e:
+        rec["note"] = f"yahoo failed: {str(e)[:60]}"
+    time.sleep(0.3)
+    return rec
 
 
 def picks():
@@ -56,18 +126,7 @@ def picks():
     except Exception as e:
         log(f"  board unavailable: {e}")
         return []
-    today = dt.datetime.now(ET).date().isoformat()
-    try:
-        pre = get_json(PREOPEN, 30)
-    except Exception:
-        pre = {}                    # الملف موجود قبل الفتح بس
-    out, seen = [], set()
-    for p in [p for p in (d.get("picks") or []) if p.get("t")] + gainers(pre, today) + gainers(d, today):
-        t = str(p["t"]).upper()
-        if t not in seen:
-            seen.add(t)
-            out.append(p)
-    return out
+    return [p for p in (d.get("picks") or []) if p.get("t")]
 
 
 def attach_ratings(tickers, rated, old):
@@ -125,20 +184,29 @@ def main():
     if lim:
         ps = ps[:lim]
     log(f"  picks: {len(ps)}")
-    if not ps:
+    gs = gainers()
+    log(f"  gainers: {len(gs)}")
+    if not ps and not gs:
         return 0
     delay = 2.1  # 30 طلب في الدقيقة
     out = {"generated_at": bh_session.iso(dt.datetime.now(ET)), "dataSession": bh_session.block("US", *bh_session.current("US")),
            "updated": dt.datetime.now(ET).isoformat(), "days": DAYS,
-           "sources": {"headlines": "instnews.net", "filings": "xoomar.com (8-K)"},
+           "sources": {"headlines": "instnews.net", "gainers": "Yahoo Finance", "filings": "xoomar.com (8-K)"},
            "note": ("newest item only, with its time and source. An empty entry means the source returned nothing in the window, "
                     "not that nothing happened."),
            "tickers": {}}
     for i, p in enumerate(ps, 1):
         t = str(p["t"]).upper()
-        out["tickers"][t] = one(t, delay)
+        out["tickers"][t] = dict(one(t, delay), name=p.get("name") or "")
         if i % 15 == 0:
             log(f"  {i}/{len(ps)}")
+    for g in gs:
+        rec = one_gainer(g)
+        had = out["tickers"].get(g["t"])
+        if had:                     # السهم في اللوحة وفي Gainers: خبر الكارتين الاتنين
+            rec["items"] += [x for x in had["items"] if x["headline"] not in {y["headline"] for y in rec["items"]}]
+            rec["count"] = len(rec["items"])
+        out["tickers"][g["t"]] = rec
     got = sum(1 for v in out["tickers"].values() if v["count"])
     log(f"  tickers with news: {got} of {len(out['tickers'])}")
     try:
@@ -159,5 +227,12 @@ def main():
     return 0
 
 
+def gainers_only(path):
+    """لتشغيل Claude: عناوين Gainers دلوقتي على طول، من غير ما يستنى تحديث الأخبار الجاي."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"tickers": {g["t"]: one_gainer(g) for g in gainers()}}, f, ensure_ascii=False, indent=1)
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(gainers_only(sys.argv[2]) if sys.argv[1:2] == ["--gainers"] and len(sys.argv) == 3 else main())

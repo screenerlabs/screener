@@ -61,7 +61,7 @@ class Feed(unittest.TestCase):
     def test_rating_lands_on_its_own_headline_only(self):
         t, r = self.tick(), rating(extra="not published")
         self.assertEqual(news_feed.attach_ratings(t, {r["id"]: r}, {}), 1)
-        self.assertEqual(set(t["WPC"]["items"][0]["ai"]), {"imp", "dir", "why_ar", "why_en", "basis", "at"})
+        self.assertEqual(set(t["WPC"]["items"][0]["ai"]), {"imp", "dir", "why_ar", "why_en", "basis", "at", "about"})
         self.assertNotIn("ai", t["WPC"]["items"][1])
         self.assertEqual([x["headline"] for x in nr.todo({"tickers": t}, {})], ["Other"])
 
@@ -71,14 +71,34 @@ class Feed(unittest.TestCase):
         self.assertEqual(news_feed.attach_ratings(new, {}, {"tickers": old}), 1)
         self.assertEqual(new["WPC"]["items"][0]["ai"]["imp"], "medium")
 
-    def test_gainers_follow_the_card_limits_and_todays_board_only(self):
+    def test_preopen_gainers_follow_the_card_limits_and_todays_file_only(self):
         st = [{"ticker": "UP", "price": 5.6, "prevClose": 5}, {"ticker": "TOP", "price": 9, "prevClose": 5},
               {"ticker": "FLAT", "price": 5.2, "prevClose": 5}, {"ticker": "BIG", "price": 60, "prevClose": 50},
               {"ticker": "NOPC", "price": 5, "prevClose": None}]
         b = {"generated_at": "2026-12-22T14:00:00Z", "stocks": st}
-        self.assertEqual([p["t"] for p in news_feed.gainers(b, "2026-12-22")], ["TOP", "UP"])
-        self.assertEqual(news_feed.gainers(b, "2026-12-23"), [])
-        self.assertEqual(news_feed.gainers({}, "2026-12-22"), [])
+        self.assertEqual([p["t"] for p in news_feed.preopen_gainers(b, "2026-12-22")], ["TOP", "UP"])
+        self.assertEqual(news_feed.preopen_gainers(b, "2026-12-23"), [])
+        self.assertEqual(news_feed.preopen_gainers({}, "2026-12-22"), [])
+
+    def test_live_gainers_match_the_workers_choice(self):
+        def q(t, px, chg, op=None, pc=None, **kw):
+            return dict({"symbol": t, "regularMarketPrice": px, "regularMarketChangePercent": chg, "regularMarketOpen": op,
+                         "regularMarketPreviousClose": pc, "quoteType": "EQUITY", "shortName": t + " Inc"}, **kw)
+        lists = [[q("UAMY", 2.57, 17.9), q("BIG", 60, 30), q("SLOW", 5, 4, 5.1, 5), q("GAPUP", 5, 2, 5.6, 5)],
+                 [q("UAMY", 2.57, 17.9), q("FUND", 5, 20, quoteType="ETF"), q("X.WS1", 5, 20)]]
+        self.assertEqual(news_feed.live_gainers(lists), [{"t": "UAMY", "name": "UAMY Inc"}, {"t": "GAPUP", "name": "GAPUP Inc"}])
+
+    def test_gainer_news_uses_the_cards_filter(self):
+        now = 1_800_000_000
+        rows = [{"title": "Mine", "providerPublishTime": now - 60, "relatedTickers": ["UAMY", "MP"]},
+                {"title": "Theirs", "providerPublishTime": now - 60, "relatedTickers": ["MP"]},
+                {"title": "Old", "providerPublishTime": now - 5 * 86400, "relatedTickers": ["UAMY"]}]
+        self.assertEqual([x["headline"] for x in news_feed.yahoo_items("UAMY", rows, now)], ["Mine"])
+
+    def test_news_about_another_company_is_labelled(self):
+        self.assertIsNone(nr.problem(rating(about="other")))
+        self.assertIsNotNone(nr.problem(rating(about="maybe")))
+        self.assertEqual(nr.public(rating())["about"], "company")
 
 
 if __name__ == "__main__":
