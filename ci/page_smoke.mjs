@@ -58,6 +58,17 @@ try {
   const a = await open();
   ok(a.errs.length === 0, 'no JavaScript error on load' + (a.errs.length ? ': ' + a.errs.slice(0, 3).join(' | ') : ''));
   ok(a.navs.length === 1, `no reload loop on a fresh device (${a.navs.length} navigation(s) in 6s)`);
+  // ---- 4أ: وضع standalone (زي ما الصفحة بتتفتح من الأيقونة على الشاشة الرئيسية) ----
+  for (const w of [360, 390]) {
+    await a.p.emulateMediaFeatures([{ name: 'display-mode', value: 'standalone' }]);
+    await a.p.setViewport({ width: w, height: 780, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    await sleep(1200);
+    const m = await safeEval(a.p, () => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+      sa: getComputedStyle(document.body).paddingLeft }));
+    ok(m && m.sw <= m.cw + 1, `no horizontal scroll in standalone at ${w}px (scrollWidth ${m && m.sw} vs clientWidth ${m && m.cw}, body pad ${m && m.sa})`);
+  }
+  await a.p.emulateMediaFeatures([]);
+
   // ---- 4: مفيش سحب أفقي: الموبايل 390px والديسكتوب 1280px ----
   for (const [w, h] of [[390, 844], [1280, 800]]) {
     await a.p.setViewport({ width: w, height: h, deviceScaleFactor: w < 500 ? 3 : 1, isMobile: w < 500, hasTouch: w < 500 });
