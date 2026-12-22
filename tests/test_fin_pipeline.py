@@ -98,6 +98,40 @@ class FinPipeline(unittest.TestCase):
             self.assertIn(k[0], b["fundamentals"], "المفتاح %s لازم يبقى موجود ولو null" % k[0])
             self.assertIsNone(b["fundamentals"][k[0]])
 
+    def _scan_with_resistance(self, level):
+        """AAA بسعر 100 وATR 3: الستوب على بعد 6 (2 ATR)، مش 2."""
+        saved = U.support_resistance, U.target_from_frames
+        with_plan = U.rules_bridge
+
+        def bridge_without_target(*a, **k):       # زي bh-rules الحقيقي: مفيش هدف من السيرفر = plan فاضية
+            out = with_plan(*a, **k)
+            for z in out["stocks"]:
+                z.update(plan=None, atr=3.0)
+            return out
+        U.rules_bridge = bridge_without_target
+        U.support_resistance = lambda *a, **k: ([], [[level, 1]])
+        U.target_from_frames = lambda p, stop, fr: (
+            {"target": level, "rr": (level - p) / (p - stop), "frame": "1d"}
+            if (level - p) / (p - stop) >= 2 else None)
+        try:
+            rows = self._rows()
+            U.rank_pool(rows, dict(U.CONFIG, **CFG))
+            return {s["ticker"]: s for s in U.api_scan(rows, 1.1)["stocks"]}["AAA"]
+        finally:
+            U.support_resistance, U.target_from_frames = saved
+            U.rules_bridge = with_plan
+
+    def test_no_plan_reason_uses_the_real_stop(self):
+        a = self._scan_with_resistance(106.0)
+        self.assertIsNone(a["plan"])
+        self.assertIn("1:1.00 ", a["planWhy"], "الستوب 2 ATR = 6، والمقاومة على بعد 6")
+
+    def test_a_row_with_a_plan_has_no_no_plan_reason(self):
+        a = self._scan_with_resistance(115.0)
+        self.assertEqual(a["plan"]["target"], 115.0)
+        self.assertFalse(a["planWhy"])
+        self.assertFalse(a.get("noTarget"))
+
     def test_next_earnings_is_published(self):
         """تاريخ النتايج الجاية بيتنشر مع كل صف — الكروت التلاتة بتقراه من البايلود."""
         U.EARN_DATES.clear()

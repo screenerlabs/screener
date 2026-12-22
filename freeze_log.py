@@ -253,10 +253,26 @@ def load_all(path):
     return out
 
 
+def is_live_snap(sn):
+    """الملف متسجل من جلسة شغالة؟ الشكل القديم كان بيكتب الحالة في session بدل state.
+
+    الملف المقفول بيفضل محفوظ زي ما هو (immutable) بس مابيدخلش القياس.
+    """
+    sn = sn or {}
+    state = sn.get("state")
+    if state is None:
+        s = sn.get("session")
+        if isinstance(s, str) and not _DATE_RX.match(s):
+            state = s                                # الشكل القديم: session = "closed" / "open"
+    return state is None or state == LIVE_STATE
+
+
 def first_per_day(snaps):
-    """أول تسجيل لكل (سوق، جلسة، سهم) — عشان العينة ما تتحسبش مرتين."""
+    """أول تسجيل لكل (سوق، جلسة، سهم) من الجلسات الشغالة بس — عشان العينة ما تتحسبش مرتين."""
     seen, rows = set(), []
     for sn in sorted(snaps, key=lambda z: (_snap_session(z) or "", z.get("written_at") or "")):
+        if not is_live_snap(sn):
+            continue
         for r in sn.get("rows") or []:
             key = (_snap_market(sn), _snap_session(sn), r.get("t"))
             if key in seen:
@@ -275,22 +291,19 @@ def row_fin(r):
     return src, n
 
 
+def has_fin_fields(r):
+    """الصف اتسجل بعد إضافة حقول التغطية؟ (صف من بناء أقدم = مش معروف، مش «اتغيّر»)."""
+    return (r or {}).get("finSource") is not None or (r or {}).get("finFacts") is not None
+
+
 def stable_sec_tickers(rows):
-    """الأسهم اللي مصدرها SEC وعدد وقائعها ما اتغيرش من أول تسجيل لحد آخر تسجيل."""
+    """الأسهم اللي مصدرها SEC وعدد وقائعها ما اتغيرش في كل الصفوف اللي فيها حقول التغطية."""
     by = {}
     for r in rows:
-        t = r.get("t")
-        if t:
-            by.setdefault(t, []).append(r)
-    keep = set()
-    for t, rs in by.items():
-        rs = sorted(rs, key=lambda r: (r.get("session") or ""))
-        src, n = row_fin(rs[0])
-        if src != "sec" or n is None:
-            continue
-        if all(row_fin(r) == ("sec", n) for r in rs):
-            keep.add(t)
-    return keep
+        if r.get("t") and has_fin_fields(r):
+            by.setdefault(r["t"], set()).add(row_fin(r))
+    return {t for t, got in by.items()
+            if len(got) == 1 and all(src == "sec" and n is not None for src, n in got)}
 
 
 def _grade_stats(rows, price_after, spy_after, min_samples):
@@ -322,26 +335,50 @@ def performance(snaps, price_after, spy_after, min_samples=10):
     rows = first_per_day(snaps)
     out = _grade_stats(rows, price_after, spy_after, min_samples)
     keep = stable_sec_tickers(rows)
-    sub = [r for r in rows if r.get("t") in keep]
+    sub = [r for r in rows if r.get("t") in keep and has_fin_fields(r)]
     out["stable_sec"] = _grade_stats(sub, price_after, spy_after, min_samples)
     out["stable_sec"]["tickers"] = len(keep)
     out["all"] = {"tickers": len({r.get("t") for r in rows})}
     return out
 
 
-def plan_outcome(rows, price_after):
-    """نتيجة الخطة: هدف ولا ستوب الأول (من بايلود التسجيل نفسه)."""
-    hit, miss, none = 0, 0, 0
+MAX_DAYS = 20                                        # زي RULES.maxDays في bh-rules.js
+
+
+def plan_result(row, bars, max_days=MAX_DAYS):
+    """نتيجة خطة واحدة على الشموع اليومية بعد جلسة التسجيل — نفس قواعد paperStep في bh-rules.js.
+
+    bars: [[date, open, high, low, close, ...], ...] من الأقدم للأحدث.
+    الدخول على فتح أول جلسة بعد التسجيل، والستوب والهدف بنفس المسافة المنشورة من سعر التسجيل.
+    الستوب والهدف في نفس الشمعة = ستوب (الأسوأ).
+    بيرجّع "target" / "stop" / "time" / "open" / "none" (مفيش خطة صالحة).
+    """
+    row = row or {}
+    plan = row.get("plan") or {}
+    px, stop, target = row.get("price"), plan.get("stop"), plan.get("target")
+    if not px or stop is None or target is None or not (stop < px < target):
+        return "none"
+    sess = row.get("session") or ""
+    after = [b for b in (bars or [])
+             if str(b[0])[:10] > sess and all(v is not None for v in b[1:5])][:max_days]
+    if not after:
+        return "open"
+    entry = after[0][1]
+    s, g = entry - (px - stop), entry + (target - px)
+    for b in after:
+        h, l = b[2], b[3]
+        if l <= s:
+            return "stop"
+        if h >= g:
+            return "target"
+    return "time" if len(after) >= max_days else "open"
+
+
+def plan_outcome(rows, bars_after, max_days=MAX_DAYS):
+    """عدد الخطط لكل نتيجة. bars_after(سهم، جلسة) بترجّع الشموع اليومية، مش سعر واحد:
+    السعر الأخير لوحده بيخبّي ستوب اتضرب والسهم رجع بعده."""
+    out = {"target": 0, "stop": 0, "time": 0, "open": 0, "none": 0}
     for r in rows:
-        plan = r.get("plan") or {}
-        p1 = price_after(r.get("t"), r.get("session"))
-        if not plan or p1 is None:
-            none += 1
-            continue
-        if p1 >= (plan.get("target") or 1e18):
-            hit += 1
-        elif p1 <= (plan.get("stop") or -1e18):
-            miss += 1
-        else:
-            none += 1
-    return {"target": hit, "stop": miss, "open_or_none": none}
+        has = bool((r or {}).get("plan"))
+        out[plan_result(r, bars_after(r.get("t"), r.get("session")) if has else None, max_days)] += 1
+    return out

@@ -168,12 +168,64 @@ class Compare(unittest.TestCase):
             self.assertIsNone(res["A"]["avg"])
             self.assertIn("مش متاح", res["A"]["why"])
 
+    PLAN = {"t": "AAA", "session": "2026-12-22", "price": 100.0, "plan": {"target": 110.0, "stop": 95.0}}
+
+    def _out(self, bars, **kw):
+        return F.plan_result(self.PLAN, bars, **kw)
+
     def test_plan_outcome_target_vs_stop(self):
-        rows = [{"t": "AAA", "session": "2026-12-22", "plan": {"target": 110, "stop": 95}},
-                {"t": "BBB", "session": "2026-12-22", "plan": {"target": 25, "stop": 18}}]
-        out = F.plan_outcome(rows, lambda t, s: 112.0 if t == "AAA" else 17.0)
-        self.assertEqual(out["target"], 1)
-        self.assertEqual(out["stop"], 1)
+        rows = [self.PLAN, dict(self.PLAN, t="BBB"), dict(self.PLAN, t="CCC", plan=None)]
+        bars = {"AAA": [["2026-12-23", 100, 111, 99, 110]], "BBB": [["2026-12-23", 100, 101, 94, 96]]}
+        out = F.plan_outcome(rows, lambda t, s: bars[t])
+        self.assertEqual(out, {"target": 1, "stop": 1, "time": 0, "open": 0, "none": 1})
+
+    def test_a_stop_that_recovered_is_still_a_stop(self):
+        self.assertEqual(self._out([["2026-12-23", 100, 101, 94, 96], ["2026-12-24", 97, 112, 97, 111]]), "stop")
+
+    def test_stop_and_target_in_one_bar_counts_as_the_stop(self):
+        self.assertEqual(self._out([["2026-12-23", 100, 111, 94, 105]]), "stop")
+
+    def test_levels_move_to_the_next_open(self):
+        """دخول 104: الستوب 99 والهدف 114 — زي paperStep."""
+        self.assertEqual(self._out([["2026-12-23", 104, 111, 100, 110]]), "open")
+        self.assertEqual(self._out([["2026-12-23", 104, 106, 98.5, 105]]), "stop")
+
+    def test_the_recording_session_bar_is_not_used(self):
+        self.assertEqual(self._out([["2026-12-22", 100, 120, 80, 100]]), "open")
+
+    def test_time_exit_after_max_days(self):
+        flat = [["2027-01-%02d" % i, 100, 101, 99, 100] for i in range(1, 21)]
+        self.assertEqual(self._out(flat), "time")
+        self.assertEqual(self._out(flat[:19]), "open")
+        self.assertEqual(self._out(flat + [["2027-01-21", 100, 120, 99, 119]]), "time")
+
+    def test_matches_paper_step_in_bh_rules(self):
+        """نفس النتيجة من bh-rules.js (المرجع) على 300 مسار عشوائي ثابت."""
+        import random
+        import shutil
+        import subprocess
+        if not shutil.which("node"):
+            self.skipTest("node مش موجود")
+        rnd, cases = random.Random(7), []
+        for _ in range(300):
+            p, bars = 100.0, []
+            for i in range(rnd.randint(1, 25)):
+                o = p * (1 + rnd.gauss(0, .015))
+                c = o * (1 + rnd.gauss(0, .02))
+                bars.append([(dt.date(2026, 12, 23) + dt.timedelta(days=i)).isoformat(), o,
+                             max(o, c) * 1.005, min(o, c) * .995, c, 1000])
+                p = c
+            cases.append(bars)
+        js = ("const R=require('./bh-rules.js'),C=JSON.parse(require('fs').readFileSync(0,'utf8'));"
+              "console.log(JSON.stringify(C.map(b=>{const z=R.paperStep(R.paperFromSignal({t:'AAA',x:{price:100,grade:'A'}},"
+              "'2026-12-22',{plan:{stop:95,target:110}}),b);return z.status==='closed'?z.closeWhy:z.status})))")
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        want = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(cases), text=True,
+                                         capture_output=True, check=True, cwd=root).stdout)
+        got = [self._out(b) for b in cases]
+        self.assertEqual(got, want)
+        self.assertTrue({"stop", "target"} <= set(want))
+
 
 class FinCoverage(unittest.TestCase):
     """مصدر المالية وعدد الوقائع: بيتكتبوا في الصفوف الجديدة، والقارئ بيفهم الغياب."""
@@ -230,6 +282,26 @@ class FinCoverage(unittest.TestCase):
                 {"t": "S1", "grade": "A", "price": 101.0, "session": "2026-12-23", "finSource": "sec", "finFacts": 6},
                 {"t": "S2", "grade": "A", "price": 101.0, "session": "2026-12-23", "finSource": "sec", "finFacts": 5}]}]
         self.assertEqual(F.stable_sec_tickers(F.first_per_day(snaps)), {"S1"})
+
+    def test_closed_session_file_is_kept_but_not_measured(self):
+        """ملف 21 ديسمبر اتسجل والسوق مقفول: محفوظ، ومابيدخلش أي قياس."""
+        folder = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "freeze")
+        with open(os.path.join(folder, "2026-12-21.01.json"), encoding="utf-8") as f:
+            closed = json.load(f)
+        self.assertFalse(F.is_live_snap(closed))
+        self.assertEqual(F.first_per_day([closed]), [])
+        t = closed["rows"][0]["t"]
+        pay = payload("2026-12-22T15:00:00Z", tickers=(t,))
+        pay["stocks"][0].update(finSource="sec", finFacts=6)
+        self.assertEqual(F.stable_sec_tickers(F.first_per_day([closed, F.snapshot(pay, "x")])), {t})
+
+    def test_rows_from_a_build_without_the_fields_do_not_empty_the_slice(self):
+        old = F.snapshot(payload("2026-12-22T15:00:00Z", tickers=("S1",)), "old")
+        pay = payload("2026-12-23T15:00:00Z", tickers=("S1",))
+        pay["stocks"][0].update(finSource="sec", finFacts=6)
+        res = F.performance([old, F.snapshot(pay, "new")], lambda t, s: 110.0, lambda s: 0.01, min_samples=1)
+        self.assertEqual(res["stable_sec"]["tickers"], 1)
+        self.assertEqual(res["stable_sec"]["A"]["n"], 1, "الصف اللي من غير الحقول مايدخلش الشريحة")
 
     def test_the_restored_artifact_is_untouched(self):
         """ملف 21 ديسمبر المسترجع ما بيتعدلش — immutable."""

@@ -723,8 +723,8 @@ def rank_pool(rows, cfg):
             else:
                 near = above[0]
                 dist = (near - px) / px * 100 if px else None
-                stop = max(px - 2 * A, px * 0.98) if (px and A) else None
-                risk = (px - stop) if (px and stop) else None
+                # نفس دالة الستوب بتاعة الخطة — كانت max(px-2ATR, 0.98·px) = سقف 2% مش أرضية، فالـrr كان بيطلع أكبر من الحقيقي
+                risk = stop_distance(px, A, cfg["STOP_FLOOR_PCT"]) if (px and A) else None
                 if risk and risk > 0:
                     rr = (near - px) / risk
                     why = ("أقرب مقاومة يومي %.2f بعيدة %.1f%% وبتدي 1:%.2f بس — أقل من 1:2، فمفيش خطة"
@@ -778,6 +778,8 @@ def rank_pool(rows, cfg):
                          "rr": _hit["rr"], "targetFrame": _hit["frame"], "maxDays": base.get("maxDays") or 20,
                          "stopFloor": "2% of price" if cfg["STOP_FLOOR_PCT"] * P > 2 * A else "2 ATR",
                          "riskBudget": cfg["RISK_PER_NAME"], "capital": cfg["BOOK_CAPITAL"]})
+            # فيه خطة = مفيش «سبب عدم وجود خطة»
+            r["planWhy"] = r["noTarget"] = None
             # IBKR بيسمح بأسهم كسرية: الحجم على مخاطرة ثابتة، والمركز مسقوف عند 25% من رأس المال
             stop_pct = dist / P if P else None
             if stop_pct:
