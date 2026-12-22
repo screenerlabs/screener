@@ -19,6 +19,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+/* قفل الحركة الجانبية للصفحة على الموبايل. كان فيه سببين:
+   1) الصفحة RTL، فأي عنصر أعرض من الشاشة بيزق الصفحة كلها بعرض الزيادة. الـclip على body لوحده بيتنقل للـviewport
+      وما بيمنعش ده؛ لازم يبقى على html كمان.
+   2) في التطبيق المفتوح من الشاشة الرئيسية، WebKit بيسيب الصفحة تتسحب بالصباع (rubber-band) من غير أي زيادة: webkit.org/b/214781.
+   اللي بيتسحب بالعرض جوه مكانه بس: التابات (.tabs) والشارت (.chbox). الاختبار: ci/mobile_overflow.mjs */
+html{overflow-x:hidden;overflow-x:clip}
+html,body{overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+html.zoomed,html.zoomed body{touch-action:auto}   /* اللي مكبّر بصوابعه لازم يعرف يتحرك في كل اتجاه */
+.tabs,.chbox{overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
 .num{direction:ltr;unicode-bidi:isolate}
 .num,.tk{font-family:"Sofia Sans Condensed","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
 a{color:inherit}
@@ -26,6 +35,10 @@ button,input,select{font:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* الصفحة مكبّرة؟ نفتح السحب في كل اتجاه، ولما ترجع لحجمها نقفله تاني */
+if (window.visualViewport) visualViewport.addEventListener("resize", () => document.documentElement.classList.toggle("zoomed", visualViewport.scale > 1.01));
+</script>
 </head>
 <body>
 
