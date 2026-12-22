@@ -5,7 +5,7 @@
   var VERSION = 1;
   var KEYS = ['us-screener.v1', 'us-screener.v1.capital', 'us-screener.v1.riskPct',
     'us-screener.v1.mkt', 'us-screener.v1.hideNA', 'bh.theme', 'bh.strat', 'bh.lang',
-    'bh.hawk', 'bh.filt', 'bh.accSide', 'bh.pmvol'];
+    'bh.hawk', 'bh.filt', 'bh.accSide', 'bh.pmvol', 'bh.tvLayout'];
 
   function build(store, cloud, now) {
     var local = {};

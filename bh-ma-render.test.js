@@ -221,6 +221,17 @@ await t("شارت الكارت: كل المستويات المنشورة مست�
   assert.ok(ctx.svgChart(bars, { t: "TST", price: 54.4, x: {} }).indexOf("مفيش مستويات دعم أو مقاومة منشورة") >= 0, "من غير مستويات لازم يتقال");
 });
 
+await t("لينك الـlayout: بيتقبل لينك layout بس، مش فكرة منشورة ولا رمز", () => {
+  const f = v => vm.runInContext("tvLayoutId(" + JSON.stringify(v) + ")", ctx);
+  let ok = true; try { f(""); } catch (e) { ok = false; }
+  if (!ok) { const src = /const tvLayoutId = .*;/.exec(page)[0]; vm.runInContext(src.replace("const ", "var "), ctx); }
+  assert.strictEqual(f("https://www.tradingview.com/chart/3jUkqZqY/"), "3jUkqZqY");
+  assert.strictEqual(f(" https://ar.tradingview.com/chart/3jUkqZqY/?symbol=EGX%3ACOMI "), "3jUkqZqY");
+  assert.strictEqual(f("https://www.tradingview.com/chart/AAPL/3jUkqZqY-idea/"), null);
+  assert.strictEqual(f("https://evil.example/tradingview.com/chart/3jUkqZqY/"), null);
+  assert.strictEqual(f("https://www.tradingview.com/chart/?symbol=AAPL"), null);
+});
+
 /* WM يوم 22 ديسمبر: كارت A بشرط مكان المدى والمصادر، وعليه «بيانات ناقصة · 81» */
 const WM = { ticker: "WM", name: "Waste Management, Inc.", price: 237.75, changePct: 0.99, priceDate: "2026-12-22", chgDate: "2026-12-22",
   grade: "A", fin: 81, atr: 3.93, atrPct: 1.65, hi52: 0.9513, plan: null, planWhy: "أقرب مقاومة يومي 247.97 بعيدة 4.3% — مفيش خطة",
@@ -253,6 +264,11 @@ await t("ملخص كل قسم تحت عنوانه", () => {
   assert.ok(of("القوة المالية").startsWith("الدرجة المالية 81"), of("القوة المالية"));
   assert.ok(of("الفحوصات الفنية").includes("ATR 3.93"), of("الفحوصات الفنية"));
   assert.ok(of("الأخبار").includes("خبر"), of("الأخبار"));
+});
+
+await t("لينك TradingView بيفتح على نفس فريم شارت الكارت", () => {
+  assert.ok(ctx.maCard(payloadRow(), 0).includes("?symbol=OHI&interval=D"), "الأكثر نشاطاً يومي");
+  assert.ok(ctx.dayLongCard(scanRow(), 0, "long").includes("&interval=5\""), "الجاينرز 5 دقايق");
 });
 
 console.log(n + " tests passed");
