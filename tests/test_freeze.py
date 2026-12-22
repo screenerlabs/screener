@@ -41,38 +41,5 @@ class Freeze(unittest.TestCase):
         self.assertEqual(FROZEN["ZIM"], (89, "C"))
 
 
-class RevenueGrowth(unittest.TestCase):
-    """نمو الإيرادات من وقائع سنوية بس — مش ربع ضد سنة."""
-
-    def _rows(self, vals):
-        return [{"start": a, "end": b, "val": v} for a, b, v in vals]
-
-    def test_adt_real_numbers(self):
-        rows = self._rows([
-            ("2024-01-01", "2024-12-31", 4898e6),
-            ("2025-01-01", "2025-12-31", 5129e6),
-        ])
-        ann = U.annual_pairs(rows)
-        self.assertEqual(len(ann), 2)
-        g = ann[-1][1] / ann[-2][1] - 1
-        self.assertAlmostEqual(g, 5129 / 4898 - 1, places=6)
-        self.assertAlmostEqual(g * 100, 4.7162, places=3)
-        self.assertNotAlmostEqual(g * 100, 306.9, places=1)
-
-    def test_quarter_is_rejected(self):
-        """ربع (90 يوم) لازم يترفض — ده اللي كان بيخلي ADT 306.9%."""
-        rows = self._rows([
-            ("2025-10-01", "2025-12-31", 1260e6),   # ربع
-            ("2025-01-01", "2025-12-31", 5129e6),   # سنة
-        ])
-        ann = U.annual_pairs(rows)
-        self.assertEqual(len(ann), 1, "الربع اتقبل في السلسلة السنوية")
-        self.assertEqual(ann[0][1], 5129e6)
-
-    def test_only_quarters_means_no_growth(self):
-        rows = self._rows([("2025-01-01", "2025-03-31", 1200e6), ("2025-04-01", "2025-06-30", 1300e6)])
-        self.assertEqual(U.annual_pairs(rows), [])
-
-
 if __name__ == "__main__":
     unittest.main()

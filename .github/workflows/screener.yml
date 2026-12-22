@@ -24,7 +24,7 @@ on:
 
 permissions:
   contents: write        # عشان سجل التجميد يتكوميت في data/freeze بعد كل نشر
-  actions: read
+  actions: write         # إعادة التشغيل لو main اتقدّم وقت الفحص، وتشغيل لوحة مصر
   pages: write
   id-token: write
 
@@ -241,8 +241,9 @@ jobs:
           gh workflow run egx.yml --ref main && echo "dispatched the EGX screener"
           exit 0
 
+      # بعد نشر ناجح بس: سجل لوحة محدش شافها ما يدخلش القياس
       - name: Commit the freeze log
-        if: always()
+        if: always() && (steps.deploy1.outcome == 'success' || steps.deploy2.outcome == 'success')
         run: |
           git config user.name screenerlabs
           git config user.email 370407756+screenerlabs@users.noreply.github.com
@@ -253,7 +254,8 @@ jobs:
           fi
           git commit -m "freeze log: $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push && exit 0
+            git pull --rebase --autostash -X theirs origin main && git push && exit 0   # theirs = كوميت الرن ده
+            git rebase --abort || true
             sleep 5
           done
           echo "::error::سجل التجميد ما اتكوميتش على main"
@@ -291,11 +293,22 @@ jobs:
           echo "::error::ملفات الصفحة مش كلها راجعة 200 من الحي بعد النشر"
           exit 1
 
+      # كود جديد اترفع على main وقت الفحص = الفحص ده ما اتنشرش. نعيده فوراً على آخر main بدل ما اللوحة تستنى
+      - name: Scan again when main moved during this run
+        if: always() && steps.prep.outputs.publish == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          HEAD=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$HEAD" = "$GITHUB_SHA" ]; then echo "main did not move - no re-run"; exit 0; fi
+          gh workflow run screener.yml --ref main -f mode=full
+          echo "::notice::main اتقدّم وقت الفحص — اتطلب فحص جديد على ${HEAD:0:7}"
+
       - name: Report the deploy
         if: always()
         run: |
           if [ "${{ steps.prep.outputs.publish }}" = "false" ]; then
-            echo "not published: the live site already runs a newer commit"
+            echo "::warning::الفحص خلص بس ما اتنشرش (السبب في خطوة منع الرجوع) — الموقع لسه على النسخة اللي قبله"
           elif [ "${{ steps.deploy1.outcome }}" = "success" ] || [ "${{ steps.deploy2.outcome }}" = "success" ]; then
             echo "published: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}"
           else

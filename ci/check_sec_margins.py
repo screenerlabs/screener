@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""هامش الربح والنمو اللي بنحسبهم من SEC مقابل القوائم السنوية في ياهو، على أسهم اللوحة المنشورة.
+
+بيشتغل بإيد من workflow «probe» (قراءة بس، مفيش نشر). بيطبع كل سهم الفرق فيه كبير، مع الرقم المنشور حالياً.
+
+  python3 ci/check_sec_margins.py [--sample 100]
+"""
+import argparse
+import json
+import os
+import random
+import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import us_screener as U  # noqa: E402
+
+BOARD = "https://screenerlabs.github.io/screener/data/api/scan.json"
+YAHOO = ("https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/%s"
+         "?type=annualTotalRevenue,annualOperatingRevenue,annualNetIncome&period1=1500000000&period2=%d")
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def yahoo(sym):
+    """(آخر سنة، الهامش، نمو الإيرادات) أو None."""
+    try:
+        res = get(YAHOO % (sym, int(time.time())))["timeseries"]["result"]
+    except Exception as e:
+        print("  yahoo %s: %s" % (sym, e))
+        return None
+    d = {}
+    for r in res:
+        k = r["meta"]["type"][0]
+        d[k] = {x["asOfDate"]: x["reportedValue"]["raw"] for x in r.get(k) or [] if x}
+    rev, ni = d.get("annualTotalRevenue") or d.get("annualOperatingRevenue") or {}, d.get("annualNetIncome") or {}
+    both = sorted(set(rev) & set(ni))
+    if not both or not rev[both[-1]]:
+        return None
+    return both[-1], ni[both[-1]] / rev[both[-1]], U._yearly_growth(rev)
+
+
+def far(a, b):
+    return a is not None and b is not None and abs(a - b) > max(0.03, 0.25 * abs(b))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sample", type=int, default=100)
+    a = ap.parse_args()
+    rows = [s for s in get(BOARD)["stocks"] if s.get("finSource") == "sec"]
+    ab = [s for s in rows if s.get("grade") in ("A", "B")]
+    rest = [s for s in rows if s.get("grade") not in ("A", "B")]
+    random.seed(1)
+    U.sec_cik("AAPL")                    # قايمة الـCIK مرة واحدة قبل الخيوط
+    for name, part in (("A/B", ab), ("sample", random.sample(rest, min(a.sample, len(rest))))):
+        with ThreadPoolExecutor(4) as ex:
+            res = list(ex.map(lambda s: (s, U.sec_fundamentals(s["ticker"]) or {}, yahoo(s["ticker"])), part))
+        got = [r for r in res if r[2]]
+        bad = [r for r in got if far(r[1].get("pm"), r[2][1])]
+        was = sum(far((s.get("fundamentals") or {}).get("profitMargin"), y[1]) for s, _f, y in got)
+        print("%s: %d compared | margin far from Yahoo: now %d, published board %d | no margin now: %d | no SEC data: %d"
+              % (name, len(got), len(bad), was, sum(r[1].get("pm") is None for r in got), sum(not r[1] for r in got)))
+        for s, f, y in bad:
+            print("  %-6s %s sec %.3f yahoo %.3f (%s) published %s" % (
+                s["ticker"], s.get("grade"), f["pm"], y[1], y[0], (s.get("fundamentals") or {}).get("profitMargin")))
+        g = [(s["ticker"], round(f["rg"], 3), round(y[2], 3)) for s, f, y in got
+             if f.get("rg") is not None and y[2] is not None and abs(f["rg"] - y[2]) > 0.1]
+        print("  revenue growth off by more than 10 points: %d %s" % (len(g), g[:15]))
+
+
+if __name__ == "__main__":
+    main()
