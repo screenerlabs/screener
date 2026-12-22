@@ -28,6 +28,21 @@ for (const c of Z) {
   if (c.exp.entry != null && r.best) { eq(r.best.top, c.exp.entry, 1e-4, "zone entry " + c.t); eq(r.best.bot * 0.995, c.exp.stop, 1e-4, "zone stop " + c.t); eq(r.best.tfs.length, c.exp.ntf, 0, "zone tfs " + c.t); }
   if (r.plan) { is(r.plan.loss <= 25 + 1.2 && Math.abs((r.plan.target - r.plan.entry) / (r.plan.entry - r.plan.stop) - 4) < (r.plan.entry < 3 ? 0.06 : 0.02), "zone plan 1:4 " + c.t); }
 }
+// 5b) drawing-only rectangles: closed candles only, and a rectangle stays while the price is inside it
+for (const c of Z) {
+  const last = c.bars5m[c.bars5m.length - 1], asOf = last[0] * 1000 + 120e3;   // 2 minutes into the last 5-minute candle
+  const base = JSON.stringify(D.drawZones({ bars5m: c.bars5m, daily: c.daily, price: c.price, asOf }));
+  const wild = c.bars5m.slice(0, -1).concat([[last[0], last[1], last[1] * 1.3, last[1] * 0.7, last[1] * 1.1, last[5]]]);
+  is(JSON.stringify(D.drawZones({ bars5m: wild, daily: c.daily, price: c.price * 1.1, asOf })) === base, "a forming candle moved a rectangle: " + c.t);
+}
+{
+  const day = "2026-12-22", t0 = Date.parse(day + "T14:30:00Z") / 1000, B = [];
+  const add = (o, h, l, cl) => B.push([t0 + B.length * 300, o, h, l, cl, 1000]);
+  [[10, 10.1, 9.9, 10], [10, 10.2, 9.9, 10.1], [10.1, 10.8, 10, 10.5], [10.5, 10.6, 10.2, 10.3], [10.3, 10.4, 10.1, 10.2], [10.2, 10.65, 10.1, 10.6]].forEach(x => add(...x));
+  const at = () => D.drawZones({ bars5m: B, daily: [], asOf: (t0 + B.length * 300) * 1000 }).near.find(z => z.tf === "5m" && z.kind === "res");
+  is(at() && at().lo === 10.5 && at().hi === 10.8, "resistance stays while the price is inside it");
+  add(10.6, 11, 10.6, 10.95); is(!at(), "resistance goes once a candle closes above it");
+}
 // 6) news, offering, bankruptcy
 let k = D.catalyst({ news: [{ title: "Acme receives FDA approval for lead drug" }], filings: [] }, "2026-12-18"); is(k.hasNews && k.tone === "pos" && !k.offering && !k.bankrupt, "news pos");
 k = D.catalyst({ news: [{ title: "Acme announces $10 million registered direct offering" }], filings: [] }, "2026-12-18"); is(k.offering, "offering headline");

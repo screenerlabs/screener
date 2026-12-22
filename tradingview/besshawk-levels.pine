@@ -46,12 +46,14 @@ tradeTime() =>
     int hr = na
     int mi = na
     bool dated = false
+    bool short12 = false
     array<string> parts = tradeParts()
     for [i, part] in parts
         if i > 0 and str.contains(part, ":")
             array<string> c = str.split(part, ":")
             if c.size() == 2
                 hr := int(str.tonumber(c.get(0)))
+                short12 := str.length(c.get(0)) == 1 or hr == 10
                 mi := int(str.tonumber(c.get(1)))
         else if i > 0 and str.contains(part, "-")
             array<string> c = str.split(part, "-")
@@ -62,8 +64,8 @@ tradeTime() =>
                 dated := true
     int t = na
     if not na(hr) and not na(mi)
-        // الموبايل بنظام 12 ساعة: 9:30 والسوق شغال معناها 21:30
-        if hr >= 1 and hr <= (isEgx ? 4 : 10)
+        // الموبايل بنظام 12 ساعة: 9:30 والسوق شغال معناها 21:30. السطر المنسوخ من الموقع (09:30) بيتقري زي ما هو
+        if short12 and hr >= 1 and hr <= (isEgx ? 4 : 10)
             hr += 12
         t := timestamp(TRADE_TZ, yy, mo, dd, hr, mi)
         if not dated and t > timenow
