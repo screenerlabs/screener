@@ -2910,10 +2910,14 @@ function marketEventsLine() {
 /* قراية Claude للخبر (news_ratings.py): أهم خبر متقيّم عند السهم. عرض بس، ومالهاش أي تأثير على الاختيار أو الخطة أو الترتيب */
 const AI_IMP = { high: ["مهم جداً", "High importance"], medium: ["أهمية متوسطة", "Medium importance"], low: ["أهمية ضعيفة", "Low importance"], routine: ["خبر روتيني", "Routine"] };
 const AI_DIR = { up: ["دعم للسعر ▲", "Supports the price ▲"], down: ["ضغط على السعر ▼", "Weighs on the price ▼"], unclear: ["الاتجاه مش واضح", "Direction unclear"], none: ["من غير تأثير متوقع", "No effect expected"] };
-function aiNewsHTML(t, gainer) {
+/* أهم خبر Claude قراه للسهم: اللي عن الشركة نفسها الأول، وبعده الأهمية */
+function aiPick(t) {
   const rank = ["high", "medium", "low", "routine"];
-  const it = ((newsOf(t) || {}).items || []).filter(x => x && x.ai && AI_IMP[x.ai.imp] && AI_DIR[x.ai.dir])
-    .sort((a, b) => (a.ai.about === "other") - (b.ai.about === "other") || rank.indexOf(a.ai.imp) - rank.indexOf(b.ai.imp) || String(b.at || "").localeCompare(String(a.at || "")))[0];
+  return ((newsOf(t) || {}).items || []).filter(x => x && x.ai && AI_IMP[x.ai.imp] && AI_DIR[x.ai.dir])
+    .sort((a, b) => (a.ai.about === "other") - (b.ai.about === "other") || rank.indexOf(a.ai.imp) - rank.indexOf(b.ai.imp) || String(b.at || "").localeCompare(String(a.at || "")))[0] || null;
+}
+function aiNewsHTML(t, gainer) {
+  const it = aiPick(t);
   if (!it) return gainer && state.news ? `<p class="small" data-ainews="wait">${L("Claude لسه ما قراش أخبار السهم ده. القراية 3 مرات في يوم التداول.", "Claude hasn't read this stock's news yet. It reads three times each trading day.")}</p>` : "";
   const a = it.ai, link = /^https?:\/\//i.test(it.link || "") ? it.link : "";
   const head = esc(String(it.headline || "").slice(0, 150));
@@ -4317,6 +4321,9 @@ const sevNewsHTML = (r) => {
 const newsHTML = (g, row) => {
   const nw = g && g.news, m = nw && nw.main;
   if (!m) return `<p class="small"><b>${L("الخبر", "News")}</b> — ${L("مفيش خبر منشور (مفيش صفقة من غير خبر)", "no published headline (no trade without one)")}</p>`;
+  /* كارت الجاينرز (row.g) بيعرض تحته قراية Claude: لو موجودة، مفيش شرح أوتوماتيك جنبها يتكلم عن خبر تاني */
+  const read = row && row.g === g ? aiPick(row.t) : null, by = m.publisher ? ` <small>· ${esc(m.publisher)}</small>` : "";
+  if (read) return String(read.headline || "").trim() === String(m.title || "").trim() ? "" : `<p class="small"><b>${L("آخر عنوان", "Latest headline")}</b> ${esc(String(m.title || "").slice(0, 150))}${by}</p>`;
   return `<p class="small"><b>${L("الخبر", "News")}</b> <span class="chip">${esc(L(BHPlay.NEWS_AR[m.type] || m.type, m.type))}</span> <span class="chip ${m.impact === "high" ? "good" : ""}">${L(...(NEWS_IMPACT_AR[nw.impact] || [nw.impact, nw.impact]))}</span> ${esc(String(m.title || "").slice(0, 150))}${m.publisher ? ` <small>· ${esc(m.publisher)}</small>` : ""}</p>${newsExplainHTML(g, row || g)}`;
 };
 const orbHTML = g => {
