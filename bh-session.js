@@ -71,11 +71,15 @@
     const want = c.phase === 'open' && c.min < OPEN[market] + (graceMin || 0) ? prevSession(market, c.date) : c.date;
     return { stale: !d || d < want, date: d, want };
   }
+  /* الجلسة اللي قايمة اتفحصت وقتها بتتكلم عنها. من بداية ما قبل الفتح بنبقى في اليوم الجديد، فقايمة امبارح تسقط */
+  function scanSession(market, at) { const c = current(market, at); return c.phase === 'premarket' ? c.today : c.date; }
+  /* قايمة محفوظة في المتصفح: تنفع تتعرض دلوقتي؟ من غير وقت فحص = لأ */
+  function scanExpired(market, at, now) { return !(at > 0) || scanSession(market, at) !== scanSession(market, now); }
   /* صف واحد: النسبة null لو تاريخها مش نفس تاريخ السعر */
   function row(r, fileDate) {
     const priceDate = (r && r.priceDate) || fileDate || null, chgDate = (r && r.chgDate) || fileDate || null;
     const ok = !!priceDate && priceDate === chgDate;
     return { priceDate, chgDate, ok, chg: ok && r.changePct != null ? r.changePct : null };
   }
-  return { HOLIDAYS, US_HALF, clock, isSession, prevSession, current, sessionOf, isCopy, preopenProblem, preopenRefusal, boardStale, row };
+  return { HOLIDAYS, US_HALF, clock, isSession, prevSession, current, sessionOf, isCopy, preopenProblem, preopenRefusal, boardStale, scanSession, scanExpired, row };
 });

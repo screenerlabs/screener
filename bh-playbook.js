@@ -222,6 +222,34 @@
     return Object.assign(out, m, { status: m.plan ? "waitBreak" : m.status, order: m.plan ? "buyStop" : null });
   }
 
+  /* ---------- gap candle drawing (display only: it never touches the pick, the plan or the rank) ----------
+     On a stock that opened 10%+ up: the first 5-minute candle [lo, hi], and the older daily swing zones it meets walking back in time.
+     support = [low, body bottom] of a swing low that crosses the candle's low; resistance = [body top, high] of a swing high that crosses its high.
+     cross: true = the most recent zone that crosses the edge | false = none crosses, so the nearest one outside it (10% under / 20% over).
+     Backtest, Dec 2024 to Dec 2026: buying at these levels lost money, so they are a reading aid.
+     o: {bars (today, 5m), daily (before today, rows [date,o,h,l,c]), prevClose} -> null when there is no gap or no 9:30 bar */
+  function gapZones(o) {
+    const tb = (o && o.bars) || [], pc = num(o && o.prevClose), b0 = tb[0];
+    if (!b0 || !(pc > 0) || D.slotOf(b0.t) !== 0) return null;
+    const gap = b0.o / pc - 1, lo = b0.l, hi = b0.h;
+    if (gap < RULES.gainers.minGap - 1e-9 || !(lo > 0) || !(hi >= lo)) return null;
+    const d = ((o && o.daily) || []).filter(r => Array.isArray(r) && [1, 2, 3, 4].every(i => num(r[i]) > 0)), K = 3, S = [], R = [];
+    for (let i = K; i < d.length - K; i++) {
+      const w = d.slice(i - K, i + K + 1), r = d[i];
+      if (r[3] === Math.min(...w.map(x => x[3]))) S.push({ i, date: r[0], lo: r[3], hi: Math.min(r[1], r[4]) });
+      if (r[2] === Math.max(...w.map(x => x[2]))) R.push({ i, date: r[0], lo: Math.max(r[1], r[4]), hi: r[2] });
+    }
+    const pick = (list, cross, near, better) => {
+      const c = list.filter(cross).pop();
+      if (c) return Object.assign({ cross: true }, c);
+      const q = list.filter(near).sort((a, b) => better(a, b) || b.i - a.i)[0];
+      return q ? Object.assign({ cross: false }, q) : null;
+    };
+    return { gap: r2(gap * 100), lo, hi, t: b0.t, days: d.length,
+      sup: pick(S, z => z.lo < lo && z.hi >= lo, z => z.hi < lo && z.hi >= lo * 0.9, (a, b) => b.hi - a.hi),
+      res: pick(R, z => z.lo <= hi && z.hi > hi, z => z.lo > hi && z.lo <= hi * 1.2, (a, b) => a.lo - b.lo) };
+  }
+
   /* ---------- GAINERS ----------
      s: {prevClose, prePrice, preHigh, daily, news, filings, bars5m (when the session is open), session?} */
   function gainers(s, asOf) {
@@ -368,5 +396,5 @@
   const NEWS_AR = { bankruptcy: "إفلاس/شطب", offering: "طرح أسهم", legal: "قضية/تحقيق", merger: "استحواذ/اندماج", fda: "FDA/تجارب", earnings: "نتايج أعمال",
     guidance: "توقعات", contract: "عقد/شراكة", analyst: "محللين", product: "منتج", other: "خبر تاني" };
 
-  return { RULES, TYPES, IMPACT, newsRead, EXPLAIN, explain, orb, gainers, gainersRank, confluence, target, buildPlan, bounceConfirmed, punch, punchRank, WHY_AR, NEWS_AR };
+  return { RULES, TYPES, IMPACT, newsRead, EXPLAIN, explain, orb, gapZones, gainers, gainersRank, confluence, target, buildPlan, bounceConfirmed, punch, punchRank, WHY_AR, NEWS_AR };
 });

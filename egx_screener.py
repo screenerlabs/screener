@@ -20,6 +20,7 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+import bh_regime
 import bh_session
 from us_screener import (CONFIG, clean, forecast_ranges, log, monte_carlo_touch, num,
                          publish_json, r2, rebound_block, score_metrics, stamp,
@@ -72,24 +73,7 @@ def index_regime(idx):
     """حالة السوق المصري بنفس حساب الأمريكي: المستوى مقابل متوسط 50 و200 + حركة 5 جلسات + حركة النهارده."""
     lv, m50, m200 = num(idx.get("close")), num(idx.get("ma50")), num(idx.get("ma200"))
     c1, c5, c20 = num(idx.get("chg")), num(idx.get("chg5")), num(idx.get("chg1m"))
-    parts = []
-    if lv is not None and m50 is not None:
-        parts.append(1 if lv > m50 else -1)
-    if lv is not None and m200 is not None:
-        parts.append(1 if lv > m200 else -1)
-    if c5 is not None:
-        parts.append(1 if c5 >= 1.5 else -1 if c5 <= -1.5 else 0)
-    if c1 is not None:
-        parts.append(2 if c1 >= 1.5 else 1 if c1 >= .5 else -2 if c1 <= -1.5 else -1 if c1 <= -.5 else 0)
-    st = None
-    if len(parts) >= 2:
-        sc = sum(parts)
-        st = "up" if sc >= 2 else "down" if sc <= -2 else "side"
-        if c1 is not None and c5 is not None:
-            if c1 >= 1 and c5 >= 1.5:
-                st = "up"
-            elif c1 <= -1 and c5 <= -1.5:
-                st = "down"
+    st = bh_regime.state(lv, m50, m200, c1, c5)
     return {"index": "EGX30", "state": st, "level": lv, "ma50": m50, "ma200": m200,
             "chg1": c1, "chg5": c5, "chg20": c20,
             "note": "من EGX30 — بيانات TradingView (بتتأخر 15 دقيقة وقت الجلسة)"}
@@ -367,7 +351,7 @@ def day_moves(rows, now, state):
     ts = [int(r["tv"].get("time") or 0) for r in rows if r.get("tv")]
     data_t = max(ts) if ts else 0
     start = dt.datetime.combine(now.date(), dt.time(10, 0), tzinfo=CAIRO).timestamp()
-    stale = (state != "open") or (data_t < start)
+    stale = data_t < start      # بعد الإقفال حركة جلسة النهارده لسه صحيحة. الأقدم من افتتاح النهارده بس هو القديم
     out = {"basis": "open", "dataTime": dt.datetime.fromtimestamp(data_t, CAIRO).strftime("%Y-%m-%d %H:%M") if data_t else None,
            "stale": bool(stale), "gainers": [], "losers": [],
            "note": ("بيانات TradingView لسه على جلسة " + dt.datetime.fromtimestamp(data_t, CAIRO).strftime("%Y-%m-%d %H:%M"))
@@ -389,6 +373,26 @@ def day_moves(rows, now, state):
             out["losers"].append(item)
     out["gainers"].sort(key=lambda x: -x["fromOpen"])
     out["losers"].sort(key=lambda x: x["fromOpen"])
+    return out
+
+
+def _frac(pct):
+    v = num(pct)
+    return round(v / 100, 6) if v is not None else None
+
+
+def _card_levels(r):
+    """مستويات الكارت: دعم تحت السعر ومقاومة أبعد من 0.5% فوقه بس — نفس شرط بوابة النشر (verify_page.py)."""
+    P, lv, out = num(r.get("price")), r.get("levels") or {}, {}
+    if not P:
+        return {}
+    for k in ("dS", "dR", "wS", "wR"):
+        keep = []
+        for z in lv.get(k) or []:
+            v = num(z[0] if isinstance(z, (list, tuple)) else z)
+            if v and (v < P if k.endswith("S") else v >= P * 1.005):
+                keep.append(z)
+        out[k] = keep
     return out
 
 
@@ -435,7 +439,7 @@ def api_scan(rows, idx, now, moves=None):
                     "fin": (r.get("finBits") or {}).get("pts") if r.get("hasFin") else None,
                     # نفس شكل الحقول المالية بتاع الأمريكي، عشان البوابة والكارت يقرروا بنفس القاعدة
                     "fundamentals": {"pe": (r.get("finBits") or {}).get("pe"), "pb": (r.get("finBits") or {}).get("pb"),
-                                     "roe": (r.get("finBits") or {}).get("roe"),
+                                     "roe": _frac((r.get("finBits") or {}).get("roe")),   # TradingView بيبعتها نسبة مئوية، والكارت بيضرب في 100
                                      "profitMargin": (r.get("m") or {}).get("pm"),
                                      "revenueGrowth": (r.get("m") or {}).get("rg"),
                                      "earningsGrowth": (r.get("m") or {}).get("eg"),
@@ -445,6 +449,10 @@ def api_scan(rows, idx, now, moves=None):
                     "noFin": not r.get("hasFin"), "finFetch": r.get("finFetch"), "barsFetch": r.get("barsFetch"),
                     "pe": (r.get("finBits") or {}).get("pe"),
                     "pb": (r.get("finBits") or {}).get("pb"), "roe": (r.get("finBits") or {}).get("roe"),
+                    "dayHigh": r.get("dayH"), "dayLow": r.get("dayL"), "week52High": r.get("h52"), "week52Low": r.get("l52"),
+                    "hi52": round(r["price"] / r["h52"], 4) if num(r.get("price")) and num(r.get("h52")) else None,
+                    "atrPct": round(r["atr"] / r["price"] * 100, 4) if num(r.get("atr")) and num(r.get("price")) else None,
+                    "levels": _card_levels(r),
                     "sector": r.get("sector"), "atr": r.get("atr"), "plan": r.get("egxPlan"),
                     "planWhy": "" if r.get("egxPlan") else egx_plan_why(r),
                     "sup": _near((r.get("levels") or {}).get("dS"), r.get("price"), "below"),

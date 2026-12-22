@@ -115,7 +115,7 @@ def one_gainer(p):
         if not items:
             rec["note"] = "no news in the last 4 days"
     except Exception as e:
-        rec["note"] = f"yahoo failed: {str(e)[:60]}"
+        rec.update(note=f"yahoo failed: {str(e)[:60]}", failed=True)
     time.sleep(0.3)
     return rec
 
@@ -173,9 +173,25 @@ def one(t, delay):
         if not keep:
             rec["note"] = f"no news in the last {DAYS} days"
     except Exception as e:
-        rec["note"] = f"instnews failed: {str(e)[:60]}"
+        rec.update(note=f"instnews failed: {str(e)[:60]}", failed=True)
     time.sleep(delay)
     return rec
+
+
+def recover(tickers, old, again, wait=30, most=20):
+    """طلب فشل ≠ مفيش خبر: محاولة تانية بعد هدنة، ولو فشلت الأخبار المنشورة قبل كده بتفضل ومعاها failed.
+    أكتر من most سهم فاشل = المصدر نفسه واقع: من غير محاولة تانية، عشان الـjob ما يعدّيش وقته."""
+    bad = [t for t, r in tickers.items() if r.get("failed")]
+    down = len(bad) > most
+    if bad and not down:
+        time.sleep(wait)
+    for t in bad:
+        r = tickers[t] if down else again(t)
+        if r.get("failed"):
+            items = [x for x in (((old or {}).get("tickers") or {}).get(t) or {}).get("items") or [] if fresh(x.get("at"))]
+            r.update(items=items, count=len(items), newest=items[0]["at"] if items else None)
+        tickers[t] = dict(r, name=tickers[t].get("name") or "")
+    return bad, [t for t in bad if tickers[t].get("failed")]
 
 
 def main():
@@ -200,6 +216,14 @@ def main():
         out["tickers"][t] = dict(one(t, delay), name=p.get("name") or "")
         if i % 15 == 0:
             log(f"  {i}/{len(ps)}")
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = {}
+    bad, still = recover(out["tickers"], old, lambda t: one(t, delay * 2))
+    if bad:
+        log(f"  source failed for {len(bad)}, still failed after a retry: {', '.join(still) or 'none'}")
     for g in gs:
         rec = one_gainer(g)
         had = out["tickers"].get(g["t"])
@@ -209,11 +233,6 @@ def main():
         out["tickers"][g["t"]] = rec
     got = sum(1 for v in out["tickers"].values() if v["count"])
     log(f"  tickers with news: {got} of {len(out['tickers'])}")
-    try:
-        with open(OUT, encoding="utf-8") as f:
-            old = json.load(f)
-    except (OSError, ValueError):
-        old = {}
     log(f"  items with a Claude rating: {attach_ratings(out['tickers'], news_ratings.load(RATINGS), old)}")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

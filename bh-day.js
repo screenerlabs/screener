@@ -229,8 +229,8 @@
   /* ---------- the day's limits ----------
      trades: the saved trades; a day trade has kind "day". Counts trades OPENED on `date` (paper and real counted apart).
      Locked when 2 trades were opened, or the closed ones lost $50+ net. */
-  function dayState(trades, date, type) {
-    const list = (trades || []).filter(z => z && z.kind === "day" && z.opened === date && (!type || z.type === type));
+  function dayState(trades, date, type, kind) {   /* kind: دفتر الجاينرز (day) أو الأكثر نشاطاً (fade)، كل واحد بحده */
+    const list = (trades || []).filter(z => z && z.kind === (kind || "day") && z.opened === date && (!type || z.type === type));
     const closed = list.filter(z => z.status === "closed");
     const pnl = r2(closed.reduce((a, z) => a + (net(z) || 0), 0));
     const lockLoss = pnl <= -RULES.dayLossLock, full = list.length >= RULES.maxTrades;

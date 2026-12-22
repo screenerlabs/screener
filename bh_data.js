@@ -120,6 +120,8 @@
       var wq = mw ? "&w=" + encodeURIComponent(mw[1].split(",").map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).join(",")) : "";
       return fetch(WORKER + "/momScan?t=x" + wq, { cache: "no-store" }).then(function (r) { return r.json(); });
     }
+    var mOne = p.match(/^\[BH:stock\s+([A-Za-z0-9.\-]{1,12})\]/i);
+    if (mOne) return fetch(WORKER + "/stock?t=" + encodeURIComponent(mOne[1].toUpperCase()), { cache: "no-store" }).then(function (r) { return r.json(); });
     var mPre = p.match(/^\[BH:preScan\]/i);
     if (mPre) return fetch(WORKER + "/preScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mFade = p.match(/^\[BH:fadeScan\]/i);

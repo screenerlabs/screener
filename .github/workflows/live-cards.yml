@@ -1,0 +1,61 @@
+# بعد كل نشر: بيفتح الموقع الحي نفسه ويتأكد من كل نوع كارت (ci/live_cards.mjs). مشكلة = job فاشل + issue واحد بيتحدّث.
+# على PR بيغيّر الفحص نفسه: بيشتغل ويقول النتيجة من غير ما يفشّل الـPR ولا يفتح issue.
+name: live-cards
+on:
+  workflow_run:
+    workflows: ["Stock Screener", "EGX Screener"]
+    types: [completed]
+  schedule:
+    - cron: '20 11 * * 1-5'      # 06:20 نيويورك: كروت ما قبل الفتح
+    - cron: '20 15 * * 1-5'      # بعد الفتح: الجاينرز
+  pull_request:
+    paths: ['ci/live_cards.mjs', 'ci/card_rules.js', '.github/workflows/live-cards.yml']
+  workflow_dispatch:
+concurrency:
+  group: live-cards-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+  issues: write
+  actions: read
+jobs:
+  cards:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # اللوحة بتتنشر كل كام دقيقة: كود جديد بيتفحص على طول، ونفس الكود مرة في الساعة
+      - name: Skip when this code was checked in the last hour
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          [ "${{ github.event_name }}" = "workflow_run" ] || exit 0
+          LIVE=$(curl -fsSL "https://screenerlabs.github.io/screener/version.json?t=$(date +%s)" | jq -r .commit)
+          echo "key=live-cards-$LIVE-$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: seen
+        if: steps.due.outputs.key
+        with: { path: .live-cards-seen, key: "${{ steps.due.outputs.key }}" }
+      - uses: actions/setup-node@v4
+        if: steps.seen.outputs.cache-hit != 'true'
+        with: { node-version: 20 }
+      - run: npm install --no-save --no-audit --no-fund puppeteer-core@23
+        if: steps.seen.outputs.cache-hit != 'true'
+      - name: Open every card type on the live site
+        if: steps.seen.outputs.cache-hit != 'true'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          GITHUB_TOKEN: ${{ github.token }}
+          BH_LIVE: ${{ vars.BH_LIVE }}
+        run: |
+          date -u > .live-cards-seen
+          node ci/live_cards.mjs --out live-cards ${{ github.event_name == 'pull_request' && '--report-only' || '--issue' }}
+      - uses: actions/cache/save@v4
+        if: always() && steps.due.outputs.key && steps.seen.outputs.cache-hit != 'true'
+        with: { path: .live-cards-seen, key: "${{ steps.due.outputs.key }}" }
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.seen.outputs.cache-hit != 'true'
+        with: { name: live-cards, path: live-cards, retention-days: 7, if-no-files-found: ignore }

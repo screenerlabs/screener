@@ -4,12 +4,15 @@
 //   شارت يومي: نفس قاعدة support_resistance في us_screener.py + متوسط 20 و50
 //   شارت أقل من يومي:  نفس قاعدة pivZones/dayZonesNear في الصفحة (أقرب مستطيل على كل فريم) + VWAP
 // الأسعار من TradingView مش من Yahoo، ففرق قروش عن الكارت وارد. أداة قراية مش توصية.
-indicator("BessHawk Levels", overlay = true, max_boxes_count = 50, max_bars_back = 500)
+indicator("BessHawk Levels", overlay = true, max_boxes_count = 50, max_labels_count = 50, max_bars_back = 500)
 
 showMA   = input.bool(true, "متوسط السعر (20 و50 يومي / VWAP)")
 perSide  = input.int(3, "عدد المستويات في كل ناحية (يومي)", minval = 1, maxval = 3)
 supCol   = input.color(#1a9e5c, "لون الدعم")
 resCol   = input.color(#d0342c, "لون المقاومة")
+showGap  = input.bool(true, "شمعة الجاب (استرشاد بس، مش خطة)")
+gapMin   = input.float(10, "أقل جاب في الافتتاح %", minval = 1)
+gapCol   = input.color(#7c4dff, "لون شمعة الجاب")
 
 // ---------- القاعدة اليومية ----------
 RES_PCT = 0.005
@@ -125,18 +128,162 @@ pick(simple string tf) => fits(tf) ? tf : timeframe.period
 [aD, bD, cD, dD]     = request.security(syminfo.tickerid, pick("1D"), nearestZones(2, 160))
 [aW, bW, cW, dW]     = request.security(syminfo.tickerid, pick("1W"), nearestZones(1, 32))
 
-// ---------- الرسم ----------
-var array<box> drawn = array.new_box()
+// ---------- شمعة الجاب (استرشاد) ----------
+// أول 5 دقايق في الجلسة لو السهم فاتح بجاب، ومعاها الدعم والمقاومة القدام اللي بتتقاطع معاهم.
+// القمم والقيعان القديمة: 3 شموع يومي من كل ناحية، متأكدة قبل النهارده، لحد سنة. نفس قاعدة gapZones في كارت الجاينرز.
+// الباك تست ما أثبتش إنها بتكسب كطريقة دخول، فهي رسم للمعلومة ومالهاش علاقة بأي خطة.
+GAP_BARS = 250
+gapOldZones(float minPct) =>
+    var array<float> sLo = array.new_float()
+    var array<float> sHi = array.new_float()
+    var array<int>   sT  = array.new_int()
+    var array<float> rLo = array.new_float()
+    var array<float> rHi = array.new_float()
+    var array<int>   rT  = array.new_int()
+    var array<int>   sB  = array.new_int()
+    var array<int>   rB  = array.new_int()
+    // [1] في كل حاجة عشان شمعة النهارده ما تدخلش في تأكيد القمة أو القاع
+    float hh = ta.highest(high[1], 7)
+    float ll = ta.lowest(low[1], 7)
+    if bar_index >= 7
+        if low[4] == ll
+            sLo.push(low[4])
+            sHi.push(math.min(open[4], close[4]))
+            sT.push(time[4])
+            sB.push(bar_index - 4)
+        if high[4] == hh
+            rLo.push(math.max(open[4], close[4]))
+            rHi.push(high[4])
+            rT.push(time[4])
+            rB.push(bar_index - 4)
+    while sB.size() > 0 and sB.first() < bar_index - GAP_BARS
+        sB.shift()
+        sLo.shift()
+        sHi.shift()
+        sT.shift()
+    while rB.size() > 0 and rB.first() < bar_index - GAP_BARS
+        rB.shift()
+        rLo.shift()
+        rHi.shift()
+        rT.shift()
+    float prevClose = close[1]
+    // بيرجع القريب من سعر النهارده بس، وعلى آخر يوم بس، عشان الذاكرة
+    array<float> oSLo = na
+    array<float> oSHi = na
+    array<int>   oST  = na
+    array<float> oRLo = na
+    array<float> oRHi = na
+    array<int>   oRT  = na
+    if barstate.islast and (open / prevClose - 1) * 100 >= minPct * 0.5
+        oSLo := array.new_float()
+        oSHi := array.new_float()
+        oST  := array.new_int()
+        oRLo := array.new_float()
+        oRHi := array.new_float()
+        oRT  := array.new_int()
+        for [i, lo] in sLo
+            if lo < high and sHi.get(i) >= low * 0.9
+                oSLo.push(lo)
+                oSHi.push(sHi.get(i))
+                oST.push(sT.get(i))
+        int above = na
+        for [i, lo] in rLo
+            if lo > high
+                if na(above) or lo <= rLo.get(nz(above))
+                    above := i
+            else if rHi.get(i) > open
+                oRLo.push(lo)
+                oRHi.push(rHi.get(i))
+                oRT.push(rT.get(i))
+        // أقرب مقاومة فوق أعلى سعر النهارده، في الأول لأنها مش بتتقاطع مع الشمعة
+        if not na(above)
+            oRLo.unshift(rLo.get(above))
+            oRHi.unshift(rHi.get(above))
+            oRT.unshift(rT.get(above))
+    [oSLo, oSHi, oST, oRLo, oRHi, oRT, prevClose]
 
-zone(float lo, float hi, bool isSup, string txt) =>
+[gSLo, gSHi, gST, gRLo, gRHi, gRT, gPrev] = request.security(syminfo.tickerid, pick("1D"), gapOldZones(gapMin), lookahead = barmerge.lookahead_on)
+
+var float gOpen = na
+var float gLow = na
+var float gHigh = na
+var int gBar = na
+var int gTime = na
+bool gapFrame = timeframe.isintraday and timeframe.in_seconds() <= 3600 and not isEgx
+if gapFrame
+    // يوم جديد (ومعاه ما قبل الافتتاح): شمعة امبارح بتتشال
+    if na(gTime) or dayofmonth(time) != dayofmonth(gTime)
+        gLow := na
+        gHigh := na
+        gBar := na
+    if session.isfirstbar_regular
+        gOpen := open
+        gLow := low
+        gHigh := high
+        gBar := bar_index
+        gTime := time
+    else if not na(gBar) and time < gTime + 5 * 60 * 1000
+        // شارت الدقيقة: أول 5 شموع مع بعض
+        gLow := math.min(gLow, low)
+        gHigh := math.max(gHigh, high)
+
+// ---------- الرسم ----------
+// كل مستطيل بيتجمع هنا الأول، وبعدها flush بيرسم المستطيلات ويوزع الكتابة من غير ما تركب على بعض
+type Zone
+    float lo
+    float hi
+    color col
+    string kind
+    string name
+    string px
+    bool guide
+    int left
+
+var array<Zone>  zones  = array.new<Zone>()
+var array<box>   drawn  = array.new_box()
+var array<label> texts  = array.new_label()
+// ارتفاع الشموع اللي ظاهرة تقريبا، والمسافة بين سطر كتابة والتاني نسبة منه
+float span = ta.highest(high, 120) - ta.lowest(low, 120)
+
+rangeText(float lo, float hi) => str.tostring(lo, format.mintick) + " لـ " + str.tostring(hi, format.mintick)
+
+zone(float lo, float hi, bool isSup, string name, string px) =>
     if not na(lo) and not na(hi)
-        color col = isSup ? supCol : resCol
-        drawn.push(box.new(math.max(0, bar_index - 120), hi, bar_index, lo, border_color = col, border_width = 1, border_style = isSup ? line.style_solid : line.style_dashed, extend = extend.right, bgcolor = color.new(col, isSup ? 78 : 87), text = txt, text_size = size.small, text_color = col, text_halign = text.align_left, text_valign = text.align_center))
+        string sideName = isSup ? "دعم" : "مقاومة"
+        bool merged = false
+        // نفس الناحية ومتداخلين في نص الأصغر على الأقل: مستطيل واحد عليه اسم الفريمين
+        for z in zones
+            if not merged and not z.guide and z.kind == sideName
+                float common = math.min(z.hi, hi) - math.max(z.lo, lo)
+                if common >= 0 and common >= 0.5 * math.min(z.hi - z.lo, hi - lo)
+                    z.lo := math.min(z.lo, lo)
+                    z.hi := math.max(z.hi, hi)
+                    z.name := z.name + " + " + name
+                    z.px := rangeText(z.lo, z.hi)
+                    merged := true
+        if not merged
+            zones.push(Zone.new(lo, hi, isSup ? supCol : resCol, sideName, name, px, false, math.max(0, bar_index - 120)))
+
+flush() =>
+    if zones.size() > 0
+        array<float> mid = array.new_float()
+        for z in zones
+            bool dashed = z.kind == "مقاومة"
+            drawn.push(box.new(z.left, z.hi, bar_index, z.lo, border_color = z.col, border_width = z.guide ? 2 : 1, border_style = z.guide ? line.style_dotted : dashed ? line.style_dashed : line.style_solid, extend = extend.right, bgcolor = color.new(z.col, 85)))
+            mid.push((z.lo + z.hi) / 2)
+        // من تحت لفوق: كل سطر لازم يبعد عن اللي تحته بالمسافة دي
+        float step = nz(span) * 0.05
+        float prev = na
+        for k in mid.sort_indices(order.ascending)
+            Zone z = zones.get(k)
+            float y = na(prev) ? mid.get(k) : math.max(mid.get(k), prev + step)
+            prev := y
+            texts.push(label.new(math.max(0, bar_index - 120), y, z.kind + " " + z.name + " " + z.px, style = label.style_label_left, color = color.new(chart.bg_color, 20), textcolor = z.col, size = size.small))
 
 level(float v, bool isSup, string frame) =>
     // نفس zoneHalf في الصفحة: 0.4% من السعر أو 0.15 ATR، الأكبر
     float half = math.max(v * 0.004, nz(dAtr) * 0.15)
-    zone(v - half, v + half, isSup, (isSup ? "دعم " : "مقاومة ") + frame + " " + str.tostring(v, format.mintick))
+    zone(v - half, v + half, isSup, frame, str.tostring(v, format.mintick))
 
 side(float v1, float v2, float v3, bool isSup, string frame) =>
     level(v1, isSup, frame)
@@ -147,18 +294,59 @@ side(float v1, float v2, float v3, bool isSup, string frame) =>
 
 pair(simple string tf, string name, float a, float b, float c, float d) =>
     if fits(tf)
-        zone(a, b, true, "دعم " + name + " " + str.tostring(a, format.mintick) + "–" + str.tostring(b, format.mintick))
-        zone(c, d, false, "مقاومة " + name + " " + str.tostring(c, format.mintick) + "–" + str.tostring(d, format.mintick))
+        zone(a, b, true, name, rangeText(a, b))
+        zone(c, d, false, name, rangeText(c, d))
+
+gapZone(int left, float lo, float hi, color col, string sideName, string name) =>
+    zones.push(Zone.new(lo, hi, col, sideName, name, rangeText(lo, hi) + " (استرشاد)", true, left))
+
+gapName(bool crosses, int t) =>
+    (crosses ? "قديم " : "قديم أقرب ") + str.format_time(t, "yyyy-MM-dd", syminfo.timezone)
+
+drawGap() =>
+    float gapPct = (gOpen / gPrev - 1) * 100
+    gapZone(gBar, gLow, gHigh, gapCol, "شمعة الجاب", str.tostring(gapPct, "#.#") + "%")
+    int left = math.max(0, bar_index - 120)
+    // الأحدث اللي بيتقاطع مع قاع الشمعة، ولو مفيش فالأقرب تحتها لحد 10%
+    int si = na
+    bool sCross = false
+    for [i, lo] in gSLo
+        float hi = gSHi.get(i)
+        if lo < gLow
+            if gLow <= hi
+                si := i
+                sCross := true
+            else if not sCross and hi >= gLow * 0.9 and (na(si) or hi >= gSHi.get(nz(si)))
+                si := i
+    if not na(si)
+        gapZone(left, gSLo.get(si), gSHi.get(si), supCol, "دعم", gapName(sCross, gST.get(si)))
+    // الأحدث اللي بيتقاطع مع أعلى الشمعة، ولو مفيش فالأقرب فوقها لحد 20%
+    int ri = na
+    bool rCross = false
+    for [i, lo] in gRLo
+        if lo <= gHigh
+            if gHigh < gRHi.get(i)
+                ri := i
+                rCross := true
+        else if not rCross and lo <= gHigh * 1.2 and (na(ri) or lo <= gRLo.get(nz(ri)))
+            ri := i
+    if not na(ri)
+        gapZone(left, gRLo.get(ri), gRHi.get(ri), resCol, "مقاومة", gapName(rCross, gRT.get(ri)))
 
 if barstate.islast
     while drawn.size() > 0
         box.delete(drawn.pop())
+    while texts.size() > 0
+        label.delete(texts.pop())
+    zones.clear()
     if timeframe.isintraday
         pair("5", "5د", a5, b5, c5, d5)
         pair("30", "30د", a30, b30, c30, d30)
         pair("60", "ساعة", a60, b60, c60, d60)
         pair("1D", "يومي", aD, bD, cD, dD)
         pair("1W", "أسبوعي", aW, bW, cW, dW)
+        if showGap and gapFrame and not na(gBar) and not na(gSLo) and (gOpen / gPrev - 1) * 100 >= gapMin
+            drawGap()
     else if fits("1D")
         side(s1, s2, s3, true, "يومي")
         side(r1, r2, r3, false, "يومي")
@@ -166,6 +354,7 @@ if barstate.islast
         if isEgx
             side(ws1, ws2, ws3, true, "أسبوعي")
             side(wr1, wr2, wr3, false, "أسبوعي")
+    flush()
 
 float ma20 = ta.sma(close, 20)
 float ma50 = ta.sma(close, 50)

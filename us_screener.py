@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+import bh_regime
 import bh_session
 import bh_yahoo as _bh_yahoo
 
@@ -1738,6 +1739,20 @@ def _spy20():
     return None
 
 
+def us_regime():
+    """حالة السوق الأمريكي من S&P 500 وVIX. None لو المصدر ما رجّعش: الصفحة بتقول مش معروفة، من غير تخمين."""
+    try:
+        closes = lambda s, p: [float(x) for x in yf.Ticker(s).history(period=p, interval="1d")["Close"].dropna()]
+        try:
+            vix = r2(closes("^VIX", "5d")[-1])
+        except Exception:
+            vix = None
+        return bh_regime.from_closes(closes("^GSPC", "1y"), vix, note="من S&P 500 وVIX — بيانات Yahoo")
+    except Exception as e:
+        log(f"  مؤشر S&P 500 مش متاح: {e}")
+        return None
+
+
 CARD_FIN = (("pe", "pe"), ("pb", "pb"), ("roe", "roe"), ("profitMargin", "pm"), ("revenueGrowth", "rg"),
             ("earningsGrowth", "eg"), ("debtToEquity", "de"), ("currentRatio", "cr"), ("freeCashFlow", "fcf"),
             ("cash", "cash"))
@@ -1856,6 +1871,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
         # الأسعار هنا regularMarketPrice: قبل الفتح دي أسعار الجلسة اللي فاتت، والتاريخ بيقول كده
         "dataSession": bh_session.block("US", _date, "closed" if _phase == "premarket" else _phase, _pt),
         "spy20d": spy20,
+        "regime": us_regime(),
         "universe": universe_total if universe_total is not None else len(rows),
         "published": len(rows),
         "detailed": detailed,
@@ -2288,6 +2304,12 @@ def publish_json(path, payload, rows=None, min_rows=1, min_ratio=None, board=Fal
     write_json(tmp, payload)
     os.replace(tmp, path)
     return True
+
+
+def publish_ciks(site):
+    """قايمة التكر ← CIK من ملف SEC اللي الفحص نزّله أصلاً: الـWorker بيقراها من الموقع لأن www.sec.gov بيرفضه."""
+    if SEC_TICKERS:
+        write_json(os.path.join(site, "data", "api", "cik.json"), {"ciks": SEC_TICKERS})
 
 
 def publish_board(site, scan, rows):
@@ -2947,6 +2969,7 @@ def main():
         log(f"  أعلى وأقل ما قبل الفتح لـ {add_premarket_range(rows)} سهم من A وB")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
         publish_board(args.site, _scan, rows)
+        publish_ciks(args.site)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.
         # لو المصدر ما رجّعش أسعار النهارده، مفيش ملف جديد والصفحة بتقول «مفيش بيانات ما قبل الافتتاح».
         if bh_session.current("US")[1] == "premarket":
@@ -2958,12 +2981,14 @@ def main():
         top5_log(args.site, rows, cfg)
         adv_scan(args.site, rows, cfg)
         _tech_done = set()
+        # شموع الترتيب متخزنة على صف اللوحة، مش على صف التحليل العميق: من غيرها أعلى أسهم اللوحة كانت بتتنشر من غير شارت
+        _ranked_bars = {r["t"]: r.get("_hist40") or [] for r in rows}
         for r in results:
             write_json(os.path.join(args.site, "data", "api", "fund", f"{r['t']}.json"), api_fund(r))
             # لو التحليل العميق رجّع شموع فاضية، بنستخدم شموع الترتيب (نفس المصدر اللي اللوحة بتتحسب منه)
             _src = "deep" if r.get("bars40") else "ranking"
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
-                       {**api_tech(r, r.get("bars40") or r.get("_hist40") or [], spy20,
+                       {**api_tech(r, r.get("bars40") or _ranked_bars.get(r["t"]) or [], spy20,
                                    (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")), "barsSource": _src})
             _tech_done.add(r["t"])
         # كل سهم على اللوحة بيتنشر له ملف شموع، عشان كارت «الأكثر نشاطاً» يلاقي شارته زي كارت الطويل
