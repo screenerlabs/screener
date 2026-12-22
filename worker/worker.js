@@ -515,7 +515,7 @@ async function momScanRoute(watch) {
   for (const s of g) {
     try {
       const [b5, d1, nw, fl] = await Promise.all([dayChart(s.ticker, "5m", "15d", false), dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]);
-      stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-60), news: nw, filings: fl }));
+      stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-60), dailyOld: d1, news: nw, filings: fl }));   // dailyOld: a year, for the gap-candle drawing only
     } catch (e) { stocks.push(Object.assign({}, s, { bars5m: [], daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
   return { ok: true, asOf: new Date().toISOString(), stocks, universe: pool.length, checked: g.length, capped: DAY_MAX };
