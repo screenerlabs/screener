@@ -118,6 +118,7 @@ def build(board, quotes, now):
         row_date = s.get("priceDate") or board_date
         r["lastClose"], r["lastCloseDate"] = s.get("price"), row_date
         r["volume"] = r["relVolume"] = None              # حجم الجلسة اللي فاتت مش حجم ما قبل الفتح
+        r["dayHigh"] = r["dayLow"] = None                # مدى الجلسة اللي فاتت مش مدى النهارده
         r["session"] = "premarket"
         if not q:
             r.update(price=None, changePct=None, pmHigh=None, pmLow=None, priceAt=None, priceDate=None, chgDate=None,

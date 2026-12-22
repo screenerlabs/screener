@@ -1905,20 +1905,18 @@ function cardHTML(s) {
     body += `
       <h3>${L("الأسعار", "Prices")}</h3>
       <div class="kv">
-        ${mOf(s) === "EGX" ? "" : `<div><small>${L("أعلى ما قبل الافتتاح", "Premarket high")}</small><span class="num">${f2(d.premarketHigh)}</span></div>
-        <div><small>${L("أقل ما قبل الافتتاح", "Premarket low")}</small><span class="num">${f2(d.premarketLow)}</span></div>`}
-        <div><small>${L("أعلى اليوم", "Day high")}</small><span class="num">${f2(d.dayHigh)}</span></div>
-        <div><small>${L("أقل اليوم", "Day low")}</small><span class="num">${f2(d.dayLow)}</span></div>
+        ${[mOf(s) === "EGX" ? null : [L("أعلى ما قبل الافتتاح", "Premarket high"), d.premarketHigh], mOf(s) === "EGX" ? null : [L("أقل ما قبل الافتتاح", "Premarket low"), d.premarketLow],
+          [L("أعلى اليوم", "Day high"), d.dayHigh], [L("أقل اليوم", "Day low"), d.dayLow]].filter(z => z && n(z[1]) != null).map(z => `<div><small>${z[0]}</small><span class="num">${f2(z[1])}</span></div>`).join("")}
       </div>
-      <p class="small">${L("مصدر", "Source")} 1: ${esc(d.priceA?.source || "—")} <span class="num">${f2(d.priceA?.value)}</span> · ${L("مصدر", "Source")} 2: ${esc(d.priceB?.source || "—")} <span class="num">${f2(d.priceB?.value)}</span></p>
+      ${(z => z.length ? `<p class="small">${L("مصدر السعر", "Price source")}: ${z.map(p => `${esc(p.source || "—")} <span class="num">${f2(p.value)}</span>`).join(" · ")}</p>` : "")([d.priceA, d.priceB].filter(p => p && n(p.value) != null))}
       <h3>${L("موقع السعر في نطاق السنة", "Price within 52-week range")}</h3>${rng || `<p class="note">${L("غير متاح", "Not available")}</p>`}
 
       <h3>${L("الدعوم والمقاومات", "Support and resistance")}</h3>
       <div class="lv">
         <div><small>${L("مقاومات يومي", "Daily resistance")}</small>${lvls(d.levels?.dailyResistance, "r")}</div>
-        <div><small>${L("مقاومات أسبوعي", "Weekly resistance")}</small>${lvls(d.levels?.weeklyResistance, "r")}</div>
+        ${(d.levels?.weeklyResistance || []).length ? `<div><small>${L("مقاومات أسبوعي", "Weekly resistance")}</small>${lvls(d.levels?.weeklyResistance, "r")}</div>` : ""}
         <div><small>${L("دعوم يومي", "Daily support")}</small>${lvls(d.levels?.dailySupport, "s")}</div>
-        <div><small>${L("دعوم أسبوعي", "Weekly support")}</small>${lvls(d.levels?.weeklySupport, "s")}</div>
+        ${(d.levels?.weeklySupport || []).length ? `<div><small>${L("دعوم أسبوعي", "Weekly support")}</small>${lvls(d.levels?.weeklySupport, "s")}</div>` : ""}
       </div>
       ${d.levelsBasis ? `<p class="small" dir="auto">${esc(d.levelsBasis)}</p>` : ""}
 
@@ -1930,20 +1928,20 @@ function cardHTML(s) {
         <li><span>${L("الترتيب جوه", "Ranked within")}</span><span>${x.rankFrom === "server" ? L("كل الأسهم (السيرفر)", "all stocks (server)") : L("أسهم الفحص ده بس", "this scan's stocks only")}</span></li></ul>
       ${(x.gradeWhy || []).length ? `<p class="small down" dir="auto">${L("ليه مش A أو B: ", "Why not A or B: ")}${whyTxt(x).join(" · ")}</p>` : ""}
       <p class="small">${L("A = التقدير الجديد في أعلى 10%، وقريب من الدعم (أقل من 1 ATR والدعم مش مكسور)، ومش طالع 15% النهارده ولا 25% في 5 جلسات، ومفيش طرح أسهم ولا خبر سلبي. B = نفس الشروط بس أعلى 20%. C = الباقي. التقدير الجديد = متوسط ترتيب الدرجة المالية والتذبذب القليل والقرب من أعلى سعر في 52 أسبوع.", "A = new score in the top 10%, near support (under 1 ATR, not broken), not up 15% today or 25% in 5 sessions, no offering and no negative news. B = same, top 20%. C = the rest. New score = average rank of financial score, low volatility and closeness to the 52-week high.")}</p>
-      <p class="small">${L("العوامل دي للعرض بس، ما بتأثرش على التقدير:", "These factors are shown only; they don't change the grade:")}</p>
+      ${(x.factors || []).length ? `<p class="small">${L("العوامل دي للعرض بس، ما بتأثرش على التقدير:", "These factors are shown only; they don't change the grade:")}</p>` : ""}
       <ul class="fac">${(x.factors || []).map(([k, v]) => `<li><span class="${v === true ? "ok" : v === false ? "no" : "na"}">${v === true ? "✓" : v === false ? "✗" : "—"}</span><span>${{ mkt: L("حالة السوق", "Market state"), sec: L("القطاع أقوى من السوق", "Sector beats the market"), fin: L("القوة المالية 50 أو أكتر", "Financial score 50+"), setup: L("قريب من الدعم واحتمال ارتداده 50% أو أكتر", "Near support with 50%+ bounce odds"), news: L("خبر حقيقي إيجابي", "Real positive news"), ins: L("المطّلعين بيشتروا", "Insiders buying") }[k]}</span></li>`).join("")}${(x.red || []).map(k => `<li><span class="no">!</span><span>${{ dil: L("طرح أسهم", "Share offering"), distress: L("خطر إفلاس (Altman Z تحت 1.81)", "Distress risk (Altman Z below 1.81)"), earn: L("نتايج قريبة", "Earnings soon"), halt: L("إيقاف تداول", "Trading halt"), conflict: L("بيانات متضاربة", "Conflicting data"), broken: L("الدعم اتكسر", "Support broken") }[k]}</span></li>`).join("")}</ul>
 
       <h3>${L("الارتداد من الدعم", "Bounce from support")}</h3>
       ${x.sup ? `<ul class="facts">
         <li><span>${L("أقرب دعم", "Nearest support")}</span><span class="num">${finTxt(x.sup, f2)}</span></li>
-        <li><span>${L("الهدف (أقرب مقاومة)", "Target (nearest resistance)")}</span><span class="num">${finTxt(x.target, f2)}</span></li>
+        ${x.target == null && x.stop == null && (x.noTarget || x.planWhy) ? `<li><span dir="auto">${esc(L(x.noTarget || x.planWhy, "No plan: no resistance gives a 1:2 reward to risk"))}</span></li>` : `<li><span>${L("الهدف (أقرب مقاومة)", "Target (nearest resistance)")}</span><span class="num">${finTxt(x.target, f2)}</span></li>
         <li><span>${L("مستوى الإلغاء", "Stop level")}</span><span class="num">${finTxt(x.stop, f2)}</span></li>
-        <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? x.rr.toFixed(2) + "×" : L("غير متاح", "Not available")}</span></li>
+        <li><span>${L("العائد للمخاطرة", "Reward to risk")}</span><span class="num">${x.rr != null ? x.rr.toFixed(2) + "×" : L("غير متاح", "Not available")}</span></li>`}
       </ul>`
       : `<p class="note">${L("مش متاح: محتاج دعم تحت السعر وATR.", "Not available: needs a support below price and an ATR.")}</p>`}
 
       <h3>${L("القوة المالية", "Financial strength")}</h3>
-      <div class="score"><span class="num">${sc.score ?? "—"}</span><div class="meter"><i style="width:${sc.score ?? 0}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>
+      <div class="score"><span class="num">${s.score ?? sc.score ?? "—"}</span><div class="meter"><i style="width:${s.score ?? sc.score ?? 0}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>
       <ul class="facts">
         <li><span>${L("هامش الربح", "Profit margin")}</span><span class="num">${finTxt(f.profitMargin, fr)}</span></li>
         <li><span>${L("نمو الإيرادات", "Revenue growth")}</span><span class="num">${finTxt(f.revenueGrowth, fr)}</span></li>
@@ -2735,7 +2733,17 @@ function applyPicks(list, payload) {
     }
     /* النسب المالية المنشورة على الصف نفسه: الكارت يعرضها من الملف، مش شرطات لحد ما التحليل يحصل */
     if (q && q.fundamentals) st.d = Object.assign({}, st.d || {}, { fundamentals: q.fundamentals });
-    if (q && q.fin != null && st.score == null) st.score = q.fin;
+    if (q && q.fin != null) st.score = q.fin;
+    /* تصنيف «بيانات ناقصة» محفوظ في المتصفح من قبل ما الدرجة المالية تتنشر: مالوش معنى جنب درجة موجودة */
+    if (q && q.fin != null && st.cat === "na") st.cat = null;
+    /* مدى اليوم والسنة وما قبل الفتح والمستويات من الصف المنشور، مع سعره. null في الملف بيمسح رقم جلسة قديمة */
+    if (q && (!st.priceDate || st.priceDate === BHSession.row(q, fileDate).priceDate)) {
+      const day = {}, lvN = l => (Array.isArray(l) ? l.map(z => n(Array.isArray(z) ? z[0] : z)).filter(v => v != null) : []);
+      for (const [to, from] of [["dayHigh", "dayHigh"], ["dayLow", "dayLow"], ["premarketHigh", "pmHigh"], ["premarketLow", "pmLow"], ["week52High", "week52High"], ["week52Low", "week52Low"]]) if (from in q) day[to] = n(q[from]);
+      if (q.levels) day.levels = { dailySupport: lvN(q.levels.dS), dailyResistance: lvN(q.levels.dR), weeklySupport: lvN(q.levels.wS), weeklyResistance: lvN(q.levels.wR) };
+      if (mk === "US") { day.priceA = { value: n(q.price), source: "Yahoo Finance" }; day.priceB = null; }
+      st.d = Object.assign({}, st.d || {}, day);
+    }
     /* متوسطات السهم المنشورة تتحط على الصف سواء عليه خطة أو لأ */
     if (q && (q.sma20 != null || q.close != null)) st.x = Object.assign({}, st.x || {}, { close: q.close, sma20: q.sma20, sma50: q.sma50 });
     /* الحقول اللي البايلود المنشور فيه أصلاً: تتصل بالكارت بدل ما تطلع شرطة */
@@ -2749,7 +2757,7 @@ function applyPicks(list, payload) {
         hi52: q.hi52 ?? (st.x && st.x.hi52), atr: q.atr ?? (st.x && st.x.atr),
         atrPct: q.atrPct ?? (st.x && st.x.atrPct), dollar: q.dollar20 ?? (st.x && st.x.dollar),
         ma50: q.sma50 ?? (st.x && st.x.ma50),
-        levelsSrc: { dS: _dS, dR: _dR, wS: _wS, wR: _wR },
+        levelsSrc: { dS: _dS, dR: _dR, wS: _wS, wR: _wR }, rankFrom: "server", planWhy: q.planWhy || null,
         sup: st.x && st.x.supPublished ? st.x.sup : (_below.length ? Math.max(..._below) : (st.x && st.x.sup)),
         res: st.x && st.x.supPublished ? st.x.res : (_above.length ? Math.min(..._above) : (st.x && st.x.res))
       });
@@ -3322,16 +3330,15 @@ function pointsHTML(s, body) {
   const hi = n(d.week52High), lo = n(d.week52Low), pos = hi != null && lo != null && s.price && hi > lo ? clamp((s.price - lo) / (hi - lo) * 100, 0, 100) : null;
   const okN = (x.factors || []).filter(f => f[1] === true).length, news = Array.isArray(d.news) ? d.news : [];
   const tr = x.trend ? (LANG === "en" ? { up: "up", side: "sideways", down: "down" } : { up: "صاعد", side: "عرضي", down: "هابط" })[x.trend] : "—";
+  /* ملخص لكل عنوان h3 في cardHTML وبنفس ترتيبه: اتنين زيادة هنا كانوا بيزحلقوا ملخص «القوة المالية» و«الأخبار» */
   const S = [
-    [L(`آخر سعر ${cur}${f2(s.price)} · أعلى اليوم ${f2(d.dayHigh)} وأقل ${f2(d.dayLow)}`, `Last ${cur}${f2(s.price)} · day high ${f2(d.dayHigh)}, low ${f2(d.dayLow)}`), ""],
+    [L(`آخر سعر ${cur}${f2(s.price)}`, `Last ${cur}${f2(s.price)}`) + (n(d.dayHigh) != null && n(d.dayLow) != null ? L(` · أعلى اليوم ${f2(d.dayHigh)} وأقل ${f2(d.dayLow)}`, ` · day high ${f2(d.dayHigh)}, low ${f2(d.dayLow)}`) : ""), ""],
     [pos == null ? L("غير متاح", "Not available") : L(`واقف عند ${pos.toFixed(0)}% من نطاق السنة${pos > 80 ? "، قريب من القمة" : pos < 20 ? "، قريب من القاع" : ""}`, `At ${pos.toFixed(0)}% of the 52-week range${pos > 80 ? ", near the high" : pos < 20 ? ", near the low" : ""}`), pos == null ? "" : pos > 80 ? "y" : "g"],
-    [L(`أقرب دعم ${f2(x.sup)} · أقرب مقاومة ${f2(x.target ?? x.sh?.res)}`, `Nearest support ${f2(x.sup)} · nearest resistance ${f2(x.target ?? x.sh?.res)}`), ""],
+    [L(`أقرب دعم ${f2(x.sup)} · أقرب مقاومة ${f2(x.res ?? x.target ?? x.sh?.res)}`, `Nearest support ${f2(x.sup)} · nearest resistance ${f2(x.res ?? x.target ?? x.sh?.res)}`), ""],
     [L(`التقدير الجديد ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join("، ") : ""}`, `New score ${x.newScore ?? "—"}${(x.gradeWhy || []).length ? " · " + whyTxt(x).join(", ") : ""}`), x.grade === "A" ? "g" : x.grade === "B" ? "y" : "r"],
-    [x.sup && x.pBounce != null ? L(`احتمال الارتداد ${pp(x.pBounce)} · العائد ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · الدعم مكسور" : ""}`, `Bounce odds ${pp(x.pBounce)} · reward ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · support broken" : ""}`) : L("مش متاح", "Not available"), x.broken ? "r" : x.near && x.pBounce >= .5 ? "g" : "y"],
-    [x.sim ? L(`بكرة غالباً بين ${f2(x.sim.r1[0])} و${f2(x.sim.r1[1])}`, `Tomorrow likely ${f2(x.sim.r1[0])}–${f2(x.sim.r1[1])}`) : L("مش متاح", "Not available"), ""],
-    [L(`الدرجة المالية ${s.score ?? "—"} من 100 · البيانات ${dqTxt(s)}`, `Financial score ${s.score ?? "—"} of 100 · data ${dqTxt(s)}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
-    [x.season ? L(`الشهر ده طلع ${x.season.up} من ${x.season.years} سنين`, `This month rose ${x.season.up} of ${x.season.years} years`) : L("غير متاح", "Not available"), x.seasonUp ? "g" : x.seasonDown ? "r" : ""],
-    [L(`الاتجاه ${tr} · ATR ${f2(x.atr)}${(x.red || []).length ? " · فيه تحذيرات" : ""}`, `Trend ${tr} · ATR ${f2(x.atr)}${(x.red || []).length ? " · has warnings" : ""}`), x.trend === "up" ? "g" : x.trend === "down" ? "r" : "y"],
+    [x.sup && x.pBounce != null ? L(`احتمال الارتداد ${pp(x.pBounce)} · العائد ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · الدعم مكسور" : ""}`, `Bounce odds ${pp(x.pBounce)} · reward ${x.rr != null ? x.rr.toFixed(1) + "×" : "—"}${x.broken ? " · support broken" : ""}`) : x.sup && s.price ? L(`السعر فوق أقرب دعم بـ${f2((s.price / x.sup - 1) * 100)}%`, `Price is ${f2((s.price / x.sup - 1) * 100)}% above the nearest support`) : L("مش متاح", "Not available"), x.broken ? "r" : x.near && x.pBounce >= .5 ? "g" : "y"],
+    [L(`الدرجة المالية ${s.score ?? "—"} من 100 ${dqPct(s) == null ? "" : `· البيانات ${dqTxt(s)}`}`, `Financial score ${s.score ?? "—"} of 100 ${dqPct(s) == null ? "" : `· data ${dqTxt(s)}`}`), s.score == null ? "" : s.score >= 65 ? "g" : s.score <= 35 ? "r" : "y"],
+    [L(`${x.trend ? `الاتجاه ${tr} · ` : ""}ATR ${f2(x.atr)}${(x.red || []).length ? " · فيه تحذيرات" : ""}`, `${x.trend ? `Trend ${tr} · ` : ""}ATR ${f2(x.atr)}${(x.red || []).length ? " · has warnings" : ""}`), x.trend === "up" ? "g" : x.trend === "down" ? "r" : "y"],
     [news.length ? L(`${news.length} خبر · ${({ positive: "إيجابي", negative: "سلبي", neutral: "محايد" })[d.newsVerdict] || "من غير حكم"}`, `${news.length} news · ${d.newsVerdict || "no verdict"}`) : L("مفيش خبر حديث", "No recent news"), d.newsVerdict === "positive" ? "g" : d.newsVerdict === "negative" ? "r" : ""]
   ];
   let out = parts[0];
