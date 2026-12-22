@@ -58,11 +58,16 @@ def main(argv=None):
                 egx_soft = True
                 print("WARN data/api/egx/tech — لوحة مصر منشورة من غير شموع (عطل عندها) — تحذير مش مانع")
     for pre in tmpl:
-        if pre.startswith("data/api/egx/") and a.market != "egx":
+        is_egx_pre = pre.startswith("data/api/egx/")
+        if is_egx_pre and a.market != "egx":
             print("SKIP %s<t>.json — لوحة مصر مش من مسؤولية تشغيل الأمريكي" % pre)
             continue
-        if t:
-            paths.append(pre + t + ".json")
+        if (not is_egx_pre) and a.market == "egx":
+            print("SKIP %s<t>.json — لوحة أمريكا مش من مسؤولية تشغيل المصري" % pre)
+            continue
+        tt = verify_page.first_ticker(a.site, "egx" if is_egx_pre else "us")
+        if tt:
+            paths.append(pre + tt + ".json")
     bad = 0
     for rel in paths:
         url = "%s/%s?cb=%d" % (base, rel, int(time.time()))

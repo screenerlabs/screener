@@ -226,11 +226,16 @@ def page_path_fails(site, market):
                 checks.append(("data/api/egx/tech/<t>.json", "WARN", "لوحة مصر منشورة من غير شموع — تحذير لحد ما رنها ينجح"))
         else:
             checks.append(("data/api/egx/tech/<t>.json", "SKIP", "مفيش لوحة مصر في الموقع ده"))
-    t = first_ticker(site, market)
     for pre in tmpl:
-        if pre.startswith("data/api/egx/") and market != "egx":
+        # كل قالب بيتحل برمز من سوقه هو: data/api/tech/ للسوق الأمريكي، data/api/egx/tech/ للمصري
+        is_egx_pre = pre.startswith("data/api/egx/")
+        if is_egx_pre and market != "egx":
             checks.append((pre + "<t>.json", "SKIP", "لوحة مصر مش من مسؤولية تشغيل الأمريكي"))
             continue
+        if (not is_egx_pre) and market == "egx":
+            checks.append((pre + "<t>.json", "SKIP", "لوحة أمريكا مش من مسؤولية تشغيل المصري"))
+            continue
+        t = first_ticker(site, "egx" if is_egx_pre else "us")
         if not t:
             checks.append((pre + "<t>.json", "SKIP", "مفيش رمز في البايلود المنشور"))
             continue
