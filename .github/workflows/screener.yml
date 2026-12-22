@@ -29,7 +29,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: site-deploy          # نشر واحد بس في نفس الوقت: egx وscreener ما يشتغلوش متزامنين
+  group: site-deploy-us          # كل سوق بقفل نشر لوحده: تشغيل الأمريكي كل 5 دقايق كان بيقفل طابور المصري
   cancel-in-progress: false
 
 jobs:

@@ -1660,7 +1660,7 @@ const STABS_EN = [["hawk", "Hawk board"], ["opps", "Opportunities"], ["wl", "Wat
 const TABS_EN = [["hawk", "Hawk board"], ["all", "All"], ["up", "Gainers"], ["down", "Losers"], ["near", "Near support"], ["long", "Long-term"], ["watch", "Watch"], ["short", "Short sell"], ["wl", "Watchlist"], ["trades", "My trades"], ["acc", "Screener accuracy"]];
 const hideNA = () => $("hideNA").value === "1";
 const GR = { A: 3, B: 2, C: 1 };
-const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "wl" ? isW(s) : !inBand(s) ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
+const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "wl" ? isW(s) : !inBand(s) ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.x?.grade == null ? false : s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : s.x?.grade == null && (cfg().minGrade !== "C" || (k !== "all" && k !== "wl")) ? false : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
 const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + (s.score ?? 0) / 100, rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9 };
 
 function renderTabs() {
@@ -2461,7 +2461,9 @@ async function loadChart(box, t) {
       : "";
     box.innerHTML = svgChart(bars, s) + `<p class="small">${L("الدعوم والمقاومة والدخول والستوب والهدف هي نفس الأرقام اللي على الكارت. بيانات يومية، مش لحظية.", "Support, resistance, entry, stop and target are the same numbers as the card. Daily data, not live.")}</p>` + srcNote;
   } catch (e) {
-    box.innerHTML = `<p class="small">${L("مفيش تاريخ سعري منشور للسهم ده لسه.", "No published price history for this name yet.")}</p>`;
+    box.innerHTML = `<p class="small">${mOf(s) === "EGX"
+      ? L("البيانات الفنية لسه ما وصلتش — لوحة مصر بتتحدث في جلسة البورصة المصرية.", "Technical data has not arrived yet — the Egyptian board updates during its session.")
+      : L("مفيش تاريخ سعري منشور للسهم ده لسه.", "No published price history for this name yet.")}</p>`;
   }
 }
 document.addEventListener("toggle", function (ev) {
@@ -2562,8 +2564,8 @@ function pickAsDay(s, i) {
   const tgtIs4Atr = !!(atrP && target != null && P != null && Math.abs((target - P) / atrP - 4) < 0.15);
   return `<div class="pick"><div class="top"><div class="tk"><i></i><span><span class="tk">${esc(s.t)}</span><span class="nm" dir="auto">${esc(s.name || "")}</span></span></div>
     <span class="num">${cur}${f2(P)} <small class="${up ? "up" : "down"}">${up ? "+" : ""}${f2(s.chg)}%</small></span></div>
-    <p class="say">${L(`تقدير ${x.grade || "—"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · ${L("أقرب دعم يومي", "nearest daily support")} ${f2(sup)} (${L("بعيد", "away")} ${(P > 0 ? (P - sup) / P * 100 : 0).toFixed(1)}%)` : (x.supPublished ? ` · ${L("مفيش دعم منشور تحت السعر", "no support published below the price")}` : "")}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
-      `Grade ${x.grade || "—"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : (x.supPublished ? ` · no support published below the price` : "")}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
+    <p class="say">${L(`${x.grade ? "تقدير " + x.grade : "بدون تقدير: المالية ناقصة"} · الدرجة ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · ${L("أقرب دعم يومي", "nearest daily support")} ${f2(sup)} (${L("بعيد", "away")} ${(P > 0 ? (P - sup) / P * 100 : 0).toFixed(1)}%)` : (x.supPublished ? ` · ${L("مفيش دعم منشور تحت السعر", "no support published below the price")}` : "")}${x.fin != null ? ` · نقاط مالية ${f2(x.fin)}` : ""}`,
+      `${x.grade ? "Grade " + x.grade : "No grade: financials missing"} · score ${x.newScore != null ? f2(x.newScore) : "—"}${sup ? ` · nearest support ${f2(sup)}` : (x.supPublished ? ` · no support published below the price` : "")}${x.fin != null ? ` · financial points ${f2(x.fin)}` : ""}`)}</p>
     <p>${x.grade ? `<span class="grade ${x.grade}">${x.grade}</span>` : ""}${x.near ? `<span class="chip good">${L("قريب من الدعم", "Near support")}</span>` : ""}
       ${s.rel != null ? `<span class="chip">${L("حجم نسبي", "Rel. volume")} <span class="num">${f2(s.rel)}×</span></span>` : ""}
       ${(x.missingFin || (x.noFundWhy && x.grade == null)) ? `<span class="chip warn">${L("بدون مالية", "No financials")}</span>` : ""}</p>
