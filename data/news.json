@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-23T21:20:14Z",
+ "generated_at": "2026-12-23T22:00:12Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-23",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-23T21:20:14Z"
+  "fetchedAt": "2026-12-23T22:00:12Z"
  },
- "updated": "2026-12-23T16:20:14.840573-05:00",
+ "updated": "2026-12-23T17:00:12.161945-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -69,6 +69,29 @@
    "note": null,
    "name": "Edwards Lifesciences Corporation"
   },
+  "CART": {
+   "items": [
+    {
+     "at": "2026-12-22T16:35:44+00:00",
+     "headline": "DOJ asks for more info on DoorDash/Instacart deal -- report",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4685835-doj-asks-for-more-info-on-doordashinstacart-deal---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "high",
+      "dir": "down",
+      "why_ar": "تقرير بيقول إن وزارة العدل الأمريكية طلبت معلومات زيادة عن صفقة DoorDash وInstacart. ده ممكن يأخر الصفقة، بس العنوان مش بيقول إنها اترفضت.",
+      "why_en": "A report says the US Justice Department asked for more information on the DoorDash/Instacart deal. That could slow the deal, but the headline does not say it was blocked.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T16:35:44+00:00",
+   "note": null,
+   "name": "Maplebear Inc."
+  },
   "VLTO": {
    "items": [
     {
@@ -92,78 +115,12 @@
    "note": null,
    "name": "Veralto Corporation"
   },
-  "KIM": {
-   "items": [
-    {
-     "at": "2026-12-21T11:50:00+00:00",
-     "headline": "Kimco Realty® Announces Revised Date for Its Fourth Quarter Earnings Conference Call - GlobeNewswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPV2hxZ2FEVlczOTlfU2ZTbVh6MmtjdElGbjIyWTliUEtKcUFfYm13dHVSRUxSMEh6MllPQkMtYjJmUzU2U21YNFFSa1V5dnoxZnVUaDA4NXg3QkFPSXFZaDVhWkg0blpsVUE2THdfVDN0ZlBVd0RiTmpuMlhacFBnQ0lDRC1kWGNRenZYcU9wb0VDQ1BUejFKaThlSEsxS20zOVotX012QjVmVVF5UWhKQlMweVlFaTQ1V2J6cl9faXRGSjVJQkU4UUpJRnBMX2tpMXpjclhJVk9lZ3lsczdOMUtpaXJfSFEyOHB4YU12Q1Y?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الشركة غيّرت ميعاد مكالمة نتائج الربع الرابع. ده تغيير في الموعد بس، والعنوان مش بيقول السبب ولا أي أرقام.",
-      "why_en": "The company changed the date of its fourth-quarter earnings call. It is a scheduling notice; the headline gives no reason and no figures.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T15:50:14+00:00",
-     "headline": "Mizuho Maintains Neutral on Kimco Realty, Raises Price Target to $26",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64253881/mizuho-maintains-neutral-kimco-realty-raises-price-target-26",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "بنك Mizuho رفع السعر المستهدف لـ 26 دولار وساب التقييم محايد زي ما هو. يعني رأي المحلل في السهم ما اتغيرش.",
-      "why_en": "Mizuho raised its price target to $26 but kept its Neutral rating, so its overall view of the stock did not change.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T11:50:00+00:00",
-   "note": null,
-   "name": "Kimco Realty Corporation"
-  },
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
-  "CURB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
-  },
   "ADC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
   },
   "ADP": {
    "items": [
@@ -294,95 +251,76 @@
    "note": null,
    "name": "The Allstate Corporation"
   },
-  "UDR": {
+  "BRZE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Braze, Inc."
+  },
+  "SHEL": {
    "items": [
     {
-     "at": "2026-12-21T18:25:02+00:00",
-     "headline": "UDR: 3 Key Takeaways for Long-Term Investors",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/udr-3-key-takeaways-long-term-investors",
+     "at": "2026-12-23T16:47:07+00:00",
+     "headline": "Shell secures exploration license offshore Venezuela",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-22T21:59:22+00:00",
+     "headline": "Venezuela Grants Shell Exploration License for Offshore Field",
+     "source": "Bloomberg_Markets",
+     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field"
+    },
+    {
+     "at": "2026-12-22T19:54:29+00:00",
+     "headline": "Venezuela's PDVSA Signs Deal With Shell For Natural Gas Exploration At Deltana Este, Venezuelan State TV Reports",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-23T16:47:07+00:00",
+   "note": null,
+   "name": "Shell plc"
+  },
+  "KIM": {
+   "items": [
+    {
+     "at": "2026-12-21T11:50:00+00:00",
+     "headline": "Kimco Realty® Announces Revised Date for Its Fourth Quarter Earnings Conference Call - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPV2hxZ2FEVlczOTlfU2ZTbVh6MmtjdElGbjIyWTliUEtKcUFfYm13dHVSRUxSMEh6MllPQkMtYjJmUzU2U21YNFFSa1V5dnoxZnVUaDA4NXg3QkFPSXFZaDVhWkg0blpsVUE2THdfVDN0ZlBVd0RiTmpuMlhacFBnQ0lDRC1kWGNRenZYcU9wb0VDQ1BUejFKaThlSEsxS20zOVotX012QjVmVVF5UWhKQlMweVlFaTQ1V2J6cl9faXRGSjVJQkU4UUpJRnBMX2tpMXpjclhJVk9lZ3lsczdOMUtpaXJfSFEyOHB4YU12Q1Y?oc=5",
      "ai": {
       "imp": "routine",
       "dir": "none",
-      "why_ar": "مقال رأي عام، مش حدث جديد في الشركة.",
-      "why_en": "A general opinion article, not a new company event.",
+      "why_ar": "الشركة غيّرت ميعاد مكالمة نتائج الربع الرابع. ده تغيير في الموعد بس، والعنوان مش بيقول السبب ولا أي أرقام.",
+      "why_en": "The company changed the date of its fourth-quarter earnings call. It is a scheduling notice; the headline gives no reason and no figures.",
       "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
+      "at": "2026-12-23T21:11:09+00:00",
       "about": "company"
      }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T18:25:02+00:00",
-   "note": null,
-   "name": "UDR, Inc."
-  },
-  "BRX": {
-   "items": [
+    },
     {
-     "at": "2026-12-17T15:49:18+00:00",
-     "headline": "Mizuho Maintains Outperform on Brixmor Property Group, Raises Price Target to $32",
+     "at": "2026-12-17T15:50:14+00:00",
+     "headline": "Mizuho Maintains Neutral on Kimco Realty, Raises Price Target to $26",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64253762/mizuho-maintains-outperform-brixmor-property-group-raises-price-target-32",
+     "link": "https://www.benzinga.com/news/26/12/64253881/mizuho-maintains-neutral-kimco-realty-raises-price-target-26",
      "ai": {
       "imp": "low",
       "dir": "up",
-      "why_ar": "Mizuho رفع السعر المستهدف لـ 32 دولار وساب تقييمه الإيجابي زي ما هو. ده رأي محلل، مش خبر من الشركة.",
-      "why_en": "Mizuho raised its price target to $32 and kept its positive rating. This is an analyst's view, not company news.",
+      "why_ar": "بنك Mizuho رفع السعر المستهدف لـ 26 دولار وساب التقييم محايد زي ما هو. يعني رأي المحلل في السهم ما اتغيرش.",
+      "why_en": "Mizuho raised its price target to $26 but kept its Neutral rating, so its overall view of the stock did not change.",
       "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
+      "at": "2026-12-23T21:11:09+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-17T15:49:18+00:00",
+   "count": 2,
+   "newest": "2026-12-21T11:50:00+00:00",
    "note": null,
-   "name": "Brixmor Property Group Inc."
-  },
-  "RPRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
-  },
-  "CART": {
-   "items": [
-    {
-     "at": "2026-12-22T16:35:44+00:00",
-     "headline": "DOJ asks for more info on DoorDash/Instacart deal -- report",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685835-doj-asks-for-more-info-on-doordashinstacart-deal---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "تقرير بيقول إن وزارة العدل الأمريكية طلبت معلومات زيادة عن صفقة DoorDash وInstacart. ده ممكن يأخر الصفقة، بس العنوان مش بيقول إنها اترفضت.",
-      "why_en": "A report says the US Justice Department asked for more information on the DoorDash/Instacart deal. That could slow the deal, but the headline does not say it was blocked.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T16:35:44+00:00",
-   "note": null,
-   "name": "Maplebear Inc."
-  },
-  "REXR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Rexford Industrial Realty, Inc."
-  },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
+   "name": "Kimco Realty Corporation"
   },
   "OGE": {
    "items": [],
@@ -391,133 +329,12 @@
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
   },
-  "CHD": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "VRNS": {
-   "items": [
-    {
-     "at": "2026-12-22T21:29:35+00:00",
-     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
-      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T21:29:35+00:00",
-   "note": null,
-   "name": "Varonis Systems, Inc."
-  },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T21:15:00+00:00",
-     "headline": "Cousins Properties Announces Its Fourth Quarter 2026 Common Stock Dividend - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTEtvT3JhandXdTB0Qmh1Y21vR094SjRmbFVoM21hcm9wVi1fWmt0THBybW9Eckd0QU12ZDJ3Uk5BM19IckpyUDdVekY2bFlqZV81VU5UajJCRkZkSk1kYndCZHpYWGRhTHl4aEZHZG5IdEZkN1VHanh0ejFZUmM2a1JHWGdjd3FSYkhDWVFTM1VCRDlIT1hObHNJWnJOWVNOVjh6NmJXVnF3S2pWdE81c3M5N2FFWVlOX2xpX204MXNZOTdGdjItVzRB?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الشركة أعلنت توزيع أرباح الربع الرابع من 2026. العنوان مش قايل المبلغ ولا إذا كان اتغير.",
-      "why_en": "The company announced its fourth-quarter 2026 dividend. The headline does not give the amount or say whether it changed.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
-  },
-  "AME": {
-   "items": [
-    {
-     "at": "2026-12-18T18:25:29+00:00",
-     "headline": "Ametek started with Buy rating at Jefferies on exposure to semis, aerospace and power",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4684621-ametek-started-with-buy-rating-at-jefferies-on-exposure-to-semis-aerospace-and-power?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "جيفريز بدأ يغطي السهم بتقييم شراء بسبب شغل الشركة في أشباه الموصلات والطيران والطاقة. ده رأي محلل.",
-      "why_en": "Jefferies started coverage with a Buy rating, citing exposure to semiconductors, aerospace and power. This is an analyst's opinion.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T13:24:20+00:00",
-     "headline": "Jefferies Initiates Coverage On AMETEK with Buy Rating, Announces Price Target of $273",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286773/jefferies-initiates-coverage-ametek-buy-rating-announces-price-target-273",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "جيفريز بدأ يغطي السهم بتقييم شراء وسعر مستهدف 273 دولار. ده رأي محلل جديد مش خبر من الشركة.",
-      "why_en": "Jefferies started coverage with a Buy rating and a $273 price target. It is a new analyst opinion, not company news.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T10:12:59+00:00",
-     "headline": "Jefferies initiates Ametek stock with Buy rating on record backlog",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/jefferies-initiates-ametek-stock-with-buy-rating-on-record-backlog-93CH-5094627",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "جيفريز بدأ يغطي السهم بتقييم شراء، وذكر إن الطلبات المتراكمة عند الشركة وصلت لرقم قياسي. العنوان مش قايل الرقم.",
-      "why_en": "Jefferies started coverage with a Buy rating, pointing to a record order backlog. The headline does not give the figure.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-18T18:25:29+00:00",
-   "note": null,
-   "name": "AMETEK, Inc."
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+   "name": "BILL Holdings, Inc."
   },
   "AMH": {
    "items": [],
@@ -526,20 +343,6 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
-  },
   "PLD": {
    "items": [],
    "count": 0,
@@ -547,28 +350,19 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
-  "ZBH": {
-   "items": [
-    {
-     "at": "2026-12-18T21:36:00+00:00",
-     "headline": "Zimmer Biomet Announces Quarterly Dividend for Fourth Quarter of 2026 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ2pXejBfNmJxQVBqU1p3SEJGMENfN3hFVVpMZUpTdzR4cWhDWVZyLWpyMUVSN0ltdzRDa0ZxU1Y4cE9lMzFZY21YUkQzQ0I5MUlVaDZrME9vQ3hpcGlRMmFjeVJNTlI2WmtwekdrSUQ0QUVOTEduR0wwQjd6aXY3NTd5VTAzMGh0eDBrdFZWNlY2YnFUZW81XzNiV2V1djhfX1JRWWZ5Yjg3SkNiUElER1gxemlpdHZMNjdNTFdjYW15VGs?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "إعلان توزيع أرباح دوري، والعنوان مفيهوش تغيير في المبلغ.",
-      "why_en": "A regular dividend notice; the headline shows no change in the amount.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T21:36:00+00:00",
-   "note": null,
-   "name": "Zimmer Biomet Holdings, Inc."
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
   },
   "TRV": {
    "items": [],
@@ -577,28 +371,54 @@
    "note": "no news in the last 7 days",
    "name": "The Travelers Companies, Inc."
   },
-  "NNN": {
+  "SU": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Suncor Energy Inc."
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "MPLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MPLX LP"
+  },
+  "NWSA": {
    "items": [
     {
-     "at": "2026-12-21T15:57:19+00:00",
-     "headline": "Stifel Maintains Buy on NNN REIT, Lowers Price Target to $47.5",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64344452/stifel-maintains-buy-nnn-reit-lowers-price-target-47-5",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "نفس التقييم، والسعر المستهدف نزل. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went down. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-18T11:12:45+00:00",
+     "headline": "News Corp provides update on stock repurchase program in SEC filing",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-provides-update-on-stock-repurchase-program-in-sec-filing-93CH-5094764"
     }
    ],
    "count": 1,
-   "newest": "2026-12-21T15:57:19+00:00",
+   "newest": "2026-12-18T11:12:45+00:00",
    "note": null,
-   "name": "NNN REIT, Inc."
+   "name": "News Corporation"
   },
   "WMB": {
    "items": [
@@ -623,6 +443,29 @@
    "note": null,
    "name": "The Williams Companies, Inc."
   },
+  "VRNS": {
+   "items": [
+    {
+     "at": "2026-12-22T21:29:35+00:00",
+     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
+      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
+      "basis": "headline",
+      "at": "2026-12-23T13:11:10+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T21:29:35+00:00",
+   "note": null,
+   "name": "Varonis Systems, Inc."
+  },
   "OKE": {
    "items": [],
    "count": 0,
@@ -630,146 +473,45 @@
    "note": "no news in the last 7 days",
    "name": "ONEOK, Inc."
   },
-  "BILL": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "Halozyme Therapeutics, Inc."
   },
-  "HST": {
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
+  "BDX": {
    "items": [
     {
-     "at": "2026-12-17T21:36:34+00:00",
-     "headline": "Host Hotels forms joint ventures for two Charlotte hotels",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/host-hotels-forms-joint-ventures-for-two-charlotte-hotels-93CH-5093679",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الشركة دخلت شراكات في فندقين في شارلوت. العنوان مش قايل المبلغ ولا العائد المتوقع.",
-      "why_en": "The company formed joint ventures for two Charlotte hotels. The headline does not give the amount or the expected return.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-20T03:26:34+00:00",
+     "headline": "News from BD (Becton, Dickinson and Company) - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5"
     },
     {
-     "at": "2026-12-17T21:30:45+00:00",
-     "headline": "Host Hotels & Resorts Announces $104M Investment In Joint Ventures With White Lodging For 50% Of Westin Charlotte, 30% Of JW Marriott Charlotte",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64278200/host-hotels-resorts-announces-104m-investment-joint-ventures-white-lodging-50-westin-charlotte-30-jw",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الشركة بتستثمر 104 مليون دولار في شراكات مع White Lodging: نص فندق Westin و30% من JW Marriott في شارلوت. العائد مش مذكور.",
-      "why_en": "The company is investing $104M in ventures with White Lodging for 50% of the Westin and 30% of the JW Marriott in Charlotte. The return is not stated.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-19T16:02:46+00:00",
+     "headline": "News from Becton Dickinson - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5"
     },
     {
-     "at": "2026-12-16T21:39:25+00:00",
-     "headline": "Host Hotels & Resorts declares $0.20 dividend & special dividend of $0.20/share",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683603-host-hotels-resorts-declares-020-dividend-special-dividend-of-020share?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "الشركة أعلنت توزيع 0.20 دولار للسهم، ومعاه توزيع استثنائي 0.20 دولار كمان. العنوان مش بيقارنه بالتوزيعات اللي فاتت.",
-      "why_en": "The company declared a $0.20 dividend plus a special dividend of $0.20 per share. The headline does not compare this with earlier payouts.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-19T10:14:48+00:00",
+     "headline": "Becton Dickinson and WuXi Biologics Deepen Strategic Partnership to Accelerate Innovative Product Development and Expand Global Collaboration - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5"
     }
    ],
    "count": 4,
-   "newest": "2026-12-17T21:36:34+00:00",
+   "newest": "2026-12-20T03:26:34+00:00",
    "note": null,
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "SU": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Suncor Energy Inc."
-  },
-  "PEG": {
-   "items": [
-    {
-     "at": "2026-12-22T13:34:35+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Public Service Enterprise, Raises Price Target to $78",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64370719/barclays-maintains-equal-weight-public-service-enterprise-raises-price-target-78",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:34:35+00:00",
-   "note": null,
-   "name": "Public Service Enterprise Group Incorporated"
-  },
-  "AON": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Aon plc"
-  },
-  "DTE": {
-   "items": [
-    {
-     "at": "2026-12-17T13:35:02+00:00",
-     "headline": "This Utility Is Raising Its Dividend 7% in 2027, Nearly Double the Pace of Others. The Reason Is Oracle and Google.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/utility-raising-its-dividend-7-2027-nearly-double-pace-others-reason-oracle-and-google",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال عن شركة كهرباء هتزود توزيعاتها 7% في 2027 وبيربط ده بـ Oracle وGoogle. العنوان مش بيذكر اسم الشركة.",
-      "why_en": "An article about a utility raising its dividend 7% in 2027, linking it to Oracle and Google. The headline doesn't name the utility.",
-      "basis": "headline",
-      "at": "2026-12-22T21:12:30+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-17T13:35:02+00:00",
-   "note": null,
-   "name": "DTE Energy Company"
-  },
-  "BALL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ball Corporation"
+   "name": "Becton, Dickinson and Company"
   },
   "LIN": {
    "items": [],
@@ -801,132 +543,12 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T17:45:06+00:00",
-     "headline": "TD Cowen Maintains Hold on Paychex, Lowers Price Target to $111",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64412727/td-cowen-maintains-hold-paychex-lowers-price-target-111",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 111 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
-      "why_en": "TD Cowen cut its price target to $111 and kept its Hold rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T13:15:26+00:00",
-     "headline": "Baird Maintains Neutral on Paychex, Raises Price Target to $121",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64400207/baird-maintains-neutral-paychex-raises-price-target-121",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Baird رفع السعر المستهدف لـ 121 دولار بس ساب تقييمه المحايد زي ما هو. ده رأي محلل، مش خبر من الشركة.",
-      "why_en": "Baird raised its price target to $121 but kept its neutral rating. This is an analyst's view, not company news.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-23T18:11:43+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
-  },
   "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
-  },
-  "SSNC": {
-   "items": [
-    {
-     "at": "2026-12-22T14:01:23+00:00",
-     "headline": "SS&C Technologies Joins S&P MidCap 400 Index As Part Of December Rebalance",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371674/ss-c-technologies-joins-s-p-midcap-400-index-part-december-rebalance",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "السهم دخل مؤشر S&P MidCap 400 ضمن مراجعة ديسمبر. ده تغيير في المؤشر مش في شغل الشركة.",
-      "why_en": "The stock joined the S&P MidCap 400 in the December rebalance. This is an index change, not a change in the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T11:38:43+00:00",
-     "headline": "SS&C Technologies stock initiated at Buy by BofA on AI concern overreaction",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/ssc-technologies-stock-initiated-at-buy-by-bofa-on-ai-concern-overreaction-93CH-5094838",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "بنك أوف أمريكا بدأ يغطي السهم بتقييم شراء، وشايف إن القلق من الذكاء الاصطناعي مبالغ فيه. ده رأي محلل.",
-      "why_en": "BofA started coverage with a Buy rating, calling the worry about AI an overreaction. This is an analyst's opinion.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T09:42:40+00:00",
-     "headline": "SS&C Technologies to join S&P MidCap 400; KBR, Miami International to join S&P SmallCap 600",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683728-ssc-technologies-to-join-sp-midcap-400-kbr-miami-international-to-join-sp-smallcap-600?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "السهم هيدخل مؤشر S&P MidCap 400. العنوان مش قايل هو كان في أنهي مؤشر قبل كده، فالتأثير مش واضح.",
-      "why_en": "The stock is set to join the S&P MidCap 400. The headline does not say which index it was in before, so the effect is not clear.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-22T14:01:23+00:00",
-   "note": null,
-   "name": "SS&C Technologies Holdings, Inc."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
   },
   "HSIC": {
    "items": [
@@ -966,162 +588,12 @@
    "note": null,
    "name": "Henry Schein, Inc."
   },
-  "AQN": {
-   "items": [
-    {
-     "at": "2026-12-22T13:01:03+00:00",
-     "headline": "Barclays Maintains Overweight on Algonquin Power, Raises Price Target to $7",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369497/barclays-maintains-overweight-algonquin-power-raises-price-target-7",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "باركليز رفع السعر المستهدف لـ7 دولار وساب التقييم الإيجابي زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "Barclays raised its price target to $7 and kept its Overweight rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:01:03+00:00",
-   "note": null,
-   "name": "Algonquin Power & Utilities Corp."
-  },
-  "INCY": {
-   "items": [
-    {
-     "at": "2026-12-22T14:15:55+00:00",
-     "headline": "Truist Securities Maintains Hold on Incyte, Raises Price Target to $122",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64372078/truist-securities-maintains-hold-incyte-raises-price-target-122",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T14:02:49+00:00",
-     "headline": "Incyte stock rating reiterated by BMO Capital on mixed HS trial data",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/incyte-stock-rating-reiterated-by-bmo-capital-on-mixed-hs-trial-data-93CH-5100388",
-     "ai": {
-      "imp": "high",
-      "dir": "unclear",
-      "why_ar": "نتايج تجربة دواء «مختلطة». أخبار التجارب من أقوى محركات أسهم الأدوية، بس العنوان مش بيقول إيه اللي نجح.",
-      "why_en": "Mixed drug-trial data. Trial news is among the strongest movers of drug stocks, but the headline doesn't say what worked.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T12:48:01+00:00",
-     "headline": "Canaccord Genuity Maintains Buy on Incyte, Lowers Price Target to $151",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369129/canaccord-genuity-maintains-buy-incyte-lowers-price-target-151",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "نفس التقييم، والسعر المستهدف نزل. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went down. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-22T14:15:55+00:00",
-   "note": null,
-   "name": "Incyte Corporation"
-  },
-  "VIK": {
+  "WEC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
-  },
-  "LNT": {
-   "items": [
-    {
-     "at": "2026-12-22T13:03:58+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T13:13:25+00:00",
-     "headline": "Jefferies Downgrades Alliant Energy to Hold, Lowers Price Target to $76",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286503/jefferies-downgrades-alliant-energy-hold-lowers-price-target-76",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "جيفريز خفّض تقييم السهم لاحتفاظ ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
-      "why_en": "Jefferies cut its rating to Hold and lowered its price target to $76. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T10:12:58+00:00",
-     "headline": "Jefferies downgrades Alliant Energy stock rating, cuts price target to $76",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/jefferies-downgrades-alliant-energy-stock-rating-cuts-price-target-to-76-93CH-5094626",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "جيفريز خفّض تقييم السهم ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
-      "why_en": "Jefferies cut its rating on the stock and lowered its price target to $76. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-22T13:03:58+00:00",
-   "note": null,
-   "name": "Alliant Energy Corporation"
-  },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
-  "BNY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Bank of New York Mellon Corporation"
+   "name": "WEC Energy Group, Inc."
   },
   "TOST": {
    "items": [
@@ -1146,103 +618,55 @@
    "note": null,
    "name": "Toast, Inc."
   },
-  "EPD": {
+  "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+   "name": "HDFC Bank Limited"
   },
-  "PYPL": {
+  "UDR": {
    "items": [
     {
-     "at": "2026-12-23T17:00:53+00:00",
-     "headline": "TD Cowen Maintains Hold on PayPal Holdings, Lowers Price Target to $59",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64410733/td-cowen-maintains-hold-paypal-holdings-lowers-price-target-59",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 59 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
-      "why_en": "TD Cowen cut its price target to $59 and kept its Hold rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T15:05:33+00:00",
-     "headline": "PayPal evaluates strategic alternatives for Zettle: Axios Pro",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683878-paypal-evaluates-strategic-alternatives-for-zettle-axios-pro?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "تقرير بيقول إن PayPal بتدرس خيارات لوحدة Zettle، وده ممكن يشمل بيعها. العنوان مش بيقول إن فيه قرار أو سعر.",
-      "why_en": "A report says PayPal is weighing options for its Zettle unit, which can include a sale. The headline mentions no decision or price.",
-      "basis": "headline",
-      "at": "2026-12-22T21:12:30+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-16T21:44:28+00:00",
-     "headline": "'PayPal weighs strategic alternatives for Zettle'- Axios",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64233017/paypal-weighs-strategic-alternatives-zettle-axios",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "موقع Axios بيقول إن PayPal بتفكر في مستقبل وحدة Zettle، وممكن يكون منها البيع. مفيش في العنوان قرار ولا مبلغ.",
-      "why_en": "Axios says PayPal is considering the future of its Zettle unit, possibly including a sale. The headline gives no decision or amount.",
-      "basis": "headline",
-      "at": "2026-12-22T21:12:30+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-23T17:00:53+00:00",
-   "note": null,
-   "name": "PayPal Holdings, Inc."
-  },
-  "WES": {
-   "items": [
-    {
-     "at": "2026-12-21T14:38:18+00:00",
-     "headline": "RBC Capital Maintains Sector Perform on Western Midstream, Lowers Price Target to $44",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64336562/rbc-capital-maintains-sector-perform-western-midstream-lowers-price-target-44",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك RBC نزّل السعر المستهدف لـ44 دولار وساب التقييم زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "RBC lowered its price target to $44 and kept the same rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-19T03:07:43+00:00",
-     "headline": "Australian retailer Kmart apologises after customers hit in cyberattack - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdW9WQWFjUHE3dzcwcWJiNWItX1puT24wUHF4bjRuT2MwcjFnQzgxOVV6SERSVlR3bXFhZjhoOUo0bFF1dkx4SWJzVl9EWk52U1BxeThtcGdnb3F4MHJUdGs5UDVaRHh5SFN4TjJfWldDX2ZWUkdheE1VcHNMMnFYc0ozVTVGWmhCYVd4cXRyb3dQTldLLVJ4SC13WnpjM1F0OTFja3UwaFdDZ0NHc0l4YlhickNydEs4UGxPTTZn?oc=5",
+     "at": "2026-12-21T18:25:02+00:00",
+     "headline": "UDR: 3 Key Takeaways for Long-Term Investors",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/udr-3-key-takeaways-long-term-investors",
      "ai": {
       "imp": "routine",
       "dir": "none",
-      "why_ar": "الخبر عن هجوم إلكتروني على عملاء Kmart في أستراليا، ومش باين إن ليه علاقة بشركة Western Midstream.",
-      "why_en": "This is about a cyberattack affecting customers of the Australian retailer Kmart. Nothing in it points to Western Midstream.",
+      "why_ar": "مقال رأي عام، مش حدث جديد في الشركة.",
+      "why_en": "A general opinion article, not a new company event.",
       "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
+      "at": "2026-12-22T15:53:27+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 2,
-   "newest": "2026-12-21T14:38:18+00:00",
+   "count": 1,
+   "newest": "2026-12-21T18:25:02+00:00",
    "note": null,
-   "name": "Western Midstream Partners, LP"
+   "name": "UDR, Inc."
+  },
+  "CCEP": {
+   "items": [
+    {
+     "at": "2026-12-17T11:55:09+00:00",
+     "headline": "Coca-Cola Europacific Partners becomes the sole Coke bottler across the Nordics and Western Europe",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4683762-coca-cola-europacific-partners-becomes-the-sole-coke-bottler-across-the-nordics-and-western-europe?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-17T10:59:47+00:00",
+     "headline": "Coca-Cola, CCEP in early talks over Denmark, Finland bottling rights - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQ1ZQRV94XzE4TjNRSm5zTkJzUUhOOVVXWWlnVXZmQzJONWNUZmphRWpkSWRwRE5zUXkxMldmRmIxd3hsUXdDMnIwT25BYS02MjZubGZRdlZrbHF1LU9jRmtwVkdwZTFrNWRLVUZJZ0JZakNqZmxVSzF4QkRYenpXeU52WjlUNmk5dzZ5Vl94TDhyVUdNRi1JaFRTVFFMUWFfWUVIMlZIejVQRVg4Ujd2a1d0TTdPWVB4N3NuaWNfMjctZw?oc=5"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-17T11:55:09+00:00",
+   "note": null,
+   "name": "Coca-Cola Europacific Partners PLC"
   },
   "JUNS": {
    "items": [
@@ -1331,7 +755,7 @@
      }
     }
    ],
-   "count": 8,
+   "count": 7,
    "newest": "2026-12-23T18:53:10+00:00",
    "note": null,
    "name": "New Era Energy & Digital, Inc.",
@@ -1339,6 +763,18 @@
   },
   "CRML": {
    "items": [
+    {
+     "at": "2026-12-23T21:54:59+00:00",
+     "headline": "Update: US Equity Indexes Rise as Trump Admin Extends Trade Truce With China by 6 Months to Avoid Economic Disruption",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-rise-trump-215459424.html"
+    },
+    {
+     "at": "2026-12-23T21:11:56+00:00",
+     "headline": "Is Critical Metals (CRML) Cheap On Rare Earth Export Fears?",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-crml-cheap-rare-211156839.html"
+    },
     {
      "at": "2026-12-23T20:02:13+00:00",
      "headline": "Bridgewater Added to Its Critical Metals Stake in the Third Quarter. Today CRML Is Soaring 37% as China Weighs Broader Rare-Earth Curbs",
@@ -1353,40 +789,10 @@
       "at": "2026-12-23T21:11:09+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-23T17:54:44+00:00",
-     "headline": "Top Midday Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-175444854.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم الطالعة في نص اليوم، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
-      "why_en": "This is a list of the top midday gainers, not news about the company. The headline gives no reason for any move.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T16:48:03+00:00",
-     "headline": "Rare Earth Stocks Jump as China Threatens New Export Controls in AI Chip Battle",
-     "source": "GuruFocus.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-china-164803564.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الخبر عن القطاع: الصين بتهدد بقيود تصدير جديدة، وده ممكن يزود أهمية المعادن النادرة من برة الصين. لسه تهديد، والعنوان مش بيذكر Critical Metals.",
-      "why_en": "Sector news: China is threatening new export controls, which could make rare earths from outside China more important. It is only a threat, and Critical Metals isn't named.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 8,
-   "newest": "2026-12-23T20:02:13+00:00",
+   "newest": "2026-12-23T21:54:59+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "gainer": true
