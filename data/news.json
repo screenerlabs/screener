@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-23T19:47:08Z",
+ "generated_at": "2026-12-23T20:41:18Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-23",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-23T19:47:08Z"
+  "fetchedAt": "2026-12-23T20:41:18Z"
  },
- "updated": "2026-12-23T14:47:08.269990-05:00",
+ "updated": "2026-12-23T15:41:18.763065-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -92,12 +92,32 @@
    "note": null,
    "name": "Veralto Corporation"
   },
-  "CURB": {
+  "KIM": {
+   "items": [
+    {
+     "at": "2026-12-21T11:50:00+00:00",
+     "headline": "Kimco Realty® Announces Revised Date for Its Fourth Quarter Earnings Conference Call - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPV2hxZ2FEVlczOTlfU2ZTbVh6MmtjdElGbjIyWTliUEtKcUFfYm13dHVSRUxSMEh6MllPQkMtYjJmUzU2U21YNFFSa1V5dnoxZnVUaDA4NXg3QkFPSXFZaDVhWkg0blpsVUE2THdfVDN0ZlBVd0RiTmpuMlhacFBnQ0lDRC1kWGNRenZYcU9wb0VDQ1BUejFKaThlSEsxS20zOVotX012QjVmVVF5UWhKQlMweVlFaTQ1V2J6cl9faXRGSjVJQkU4UUpJRnBMX2tpMXpjclhJVk9lZ3lsczdOMUtpaXJfSFEyOHB4YU12Q1Y?oc=5"
+    },
+    {
+     "at": "2026-12-17T15:50:14+00:00",
+     "headline": "Mizuho Maintains Neutral on Kimco Realty, Raises Price Target to $26",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64253881/mizuho-maintains-neutral-kimco-realty-raises-price-target-26"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-21T11:50:00+00:00",
+   "note": null,
+   "name": "Kimco Realty Corporation"
+  },
+  "MPLX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
+   "name": "MPLX LP"
   },
   "WEC": {
    "items": [],
@@ -106,19 +126,19 @@
    "note": "no news in the last 7 days",
    "name": "WEC Energy Group, Inc."
   },
+  "CURB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Curbline Properties Corp."
+  },
   "ADC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
   },
   "ADP": {
    "items": [
@@ -143,28 +163,12 @@
    "note": null,
    "name": "Automatic Data Processing, Inc."
   },
-  "UDR": {
-   "items": [
-    {
-     "at": "2026-12-21T18:25:02+00:00",
-     "headline": "UDR: 3 Key Takeaways for Long-Term Investors",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/udr-3-key-takeaways-long-term-investors",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عام، مش حدث جديد في الشركة.",
-      "why_en": "A general opinion article, not a new company event.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T18:25:02+00:00",
-   "note": null,
-   "name": "UDR, Inc."
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
   },
   "PGR": {
    "items": [
@@ -272,6 +276,29 @@
    "note": null,
    "name": "The Allstate Corporation"
   },
+  "UDR": {
+   "items": [
+    {
+     "at": "2026-12-21T18:25:02+00:00",
+     "headline": "UDR: 3 Key Takeaways for Long-Term Investors",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/udr-3-key-takeaways-long-term-investors",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عام، مش حدث جديد في الشركة.",
+      "why_en": "A general opinion article, not a new company event.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T18:25:02+00:00",
+   "note": null,
+   "name": "UDR, Inc."
+  },
   "BRX": {
    "items": [
     {
@@ -294,6 +321,13 @@
    "newest": "2026-12-17T15:49:18+00:00",
    "note": null,
    "name": "Brixmor Property Group Inc."
+  },
+  "FAST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fastenal Company"
   },
   "RPRX": {
    "items": [],
@@ -325,13 +359,6 @@
    "note": null,
    "name": "Maplebear Inc."
   },
-  "FAST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fastenal Company"
-  },
   "ED": {
    "items": [],
    "count": 0,
@@ -340,27 +367,18 @@
    "name": "Consolidated Edison, Inc."
   },
   "CHD": {
-   "items": [
-    {
-     "at": "2026-12-16T19:57:16+00:00",
-     "headline": "Citigroup Maintains Neutral on Church & Dwight Co, Raises Price Target to $115",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64226669/citigroup-maintains-neutral-church-dwight-co-raises-price-target-115",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-16T19:57:16+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
   },
   "VRNS": {
    "items": [
@@ -384,34 +402,6 @@
    "newest": "2026-12-22T21:29:35+00:00",
    "note": null,
    "name": "Varonis Systems, Inc."
-  },
-  "ADT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ADT Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "AMH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
   },
   "CUZ": {
    "items": [
@@ -473,6 +463,13 @@
    "newest": "2026-12-21T17:36:45+00:00",
    "note": null,
    "name": "Ventas, Inc."
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
   },
   "AM": {
    "items": [],
@@ -578,13 +575,6 @@
    "note": "no news in the last 7 days",
    "name": "The Travelers Companies, Inc."
   },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
   "NNN": {
    "items": [
     {
@@ -607,13 +597,6 @@
    "newest": "2026-12-21T15:57:19+00:00",
    "note": null,
    "name": "NNN REIT, Inc."
-  },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
   },
   "WMB": {
    "items": [
@@ -645,28 +628,12 @@
    "note": "no news in the last 7 days",
    "name": "ONEOK, Inc."
   },
-  "PEG": {
-   "items": [
-    {
-     "at": "2026-12-22T13:34:35+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Public Service Enterprise, Raises Price Target to $78",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64370719/barclays-maintains-equal-weight-public-service-enterprise-raises-price-target-78",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:34:35+00:00",
-   "note": null,
-   "name": "Public Service Enterprise Group Incorporated"
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
   },
   "HST": {
    "items": [
@@ -735,12 +702,28 @@
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
   },
-  "BBVA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
+  "PEG": {
+   "items": [
+    {
+     "at": "2026-12-22T13:34:35+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Public Service Enterprise, Raises Price Target to $78",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64370719/barclays-maintains-equal-weight-public-service-enterprise-raises-price-target-78",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
+      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T13:34:35+00:00",
+   "note": null,
+   "name": "Public Service Enterprise Group Incorporated"
   },
   "AON": {
    "items": [],
@@ -748,6 +731,41 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Aon plc"
+  },
+  "PAYX": {
+   "items": [
+    {
+     "at": "2026-12-23T18:11:43+00:00",
+     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results"
+    },
+    {
+     "at": "2026-12-23T17:45:06+00:00",
+     "headline": "TD Cowen Maintains Hold on Paychex, Lowers Price Target to $111",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64412727/td-cowen-maintains-hold-paychex-lowers-price-target-111"
+    },
+    {
+     "at": "2026-12-23T13:15:26+00:00",
+     "headline": "Baird Maintains Neutral on Paychex, Raises Price Target to $121",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64400207/baird-maintains-neutral-paychex-raises-price-target-121",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Baird رفع السعر المستهدف لـ 121 دولار بس ساب تقييمه المحايد زي ما هو. ده رأي محلل، مش خبر من الشركة.",
+      "why_en": "Baird raised its price target to $121 but kept its neutral rating. This is an analyst's view, not company news.",
+      "basis": "headline",
+      "at": "2026-12-23T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-23T18:11:43+00:00",
+   "note": null,
+   "name": "Paychex, Inc."
   },
   "DTE": {
    "items": [
@@ -771,13 +789,6 @@
    "newest": "2026-12-17T13:35:02+00:00",
    "note": null,
    "name": "DTE Energy Company"
-  },
-  "BALL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ball Corporation"
   },
   "OPCH": {
    "items": [],
@@ -816,100 +827,12 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results"
-    },
-    {
-     "at": "2026-12-23T17:45:06+00:00",
-     "headline": "TD Cowen Maintains Hold on Paychex, Lowers Price Target to $111",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64412727/td-cowen-maintains-hold-paychex-lowers-price-target-111"
-    },
-    {
-     "at": "2026-12-23T13:15:26+00:00",
-     "headline": "Baird Maintains Neutral on Paychex, Raises Price Target to $121",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64400207/baird-maintains-neutral-paychex-raises-price-target-121",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Baird رفع السعر المستهدف لـ 121 دولار بس ساب تقييمه المحايد زي ما هو. ده رأي محلل، مش خبر من الشركة.",
-      "why_en": "Baird raised its price target to $121 but kept its neutral rating. This is an analyst's view, not company news.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-23T18:11:43+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
-  },
-  "HALO": {
+  "BALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "SSNC": {
-   "items": [
-    {
-     "at": "2026-12-22T14:01:23+00:00",
-     "headline": "SS&C Technologies Joins S&P MidCap 400 Index As Part Of December Rebalance",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371674/ss-c-technologies-joins-s-p-midcap-400-index-part-december-rebalance",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "السهم دخل مؤشر S&P MidCap 400 ضمن مراجعة ديسمبر. ده تغيير في المؤشر مش في شغل الشركة.",
-      "why_en": "The stock joined the S&P MidCap 400 in the December rebalance. This is an index change, not a change in the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T11:38:43+00:00",
-     "headline": "SS&C Technologies stock initiated at Buy by BofA on AI concern overreaction",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/ssc-technologies-stock-initiated-at-buy-by-bofa-on-ai-concern-overreaction-93CH-5094838",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "بنك أوف أمريكا بدأ يغطي السهم بتقييم شراء، وشايف إن القلق من الذكاء الاصطناعي مبالغ فيه. ده رأي محلل.",
-      "why_en": "BofA started coverage with a Buy rating, calling the worry about AI an overreaction. This is an analyst's opinion.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T09:42:40+00:00",
-     "headline": "SS&C Technologies to join S&P MidCap 400; KBR, Miami International to join S&P SmallCap 600",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4683728-ssc-technologies-to-join-sp-midcap-400-kbr-miami-international-to-join-sp-smallcap-600?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "السهم هيدخل مؤشر S&P MidCap 400. العنوان مش قايل هو كان في أنهي مؤشر قبل كده، فالتأثير مش واضح.",
-      "why_en": "The stock is set to join the S&P MidCap 400. The headline does not say which index it was in before, so the effect is not clear.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-22T14:01:23+00:00",
-   "note": null,
-   "name": "SS&C Technologies Holdings, Inc."
+   "name": "Ball Corporation"
   },
   "FTV": {
    "items": [],
@@ -917,6 +840,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Fortive Corporation"
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
   },
   "HSIC": {
    "items": [
@@ -1039,20 +969,6 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
-  },
   "LNT": {
    "items": [
     {
@@ -1106,12 +1022,12 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
-  "EPD": {
+  "DOC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+   "name": "Healthpeak Properties, Inc."
   },
   "BNY": {
    "items": [],
@@ -1120,43 +1036,42 @@
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
   },
-  "WES": {
+  "TOST": {
    "items": [
     {
-     "at": "2026-12-21T14:38:18+00:00",
-     "headline": "RBC Capital Maintains Sector Perform on Western Midstream, Lowers Price Target to $44",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64336562/rbc-capital-maintains-sector-perform-western-midstream-lowers-price-target-44",
+     "at": "2026-12-16T22:15:55+00:00",
+     "headline": "Toast director sells $1.41 million in company shares",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/insider-trading-news/toast-director-sells-141-million-in-company-shares-93CH-5091162",
      "ai": {
       "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك RBC نزّل السعر المستهدف لـ44 دولار وساب التقييم زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "RBC lowered its price target to $44 and kept the same rating. The headline does not say why.",
+      "dir": "unclear",
+      "why_ar": "عضو مجلس إدارة باع بـ 1.41 مليون دولار. العنوان مش بيقول هل البيع مجدول من قبل.",
+      "why_en": "A director sold $1.41 million of shares. The headline doesn't say if the sale was planned.",
       "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-19T03:07:43+00:00",
-     "headline": "Australian retailer Kmart apologises after customers hit in cyberattack - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdW9WQWFjUHE3dzcwcWJiNWItX1puT24wUHF4bjRuT2MwcjFnQzgxOVV6SERSVlR3bXFhZjhoOUo0bFF1dkx4SWJzVl9EWk52U1BxeThtcGdnb3F4MHJUdGs5UDVaRHh5SFN4TjJfWldDX2ZWUkdheE1VcHNMMnFYc0ozVTVGWmhCYVd4cXRyb3dQTldLLVJ4SC13WnpjM1F0OTFja3UwaFdDZ0NHc0l4YlhickNydEs4UGxPTTZn?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الخبر عن هجوم إلكتروني على عملاء Kmart في أستراليا، ومش باين إن ليه علاقة بشركة Western Midstream.",
-      "why_en": "This is about a cyberattack affecting customers of the Australian retailer Kmart. Nothing in it points to Western Midstream.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
+      "at": "2026-12-22T15:53:27+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 2,
-   "newest": "2026-12-21T14:38:18+00:00",
+   "count": 1,
+   "newest": "2026-12-16T22:15:55+00:00",
    "note": null,
-   "name": "Western Midstream Partners, LP"
+   "name": "Toast, Inc."
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "YMM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Full Truck Alliance Co. Ltd."
   },
   "PYPL": {
    "items": [
@@ -1202,49 +1117,50 @@
    "note": null,
    "name": "PayPal Holdings, Inc."
   },
-  "AEP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Electric Power Company, Inc."
-  },
-  "TOST": {
-   "items": [
-    {
-     "at": "2026-12-16T22:15:55+00:00",
-     "headline": "Toast director sells $1.41 million in company shares",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/insider-trading-news/toast-director-sells-141-million-in-company-shares-93CH-5091162",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "عضو مجلس إدارة باع بـ 1.41 مليون دولار. العنوان مش بيقول هل البيع مجدول من قبل.",
-      "why_en": "A director sold $1.41 million of shares. The headline doesn't say if the sale was planned.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-16T22:15:55+00:00",
-   "note": null,
-   "name": "Toast, Inc."
-  },
-  "YMM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Full Truck Alliance Co. Ltd."
-  },
   "VNT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Vontier Corporation"
+  },
+  "WES": {
+   "items": [
+    {
+     "at": "2026-12-21T14:38:18+00:00",
+     "headline": "RBC Capital Maintains Sector Perform on Western Midstream, Lowers Price Target to $44",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64336562/rbc-capital-maintains-sector-perform-western-midstream-lowers-price-target-44",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "بنك RBC نزّل السعر المستهدف لـ44 دولار وساب التقييم زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "RBC lowered its price target to $44 and kept the same rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-19T03:07:43+00:00",
+     "headline": "Australian retailer Kmart apologises after customers hit in cyberattack - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQdW9WQWFjUHE3dzcwcWJiNWItX1puT24wUHF4bjRuT2MwcjFnQzgxOVV6SERSVlR3bXFhZjhoOUo0bFF1dkx4SWJzVl9EWk52U1BxeThtcGdnb3F4MHJUdGs5UDVaRHh5SFN4TjJfWldDX2ZWUkdheE1VcHNMMnFYc0ozVTVGWmhCYVd4cXRyb3dQTldLLVJ4SC13WnpjM1F0OTFja3UwaFdDZ0NHc0l4YlhickNydEs4UGxPTTZn?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الخبر عن هجوم إلكتروني على عملاء Kmart في أستراليا، ومش باين إن ليه علاقة بشركة Western Midstream.",
+      "why_en": "This is about a cyberattack affecting customers of the Australian retailer Kmart. Nothing in it points to Western Midstream.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-21T14:38:18+00:00",
+   "note": null,
+   "name": "Western Midstream Partners, LP"
   },
   "JUNS": {
    "items": [
@@ -1333,6 +1249,12 @@
   "CRML": {
    "items": [
     {
+     "at": "2026-12-23T20:02:13+00:00",
+     "headline": "Bridgewater Added to Its Critical Metals Stake in the Third Quarter. Today CRML Is Soaring 37% as China Weighs Broader Rare-Earth Curbs",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bridgewater-added-critical-metals-stake-200213031.html"
+    },
+    {
      "at": "2026-12-23T17:54:44+00:00",
      "headline": "Top Midday Gainers",
      "source": "MT Newswires",
@@ -1352,27 +1274,94 @@
       "at": "2026-12-23T17:11:36+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-23T15:30:18+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018579.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم تداولًا، مش خبر عن الشركة. ومش بتقول سبب الحركة.",
-      "why_en": "A list of the most active stocks, not news about the company. It doesn't say why the stock is moving.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 8,
-   "newest": "2026-12-23T17:54:44+00:00",
+   "newest": "2026-12-23T20:02:13+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
+   "gainer": true
+  },
+  "USAR": {
+   "items": [
+    {
+     "at": "2026-12-23T20:07:09+00:00",
+     "headline": "USA Rare Earth (USAR) Default Risk Hangs Over $1.6 Billion Funding Shift",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-usar-default-200709880.html"
+    },
+    {
+     "at": "2026-12-23T20:02:13+00:00",
+     "headline": "Bridgewater Added to Its Critical Metals Stake in the Third Quarter. Today CRML Is Soaring 37% as China Weighs Broader Rare-Earth Curbs",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bridgewater-added-critical-metals-stake-200213031.html"
+    },
+    {
+     "at": "2026-12-23T18:44:23+00:00",
+     "headline": "US rare earth miners rally after Reuters report on China export curbs",
+     "source": "Reuters",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/us-rare-earth-miners-rally-184423567.html"
+    }
+   ],
+   "count": 8,
+   "newest": "2026-12-23T20:07:09+00:00",
+   "note": null,
+   "name": "USA Rare Earth, Inc.",
+   "gainer": true
+  },
+  "EVGO": {
+   "items": [
+    {
+     "at": "2026-12-23T16:50:29+00:00",
+     "headline": "EVgo Shares Rise After Soros Fund Management Reports Stake",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/evgo-shares-rise-soros-fund-165029095.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "صندوق سوروس أعلن إنه يملك حصة في EVgo. ده بيبين اهتمام مستثمر كبير، بس العنوان مش بيقول حجم الحصة، ومفيش تغيير في شغل الشركة.",
+      "why_en": "Soros Fund Management reported a stake in EVgo. It shows interest from a large investor, but the headline gives no size and nothing changes in the business.",
+      "basis": "headline",
+      "at": "2026-12-23T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T16:50:29+00:00",
+   "note": null,
+   "name": "EVgo Inc.",
+   "gainer": true
+  },
+  "SDHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Smith Douglas Homes Corp.",
+   "gainer": true
+  },
+  "FRMI": {
+   "items": [
+    {
+     "at": "2026-12-21T23:54:14+00:00",
+     "headline": "3 Key Takeaways Investors Should Know About Fermi Stock",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/3-key-takeaways-investors-know-235414178.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T23:54:14+00:00",
+   "note": null,
+   "name": "Fermi Inc.",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
    "gainer": true
   },
   "NWCL": {
@@ -1414,95 +1403,49 @@
    "name": "newcleo plc",
    "gainer": true
   },
-  "USAR": {
+  "ALM": {
    "items": [
     {
-     "at": "2026-12-23T18:44:23+00:00",
-     "headline": "US rare earth miners rally after Reuters report on China export curbs",
-     "source": "Reuters",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/us-rare-earth-miners-rally-184423567.html"
+     "at": "2026-12-23T19:12:38+00:00",
+     "headline": "Almonty Industries surges as Sangdong mine hits steady-state",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-surges-sangdong-mine-191238684.html"
     },
     {
-     "at": "2026-12-23T16:48:03+00:00",
-     "headline": "Rare Earth Stocks Jump as China Threatens New Export Controls in AI Chip Battle",
-     "source": "GuruFocus.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-china-164803564.html",
+     "at": "2026-12-21T23:22:58+00:00",
+     "headline": "Almonty Stock Joins Russell 2000 As Sangdong Expansion Begins",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-stock-joins-russell-2000-232258329.html",
      "ai": {
       "imp": "medium",
       "dir": "up",
-      "why_ar": "الخبر عن القطاع: الصين بتهدد بقيود تصدير جديدة، وده ممكن يزود أهمية المعادن النادرة من برة الصين. لسه تهديد، والعنوان مش بيذكر USA Rare Earth.",
-      "why_en": "Sector news: China is threatening new export controls, which could make rare earths from outside China more important. It is only a threat, and USA Rare Earth isn't named.",
+      "why_ar": "السهم دخل مؤشر Russell 2000، وده بيخلي الصناديق اللي بتتبع المؤشر تشتريه. وكمان بدأت توسعة Sangdong، والعنوان مش بيقول تكلفتها.",
+      "why_en": "The stock joined the Russell 2000, so funds that track the index need to hold it. The Sangdong expansion is also starting; the headline gives no cost.",
       "basis": "headline",
       "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
+      "about": "company"
      }
     },
     {
-     "at": "2026-12-23T16:33:00+00:00",
-     "headline": "Rare earth stocks rally as China weighs export ban in retaliation for chip curbs",
-     "source": "Proactive",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/rare-earth-stocks-rally-china-163300490.html"
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-23T18:44:23+00:00",
-   "note": null,
-   "name": "USA Rare Earth, Inc.",
-   "gainer": true
-  },
-  "FRMI": {
-   "items": [
-    {
-     "at": "2026-12-21T23:54:14+00:00",
-     "headline": "3 Key Takeaways Investors Should Know About Fermi Stock",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/3-key-takeaways-investors-know-235414178.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T23:54:14+00:00",
-   "note": null,
-   "name": "Fermi Inc.",
-   "gainer": true
-  },
-  "EVGO": {
-   "items": [
-    {
-     "at": "2026-12-23T16:50:29+00:00",
-     "headline": "EVgo Shares Rise After Soros Fund Management Reports Stake",
+     "at": "2026-12-21T12:08:55+00:00",
+     "headline": "Almonty Industries Completes Commissioning at Sangdong Plant",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/evgo-shares-rise-soros-fund-165029095.html",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-completes-commissioning-sangdong-120855276.html",
      "ai": {
-      "imp": "low",
+      "imp": "medium",
       "dir": "up",
-      "why_ar": "صندوق سوروس أعلن إنه يملك حصة في EVgo. ده بيبين اهتمام مستثمر كبير، بس العنوان مش بيقول حجم الحصة، ومفيش تغيير في شغل الشركة.",
-      "why_en": "Soros Fund Management reported a stake in EVgo. It shows interest from a large investor, but the headline gives no size and nothing changes in the business.",
+      "why_ar": "الشركة خلّصت مرحلة التجهيز والاختبار في مصنع Sangdong، ودي خطوة مهمة للتشغيل. العنوان مش بيذكر كمية الإنتاج ولا الإيرادات.",
+      "why_en": "The company finished commissioning its Sangdong plant, an important step for operations. The headline gives no output or revenue figures.",
       "basis": "headline",
       "at": "2026-12-23T17:11:36+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-23T16:50:29+00:00",
+   "count": 4,
+   "newest": "2026-12-23T19:12:38+00:00",
    "note": null,
-   "name": "EVgo Inc.",
-   "gainer": true
-  },
-  "UP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
-   "gainer": true
-  },
-  "SDHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Smith Douglas Homes Corp.",
+   "name": "Almonty Industries Inc.",
    "gainer": true
   },
   "SEAT": {
@@ -1568,57 +1511,20 @@
    "name": "LexinFintech Holdings Ltd.",
    "gainer": true
   },
-  "ALM": {
-   "items": [
-    {
-     "at": "2026-12-23T19:12:38+00:00",
-     "headline": "Almonty Industries surges as Sangdong mine hits steady-state",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-surges-sangdong-mine-191238684.html"
-    },
-    {
-     "at": "2026-12-21T23:22:58+00:00",
-     "headline": "Almonty Stock Joins Russell 2000 As Sangdong Expansion Begins",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-stock-joins-russell-2000-232258329.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "السهم دخل مؤشر Russell 2000، وده بيخلي الصناديق اللي بتتبع المؤشر تشتريه. وكمان بدأت توسعة Sangdong، والعنوان مش بيقول تكلفتها.",
-      "why_en": "The stock joined the Russell 2000, so funds that track the index need to hold it. The Sangdong expansion is also starting; the headline gives no cost.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-21T12:08:55+00:00",
-     "headline": "Almonty Industries Completes Commissioning at Sangdong Plant",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-completes-commissioning-sangdong-120855276.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الشركة خلّصت مرحلة التجهيز والاختبار في مصنع Sangdong، ودي خطوة مهمة للتشغيل. العنوان مش بيذكر كمية الإنتاج ولا الإيرادات.",
-      "why_en": "The company finished commissioning its Sangdong plant, an important step for operations. The headline gives no output or revenue figures.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-23T19:12:38+00:00",
-   "note": null,
-   "name": "Almonty Industries Inc.",
-   "gainer": true
-  },
-  "KNDI": {
+  "METCB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Kandi Technologies Group, Inc.",
+   "name": "Ramaco Resources, Inc.",
+   "gainer": true
+  },
+  "DBI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Designer Brands Inc.",
    "gainer": true
   },
   "RAIL": {
@@ -1642,60 +1548,20 @@
    "name": "Freightcar America, Inc.",
    "gainer": true
   },
-  "DAVA": {
-   "items": [
-    {
-     "at": "2026-12-22T12:17:00+00:00",
-     "headline": "Endava Secures Lender Commitments to Extend Revolving Credit Facility and Provides Business Updates",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/endava-secures-lender-commitments-extend-121700522.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الشركة ضمنت التزام البنوك بتمديد خط ائتمان، وده بيقلل قلق السيولة. العنوان مش بيقول تفاصيل تحديث الأعمال.",
-      "why_en": "Lenders committed to extending its credit line, which eases cash worries. The headline gives no detail on the business update.",
-      "basis": "headline",
-      "at": "2026-12-22T17:17:10+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T12:17:00+00:00",
-   "note": null,
-   "name": "Endava plc",
-   "gainer": true
-  },
-  "DBI": {
+  "KNDI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Designer Brands Inc.",
+   "name": "Kandi Technologies Group, Inc.",
    "gainer": true
   },
-  "ANVS": {
+  "CSIQ": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Annovis Bio, Inc.",
-   "gainer": true
-  },
-  "PLAY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Dave & Buster's Entertainment, ",
-   "gainer": true
-  },
-  "METCB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Ramaco Resources, Inc.",
+   "name": "Canadian Solar Inc.",
    "gainer": true
   },
   "CORZW": {
