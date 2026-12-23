@@ -4548,6 +4548,7 @@ function daySignalLine(r) {
 function dayLongCard(r, i, kind) {
   const _k = kind || "long";
   const z = r.zone || {}, _tp = dayLongPlanParts(r), p = _tp.plan, _S = daySetup(r);
+  const _ent = typedEntry(_k, r);   /* سعر كتبه المستخدم: الزرار بيظهر لو السعر ده بيحقق 1:2، حتى لو دخول الكارت نفسه مالوش خطة */
   const zoneTxt = z.status === "ok" ? L(`الدعم المشترك ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.map(tfName).join(" + ")}) · تحت السعر بـ ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}%`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)} (${z.best.tfs.join(" + ")}) · ${Math.abs((z.best.top / r.price - 1) * 100).toFixed(1)}% below the price`)
     : z.status === "stopTooWide" ? L(`فيه دعم مشترك ${f2(z.best.bot)}–${f2(z.best.top)}، بس الستوب تحته ${z.riskPct}% (أكتر من 5%). مش مناسب.`, `Shared support ${f2(z.best.bot)}–${f2(z.best.top)}, but the stop under it is ${z.riskPct}% (over 5%). Doesn't fit.`)
     : L("مفيش دعم مشترك من 3 فريمات تحت السعر (لحد 15%).", "No support shared by 3 timeframes under the price (within 15%).");
@@ -4579,9 +4580,9 @@ function dayLongCard(r, i, kind) {
     ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${dayEntryLabel(_S.k, r.g && r.g.status)}</b></p>${dayKeys(p, "long")}`
       : ""}
     ${earnLine(r.t, p)}
-    <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="${_k}:${i}" value="${p ? p.entry : r.price ?? ""}"></label>
-      <span class="small" data-dayout="${_k}:${i}"></span>
-      ${p ? `<button type="button" data-daylog="${_k}:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="${_k}:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>` : `<span class="small down"><b>${L("مفيش خطة على السهم ده — مفيش زرار صفقة، والسبب مكتوب فوق.", "No plan on this stock — no trade button, and the reason is written above.")}</b></span>`}
+    <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="${_k}:${i}" value="${_ent ?? (p ? p.entry : r.price ?? "")}"></label>
+      <span class="small" data-dayout="${_k}:${i}">${DAY_NOTE.get(entKey(_k, r)) || (_ent != null ? dayOutHTML(dayLongPlanParts(r, _ent)) : "")}</span>
+      <span data-daybtns="${_k}:${i}" style="display:contents">${p || (_ent != null && dayLongPlanParts(r, _ent).plan) ? `<button type="button" data-daylog="${_k}:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="${_k}:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>` : `<span class="small down"><b>${L("مفيش خطة على السهم ده — مفيش زرار صفقة، والسبب مكتوب فوق.", "No plan on this stock — no trade button, and the reason is written above.")}${_S.plan ? " " + L("لو كتبت سعر دخول تاني بيدي 1:2، الزرار هيظهر.", "If you type another entry that gives 1:2, the button appears.") : ""}</b></span>`}</span>
       <a class="tvl" href="${tvLink(r.t, "US", "5")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 function dayPreProvParts(r) {
@@ -4826,6 +4827,22 @@ function dayLongPlanParts(r, entryOverride) {
   if (stop == null || (entry - stop) / entry > 0.15) stop = entry * (1 - BHDay.RULES.long.stopPct);
   return dayPlanTarget(r, entry, stop);
 }
+/* السعر اللي المستخدم كتبه بيفضل مكتوب لما الكارت يترسم من جديد (الفحص التلقائي كل 5 دقايق)، لنفس اليوم */
+const DAY_ENT = new Map(), DAY_NOTE = new Map(), entKey = (kind, r) => `${kind}:${r.t || r.ticker}:${today()}`;
+/* DAY_NOTE: رد آخر دوسة على زرار الصفقة. بيفضل على الكارت لحد ما المستخدم يغيّر السعر */
+const typedEntry = (kind, r) => DAY_ENT.get(entKey(kind, r)) ?? null;
+function dayNoPlanWhy(t) {
+  return t && t.src === "nosetup" ? L("مفيش إشارة دخول شغالة", "no live entry setup")
+    : t && t.src === "below2" ? L(`مفيش هدف 1:2 (أقرب مقاومة 1:${t.rr != null ? f2(t.rr) : "—"})`, `no 1:2 target (nearest resistance 1:${t.rr != null ? f2(t.rr) : "—"})`)
+    : t && t.src === "nores" ? L("مفيش مقاومة فوق الدخول", "no resistance above the entry")
+    : L("سعر الدخول مش مظبوط", "the entry price isn't valid");
+}
+/* أرقام الصفقة على السعر المكتوب، أو سبب إن مفيش صفقة عليه */
+function dayOutHTML(t) {
+  const p = t.plan;
+  return p ? L(`ستوب ${f2(p.stop)} · هدف ${f2(p.target)} · ${p.shares} سهم · خسارة −$${f2(p.loss)} · مكسب +$${f2(p.profit)}`, `stop ${f2(p.stop)} · target ${f2(p.target)} · ${p.shares} sh · loss −$${f2(p.loss)} · profit +$${f2(p.profit)}`)
+    : `<b class="down">${L("مفيش صفقة على السعر ده: ", "No trade at this price: ")}${dayNoPlanWhy(t)}</b>`;
+}
 function dayPlanFor(kind, i, entryOverride) {
   const r = state["day" + kind]?.rows?.[i]; if (!r) return null;
 
@@ -4846,7 +4863,9 @@ async function dayClick(e) {
   const lb = e.target.closest("[data-daylog]"); if (!lb) return false;
   const [kind, i, type] = lb.dataset.daylog.split(":"), r = state["day" + kind]?.rows?.[+i]; if (!r) return true;
   /* كل دوسة بترد على الزرار نفسه، نجاح أو رفض بسبب مكتوب */
-  const _fb = msg => { const old = lb.textContent; lb.textContent = String(msg).slice(0, 44); setTimeout(() => { try { if (lb.isConnected) lb.textContent = old; } catch (e2) {} }, 3200); };
+  /* والسبب بيفضل مكتوب جنب الزرار، عشان رد الزرار بيختفي بعد 3 ثواني */
+  const _say = (msg, cls) => { const v = `<b class="${cls}">${msg}</b>`, o = document.querySelector(`[data-dayout="${kind}:${i}"]`); DAY_NOTE.set(entKey(kind, r), v); if (o) o.innerHTML = v; };
+  const _fb = msg => { const old = lb.textContent; lb.textContent = String(msg).slice(0, 44); _say(msg, "down"); setTimeout(() => { try { if (lb.isConnected) lb.textContent = old; } catch (e2) {} }, 3200); };
   if (!db) { const m = L("الصفقات محتاجة تسجيل دخول من جوه Claude", "Trades need a sign-in inside Claude"); _fb(m); setStatus("<b>" + m + "</b>"); return true; }
   const maOne = kind === "one" && state.dayone.src === "fade";   /* سهم «حلّل» اللحظي بيتسجل في دفتر المود اللي اتحلل منه */
   const book = (kind === "fade" || kind === "ma" || maOne) ? "fade" : "day", tk = r.t || r.ticker;   /* صف الأكثر نشاطاً جاي من الملف المنشور باسم ticker */
@@ -4856,9 +4875,7 @@ async function dayClick(e) {
   const p = dayPlanFor(kind, +i, ent);
   if (!p) {
     const _t = kind === "short" ? null : dayLongPlanParts(r, ent);
-    const why = _t && _t.src === "nosetup" ? L("مفيش إشارة دخول شغالة", "no live entry setup") : _t && _t.src === "below2" ? L(`مفيش هدف 1:2 (أقرب مقاومة 1:${_t.rr != null ? f2(_t.rr) : "—"})`, `no 1:2 target (nearest resistance 1:${_t.rr != null ? f2(_t.rr) : "—"})`)
-      : _t && _t.src === "nores" ? L("مفيش مقاومة فوق الدخول", "no resistance above the entry")
-      : L("سعر الدخول مش مظبوط", "the entry price isn't valid");
+    const why = dayNoPlanWhy(_t);
     _fb(L("مفيش صفقة: ", "No trade: ") + why);
     setStatus("<b>" + L("مفيش صفقة: ", "No trade: ") + why + "</b>"); return true;
   }
@@ -4867,16 +4884,27 @@ async function dayClick(e) {
   if (await logTrade(z, r)) {
     setStatus(L(`سجّلت ${type === "real" ? "صفقة حقيقية" : "صفقة ورقية"} ${(kind === "short" || kind === "ma") ? L("الأكثر نشاطاً", "Most Active") : L("لونج", "long")} على ${esc(tk)} بسعر ${f2(p.entry)} ✓ اقفلها من «صفقاتي» قبل الإقفال.`, `Logged a ${type} ${kind} trade on ${esc(tk)} at ${f2(p.entry)} ✓ Close it from “My trades” before the close.`) + tvCopiedMsg());
     render();
+    _say(L(`✓ اتسجلت بسعر ${f2(p.entry)}، وهتلاقيها في «صفقاتي»`, `✓ Logged at ${f2(p.entry)}. It's in “My trades”`) + tvCopiedTag(), "up");
     const nb = document.querySelector(`[data-daylog="${kind}:${i}:${type}"]`);
     if (nb) { const old = nb.textContent; nb.textContent = L(`✓ اتسجلت بسعر ${f2(p.entry)}`, `✓ logged at ${f2(p.entry)}`) + tvCopiedTag(); setTimeout(() => { try { if (nb.isConnected) nb.textContent = old; } catch (e2) {} }, 3200); }
     return true;
   }
-  _fb(L("مش اتحفظت — جرّب تاني", "not saved — try again"));
+  render();
+  _say(L("مش اتحفظت — جرّب تاني", "not saved — try again"), "down");
   setStatus("<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
-  render(); return true;
+  return true;
 }
 function dayInput(e) {
   const ei = e.target.closest("[data-dayentry]");
+  if (ei && /^(long|one):/.test(ei.dataset.dayentry)) {
+    const [kind, i] = ei.dataset.dayentry.split(":"), r = state["day" + kind]?.rows?.[+i]; if (!r) return;
+    const v = n(ei.value), at = `${kind}:${i}`, out = document.querySelector(`[data-dayout="${at}"]`), btns = document.querySelector(`[data-daybtns="${at}"]`);
+    DAY_NOTE.delete(entKey(kind, r));
+    if (v > 0) DAY_ENT.set(entKey(kind, r), v); else DAY_ENT.delete(entKey(kind, r));
+    if (out) out.innerHTML = v > 0 ? dayOutHTML(dayLongPlanParts(r, v)) : "";
+    if (btns) { const d = document.createElement("div"); d.innerHTML = dayLongCard(r, +i, kind); btns.innerHTML = d.querySelector("[data-daybtns]").innerHTML; }
+    return;
+  }
   if (ei) { const [kind, i] = ei.dataset.dayentry.split(":"), p = dayPlanFor(kind, +i, n(ei.value)), out = document.querySelector(`[data-dayout="${kind}:${i}"]`);
     if (out) out.innerHTML = p ? L(`ستوب ${f2(p.stop)} · هدف ${f2(p.target)} · ${p.shares} سهم · خسارة −$${f2(p.loss)} · مكسب +$${f2(p.profit)}`, `stop ${f2(p.stop)} · target ${f2(p.target)} · ${p.shares} sh · loss −$${f2(p.loss)} · profit +$${f2(p.profit)}`) : ""; return; }
   /* اللوزرز بقى ارتداد لونج: مفيش خانة اقتراض ولا تكلفة شورت */

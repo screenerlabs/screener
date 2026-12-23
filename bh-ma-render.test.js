@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.__bhLog = logTrade; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -304,6 +304,20 @@ await t("كسر أول 15 دقيقة: الدخول والستوب من أول 15
     assert.ok(h.includes("أول 15 دقيقة") && !h.includes("أمر شراء محدد عند الـ VWAP") && !h.includes("أمر شراء عند كسر قمة أول 5 دقايق"), "الكلام مش عن نفس الإشارة");
     assert.ok(h.includes("data-daylog="));
   }
+});
+await t("دخول الكارت مش بيدي 1:2 وسعر المستخدم بيدي: زرار الصفقة بيظهر على سعره بس", () => {
+  const r = scanRow(Object.assign({}, RES, { main: "vwap", vw: VW, g: g15({ status: "waitBreak", plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }));
+  const res = ctx.dayLongPlanParts(r).plan.target, hi = +(res - 1).toFixed(2);
+  const bad = Object.assign({}, r, { g: g15({ status: "waitBreak", plan: { entry: hi, stop: 47.1, target: 60 } }) });
+  assert.strictEqual(ctx.dayLongPlanParts(bad).plan, null); assert.ok(ctx.dayLongPlanParts(bad, 48.2).plan);
+  noTrade(ctx.dayLongCard(bad, 0, "long"), "من غير سعر مكتوب");
+  ctx.__bhType("long", bad, 48.2);
+  const h = ctx.dayLongCard(bad, 0, "long");
+  assert.ok(h.includes('data-daylog="long:0:paper"') && h.includes('value="48.2"'), "الزرار أو السعر المكتوب ضاع");
+  ctx.__bhType("long", bad, hi);
+  const h2 = ctx.dayLongCard(bad, 0, "long");
+  assert.ok(!h2.includes("data-daylog=") && h2.includes("مفيش صفقة على السعر ده"), "سعر من غير 1:2 لازم يقول السبب");
+  ctx.__bhType("long", bad, null);
 });
 await t("VWAP والدعم المشترك: الجملة والأرقام من نفس الإشارة", () => {
   const none = g15({ status: undefined, plan: null, why: ["gapSmall"] });
