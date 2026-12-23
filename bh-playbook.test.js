@@ -33,7 +33,7 @@ chk("stop = 15m low, target = 1:2", g.plan && Math.abs(g.plan.stop - R.lo) < 0.0
 chk("size: 500$ and 25$ at most at the stop", g.plan && g.plan.shares * g.plan.entry <= 500 + 1e-9 && g.plan.shares * (g.plan.entry - g.plan.stop) <= 25 + 1e-9, g.plan);
 
 // the bar after the range opens above the 15m high: filled at that open, not at the high
-const gb = D.parseBars(session(14, [5.9, 6.1, 6.0], 9000)); const t3 = gb[2].t + 300;
+const gb = D.parseBars(session(14, [5.9, 6.1, 6.0], 9000)); const t3 = gb[2].t + 3e5;   // parseBars gives milliseconds
 gb.push({ t: t3, o: 6.3, h: 6.4, l: 6.25, c: 6.35, v: 9000 });
 const go = P.orb(gb);
 chk("gap over the high -> filled at the open", go.status === "triggered" && go.plan.entry === 6.3 && go.plan.entry > go.orHigh, go);
@@ -54,6 +54,14 @@ chk("break after 11:00 -> out", P.orb(D.parseBars(session(14, late, 9000))).stat
 
 // first 15 minutes still forming
 chk("under 3 bars -> building the range", P.gainers(Object.assign({}, g0, { bars5m: quiet.concat(session(14, [5.9, 6.1], 9000)) })).status === "buildingRange", 0);
+
+// the live feed: the third candle is still forming, and the last trade comes as a bar of its own
+const live = (path, sec, px) => D.parseBars(session(14, path, 9000).concat([[day(14) / 1000 + sec, px, px, px, px, 0]]));
+chk("third candle still forming -> building the range", P.orb(D.parseBars(session(14, [5.9, 6.1, 6.0], 9000))).status === "buildingRange", 0);
+chk("09:38 last-trade bar is not a third candle", P.orb(live([5.9, 6.1], 490, 6.2)).status === "buildingRange", P.orb(live([5.9, 6.1], 490, 6.2)));
+chk("09:43 last-trade bar does not close the range", P.orb(live([5.9, 6.1, 6.0], 790, 6.2)).status === "buildingRange", P.orb(live([5.9, 6.1, 6.0], 790, 6.2)));
+const at45 = P.orb(live([5.9, 6.1, 6.0], 905, 6.0));
+chk("first trade after 09:45 closes the range", at45.status === "waitBreak" && Math.abs(at45.orHigh - R.hi) < 0.01, at45);
 
 // a 15m range wider than 15% -> no trade
 const wide = [5.0, 6.2, 5.6, 6.3];
