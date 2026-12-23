@@ -26,6 +26,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const found = [], skipped = [], counts = {};
 const add = (rule, type, market, ticker, why) => found.push({ rule, type, market, ticker, why });
 Object.assign(RULES, {
+  wrongClose: 'التغيّر محسوب من إقفال جلسة غلط',
   noDate: 'مفيش سطر «آخر تحديث» بيوم وساعة البيانات',
   deadButton: 'زرار الصفقة الورقية بيندس ومفيش رد',
   jsError: 'خطأ JavaScript في الصفحة', oldList: 'قايمة جلسة فاتت محفوظة في المتصفح وبتتعرض على إنها دلوقتي', load: 'القسم ما حمّلش', staleSession: 'اللوحة من جلسة قديمة', mood: 'حالة السوق مش معروفة',
@@ -212,6 +213,12 @@ async function usDay(strat, type, sel) {
   if (type === 'gainers') {
     const c = S.clock('US'), pre = S.isSession('US', c.date) && c.min >= 310 && c.min < 565;
     const pc = pre ? await p.evaluate(readCards, '.pick.pre', 'premarket', 'US') : [];
+    // الإقفال على الكارت (من الـworker) قدام إقفال آخر جلسة في ملف ما قبل الفتح المنشور
+    const closes = pc.length ? await p.evaluate(b => fetch(b + 'data/api/scan_preopen.json?t=' + Date.now()).then(r => r.json()).then(j => j.stocks.map(x => [x.ticker, x.prevClose])).catch(() => []), BASE) : [];
+    for (const [t, close] of closes) {
+      const m = (pc.find(c => c.ticker === t)?.text || '').match(/(?:آخر إقفال|إقفال امبارح) ([\d.]+)/);
+      if (m && close > 0 && Math.abs(m[1] / close - 1) > 0.01) add('wrongClose', 'premarket', 'US', t, `الكارت ${m[1]} وآخر جلسة ${close}`);
+    }
     if (pc.length) { judge(pc, 'US', 'premarket'); await shoot(p, '.pick.pre', pc, 'premarket', 'US'); }
     else skipped.push(pre ? 'ما قبل الفتح: مفيش سهم مطابق دلوقتي' : 'ما قبل الفتح: بيتفحص من 05:10 لـ 09:25 نيويورك بس');
     await returning(p);

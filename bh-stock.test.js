@@ -22,6 +22,7 @@ globalThis.fetch = async u => {
     const meta = Object.assign({ currency: "USD", instrumentType: "EQUITY", longName: "Acme Mining Corp", regularMarketPrice: S.last, regularMarketTime: S.lastAt, chartPreviousClose: 2.2 }, S.meta);
     return reply(chart(meta, u.includes("interval=1d") ? daily : u.includes("range=15d") ? S.b5 : S.day));
   }
+  if (u.includes("/screener/predefined/")) return reply({ finance: { result: [{ quotes: S.quotes || [] }] } });
   if (u.includes("/v1/finance/search")) return S.newsDown ? reply({}, 500) : reply({ news: [head("Sector rallies on metals", 9, 20), head("Acme Mining wins contract", 8, 10)] });
   if (u.includes("instnews")) return S.newsDown ? reply({}, 500) : reply({ items: [{ title: "Acme Mining Wins Contract!", published: new Date(at(8, 5) * 1000).toISOString(), source: "W", link: "https://w.test" }, { title: "Acme Mining Announces $10 Million Registered Direct Offering", published: new Date((at(8, 5) - 12 * 86400) * 1000).toISOString(), source: "W", link: "https://w.test/o" }] });
   if (u.includes("cik.json")) return S.cikDown ? reply({}, 404) : reply({ ciks: { ACME: 77 } });
@@ -36,9 +37,9 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
 (async () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "bh-")), "w.mjs");
   const load = async tag => { fs.writeFileSync(f, committed); return (await import(pathToFileURL(f).href + "?" + tag)).default; };   // نسخة جديدة: قايمة الـCIK بتتحفظ جوه الموديول
-  const get = async (w, now) => {
+  const get = async (w, now, route) => {
     const real = Date.now; Date.now = () => now * 1000;
-    try { return await (await w.fetch(new Request("https://w.test/stock?t=ACME", { headers: { origin: "https://screenerlabs.github.io" } }), {})).json(); } finally { Date.now = real; }
+    try { return await (await w.fetch(new Request("https://w.test" + (route || "/stock") + "?t=ACME", { headers: { origin: "https://screenerlabs.github.io" } }), {})).json(); } finally { Date.now = real; }
   };
   const w = await load("a");
 
@@ -84,5 +85,22 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
 
   S = { none: true }; is((await get(w, at(9, 42))).reason === "not_found", "unknown ticker");
   S = { day: reg, b5: reg, last: 2.7, lastAt: at(9, 41), meta: { instrumentType: "ETF" } }; is((await get(w, at(9, 42))).reason === "not_equity", "funds are refused");
+  /* قبل فتح 22 ديسمبر Yahoo بيبعت شمعة 21 من غير إقفال: التغيّر لازم يتحسب من إقفال 21 (2.2)، مش 18 (2.0) */
+  const kept = daily.splice(0), y21 = DAY - 86400;
+  daily.push(kept[0], [kept[1][0], 2.18, 2.25, 2.15, null, 1000]);
+  const quote = (o) => Object.assign({ symbol: "ACME", quoteType: "EQUITY", marketState: "PRE", regularMarketPrice: 2.2, regularMarketPreviousClose: 2.0 }, o);
+  S = { day: pre, b5: reg, last: 2.2, lastAt: y21 + 21 * 3600, quotes: [quote()] };
+  j = await get(w, at(9, 5)); s = j.stocks[0];
+  is(s.session === "pre" && s.prevClose === 2.2 && s.daily.at(-1)[0] === "2026-12-21" && Math.abs(s.changePct - 18.18) < 0.01, "pre-market: change is against the last session's close");
+  j = await get(await load("p1"), at(9, 5), "/preScan"); s = j.stocks[0];
+  is(j.session === "pre" && s.prevClose === 2.2 && Math.abs(s.preChgPct - 18.18) < 0.01 && s.daily.at(-1)[4] === 2.2, "pre-market list: change is against the last session's close");
+  S.quotes = [quote({ regularMarketPrice: 2.5 })];
+  is((await get(await load("p2"), at(9, 5), "/preScan")).stocks.length === 0, "pre-market list: up 30% on two days but 4% since the close is not a gainer");
+  const eve = [bar(at(16, 5), 3.0), bar(at(16, 10), 3.1)];
+  S = { day: pre.concat(reg, eve), b5: reg, last: 2.7, lastAt: at(16, 0), quotes: [quote({ marketState: "POST", regularMarketPrice: 2.7, regularMarketPreviousClose: 2.2 })] };
+  j = await get(await load("p3"), at(16, 15), "/preScan"); s = j.stocks[0];
+  is(j.session === "post" && s.prevClose === 2.7 && s.preLow === 2.95 && Math.abs(s.preChgPct - 14.81) < 0.01, "after hours: today's close, and only the evening's high and low");
+  daily.splice(0); daily.push(...kept);
+
   console.log(`${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();

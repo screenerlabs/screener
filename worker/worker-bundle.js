@@ -720,9 +720,18 @@ async function dayGainers() {
   }
   return [...out.values()];
 }
+/* قبل الفتح Yahoo بيبعت شمعة آخر جلسة اليومية من غير إقفال (null)، فكانت بتترمي و«إقفال امبارح» بيبقى إقفال أول امبارح.
+   الإقفال نفسه موجود في meta، بشرط يكون وقته من نفس يوم الشمعة. */
+function fillLastClose(interval, ts, q, meta) {
+  const i = ts.length - 1;
+  if (interval === "1d" && i >= 0 && q.close && q.close[i] == null && meta && meta.regularMarketPrice > 0 && dayNy(ts[i]) === dayNy(meta.regularMarketTime || 0)) q.close[i] = meta.regularMarketPrice;
+}
+/* آخر إقفال رسمي قبل السعر المعروض. برّه الجلسة هو regularMarketPrice، وpreviousClose بيبقى الجلسة اللي قبلها */
+const lastClose = q => (q.marketState === "REGULAR" ? q.regularMarketPreviousClose : q.regularMarketPrice) ?? null;
 async function dayChart(t, interval, range, pre) {
   const r = await dayJ(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=${pre ? "true" : "false"}`);
   const c = r.chart.result[0], q = c.indicators.quote[0], ts = c.timestamp || [];
+  fillLastClose(interval, ts, q, c.meta);
   return ts.map((x, i) => [x, q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(r => r[1] != null && r[2] != null && r[3] != null && r[4] != null);
 }
 const dayNy = sec => new Date(sec * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
@@ -794,6 +803,7 @@ async function dayChartFull(t, interval, range, pre) {
   const c = (((j || {}).chart || {}).result || [])[0];
   if (!c) throw new Error("no chart");
   const q = (((c.indicators || {}).quote || [])[0]) || {}, ts = c.timestamp || [];
+  fillLastClose(interval, ts, q, c.meta);
   const rows = ts.map((x, i) => [x, (q.open || [])[i], (q.high || [])[i], (q.low || [])[i], (q.close || [])[i], (q.volume || [])[i]]).filter(r => r.slice(1, 5).every(v => v != null));
   return { meta: c.meta || {}, rows };
 }
@@ -894,22 +904,24 @@ async function preScanRoute() {
       for (const q of r.finance.result[0].quotes || []) {
         if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         if (!pool.has(q.symbol)) pool.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "",
-          price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null, changePct: q.regularMarketChangePercent ?? null,
+          price: q.regularMarketPrice ?? null, prevClose: lastClose(q), preChg: q.preMarketChangePercent ?? q.postMarketChangePercent ?? null, changePct: q.regularMarketChangePercent ?? null,
           avgVol10d: q.averageDailyVolume10Day ?? null, floatShares: q.floatShares ?? null, sharesOutstanding: q.sharesOutstanding ?? null });
       }
     } catch (e) { /* one list failing is fine */ }
   }
   const cands = [...pool.values()].filter(x => x.price != null && x.price >= 0.8 && x.price <= 20);
+  cands.sort((a, b) => (b.preChg || 0) - (a.preChg || 0));   // الأعلى قبل الفتح الأول، عشان حد العدد ما يقصّهوش
   const charted = cands.slice(0, PRE_CHART);
   const rows = [];
   let session = "none";
   for (const s0 of charted) {
     try {
       const bars = await dayChart(s0.ticker, "5m", "1d", true);
-      const ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
-        return m < "09:30" || m > "16:00"; });
-      if (!ext.length) continue;
-      const isPre = new Date(ext[0][0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }) < "09:30";
+      /* بعد الإقفال نفس اليوم فيه شموع الصبح وشموع المسا: بناخد الفترة اللي آخر سعر منها بس */
+      const out = bars.filter(b => nyHM(b[0]) < "09:30" || nyHM(b[0]) >= "16:00");
+      if (!out.length) continue;
+      const isPre = nyHM(out[out.length - 1][0]) < "09:30";
+      const ext = out.filter(b => (nyHM(b[0]) < "09:30") === isPre);
       if (session === "none") session = isPre ? "pre" : "post";
       const last = ext[ext.length - 1], price = last[4];
       const prev = s0.prevClose;
