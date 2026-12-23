@@ -1670,6 +1670,43 @@ def rebound_block(price, daily, weekly, levels, tech, atr, pos52, cfg):
 # ============================================================
 # 9) مُصدِّر الواجهة الجديدة (نفس شكل JSON اللي بيطلبه كود Claude)
 # ============================================================
+def fill_last_session(t, info, *frames, now=None):
+    """وقت الجلسة وقبل الفتح Yahoo بيبعت شمعة آخر جلسة مقفولة فاضية (أو من غير إقفال)، فالمتوسطات والدعوم بتتحسب من غيرها.
+    بنجمّعها من شموع الـ5 دقايق بتاعة نفس اليوم. لو مفيش شموع كفاية الجداول بترجع زي ما هي."""
+    now = (now or dt.datetime.now(ET)).astimezone(ET)
+    want, phase = bh_session.current("US", now)
+    if phase == "open":
+        want = bh_session.prev_session("US", want)
+    if want >= now.date():          # جلسة النهارده خلصت: شمعتها من Yahoo نفسه
+        return frames
+
+    def ok(df):
+        return df.empty or any(i.date() == want and num(c) is not None for i, c in df["Close"].tail(4).items())
+    if all(ok(f) for f in frames):
+        return frames
+    try:
+        b = t.history(period="5d", interval="5m", prepost=False, auto_adjust=False)
+        b = b[[i.astimezone(ET).date() == want for i in b.index]].dropna(subset=["Open", "High", "Low", "Close"])
+    except Exception:
+        return frames
+    if len(b) < 10:
+        return frames
+    close = float(b["Close"].iloc[-1])
+    off, rt = num(info.get("regularMarketPreviousClose")), num(info.get("regularMarketTime"))
+    if off and rt and dt.datetime.fromtimestamp(rt, ET).date() > want:   # قبل الفتح الرقم ده متأخر جلسة
+        close = off
+    row = {"Open": float(b["Open"].iloc[0]), "High": max(float(b["High"].max()), close), "Low": min(float(b["Low"].min()), close),
+           "Close": close, "Volume": float(b["Volume"].sum())}
+    out = []
+    for df in frames:
+        if not ok(df):
+            df = df[[i.date() != want for i in df.index]]
+            idx = pd.DatetimeIndex([pd.Timestamp(want)]).tz_localize(df.index.tz)
+            df = pd.concat([df, pd.DataFrame([row], index=idx)]).sort_index()
+        out.append(df)
+    return tuple(out)
+
+
 def _bars(daily, n=40):
     if daily is None or daily.empty:
         return []
@@ -2102,6 +2139,8 @@ def analyze(sym, cfg, base=None):
         pass
     if price is None and not daily.empty:
         price = float(daily["Close"].iloc[-1])
+
+    daily, year = fill_last_session(t, info, daily, year)
 
     levels = {"dS": [], "dR": [], "wS": [], "wR": []}
     if price:

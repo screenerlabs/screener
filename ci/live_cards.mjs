@@ -57,7 +57,7 @@ const readCards = (sel, type, market) => [...document.querySelectorAll(sel)].map
   const sc = q('.score > .num');
   return { type, market, ticker: ((q('span.tk span.tk') || q('div.tk span.tk') || q('.tk') || {}).innerText || '').trim(), name: ((q('.nm') || {}).innerText || '').trim(),
     text: el.innerText, news, plan: Object.keys(plan).length ? plan : null,
-    chart: wantsChart ? { candles: big ? [...big.querySelectorAll('rect')].filter(r => !r.dataset.zone && +r.getAttribute('width') < 30).length : 0, zones } : null,
+    chart: wantsChart ? { candles: big ? [...big.querySelectorAll('rect')].filter(r => 'candle' in r.dataset || (!r.dataset.zone && +r.getAttribute('width') < 30)).length : 0, zones } : null,
     tv: (q('a.tvl') || {}).href || '', tradeButton: !!q('[data-paper],[data-daylog]'), clipped, score: sc ? parseFloat(sc.innerText) : null };
 });
 
@@ -201,7 +201,7 @@ async function usDay(strat, type, sel) {
   await dated(p, 'US', TYPE_AR[type]);
   const status = await p.$eval('#status', e => e.innerText).catch(() => '');
   if (cards.length) { judge(cards, 'US', type); await shoot(p, sel, cards, type, 'US'); }
-  else if (/على الشاشة/.test(status)) skipped.push(`${TYPE_AR[type]} (US): مفيش سهم مطابق دلوقتي`);
+  else if (/على الشاشة|مفيش سهم مطابق/.test(status)) skipped.push(`${TYPE_AR[type]} (US): مفيش سهم مطابق دلوقتي`);
   else { add('load', type, 'US', '-', status.slice(0, 120) || 'الفحص ما رجعش'); await p.screenshot({ path: path.join(OUT, `US-${type}-load.png`) }); }
   // الصفقة بتتسجل في متصفح الفحص بس. أي رد مكتوب مقبول (اتسجلت أو مرفوضة بسبب)، السكوت هو العطل
   const answered = await p.evaluate(async () => {

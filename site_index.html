@@ -3519,7 +3519,7 @@ function chartHTML(s) {
   const zone = (v, col, lab) => { const zh = zoneHalf(v, n(x.atr)); if (v - zh > hi || v + zh < lo) return ""; const y1 = Y(v + zh), y2 = Y(v - zh); return `<rect x="0" y="${y1.toFixed(1)}" width="${W - pr}" height="${Math.max(3, y2 - y1).toFixed(1)}" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-opacity=".55"/><text x="6" y="${(y1 + 13).toFixed(1)}" font-size="12" font-weight="700" fill="${col}">${lab} ${f2(v)}</text>`; };
   sup.forEach(v => g += zone(v, "var(--up)", L("دعم", "Support")));
   res.forEach(v => g += zone(v, "var(--down)", L("مقاومة", "Resistance")));
-  b.forEach((z, i) => { const o = z.o ?? (i ? b[i - 1].c : z.c), upc = z.c >= o, col = upc ? "var(--up)" : "var(--down)", cx = i * cw + cw / 2, t = Y(Math.max(o, z.c)), hh = Math.max(1.5, Math.abs(Y(o) - Y(z.c))); g += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(z.h).toFixed(1)}" y2="${Y(z.l).toFixed(1)}" stroke="${col}"/><rect x="${(cx - cw * .35).toFixed(1)}" y="${t.toFixed(1)}" width="${(cw * .7).toFixed(1)}" height="${hh.toFixed(1)}" fill="${col}"/>`; });
+  b.forEach((z, i) => { const o = z.o ?? (i ? b[i - 1].c : z.c), upc = z.c >= o, col = upc ? "var(--up)" : "var(--down)", cx = i * cw + cw / 2, t = Y(Math.max(o, z.c)), hh = Math.max(1.5, Math.abs(Y(o) - Y(z.c))); g += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(z.h).toFixed(1)}" y2="${Y(z.l).toFixed(1)}" stroke="${col}"/><rect data-candle x="${(cx - cw * .35).toFixed(1)}" y="${t.toFixed(1)}" width="${(cw * .7).toFixed(1)}" height="${hh.toFixed(1)}" fill="${col}"/>`; });
   const line = (v, col, lab) => { if (v == null) return ""; const y = Y(v); return `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="${col}"/><text x="${W - pr + 5}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" fill="#fff">${lab} ${f2(v)}</text>`; };
   g += maPath(ma, i => i * cw + cw / 2, Y, MA_COL);
   g += line(plan.t, "var(--up)", L("هدف", "TP")) + line(plan.st, "var(--down)", L("ستوب", "SL"));
@@ -3920,7 +3920,7 @@ function punchHTML() {
   const board = state.boardStocks || state.stocks || [];
   if (!board.length) return head + `<div class="empty"><b>${L("لسه مفيش لوحة منشورة", "No published board yet")}</b>${L("استنى الفحص يجيب البايلود.", "Wait for the scan to fetch the payload.")}</div>`;
   const list = (typeof BHMA !== "undefined") ? BHMA.rows(board, MA.topN) : [];
-  if (!list.length) return head + `<div class="empty"><b>${L("مفيش سهم مطابق لشروط النشاط النهارده", "No name meets the activity rule today")}</b>${L("الشرط: سعر 2$+، قيمة تداول 150 مليون$+، حجم 1×+، حركة 3%+ فوق أو تحت.", "Rule: $2+ price, $150M+ traded, 1x+ relative volume, 3%+ move either way.")}</div>`;
+  if (!list.length) return head + `<div class="empty"><b>${L("مفيش سهم مطابق لشروط النشاط النهارده", "No name meets the activity rule today")}</b>${L("الشرط: سعر 2$+، قيمة تداول 150 مليون$+، حجم 1×+، حركة 3%+ فوق أو تحت. الحجم بيتقارن بمتوسط يوم كامل، فالقايمة بتبقى فاضية أو قصيرة أول الجلسة وبتكتر مع الوقت.", "Rule: $2+ price, $150M+ traded, 1x+ relative volume, 3%+ move either way. Volume is compared with a full day's average, so the list is empty or short early in the session and grows through the day.")}</div>`;
   state.dayma = { at: Date.now(), rows: list };   /* الكارت بيرسم من نفس الصفوف، والزرار بيرجعلها بالخطة المنشورة */
   return head + list.map((s, i) => maCard(s, i)).join("")
     + `<p class="small" style="margin-top:12px"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("القايمة من البايلود المنشور نفسه (مش تقدير في المتصفح)، والتقدير C ما بيمنعش الظهور — لكنه مكتوب على الكارت مع سبب عدم الأهلية. والخطة والستوب والهدف زي ما هم في الملف. الكارت بقى نفس كارت الجاينرز بنفس الأقسام والترتيب؛ اللي مالهوش بيانات في الملف مكتوب عليه «غير متاح» بسببه — وVWAP وRSI والشموع محتاجة شموع 5 دقايق مش منشورة.", "The list comes from the published payload itself, not from a browser estimate. A C grade does not hide a name — it is shown on the card with the reason. The plan, stop and target are exactly as published. The card now matches the Gainers card section for section; whatever the payload doesn't carry is shown as not available with the reason — VWAP, RSI and candles need 5-minute bars that are not published.")}</p>`;
@@ -4189,6 +4189,10 @@ async function dayScan(kind, auto) {
 }
 function dayStatusLine(kind) {
   if (kind === "long" && typeof dayPreTime === "function" && dayPreTime() && state.daypre) kind = "pre";
+  if (kind === "short") {   /* القايمة بتترسم من اللوحة المنشورة، فالعدد لازم يتحسب منها مش من الفحص الحي */
+    const k = BHMA.rows(state.boardStocks || state.stocks || [], MA.topN).length;
+    return k ? L(`على الشاشة ${k} سهم ✓`, `Showing ${k} stock(s) ✓`) : L("مفيش سهم مطابق لشروط النشاط دلوقتي.", "No name meets the activity rule right now.");
+  }
   const d = state["day" + kind];
   if (!d || !Array.isArray(d.rows)) return L("دوس الفحص عشان أجيب الأسهم.", "Press scan to fetch the stocks.");
   const okN = d.rows.filter(x => x.ok && dayFilt(x)).length;
@@ -4336,7 +4340,7 @@ function dayChartHTML(r, opt) {
   // المنطقة المشتركة
   /* الدعم المشترك بقى هو نفسه مستطيل الدعم اللي فوق — مش بنرسمه تاني */
   if (r.gapz && r.gapz.t === b[0].t) g += `<rect data-gapcandle x="0" y="${Y(r.gapz.hi).toFixed(1)}" width="${W - pr}" height="${Math.max(2, Y(r.gapz.lo) - Y(r.gapz.hi)).toFixed(1)}" fill="${GAP_COL}" fill-opacity=".10" stroke="${GAP_COL}" stroke-width="1.2"/>`;
-  b.forEach((z, i) => { const upc = z.c >= z.o, col = upc ? "var(--up)" : "var(--down)", cx = i * cw + cw / 2, t = Y(Math.max(z.o, z.c)), hh = Math.max(1.2, Math.abs(Y(z.o) - Y(z.c))); g += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(z.h).toFixed(1)}" y2="${Y(z.l).toFixed(1)}" stroke="${col}"/><rect x="${(cx - cw * .35).toFixed(1)}" y="${t.toFixed(1)}" width="${Math.max(1, cw * .7).toFixed(1)}" height="${hh.toFixed(1)}" fill="${col}"/>`; });
+  b.forEach((z, i) => { const upc = z.c >= z.o, col = upc ? "var(--up)" : "var(--down)", cx = i * cw + cw / 2, t = Y(Math.max(z.o, z.c)), hh = Math.max(1.2, Math.abs(Y(z.o) - Y(z.c))); g += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(z.h).toFixed(1)}" y2="${Y(z.l).toFixed(1)}" stroke="${col}"/><rect data-candle x="${(cx - cw * .35).toFixed(1)}" y="${t.toFixed(1)}" width="${Math.max(1, cw * .7).toFixed(1)}" height="${hh.toFixed(1)}" fill="${col}"/>`; });
   if (Array.isArray(r.vwap) && r.vwap.length === b.length) g += `<polyline fill="none" stroke="var(--acc)" stroke-width="1.6" points="${r.vwap.map((v, i) => `${(i * cw + cw / 2).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}"/>`;
   const line = (v, col, lab) => { if (v == null || v < lo || v > hi) return ""; const y = Y(v); return `<line x1="0" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="${W - pr}" y="${(y - 10).toFixed(1)}" width="${pr}" height="20" rx="4" fill="${col}"/><text x="${W - pr + 4}" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="#fff">${lab} ${f2(v)}</text>`; };
   if (r.orb && r.orb.gapper && r.main !== "orb") g += line(r.orb.orh, "#8a63d2", L("قمة أول 5د", "OR high"));
