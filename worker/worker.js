@@ -562,22 +562,41 @@ async function yahooHeads(t) {
 }
 /* نفس مصدر news_feed.py: عناوينه هي اللي Claude بيقيّمها في مواعيده */
 async function wireHeads(t) {
-  const r = await yget(`https://www.instnews.net/api/news?tickers=${encodeURIComponent(t)}&limit=5`, 5000);
+  const r = await yget(`https://www.instnews.net/api/news?tickers=${encodeURIComponent(t)}&limit=50`, 5000);
   return (r.items || []).map(x => ({ title: (x.title || String(x.summary || "").slice(0, 160)).trim(), time: x.published || x.fetched_at || null, publisher: x.source || null, url: x.link || null }));
 }
 /* الأحدث الأول، بس الخبر اللي بيسمّي الشركة أو التكر قبل أخبار القطاع والشركات التانية */
-function mergeHeads(lists, now, sym, name) {
+function mergeHeads(lists, now, sym, name, days = FEED_DAYS, only = null) {
   const word = (String(name || "").toLowerCase().match(/[a-z0-9]{3,}/g) || []).find(w => !["the", "inc", "corp", "united", "american", "first", "global", "international", "new", "national", "general"].includes(w));
   const names = h => new RegExp("(^|[^A-Za-z0-9])" + sym.replace(/[^A-Z0-9]/g, ".") + "([^A-Za-z0-9]|$)").test(h.title) || (!!word && new RegExp("\\b" + word + "\\b", "i").test(h.title));
   const seen = new Set(), out = [];
   for (const h of [].concat(...lists)) {
     const at = Date.parse(h.time || ""), k = String(h.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    if (!k || seen.has(k) || !(now - at < FEED_DAYS * 864e5)) continue;
+    if (!k || seen.has(k) || !(now - at < days * 864e5) || (only && !(only.test(h.title) && names(h)))) continue;
     seen.add(k); out.push(h);
   }
   return out.sort((a, b) => names(b) - names(a) || Date.parse(b.time) - Date.parse(a.time)).slice(0, 8);
 }
+/* عناوين عن طرح أسهم في آخر 30 يوم، من نفس المصدرين: شبكة أمان لو إفصاح SEC اتأخر أو ما اتقراش */
+const OFFER_HEAD = /\b(offering|private placement|registered direct|shelf registration|at[- ]the[- ]market|atm program|warrants? (exercise|inducement)|convertible (senior )?notes?)\b/i;
+/* SEC لحظياً الأول. لو رفضت: اللي الفحص المجدول نشره (filings_feed.py): إفصاحات السهم لو متفحص، ونماذج الطرح لكل شركات السوق. at = وقت القراية. */
 async function stockFilings(t) {
+  try { return await liveFilings(t); }
+  catch (e) {
+    const r = await fetch(ALLOWED_ORIGIN + "/screener/data/api/filings.json", { cf: { cacheTtl: 300 } });
+    if (!r.ok) throw e;
+    const j = await r.json(), fresh = x => !!x && Date.now() - Date.parse(x.at) < 96 * 36e5;
+    const v = (j.stocks || {})[t], own = fresh(v) && Array.isArray(v.rows), mk = j.market;
+    const cik = fresh(mk) ? await secCik(t.replace("-", ".")).catch(() => null) || await secCik(t).catch(() => null) : null;
+    if (!own && !cik) throw e;
+    const rows = own ? v.rows.slice() : [];
+    if (cik) for (const [form, filed, items] of (mk.byCik || {})[String(Number(cik))] || [])
+      if (!rows.some(x => x.form === form && x.filed === filed)) rows.push({ form, filed, accepted: null, items: items || "" });
+    rows.sort((a, b) => a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0);
+    return { rows, known: true, at: cik ? mk.at : v.at };
+  }
+}
+async function liveFilings(t) {
   const cik = await secCik(t.replace("-", ".")) || await secCik(t);
   if (!cik) return { rows: [], known: false };
   const r = await dayJ(`https://data.sec.gov/submissions/CIK${cik}.json`, { "User-Agent": SEC_UA, "Accept-Encoding": "gzip" });
@@ -613,7 +632,8 @@ async function stockRoute(sym) {
     changePct: prevClose > 0 ? (price / prevClose - 1) * 100 : null, session, priceTime: new Date(at * 1000).toISOString(),
     avgVol10d: l10.length ? l10.reduce((a, r) => a + r[5], 0) / l10.length : null,
     bars5m: b5.status === "fulfilled" ? b5.value.rows : [], daily: daily.slice(-60), dailyOld: daily,   /* dailyOld: سنة، لرسم شمعة الجاب بس */
-    news: mergeHeads([wh, yh].map(x => x.status === "fulfilled" ? x.value : []), Date.now(), t, meta.longName || meta.shortName), filings: sf.status === "fulfilled" ? sf.value.rows : [] };
+    news: mergeHeads([wh, yh].map(x => x.status === "fulfilled" ? x.value : []), Date.now(), t, meta.longName || meta.shortName), filings: sf.status === "fulfilled" ? sf.value.rows : [], filingsAt: sf.status === "fulfilled" && sf.value.at || null,
+    offerNews: mergeHeads([wh, yh].map(x => x.status === "fulfilled" ? x.value : []), Date.now(), t, meta.longName || meta.shortName, 30, OFFER_HEAD).slice(0, 3) };   /* filingsAt: وقت القراية لما تكون من الفحص المجدول، مش لحظية */
   if (session === "pre") Object.assign(stock, { prePrice: price, preTime: stock.priceTime, preHigh: Math.max(...pre.map(r => r[2])), preLow: Math.min(...pre.map(r => r[3])), preVol: pre.reduce((a, r) => a + (r[5] || 0), 0) });
   return { ok: true, asOf: new Date().toISOString(), missing, stocks: [stock] };
 }

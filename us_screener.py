@@ -2312,6 +2312,34 @@ def publish_ciks(site):
         write_json(os.path.join(site, "data", "api", "cik.json"), {"ciks": SEC_TICKERS})
 
 
+def movers_now():
+    """تكرات قوايم الحركة عند Yahoo دلوقتي. قايمة وقعت بتتساب، والباقي بيكمل."""
+    import filings_feed
+    out = []
+    for name in filings_feed.LISTS:
+        try:
+            for q in (_screen_call(name, 100) or {}).get("quotes", []):
+                if q.get("symbol") and (q.get("quoteType") or "EQUITY") == "EQUITY":
+                    out.append(q["symbol"].upper())
+        except Exception as e:
+            log(f"  إفصاحات SEC: قايمة {name} ما رجعتش ({str(e)[:80]})")
+    return out
+
+
+def filings_start(site, rows):
+    """إفصاحات SEC لأسهم الحركة وأسهم اللوحة (filings_feed.py). أسهم Advanced بتتسجل من adv_scan بعدها."""
+    global _FILINGS
+    try:
+        import filings_feed
+        _FILINGS = filings_feed.Feed(site)
+        _FILINGS.read_market(_sec_get, lambda u: _sec_get(u, as_json=False), log=log)
+        sec_cik("AAPL")          # بينزّل قايمة الـCIK لو لسه
+        _FILINGS.refresh(movers_now(), [r["t"] for r in rows], {r["t"] for r in adv_pool(rows)},
+                         lambda t: SEC_TICKERS.get(t) or SEC_TICKERS.get(t.replace(".", "-")), _sec_get, log=log)
+    except Exception as e:
+        log("  تحذير: إفصاحات SEC ما اتقرتش: %s" % e)
+
+
 def publish_board(site, scan, rows):
     """ينشر اللوحة، وبعدها بس يسجّل الجلسة في سجل التجميد: قايمة اترفضت ما تتسجلش."""
     if not publish_json(os.path.join(site, "data", "api", "scan.json"), scan, rows=rows, min_ratio=0.5, board=True):
@@ -2496,6 +2524,7 @@ SEC_UA = os.environ.get("SEC_UA") or "BessHawk screener (contact through the rep
 _ADV_LOCK = None
 _ADV_LAST = [0.0]
 _ADV_ERRS = []
+_FILINGS = None          # filings_feed.Feed بتاع الرن الكامل: _adv_one بيسجّل فيه اللي جابه
 ADV_OFFER_FORMS = ("424B1", "424B2", "424B3", "424B4", "424B5", "424B7", "424B8", "S-1", "S-3", "F-1", "F-3")
 
 
@@ -2554,6 +2583,8 @@ def _adv_one(t, cik):
             pass
         return None
     rec = sub.get("filings", {}).get("recent", {}) or {}
+    if _FILINGS is not None:
+        _FILINGS.note(t, rec)
     forms = rec.get("form", []) or []
     dates = rec.get("filingDate", []) or []
     accs = rec.get("accessionNumber", []) or []
@@ -2598,9 +2629,13 @@ def _adv_one(t, cik):
     return {"t": t, "earnFilings": sorted(set(earn)), "offerings": offers, "insiderBuys": buys}
 
 
+def adv_pool(rows):
+    return [r for r in rows if num(r.get("price")) and 1 <= num(r["price"]) <= 20 and (num(r.get("dollar")) or 0) >= 1e6]
+
+
 def adv_scan(site, rows, cfg):
     """سكان Advanced على السيرفر بنفس ملف القواعد، ويسجّل إشارات الجلسة في paper_advanced.json."""
-    pool = [r for r in rows if num(r.get("price")) and 1 <= num(r["price"]) <= 20 and (num(r.get("dollar")) or 0) >= 1e6]
+    pool = adv_pool(rows)
     if not pool:
         return
     tmap = _sec_ticker_map()
@@ -2979,7 +3014,10 @@ def main():
             except Exception as e:
                 log("::warning::ملف ما قبل الافتتاح ما اتكتبش: %s" % e)
         top5_log(args.site, rows, cfg)
+        filings_start(args.site, rows)
         adv_scan(args.site, rows, cfg)
+        if _FILINGS is not None:
+            _FILINGS.save(write_json)
         _tech_done = set()
         # شموع الترتيب متخزنة على صف اللوحة، مش على صف التحليل العميق: من غيرها أعلى أسهم اللوحة كانت بتتنشر من غير شارت
         _ranked_bars = {r["t"]: r.get("_hist40") or [] for r in rows}
