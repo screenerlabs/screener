@@ -1378,7 +1378,10 @@ function freshHTML() {
   }
   const w = staleWarn().replace(/ · $/, "");
   if (!state.boardGen || state.boardMkt !== cfg().mkt) return w;
-  return line(state.boardGen, !!w, `${L("أسعار جلسة", "prices from the session of")} ${dayTxt(state.boardSession + "T12:00:00Z", false)}`) + (w ? `<br>${w}` : "");
+  /* الجلسة شغالة ومفيش فحص نزل من 45 دقيقة: السعر المعروض قديم حتى لو من جلسة النهارده */
+  const c = BHSession.current(cfg().mkt === "EGX" ? "EGX" : "US", Date.now());
+  const late = c.phase === "open" && c.min >= (cfg().mkt === "EGX" ? 600 : 570) + 45 && Date.now() - Date.parse(state.boardGen) > 45 * 60e3;
+  return line(state.boardGen, !!w || late, `${L("أسعار جلسة", "prices from the session of")} ${dayTxt(state.boardSession + "T12:00:00Z", false)}`) + (late && !w ? `<br><b class="down">${L("الجلسة شغالة ومفيش فحص نزل من أكتر من 45 دقيقة", "The session is open and no scan has arrived for over 45 minutes")}</b>` : "") + (w ? `<br>${w}` : "");
 }
 function boardAge() {
   if (cfg().mkt !== "EGX") return "";

@@ -1,9 +1,11 @@
 name: EGX Kick
-# مشغّل خفيف: بيبعت تشغيل EGX Screener كل 30 دقيقة وقت جلسة البورصة المصرية،
-# لأن جدولة GitHub لملف EGX نفسها مش بتشتغل بثبات.
+# مشغّل البورصة المصرية: بيبعت تشغيل EGX Screener كل 10 دقايق وقت الجلسة.
+# جدولة GitHub بتتأخر ساعة أو أكتر وساعات بتتفوّت خالص (يوم 23 ديسمبر لحد 10:40 الصبح اللوحة كانت على جلسة امبارح).
+# فالتشغيلة بتبدأ من بدري، تستنى الجلسة، وتفضل شغالة لحد ما تقفل. أي ميعاد يتأخر مش بيفرق،
+# ولو تشغيلة وقعت، اللي بعدها مستنية في الطابور وبتكمّل مكانها.
 on:
   schedule:
-    - cron: "*/5 8-12 * * 0-4"
+    - cron: "*/20 6-12 * * 0-4"
   workflow_dispatch:
 concurrency:
   group: egx-kick
@@ -14,18 +16,23 @@ permissions:
 jobs:
   kick:
     runs-on: ubuntu-latest
+    timeout-minutes: 350        # حد GitHub للتشغيلة 6 ساعات
     steps:
-      - name: Dispatch the Egyptian screener on the half hour
+      - name: Dispatch the Egyptian screener every 10 minutes of the session
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
-          NOW=$(TZ=Africa/Cairo date +"%u %H %M")
-          WD=$(echo "$NOW" | cut -d' ' -f1); H=$(echo "$NOW" | cut -d' ' -f2); M=$(echo "$NOW" | cut -d' ' -f3)
-          echo "Cairo: weekday $WD time ${H}:${M}"
-          case "$WD" in 1|2|3|4) ;; *) echo "outside the Egyptian week"; exit 0 ;; esac
-          case "$H" in 10|11|12|13|14) ;; *) echo "outside the Egyptian session"; exit 0 ;; esac
-          if [ "$H" = "14" ] && [ "$M" -ge 25 ]; then echo "session over"; exit 0; fi
-          if [ "$M" -ge 5 ] && [ "$M" -lt 30 ]; then echo "not the half-hour slot"; exit 0; fi
-          gh workflow run egx.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "dispatched EGX"
-          exit 0
+          while :; do
+            # الدقيقة من بداية اليوم بتوقيت القاهرة. 10# عشان 08 و09 ما يتحسبوش أرقام أوكتال
+            read -r WD H M <<< "$(TZ=Africa/Cairo date +'%u %H %M')"
+            MIN=$(( 10#$H * 60 + 10#$M ))
+            case "$WD" in 7|1|2|3|4) ;; *) echo "outside the Egyptian week"; exit 0 ;; esac
+            # الجلسة 10:00-14:30 والبيانات بتتأخر 15 دقيقة، فأول فحص 10:16 وآخر فحص بعد 14:46
+            if [ "$MIN" -gt 895 ]; then echo "session over"; exit 0; fi
+            if [ "$MIN" -lt 616 ]; then echo "$H:$M waiting for the session"; sleep $(( (616 - MIN) * 60 )); continue; fi
+            gh workflow run egx.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "$H:$M dispatched EGX"
+            # قبل حد الوقت بتقفل نضيف، واللي في الطابور بتكمّل
+            if [ "$SECONDS" -gt 19800 ]; then echo "handing over to the queued run"; exit 0; fi
+            sleep 600
+          done

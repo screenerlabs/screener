@@ -233,8 +233,8 @@ jobs:
           NOW=$(TZ=Africa/Cairo date +"%u %H %M")
           WD=$(echo "$NOW" | cut -d' ' -f1); H=$(echo "$NOW" | cut -d' ' -f2); M=$(echo "$NOW" | cut -d' ' -f3)
           echo "Cairo: weekday $WD time ${H}:${M}"
-          # الأحد للخميس (1-4) وجلسة 10:00-14:30، وكل 30 دقيقة بس
-          case "$WD" in 1|2|3|4) ;; *) echo "outside the Egyptian week - no dispatch"; exit 0 ;; esac
+          # الأحد للخميس (7 و1-4) وجلسة 10:00-14:30، وكل 30 دقيقة بس
+          case "$WD" in 7|1|2|3|4) ;; *) echo "outside the Egyptian week - no dispatch"; exit 0 ;; esac
           case "$H" in 10|11|12|13|14) ;; *) echo "outside the Egyptian session - no dispatch"; exit 0 ;; esac
           if [ "$H" = "14" ] && [ "$M" -ge 25 ]; then echo "session over - no dispatch"; exit 0; fi
           if [ "$M" -ge 5 ] && [ "$M" -lt 30 ]; then echo "not the half-hour slot - no dispatch"; exit 0; fi
