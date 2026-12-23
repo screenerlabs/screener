@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents;\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.__bhLog = logTrade; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -347,6 +347,65 @@ await t("الصفقة الورقية بتسجل الدعم القديم من غ�
   assert.strictEqual(ctx.oldSupOf({}).state, "unknown");
   assert.strictEqual(ctx.oldSupOf({ gapz: { sup: null } }).state, "none");
   assert.strictEqual(ctx.oldSupOf({ gapz: { sup: { cross: true, date: "2026-10-01", lo: 1, hi: 2 } } }).state, "cross");
+});
+
+const ZF = JSON.parse(fs.readFileSync(path.join(DIR, "zone_fixture.json"), "utf8"));
+const zRow = c => ctx.dayLongRow({ ticker: c.t, name: c.t, prevClose: c.daily[c.daily.length - 1][4], price: c.price, bars5m: c.bars5m, daily: c.daily, news: [], filings: [] });
+const J = x => JSON.stringify(x);
+await t("مستطيلات الرسم والتثبيت ما بيغيروش أي خطة (90 سهم حقيقي)", async () => {
+  let plans = 0;
+  for (const c of ZF) {
+    ctx.__bhTrades([]);
+    const row = zRow(c), bare = Object.assign({}, row, { draw: undefined });
+    const parts = r => J([ctx.daySetup(r), ctx.dayLongPlanParts(r), ctx.dayLongPlanParts(r, r.price)]), before = parts(row);
+    assert.strictEqual(before, parts(bare), c.t + ": الرسم غيّر الخطة");
+    if (ctx.dayLongPlanParts(row, row.price).plan) plans++;
+    await ctx.trSave(ctx.withZones({ id: "d_x", type: "real", status: "open", t: c.t, m: "US", opened: "2026-12-22", entry: c.price, shares: 1 }, row));
+    assert.strictEqual(before, parts(row), c.t + ": الصفقة غيّرت الخطة");
+  }
+  assert.ok(plans > 10, "العينة مافيهاش خطط كفاية: " + plans);
+});
+await t("الصفقة بتثبت مستطيلات الشارت لحد ما تتقفل", async () => {
+  ctx.__bhTrades([]);
+  const c = ZF.find(c => zRow(c).draw.length > 3), row = zRow(c), other = Object.assign({}, row, { draw: [{ tf: "5m", kind: "sup", lo: c.price * .9, hi: c.price * .91 }, { tf: "5m", kind: "res", lo: c.price * 1.1, hi: c.price * 1.11 }] });
+  const live = J(ctx.dayZonesForChart(other)), shown = ctx.dayZonesForChart(row);
+  const z = ctx.withZones({ id: "d_1", type: "paper", status: "open", t: c.t, m: "US", opened: "2026-12-22", entry: c.price, stop: 1, target: 9, shares: 1 }, Object.assign({}, row, { zone: Object.assign({}, row.zone, { best: null }) }));
+  await ctx.trSave(z);
+  assert.strictEqual(J(z.zones.map(q => [q.tf, q.kind, q.lo, q.hi])), J(shown.map(q => [q.tf, q.kind, q.lo, q.hi])), "المحفوظ غير المرسوم");
+  assert.strictEqual(J(ctx.dayZonesForChart(other)), J(z.zones), "الرسم اتحرك والصفقة مفتوحة");
+  assert.ok(ctx.dayLongCard(other, 0, "long").includes('data-frozen="d_1"'));
+  assert.ok(ctx.tradeZonesHTML(z).includes("مثبتة"));
+  assert.ok(new RegExp("^" + c.t + " \\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d " + +c.price.toFixed(4) + " 1 9$").test(ctx.tvTradeLine(z)), ctx.tvTradeLine(z));
+  await ctx.trSave(Object.assign({}, z, { status: "closed", exit: 5 }));
+  assert.strictEqual(J(ctx.dayZonesForChart(other)), live, "ما رجعش يتحدث بعد الإقفال");
+  assert.ok(ctx.__bhTR()[0].zones.length, "المستويات اتمسحت مع الإقفال");
+});
+await t("صفقة أوتوماتيك بتحفظ مستوياتها ومش بتثبت الكارت، والحقيقية قبل الورقية", async () => {
+  ctx.__bhTrades([]);
+  const row = zRow(ZF[0]), mk = (id, type, auto) => ctx.withZones({ id, type, status: "open", t: ZF[0].t, m: "US", opened: "2026-12-22", entry: 1, shares: 1 }, row, auto);
+  await ctx.trSave(mk("a", "paper", true)); assert.ok(ctx.__bhTR()[0].zones.length); assert.strictEqual(ctx.frozenTrade(ZF[0].t, "US"), null);
+  await ctx.trSave(mk("r", "real")); await ctx.trSave(mk("p", "paper"));
+  assert.strictEqual(ctx.frozenTrade(ZF[0].t, "US").id, "r"); assert.strictEqual(ctx.frozenTrade(ZF[0].t, "EGX"), null);
+  ctx.__bhTrades([]);
+});
+await t("تسجيل الصفقة بينسخ سطور TradingView لوحده، قبل الحفظ، ولو الـlayout محفوظ بس", async () => {
+  const row = zRow(ZF[0]), log = [], nav = ctx.navigator;
+  ctx.navigator = { userAgent: "node", language: "ar", clipboard: { writeText: async v => { log.push(v); } } };
+  const mk = (id, t, o) => Object.assign({ id, type: "paper", status: "open", t, m: "US", opened: "2026-12-22", entry: 2, stop: 1, target: 4, shares: 1 }, o);
+  ctx.__bhTrades([]); ctx.__bhLayout(""); await ctx.__bhLog(mk("1", "AAA"), row); assert.strictEqual(log.length, 0, "نسخ من غير layout");
+  ctx.__bhLayout("kOJlAvEE"); const p = ctx.__bhLog(mk("2", "BBB"), row); assert.strictEqual(log.length, 1, "النسخ لازم يبدأ جوه الدوسة"); await p;
+  assert.strictEqual(log[0].split("\n").map(x => x.split(" ")[0]).join(), "AAA,BBB");
+  await ctx.trSave(mk("1", "AAA", { status: "closed", openedAt: 1 })); await ctx.__bhLog(mk("3", "CCC", { type: "real" }), row);
+  assert.strictEqual(log[1].split("\n").map(x => x.split(" ")[0]).join(), "BBB,CCC", "المقفولة لسه في السطور");
+  ctx.navigator = nav; ctx.__bhLayout(""); ctx.__bhTrades([]);
+});
+await t("شارت اللوحة بيتثبت على مستويات الصفقة", async () => {
+  const s = { t: "TST", m: "US", price: 10, x: { atr: .2, levelsSrc: { dS: [9.5], dR: [10.8], wS: [], wR: [] } } };
+  const z = ctx.withZones({ id: "b1", type: "real", status: "open", t: "TST", m: "US", opened: "2026-12-22", entry: 10, shares: 1 }, s);
+  assert.strictEqual(z.zones.length, 2); await ctx.trSave(z);
+  const moved = Object.assign({}, s, { x: { atr: .2, levelsSrc: { dS: [9.9], dR: [10.3], wS: [], wR: [] } } });
+  assert.strictEqual(J(ctx.chartZones(moved).map(q => q.lo)), J(z.zones.map(q => q.lo)));
+  ctx.__bhTrades([]); assert.notStrictEqual(J(ctx.chartZones(moved).map(q => q.lo)), J(z.zones.map(q => q.lo)));
 });
 
 console.log(n + " tests passed");
