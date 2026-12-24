@@ -19,6 +19,9 @@ assert.strictEqual(dashes('أقرب دعم — · أقرب مقاومة 1.98').l
 
 // EW: أعلى سهم في اللوحة من غير شارت ولا أخبار
 assert.deepStrictEqual(rules({ type: 'long', market: 'US', ticker: 'EW', tv: tv('EW'), chart: { candles: 0, zones: 0 }, text: SES }), ['chart', 'newsMissing']);
+// أول الجلسة: 3 شموع كفاية لو ده كل اللي عدّى، وصفر شموع يفضل غلط
+assert(!rules({ type: 'gainers', market: 'US', ticker: 'EW', tv: tv('EW'), minCandles: 3, chart: { candles: 3, zones: 1 }, text: SES }).includes('chart'));
+assert(rules({ type: 'gainers', market: 'US', ticker: 'EW', tv: tv('EW'), minCandles: 1, chart: { candles: 0, zones: 1 }, text: SES }).includes('chart'));
 assert.deepStrictEqual(rules({ type: 'long', market: 'US', ticker: 'EW', tv: tv('EW'), chart: { candles: 40, zones: 0 }, text: 'مفيش خبر' }), ['zones']);
 assert.deepStrictEqual(rules({ type: 'long', market: 'US', ticker: 'WM', tv: tv('WM'), text: 'مفيش خبر في آخر 7 أيام' }), ['newsFailed']);
 assert.deepStrictEqual(rules({ type: 'long', market: 'US', ticker: 'RPRX', tv: tv('RPRX'), plan: { stop: 60, target: 73.86 }, text: 'مفيش خبر' }), ['planMismatch']);
