@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-24T17:42:17Z",
+ "generated_at": "2026-12-24T18:19:46Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
-  "phase": "open",
+  "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-24T17:42:17Z"
+  "fetchedAt": "2026-12-24T18:19:46Z"
  },
- "updated": "2026-12-24T12:42:17.866919-05:00",
+ "updated": "2026-12-24T13:19:46.730599-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -54,29 +54,6 @@
    "note": null,
    "name": "Edwards Lifesciences Corporation"
   },
-  "VLTO": {
-   "items": [
-    {
-     "at": "2026-12-18T15:45:14+00:00",
-     "headline": "Rep. Gilbert Ray Cisneros Trims Veralto Holdings Again, Selling Up To $50,000",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/politics/26/12/64296699/rep-gilbert-ray-cisneros-trims-veralto-holdings-again-selling-up-to-50000",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "عضو في الكونجرس باع لحد 50 ألف دولار. مبلغ صغير ومالوش علاقة بنشاط الشركة.",
-      "why_en": "A member of Congress sold up to $50,000. It is small and says nothing about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T15:45:14+00:00",
-   "note": null,
-   "name": "Veralto Corporation"
-  },
   "KIM": {
    "items": [
     {
@@ -99,6 +76,29 @@
    "newest": "2026-12-21T11:50:00+00:00",
    "note": null,
    "name": "Kimco Realty Corporation"
+  },
+  "VLTO": {
+   "items": [
+    {
+     "at": "2026-12-18T15:45:14+00:00",
+     "headline": "Rep. Gilbert Ray Cisneros Trims Veralto Holdings Again, Selling Up To $50,000",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/politics/26/12/64296699/rep-gilbert-ray-cisneros-trims-veralto-holdings-again-selling-up-to-50000",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "عضو في الكونجرس باع لحد 50 ألف دولار. مبلغ صغير ومالوش علاقة بنشاط الشركة.",
+      "why_en": "A member of Congress sold up to $50,000. It is small and says nothing about the business.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-18T15:45:14+00:00",
+   "note": null,
+   "name": "Veralto Corporation"
   },
   "CUBE": {
    "items": [
@@ -153,66 +153,6 @@
    "note": null,
    "name": "CubeSmart"
   },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
-  "PGR": {
-   "items": [
-    {
-     "at": "2026-12-22T12:20:02+00:00",
-     "headline": "2 Financial Stocks to Buy That Beat the S&P 500 in Every Bear Market Since 1980",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/2-financial-stocks-buy-beat-sp-500-every-bear-market-1980",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عام، مش حدث جديد في الشركة.",
-      "why_en": "A general opinion article, not a new company event.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T17:47:26+00:00",
-     "headline": "Progressive to buy pet insurer Fetch for $1.2 billion from Warburg Pincus - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUENDdURaWHhvVTNaRlZoUDNpQmdYaUFDU0h3Z1ItZmY4NnpZSnpHcVdzQ01lTVFQNEZiUUhhallYc3ZNeEhxUzZVM0RlLUtYREwxRnQxWHFhZFppT2ZhR1hGeHJ6cHl6NHg5bXR1LW9UYkZkQWtYOTI3aDFlN2pCSUVhZmxnQVJDejY4dHJEZElZYjMyYlZBVjZZU2dITUlh?oc=5",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "بتشتري شركة تأمين حيوانات بـ 1.2 مليار دولار. الأثر حسب حجم الصفقة بالنسبة لها.",
-      "why_en": "It is buying a pet insurer for $1.2 billion. The effect depends on the size of the deal against the company.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T14:59:19+00:00",
-     "headline": "Progressive To Acquire Fetch Pet Insurance From Warburg Pincus For $1.2 Bln In Cash",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/progressive-acquire-fetch-pet-insurance-warburg-pincus-12-bln-cash",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "بتشتري شركة تأمين حيوانات بـ 1.2 مليار دولار. الأثر حسب حجم الصفقة بالنسبة لها.",
-      "why_en": "It is buying a pet insurer for $1.2 billion. The effect depends on the size of the deal against the company.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-22T12:20:02+00:00",
-   "note": null,
-   "name": "The Progressive Corporation"
-  },
   "ADC": {
    "items": [],
    "count": 0,
@@ -226,43 +166,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Consolidated Edison, Inc."
-  },
-  "ADP": {
-   "items": [
-    {
-     "at": "2026-12-21T14:03:19+00:00",
-     "headline": "ADP Announces Partnership With Remote For Global Employer Of Record Service In More Than 90 Countries",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64335262/adp-announces-partnership-remote-global-employer-record-service-more-90-countries",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "شراكة توظيف في أكتر من 90 دولة، من غير قيمة مالية في العنوان.",
-      "why_en": "A hiring-service partnership in more than 90 countries, with no money value in the headline.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T14:03:19+00:00",
-   "note": null,
-   "name": "Automatic Data Processing, Inc."
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "STAG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "STAG Industrial, Inc."
   },
   "ALL": {
    "items": [
@@ -302,12 +205,12 @@
    "note": null,
    "name": "The Allstate Corporation"
   },
-  "RPRX": {
+  "ELS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
+   "name": "Equity LifeStyle Properties, Inc."
   },
   "BRX": {
    "items": [],
@@ -316,6 +219,13 @@
    "note": "no news in the last 7 days",
    "name": "Brixmor Property Group Inc."
   },
+  "RPRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Royalty Pharma plc"
+  },
   "REXR": {
    "items": [],
    "count": 0,
@@ -323,19 +233,65 @@
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
   },
+  "LNT": {
+   "items": [
+    {
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T13:13:25+00:00",
+     "headline": "Jefferies Downgrades Alliant Energy to Hold, Lowers Price Target to $76",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64286503/jefferies-downgrades-alliant-energy-hold-lowers-price-target-76",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "جيفريز خفّض تقييم السهم لاحتفاظ ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
+      "why_en": "Jefferies cut its rating to Hold and lowered its price target to $76. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T10:12:58+00:00",
+     "headline": "Jefferies downgrades Alliant Energy stock rating, cuts price target to $76",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/jefferies-downgrades-alliant-energy-stock-rating-cuts-price-target-to-76-93CH-5094626",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "جيفريز خفّض تقييم السهم ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
+      "why_en": "Jefferies cut its rating on the stock and lowered its price target to $76. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-22T13:03:58+00:00",
+   "note": null,
+   "name": "Alliant Energy Corporation"
+  },
   "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
   },
   "VRNS": {
    "items": [
@@ -360,44 +316,6 @@
    "note": null,
    "name": "Varonis Systems, Inc."
   },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T21:15:00+00:00",
-     "headline": "Cousins Properties Announces Its Fourth Quarter 2026 Common Stock Dividend - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTEtvT3JhandXdTB0Qmh1Y21vR094SjRmbFVoM21hcm9wVi1fWmt0THBybW9Eckd0QU12ZDJ3Uk5BM19IckpyUDdVekY2bFlqZV81VU5UajJCRkZkSk1kYndCZHpYWGRhTHl4aEZHZG5IdEZkN1VHanh0ejFZUmM2a1JHWGdjd3FSYkhDWVFTM1VCRDlIT1hObHNJWnJOWVNOVjh6NmJXVnF3S2pWdE81c3M5N2FFWVlOX2xpX204MXNZOTdGdjItVzRB?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الشركة أعلنت توزيع أرباح الربع الرابع من 2026. العنوان مش قايل المبلغ ولا إذا كان اتغير.",
-      "why_en": "The company announced its fourth-quarter 2026 dividend. The headline does not give the amount or say whether it changed.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
-  },
   "PFGC": {
    "items": [],
    "count": 0,
@@ -411,13 +329,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Travelers Companies, Inc."
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
   },
   "PLD": {
    "items": [],
@@ -479,12 +390,12 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "ZTO": {
+  "VMRK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Vivmark Residential"
   },
   "BILL": {
    "items": [],
@@ -493,12 +404,28 @@
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
   },
-  "HON": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Honeywell International Inc."
+  "DXCM": {
+   "items": [
+    {
+     "at": "2026-12-18T16:33:26+00:00",
+     "headline": "Truist Securities Maintains Buy on DexCom, Lowers Price Target to $96",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64301042/truist-securities-maintains-buy-dexcom-lowers-price-target-96",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "Truist خفّض السعر المستهدف إلى 96 دولار وساب التقييم زي ما هو. العنوان مش بيقول سبب التخفيض.",
+      "why_en": "Truist lowered its price target to $96 and kept its existing rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-18T16:33:26+00:00",
+   "note": null,
+   "name": "DexCom, Inc."
   },
   "OKE": {
    "items": [],
@@ -545,125 +472,12 @@
    "note": null,
    "name": "Host Hotels & Resorts, Inc."
   },
-  "LNT": {
-   "items": [
-    {
-     "at": "2026-12-22T13:03:58+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T13:13:25+00:00",
-     "headline": "Jefferies Downgrades Alliant Energy to Hold, Lowers Price Target to $76",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286503/jefferies-downgrades-alliant-energy-hold-lowers-price-target-76",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "جيفريز خفّض تقييم السهم لاحتفاظ ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
-      "why_en": "Jefferies cut its rating to Hold and lowered its price target to $76. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T10:12:58+00:00",
-     "headline": "Jefferies downgrades Alliant Energy stock rating, cuts price target to $76",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/jefferies-downgrades-alliant-energy-stock-rating-cuts-price-target-to-76-93CH-5094626",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "جيفريز خفّض تقييم السهم ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
-      "why_en": "Jefferies cut its rating on the stock and lowered its price target to $76. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-22T13:03:58+00:00",
-   "note": null,
-   "name": "Alliant Energy Corporation"
-  },
   "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
-  },
-  "DXCM": {
-   "items": [
-    {
-     "at": "2026-12-18T16:33:26+00:00",
-     "headline": "Truist Securities Maintains Buy on DexCom, Lowers Price Target to $96",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64301042/truist-securities-maintains-buy-dexcom-lowers-price-target-96",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "Truist خفّض السعر المستهدف إلى 96 دولار وساب التقييم زي ما هو. العنوان مش بيقول سبب التخفيض.",
-      "why_en": "Truist lowered its price target to $96 and kept its existing rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T16:33:26+00:00",
-   "note": null,
-   "name": "DexCom, Inc."
-  },
-  "DTE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DTE Energy Company"
-  },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
-  },
-  "PYPL": {
-   "items": [
-    {
-     "at": "2026-12-23T17:00:53+00:00",
-     "headline": "TD Cowen Maintains Hold on PayPal Holdings, Lowers Price Target to $59",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64410733/td-cowen-maintains-hold-paypal-holdings-lowers-price-target-59",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 59 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
-      "why_en": "TD Cowen cut its price target to $59 and kept its Hold rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T17:00:53+00:00",
-   "note": null,
-   "name": "PayPal Holdings, Inc."
   },
   "PAYX": {
    "items": [
@@ -709,12 +523,12 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "OPCH": {
+  "DTE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
+   "name": "DTE Energy Company"
   },
   "GILD": {
    "items": [
@@ -769,94 +583,12 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "HLT": {
-   "items": [
-    {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر دعائي عن فندق واحد.",
-      "why_en": "A promotional item about one hotel.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
-   "note": null,
-   "name": "Hilton Worldwide Holdings Inc."
-  },
-  "FTV": {
+  "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
-  },
-  "UNP": {
-   "items": [
-    {
-     "at": "2026-12-23T15:43:26+00:00",
-     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
-      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T13:49:10+00:00",
-     "headline": "RBC Capital Maintains Outperform on Union Pacific, Lowers Price Target to $327",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64287459/rbc-capital-maintains-outperform-union-pacific-lowers-price-target-327",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "نفس التقييم، والسعر المستهدف نزل لـ327 دولار. رأي محلل واحد.",
-      "why_en": "The rating is unchanged and the price target was cut to $327. One analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-23T15:43:26+00:00",
-   "note": null,
-   "name": "Union Pacific Corporation"
-  },
-  "BNY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Bank of New York Mellon Corporation"
-  },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
+   "name": "Linde plc"
   },
   "INCY": {
    "items": [
@@ -911,19 +643,34 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "CZR": {
+  "EPD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Caesars Entertainment, Inc."
+   "name": "Enterprise Products Partners L.P."
   },
-  "HDB": {
+  "VIK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
+   "name": "Viking Holdings Ltd"
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "SGLY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Compower Ltd.",
+   "gainer": true
   },
   "CLRB": {
    "items": [
@@ -979,12 +726,39 @@
    "name": "Cellectar Biosciences, Inc.",
    "gainer": true
   },
-  "SGLY": {
+  "XIFR": {
+   "items": [
+    {
+     "at": "2026-12-24T17:42:38+00:00",
+     "headline": "Sector Update: Financial Stocks Rise in Afternoon Trading",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-rise-afternoon-174238033.html"
+    },
+    {
+     "at": "2026-12-24T17:35:18+00:00",
+     "headline": "Sector Update: Energy Stocks Rise Thursday Afternoon",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-thursday-173518526.html"
+    },
+    {
+     "at": "2026-12-24T17:27:15+00:00",
+     "headline": "Top Midday Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-172715526.html"
+    }
+   ],
+   "count": 7,
+   "newest": "2026-12-24T17:42:38+00:00",
+   "note": null,
+   "name": "XPLR Infrastructure, LP",
+   "gainer": true
+  },
+  "AXNX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Compower Ltd.",
+   "name": "Axonex AI Group Limited",
    "gainer": true
   },
   "WNW": {
@@ -1000,50 +774,6 @@
    "newest": "2026-12-24T15:30:18+00:00",
    "note": null,
    "name": "Meiwu Technology Company Limite",
-   "gainer": true
-  },
-  "XIFR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:35:18+00:00",
-     "headline": "Sector Update: Energy Stocks Rise Thursday Afternoon",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-thursday-173518526.html"
-    },
-    {
-     "at": "2026-12-24T17:27:15+00:00",
-     "headline": "Top Midday Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-172715526.html"
-    },
-    {
-     "at": "2026-12-24T16:56:17+00:00",
-     "headline": "XPLR Infrastructure Soars 97% on All-Cash $11-a-Unit Ares Buyout",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-soars-97-cash-165617536.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "Ares هتشتري الشركة كاش بـ11 دولار للوحدة. العنوان مش بيقول موعد إتمام الصفقة ولا الموافقات المطلوبة.",
-      "why_en": "Ares is buying the company for $11 a unit, all in cash. The headline does not mention timing or approvals.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 7,
-   "newest": "2026-12-24T17:35:18+00:00",
-   "note": null,
-   "name": "XPLR Infrastructure, LP",
-   "gainer": true
-  },
-  "AXNX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Axonex AI Group Limited",
    "gainer": true
   },
   "NUCL": {
@@ -1107,6 +837,14 @@
    "name": "Marwynn Holdings, Inc.",
    "gainer": true
   },
+  "JDZG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "JIADE LIMITED",
+   "gainer": true
+  },
   "JUNS": {
    "items": [
     {
@@ -1144,14 +882,6 @@
    "newest": "2026-12-21T13:00:12+00:00",
    "note": null,
    "name": "Jupiter Neurosciences, Inc.",
-   "gainer": true
-  },
-  "JDZG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "JIADE LIMITED",
    "gainer": true
   },
   "CMRC": {
@@ -1256,82 +986,12 @@
    "name": "Eshallgo International Inc",
    "gainer": true
   },
-  "ENVX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Enovix Corporation",
-   "gainer": true
-  },
   "TXMD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "TherapeuticsMD, Inc.",
-   "gainer": true
-  },
-  "XTND": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Xtend AI Robotics, Inc.",
-   "gainer": true
-  },
-  "XRX": {
-   "items": [
-    {
-     "at": "2026-12-23T18:32:49+00:00",
-     "headline": "Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-127-4-days-183249289.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "unclear",
-      "why_ar": "مقال عن حركة السهم وربطها بالخوف من اختراقات الذكاء الاصطناعي. مفيش إعلان من الشركة في العنوان.",
-      "why_en": "An article linking the stock's move to fears of AI hacking. The headline has no company announcement.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T17:36:46+00:00",
-     "headline": "These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/these-2-analog-stocks-are-finishing-the-year-on-a-hot-streak-thanks-to-ai-fears-173646676.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن سهمين من الشركات التقليدية والخوف من الذكاء الاصطناعي، مش عن حدث في الشركة.",
-      "why_en": "A piece on two \"analog\" stocks and AI fears, not about an event at the company.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T13:06:00+00:00",
-     "headline": "Xerox stock is up more than 100% on cybersecurity concerns: Is the rally built to last or paper thin?",
-     "source": "FastCompany",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-more-100-cybersecurity-130600285.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "unclear",
-      "why_ar": "مقال بيسأل هل صعود السهم بسبب مخاوف الأمن السيبراني هيستمر. مفيش إعلان من الشركة في العنوان.",
-      "why_en": "An article asking whether a rally tied to cybersecurity concerns can last. The headline has no company announcement.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 7,
-   "newest": "2026-12-23T18:32:49+00:00",
-   "note": null,
-   "name": "Xerox Holdings Corporation",
    "gainer": true
   },
   "EOSE": {
@@ -1388,6 +1048,38 @@
    "name": "Eos Energy Enterprises, Inc.",
    "gainer": true
   },
+  "ENVX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Enovix Corporation",
+   "gainer": true
+  },
+  "NTH": {
+   "items": [
+    {
+     "at": "2026-12-21T13:30:00+00:00",
+     "headline": "Nth Cycle CEO Appointed to Federal Industry Trade Advisory Committee on Critical Minerals and Nonferrous Metals",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/economy/policy/articles/nth-cycle-ceo-appointed-federal-133000779.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تعيين الرئيس التنفيذي في لجنة استشارية حكومية للمعادن. مفيش عقد ولا تمويل مذكور.",
+      "why_en": "The CEO was appointed to a federal advisory committee on minerals. No contract or funding is mentioned.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T13:30:00+00:00",
+   "note": null,
+   "name": "Nth Cycle Holdings, Inc.",
+   "gainer": true
+  },
   "QXL": {
    "items": [
     {
@@ -1442,6 +1134,14 @@
    "name": "Quantum X Labs Inc.",
    "gainer": true
   },
+  "XTND": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Xtend AI Robotics, Inc.",
+   "gainer": true
+  },
   "SRG": {
    "items": [],
    "count": 0,
@@ -1450,28 +1150,58 @@
    "name": "Seritage Growth Properties",
    "gainer": true
   },
-  "NTH": {
+  "XRX": {
    "items": [
     {
-     "at": "2026-12-21T13:30:00+00:00",
-     "headline": "Nth Cycle CEO Appointed to Federal Industry Trade Advisory Committee on Critical Minerals and Nonferrous Metals",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/economy/policy/articles/nth-cycle-ceo-appointed-federal-133000779.html",
+     "at": "2026-12-23T18:32:49+00:00",
+     "headline": "Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-127-4-days-183249289.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "مقال عن حركة السهم وربطها بالخوف من اختراقات الذكاء الاصطناعي. مفيش إعلان من الشركة في العنوان.",
+      "why_en": "An article linking the stock's move to fears of AI hacking. The headline has no company announcement.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T17:36:46+00:00",
+     "headline": "These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/these-2-analog-stocks-are-finishing-the-year-on-a-hot-streak-thanks-to-ai-fears-173646676.html",
      "ai": {
       "imp": "routine",
       "dir": "none",
-      "why_ar": "تعيين الرئيس التنفيذي في لجنة استشارية حكومية للمعادن. مفيش عقد ولا تمويل مذكور.",
-      "why_en": "The CEO was appointed to a federal advisory committee on minerals. No contract or funding is mentioned.",
+      "why_ar": "مقال عن سهمين من الشركات التقليدية والخوف من الذكاء الاصطناعي، مش عن حدث في الشركة.",
+      "why_en": "A piece on two \"analog\" stocks and AI fears, not about an event at the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T13:06:00+00:00",
+     "headline": "Xerox stock is up more than 100% on cybersecurity concerns: Is the rally built to last or paper thin?",
+     "source": "FastCompany",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-more-100-cybersecurity-130600285.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "مقال بيسأل هل صعود السهم بسبب مخاوف الأمن السيبراني هيستمر. مفيش إعلان من الشركة في العنوان.",
+      "why_en": "An article asking whether a rally tied to cybersecurity concerns can last. The headline has no company announcement.",
       "basis": "headline",
       "at": "2026-12-24T17:12:36+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-21T13:30:00+00:00",
+   "count": 7,
+   "newest": "2026-12-23T18:32:49+00:00",
    "note": null,
-   "name": "Nth Cycle Holdings, Inc.",
+   "name": "Xerox Holdings Corporation",
    "gainer": true
   },
   "XNDU": {
@@ -1513,6 +1243,60 @@
    "name": "Xanadu Quantum Technologies Lim",
    "gainer": true
   },
+  "BTDR": {
+   "items": [
+    {
+     "at": "2026-12-22T22:00:00+00:00",
+     "headline": "Cantor Fitzgerald Downgrades 4 AI Stocks—But Wall Street Still Sees Triple-Digit Upside",
+     "source": "TipRanks",
+     "link": "https://finance.yahoo.com/technology/ai/articles/cantor-fitzgerald-downgrades-4-ai-220000922.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "كانتور خفض تقييم 4 أسهم ذكاء اصطناعي. الخبر عن مجموعة، والعنوان مش بيسمي الشركة.",
+      "why_en": "Cantor Fitzgerald downgraded four AI stocks. The story covers a group and the headline does not name the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-21T21:27:02+00:00",
+     "headline": "Bitdeer Technologies Acquires Texas Power Site",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/energy/articles/bitdeer-technologies-acquires-texas-power-212702519.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "الشركة اشترت موقع طاقة في تكساس. العنوان مش بيقول السعر ولا القدرة الكهربائية.",
+      "why_en": "The company acquired a power site in Texas. The headline gives no price or power capacity.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-21T21:21:00+00:00",
+     "headline": "Cantor Fitzgerald downgrades four AI infrastructure stocks: what to monitor",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-downgrades-four-ai-212100044.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "كانتور خفض تقييم 4 أسهم بنية تحتية للذكاء الاصطناعي. الخبر عن مجموعة، والعنوان مش بيسمي الشركة.",
+      "why_en": "Cantor Fitzgerald downgraded four AI infrastructure stocks. The story covers a group and the headline does not name the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 6,
+   "newest": "2026-12-22T22:00:00+00:00",
+   "note": null,
+   "name": "Bitdeer Technologies Group",
+   "gainer": true
+  },
   "KDK": {
    "items": [],
    "count": 0,
@@ -1521,55 +1305,58 @@
    "name": "Kodiak AI, Inc.",
    "gainer": true
   },
-  "ETRA": {
+  "EVEX": {
    "items": [
     {
-     "at": "2026-12-21T20:26:55+00:00",
-     "headline": "Billionaire Doug Ostrover’s Firm Disclosed Two New Biotech Positions Worth Nearly $90 Million",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/healthcare/articles/billionaire-doug-ostrover-firm-disclosed-202655693.html",
+     "at": "2026-12-23T15:34:04+00:00",
+     "headline": "How Much Does Blade Matter For Joby Stock In 2027?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/much-does-blade-matter-joby-153404087.html",
      "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر عن صندوق أعلن عن مركزين جداد في شركات أدوية حيوية بحوالي 90 مليون دولار. العنوان مش بيسمي الشركتين.",
-      "why_en": "The story is about a fund disclosing two new biotech positions worth nearly $90M. The headline does not name the two companies.",
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن شركة Joby وأهمية Blade ليها، مش عن الشركة دي.",
+      "why_en": "An article about Joby and how much Blade matters to it, not about this company.",
       "basis": "headline",
       "at": "2026-12-24T17:12:36+00:00",
       "about": "other"
      }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T20:26:55+00:00",
-   "note": null,
-   "name": "Electra Therapeutics, Inc.",
-   "gainer": true
-  },
-  "ONDS": {
-   "items": [
-    {
-     "at": "2026-12-24T16:53:18+00:00",
-     "headline": "‘We Continue to Invest in New Counter-Drone Technologies,’ Says Ondas CEO Eric Brock. ONDS Just Rose 7% on an Army Deal Worth Up to $500 Million",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/continue-invest-counter-drone-technologies-165318946.html"
     },
     {
-     "at": "2026-12-24T15:48:15+00:00",
-     "headline": "ONDS Secures US Army Counter-Drone Contract Worth Up To $500M — A Look At The Key Highlights",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/onds-secures-us-army-counter-154815558.html"
+     "at": "2026-12-22T16:07:14+00:00",
+     "headline": "Is It Too Early To Buy Archer Aviation Stock?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/too-early-buy-archer-aviation-160714866.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن سهم Archer Aviation، مش عن الشركة دي.",
+      "why_en": "An opinion piece on Archer Aviation stock, not about this company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
     },
     {
-     "at": "2026-12-24T13:44:00+00:00",
-     "headline": "Ondas Secures $60M European Defense Contract: Can It Accelerate Growth?",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ondas-secures-60m-european-defense-134400775.html"
+     "at": "2026-12-22T13:15:00+00:00",
+     "headline": "EVE AIR MOBILITY COMPLETES FULL EVTOL TRANSITION TO WING-BORNE FLIGHT",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/technology/articles/eve-air-mobility-completes-full-131500576.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "طيارة الشركة الكهربائية كملت التحول الكامل للطيران على الجناح. خطوة فنية مهمة، والعنوان مش بيذكر موعد الترخيص.",
+      "why_en": "The company's electric aircraft completed a full transition to wing-borne flight. A key technical step; the headline gives no certification date.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     }
    ],
-   "count": 8,
-   "newest": "2026-12-24T16:53:18+00:00",
+   "count": 3,
+   "newest": "2026-12-23T15:34:04+00:00",
    "note": null,
-   "name": "Ondas Inc",
+   "name": "Eve Holding, Inc.",
    "gainer": true
   }
  }
