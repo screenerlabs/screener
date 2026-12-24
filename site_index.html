@@ -4586,7 +4586,9 @@ function daySignalLine(r) {
   /* شمعة الـ15 دقيقة اللي القرار عليها = أول 3 شموع 5 دقايق، وآخر شمعة 15 دقيقة مكتملة */
   /* التقسيم بالوقت مش بالعدد، والشمعة بتتحسب لما ربع الساعة بتاعها يخلص بس: اللي لسه بتتكوّن لونها بيتغيّر */
   const agg = [], seen = Math.max(bars[bars.length - 1][0], (n(r.scanAt) || 0) / 1000), by = new Map();
-  for (const b of bars) { const q = Math.floor(b[0] / 900) * 900; if (q + 900 <= seen) by.set(q, (by.get(q) || []).concat([b])); }
+  /* شمعة وقت الإقفال (16:00، و13:00 في نص اليوم) صفقة إقفال واحدة مش ربع ساعة تداول */
+  const live = b => { const p = BHDay.nyParts(b[0] * 1000); return p.min < BHSession.closeMin("US", p.day); };
+  for (const b of bars.filter(live)) { const q = Math.floor(b[0] / 900) * 900; if (q + 900 <= seen) by.set(q, (by.get(q) || []).concat([b])); }
   for (const [q, g3] of by) agg.push({ t: q, o: n(g3[0][1]), h: Math.max(...g3.map(b => n(b[2]))), l: Math.min(...g3.map(b => n(b[3]))), c: n(g3[g3.length - 1][4]), v: g3.reduce((a, b) => a + (n(b[5]) || 0), 0) });
   if (!agg.length) return "";
   const orB = agg[0], lastC = agg[agg.length - 1];

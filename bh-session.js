@@ -81,5 +81,5 @@
     const ok = !!priceDate && priceDate === chgDate;
     return { priceDate, chgDate, ok, chg: ok && r.changePct != null ? r.changePct : null };
   }
-  return { HOLIDAYS, US_HALF, clock, isSession, prevSession, current, sessionOf, isCopy, preopenProblem, preopenRefusal, boardStale, scanSession, scanExpired, row };
+  return { HOLIDAYS, US_HALF, closeMin, clock, isSession, prevSession, current, sessionOf, isCopy, preopenProblem, preopenRefusal, boardStale, scanSession, scanExpired, row };
 });
