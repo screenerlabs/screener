@@ -118,7 +118,16 @@
     if (mMom) {
       var mw = p.match(/^Watchlist:\s*([A-Za-z.,\- ]+)$/m);
       var wq = mw ? "&w=" + encodeURIComponent(mw[1].split(",").map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).join(",")) : "";
-      return fetch(WORKER + "/momScan?t=x" + wq, { cache: "no-store" }).then(function (r) { return r.json(); });
+      var mom = function (from) { return fetch(WORKER + "/momScan?t=x" + wq + (from ? "&from=" + from : ""), { cache: "no-store" }).then(function (r) { return r.json(); }); };
+      /* السيرفر بيرجّع 8 أسهم في المرة: لو المطابق أكتر بنجيب الباقي (لحد 24)، عشان سهم مطابق ما يتشالش من القايمة */
+      return mom(0).then(function (a) {
+        var more = [], step = a && a.capped;
+        if (a && a.stocks && a.from === 0) for (var i = step; i < Math.min(a.universe, step * 3); i += step) more.push(mom(i).catch(function () { return null; }));
+        return Promise.all(more).then(function (rs) {
+          rs.forEach(function (b) { ((b && b.stocks) || []).forEach(function (s) { if (!a.stocks.some(function (x) { return x.ticker === s.ticker; })) a.stocks.push(s); }); });
+          return a;
+        });
+      });
     }
     var mOne = p.match(/^\[BH:stock\s+([A-Za-z0-9.\-]{1,12})\]/i);
     if (mOne) return fetch(WORKER + "/stock?t=" + encodeURIComponent(mOne[1].toUpperCase()), { cache: "no-store" }).then(function (r) { return r.json(); });

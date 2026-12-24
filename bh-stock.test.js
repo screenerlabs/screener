@@ -39,7 +39,7 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   const load = async tag => { fs.writeFileSync(f, committed); return (await import(pathToFileURL(f).href + "?" + tag)).default; };   // نسخة جديدة: قايمة الـCIK بتتحفظ جوه الموديول
   const get = async (w, now, route) => {
     const real = Date.now; Date.now = () => now * 1000;
-    try { return await (await w.fetch(new Request("https://w.test" + (route || "/stock") + "?t=ACME", { headers: { origin: "https://screenerlabs.github.io" } }), {})).json(); } finally { Date.now = real; }
+    try { return await (await w.fetch(new Request("https://w.test" + (route || "/stock") + (/\?/.test(route || "") ? "" : "?t=ACME"), { headers: { origin: "https://screenerlabs.github.io" } }), {})).json(); } finally { Date.now = real; }
   };
   const w = await load("a");
 
@@ -100,6 +100,20 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   S = { day: pre.concat(reg, eve), b5: reg, last: 2.7, lastAt: at(16, 0), quotes: [quote({ marketState: "POST", regularMarketPrice: 2.7, regularMarketPreviousClose: 2.2 })] };
   j = await get(await load("p3"), at(16, 15), "/preScan"); s = j.stocks[0];
   is(j.session === "post" && s.prevClose === 2.7 && s.preLow === 2.95 && Math.abs(s.preChgPct - 14.81) < 0.01, "after hours: today's close, and only the evening's high and low");
+  /* وقت الجلسة شمعة امبارح بتيجي فاضية: لازم تتجمع من شموع الـ5 دقايق، ومن غيرها التغيّر كان بيتحسب من أول امبارح */
+  const yreg = [bar(y21 + 52200, 2.1), bar(y21 + 52500, 2.3), bar(y21 + 52800, 2.25)];
+  daily.splice(0); daily.push(kept[0], [kept[1][0], null, null, null, null, null], kept[2]);
+  S = { day: reg, b5: yreg.concat(reg), last: 2.7, lastAt: at(9, 41), quotes: [quote({ marketState: "REGULAR", regularMarketPrice: 2.7, regularMarketPreviousClose: 2.2, regularMarketChangePercent: 22.7, regularMarketVolume: 9e6 })] };
+  j = await get(w, at(9, 42)); s = j.stocks[0];
+  is(s.prevClose === 2.2 && s.daily.at(-1)[0] === "2026-12-21" && Math.abs(s.daily.at(-1)[2] - 2.35) < 1e-9 && Math.abs(s.daily.at(-1)[3] - 2.05) < 1e-9, "session: yesterday's empty candle is rebuilt, with the official close");
+  j = await get(await load("m1"), at(9, 42), "/momScan"); s = j.stocks[0];
+  is(s.daily.at(-1)[0] === "2026-12-21" && s.daily.at(-1)[4] === 2.2, "Gainers: the same rebuilt candle");
+  const many = Array.from({ length: 11 }, (_, i) => quote({ symbol: "AC" + String.fromCharCode(65 + i), regularMarketPrice: 5, regularMarketPreviousClose: 4, regularMarketChangePercent: 30 - i, regularMarketVolume: 9e6 }));
+  S.quotes = many.concat(quote({ symbol: "DEAD", regularMarketPrice: 5, regularMarketChangePercent: 90, regularMarketVolume: 1000 }));
+  const m2 = await load("m2"), first = await get(m2, at(9, 42), "/momScan?t=X&w=ACME"), rest = await get(m2, at(9, 42), "/momScan?t=X&from=8&w=ACME");
+  is(first.universe === 12 && !first.stocks.concat(rest.stocks).some(x => x.ticker === "DEAD"), "a stock with almost no trading doesn't take a place");
+  is(new Set(first.stocks.concat(rest.stocks).map(x => x.ticker)).size === 12, "every matching stock is reachable through from=");
+  is(first.stocks.concat(rest.stocks).some(x => x.ticker === "ACME" && x.prevClose === 2.2), "a pre-market name missing from Yahoo's lists stays, priced from its own chart");
   daily.splice(0); daily.push(...kept);
 
   console.log(`${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

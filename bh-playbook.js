@@ -192,11 +192,14 @@
   /* ---------- opening range breakout on today's 5m bars ----------
      tb: today's regular-session bars [{t,o,h,l,c,v}], oldest first.
      returns {status, orHigh, orLow, order, plan, trigger}
-       status: "buildingRange" (under 3 bars) | "waitBreak" (buy stop placed) | "triggered" | "noBreak" (past 11:00) | "stopTooWide" | "noShares" */
+       status: "buildingRange" (the first 15 minutes are not over) | "waitBreak" (buy stop placed) | "triggered" | "noBreak" (past 11:00) | "stopTooWide" | "noShares" */
   function orb(tb) {
     const G = RULES.gainers;
-    if (!tb || tb.length < G.orBars) return { status: "buildingRange", order: null, plan: null };
-    const rng = tb.slice(0, G.orBars);
+    /* the live feed sends the candle that is still forming, plus one bar for the last trade (09:38:12), so counting bars closes the
+       range too early and its high keeps moving. It is closed only when a bar of 09:45 or later exists. */
+    const n = (tb || []).filter(b => D.slotOf(b.t) < G.orBars).length;
+    if (!n || n === tb.length) return { status: "buildingRange", order: null, plan: null };
+    const rng = tb.slice(0, n);
     const hi = Math.max(...rng.map(r => r.h)), lo = Math.min(...rng.map(r => r.l));
     const out = { orHigh: rp(hi), orLow: rp(lo) };
     const mk = entry => {
@@ -207,7 +210,7 @@
       if (!p) return { status: "noShares" };
       return { plan: Object.assign(p, { frame: "5m", rrPrice: G.minRR, orHigh: rp(hi), orLow: rp(lo) }), riskPct: r2(risk / entry * 100) };
     };
-    for (let i = G.orBars; i < tb.length; i++) {
+    for (let i = n; i < tb.length; i++) {
       const b = tb[i];
       if (D.slotOf(b.t) > G.lastSlot) break;
       if (b.h > hi) {                                   // the buy stop filled: at the 15m high, or at the open if it gapped over it

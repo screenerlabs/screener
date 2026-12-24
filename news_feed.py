@@ -71,7 +71,7 @@ def live_gainers(lists):
 
 def yahoo_lists():
     out = []
-    for k in ("day_gainers", "small_cap_gainers", "most_actives"):
+    for k in ("day_gainers", "small_cap_gainers", "most_actives", "most_active_penny_stocks"):
         try:
             d = get_json("https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=" + k + "&count=100", ua=YUA)
             out.append(d["finance"]["result"][0].get("quotes") or [])

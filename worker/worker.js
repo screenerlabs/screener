@@ -464,13 +464,14 @@ const PRE_DETAIL = 6;       /* names given the full fetch in the pre-market scan
 
 async function dayGainers() {
   const out = new Map();
-  for (const id of ["day_gainers", "small_cap_gainers", "most_actives"]) {
+  for (const id of ["day_gainers", "small_cap_gainers", "most_actives", "most_active_penny_stocks"]) {   // الأخيرة: CRML كان طالع 23% ومش في أول تلاتة
     try {
       const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
       for (const q of r.finance.result[0].quotes || []) {
         if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         out.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "", price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null,
-          open: q.regularMarketOpen ?? null, changePct: q.regularMarketChangePercent ?? null, exchange: q.fullExchangeName || "" });
+          open: q.regularMarketOpen ?? null, changePct: q.regularMarketChangePercent ?? null, exchange: q.fullExchangeName || "",
+          dollar: q.regularMarketPrice * Math.max(q.regularMarketVolume || 0, q.averageDailyVolume3Month || 0) || null });
       }
     } catch (e) {}
   }
@@ -495,6 +496,20 @@ async function dayDaily(t) {
   const rows = await dayChart(t, "1d", "1y"), today = dayNy(Date.now() / 1000);
   return rows.map(r => [dayNy(r[0]), r[1], r[2], r[3], r[4], r[5] ?? 0]).filter(r => r[0] < today);
 }
+/* وقت الجلسة Yahoo بيبعت شمعة امبارح اليومية فاضية خالص، فإقفال وأعلى وأقل امبارح بيبقوا بتوع أول امبارح.
+   بنجمّعها من شموع الـ5 دقايق بتاعة نفس اليوم، والإقفال هو الرسمي لو معروف. */
+function fillYesterday(daily, b5, close) {
+  const today = dayNy(Date.now() / 1000), last = daily.length ? daily[daily.length - 1][0] : "", days = new Map();
+  for (const b of b5) { const d = dayNy(b[0]); if (d > last && d < today) days.set(d, (days.get(d) || []).concat([b])); }
+  const add = [...days].map(([d, x]) => [d, x[0][1], Math.max(...x.map(b => b[2])), Math.min(...x.map(b => b[3])), x[x.length - 1][4], x.reduce((a, b) => a + (b[5] || 0), 0)]);
+  if (add.length && close > 0) add[add.length - 1][4] = close;
+  return daily.concat(add);
+}
+/* سعر سهم من قايمة ما قبل الفتح مش في قوايم Yahoo: من شارته نفسه، عشان ما يختفيش أول ما السوق يفتح */
+async function chartQuote(t) {
+  const { meta: m, rows } = await dayChartFull(t, "5m", "1d", false), prev = m.chartPreviousClose ?? null, price = m.regularMarketPrice ?? null;
+  return { ticker: t, name: m.shortName || m.longName || "", price, prevClose: prev, open: rows.length ? rows[0][1] : null, changePct: prev > 0 && price > 0 ? (price / prev - 1) * 100 : null, exchange: m.fullExchangeName || "", watch: true };
+}
 async function dayNews(t) {
   try {
     const r = await dayJ(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(t)}&newsCount=8&quotesCount=0`);
@@ -518,28 +533,27 @@ async function dayFilings(t) {
     return out;
   } catch (e) { return []; }
 }
-async function momScanRoute(watch) {
+async function momScanRoute(watch, from = 0) {
   const gapOpen = x => x.open > 0 && x.prevClose > 0 && x.open / x.prevClose - 1 >= 0.10;
   const all = (await dayGainers()).filter(x => x.price >= 1 && x.price <= 20 && (x.changePct >= 10 || gapOpen(x))).sort((a, b) => (b.changePct || 0) - (a.changePct || 0));
   let pool = all.slice();
-  const miss = (watch || []).filter(t => !pool.some(x => x.ticker === t));
-  if (miss.length) {
-    try {
-      const r = await dayJ(`https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(miss.join(","))}`);
-      for (const q of r.quoteResponse.result || []) pool.unshift({ ticker: q.symbol, name: q.shortName || q.longName || "", price: q.regularMarketPrice ?? null,
-        prevClose: q.regularMarketPreviousClose ?? null, open: q.regularMarketOpen ?? null, changePct: q.regularMarketChangePercent ?? null, exchange: q.fullExchangeName || "", watch: true });
-    } catch (e) { miss.forEach(t => { const x = all.find(y => y.ticker === t); if (x) pool.unshift(x); }); }
-  }
+  const miss = (watch || []).filter(t => !pool.some(x => x.ticker === t)).slice(0, 4);   // 4: حد الطلبات في المرة الواحدة
+  for (const q of await Promise.allSettled(miss.map(chartQuote))) if (q.status === "fulfilled" && q.value.price > 0) pool.push(q.value);
+  /* نفس شرط الكارت: مليون$ تداول النهارده أو في المتوسط. من غيره الأسهم الميتة كانت بتاخد أماكن المطابقين */
+  pool = pool.filter(x => x.watch || x.dollar == null || x.dollar >= 1e6);
+  const hit = x => x.changePct >= 10 || gapOpen(x);
+  pool.sort((a, b) => hit(b) - hit(a) || (b.changePct || 0) - (a.changePct || 0));   // المطابق الأول، عشان حد العدد ما يقصّهوش
   pool = pool.filter((x, i) => pool.findIndex(y => y.ticker === x.ticker) === i);
-  const g = pool.slice(0, DAY_MAX);
+  const g = pool.slice(from, from + DAY_MAX);   // الباقي في طلب تاني (from=8)، لأن الخطة المجانية ليها حد طلبات في المرة
   const stocks = [];
   for (const s of g) {
     try {
-      const [b5, d1, nw, fl] = await Promise.all([dayChart(s.ticker, "5m", "15d", false), dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]);
+      const [b5, d0, nw, fl] = await Promise.all([dayChart(s.ticker, "5m", "15d", false), dayDaily(s.ticker), dayNews(s.ticker), dayFilings(s.ticker)]);
+      const d1 = fillYesterday(d0, b5, s.prevClose);
       stocks.push(Object.assign({}, s, { bars5m: b5, daily: d1.slice(-60), dailyOld: d1, news: nw, filings: fl }));   // dailyOld: a year, for the gap-candle drawing only
     } catch (e) { stocks.push(Object.assign({}, s, { bars5m: [], daily: [], news: [], filings: [], error: String(e.message || e).slice(0, 80) })); }
   }
-  return { ok: true, asOf: new Date().toISOString(), stocks, universe: pool.length, checked: g.length, capped: DAY_MAX };
+  return { ok: true, asOf: new Date().toISOString(), stocks, universe: pool.length, checked: g.length, from, capped: DAY_MAX };
 }
 async function shortScanRoute() {
   const all = (await dayGainers()).filter(x => x.open && x.prevClose && x.open / x.prevClose - 1 >= 0.10 && x.open >= 3).sort((a, b) => b.open / b.prevClose - a.open / a.prevClose);
@@ -631,7 +645,8 @@ async function stockRoute(sym) {
   const sday = dayNy(at), today = rows.filter(r => dayNy(r[0]) === sday);
   const pre = today.filter(r => nyHM(r[0]) < "09:30"), reg = today.filter(r => nyHM(r[0]) >= "09:30" && nyHM(r[0]) < "16:00");
   const session = !reg.length ? (pre.length ? "pre" : "closed") : nyHM(at) >= "16:00" || sday !== dayNy(Date.now() / 1000) ? "closed" : "open";
-  const daily = d1.status === "fulfilled" ? d1.value.rows.map(r => [dayNy(r[0]), r[1], r[2], r[3], r[4], r[5] ?? 0]).filter(r => r[0] < sday) : [];
+  const full = d1.status === "fulfilled" ? d1.value.rows.map(r => [dayNy(r[0]), r[1], r[2], r[3], r[4], r[5] ?? 0]).filter(r => r[0] < sday) : [];
+  const daily = full.length && b5.status === "fulfilled" ? fillYesterday(full, b5.value.rows.filter(r => dayNy(r[0]) < sday), dayNy(meta.regularMarketTime || 0) === sday ? meta.chartPreviousClose : null) : full;
   if (!daily.length) missing.push("daily");
   if (b5.status !== "fulfilled" || !b5.value.rows.length) missing.push("bars5m");
   if (yh.status !== "fulfilled" && wh.status !== "fulfilled") missing.push("news");
@@ -652,7 +667,7 @@ async function stockRoute(sym) {
 async function preScanRoute() {
   /* The custom screener endpoint needs a Yahoo crumb and refuses ours (401), so the pool comes from the
      predefined lists, which need nothing, and the pre-market prices from each name's own 5-minute chart. */
-  const ids = ["day_gainers", "small_cap_gainers", "most_actives", "aggressive_small_caps", "growth_technology_stocks"];
+  const ids = ["day_gainers", "small_cap_gainers", "most_actives", "most_active_penny_stocks", "aggressive_small_caps", "growth_technology_stocks"];
   const pool = new Map();
   for (const id of ids) {
     try {
@@ -843,7 +858,7 @@ export default {
     if (!SYMBOL_RE.test(sym)) return json({ ok: false, reason: "bad_symbol" }, 400);
 
     const cache = caches.default;
-    const cacheKey = new Request(ALLOWED_ORIGIN + "/__bh_cache/" + path + "/" + sym + "/" + (url.searchParams.get("range") || ""), { method: "GET" });
+    const cacheKey = new Request(ALLOWED_ORIGIN + "/__bh_cache/" + path + "/" + sym + "/" + encodeURIComponent(["range", "w", "from"].map(k => url.searchParams.get(k) || "").join("|")), { method: "GET" });
     const hit = await cache.match(cacheKey);
     if (hit) {
       const body = await hit.text();
@@ -853,7 +868,7 @@ export default {
     let body, ttl = 300;
     try {
       if (path === "/advScan") { body = await advScanRoute(); ttl = 900; }
-      else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w); ttl = 60; }
+      else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w, Math.min(16, Math.max(0, +url.searchParams.get("from") || 0))); ttl = 60; }
       else if (path === "/stock") { body = await stockRoute(sym); ttl = 15; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
       else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
