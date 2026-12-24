@@ -706,11 +706,16 @@ const DAY_MAX = 8;          /* names detailed per scan: the free plan allows ~50
 const PRE_CHART = 20;       /* names charted for a pre-market price: the free plan allows ~50 subrequests */
 const PRE_DETAIL = 6;       /* names given the full fetch in the pre-market scan */
 
+/* محاولة تانية: قايمة واحدة بتقع كانت بتخفي كل أسهمها من الشاشة لحد الفحص اللي بعده */
+async function dayList(id) {
+  const url = `https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`;
+  try { return await dayJ(url); } catch (e) { return dayJ(url); }
+}
 async function dayGainers() {
   const out = new Map();
   for (const id of ["day_gainers", "small_cap_gainers", "most_actives", "most_active_penny_stocks"]) {   // الأخيرة: CRML كان طالع 23% ومش في أول تلاتة
     try {
-      const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
+      const r = await dayList(id);
       for (const q of r.finance.result[0].quotes || []) {
         if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || /^[A-Z]{4}[WRU]$/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         out.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "", price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null,
@@ -923,11 +928,12 @@ async function preScanRoute() {
   const pool = new Map();
   for (const id of ids) {
     try {
-      const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
+      const r = await dayList(id);
       for (const q of r.finance.result[0].quotes || []) {
         if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || /^[A-Z]{4}[WRU]$/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         if (!pool.has(q.symbol)) pool.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "",
           price: q.regularMarketPrice ?? null, prevClose: lastClose(q), preChg: q.preMarketChangePercent ?? q.postMarketChangePercent ?? null, changePct: q.regularMarketChangePercent ?? null,
+          quote: q.preMarketPrice > 0 ? [q.preMarketTime, q.preMarketPrice] : null,
           avgVol10d: q.averageDailyVolume10Day ?? null, floatShares: q.floatShares ?? null, sharesOutstanding: q.sharesOutstanding ?? null });
       }
     } catch (e) { /* one list failing is fine */ }
@@ -937,9 +943,18 @@ async function preScanRoute() {
   const charted = cands.slice(0, PRE_CHART);
   const rows = [];
   let session = "none";
-  for (const s0 of charted) {
+  for (const { quote, ...s0 } of charted) {
     try {
-      const bars = await dayChart(s0.ticker, "5m", "1d", true);
+      let bars = [];
+      try { bars = await dayChart(s0.ticker, "5m", "1d", true); } catch (e) { /* السعر من القايمة تحت */ }
+      /* الشارت وقع أو فاضي: سعر ما قبل الفتح من القايمة نفسها، عشان السهم ما يختفيش (JUNS +45% اختفى كده) */
+      if (!bars.length && quote && dayNy(quote[0]) === dayNy(Date.now() / 1000) && nyHM(quote[0]) < "09:30") {
+        const chg = (quote[1] / s0.prevClose - 1) * 100;
+        if (session === "none") session = "pre";
+        if (chg >= 10 && quote[1] >= 1 && quote[1] <= 20) rows.push(Object.assign({}, s0, { prePrice: quote[1], preChgPct: chg,
+          preTime: new Date(quote[0] * 1000).toISOString(), preHigh: null, preLow: null, preVol: null, session: "pre" }));
+        continue;
+      }
       /* بعد الإقفال نفس اليوم فيه شموع الصبح وشموع المسا: بناخد الفترة اللي آخر سعر منها بس */
       const out = bars.filter(b => nyHM(b[0]) < "09:30" || nyHM(b[0]) >= "16:00");
       if (!out.length) continue;
@@ -1046,7 +1061,7 @@ async function fadeScanRoute(url) {
   const pool = new Map();
   for (const id of ids) {
     try {
-      const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
+      const r = await dayList(id);
       for (const q of r.finance.result[0].quotes || []) {
         if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || /^[A-Z]{4}[WRU]$/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         if (!pool.has(q.symbol)) pool.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "",
