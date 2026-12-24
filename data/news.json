@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-24T13:59:44Z",
+ "generated_at": "2026-12-24T14:52:01Z",
  "dataSession": {
   "market": "US",
-  "date": "2026-12-23",
-  "phase": "premarket",
+  "date": "2026-12-24",
+  "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-24T13:59:44Z"
+  "fetchedAt": "2026-12-24T14:52:01Z"
  },
- "updated": "2026-12-24T08:59:44.168349-05:00",
+ "updated": "2026-12-24T09:52:01.454938-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -222,7 +222,7 @@
      }
     }
    ],
-   "count": 5,
+   "count": 3,
    "newest": "2026-12-18T15:08:56+00:00",
    "note": null,
    "name": "The Allstate Corporation"
@@ -821,7 +821,16 @@
      "at": "2026-12-24T14:00:13+00:00",
      "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109"
+     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
+      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-24T14:22:08+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-23T18:11:43+00:00",
@@ -994,574 +1003,39 @@
    "note": "no news in the last 7 days",
    "name": "Fortive Corporation"
   },
-  "HTCR": {
-   "items": [
-    {
-     "at": "2026-12-23T17:54:44+00:00",
-     "headline": "Top Midday Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-175444854.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بالأسهم الأكتر صعودًا في نص اليوم، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
-      "why_en": "This is a list of midday gainers, not news about the company. The headline gives no reason for any move.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T12:11:11+00:00",
-     "headline": "Top Premarket Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-121111448.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بالأسهم الصاعدة قبل الافتتاح، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
-      "why_en": "This is a list of premarket gainers, not news about the company. The headline gives no reason for any move.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-22T21:43:14+00:00",
-     "headline": "HeartCore Enterprises Signs US Distribution Deal With Japan's Cipher Core",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/technology/articles/heartcore-enterprises-signs-us-distribution-214314714.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "الشركة وقّعت اتفاق توزيع في أمريكا مع شركة Cipher Core اليابانية. العنوان مش بيذكر أي مبلغ، فصعب نعرف حجم الأثر.",
-      "why_en": "HeartCore signed a US distribution deal with Japan's Cipher Core. The headline gives no amount, so the size of the effect is unknown.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-23T17:54:44+00:00",
-   "note": null,
-   "name": "Heartcore Enterprises, Inc.",
-   "gainer": true
-  },
-  "EHGO": {
-   "items": [
-    {
-     "at": "2026-12-24T12:01:54+00:00",
-     "headline": "Top Premarket Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-120154525.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بالأسهم الصاعدة قبل الافتتاح، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
-      "why_en": "This is a list of premarket gainers, not news about the company. The headline gives no reason for any move.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T12:01:54+00:00",
-   "note": null,
-   "name": "Eshallgo International Inc",
-   "gainer": true
-  },
-  "JDZG": {
+  "AXNX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "JIADE LIMITED",
+   "name": "Axonex AI Group Limited",
    "gainer": true
   },
-  "MDXG": {
+  "XIFR": {
    "items": [
     {
-     "at": "2026-12-23T22:19:38+00:00",
-     "headline": "Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-221938421.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده ملخص لحركة السوق كله يوم 23 ديسمبر، والعنوان مش بيذكر MiMedx خالص.",
-      "why_en": "This is a summary of the whole market on Dec. 23. The headline does not mention MiMedx at all.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-22T23:01:22+00:00",
-     "headline": "MiMedx Must Give up Hydrelix Distribution Rights to Acquire Sanara, FTC says",
+     "at": "2026-12-24T14:40:20+00:00",
+     "headline": "Update: Ares Management to Acquire XPLR Infrastructure for $11 per Unit in Cash",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/healthcare/articles/mimedx-must-hydrelix-distribution-rights-230122582.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "هيئة المنافسة FTC اشترطت إن الشركة تتنازل عن حقوق توزيع Hydrelix عشان تشتري Sanara. العنوان مش بيقول المنتج ده بيمثل قد إيه من المبيعات.",
-      "why_en": "The FTC says MiMedx must give up Hydrelix distribution rights to buy Sanara. The headline does not say how much of its sales that product represents.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ares-management-acquire-xplr-infrastructure-144020312.html"
     },
     {
-     "at": "2026-12-22T23:00:00+00:00",
-     "headline": "MIMEDX and Sanara MedTech Announce Termination of FTC Waiting Period in Connection with MIMEDX’s Proposed Acquisition of Sanara MedTech",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/mimedx-sanara-medtech-announce-termination-230000857.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "فترة الانتظار عند هيئة المنافسة FTC انتهت، وده يشيل عقبة تنظيمية قدام شراء MiMedx لشركة Sanara. العنوان مش بيقول ميعاد إتمام الصفقة.",
-      "why_en": "The FTC waiting period has ended, removing a regulatory hurdle to MiMedx's purchase of Sanara. The headline does not say when the deal will close.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-23T22:19:38+00:00",
-   "note": null,
-   "name": "MiMedx Group, Inc",
-   "gainer": true
-  },
-  "FRMI": {
-   "items": [
-    {
-     "at": "2026-12-21T23:54:14+00:00",
-     "headline": "3 Key Takeaways Investors Should Know About Fermi Stock",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/3-key-takeaways-investors-know-235414178.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي فيه 3 نقط عن سهم Fermi. العنوان مش بيذكر أي حدث جديد في الشركة.",
-      "why_en": "An opinion piece with three takeaways about Fermi stock. The headline reports no new company event.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T23:54:14+00:00",
-   "note": null,
-   "name": "Fermi Inc.",
-   "gainer": true
-  },
-  "EVGO": {
-   "items": [
-    {
-     "at": "2026-12-23T16:50:29+00:00",
-     "headline": "EVgo Shares Rise After Soros Fund Management Reports Stake",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/evgo-shares-rise-soros-fund-165029095.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "صندوق سوروس أعلن إنه يملك حصة في EVgo. ده بيبين اهتمام مستثمر كبير، بس العنوان مش بيقول حجم الحصة، ومفيش تغيير في شغل الشركة.",
-      "why_en": "Soros Fund Management reported a stake in EVgo. It shows interest from a large investor, but the headline gives no size and nothing changes in the business.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T16:50:29+00:00",
-   "note": null,
-   "name": "EVgo Inc.",
-   "gainer": true
-  },
-  "ALOY": {
-   "items": [
-    {
-     "at": "2026-12-23T10:07:09+00:00",
-     "headline": "Rare Earth Stocks to Watch If China Tightens Supply Again",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-watch-china-100709534.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مقال عن أسهم المعادن النادرة عمومًا لو الصين شددت الإمداد تاني، مش خبر عن REalloys نفسها.",
-      "why_en": "This is a piece on rare-earth stocks in general if China tightens supply again. It is not news about REalloys itself.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T10:07:09+00:00",
-   "note": null,
-   "name": "REalloys Inc.",
-   "gainer": true
-  },
-  "NWCL": {
-   "items": [
-    {
-     "at": "2026-12-21T13:39:40+00:00",
-     "headline": "Newcleo, Exodys to Assess Usage of Recycled Nuclear Materials for MOX Fuel Fabrication",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/newcleo-exodys-assess-usage-recycled-133940629.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "newcleo وExodys هيدرسوا استخدام مواد نووية معاد تدويرها في تصنيع وقود MOX. ده لسه تقييم، ومفيش مبلغ في العنوان.",
-      "why_en": "newcleo and Exodys will assess using recycled nuclear materials to make MOX fuel. This is still a study, and the headline gives no amount.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-24T14:20:00+00:00",
+     "headline": "XPLR Infrastructure shares surge 97% on $11-a-share take-private deal",
+     "source": "Proactive",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-shares-surge-97-142000487.html"
     },
     {
-     "at": "2026-12-21T13:00:00+00:00",
-     "headline": "newcleo and Exodys partner on Recycled Nuclear Materials for MOX Fuel Fabrication",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/energy/articles/newcleo-exodys-partner-recycled-nuclear-130000754.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "شراكة بين newcleo وExodys على مواد نووية معاد تدويرها لتصنيع وقود MOX. العنوان مش بيذكر قيمة مالية ولا مواعيد.",
-      "why_en": "A partnership between newcleo and Exodys on recycled nuclear materials for MOX fuel. The headline gives no financial value or dates.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T13:39:40+00:00",
-   "note": null,
-   "name": "newcleo plc",
-   "gainer": true
-  },
-  "UP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
-   "gainer": true
-  },
-  "UPC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Universe Pharmaceuticals Inc",
-   "gainer": true
-  },
-  "SDHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Smith Douglas Homes Corp.",
-   "gainer": true
-  },
-  "CSAI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Cloudastructure, Inc.",
-   "gainer": true
-  },
-  "CRML": {
-   "items": [
-    {
-     "at": "2026-12-24T13:51:43+00:00",
-     "headline": "Rare earth stocks sink as US-China trade truce extension eases worries of global supply",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/rare-earths-stocks-sink-as-us-china-agree-to-extend-trade-truce-135143195.html"
-    },
-    {
-     "at": "2026-12-24T12:37:07+00:00",
-     "headline": "MP Materials, USA Rare Earth and Critical Metals compared: quality, optionality and risk",
+     "at": "2026-12-24T14:11:22+00:00",
+     "headline": "XPLR Infrastructure stock soars on Ares acquisition deal at $11 per unit",
      "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-usa-rare-earth-123707485.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مقال رأي بيقارن بين تلات شركات معادن نادرة، ومنهم Critical Metals. العنوان مفيهوش حدث جديد.",
-      "why_en": "This is an opinion piece comparing three rare-earth companies, including Critical Metals. The headline reports no new event.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-24T12:02:40+00:00",
-     "headline": "USA Rare Earth Stock Went From Up 25% to Down 7% After Hours",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-went-120240162.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الخبر عن حركة سهم شركة تانية هي USA Rare Earth، والعنوان مش بيذكر Critical Metals ولا سبب الحركة.",
-      "why_en": "The story is about another company's shares, USA Rare Earth. The headline does not mention Critical Metals or the reason for the move.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-24T13:51:43+00:00",
-   "note": null,
-   "name": "Critical Metals Corp.",
-   "gainer": true
-  },
-  "KNDI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Kandi Technologies Group, Inc.",
-   "gainer": true
-  },
-  "EOSE": {
-   "items": [
-    {
-     "at": "2026-12-23T22:00:56+00:00",
-     "headline": "What Needs To Be True To Buy Bloom Energy Stock?",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/needs-true-buy-bloom-energy-220056271.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مقال رأي عن شركة تانية هي Bloom Energy، والعنوان مش بيذكر Eos خالص.",
-      "why_en": "This is an opinion piece about another company, Bloom Energy. The headline does not mention Eos at all.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-22T14:05:20+00:00",
-     "headline": "Eos Energy Enterprises Agrees to Sell Up to $165 million of Production Tax Credits",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/eos-energy-enterprises-agrees-sell-140520269.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الشركة عملت اتفاق لبيع إعفاءات ضريبية على الإنتاج بقيمة تصل إلى 165 مليون دولار، وده يجيب لها سيولة. الرقم ده حد أقصى، والمبلغ الفعلي ممكن يبقى أقل.",
-      "why_en": "Eos agreed to sell up to $165 million of production tax credits, which brings in cash. The figure is a maximum, so the actual amount may be lower.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:32+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T13:30:00+00:00",
-     "headline": "Eos Energy to Receive Up to $148.5 Million in Net Proceeds Through Sale of Section 45X Production Tax Credits",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/energy/articles/eos-energy-receive-148-5-133000017.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الشركة هتاخد صافي لحد 148.5 مليون دولار من بيع إعفاءات ضريبية، وده مصدر سيولة. الرقم حد أقصى، والعنوان مش بيقول مواعيد الاستلام.",
-      "why_en": "Eos will receive up to $148.5 million net from selling tax credits, a source of cash. The figure is a maximum, and the headline does not give the timing.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-23T22:00:56+00:00",
-   "note": null,
-   "name": "Eos Energy Enterprises, Inc.",
-   "gainer": true
-  },
-  "BRUN": {
-   "items": [
-    {
-     "at": "2026-12-22T21:05:00+00:00",
-     "headline": "Boost Run Appoints CME Group Director, Former Deloitte Partner Kathryn Benesh and Chief Financial Officer Erik Guckel to Board of Directors",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/boost-run-appoints-cme-group-210500395.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الشركة عيّنت عضوين في مجلس الإدارة، واحد منهم المدير المالي بتاعها. ده خبر تعيينات ومفيهوش أرقام عن الشغل.",
-      "why_en": "Boost Run named two people to its board, one of them its chief financial officer. This is an appointment notice with no business figures.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T21:05:00+00:00",
-   "note": null,
-   "name": "Boost Run Inc.",
-   "gainer": true
-  },
-  "DBI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Designer Brands Inc.",
-   "gainer": true
-  },
-  "RAIL": {
-   "items": [
-    {
-     "at": "2026-12-21T21:56:57+00:00",
-     "headline": "FreightCar America Amends Term Loan to Enhance Financial Flexibility",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/freightcar-america-amends-term-loan-215657723.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "الشركة عدّلت اتفاقية قرض، وبتقول إن ده بيديها مرونة مالية أكبر. العنوان مش بيذكر مبلغ القرض ولا الفايدة ولا الشروط الجديدة.",
-      "why_en": "The company amended a term loan and says this gives it more financial flexibility. The headline does not give the amount, interest rate or new terms.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-21T21:15:00+00:00",
-     "headline": "FreightCar America Amends Term Loan Agreement to Enhance Financial Flexibility",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/freightcar-america-amends-term-loan-211500351.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "الشركة عدّلت اتفاقية قرض، وبتقول إن ده بيديها مرونة مالية أكبر. العنوان مش بيذكر مبلغ القرض ولا الفايدة ولا الشروط الجديدة.",
-      "why_en": "The company amended a term loan and says this gives it more financial flexibility. The headline does not give the amount, interest rate or new terms.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T21:56:57+00:00",
-   "note": null,
-   "name": "Freightcar America, Inc.",
-   "gainer": true
-  },
-  "LX": {
-   "items": [
-    {
-     "at": "2026-12-23T15:41:26+00:00",
-     "headline": "Asian Equities Traded in the US as American Depositary Receipts Softer in Wednesday Trading",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-equities-traded-us-american-154126797.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص عن نزول الأسهم الآسيوية المتداولة في أمريكا يوم الأربعاء. العنوان مش بيذكر LexinFintech بالاسم.",
-      "why_en": "A summary saying U.S.-traded Asian stocks were softer on Wednesday. The headline doesn't mention LexinFintech.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-21T15:46:19+00:00",
-     "headline": "Asian Equities Traded in the US as American Depositary Receipts Advance in Monday Trading",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-equities-traded-us-american-154619725.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص عن طلوع الأسهم الآسيوية المتداولة في أمريكا يوم الاثنين. العنوان مش بيذكر LexinFintech بالاسم.",
-      "why_en": "A summary saying U.S.-traded Asian stocks rose on Monday. The headline doesn't mention LexinFintech.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-23T15:41:26+00:00",
-   "note": null,
-   "name": "LexinFintech Holdings Ltd.",
-   "gainer": true
-  },
-  "SEAT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Vivid Seats Inc.",
-   "gainer": true
-  },
-  "CORZW": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Core Scientific, Inc.",
-   "gainer": true
-  },
-  "ALM": {
-   "items": [
-    {
-     "at": "2026-12-24T00:03:18+00:00",
-     "headline": "Almonty Industries Stock Jumps as Sangdong Tungsten Plant Reaches Steady State",
-     "source": "InvestorsHub",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-stock-jumps-sangdong-000318468.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "مصنع التنجستن في Sangdong وصل لمرحلة تشغيل مستقرة، وده خطوة مهمة في الإنتاج. العنوان مش بيذكر كميات ولا إيرادات.",
-      "why_en": "The Sangdong tungsten plant has reached steady-state operation, an important production step. The headline gives no volumes or revenue.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T19:12:38+00:00",
-     "headline": "Almonty Industries surges as Sangdong mine hits steady-state",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-surges-sangdong-mine-191238684.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "منجم Sangdong وصل لمرحلة التشغيل المستقر، ودي خطوة مهمة للشركة. العنوان مش بيذكر كمية الإنتاج ولا المبيعات.",
-      "why_en": "The Sangdong mine has reached steady-state operation, an important step for the company. The headline gives no output or sales figures.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-21T23:22:58+00:00",
-     "headline": "Almonty Stock Joins Russell 2000 As Sangdong Expansion Begins",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-stock-joins-russell-2000-232258329.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "السهم دخل مؤشر Russell 2000، وده بيخلي الصناديق اللي بتتبع المؤشر تشتريه. وكمان بدأت توسعة Sangdong، والعنوان مش بيقول تكلفتها.",
-      "why_en": "The stock joined the Russell 2000, so funds that track the index need to hold it. The Sangdong expansion is also starting; the headline gives no cost.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-stock-soars-ares-141122050.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-24T00:03:18+00:00",
+   "newest": "2026-12-24T14:40:20+00:00",
    "note": null,
-   "name": "Almonty Industries Inc.",
+   "name": "XPLR Infrastructure, LP",
    "gainer": true
   },
   "JUNS": {
@@ -1601,6 +1075,210 @@
    "newest": "2026-12-21T13:00:12+00:00",
    "note": null,
    "name": "Jupiter Neurosciences, Inc.",
+   "gainer": true
+  },
+  "RGP": {
+   "items": [
+    {
+     "at": "2026-12-24T12:01:54+00:00",
+     "headline": "Top Premarket Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-120154525.html"
+    },
+    {
+     "at": "2026-12-24T11:15:11+00:00",
+     "headline": "Resources Connection Shares Skyrocket After $74 Million Business Sale",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/resources-connection-shares-skyrocket-74-111511430.html"
+    },
+    {
+     "at": "2026-12-23T23:29:28+00:00",
+     "headline": "Resources Connection Stock Jumps After Hours on $74 Million Countsy Sale",
+     "source": "InvestorsHub",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/resources-connection-stock-jumps-hours-232928425.html"
+    }
+   ],
+   "count": 7,
+   "newest": "2026-12-24T12:01:54+00:00",
+   "note": null,
+   "name": "Resources Connection, Inc.",
+   "gainer": true
+  },
+  "JDZG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "JIADE LIMITED",
+   "gainer": true
+  },
+  "EHGO": {
+   "items": [
+    {
+     "at": "2026-12-24T12:01:54+00:00",
+     "headline": "Top Premarket Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-120154525.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي قايمة بالأسهم الصاعدة قبل الافتتاح، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
+      "why_en": "This is a list of premarket gainers, not news about the company. The headline gives no reason for any move.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T12:01:54+00:00",
+   "note": null,
+   "name": "Eshallgo International Inc",
+   "gainer": true
+  },
+  "CMRC": {
+   "items": [
+    {
+     "at": "2026-12-23T22:15:00+00:00",
+     "headline": "Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/commerce-acquired-haveli-investments-4-221500808.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T22:15:00+00:00",
+   "note": null,
+   "name": "Commerce.com, Inc. - Series 1",
+   "gainer": true
+  },
+  "XRX": {
+   "items": [
+    {
+     "at": "2026-12-23T18:32:49+00:00",
+     "headline": "Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-127-4-days-183249289.html"
+    },
+    {
+     "at": "2026-12-23T17:36:46+00:00",
+     "headline": "These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/these-2-analog-stocks-are-finishing-the-year-on-a-hot-streak-thanks-to-ai-fears-173646676.html"
+    },
+    {
+     "at": "2026-12-23T11:35:39+00:00",
+     "headline": "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Xerox, SpaceX to Open Higher",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mixed-113539674.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بالأسهم المتداولة في الكلام على Wallstreetbets، وزيروكس واحدة منها. العنوان مش بيذكر أي حدث في الشركة.",
+      "why_en": "A list of stocks discussed on Wallstreetbets, with Xerox among them. The headline gives no company event.",
+      "basis": "headline",
+      "at": "2026-12-23T13:11:10+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 6,
+   "newest": "2026-12-23T18:32:49+00:00",
+   "note": null,
+   "name": "Xerox Holdings Corporation",
+   "gainer": true
+  },
+  "AGLT": {
+   "items": [
+    {
+     "at": "2026-12-23T05:11:20+00:00",
+     "headline": "Agility Robotics (AGLT) Moves Digit Into Commercial Deployments Ahead Of SPAC Listing",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html"
+    },
+    {
+     "at": "2026-12-22T17:43:34+00:00",
+     "headline": "1 New Under-the-Radar Humanoid Robot Stock Just Blew Past Wall Street’s Price Targets",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/1-under-radar-humanoid-robot-174334044.html"
+    },
+    {
+     "at": "2026-12-22T14:59:14+00:00",
+     "headline": "How to Play the Agility Robotics Stock Rally After Its 24% Single-Day Surge",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/play-agility-robotics-stock-rally-145914907.html"
+    }
+   ],
+   "count": 7,
+   "newest": "2026-12-23T05:11:20+00:00",
+   "note": null,
+   "name": "Agility Robotics, Inc.",
+   "gainer": true
+  },
+  "MTR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Mesa Royalty Trust",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
+   "gainer": true
+  },
+  "BKKT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Bakkt, Inc.",
+   "gainer": true
+  },
+  "CSAI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Cloudastructure, Inc.",
+   "gainer": true
+  },
+  "CURV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Torrid Holdings Inc.",
+   "gainer": true
+  },
+  "QXL": {
+   "items": [
+    {
+     "at": "2026-12-24T13:00:00+00:00",
+     "headline": "Quantum X Labs Introduces Electrode-Free All-Optical Gyroscope Design for GPS-Independent Navigation",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-introduces-electrode-130000071.html"
+    },
+    {
+     "at": "2026-12-22T22:02:26+00:00",
+     "headline": "Taurus Gold Corp. (CSE: TAUR) Secures Quantum Technology Licenses Amidst Business Transition",
+     "source": "CanadianMarkets.news",
+     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-corp-cse-taur-220226763.html"
+    },
+    {
+     "at": "2026-12-22T22:00:00+00:00",
+     "headline": "Taurus Gold Announces Execution of License Agreements for Quantum Gyroscope and Quantum Cybersecurity Technologies in Connection with Proposed Change of Business",
+     "source": "TMX Newsfile",
+     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-announces-execution-license-220000561.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T13:00:00+00:00",
+   "note": null,
+   "name": "Quantum X Labs Inc.",
    "gainer": true
   }
  }
