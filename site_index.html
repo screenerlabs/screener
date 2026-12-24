@@ -3934,7 +3934,7 @@ function dayLongRow(s) {
     pend: BHDay.pendingEntry(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
     zone: { status: z.status, best: z.best, plan: z.plan, riskPct: z.riskPct, near: dayZonesNear(z.zones, price) }, draw: dayDraw(s.bars5m, dly, price), resM: dayMonthlyRes(dly, price),
     atrF: dayFrameAtr(s.bars5m, dly),
-    cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null };
+    cat: BHDay.catalyst(s), lastAt: tb.length ? tb[tb.length - 1].t : null, scanAt: Date.now() };
   row.main = BHDay.mainSetup(row);
   const _old = Array.isArray(s.dailyOld) && s.dailyOld.length ? s.dailyOld : dly;   /* سنة لو السيرفر بعتها، وإلا 60 جلسة */
   row.gapz = BHPlay.gapZones({ bars: tb, daily: _old, prevClose: n(s.prevClose) });   /* رسم للاسترشاد بس */
@@ -4582,11 +4582,10 @@ function daySignalLine(r) {
   let pats = [];
   try { pats = BHDay.patternSignals(bars, { prevClose: r.prevClose }) || []; } catch (e) { return ""; }
   /* شمعة الـ15 دقيقة اللي القرار عليها = أول 3 شموع 5 دقايق، وآخر شمعة 15 دقيقة مكتملة */
-  const agg = [];
-  for (let k = 0; k + 3 <= bars.length; k += 3) {
-    const g3 = bars.slice(k, k + 3);
-    agg.push({ t: g3[0][0], o: n(g3[0][1]), h: Math.max(...g3.map(b => n(b[2]))), l: Math.min(...g3.map(b => n(b[3]))), c: n(g3[2][4]), v: g3.reduce((a, b) => a + (n(b[5]) || 0), 0) });
-  }
+  /* التقسيم بالوقت مش بالعدد، والشمعة بتتحسب لما ربع الساعة بتاعها يخلص بس: اللي لسه بتتكوّن لونها بيتغيّر */
+  const agg = [], seen = Math.max(bars[bars.length - 1][0], (n(r.scanAt) || 0) / 1000), by = new Map();
+  for (const b of bars) { const q = Math.floor(b[0] / 900) * 900; if (q + 900 <= seen) by.set(q, (by.get(q) || []).concat([b])); }
+  for (const [q, g3] of by) agg.push({ t: q, o: n(g3[0][1]), h: Math.max(...g3.map(b => n(b[2]))), l: Math.min(...g3.map(b => n(b[3]))), c: n(g3[g3.length - 1][4]), v: g3.reduce((a, b) => a + (n(b[5]) || 0), 0) });
   if (!agg.length) return "";
   const orB = agg[0], lastC = agg[agg.length - 1];
   const avg5 = n(r.avgVol5m);
@@ -4614,7 +4613,7 @@ function daySignalLine(r) {
   const lastRed = lastC.c < lastC.o && (lastC.h > lastC.l ? Math.abs(lastC.c - lastC.o) / (lastC.h - lastC.l) >= 0.5 : false);
   const warnBits = [];
   if (bear.length) warnBits.push(bear.join(L("، ", ", ")));
-  if (lastRed) warnBits.push(L("آخر شمعة 15 دقيقة حمراء وحاسمة", "the last 15-minute bar is red and decisive"));
+  if (lastRed) warnBits.push(L(`آخر شمعة 15 دقيقة مكتملة (${nyTime(lastC.t * 1000)} نيويورك) حمراء وحاسمة`, `the last completed 15-minute bar (${nyTime(lastC.t * 1000)} New York) is red and decisive`));
   const warn = warnBits.length ? `<span class="chip bad">${L("تحذير عكسي: " + warnBits.join(L("، ", ", ")), "against the trade: " + warnBits.join(", "))}</span> ` : "";
   const near = dayZonesForChart(r);
   const nSup = near.filter(z => z.kind === "sup").length, nRes = near.filter(z => z.kind === "res").length;
@@ -4654,7 +4653,7 @@ function daySignalLine(r) {
           : L(` · وأقرب مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${_resD.toFixed(1)}%)`, ` · nearest ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${_resD.toFixed(1)}% away)`)) : "")
     : "";
   const sideNote = (nSup || nRes) ? (nSup && nRes ? "" : `<span class="chip">${nSup ? L("الشارت فيه دعم بس (مفيش مقاومة فوق السعر في المدى)", "support only on the chart (no resistance above the price in range)") : L("الشارت فيه مقاومة بس (مفيش دعم تحت السعر في المدى)", "resistance only on the chart (no support under the price in range)")}</span> `) : "";
-  return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة 15 دقيقة", "15-minute reading")}:</b> ${strength} · ${liq} · ${rsiTxt}${zoneTxt2 ? ` · ${zoneTxt2}` : ""} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
+  return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة أول 15 دقيقة", "First 15 minutes")}:</b> ${strength} · ${liq} · ${rsiTxt}${zoneTxt2 ? ` · ${zoneTxt2}` : ""} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
 }
 function dayLongCard(r, i, kind) {
   const _k = kind || "long";
