@@ -1645,7 +1645,7 @@ function liveOneHTML() {
 }
 
 /* ---------- Claude يقرا أخبار السهم وقت ما تدوس «حلّل»: كل المودات، والسوقين، وأي وقت ----------
-   برة Claude: الـWorker (/read). جوه Claude: نفس الطلب بالبحث على الويب من اشتراك المستخدم.
+   برة Claude: الـWorker (/read) بيشغّل مهمة Claude، والرد بيوصل بعدها بشوية. جوه Claude: نفس الطلب بالبحث على الويب على طول.
    عرض بس: ما بيغيّرش الاختيار ولا الخطة. النتيجة في الذاكرة ومش بتتحفظ. */
 function readPrompt(t, mk, fresh) {
   return `[BH:read ${t} ${mk}${fresh ? " fresh" : ""}] Now: ${new Date().toISOString()}. Stock: ${t}, listed on ${mk === "EGX" ? "the Egyptian Exchange (EGX); search in Arabic and English" : "a US exchange"}.
@@ -1664,16 +1664,47 @@ function cleanRead(j) {
     .map(x => ({ title: String(x.title).slice(0, 180), url: x.url, publisher: String(x.publisher || "").slice(0, 40), date: /^\d{4}-\d{2}-\d{2}$/.test(x.date) ? x.date : "", about: x.about === "other" ? "other" : "company", imp: x.imp, dir: x.dir, why_ar: txt(x.why_ar, 400), why_en: txt(x.why_en, 400) }));
   return { items, sum_ar: txt(j.summary_ar, 500), sum_en: txt(j.summary_en, 500) };
 }
+const READ_WAIT = 12 * 60e3, READ_EVERY = 8e3, READ_KEY = "bh.readwait";
+function readDone(me, j) {
+  if (j && j.ok !== false) { const c = cleanRead(j); Object.assign(me, c, { st: c.items.length || c.sum_ar || c.sum_en ? "ok" : "err", at: Date.parse(j.at) || Date.now() }); }
+  else Object.assign(me, { st: "err", reason: (j && j.reason) || "" });
+}
 async function readNews(t, mk, fresh) {
   if (!sample) return;
   const me = state.read = { t, mk, st: "load" };
+  try { localStorage.removeItem(READ_KEY); } catch (e) {}
   renderRead();
   try {
     const j = await ask(readPrompt(t, mk, fresh));
-    if (j && j.ok !== false) { const c = cleanRead(j); Object.assign(me, c, { st: c.items.length || c.sum_ar || c.sum_en ? "ok" : "err", at: Date.parse(j.at) || Date.now() }); }
-    else Object.assign(me, { st: "err", reason: (j && j.reason) || "" });
+    if (state.read !== me) return;   /* سهم تاني اتطلب في النص */
+    if (j && j.ok && j.queued) {
+      Object.assign(me, { id: j.id, since: Date.parse(j.at) || Date.now() });
+      try { localStorage.setItem(READ_KEY, JSON.stringify({ t, mk, id: me.id, since: me.since })); } catch (e) {}
+      renderRead(); return readPoll(me);
+    }
+    readDone(me, j);
   } catch (e) { me.st = "err"; }
-  if (state.read === me) render();   /* سهم تاني اتطلب في النص: رد القديم ما يغطيش عليه */
+  if (state.read === me) render();
+}
+/* المهمة بتكتب الرد على فرع البيانات: بنسأل كل 8 ثواني لحد 12 دقيقة. الانتظار محفوظ، فلو الصفحة اتقفلت بيكمّل لما تتفتح */
+async function readPoll(me) {
+  for (;;) {
+    let j = null;
+    try { j = await sample.json(`[BH:readGet ${me.t} ${me.mk} ${me.id}]`); } catch (e) {}
+    if (state.read !== me) return;
+    if (j && !j.wait && j.reason !== "retry") { readDone(me, j); break; }
+    if (Date.now() - me.since > READ_WAIT) { Object.assign(me, { st: "err", reason: "late" }); break; }
+    await new Promise(r => setTimeout(r, READ_EVERY));
+    if (state.read !== me) return;
+  }
+  try { localStorage.removeItem(READ_KEY); } catch (e) {}
+  render();
+}
+function readResume() {
+  let w = null; try { w = JSON.parse(localStorage.getItem(READ_KEY) || "null"); } catch (e) {}
+  if (!w || !w.id || !sample || !OUTSIDE || state.read || !(Date.now() - w.since < READ_WAIT)) return;
+  const me = state.read = { t: w.t, mk: w.mk, st: "load", id: w.id, since: w.since };
+  renderRead(); readPoll(me);
 }
 const readOf = (t, mk) => state.read && state.read.t === t && state.read.mk === mk && state.read.st !== "err" ? state.read : null;
 function readHTML() {
@@ -1682,11 +1713,12 @@ function readHTML() {
   const head = `<h2>${L("Claude بيقرا أخبار", "Claude reads the news")}: <bdi>${esc(r.t)}</bdi></h2>`;
   const btns = `<div class="dayform">${r.st === "load" ? "" : `<button type="button" data-readnews="${esc(r.t)}">${L("اقرا تاني", "Read again")}</button>`}<button type="button" data-readnews="">${L("اقفل", "Close")}</button></div>`;
   let body;
-  if (r.st === "load") body = `<p class="small"><span class="spin"></span> ${L("بيدوّر على آخر الأخبار ويقراها. ممكن ياخد لحد دقيقة.", "Searching for the latest news and reading it. It can take up to a minute.")}</p>`;
+  if (r.st === "load") body = `<p class="small"><span class="spin"></span> ${r.id ? L("Claude بيدوّر على آخر الأخبار ويقراها. ممكن ياخد دقيقة أو أكتر، والرد هيظهر هنا لوحده.", "Claude is searching for the latest news and reading it. It can take a minute or more; the answer appears here by itself.") : L("بيدوّر على آخر الأخبار ويقراها…", "Searching for the latest news and reading it…")}</p>`;
   else if (r.st === "err" && r.reason === "need_pass") return `<section class="advbox">${head}<p class="small">${L("اكتب كلمة سر القراية مرة واحدة على الجهاز ده.", "Enter the reading password once on this device.")}</p>
     <div class="dayform"><input id="readPass" type="password" autocomplete="off" aria-label="${L("كلمة سر القراية", "Reading password")}"><button type="button" data-readpass="${esc(r.t)}">${L("اقرا", "Read")}</button><button type="button" data-readnews="">${L("اقفل", "Close")}</button></div></section>`;
-  else if (r.st === "err") body = `<p class="small down"><b>${({ not_set_up: L("القراية وقت الطلب لسه ما اتفعّلتش: ناقص مفتاح Claude في السيرفر.", "On-demand reading isn't on yet: the server has no Claude key."),
-    bad_key: L("مفتاح Claude في السيرفر مرفوض.", "The server's Claude key was refused."), no_credit: L("رصيد Claude API خلص.", "The Claude API credit has run out.") })[r.reason]
+  else if (r.st === "err") body = `<p class="small down"><b>${({ not_set_up: L("القراية وقت الطلب لسه ما اتفعّلتش: ناقص رمز التشغيل في السيرفر.", "On-demand reading isn't on yet: the server has no start token."),
+    bad_token: L("رمز التشغيل في السيرفر مرفوض.", "The server's start token was refused."), limit: L("وصلت لحد القرايات دلوقتي. جرّب بعد شوية.", "The reading limit is reached for now. Try again later."),
+    late: L("Claude ما ردّش في 12 دقيقة، فمش معروف لو فيه خبر. جرّب تاني.", "Claude didn't answer in 12 minutes, so it's unknown whether there is news. Try again.") })[r.reason]
     || L("القراية ما كملتش، فمش معروف لو فيه خبر. جرّب تاني.", "The reading didn't finish, so it's unknown whether there is news. Try again.")}</b></p>`;
   else {
     const sum = L(r.sum_ar, r.sum_en);
@@ -5417,6 +5449,7 @@ const OUTSIDE = !window.claude;
   let canSearch = false;
   try { canSearch = !!(await sample.limits())?.webSearch; } catch (e) {}
   if (!canSearch) { sample = null; setStatus("<b>" + L("البحث على الويب غير متاح في حسابك الآن، والتطبيق يحتاجه لجلب بيانات السوق الحية.", "Web search isn't available on your account right now, and the app needs it for live market data.") + "</b>"); lock(); return; }
+  readResume();
   lock();
   setStatus(readyMsg());
   refreshRegime();

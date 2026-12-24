@@ -76,7 +76,7 @@ def fetch(tickers, now, download=None, log=print):
     for i in range(0, len(tickers), CHUNK):
         part = tickers[i:i + CHUNK]
         try:
-            m5 = download(part, period="1d", interval="5m", prepost=True, **kw)
+            m5 = download(part, interval="5m", prepost=True, **S.yf_span(now), **kw)
         except Exception as e:
             log("  تحذير: شريحة %d (5 دقايق) فشلت: %s" % (i // CHUNK + 1, e))
             continue

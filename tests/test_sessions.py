@@ -35,7 +35,7 @@ def board(n=30):
 
 def fake_download(day, price):
     """yf.download وهمي: شموع 5 دقايق في يوم day، ويومية لحد 21 ديسمبر."""
-    def dl(tickers, period, interval, **kw):
+    def dl(tickers, interval, period=None, **kw):
         out = {}
         for t in tickers:
             if interval == "5m":
@@ -46,6 +46,20 @@ def fake_download(day, price):
             out[t] = pd.DataFrame({"High": c, "Low": c, "Close": c}, index=idx)
         return pd.concat(out, axis=1)
     return dl
+
+
+class YahooSpan(unittest.TestCase):
+    """24 ديسمبر: period=1d قبل الفتح رجّع شموع امبارح بس، فملف ما قبل الفتح وقف والنشر الأمريكي وقف معاه."""
+
+    def test_before_the_open_today_is_asked_for_by_time(self):
+        k = S.yf_span(dt.datetime(2026, 12, 24, 12, 17, tzinfo=dt.timezone.utc))
+        self.assertEqual(k["start"].isoformat(), "2026-12-24T04:00:00-05:00")
+        self.assertNotIn("period", k)
+        self.assertEqual(S.yf_span(dt.datetime(2026, 12, 24, 12, 17, tzinfo=dt.timezone.utc), 5)["start"].date().isoformat(), "2026-12-18")
+
+    def test_in_the_session_and_on_a_holiday_the_period_is_used(self):
+        for t in (dt.datetime(2026, 12, 24, 15, 0, tzinfo=dt.timezone.utc), dt.datetime(2026, 12, 25, 12, 0, tzinfo=dt.timezone.utc)):
+            self.assertEqual(S.yf_span(t), {"period": "1d"})
 
 
 class Preopen(unittest.TestCase):

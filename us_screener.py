@@ -1205,7 +1205,7 @@ def support_resistance(df, price, window, tol, n, atr=None):
 
 def premarket_range(t):
     try:
-        intr = t.history(period="5d", interval="5m", prepost=True)
+        intr = t.history(interval="5m", prepost=True, **bh_session.yf_span(days=5))
     except Exception:
         return None, None
     if intr is None or intr.empty:
@@ -1858,7 +1858,7 @@ def add_premarket_range(rows, now=None):
     if not _is_session_day(today):
         return 0
     picks = [r for r in rows if r.get("grade") in ("A", "B") and r.get("pmH") is None]
-    panel = _frame_panel([r["t"] for r in picks], dict(period="1d", interval="5m", prepost=True)) if picks else {}
+    panel = _frame_panel([r["t"] for r in picks], dict(interval="5m", prepost=True, **bh_session.yf_span(now))) if picks else {}
     done = 0
     for r in picks:
         try:

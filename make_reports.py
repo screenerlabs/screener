@@ -10,6 +10,8 @@ import os
 
 import yfinance as yf
 
+import bh_session
+
 CAIRO = dt.timezone(dt.timedelta(hours=2))
 ET = dt.timezone(dt.timedelta(hours=-5))
 
@@ -42,7 +44,7 @@ def spy_block():
     try:
         now_et = dt.datetime.now(ET)
         pre_window = dt.time(4, 0) <= now_et.time() < dt.time(9, 30)
-        m = yf.Ticker("SPY").history(period="1d", interval="5m", prepost=True) if pre_window else None
+        m = yf.Ticker("SPY").history(interval="5m", prepost=True, **bh_session.yf_span(now_et)) if pre_window else None
         if m is not None and not m.empty and out["close"]:
             out["pre"] = round((float(m["Close"].iloc[-1]) / out["close"] - 1) * 100, 2)
     except Exception:

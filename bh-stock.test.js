@@ -18,6 +18,8 @@ const reply = (b, s) => new Response(JSON.stringify(b), { status: s || 200 });
 globalThis.fetch = async u => {
   u = String(u);
   if (u.includes("/v8/finance/chart/")) {
+    if (u.includes("includePrePost=true")) S.asked = (S.asked || []).concat(u);
+    if (S.lateRange && u.includes("includePrePost=true") && u.includes("range=1d")) return reply(chart({ currency: "USD", instrumentType: "EQUITY", regularMarketPrice: S.last, regularMarketTime: S.lastAt, chartPreviousClose: 2.2 }, S.lateRange));
     if (S.none) return reply({}, 404);
     const meta = Object.assign({ currency: "USD", instrumentType: "EQUITY", longName: "Acme Mining Corp", regularMarketPrice: S.last, regularMarketTime: S.lastAt, chartPreviousClose: 2.2 }, S.meta);
     return reply(chart(meta, u.includes("interval=1d") ? daily : u.includes("range=15d") ? S.b5 : S.day));
@@ -116,39 +118,49 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   is(first.stocks.concat(rest.stocks).some(x => x.ticker === "ACME" && x.prevClose === 2.2), "a pre-market name missing from Yahoo's lists stays, priced from its own chart");
   daily.splice(0); daily.push(...kept);
 
-  /* ---------- /read: Claude يقرا الأخبار وقت الطلب ---------- */
-  const readBody = { summary_ar: "ملخص", summary_en: "Summary", items: [
-    { title: "wrong title", url: "https://www.news.test/a/?utm=1", publisher: "N", date: "2026-12-26", about: "company", imp: "high", dir: "down", why_ar: "سبب", why_en: "why" },
-    { title: "Invented", url: "https://fake.test/x", publisher: "F", date: "", about: "company", imp: "high", dir: "up", why_ar: "سبب", why_en: "why" }] };
-  const calls = [], stock = globalThis.fetch, store = new Map();
-  let claude;
-  globalThis.fetch = async (u, o) => String(u).includes("api.anthropic.com") ? (calls.push(JSON.parse(o.body)), claude(calls.length)) : stock(u, o);
+  /* 24 ديسمبر: range=1d رجع شموع امبارح بس وإحنا قبل الفتح */
+  const lastEve = [bar(at(18, 0) - 86400, 2.1), bar(at(19, 55) - 86400, 2.2)];
+  S = { day: pre, lateRange: lastEve, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400, quotes: [quote({ marketState: "PRE", regularMarketPrice: 2.2 })] };
+  j = await get(await load("p9"), at(9, 5), "/preScan"); s = j.stocks[0];
+  is(j.session === "pre" && s && s.prePrice === 2.6, "pre-market list reads today's bars when Yahoo's 1d range still ends yesterday");
+  is(S.asked[0].includes(`period1=${at(4, 0)}&`), "today is asked for from 04:00 New York");
+  j = await get(w, at(9, 5)); s = j.stocks[0];
+  is(s.session === "pre" && s.prePrice === 2.6, "live analysis: same");
+  S = { day: [], lateRange: lastEve, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400 };
+  j = await get(await load("p10"), at(9, 5));
+  is(j.ok && j.stocks[0].price === 2.2, "no trade before the open: falls back to the last session");
+
+  /* ---------- /read و/readGet: تشغيل مهمة القراية واستلام ردها ---------- */
+  const calls = [], stock = globalThis.fetch, store = new Map(), sha = "a".repeat(40);
+  let status = 200, file = null;
+  globalThis.fetch = async (u, o) => {
+    u = String(u);
+    if (u.includes("api.anthropic.com")) { calls.push({ auth: o.headers.authorization, req: JSON.parse(JSON.parse(o.body).text) }); return reply({ type: "routine_fire" }, status); }
+    if (u.includes("info/refs")) return new Response("001e# service=git-upload-pack\n0000" + "b".repeat(40) + " refs/heads/main\n003f" + sha + " refs/heads/claude/news-ratings\n0000");
+    if (u.includes("raw.githubusercontent")) return u.includes("/" + sha + "/reads/US-ACME.json") && file ? reply(file) : reply({}, 404);
+    return stock(u, o);
+  };
   globalThis.caches = { default: { match: async k => store.get(k.url) && new Response(store.get(k.url)), put: async (k, r) => { store.set(k.url, await r.text()); } } };
   const rw = await load("read"), sat = Date.UTC(2026, 11, 26, 3);                          // السبت بالليل: السوقين مقفولين
-  const env = { ANTHROPIC_API_KEY: "k", READ_PASS: "سر 1" };
+  const env = { READ_FIRE_URL: "https://api.anthropic.com/v1/claude_code/routines/trig_1/fire", READ_FIRE_TOKEN: "tok", READ_PASS: "سر 1" };
   const read = async (q, pass, e) => {
     const real = Date.now; Date.now = () => sat;
-    try { return await (await rw.fetch(new Request("https://w.test/read?" + q, { headers: Object.assign({ origin: "https://screenerlabs.github.io" }, pass ? { "x-bh-key": encodeURIComponent(pass) } : {}) }), e || env)).json(); } finally { Date.now = real; }
+    try { return await (await rw.fetch(new Request("https://w.test/" + q, { headers: Object.assign({ origin: "https://screenerlabs.github.io" }, pass ? { "x-bh-key": encodeURIComponent(pass) } : {}) }), e || env)).json(); } finally { Date.now = real; }
   };
-  const search = { type: "web_search_tool_result", content: [{ type: "web_search_result", url: "https://news.test/a", title: "Acme files for bankruptcy" }] };
-  const done = { stop_reason: "end_turn", content: [search, { type: "text", text: JSON.stringify(readBody) }] };
-  claude = n => reply(n === 1 ? { stop_reason: "pause_turn", content: [search] } : done);
-  is((await read("t=ACME", "سر 1", {})).reason === "not_set_up", "read: says so when the server has no key");
-  is((await read("t=ACME")).reason === "need_pass" && (await read("t=ACME", "x")).reason === "need_pass" && !calls.length, "read: nothing is spent without the password");
-  let q = await read("t=ACME", "سر 1");
-  is(q.ok && q.items.length === 1 && q.items[0].title === "Acme files for bankruptcy", "read: only news with a real source, titled by the source, while both markets are closed");
-  is(calls.length === 2 && calls[1].messages.length === 2 && calls[1].messages[1].role === "assistant", "read: a paused search is resumed");
-  is(calls[0].messages[0].content.includes("424B5"), "read: SEC filings are given to Claude");
-  await read("t=ACME", "سر 1"); is(calls.length === 2, "read: the same stock within 10 minutes costs nothing");
-  is((await read("t=ACME")).reason === "need_pass", "read: a cached reading needs the password too");
-  await read("t=ACME&fresh=1", "سر 1"); is(calls.length === 3, "read: \"read again\" really reads again");
-  q = await read("t=COMI&m=EGX", "سر 1"); is(q.ok && q.market === "EGX" && calls[3].messages[0].content.includes("Egyptian Exchange"), "read: Egyptian stocks too");
-  claude = () => reply({ error: { message: "Your credit balance is too low" } }, 400);
-  is((await read("t=ZZZ", "سر 1")).reason === "no_credit", "read: out of credit is said plainly");
-  claude = () => reply({ stop_reason: "end_turn", content: [{ type: "web_search_tool_result", content: { type: "web_search_tool_result_error", error_code: "unavailable" } }, { type: "text", text: JSON.stringify(readBody) }] });
-  is((await read("t=ZZZ", "سر 1")).reason === "unavailable", "read: a failed search is not \"no news\"");
-  claude = () => reply({ stop_reason: "max_tokens", content: [] });
-  is((await read("t=ZZZ", "سر 1")).ok === false && ![...store.keys()].some(k => k.includes("ZZZ")), "read: an unfinished reading is an error, not \"no news\", and isn't cached");
+  is((await read("read?t=ACME", "سر 1", {})).reason === "not_set_up", "read: says so when the server has no token");
+  is((await read("read?t=ACME")).reason === "need_pass" && (await read("read?t=ACME", "x")).reason === "need_pass" && !calls.length, "read: nothing is started without the password");
+  is((await read("read?t=ACME", "سر 1", Object.assign({}, env, { READ_FIRE_URL: "https://other.test/fire" }))).reason === "not_set_up", "read: the token is only ever sent to Anthropic");
+  let q = await read("read?t=ACME", "سر 1");
+  is(q.ok && q.queued && /^[a-z0-9]{8,24}$/.test(q.id) && calls[0].req.id === q.id && calls[0].auth === "Bearer tok", "read: starts the task while both markets are closed");
+  is(calls[0].req.sec_filings_30_days[0].form === "424B5" && calls[0].req.t === "ACME" && calls[0].req.m === "US", "read: the task gets the stock and its SEC filings");
+  is((await read("read?t=ACME", "سر 1")).id === q.id && calls.length === 1, "read: pressing again within 10 minutes joins the same reading");
+  is((await read("read?t=ACME&fresh=1", "سر 1")).id !== q.id && calls.length === 2, "read: \"read again\" starts a new one");
+  await read("read?t=COMI&m=EGX", "سر 1"); is(calls[2].req.m === "EGX", "read: Egyptian stocks too");
+  status = 429; is((await read("read?t=ZZZ", "سر 1")).reason === "limit", "read: the limit is said plainly");
+  status = 401; is((await read("read?t=ZZZ", "سر 1")).reason === "bad_token" && ![...store.keys()].some(k => k.includes("ZZZ")), "read: a failed start isn't cached");
+  is((await read("readGet?t=ACME&id=" + q.id)).wait === true, "readGet: waits while there is no file");
+  file = { id: "older", ok: true, items: [] }; is((await read("readGet?t=ACME&id=" + q.id)).wait === true, "readGet: an older reading isn't taken as the answer");
+  file = { id: q.id, ok: true, summary_en: "S", items: [] }; is((await read("readGet?t=ACME&id=" + q.id)).summary_en === "S", "readGet: the answer of this request, by commit");
 
   console.log(`${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();
