@@ -63,7 +63,7 @@
       const t = TYPES.find(x => x[1].test(h.title));
       found.push({ type: t ? t[0] : "other", impact: t ? t[2] : "low", tone: h.tone, title: h.title, time: h.time, url: h.url, publisher: h.publisher });
     }
-    if (c.offering && !found.some(f => f.type === "offering")) found.unshift({ type: "offering", impact: "high", tone: "neg", title: "SEC filing: offering", time: null });
+    if (c.offering && !found.some(f => f.type === "offering")) found.unshift({ type: "offering", impact: "high", tone: "neg", title: "SEC filing: offering" + (c.offeringAt ? " (" + c.offeringAt + ")" : ""), time: null });
     if (c.bankrupt && !found.some(f => f.type === "bankruptcy")) found.unshift({ type: "bankruptcy", impact: "high", tone: "neg", title: "SEC filing: bankruptcy", time: null });
     const main = found.slice().sort((a, b) => IMPACT[b.impact] - IMPACT[a.impact])[0] || null;
     const types = [...new Set(found.map(f => f.type))];

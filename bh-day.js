@@ -382,10 +382,12 @@
       if (tone === "pos") pos++; else if (tone === "neg") neg++;
       heads.push({ title: t.slice(0, 160), tone, time: it.time || null, url: it.url || null, publisher: it.publisher || null });
     }
-    const offering = recent.some(x => OFFER_FORMS.test(String(x.form || "")) || (/^8-K/i.test(x.form || "") && /3\.02/.test(x.items || ""))) || heads.some(h => OFFER_TXT.test(h.title));
+    const offFil = recent.filter(x => OFFER_FORMS.test(String(x.form || "")) || (/^8-K/i.test(x.form || "") && /3\.02/.test(x.items || "")));
+    const offering = offFil.length > 0 || heads.some(h => OFFER_TXT.test(h.title));
+    const offeringAt = offFil.map(x => String(x.filed).slice(0, 10)).sort().pop() || null;   /* the latest offering filing; null when only a headline says so */
     const bankrupt = recent.some(x => /^8-K/i.test(x.form || "") && /1\.03/.test(x.items || "")) || heads.some(h => BANK_TXT.test(h.title));
     const tone = !heads.length ? null : pos && !neg ? "pos" : neg && !pos ? "neg" : pos || neg ? "mixed" : "neutral";
-    return { hasNews: heads.length > 0, tone, pos, neg, offering, bankrupt, heads: heads.slice(0, 3), filings: recent.slice(0, 5) };
+    return { hasNews: heads.length > 0, tone, pos, neg, offering, offeringAt, bankrupt, heads: heads.slice(0, 3), filings: recent.slice(0, 5) };
   }
   /* order the flying stocks: shared-support zone first, the closest to the price first; offering / bankruptcy last */
   function zoneRank(rows) {

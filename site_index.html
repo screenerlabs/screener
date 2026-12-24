@@ -1649,7 +1649,7 @@ function liveOneHTML() {
    عرض بس: ما بيغيّرش الاختيار ولا الخطة. النتيجة في الذاكرة ومش بتتحفظ. */
 function readPrompt(t, mk, fresh) {
   return `[BH:read ${t} ${mk}${fresh ? " fresh" : ""}] Now: ${new Date().toISOString()}. Stock: ${t}, listed on ${mk === "EGX" ? "the Egyptian Exchange (EGX); search in Arabic and English" : "a US exchange"}.
-Use web search for the latest news about this company from the last 7 days, and for the reason if the stock moved sharply. Include share offerings, results, deals, regulators and trading halts.
+Use web search for the latest news about this company from the last 7 days, and for the reason if the stock moved sharply. Include share offerings from the last 30 days (give the date), results, deals, regulators and trading halts.
 Pick at most 3 items, the most important for this stock first. Copy each title and url exactly from a source you opened or a search result.
 about: company, or other when it is about another company, the sector or a list of stocks. imp: high (can change the company's value: results, trial or FDA decision, takeover, share offering, bankruptcy, investigation), medium (rating change, large deal or buyback), low (price-target change, small insider sale), routine (dates, appointments, opinion, promotion, lists). dir: up, down, unclear or none; unclear when the news does not settle it.
 why_ar: one or two short sentences in simple Egyptian Arabic under 240 characters; why_en the same in plain English. summary_ar and summary_en: up to two short sentences on what is known now, under 300 characters. With no company news say so plainly, and give the reason for the move only if a source states it.
@@ -1707,8 +1707,8 @@ function readResume() {
   renderRead(); readPoll(me);
 }
 /* من غير أي إعداد: لينك بيفتح شات في Claude بحساب صاحب الجهاز والطلب مكتوب فيه، ونسخة منه في الحافظة لو التطبيق فتح الشات فاضي */
-const readChatText = (t, mk) => L(`دوّر على الويب على آخر أخبار سهم ${t} (${mk === "EGX" ? "البورصة المصرية" : "البورصة الأمريكية"}) في آخر 7 أيام، وسبب حركته لو اتحرك جامد. شوف كمان طرح الأسهم والنتايج والصفقات وقرارات الجهات الرقابية ووقف التداول. اكتبلي بالمصري البسيط: ملخص في سطرين، وبعده أهم 3 أخبار بالكتير، كل خبر بتاريخه ومصدره ولينكه وتأثيره المحتمل وليه. لو مفيش خبر عن الشركة قول كده بوضوح، وما تقولش سبب للحركة غير لو مصدر قاله. شرح بس، من غير نصيحة شراء أو بيع.`,
-  `Search the web for the latest news on the stock ${t} (${mk === "EGX" ? "Egyptian Exchange" : "US market"}) from the last 7 days, and the reason if it moved sharply. Include share offerings, results, deals, regulators and trading halts. Give a two-line summary, then at most the 3 most important items, each with its date, source, link, likely effect and why. If there is no company news, say so plainly, and give a reason for the move only if a source states it. Explain only: no advice to buy or sell.`);
+const readChatText = (t, mk) => L(`دوّر على الويب على آخر أخبار سهم ${t} (${mk === "EGX" ? "البورصة المصرية" : "البورصة الأمريكية"}) في آخر 7 أيام، وسبب حركته لو اتحرك جامد. شوف كمان طرح الأسهم في آخر 30 يوم بتاريخه، والنتايج والصفقات وقرارات الجهات الرقابية ووقف التداول. اكتبلي بالمصري البسيط: ملخص في سطرين، وبعده أهم 3 أخبار بالكتير، كل خبر بتاريخه ومصدره ولينكه وتأثيره المحتمل وليه. لو مفيش خبر عن الشركة قول كده بوضوح، وما تقولش سبب للحركة غير لو مصدر قاله. شرح بس، من غير نصيحة شراء أو بيع.`,
+  `Search the web for the latest news on the stock ${t} (${mk === "EGX" ? "Egyptian Exchange" : "US market"}) from the last 7 days, and the reason if it moved sharply. Include share offerings from the last 30 days with their dates, results, deals, regulators and trading halts. Give a two-line summary, then at most the 3 most important items, each with its date, source, link, likely effect and why. If there is no company news, say so plainly, and give a reason for the move only if a source states it. Explain only: no advice to buy or sell.`);
 const readChatLink = (t, mk) => `<p><a class="readchat" data-readchat="${esc(t)}" href="https://claude.ai/new?q=${encodeURIComponent(readChatText(t, mk))}" target="_blank" rel="noopener">${L("اقرا أخبار", "Read the news on")} <bdi>${esc(t)}</bdi> ${L("في Claude", "in Claude")}</a></p>
     <p class="small">${L("هيفتح شات والطلب مكتوب فيه: دوس إرسال. لو فتح فاضي، الصق الطلب: بيتنسخ لوحده لما تدوس.", "It opens a chat with the request written in it: press send. If it opens empty, paste it: the request is copied when you tap.")}</p>`;
 const readOf = (t, mk) => state.read && state.read.t === t && state.read.mk === mk && state.read.st !== "err" ? state.read : null;
@@ -4468,7 +4468,9 @@ function dayPatHTML(pats) {
 function dayCatHTML(c) {
   if (!c) return "";
   const tone = c.tone === "pos" ? `<span class="chip good">${L("خبر إيجابي", "Positive news")}</span>` : c.tone === "neg" ? `<span class="chip bad">${L("خبر سلبي", "Negative news")}</span>` : c.tone === "mixed" ? `<span class="chip warn">${L("أخبار مختلطة", "Mixed news")}</span>` : c.hasNews ? `<span class="chip">${L("خبر محايد", "Neutral news")}</span>` : `<span class="chip">${L("مفيش خبر", "No news")}</span>`;
-  return tone + (c.offering ? ` <span class="chip bad">${L("طرح أسهم", "Share offering")}</span>` : "") + (c.bankrupt ? ` <span class="chip bad">${L("إفلاس / خطر شطب", "Bankruptcy / delisting risk")}</span>` : "");
+  /* بتاريخ الإفصاح: العلامة بتغطي 30 يوم، ومن غير تاريخ كانت بتتقرا إنه طرح النهارده */
+  const od = c.offeringAt ? new Date(c.offeringAt + "T12:00:00Z").toLocaleDateString(L("ar-EG-u-nu-latn", "en-US"), { day: "numeric", month: "long", timeZone: "UTC" }) : "";
+  return tone + (c.offering ? ` <span class="chip bad">${L("طرح أسهم", "Share offering")}${od ? ` · ${od}` : ""}</span>` : "") + (c.bankrupt ? ` <span class="chip bad">${L("إفلاس / خطر شطب", "Bankruptcy / delisting risk")}</span>` : "");
 }
 function dayHeadsHTML(c) {
   if (!c || !c.heads || !c.heads.length) return "";

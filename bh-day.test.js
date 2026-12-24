@@ -46,7 +46,7 @@ for (const c of Z) {
 // 6) news, offering, bankruptcy
 let k = D.catalyst({ news: [{ title: "Acme receives FDA approval for lead drug" }], filings: [] }, "2026-12-18"); is(k.hasNews && k.tone === "pos" && !k.offering && !k.bankrupt, "news pos");
 k = D.catalyst({ news: [{ title: "Acme announces $10 million registered direct offering" }], filings: [] }, "2026-12-18"); is(k.offering, "offering headline");
-k = D.catalyst({ news: [], filings: [{ form: "424B5", filed: "2026-12-10" }] }, "2026-12-18"); is(k.offering && !k.hasNews && k.tone === null, "offering filing");
+k = D.catalyst({ news: [], filings: [{ form: "424B5", filed: "2026-12-10" }] }, "2026-12-18"); is(k.offering && !k.hasNews && k.tone === null && k.offeringAt === "2026-12-10", "offering filing, with its date");
 k = D.catalyst({ news: [], filings: [{ form: "424B5", filed: "2026-10-01" }] }, "2026-12-18"); is(!k.offering, "old offering ignored");
 k = D.catalyst({ news: [{ title: "Acme files for Chapter 11 protection" }], filings: [{ form: "8-K", filed: "2026-12-17", items: "1.03" }] }, "2026-12-18"); is(k.bankrupt, "bankruptcy");
 k = D.catalyst({ news: [{ title: "Acme misses estimates, cuts guidance" }] }, "2026-12-18"); is(k.tone === "neg", "news neg");
