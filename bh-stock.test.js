@@ -131,6 +131,9 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   S = { day: pre, chartDown: true, listFails: 1, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400, quotes: [quote({ marketState: "PRE", regularMarketPrice: 2.2, preMarketPrice: 2.9, preMarketTime: at(9, 4) })] };
   j = await get(await load("p11"), at(9, 5), "/preScan"); s = j.stocks[0];
   is(s && s.prePrice === 2.9 && s.preHigh === null && s.session === "pre" && !("quote" in s), "a failed chart doesn't hide the name: price from the list");
+  S = { day: pre, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400, quotes: [] };
+  j = await get(await load("p12"), at(9, 5), "/preScan?t=X&w=ACME"); s = j.stocks[0];
+  is(s && s.ticker === "ACME" && s.prevClose === 2.2 && Math.abs(s.preChgPct - 18.18) < 0.01 && !("bars" in s), "a name already on screen stays when Yahoo's lists leave it out");
   S = { day: [], lateRange: lastEve, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400 };
   j = await get(await load("p10"), at(9, 5));
   is(j.ok && j.stocks[0].price === 2.2, "no trade before the open: falls back to the last session");

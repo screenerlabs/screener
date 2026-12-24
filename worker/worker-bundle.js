@@ -921,7 +921,8 @@ async function stockRoute(sym) {
 }
 
 /* ---------- pre-market watchlist ---------- */
-async function preScanRoute() {
+const watchOf = url => String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12);
+async function preScanRoute(watch) {
   /* The custom screener endpoint needs a Yahoo crumb and refuses ours (401), so the pool comes from the
      predefined lists, which need nothing, and the pre-market prices from each name's own 5-minute chart. */
   const ids = ["day_gainers", "small_cap_gainers", "most_actives", "most_active_penny_stocks", "aggressive_small_caps", "growth_technology_stocks"];
@@ -940,13 +941,17 @@ async function preScanRoute() {
   }
   const cands = [...pool.values()].filter(x => x.price != null && x.price >= 0.8 && x.price <= 20);
   cands.sort((a, b) => (b.preChg || 0) - (a.preChg || 0));   // الأعلى قبل الفتح الأول، عشان حد العدد ما يقصّهوش
-  const charted = cands.slice(0, PRE_CHART);
+  /* أسهم كانت على الشاشة وقوايم Yahoo بترجّعها مرة وتسيبها مرة (JUNS): بنسعّرها من شارتها نفسه */
+  const miss = (watch || []).filter(t => !pool.has(t)).slice(0, 4);
+  const back = (await Promise.allSettled(miss.map(t => dayChartFull(t, "5m", "1d", true)))).map((q, i) => q.status === "fulfilled" && q.value.meta.regularMarketPrice > 0
+    ? { ticker: miss[i], name: q.value.meta.shortName || q.value.meta.longName || "", price: q.value.meta.regularMarketPrice, prevClose: q.value.meta.regularMarketPrice, preChg: null, bars: q.value.rows } : null).filter(Boolean);
+  const charted = back.concat(cands.slice(0, PRE_CHART - miss.length));
   const rows = [];
   let session = "none";
-  for (const { quote, ...s0 } of charted) {
+  for (const { quote, bars: got, ...s0 } of charted) {
     try {
       let bars = [];
-      try { bars = await dayChart(s0.ticker, "5m", "1d", true); } catch (e) { /* السعر من القايمة تحت */ }
+      try { bars = got || await dayChart(s0.ticker, "5m", "1d", true); } catch (e) { /* السعر من القايمة تحت */ }
       /* الشارت وقع أو فاضي: سعر ما قبل الفتح من القايمة نفسها، عشان السهم ما يختفيش (JUNS +45% اختفى كده) */
       if (!bars.length && quote && dayNy(quote[0]) === dayNy(Date.now() / 1000) && nyHM(quote[0]) < "09:30") {
         const chg = (quote[1] / s0.prevClose - 1) * 100;
@@ -1181,10 +1186,10 @@ export default {
     let body, ttl = 300;
     try {
       if (path === "/advScan") { body = await advScanRoute(); ttl = 900; }
-      else if (path === "/momScan") { const w = String(url.searchParams.get("w") || "").toUpperCase().split(",").map(x => x.trim()).filter(x => /^[A-Z.\-]{1,8}$/.test(x)).slice(0, 12); body = await momScanRoute(w, Math.min(16, Math.max(0, +url.searchParams.get("from") || 0))); ttl = 60; }
+      else if (path === "/momScan") { body = await momScanRoute(watchOf(url), Math.min(16, Math.max(0, +url.searchParams.get("from") || 0))); ttl = 60; }
       else if (path === "/stock") { body = await stockRoute(sym); ttl = 15; }
       else if (path === "/shortScan") { body = await shortScanRoute(); ttl = 60; }
-      else if (path === "/preScan") { body = await preScanRoute(); ttl = 60; }
+      else if (path === "/preScan") { body = await preScanRoute(watchOf(url)); ttl = 60; }
       else if (path === "/fadeScan") { body = await fadeScanRoute(url); ttl = 60; }
       else if (path === "/fadeCheck") { body = await fadeCheckRoute(sym); ttl = 0; }
       else if (path === "/advStock") { body = await advStockRoute(sym); ttl = 900; }
