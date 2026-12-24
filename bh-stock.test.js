@@ -116,5 +116,39 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   is(first.stocks.concat(rest.stocks).some(x => x.ticker === "ACME" && x.prevClose === 2.2), "a pre-market name missing from Yahoo's lists stays, priced from its own chart");
   daily.splice(0); daily.push(...kept);
 
+  /* ---------- /read: Claude يقرا الأخبار وقت الطلب ---------- */
+  const readBody = { summary_ar: "ملخص", summary_en: "Summary", items: [
+    { title: "wrong title", url: "https://www.news.test/a/?utm=1", publisher: "N", date: "2026-12-26", about: "company", imp: "high", dir: "down", why_ar: "سبب", why_en: "why" },
+    { title: "Invented", url: "https://fake.test/x", publisher: "F", date: "", about: "company", imp: "high", dir: "up", why_ar: "سبب", why_en: "why" }] };
+  const calls = [], stock = globalThis.fetch, store = new Map();
+  let claude;
+  globalThis.fetch = async (u, o) => String(u).includes("api.anthropic.com") ? (calls.push(JSON.parse(o.body)), claude(calls.length)) : stock(u, o);
+  globalThis.caches = { default: { match: async k => store.get(k.url) && new Response(store.get(k.url)), put: async (k, r) => { store.set(k.url, await r.text()); } } };
+  const rw = await load("read"), sat = Date.UTC(2026, 11, 26, 3);                          // السبت بالليل: السوقين مقفولين
+  const env = { ANTHROPIC_API_KEY: "k", READ_PASS: "سر 1" };
+  const read = async (q, pass, e) => {
+    const real = Date.now; Date.now = () => sat;
+    try { return await (await rw.fetch(new Request("https://w.test/read?" + q, { headers: Object.assign({ origin: "https://screenerlabs.github.io" }, pass ? { "x-bh-key": encodeURIComponent(pass) } : {}) }), e || env)).json(); } finally { Date.now = real; }
+  };
+  const search = { type: "web_search_tool_result", content: [{ type: "web_search_result", url: "https://news.test/a", title: "Acme files for bankruptcy" }] };
+  const done = { stop_reason: "end_turn", content: [search, { type: "text", text: JSON.stringify(readBody) }] };
+  claude = n => reply(n === 1 ? { stop_reason: "pause_turn", content: [search] } : done);
+  is((await read("t=ACME", "سر 1", {})).reason === "not_set_up", "read: says so when the server has no key");
+  is((await read("t=ACME")).reason === "need_pass" && (await read("t=ACME", "x")).reason === "need_pass" && !calls.length, "read: nothing is spent without the password");
+  let q = await read("t=ACME", "سر 1");
+  is(q.ok && q.items.length === 1 && q.items[0].title === "Acme files for bankruptcy", "read: only news with a real source, titled by the source, while both markets are closed");
+  is(calls.length === 2 && calls[1].messages.length === 2 && calls[1].messages[1].role === "assistant", "read: a paused search is resumed");
+  is(calls[0].messages[0].content.includes("424B5"), "read: SEC filings are given to Claude");
+  await read("t=ACME", "سر 1"); is(calls.length === 2, "read: the same stock within 10 minutes costs nothing");
+  is((await read("t=ACME")).reason === "need_pass", "read: a cached reading needs the password too");
+  await read("t=ACME&fresh=1", "سر 1"); is(calls.length === 3, "read: \"read again\" really reads again");
+  q = await read("t=COMI&m=EGX", "سر 1"); is(q.ok && q.market === "EGX" && calls[3].messages[0].content.includes("Egyptian Exchange"), "read: Egyptian stocks too");
+  claude = () => reply({ error: { message: "Your credit balance is too low" } }, 400);
+  is((await read("t=ZZZ", "سر 1")).reason === "no_credit", "read: out of credit is said plainly");
+  claude = () => reply({ stop_reason: "end_turn", content: [{ type: "web_search_tool_result", content: { type: "web_search_tool_result_error", error_code: "unavailable" } }, { type: "text", text: JSON.stringify(readBody) }] });
+  is((await read("t=ZZZ", "سر 1")).reason === "unavailable", "read: a failed search is not \"no news\"");
+  claude = () => reply({ stop_reason: "max_tokens", content: [] });
+  is((await read("t=ZZZ", "سر 1")).ok === false && ![...store.keys()].some(k => k.includes("ZZZ")), "read: an unfinished reading is an error, not \"no news\", and isn't cached");
+
   console.log(`${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();
