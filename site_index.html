@@ -5240,7 +5240,16 @@ function fadeHTML() {
 }
 
 /* ---------- الأحداث ---------- */
+/* فحص جديد: تحليل السهم اللي فات وأخباره بيتقفلوا، عشان نتيجة الفحص تبقى أول حاجة تحت الزرار مش مدفونة تحتهم */
+function closeOne() {
+  if (!state.read && !state.dayone && !state.focus) return;
+  state.read = state.dayone = state.focus = null;
+  try { localStorage.removeItem(READ_KEY); } catch (e) {}
+  if (STRAT === "simple" && state.tab === "all") state.tab = "hawk";   /* «حلّل» في اللونج بينقل على «الكل» */
+  save(); render();
+}
 $("scan").addEventListener("click", () => {
+  if (!busy) closeOne();
   /* أي خطأ في الفحص لازم يبان في سطر الحالة، مش يخلي الزرار يعمل «ولا حاجة» */
   const run = STRAT === "advanced" ? dayScan(dayPreTime() ? "pre" : "long")
     : STRAT === "fade" ? (isEG() ? fadeScan() : dayScan("short")) : scan();
