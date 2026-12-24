@@ -5,6 +5,14 @@ const is = (c, m) => { if (c) ok++; else { bad++; console.log("FAIL", m); } };
 const committed = fs.readFileSync(path.join(__dirname, "worker/worker-bundle.js"), "utf8");
 execFileSync(process.execPath, [path.join(__dirname, "worker/build-worker.mjs")], { stdio: "ignore" });
 is(fs.readFileSync(path.join(__dirname, "worker/worker-bundle.js"), "utf8") === committed, "worker-bundle.js is built from worker.js (npm run build:worker)");
+{ /* توقيت نيويورك المحسوب لازم يساوي توقيت النظام، خصوصاً حوالين تغيير الساعة */
+  const src = fs.readFileSync(path.join(__dirname, "worker/worker.js"), "utf8");
+  const { dayNy, nyHMS } = new Function(src.slice(src.indexOf("const NY_DST"), src.indexOf("async function dayDaily")) + ";return { dayNy, nyHMS }")();
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }), time = new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+  let bad = 0;
+  for (let t = Date.UTC(2024, 0, 1) / 1000; t < Date.UTC(2029, 0, 1) / 1000; t += 3599) if (dayNy(t) !== day.format(t * 1000) || nyHMS(t) !== time.format(t * 1000)) bad++;
+  is(bad === 0, "New York date and time by arithmetic match the time zone database");
+}
 
 const DAY = Date.UTC(2026, 11, 22) / 1000, at = (h, m) => DAY + (h + 5) * 3600 + m * 60;      // الثلاثاء 22 ديسمبر 2026، بتوقيت نيويورك
 const bar = (ts, c) => [ts, c - 0.02, c + 0.05, c - 0.05, c, 1000];
