@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-24T20:41:46Z",
+ "generated_at": "2026-12-24T21:19:47Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-24T20:41:46Z"
+  "fetchedAt": "2026-12-24T21:19:47Z"
  },
- "updated": "2026-12-24T15:41:46.447179-05:00",
+ "updated": "2026-12-24T16:19:47.217251-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -110,7 +110,7 @@
      }
     }
    ],
-   "count": 4,
+   "count": 3,
    "newest": "2026-12-21T12:55:28+00:00",
    "note": null,
    "name": "CubeSmart"
@@ -262,24 +262,9 @@
       "at": "2026-12-22T17:11:26+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-17T21:15:00+00:00",
-     "headline": "Cousins Properties Announces Its Fourth Quarter 2026 Common Stock Dividend - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTEtvT3JhandXdTB0Qmh1Y21vR094SjRmbFVoM21hcm9wVi1fWmt0THBybW9Eckd0QU12ZDJ3Uk5BM19IckpyUDdVekY2bFlqZV81VU5UajJCRkZkSk1kYndCZHpYWGRhTHl4aEZHZG5IdEZkN1VHanh0ejFZUmM2a1JHWGdjd3FSYkhDWVFTM1VCRDlIT1hObHNJWnJOWVNOVjh6NmJXVnF3S2pWdE81c3M5N2FFWVlOX2xpX204MXNZOTdGdjItVzRB?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الشركة أعلنت توزيع أرباح الربع الرابع من 2026. العنوان مش قايل المبلغ ولا إذا كان اتغير.",
-      "why_en": "The company announced its fourth-quarter 2026 dividend. The headline does not give the amount or say whether it changed.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 2,
+   "count": 1,
    "newest": "2026-12-21T01:06:39+00:00",
    "note": null,
    "name": "Cousins Properties Incorporated"
@@ -386,13 +371,6 @@
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
   },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
   "OKE": {
    "items": [],
    "count": 0,
@@ -491,6 +469,13 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
+  },
   "DXCM": {
    "items": [
     {
@@ -520,13 +505,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DTE Energy Company"
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
   },
   "LIN": {
    "items": [],
@@ -564,7 +542,16 @@
      "at": "2026-12-24T17:05:52+00:00",
      "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
      "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report"
+     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
+      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-24T14:00:13+00:00",
@@ -804,13 +791,6 @@
    "note": "no news in the last 7 days",
    "name": "Caesars Entertainment, Inc."
   },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
-  },
   "SGLY": {
    "items": [],
    "count": 0,
@@ -879,19 +859,46 @@
      "at": "2026-12-24T20:17:37+00:00",
      "headline": "NextEra Energy (NEE) Will Keep 30% Of XPLR Infrastructure After $1.04 Billion Deal",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/energy/articles/nextera-energy-nee-keep-30-201737777.html"
+     "link": "https://finance.yahoo.com/energy/articles/nextera-energy-nee-keep-30-201737777.html",
+     "ai": {
+      "imp": "high",
+      "dir": "unclear",
+      "why_ar": "صندوق تابع لـ Ares هيقود شراء الشركة وتحويلها لشركة خاصة بـ1.04 مليار دولار، وNextEra هتحتفظ بـ30%. المقال مش بيذكر سعر الشراء للسهم.",
+      "why_en": "An Ares fund will lead a $1.04 billion deal to take the company private, and NextEra keeps 30%. The article does not give the price per share.",
+      "basis": "article",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-24T17:42:38+00:00",
      "headline": "Sector Update: Financial Stocks Rise in Afternoon Trading",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-rise-afternoon-174238033.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-rise-afternoon-174238033.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص عن حركة قطاع الأسهم المالية كله. العنوان مفيهوش خبر عن الشركة نفسها.",
+      "why_en": "A roundup of the whole financial sector. The headline has no news about the company itself.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-24T17:35:18+00:00",
      "headline": "Sector Update: Energy Stocks Rise Thursday Afternoon",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-thursday-173518526.html"
+     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-thursday-173518526.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص عن حركة قطاع الطاقة كله. العنوان مفيهوش خبر عن الشركة نفسها.",
+      "why_en": "A roundup of the whole energy sector. The headline has no news about the company itself.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 8,
@@ -914,7 +921,16 @@
      "at": "2026-12-24T15:30:18+00:00",
      "headline": "BC-Most Active Stocks",
      "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018665.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018665.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم تداولاً، ومفيهاش خبر عن الشركة نفسها.",
+      "why_en": "A list of the most active stocks, with no news about the company itself.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 1,
@@ -937,7 +953,16 @@
      "at": "2026-12-24T17:27:15+00:00",
      "headline": "Top Midday Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-172715526.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-172715526.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم صعوداً في نص اليوم. العنوان مفيهوش خبر عن الشركة نفسها.",
+      "why_en": "A list of top midday gainers. The headline has no news about the company itself.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-24T12:01:54+00:00",
@@ -1204,56 +1229,10 @@
    "gainer": true
   },
   "QXL": {
-   "items": [
-    {
-     "at": "2026-12-24T13:00:00+00:00",
-     "headline": "Quantum X Labs Introduces Electrode-Free All-Optical Gyroscope Design for GPS-Independent Navigation",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-introduces-electrode-130000071.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "الشركة قدمت تصميم جديد لجيروسكوب ضوئي للملاحة من غير GPS. لسه تصميم، والعنوان مفيهوش عملاء ولا مبيعات.",
-      "why_en": "The company introduced a new optical gyroscope design for navigation without GPS. It is a design; no customers or sales are mentioned.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T22:02:26+00:00",
-     "headline": "Taurus Gold Corp. (CSE: TAUR) Secures Quantum Technology Licenses Amidst Business Transition",
-     "source": "CanadianMarkets.news",
-     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-corp-cse-taur-220226763.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر عن شركة Taurus Gold اللي أخدت تراخيص تكنولوجيا كمية. العنوان مش بيوضح دور الشركة دي ولا المبلغ.",
-      "why_en": "The story is about Taurus Gold getting quantum technology licenses. The headline does not explain this company's role or any amount.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-22T22:00:00+00:00",
-     "headline": "Taurus Gold Announces Execution of License Agreements for Quantum Gyroscope and Quantum Cybersecurity Technologies in Connection with Proposed Change of Business",
-     "source": "TMX Newsfile",
-     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-announces-execution-license-220000561.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر عن Taurus Gold وتوقيع تراخيص جيروسكوب وأمن سيبراني كمي. العنوان مش بيقول مين صاحب التراخيص ولا قيمتها.",
-      "why_en": "The story is about Taurus Gold signing quantum gyroscope and cybersecurity licenses. The headline names neither the licensor nor the value.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T13:00:00+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "Quantum X Labs Inc.",
    "gainer": true
   },
@@ -1405,26 +1384,10 @@
    "gainer": true
   },
   "NTH": {
-   "items": [
-    {
-     "at": "2026-12-21T13:30:00+00:00",
-     "headline": "Nth Cycle CEO Appointed to Federal Industry Trade Advisory Committee on Critical Minerals and Nonferrous Metals",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/economy/policy/articles/nth-cycle-ceo-appointed-federal-133000779.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تعيين الرئيس التنفيذي في لجنة استشارية حكومية للمعادن. مفيش عقد ولا تمويل مذكور.",
-      "why_en": "The CEO was appointed to a federal advisory committee on minerals. No contract or funding is mentioned.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T13:30:00+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "Nth Cycle Holdings, Inc.",
    "gainer": true
   },
