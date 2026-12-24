@@ -21,9 +21,11 @@ globalThis.fetch = async u => {
     if (u.includes("includePrePost=true")) S.asked = (S.asked || []).concat(u);
     if (S.lateRange && u.includes("includePrePost=true") && u.includes("range=1d")) return reply(chart({ currency: "USD", instrumentType: "EQUITY", regularMarketPrice: S.last, regularMarketTime: S.lastAt, chartPreviousClose: 2.2 }, S.lateRange));
     if (S.none) return reply({}, 404);
+    if (S.chartDown && u.includes("includePrePost=true")) return reply({}, 500);
     const meta = Object.assign({ currency: "USD", instrumentType: "EQUITY", longName: "Acme Mining Corp", regularMarketPrice: S.last, regularMarketTime: S.lastAt, chartPreviousClose: 2.2 }, S.meta);
     return reply(chart(meta, u.includes("interval=1d") ? daily : u.includes("range=15d") ? S.b5 : S.day));
   }
+  if (u.includes("/screener/predefined/") && S.listFails && S.listFails-- > 0) return reply({}, 500);
   if (u.includes("/screener/predefined/")) return reply({ finance: { result: [{ quotes: S.quotes || [] }] } });
   if (u.includes("/v1/finance/search")) return S.newsDown ? reply({}, 500) : reply({ news: [head("Sector rallies on metals", 9, 20), head("Acme Mining wins contract", 8, 10)] });
   if (u.includes("instnews")) return S.newsDown ? reply({}, 500) : reply({ items: [{ title: "Acme Mining Wins Contract!", published: new Date(at(8, 5) * 1000).toISOString(), source: "W", link: "https://w.test" }, { title: "Acme Mining Announces $10 Million Registered Direct Offering", published: new Date((at(8, 5) - 12 * 86400) * 1000).toISOString(), source: "W", link: "https://w.test/o" }] });
@@ -126,6 +128,9 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   is(S.asked[0].includes(`period1=${at(4, 0)}&`), "today is asked for from 04:00 New York");
   j = await get(w, at(9, 5)); s = j.stocks[0];
   is(s.session === "pre" && s.prePrice === 2.6, "live analysis: same");
+  S = { day: pre, chartDown: true, listFails: 1, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400, quotes: [quote({ marketState: "PRE", regularMarketPrice: 2.2, preMarketPrice: 2.9, preMarketTime: at(9, 4) })] };
+  j = await get(await load("p11"), at(9, 5), "/preScan"); s = j.stocks[0];
+  is(s && s.prePrice === 2.9 && s.preHigh === null && s.session === "pre" && !("quote" in s), "a failed chart doesn't hide the name: price from the list");
   S = { day: [], lateRange: lastEve, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400 };
   j = await get(await load("p10"), at(9, 5));
   is(j.ok && j.stocks[0].price === 2.2, "no trade before the open: falls back to the last session");
