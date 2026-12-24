@@ -18,6 +18,8 @@ const reply = (b, s) => new Response(JSON.stringify(b), { status: s || 200 });
 globalThis.fetch = async u => {
   u = String(u);
   if (u.includes("/v8/finance/chart/")) {
+    if (u.includes("includePrePost=true")) S.asked = (S.asked || []).concat(u);
+    if (S.lateRange && u.includes("includePrePost=true") && u.includes("range=1d")) return reply(chart({ currency: "USD", instrumentType: "EQUITY", regularMarketPrice: S.last, regularMarketTime: S.lastAt, chartPreviousClose: 2.2 }, S.lateRange));
     if (S.none) return reply({}, 404);
     const meta = Object.assign({ currency: "USD", instrumentType: "EQUITY", longName: "Acme Mining Corp", regularMarketPrice: S.last, regularMarketTime: S.lastAt, chartPreviousClose: 2.2 }, S.meta);
     return reply(chart(meta, u.includes("interval=1d") ? daily : u.includes("range=15d") ? S.b5 : S.day));
@@ -115,6 +117,18 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   is(new Set(first.stocks.concat(rest.stocks).map(x => x.ticker)).size === 12, "every matching stock is reachable through from=");
   is(first.stocks.concat(rest.stocks).some(x => x.ticker === "ACME" && x.prevClose === 2.2), "a pre-market name missing from Yahoo's lists stays, priced from its own chart");
   daily.splice(0); daily.push(...kept);
+
+  /* 24 ديسمبر: range=1d رجع شموع امبارح بس وإحنا قبل الفتح */
+  const lastEve = [bar(at(18, 0) - 86400, 2.1), bar(at(19, 55) - 86400, 2.2)];
+  S = { day: pre, lateRange: lastEve, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400, quotes: [quote({ marketState: "PRE", regularMarketPrice: 2.2 })] };
+  j = await get(await load("p9"), at(9, 5), "/preScan"); s = j.stocks[0];
+  is(j.session === "pre" && s && s.prePrice === 2.6, "pre-market list reads today's bars when Yahoo's 1d range still ends yesterday");
+  is(S.asked[0].includes(`period1=${at(4, 0)}&`), "today is asked for from 04:00 New York");
+  j = await get(w, at(9, 5)); s = j.stocks[0];
+  is(s.session === "pre" && s.prePrice === 2.6, "live analysis: same");
+  S = { day: [], lateRange: lastEve, b5: reg, last: 2.2, lastAt: at(16, 0) - 86400 };
+  j = await get(await load("p10"), at(9, 5));
+  is(j.ok && j.stocks[0].price === 2.2, "no trade before the open: falls back to the last session");
 
   console.log(`${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();
