@@ -2074,7 +2074,8 @@ def session_state(now_et):
         return "closed", _session_label(last_session_date(now_et))
     if dt.time(4, 0) <= t < dt.time(9, 30):
         return "premarket", "بيانات جلسة ما قبل الافتتاح"
-    if dt.time(9, 30) <= t < dt.time(16, 0):
+    # نص يوم (زي 24 ديسمبر) بيقفل 13:00، وكانت اللوحة بتقول «السوق مفتوح» لحد 16:00
+    if t >= dt.time(9, 30) and t.hour * 60 + t.minute < bh_session.close_min("US", d):
         return "open", "السوق مفتوح — بيانات لحظية قد تتأخر ~15 دقيقة"
     return "closed", _session_label(last_session_date(now_et))
 

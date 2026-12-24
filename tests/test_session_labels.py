@@ -90,6 +90,14 @@ class TheGateRefusesIt(unittest.TestCase):
         f = self.check(rows, session="last_session", preopenUpdated=0)
         self.assertEqual(f, [])
 
+class HalfDay(unittest.TestCase):
+    """24 ديسمبر 2026 بيقفل 13:00 نيويورك: اللوحة ما تقولش «السوق مفتوح» بعدها"""
+    def test_half_day_closes_at_one(self):
+        import us_screener
+        for day, hm, want in (((2026, 12, 24), (12, 59), "open"), ((2026, 12, 24), (13, 21), "closed"),
+                              ((2026, 12, 23), (13, 21), "open"), ((2026, 12, 23), (16, 0), "closed")):
+            self.assertEqual(us_screener.session_state(dt.datetime(*day, *hm))[0], want, (day, hm))
+
 
 if __name__ == "__main__":
     unittest.main()
