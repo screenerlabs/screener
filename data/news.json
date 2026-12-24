@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-24T12:55:32Z",
+ "generated_at": "2026-12-24T13:59:44Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-23",
   "phase": "premarket",
   "priceTime": null,
-  "fetchedAt": "2026-12-24T12:55:32Z"
+  "fetchedAt": "2026-12-24T13:59:44Z"
  },
- "updated": "2026-12-24T07:55:32.041542-05:00",
+ "updated": "2026-12-24T08:59:44.168349-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -492,13 +492,31 @@
      "at": "2026-12-23T16:01:25+00:00",
      "headline": "Lindblad sets plans to expand its fleet with the buyout looming",
      "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686126-lindblad-sets-plans-to-expand-its-fleet-with-the-buyout-looming?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+     "link": "https://seekingalpha.com/news/4686126-lindblad-sets-plans-to-expand-its-fleet-with-the-buyout-looming?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "الشركة عندها خطط تكبّر أسطولها في وقت فيه صفقة استحواذ قريبة. العنوان مش بيقول تكلفة التوسع ولا شروط الصفقة.",
+      "why_en": "The company plans to expand its fleet while a buyout is approaching. The headline gives neither the cost of the expansion nor the buyout terms.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-23T13:21:46+00:00",
      "headline": "Lindblad Expeditions To Add Two Expedition Ships Under 15-Year Charter Agreements, Boosting Cruise Capacity By More Than 25% Starting 2029",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64400309/lindblad-expeditions-add-two-expedition-ships-under-15-year-charter-agreements-boosting-cruise-capac"
+     "link": "https://www.benzinga.com/news/26/12/64400309/lindblad-expeditions-add-two-expedition-ships-under-15-year-charter-agreements-boosting-cruise-capac",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة هتضيف سفينتين بعقود إيجار 15 سنة، وده يزوّد السعة أكتر من 25%. بس الزيادة تبدأ في 2029، والعنوان مش بيقول تكلفة الإيجار.",
+      "why_en": "Two ships on 15-year charters will lift capacity by more than 25%. That only starts in 2029, and the headline does not give the charter cost.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T00:20:02+00:00",
@@ -545,17 +563,10 @@
    "name": "The Williams Companies, Inc."
   },
   "VMRK": {
-   "items": [
-    {
-     "at": "2026-12-17T12:58:41+00:00",
-     "headline": "JP Morgan Upgrades Vivmark Residential to Overweight, Maintains Price Target to $73",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64240663/jp-morgan-upgrades-vivmark-residential-overweight-maintains-price-target-73"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-17T12:58:41+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
    "name": "Vivmark Residential"
   },
   "OKE": {
@@ -648,26 +659,10 @@
    "name": "Linde plc"
   },
   "DTE": {
-   "items": [
-    {
-     "at": "2026-12-17T13:35:02+00:00",
-     "headline": "This Utility Is Raising Its Dividend 7% in 2027, Nearly Double the Pace of Others. The Reason Is Oracle and Google.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/utility-raising-its-dividend-7-2027-nearly-double-pace-others-reason-oracle-and-google",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال عن شركة كهرباء هتزود توزيعاتها 7% في 2027 وبيربط ده بـ Oracle وGoogle. العنوان مش بيذكر اسم الشركة.",
-      "why_en": "An article about a utility raising its dividend 7% in 2027, linking it to Oracle and Google. The headline doesn't name the utility.",
-      "basis": "headline",
-      "at": "2026-12-22T21:12:30+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-17T13:35:02+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
    "name": "DTE Energy Company"
   },
   "ARMK": {
@@ -750,19 +745,46 @@
      "at": "2026-12-23T03:37:54+00:00",
      "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval"
+     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
+      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T17:33:54+00:00",
      "headline": "Gilead gains approval of CAR T therapy anito-cel for multiple myeloma",
      "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "الشركة أخدت موافقة على علاج anito-cel لسرطان المايلوما المتعددة، وده يفتح باب بيع علاج جديد. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Gilead won approval for anito-cel, a cell therapy for multiple myeloma, so it can sell a new treatment. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T17:29:19+00:00",
      "headline": "B of A Securities Maintains Buy on Gilead Sciences, Raises Price Target to $186",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64384130/b-securities-maintains-buy-gilead-sciences-raises-price-target-186"
+     "link": "https://www.benzinga.com/news/26/12/64384130/b-securities-maintains-buy-gilead-sciences-raises-price-target-186",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "بنك أوف أمريكا رفع السعر المستهدف إلى 186 دولار وساب تقييم الشراء زي ما هو. ده تعديل في رأي محلل، مش خبر من الشركة.",
+      "why_en": "B of A raised its price target to $186 and kept its existing rating. This is a change in an analyst's view, not news from the company.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -776,7 +798,16 @@
      "at": "2026-12-18T16:33:26+00:00",
      "headline": "Truist Securities Maintains Buy on DexCom, Lowers Price Target to $96",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64301042/truist-securities-maintains-buy-dexcom-lowers-price-target-96"
+     "link": "https://www.benzinga.com/news/26/12/64301042/truist-securities-maintains-buy-dexcom-lowers-price-target-96",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "Truist خفّض السعر المستهدف إلى 96 دولار وساب التقييم زي ما هو. العنوان مش بيقول سبب التخفيض.",
+      "why_en": "Truist lowered its price target to $96 and kept its existing rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
@@ -786,6 +817,12 @@
   },
   "PAYX": {
    "items": [
+    {
+     "at": "2026-12-24T14:00:13+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109"
+    },
     {
      "at": "2026-12-23T18:11:43+00:00",
      "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
@@ -815,25 +852,10 @@
       "at": "2026-12-23T21:11:09+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-23T13:15:26+00:00",
-     "headline": "Baird Maintains Neutral on Paychex, Raises Price Target to $121",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64400207/baird-maintains-neutral-paychex-raises-price-target-121",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Baird رفع السعر المستهدف لـ 121 دولار بس ساب تقييمه المحايد زي ما هو. ده رأي محلل، مش خبر من الشركة.",
-      "why_en": "Baird raised its price target to $121 but kept its neutral rating. This is an analyst's view, not company news.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-23T18:11:43+00:00",
+   "newest": "2026-12-24T14:00:13+00:00",
    "note": null,
    "name": "Paychex, Inc."
   },
@@ -918,7 +940,16 @@
      "at": "2026-12-24T05:21:01+00:00",
      "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res"
+     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T14:15:55+00:00",
@@ -969,19 +1000,46 @@
      "at": "2026-12-23T17:54:44+00:00",
      "headline": "Top Midday Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-175444854.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-175444854.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي قايمة بالأسهم الأكتر صعودًا في نص اليوم، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
+      "why_en": "This is a list of midday gainers, not news about the company. The headline gives no reason for any move.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-23T12:11:11+00:00",
      "headline": "Top Premarket Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-121111448.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-121111448.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي قايمة بالأسهم الصاعدة قبل الافتتاح، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
+      "why_en": "This is a list of premarket gainers, not news about the company. The headline gives no reason for any move.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-22T21:43:14+00:00",
      "headline": "HeartCore Enterprises Signs US Distribution Deal With Japan's Cipher Core",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/technology/articles/heartcore-enterprises-signs-us-distribution-214314714.html"
+     "link": "https://finance.yahoo.com/technology/articles/heartcore-enterprises-signs-us-distribution-214314714.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "الشركة وقّعت اتفاق توزيع في أمريكا مع شركة Cipher Core اليابانية. العنوان مش بيذكر أي مبلغ، فصعب نعرف حجم الأثر.",
+      "why_en": "HeartCore signed a US distribution deal with Japan's Cipher Core. The headline gives no amount, so the size of the effect is unknown.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 4,
@@ -996,7 +1054,16 @@
      "at": "2026-12-24T12:01:54+00:00",
      "headline": "Top Premarket Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-120154525.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-120154525.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي قايمة بالأسهم الصاعدة قبل الافتتاح، مش خبر عن الشركة. العنوان مش بيذكر أي سبب.",
+      "why_en": "This is a list of premarket gainers, not news about the company. The headline gives no reason for any move.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 1,
@@ -1019,19 +1086,46 @@
      "at": "2026-12-23T22:19:38+00:00",
      "headline": "Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-221938421.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-23-221938421.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده ملخص لحركة السوق كله يوم 23 ديسمبر، والعنوان مش بيذكر MiMedx خالص.",
+      "why_en": "This is a summary of the whole market on Dec. 23. The headline does not mention MiMedx at all.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-22T23:01:22+00:00",
      "headline": "MiMedx Must Give up Hydrelix Distribution Rights to Acquire Sanara, FTC says",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/healthcare/articles/mimedx-must-hydrelix-distribution-rights-230122582.html"
+     "link": "https://finance.yahoo.com/healthcare/articles/mimedx-must-hydrelix-distribution-rights-230122582.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "هيئة المنافسة FTC اشترطت إن الشركة تتنازل عن حقوق توزيع Hydrelix عشان تشتري Sanara. العنوان مش بيقول المنتج ده بيمثل قد إيه من المبيعات.",
+      "why_en": "The FTC says MiMedx must give up Hydrelix distribution rights to buy Sanara. The headline does not say how much of its sales that product represents.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T23:00:00+00:00",
      "headline": "MIMEDX and Sanara MedTech Announce Termination of FTC Waiting Period in Connection with MIMEDX’s Proposed Acquisition of Sanara MedTech",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/mimedx-sanara-medtech-announce-termination-230000857.html"
+     "link": "https://finance.yahoo.com/healthcare/articles/mimedx-sanara-medtech-announce-termination-230000857.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "فترة الانتظار عند هيئة المنافسة FTC انتهت، وده يشيل عقبة تنظيمية قدام شراء MiMedx لشركة Sanara. العنوان مش بيقول ميعاد إتمام الصفقة.",
+      "why_en": "The FTC waiting period has ended, removing a regulatory hurdle to MiMedx's purchase of Sanara. The headline does not say when the deal will close.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 4,
@@ -1094,7 +1188,16 @@
      "at": "2026-12-23T10:07:09+00:00",
      "headline": "Rare Earth Stocks to Watch If China Tightens Supply Again",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-watch-china-100709534.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-watch-china-100709534.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده مقال عن أسهم المعادن النادرة عمومًا لو الصين شددت الإمداد تاني، مش خبر عن REalloys نفسها.",
+      "why_en": "This is a piece on rare-earth stocks in general if China tightens supply again. It is not news about REalloys itself.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 1,
@@ -1177,26 +1280,44 @@
   "CRML": {
    "items": [
     {
+     "at": "2026-12-24T13:51:43+00:00",
+     "headline": "Rare earth stocks sink as US-China trade truce extension eases worries of global supply",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rare-earths-stocks-sink-as-us-china-agree-to-extend-trade-truce-135143195.html"
+    },
+    {
      "at": "2026-12-24T12:37:07+00:00",
      "headline": "MP Materials, USA Rare Earth and Critical Metals compared: quality, optionality and risk",
      "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-usa-rare-earth-123707485.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-usa-rare-earth-123707485.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده مقال رأي بيقارن بين تلات شركات معادن نادرة، ومنهم Critical Metals. العنوان مفيهوش حدث جديد.",
+      "why_en": "This is an opinion piece comparing three rare-earth companies, including Critical Metals. The headline reports no new event.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-24T12:02:40+00:00",
      "headline": "USA Rare Earth Stock Went From Up 25% to Down 7% After Hours",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-went-120240162.html"
-    },
-    {
-     "at": "2026-12-24T06:11:19+00:00",
-     "headline": "Critical Metals (CRML) Stock Looks Undervalued Despite Its 74% Slide",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-crml-stock-looks-061119830.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-went-120240162.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الخبر عن حركة سهم شركة تانية هي USA Rare Earth، والعنوان مش بيذكر Critical Metals ولا سبب الحركة.",
+      "why_en": "The story is about another company's shares, USA Rare Earth. The headline does not mention Critical Metals or the reason for the move.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 8,
-   "newest": "2026-12-24T12:37:07+00:00",
+   "newest": "2026-12-24T13:51:43+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "gainer": true
@@ -1215,19 +1336,46 @@
      "at": "2026-12-23T22:00:56+00:00",
      "headline": "What Needs To Be True To Buy Bloom Energy Stock?",
      "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/needs-true-buy-bloom-energy-220056271.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/needs-true-buy-bloom-energy-220056271.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده مقال رأي عن شركة تانية هي Bloom Energy، والعنوان مش بيذكر Eos خالص.",
+      "why_en": "This is an opinion piece about another company, Bloom Energy. The headline does not mention Eos at all.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-22T14:05:20+00:00",
      "headline": "Eos Energy Enterprises Agrees to Sell Up to $165 million of Production Tax Credits",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/eos-energy-enterprises-agrees-sell-140520269.html"
+     "link": "https://finance.yahoo.com/energy/articles/eos-energy-enterprises-agrees-sell-140520269.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة عملت اتفاق لبيع إعفاءات ضريبية على الإنتاج بقيمة تصل إلى 165 مليون دولار، وده يجيب لها سيولة. الرقم ده حد أقصى، والمبلغ الفعلي ممكن يبقى أقل.",
+      "why_en": "Eos agreed to sell up to $165 million of production tax credits, which brings in cash. The figure is a maximum, so the actual amount may be lower.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:32+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T13:30:00+00:00",
      "headline": "Eos Energy to Receive Up to $148.5 Million in Net Proceeds Through Sale of Section 45X Production Tax Credits",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/energy/articles/eos-energy-receive-148-5-133000017.html"
+     "link": "https://finance.yahoo.com/energy/articles/eos-energy-receive-148-5-133000017.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة هتاخد صافي لحد 148.5 مليون دولار من بيع إعفاءات ضريبية، وده مصدر سيولة. الرقم حد أقصى، والعنوان مش بيقول مواعيد الاستلام.",
+      "why_en": "Eos will receive up to $148.5 million net from selling tax credits, a source of cash. The figure is a maximum, and the headline does not give the timing.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 3,
@@ -1242,7 +1390,16 @@
      "at": "2026-12-22T21:05:00+00:00",
      "headline": "Boost Run Appoints CME Group Director, Former Deloitte Partner Kathryn Benesh and Chief Financial Officer Erik Guckel to Board of Directors",
      "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/boost-run-appoints-cme-group-210500395.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/boost-run-appoints-cme-group-210500395.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الشركة عيّنت عضوين في مجلس الإدارة، واحد منهم المدير المالي بتاعها. ده خبر تعيينات ومفيهوش أرقام عن الشغل.",
+      "why_en": "Boost Run named two people to its board, one of them its chief financial officer. This is an appointment notice with no business figures.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
@@ -1359,7 +1516,16 @@
      "at": "2026-12-24T00:03:18+00:00",
      "headline": "Almonty Industries Stock Jumps as Sangdong Tungsten Plant Reaches Steady State",
      "source": "InvestorsHub",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-stock-jumps-sangdong-000318468.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/almonty-industries-stock-jumps-sangdong-000318468.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "مصنع التنجستن في Sangdong وصل لمرحلة تشغيل مستقرة، وده خطوة مهمة في الإنتاج. العنوان مش بيذكر كميات ولا إيرادات.",
+      "why_en": "The Sangdong tungsten plant has reached steady-state operation, an important production step. The headline gives no volumes or revenue.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-23T19:12:38+00:00",
