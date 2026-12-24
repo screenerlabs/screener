@@ -385,7 +385,7 @@ body.strat-adv #filt,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-a
 .advbox h2{font-size:21px;margin:14px 0 6px}.advbox h2 small{font-size:13px;color:var(--mute);font-weight:500;margin-inline-start:6px}
 .advbox .rules{margin:0 0 10px;padding-inline-start:18px;font-size:13.5px;line-height:1.7}
 .advbox .why{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}.advbox .why li{padding:6px 0;border-bottom:1px dashed var(--line)}
-.dayform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.dayform input{width:110px}.dayform .tvl{font-size:13px;margin-inline-start:auto}.daybar.lockd{background:color-mix(in srgb,var(--down) 14%,transparent)}.dayheads{margin:4px 0 6px;padding-inline-start:4px;list-style:none}.dayheads li{padding:2px 0}
+.readchat{display:block;text-align:center;padding:13px 16px;border-radius:12px;background:var(--acc);color:#160d09;font-weight:700;text-decoration:none}.dayform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.dayform input{width:110px}.dayform .tvl{font-size:13px;margin-inline-start:auto}.daybar.lockd{background:color-mix(in srgb,var(--down) 14%,transparent)}.dayheads{margin:4px 0 6px;padding-inline-start:4px;list-style:none}.dayheads li{padding:2px 0}
 .pick .chip.cat{background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up);font-weight:700}
 .pacts.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .pacts.two .go,.pacts.two .go2{width:100%;justify-content:center}
@@ -1706,6 +1706,11 @@ function readResume() {
   const me = state.read = { t: w.t, mk: w.mk, st: "load", id: w.id, since: w.since };
   renderRead(); readPoll(me);
 }
+/* من غير أي إعداد: لينك بيفتح شات في Claude بحساب صاحب الجهاز والطلب مكتوب فيه، ونسخة منه في الحافظة لو التطبيق فتح الشات فاضي */
+const readChatText = (t, mk) => L(`دوّر على الويب على آخر أخبار سهم ${t} (${mk === "EGX" ? "البورصة المصرية" : "البورصة الأمريكية"}) في آخر 7 أيام، وسبب حركته لو اتحرك جامد. شوف كمان طرح الأسهم والنتايج والصفقات وقرارات الجهات الرقابية ووقف التداول. اكتبلي بالمصري البسيط: ملخص في سطرين، وبعده أهم 3 أخبار بالكتير، كل خبر بتاريخه ومصدره ولينكه وتأثيره المحتمل وليه. لو مفيش خبر عن الشركة قول كده بوضوح، وما تقولش سبب للحركة غير لو مصدر قاله. شرح بس، من غير نصيحة شراء أو بيع.`,
+  `Search the web for the latest news on the stock ${t} (${mk === "EGX" ? "Egyptian Exchange" : "US market"}) from the last 7 days, and the reason if it moved sharply. Include share offerings, results, deals, regulators and trading halts. Give a two-line summary, then at most the 3 most important items, each with its date, source, link, likely effect and why. If there is no company news, say so plainly, and give a reason for the move only if a source states it. Explain only: no advice to buy or sell.`);
+const readChatLink = (t, mk) => `<p><a class="readchat" data-readchat="${esc(t)}" href="https://claude.ai/new?q=${encodeURIComponent(readChatText(t, mk))}" target="_blank" rel="noopener">${L("اقرا أخبار", "Read the news on")} <bdi>${esc(t)}</bdi> ${L("في Claude", "in Claude")}</a></p>
+    <p class="small">${L("هيفتح شات والطلب مكتوب فيه: دوس إرسال. لو فتح فاضي، الصق الطلب: بيتنسخ لوحده لما تدوس.", "It opens a chat with the request written in it: press send. If it opens empty, paste it: the request is copied when you tap.")}</p>`;
 const readOf = (t, mk) => state.read && state.read.t === t && state.read.mk === mk && state.read.st !== "err" ? state.read : null;
 function readHTML() {
   const r = state.read;
@@ -1716,10 +1721,11 @@ function readHTML() {
   if (r.st === "load") body = `<p class="small"><span class="spin"></span> ${r.id ? L("Claude بيدوّر على آخر الأخبار ويقراها. ممكن ياخد دقيقة أو أكتر، والرد هيظهر هنا لوحده.", "Claude is searching for the latest news and reading it. It can take a minute or more; the answer appears here by itself.") : L("بيدوّر على آخر الأخبار ويقراها…", "Searching for the latest news and reading it…")}</p>`;
   else if (r.st === "err" && r.reason === "need_pass") return `<section class="advbox">${head}<p class="small">${L("اكتب كلمة سر القراية مرة واحدة على الجهاز ده.", "Enter the reading password once on this device.")}</p>
     <div class="dayform"><input id="readPass" type="password" autocomplete="off" aria-label="${L("كلمة سر القراية", "Reading password")}"><button type="button" data-readpass="${esc(r.t)}">${L("اقرا", "Read")}</button><button type="button" data-readnews="">${L("اقفل", "Close")}</button></div></section>`;
-  else if (r.st === "err") body = `<p class="small down"><b>${({ not_set_up: L("القراية وقت الطلب لسه ما اتفعّلتش: ناقص رمز التشغيل في السيرفر.", "On-demand reading isn't on yet: the server has no start token."),
+  else if (r.st === "err" && r.reason === "not_set_up") return `<section class="advbox"><h2>${L("أخبار", "News")}: <bdi>${esc(r.t)}</bdi></h2>${readChatLink(r.t, r.mk)}<div class="dayform"><button type="button" data-readnews="">${L("اقفل", "Close")}</button></div></section>`;
+  else if (r.st === "err") body = `<p class="small down"><b>${({
     bad_token: L("رمز التشغيل في السيرفر مرفوض.", "The server's start token was refused."), limit: L("وصلت لحد القرايات دلوقتي. جرّب بعد شوية.", "The reading limit is reached for now. Try again later."),
     late: L("Claude ما ردّش في 12 دقيقة، فمش معروف لو فيه خبر. جرّب تاني.", "Claude didn't answer in 12 minutes, so it's unknown whether there is news. Try again.") })[r.reason]
-    || L("القراية ما كملتش، فمش معروف لو فيه خبر. جرّب تاني.", "The reading didn't finish, so it's unknown whether there is news. Try again.")}</b></p>`;
+    || L("القراية ما كملتش، فمش معروف لو فيه خبر. جرّب تاني.", "The reading didn't finish, so it's unknown whether there is news. Try again.")}</b></p>${OUTSIDE ? readChatLink(r.t, r.mk) : ""}`;
   else {
     const sum = L(r.sum_ar, r.sum_en);
     body = (sum ? `<p class="small">${esc(sum)}</p>` : "") + (r.items.length ? "" : `<p class="small"><b>${L("ملقاش خبر عن السهم في آخر 7 أيام.", "It found no news on the stock in the last 7 days.")}</b></p>`)
@@ -5261,7 +5267,8 @@ $("stratSel").addEventListener("change", () => {
 });
 $("oneBtn").addEventListener("click", analyzeOne);
 $("readBox").addEventListener("click", e => {
-  const b = e.target.closest("[data-readnews]"), p = e.target.closest("[data-readpass]");
+  const b = e.target.closest("[data-readnews]"), p = e.target.closest("[data-readpass]"), c = e.target.closest("[data-readchat]");
+  if (c) { try { navigator.clipboard.writeText(readChatText(c.dataset.readchat, cfg().mkt)).catch(() => {}); } catch (er) {} return; }   /* اللينك نفسه بيفتح عادي */
   if (p) { const v = $("readPass").value.trim(); if (!v) return; try { localStorage.setItem("bh.readpass", v); } catch (er) {} readNews(p.dataset.readpass, cfg().mkt); }
   else if (b && b.dataset.readnews) readNews(b.dataset.readnews, cfg().mkt, true);
   else if (b) { state.read = null; render(); }
