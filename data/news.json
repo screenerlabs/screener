@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-24T21:19:47Z",
+ "generated_at": "2026-12-24T21:58:58Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-24T21:19:47Z"
+  "fetchedAt": "2026-12-24T21:58:58Z"
  },
- "updated": "2026-12-24T16:19:47.217251-05:00",
+ "updated": "2026-12-24T16:58:58.585112-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -93,34 +93,12 @@
       "at": "2026-12-24T17:12:36+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-17T21:39:55+00:00",
-     "headline": "CubeSmart raises quarterly dividend by 1.9% to  $0.54/share",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4684145-cubesmart-raises-quarterly-dividend-by-19-to-054share?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "routine",
-      "dir": "up",
-      "why_ar": "زيادة بسيطة 1.9% في التوزيع الربع سنوي، ليوصل 0.54 دولار للسهم.",
-      "why_en": "A small 1.9% increase in the regular quarterly dividend, to $0.54 a share.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-21T12:55:28+00:00",
    "note": null,
    "name": "CubeSmart"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
   },
   "ADC": {
    "items": [],
@@ -135,6 +113,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Consolidated Edison, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "STAG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "STAG Industrial, Inc."
   },
   "ALL": {
    "items": [
@@ -174,19 +166,12 @@
    "note": null,
    "name": "The Allstate Corporation"
   },
-  "ELS": {
+  "RPRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "STAG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "STAG Industrial, Inc."
+   "name": "Royalty Pharma plc"
   },
   "BRX": {
    "items": [],
@@ -195,26 +180,12 @@
    "note": "no news in the last 7 days",
    "name": "Brixmor Property Group Inc."
   },
-  "RPRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
-  },
   "REXR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
   },
   "AM": {
    "items": [],
@@ -223,28 +194,12 @@
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
   },
-  "VRNS": {
-   "items": [
-    {
-     "at": "2026-12-22T21:29:35+00:00",
-     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
-      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T21:29:35+00:00",
-   "note": null,
-   "name": "Varonis Systems, Inc."
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
   },
   "CUZ": {
    "items": [
@@ -269,12 +224,28 @@
    "note": null,
    "name": "Cousins Properties Incorporated"
   },
-  "TRV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Travelers Companies, Inc."
+  "VRNS": {
+   "items": [
+    {
+     "at": "2026-12-22T21:29:35+00:00",
+     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
+      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
+      "basis": "headline",
+      "at": "2026-12-23T13:11:10+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T21:29:35+00:00",
+   "note": null,
+   "name": "Varonis Systems, Inc."
   },
   "PFGC": {
    "items": [],
@@ -289,6 +260,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sotera Health Company"
+  },
+  "TRV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Travelers Companies, Inc."
   },
   "PLD": {
    "items": [],
@@ -364,6 +342,13 @@
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
   },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vivmark Residential"
+  },
   "BILL": {
    "items": [],
    "count": 0,
@@ -379,41 +364,10 @@
    "name": "ONEOK, Inc."
   },
   "HST": {
-   "items": [
-    {
-     "at": "2026-12-17T21:36:34+00:00",
-     "headline": "Host Hotels forms joint ventures for two Charlotte hotels",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/host-hotels-forms-joint-ventures-for-two-charlotte-hotels-93CH-5093679",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الشركة دخلت شراكات في فندقين في شارلوت. العنوان مش قايل المبلغ ولا العائد المتوقع.",
-      "why_en": "The company formed joint ventures for two Charlotte hotels. The headline does not give the amount or the expected return.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-17T21:30:45+00:00",
-     "headline": "Host Hotels & Resorts Announces $104M Investment In Joint Ventures With White Lodging For 50% Of Westin Charlotte, 30% Of JW Marriott Charlotte",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64278200/host-hotels-resorts-announces-104m-investment-joint-ventures-white-lodging-50-westin-charlotte-30-jw",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الشركة بتستثمر 104 مليون دولار في شراكات مع White Lodging: نص فندق Westin و30% من JW Marriott في شارلوت. العائد مش مذكور.",
-      "why_en": "The company is investing $104M in ventures with White Lodging for 50% of the Westin and 30% of the JW Marriott in Charlotte. The return is not stated.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-17T21:36:34+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
   },
   "LNT": {
@@ -469,13 +423,6 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
   "DXCM": {
    "items": [
     {
@@ -498,6 +445,13 @@
    "newest": "2026-12-18T16:33:26+00:00",
    "note": null,
    "name": "DexCom, Inc."
+  },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "DTE": {
    "items": [],
@@ -665,20 +619,6 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
-  },
   "INCY": {
    "items": [
     {
@@ -732,6 +672,27 @@
    "note": null,
    "name": "Incyte Corporation"
   },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "VIK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viking Holdings Ltd"
+  },
   "UNP": {
    "items": [
     {
@@ -777,19 +738,12 @@
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
   },
-  "VIK": {
+  "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
-  "CZR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Caesars Entertainment, Inc."
+   "name": "HDFC Bank Limited"
   },
   "SGLY": {
    "items": [],
@@ -1229,10 +1183,56 @@
    "gainer": true
   },
   "QXL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-24T13:00:00+00:00",
+     "headline": "Quantum X Labs Introduces Electrode-Free All-Optical Gyroscope Design for GPS-Independent Navigation",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-introduces-electrode-130000071.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "الشركة قدمت تصميم جديد لجيروسكوب ضوئي للملاحة من غير GPS. لسه تصميم، والعنوان مفيهوش عملاء ولا مبيعات.",
+      "why_en": "The company introduced a new optical gyroscope design for navigation without GPS. It is a design; no customers or sales are mentioned.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T22:02:26+00:00",
+     "headline": "Taurus Gold Corp. (CSE: TAUR) Secures Quantum Technology Licenses Amidst Business Transition",
+     "source": "CanadianMarkets.news",
+     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-corp-cse-taur-220226763.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر عن شركة Taurus Gold اللي أخدت تراخيص تكنولوجيا كمية. العنوان مش بيوضح دور الشركة دي ولا المبلغ.",
+      "why_en": "The story is about Taurus Gold getting quantum technology licenses. The headline does not explain this company's role or any amount.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-22T22:00:00+00:00",
+     "headline": "Taurus Gold Announces Execution of License Agreements for Quantum Gyroscope and Quantum Cybersecurity Technologies in Connection with Proposed Change of Business",
+     "source": "TMX Newsfile",
+     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-announces-execution-license-220000561.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر عن Taurus Gold وتوقيع تراخيص جيروسكوب وأمن سيبراني كمي. العنوان مش بيقول مين صاحب التراخيص ولا قيمتها.",
+      "why_en": "The story is about Taurus Gold signing quantum gyroscope and cybersecurity licenses. The headline names neither the licensor nor the value.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T13:00:00+00:00",
+   "note": null,
    "name": "Quantum X Labs Inc.",
    "gainer": true
   },
@@ -1384,10 +1384,26 @@
    "gainer": true
   },
   "NTH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-21T13:30:00+00:00",
+     "headline": "Nth Cycle CEO Appointed to Federal Industry Trade Advisory Committee on Critical Minerals and Nonferrous Metals",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/economy/policy/articles/nth-cycle-ceo-appointed-federal-133000779.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تعيين الرئيس التنفيذي في لجنة استشارية حكومية للمعادن. مفيش عقد ولا تمويل مذكور.",
+      "why_en": "The CEO was appointed to a federal advisory committee on minerals. No contract or funding is mentioned.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T13:30:00+00:00",
+   "note": null,
    "name": "Nth Cycle Holdings, Inc.",
    "gainer": true
   },
