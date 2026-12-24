@@ -360,7 +360,7 @@ def main():
         return 0
 
     tickers = [p["t"] for p in pool]
-    intraday = download(tickers, period="5d", interval="5m", prepost=True)
+    intraday = download(tickers, interval="5m", prepost=True, **bh_session.yf_span(days=5))
     log(f"  5-minute bars: {len(intraday)} of {len(tickers)} tickers")
 
     # الإقفال السابق: آخر إقفال يومي قبل الجلسة

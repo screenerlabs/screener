@@ -106,6 +106,19 @@ def is_copy(pre, board):
     return seen >= COPY_MIN and same >= seen * COPY_RATIO
 
 
+def yf_span(now=None, days=1):
+    """مدى شموع ما قبل الفتح لـ yfinance. من 4:00 لـ 9:30 الصبح Yahoo ممكن يرجّع period=1d أو 5d من غير النهارده خالص
+    (حصل 24 ديسمبر)، فبنطلبه بوقت بداية ونهاية. برّه الوقت ده period العادي."""
+    now = (now or dt.datetime.now(UTC)).astimezone(TZ["US"])
+    m = now.hour * 60 + now.minute
+    if not (is_session("US", now.date()) and PRE_FROM <= m < OPEN["US"]):
+        return {"period": "%dd" % days}
+    first = now.date()
+    for _ in range(days - 1):
+        first = prev_session("US", first)
+    return {"start": dt.datetime.combine(first, dt.time(4), TZ["US"]), "end": now + dt.timedelta(minutes=5)}
+
+
 def preopen_problem(pre, board=None):
     """عيب في الملف نفسه (من غير مقارنة بالساعة)، أو None."""
     s = (pre or {}).get("dataSession")

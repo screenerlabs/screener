@@ -485,8 +485,14 @@ function fillLastClose(interval, ts, q, meta) {
 }
 /* آخر إقفال رسمي قبل السعر المعروض. برّه الجلسة هو regularMarketPrice، وpreviousClose بيبقى الجلسة اللي قبلها */
 const lastClose = q => (q.marketState === "REGULAR" ? q.regularMarketPreviousClose : q.regularMarketPrice) ?? null;
+/* من 4:00 لـ 9:30 الصبح Yahoo ممكن يرجّع range=1d بشموع امبارح من غير النهارده خالص (حصل 24 ديسمبر)، فبنطلب النهارده بالوقت */
+function daySpan(interval, range, pre) {
+  const now = Math.floor(Date.now() / 1000), hm = nyHM(now), wd = new Date(now * 1000).toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short" });
+  if (!pre || interval !== "5m" || range !== "1d" || hm < "04:00" || hm >= "09:30" || /Sat|Sun/.test(wd)) return `range=${range}`;
+  return `period1=${now - now % 60 - (+hm.slice(0, 2) - 4) * 3600 - +hm.slice(3) * 60}&period2=${now + 60}`;
+}
 async function dayChart(t, interval, range, pre) {
-  const r = await dayJ(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=${pre ? "true" : "false"}`);
+  const r = await dayJ(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&${daySpan(interval, range, pre)}&includePrePost=${pre ? "true" : "false"}`);
   const c = r.chart.result[0], q = c.indicators.quote[0], ts = c.timestamp || [];
   fillLastClose(interval, ts, q, c.meta);
   return ts.map((x, i) => [x, q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(r => r[1] != null && r[2] != null && r[3] != null && r[4] != null);
@@ -569,8 +575,10 @@ async function shortScanRoute() {
 /* ---------- سهم واحد لحظي (خانة «حلّل» في Gainers وMost Active): أي تكر، مش بس اللي في القوايم ----------
    نفس شكل صفوف momScan عشان الكارت يتحسب بنفس القواعد. أي مصدر ما ردّش بيتكتب في missing بدل ما يبان إنه «مفيش». */
 async function dayChartFull(t, interval, range, pre) {
-  const j = await yget(`${YAHOO}/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&range=${range}&includePrePost=${pre ? "true" : "false"}`);
-  const c = (((j || {}).chart || {}).result || [])[0];
+  const span = daySpan(interval, range, pre), get = s => yget(`${YAHOO}/v8/finance/chart/${encodeURIComponent(t)}?interval=${interval}&${s}&includePrePost=${pre ? "true" : "false"}`);
+  const first = j => (((j || {}).chart || {}).result || [])[0];
+  let c = first(await get(span));
+  if (!/^range/.test(span) && !((c || {}).timestamp || []).length) c = first(await get(`range=${range}`));   // ما اتداولش قبل الفتح: شموع آخر جلسة
   if (!c) throw new Error("no chart");
   const q = (((c.indicators || {}).quote || [])[0]) || {}, ts = c.timestamp || [];
   fillLastClose(interval, ts, q, c.meta);
