@@ -114,10 +114,10 @@
     if (mAdv) {
       return fetch(WORKER + "/advScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     }
+    var mw = p.match(/^Watchlist:\s*([A-Za-z.,\- ]+)$/m);
+    var wq = mw ? "&w=" + encodeURIComponent(mw[1].split(",").map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).join(",")) : "";
     var mMom = p.match(/^\[BH:momScan\]/i);
     if (mMom) {
-      var mw = p.match(/^Watchlist:\s*([A-Za-z.,\- ]+)$/m);
-      var wq = mw ? "&w=" + encodeURIComponent(mw[1].split(",").map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).join(",")) : "";
       var mom = function (from) { return fetch(WORKER + "/momScan?t=x" + wq + (from ? "&from=" + from : ""), { cache: "no-store" }).then(function (r) { return r.json(); }); };
       /* السيرفر بيرجّع 8 أسهم في المرة: لو المطابق أكتر بنجيب الباقي (لحد 24)، عشان سهم مطابق ما يتشالش من القايمة */
       return mom(0).then(function (a) {
@@ -140,7 +140,7 @@
     var mGet = p.match(/^\[BH:readGet\s+([A-Za-z0-9.\-]{1,12})\s+(US|EGX)\s+([a-z0-9]+)\]/);
     if (mGet) return fetch(WORKER + "/readGet?t=" + encodeURIComponent(mGet[1].toUpperCase()) + "&m=" + mGet[2] + "&id=" + mGet[3], { cache: "no-store" }).then(function (r) { return r.json(); });
     var mPre = p.match(/^\[BH:preScan\]/i);
-    if (mPre) return fetch(WORKER + "/preScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+    if (mPre) return fetch(WORKER + "/preScan?t=x" + wq, { cache: "no-store" }).then(function (r) { return r.json(); });
     var mFade = p.match(/^\[BH:fadeScan\]/i);
     if (mFade) return fetch(WORKER + "/fadeScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mSh = p.match(/^\[BH:shortScan\]/i);

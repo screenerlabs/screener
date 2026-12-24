@@ -3868,16 +3868,22 @@ const tvLayoutId = v => {
 };
 let TV_LAYOUT = null; try { const v = localStorage.getItem(TVL); if (/^[A-Za-z0-9]{8}$/.test(v || "")) TV_LAYOUT = v; } catch (e) {}
 const tvLink = (t, mk, iv) => "https://www.tradingview.com/chart/" + (TV_LAYOUT ? TV_LAYOUT + "/" : "") + "?symbol=" + encodeURIComponent((mk || cfg().mkt) === "EGX" ? "EGX:" + t : String(t).replace("-", ".")) + "&interval=" + (iv || "D");   /* نفس فريم شارت الكارت: يومي، والجاينرز 5 دقايق */
-const dayWatch = () => (state.daypre?.rows || []).filter(r => r.ok && !(r.cat && (r.cat.offering || r.cat.bankrupt))).slice(0, 10).map(r => r.t);
+/* الأسهم اللي على الشاشة دلوقتي بتتبعت مع الفحص، عشان سهم Yahoo نسيه في مرة ما يختفيش */
+const dayWatch = (...keys) => {
+  const rows = keys.flatMap(k => (state[k]?.date === today() ? state[k].rows || [] : [])).filter(r => r.ok);
+  const late = r => !!(r.cat && (r.cat.offering || r.cat.bankrupt));   /* معروضة هي كمان، فبتتبعت بس في الآخر */
+  return [...new Set([...rows.filter(r => !late(r)), ...rows.filter(late)].map(r => r.t))].slice(0, 12);
+};
 function momScanPrompt() {
-  const w = dayWatch();
+  const w = dayWatch("daypre", "daylong");
   return `[BH:momScan] Today is ${today()} (user is in Cairo).${w.length ? `\nWatchlist: ${w.join(",")}\nAlways include these watchlist tickers first (prepared before the open).` : ""} US stocks only (NYSE/NASDAQ common stocks; no OTC, ETFs, warrants, rights or units). Use web search (finance.yahoo.com/gainers, stockanalysis.com/markets/gainers, nasdaq.com) to list today's biggest gainers priced $1 to $20 that are up 10% or more today, plus stocks that OPENED 10% or more above yesterday's close. Up to 15 stocks.
 For each: price, previous close, open, change %, today's 5-minute bars [unix seconds, open, high, low, close, volume] (regular hours, oldest first; empty if not available), the last 60 daily bars ["YYYY-MM-DD",o,h,l,c,v] ending yesterday (needed for the 50-day average), today's news headlines (title, time, publisher, url, tone "pos"/"neg"/"neutral" for the stock), and SEC filings of the last 30 days (form, filed date, 8-K items) so share offerings (424B, S-1, S-3) and bankruptcy (8-K item 1.03) show.
 Only real numbers and items from sources; never invent; null or [] when unknown.
 Return ONLY JSON: {"asOf":"","stocks":[{"ticker":"","name":"","price":null,"prevClose":null,"open":null,"changePct":null,"bars5m":[[0,0,0,0,0,0]],"daily":[["YYYY-MM-DD",0,0,0,0,0]],"news":[{"title":"","time":"","publisher":"","url":"","tone":"neutral"}],"filings":[{"form":"","filed":"YYYY-MM-DD","items":""}]}]}`;
 }
 function preScanPrompt() {
-  return `[BH:preScan] Today is ${today()} (user is in Cairo). US stocks only (NYSE/NASDAQ common stocks; no OTC, ETFs, warrants, rights or units). Pre-market watchlist: use web search (finance.yahoo.com, stockanalysis.com/markets/premarket/gainers, nasdaq.com pre-market) to list stocks trading in the PRE-MARKET 10% or more above yesterday's close, pre-market price $1 to $20. If the pre-market hasn't started yet (evening in New York), use after-hours prices instead and set "session":"post". Up to 15 stocks.
+  const w = dayWatch("daypre");
+  return `[BH:preScan] Today is ${today()} (user is in Cairo).${w.length ? `\nWatchlist: ${w.join(",")}\n` : ""} US stocks only (NYSE/NASDAQ common stocks; no OTC, ETFs, warrants, rights or units). Pre-market watchlist: use web search (finance.yahoo.com, stockanalysis.com/markets/premarket/gainers, nasdaq.com pre-market) to list stocks trading in the PRE-MARKET 10% or more above yesterday's close, pre-market price $1 to $20. If the pre-market hasn't started yet (evening in New York), use after-hours prices instead and set "session":"post". Up to 15 stocks.
 For each: yesterday's close, pre-market (or after-hours) price, change %, pre-market high, low and volume, average daily volume (10 days), float shares, the last 60 daily bars ["YYYY-MM-DD",o,h,l,c,v], recent news headlines (title, time, publisher, url, tone "pos"/"neg"/"neutral" for the stock), and SEC filings of the last 30 days (form, filed date, 8-K items) so share offerings (424B, S-1, S-3) and bankruptcy (8-K item 1.03) show.
 Only real numbers and items from sources; never invent; null or [] when unknown.
 Return ONLY JSON: {"asOf":"","session":"pre","stocks":[{"ticker":"","name":"","prevClose":null,"prePrice":null,"preChgPct":null,"preHigh":null,"preLow":null,"preVol":null,"avgVol10d":null,"floatShares":null,"session":"pre","preTime":"","daily":[["YYYY-MM-DD",0,0,0,0,0]],"news":[{"title":"","time":"","publisher":"","url":"","tone":"neutral"}],"filings":[{"form":"","filed":"YYYY-MM-DD","items":""}]}]}`;
