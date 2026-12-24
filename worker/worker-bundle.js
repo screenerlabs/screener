@@ -712,7 +712,7 @@ async function dayGainers() {
     try {
       const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
       for (const q of r.finance.result[0].quotes || []) {
-        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || /^[A-Z]{4}[WRU]$/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         out.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "", price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null,
           open: q.regularMarketOpen ?? null, changePct: q.regularMarketChangePercent ?? null, exchange: q.fullExchangeName || "",
           dollar: q.regularMarketPrice * Math.max(q.regularMarketVolume || 0, q.averageDailyVolume3Month || 0) || null });
@@ -917,7 +917,7 @@ async function preScanRoute() {
     try {
       const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
       for (const q of r.finance.result[0].quotes || []) {
-        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || /^[A-Z]{4}[WRU]$/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         if (!pool.has(q.symbol)) pool.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "",
           price: q.regularMarketPrice ?? null, prevClose: lastClose(q), preChg: q.preMarketChangePercent ?? q.postMarketChangePercent ?? null, changePct: q.regularMarketChangePercent ?? null,
           avgVol10d: q.averageDailyVolume10Day ?? null, floatShares: q.floatShares ?? null, sharesOutstanding: q.sharesOutstanding ?? null });
@@ -1040,7 +1040,7 @@ async function fadeScanRoute(url) {
     try {
       const r = await dayJ(`https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=${id}&count=100`);
       for (const q of r.finance.result[0].quotes || []) {
-        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+        if (!q.symbol || /[^A-Z.\-]/.test(q.symbol) || /^[A-Z]{4}[WRU]$/.test(q.symbol) || (q.quoteType && q.quoteType !== "EQUITY")) continue;
         if (!pool.has(q.symbol)) pool.set(q.symbol, { ticker: q.symbol, name: q.shortName || q.longName || "",
           price: q.regularMarketPrice ?? null, prevClose: q.regularMarketPreviousClose ?? null, changePct: q.regularMarketChangePercent ?? null,
           avgVol10d: q.averageDailyVolume10Day ?? null, floatShares: q.floatShares ?? null });
