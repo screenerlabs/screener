@@ -502,7 +502,16 @@ async function dayChart(t, interval, range, pre) {
   fillLastClose(interval, ts, q, c.meta);
   return ts.map((x, i) => [x, q.open[i], q.high[i], q.low[i], q.close[i], q.volume[i]]).filter(r => r[1] != null && r[2] != null && r[3] != null && r[4] != null);
 }
-const dayNy = sec => new Date(sec * 1000).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+/* توقيت نيويورك بالحساب مش بـtoLocaleString: كانت بتتنده لكل شمعة، وواخدة أغلب وقت المعالج لحد ما Cloudflare يرفض الطلب (1102).
+   التوقيت الصيفي: من تاني حد في مارس 07:00 UTC لأول حد في نوفمبر 06:00 UTC */
+const NY_DST = {};
+function nyIso(sec) {
+  const y = new Date(sec * 1000).getUTCFullYear();
+  const sun = (month, nth, hour) => { const wd = new Date(Date.UTC(y, month, 1)).getUTCDay(); return Date.UTC(y, month, 1 + (7 - wd) % 7 + 7 * (nth - 1), hour) / 1000; };
+  const [a, b] = NY_DST[y] || (NY_DST[y] = [sun(2, 2, 7), sun(10, 1, 6)]);
+  return new Date((sec - (sec >= a && sec < b ? 4 : 5) * 3600) * 1000).toISOString();
+}
+const dayNy = sec => nyIso(sec).slice(0, 10), nyHMS = sec => nyIso(sec).slice(11, 19);
 async function dayDaily(t) {
   const rows = await dayChart(t, "1d", "1y"), today = dayNy(Date.now() / 1000);
   return rows.map(r => [dayNy(r[0]), r[1], r[2], r[3], r[4], r[5] ?? 0]).filter(r => r[0] < today);
@@ -590,7 +599,7 @@ async function dayChartFull(t, interval, range, pre) {
   const rows = ts.map((x, i) => [x, (q.open || [])[i], (q.high || [])[i], (q.low || [])[i], (q.close || [])[i], (q.volume || [])[i]]).filter(r => r.slice(1, 5).every(v => v != null));
   return { meta: c.meta || {}, rows };
 }
-const nyHM = sec => new Date(sec * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const nyHM = sec => nyIso(sec).slice(11, 16);
 const FEED_DAYS = 4;
 async function yahooHeads(t) {
   const r = await yget(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(t)}&newsCount=10&quotesCount=0`, 5000);
@@ -763,7 +772,7 @@ async function fadeScanDate(date, syms, mind) {
       const avgVol10d = last10.reduce((a, r) => a + (r[5] || 0), 0) / last10.length;
       const all = (await dayChart(t0, "5m", "1mo", true)).filter(b => dayNy(b[0]) === date);
       if (!all.length) continue;
-      const pre = all.filter(b => new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }) < "09:30");
+      const pre = all.filter(b => nyHMS(b[0]) < "09:30");
       const ext = pre.length ? pre : all;
       if (pre.length) preCount++;
       const last = ext[ext.length - 1], price = last[4];
@@ -799,7 +808,7 @@ async function fadeCheckRoute(t) {
   const bars = await dayChart(t, "5m", "1d", true);
   const todayNy = dayNy(Date.now() / 1000);
   /* شموع جلسة النهارده بس: قبل الفتح مفيش شموع، فالشرط ما بيتحققش على شموع جلسة قديمة */
-  const sess = bars.filter(b => dayNy(b[0]) === todayNy).filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }); return m >= "09:30" && m <= "16:00"; });
+  const sess = bars.filter(b => dayNy(b[0]) === todayNy).filter(b => { const m = nyHMS(b[0]); return m >= "09:30" && m <= "16:00"; });
   const daily = await dayDaily(t);
   const last10 = daily.slice(-10), avgVol10d = last10.length ? last10.reduce((a, r) => a + (r[5] || 0), 0) / last10.length : null;
   const last = sess.slice(-3), avgBar = avgVol10d ? avgVol10d / 78 : null;
@@ -840,14 +849,14 @@ async function fadeScanRoute(url) {
       const [bars, bars5d] = await Promise.all([dayChart(s0.ticker, "5m", "1d", true), dayChart(s0.ticker, "5m", "5d", true)]);
       const today0 = dayNy(Date.now() / 1000);
       const barsPrev = bars5d.filter(b => dayNy(b[0]) < today0).slice(-200);
-      let ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+      let ext = bars.filter(b => { const m = nyHMS(b[0]);
         return m < "09:30" || m > "16:00"; });
       /* مفيش تداول خارج الجلسة (زي الويكند): بنستخدم إقفال آخر جلسة ونقول ده على الكارت */
-      if (!ext.length) ext = bars.filter(b => { const m = new Date(b[0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+      if (!ext.length) ext = bars.filter(b => { const m = nyHMS(b[0]);
         return m >= "09:30" && m <= "16:00"; });
       if (!ext.length) continue;
-      const isPre = new Date(ext[0][0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false }) < "09:30";
-      const lastHour = new Date(ext[ext.length - 1][0] * 1000).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour12: false });
+      const isPre = nyHMS(ext[0][0]) < "09:30";
+      const lastHour = nyHMS(ext[ext.length - 1][0]);
       const atClose = !isPre && lastHour <= "16:00";
       if (session === "none") session = isPre ? "pre" : atClose ? "close" : "post";
       const last = ext[ext.length - 1], price = last[4], prev = s0.prevClose;

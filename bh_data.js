@@ -22,6 +22,15 @@
       });
   }
 
+  /* السيرفر ساعات بيرفض طلب واحد (503) وبيقبل اللي بعده، فبنحاول مرتين كمان قبل ما نقول إن البيانات مش متاحة */
+  function wget(path, left) {
+    if (left == null) left = 2;
+    return fetch(WORKER + path, { cache: "no-store" }).then(function (r) {
+      if (r.status < 500 || !left) return r.json();
+      return new Promise(function (ok) { setTimeout(ok, left === 2 ? 700 : 2000); }).then(function () { return wget(path, left - 1); });
+    });
+  }
+
   function marketOf(p) {
     return /EGX|Egyptian Exchange|البورصة المصرية|المصرية/.test(p) ? "EGX" : "US";
   }
@@ -112,13 +121,13 @@
     /* ---------- Advanced mode: طلبات الـ Worker مباشرة ---------- */
     var mAdv = p.match(/^\[BH:advScan\]/i);
     if (mAdv) {
-      return fetch(WORKER + "/advScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+      return wget("/advScan?t=x");
     }
     var mw = p.match(/^Watchlist:\s*([A-Za-z.,\- ]+)$/m);
     var wq = mw ? "&w=" + encodeURIComponent(mw[1].split(",").map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).join(",")) : "";
     var mMom = p.match(/^\[BH:momScan\]/i);
     if (mMom) {
-      var mom = function (from) { return fetch(WORKER + "/momScan?t=x" + wq + (from ? "&from=" + from : ""), { cache: "no-store" }).then(function (r) { return r.json(); }); };
+      var mom = function (from) { return wget("/momScan?t=x" + wq + (from ? "&from=" + from : "")); };
       /* السيرفر بيرجّع 8 أسهم في المرة: لو المطابق أكتر بنجيب الباقي (لحد 24)، عشان سهم مطابق ما يتشالش من القايمة */
       return mom(0).then(function (a) {
         var more = [], step = a && a.capped;
@@ -130,7 +139,7 @@
       });
     }
     var mOne = p.match(/^\[BH:stock\s+([A-Za-z0-9.\-]{1,12})\]/i);
-    if (mOne) return fetch(WORKER + "/stock?t=" + encodeURIComponent(mOne[1].toUpperCase()), { cache: "no-store" }).then(function (r) { return r.json(); });
+    if (mOne) return wget("/stock?t=" + encodeURIComponent(mOne[1].toUpperCase()));
     /* قراية Claude للأخبار وقت الطلب: الـWorker بيشغّل مهمة Claude ويرجّع رقمها، والصفحة بتسأل بـreadGet لحد ما الرد يوصل */
     var mRead = p.match(/^\[BH:read\s+([A-Za-z0-9.\-]{1,12})\s+(US|EGX)(\s+fresh)?\]/i);
     if (mRead) {
@@ -140,15 +149,15 @@
     var mGet = p.match(/^\[BH:readGet\s+([A-Za-z0-9.\-]{1,12})\s+(US|EGX)\s+([a-z0-9]+)\]/);
     if (mGet) return fetch(WORKER + "/readGet?t=" + encodeURIComponent(mGet[1].toUpperCase()) + "&m=" + mGet[2] + "&id=" + mGet[3], { cache: "no-store" }).then(function (r) { return r.json(); });
     var mPre = p.match(/^\[BH:preScan\]/i);
-    if (mPre) return fetch(WORKER + "/preScan?t=x" + wq, { cache: "no-store" }).then(function (r) { return r.json(); });
+    if (mPre) return wget("/preScan?t=x" + wq);
     var mFade = p.match(/^\[BH:fadeScan\]/i);
-    if (mFade) return fetch(WORKER + "/fadeScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+    if (mFade) return wget("/fadeScan?t=x");
     var mSh = p.match(/^\[BH:shortScan\]/i);
-    if (mSh) return fetch(WORKER + "/shortScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
+    if (mSh) return wget("/shortScan?t=x");
     var mAdvT = p.match(/^\[BH:advStock\s+([A-Za-z0-9.\-]{1,12})\]/i);
     if (mAdvT) {
       var at = mAdvT[1].toUpperCase();
-      return fetch(WORKER + "/advStock?t=" + encodeURIComponent(at), { cache: "no-store" }).then(function (r) { return r.json(); });
+      return wget("/advStock?t=" + encodeURIComponent(at));
     }
 
     if (isScan(p)) return jget(baseOf(mk) + "scan.json?v=" + Date.now());
