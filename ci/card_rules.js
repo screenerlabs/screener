@@ -62,7 +62,7 @@ function checkCard(c, ctx) {
   if (c.clipped && c.clipped.length) bad('clipped', c.clipped[0].slice(0, 70));
 
   if (c.chart) {
-    if (c.chart.candles < 5) bad('chart', `${c.chart.candles} شمعة`);
+    if (c.chart.candles < (c.minCandles || 5)) bad('chart', `${c.chart.candles} شمعة`);
     else if (!c.chart.zones) {
       const lv = (row && row.levels) || {};
       if (['dS', 'dR', 'wS', 'wR'].some(k => (lv[k] || []).length)) bad('zones', 'صفر مستويات مرسومة');

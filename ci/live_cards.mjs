@@ -190,6 +190,8 @@ async function returning(p) {
   if ((await p.$eval('#list', e => e.textContent)).includes(old)) { add('oldList', 'page', 'US', 'Gainers', 'فحص الجلسة اللي فاتت لسه معروض بعد ما الصفحة اتفتحت'); await p.screenshot({ path: path.join(OUT, 'US-oldList.png') }); }
 }
 
+/* شموع الـ5 دقايق اللي المفروض تكون اترسمت من الافتتاح: أول 25 دقيقة مفيش 5 شموع أصلاً */
+const usMinCandles = () => { const m = S.clock('US').min; return m < 570 ? 5 : Math.min(5, Math.max(1, Math.floor((m - 570) / 5))); };
 const usOpen = () => { const [d, t] = new Date().toLocaleString('en-GB', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(/,? /); return !/Sat|Sun/.test(d) && t >= '09:30' && t < '16:00'; };
 async function usDay(strat, type, sel) {
   const p = await open('US', strat);
@@ -201,6 +203,7 @@ async function usDay(strat, type, sel) {
   const cards = await p.evaluate(readCards, sel, type, 'US');
   await dated(p, 'US', TYPE_AR[type]);
   const status = await p.$eval('#status', e => e.innerText).catch(() => '');
+  cards.forEach(c => { c.minCandles = usMinCandles(); });
   if (cards.length) { judge(cards, 'US', type); await shoot(p, sel, cards, type, 'US'); }
   else if (/على الشاشة|مفيش سهم مطابق/.test(status)) skipped.push(`${TYPE_AR[type]} (US): مفيش سهم مطابق دلوقتي`);
   // بين الجلستين القايمة أسعار بعد الإقفال، وعادي مايبقاش فيها سهم طالع 10%
