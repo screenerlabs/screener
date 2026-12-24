@@ -1112,6 +1112,49 @@ async function fadeScanRoute(url) {
   return { ok: true, asOf: new Date().toISOString(), session, universe: cands.length, matches: rows.length, checked: charted.length, capped: FADE_DETAIL, stocks, near: near.slice(0, 5) };
 }
 
+/* ---------- /read: Claude يقرا أخبار سهم واحد وقت ما المستخدم يدوس «حلّل» ----------
+   القراية نفسها مهمة Claude من اشتراك صاحب الموقع («BessHawk: read one stock now»): الـWorker بيشغّلها، وهي بتكتب
+   reads/<سوق>-<تكر>.json على فرع البيانات، والصفحة بتسأل /readGet لحد ما الرد يوصل. شغالة في أي وقت ولأي سهم.
+   أسرار الـWorker: READ_FIRE_URL وREAD_FIRE_TOKEN (لينك المهمة ورمزها)، وREAD_PASS (كلمة سر عشان محدش غير صاحب الموقع يصرف من حد اشتراكه). */
+const READ_FIRE = "https://api.anthropic.com/v1/claude_code/routines/";
+const READ_REPO = "screenerlabs/screener", READ_BRANCH = "claude/news-ratings";
+const READ_TTL = 600;          /* نفس السهم في خلال 10 دقايق ما بيشغّلش مهمة تانية، إلا لو المستخدم داس «اقرا تاني» */
+
+async function readRoute(sym, mk, env) {
+  const t = sym.replace(/\./g, "-"), val = x => x && x.status === "fulfilled" ? x.value : null;
+  const [yh, wh, sf] = await Promise.allSettled(mk === "EGX" ? [] : [yahooHeads(t), wireHeads(t), stockFilings(t)]);
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8).padEnd(6, "0");
+  const r = await fetch(env.READ_FIRE_URL.trim(), { method: "POST", headers: { authorization: "Bearer " + env.READ_FIRE_TOKEN.trim(), "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ text: JSON.stringify({ id, t: sym, m: mk, headlines: mergeHeads([val(wh) || [], val(yh) || []], Date.now(), t, "", 7), sec_filings_30_days: ((val(sf) || {}).rows || []).slice(0, 10) }) }) });
+  if (!r.ok) return { ok: false, reason: r.status === 401 || r.status === 403 ? "bad_token" : r.status === 429 ? "limit" : "unavailable", detail: "fire " + r.status };
+  return { ok: true, queued: true, id, at: new Date().toISOString() };
+}
+async function readHandle(req, env, url, sym) {
+  if (!String(env.READ_FIRE_URL || "").trim().startsWith(READ_FIRE) || !env.READ_FIRE_TOKEN || !env.READ_PASS) return json({ ok: false, reason: "not_set_up" });
+  let pass = ""; try { pass = decodeURIComponent(req.headers.get("x-bh-key") || ""); } catch (e) {}   // متشفرة في المتصفح عشان كلمة السر العربي تعدّي في الـheader
+  if ((await sha256hex(pass)) !== (await sha256hex(String(env.READ_PASS).trim()))) return json({ ok: false, reason: "need_pass" }, 401);
+  const mk = url.searchParams.get("m") === "EGX" ? "EGX" : "US";
+  const key = new Request(`${ALLOWED_ORIGIN}/__bh_cache/read/${mk}/${sym}`);
+  if (url.searchParams.get("fresh") !== "1") { const hit = await caches.default.match(key); if (hit) return json(await hit.json()); }
+  let body; try { body = await readRoute(sym, mk, env); } catch (e) { body = { ok: false, reason: "unavailable" }; }
+  if (body.ok) try { await caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + READ_TTL } })); } catch (e) {}
+  return json(body);
+}
+/* raw.githubusercontent بيكيّش الفرع 5 دقايق حتى مع ?t=، فبناخد رقم آخر commit من git نفسه ونقرا الملف بيه */
+async function readGet(url, sym) {
+  const mk = url.searchParams.get("m") === "EGX" ? "EGX" : "US";
+  try {
+    const refs = await fetch(`https://github.com/${READ_REPO}/info/refs?service=git-upload-pack`, { headers: { "user-agent": "git/2.40" }, cf: { cacheTtl: 0 } });
+    const m = (await refs.text()).match(new RegExp("([0-9a-f]{40}) refs/heads/" + READ_BRANCH + "\\n"));
+    if (!refs.ok || !m) throw new Error("no branch");
+    const r = await fetch(`https://raw.githubusercontent.com/${READ_REPO}/${m[1]}/reads/${mk}-${sym}.json`);
+    if (r.status === 404) return json({ ok: true, wait: true });
+    if (!r.ok) throw new Error("raw " + r.status);
+    const j = await r.json();
+    return json(j.id === url.searchParams.get("id") ? j : { ok: true, wait: true });
+  } catch (e) { return json({ ok: false, reason: "retry", detail: String((e && e.message) || e).slice(0, 80) }); }
+}
+
 export default {
   async fetch(req, env) {
     try { if (env && env.SEC_UA) SEC_UA = env.SEC_UA; } catch (e) {}
@@ -1123,6 +1166,9 @@ export default {
     if (path === "/db") return await dbHandle(req, env, url);
     const sym = String(url.searchParams.get("t") || "").toUpperCase();
     if (!SYMBOL_RE.test(sym)) return json({ ok: false, reason: "bad_symbol" }, 400);
+
+    if (path === "/read") return await readHandle(req, env || {}, url, sym);
+    if (path === "/readGet") return await readGet(url, sym);
 
     const cache = caches.default;
     const cacheKey = new Request(ALLOWED_ORIGIN + "/__bh_cache/" + path + "/" + sym + "/" + encodeURIComponent(["range", "w", "from"].map(k => url.searchParams.get(k) || "").join("|")), { method: "GET" });

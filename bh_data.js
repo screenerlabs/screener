@@ -131,6 +131,14 @@
     }
     var mOne = p.match(/^\[BH:stock\s+([A-Za-z0-9.\-]{1,12})\]/i);
     if (mOne) return fetch(WORKER + "/stock?t=" + encodeURIComponent(mOne[1].toUpperCase()), { cache: "no-store" }).then(function (r) { return r.json(); });
+    /* قراية Claude للأخبار وقت الطلب: الـWorker بيشغّل مهمة Claude ويرجّع رقمها، والصفحة بتسأل بـreadGet لحد ما الرد يوصل */
+    var mRead = p.match(/^\[BH:read\s+([A-Za-z0-9.\-]{1,12})\s+(US|EGX)(\s+fresh)?\]/i);
+    if (mRead) {
+      var pass = ""; try { pass = localStorage.getItem("bh.readpass") || ""; } catch (e) {}
+      return fetch(WORKER + "/read?t=" + encodeURIComponent(mRead[1].toUpperCase()) + "&m=" + mRead[2].toUpperCase() + (mRead[3] ? "&fresh=1" : ""), { cache: "no-store", headers: pass ? { "x-bh-key": encodeURIComponent(pass) } : {} }).then(function (r) { return r.json(); });
+    }
+    var mGet = p.match(/^\[BH:readGet\s+([A-Za-z0-9.\-]{1,12})\s+(US|EGX)\s+([a-z0-9]+)\]/);
+    if (mGet) return fetch(WORKER + "/readGet?t=" + encodeURIComponent(mGet[1].toUpperCase()) + "&m=" + mGet[2] + "&id=" + mGet[3], { cache: "no-store" }).then(function (r) { return r.json(); });
     var mPre = p.match(/^\[BH:preScan\]/i);
     if (mPre) return fetch(WORKER + "/preScan?t=x", { cache: "no-store" }).then(function (r) { return r.json(); });
     var mFade = p.match(/^\[BH:fadeScan\]/i);

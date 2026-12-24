@@ -135,5 +135,37 @@ globalThis.caches = { default: { match: async () => null, put: async () => {} } 
   j = await get(await load("p10"), at(9, 5));
   is(j.ok && j.stocks[0].price === 2.2, "no trade before the open: falls back to the last session");
 
+  /* ---------- /read و/readGet: تشغيل مهمة القراية واستلام ردها ---------- */
+  const calls = [], stock = globalThis.fetch, store = new Map(), sha = "a".repeat(40);
+  let status = 200, file = null;
+  globalThis.fetch = async (u, o) => {
+    u = String(u);
+    if (u.includes("api.anthropic.com")) { calls.push({ auth: o.headers.authorization, req: JSON.parse(JSON.parse(o.body).text) }); return reply({ type: "routine_fire" }, status); }
+    if (u.includes("info/refs")) return new Response("001e# service=git-upload-pack\n0000" + "b".repeat(40) + " refs/heads/main\n003f" + sha + " refs/heads/claude/news-ratings\n0000");
+    if (u.includes("raw.githubusercontent")) return u.includes("/" + sha + "/reads/US-ACME.json") && file ? reply(file) : reply({}, 404);
+    return stock(u, o);
+  };
+  globalThis.caches = { default: { match: async k => store.get(k.url) && new Response(store.get(k.url)), put: async (k, r) => { store.set(k.url, await r.text()); } } };
+  const rw = await load("read"), sat = Date.UTC(2026, 11, 26, 3);                          // السبت بالليل: السوقين مقفولين
+  const env = { READ_FIRE_URL: "https://api.anthropic.com/v1/claude_code/routines/trig_1/fire", READ_FIRE_TOKEN: "tok", READ_PASS: "سر 1" };
+  const read = async (q, pass, e) => {
+    const real = Date.now; Date.now = () => sat;
+    try { return await (await rw.fetch(new Request("https://w.test/" + q, { headers: Object.assign({ origin: "https://screenerlabs.github.io" }, pass ? { "x-bh-key": encodeURIComponent(pass) } : {}) }), e || env)).json(); } finally { Date.now = real; }
+  };
+  is((await read("read?t=ACME", "سر 1", {})).reason === "not_set_up", "read: says so when the server has no token");
+  is((await read("read?t=ACME")).reason === "need_pass" && (await read("read?t=ACME", "x")).reason === "need_pass" && !calls.length, "read: nothing is started without the password");
+  is((await read("read?t=ACME", "سر 1", Object.assign({}, env, { READ_FIRE_URL: "https://other.test/fire" }))).reason === "not_set_up", "read: the token is only ever sent to Anthropic");
+  let q = await read("read?t=ACME", "سر 1");
+  is(q.ok && q.queued && /^[a-z0-9]{8,24}$/.test(q.id) && calls[0].req.id === q.id && calls[0].auth === "Bearer tok", "read: starts the task while both markets are closed");
+  is(calls[0].req.sec_filings_30_days[0].form === "424B5" && calls[0].req.t === "ACME" && calls[0].req.m === "US", "read: the task gets the stock and its SEC filings");
+  is((await read("read?t=ACME", "سر 1")).id === q.id && calls.length === 1, "read: pressing again within 10 minutes joins the same reading");
+  is((await read("read?t=ACME&fresh=1", "سر 1")).id !== q.id && calls.length === 2, "read: \"read again\" starts a new one");
+  await read("read?t=COMI&m=EGX", "سر 1"); is(calls[2].req.m === "EGX", "read: Egyptian stocks too");
+  status = 429; is((await read("read?t=ZZZ", "سر 1")).reason === "limit", "read: the limit is said plainly");
+  status = 401; is((await read("read?t=ZZZ", "سر 1")).reason === "bad_token" && ![...store.keys()].some(k => k.includes("ZZZ")), "read: a failed start isn't cached");
+  is((await read("readGet?t=ACME&id=" + q.id)).wait === true, "readGet: waits while there is no file");
+  file = { id: "older", ok: true, items: [] }; is((await read("readGet?t=ACME&id=" + q.id)).wait === true, "readGet: an older reading isn't taken as the answer");
+  file = { id: q.id, ok: true, summary_en: "S", items: [] }; is((await read("readGet?t=ACME&id=" + q.id)).summary_en === "S", "readGet: the answer of this request, by commit");
+
   console.log(`${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);
 })();
