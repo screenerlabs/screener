@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-24T16:48:19Z",
+ "generated_at": "2026-12-24T17:42:17Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-24T16:48:19Z"
+  "fetchedAt": "2026-12-24T17:42:17Z"
  },
- "updated": "2026-12-24T11:48:19.857878-05:00",
+ "updated": "2026-12-24T12:42:17.866919-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -47,24 +47,9 @@
       "at": "2026-12-22T17:11:26+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-17T17:05:56+00:00",
-     "headline": "Edwards Lifesciences Recalls Ecliptis Left Atrial Appendage Device: MedTech Dive",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64260760/edwards-lifesciences-recalls-ecliptis-left-atrial-appendage-device-medtech-dive",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "الشركة بتسحب جهاز القلب Ecliptis من السوق حسب MedTech Dive. العنوان مش موضح السبب ولا حجم مبيعات الجهاز.",
-      "why_en": "The company is recalling its Ecliptis heart device, according to MedTech Dive. The headline does not give the reason or how much the device sells.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-22T16:52:14+00:00",
    "note": null,
    "name": "Edwards Lifesciences Corporation"
@@ -115,39 +100,52 @@
    "note": null,
    "name": "Kimco Realty Corporation"
   },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2026-12-23T12:00:00+00:00",
-     "headline": "Essential Utilities Marks the Holiday Season by Announcing More than $1 Million in Donations Through Two Major Campaigns - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOaUJzdnJGR2ZnMGg1OGZvc0lCcjhaZ3IxVHJad1FLV1BVdGZEODNuVFJqRnB4NXZEZVYzQnVHbV9Bd2Fsc05RYW1yMVN0bVotS2pUX1RKM1hhcjRlN3R4b2d6dGxYT2Fvd3Z2ejJFNzhXOWZUbGM3R0RKZ29jQk94elRfSllJUU42WlAxVDRHeHpySEo0bHVHN3AtRHpPZkJKRTRPam5MSVVyUEZDRl9zVFUtVmZuOXpTUGl2cW44OEtKMWZXQXd5TmVCOUxLel9vbHAydFBDVVlzUm52aGhXeFotVEtSU2ZXWTdTMWRGS2FHX282eV9zeTIzZV9aZmNXUGdnMERBUVM4R3M?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T12:00:00+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
-  },
   "CUBE": {
    "items": [
     {
      "at": "2026-12-21T12:55:28+00:00",
      "headline": "Mizuho Upgrades CubeSmart to Outperform, Raises Price Target to $47",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47"
+     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ميزوهو رفع تقييم السهم لأداء أفضل من السوق والسعر المستهدف لـ47 دولار. ده رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock to Outperform and raised its target to $47. It is one analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-21T06:34:45+00:00",
      "headline": "CubeSmart stock rating upgraded by Mizuho on self-storage outlook, price target raised to $47",
      "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520"
+     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ميزوهو رفع تقييم السهم بسبب نظرته لقطاع التخزين الذاتي، ورفع السعر المستهدف لـ47 دولار. رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock on its self-storage outlook and raised its target to $47. It is one analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-17T21:39:55+00:00",
      "headline": "CubeSmart raises quarterly dividend by 1.9% to  $0.54/share",
      "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4684145-cubesmart-raises-quarterly-dividend-by-19-to-054share?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+     "link": "https://seekingalpha.com/news/4684145-cubesmart-raises-quarterly-dividend-by-19-to-054share?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "routine",
+      "dir": "up",
+      "why_ar": "زيادة بسيطة 1.9% في التوزيع الربع سنوي، ليوصل 0.54 دولار للسهم.",
+      "why_en": "A small 1.9% increase in the regular quarterly dividend, to $0.54 a share.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 4,
@@ -221,6 +219,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
+  },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
   },
   "ADP": {
    "items": [
@@ -311,13 +316,6 @@
    "note": "no news in the last 7 days",
    "name": "Brixmor Property Group Inc."
   },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
   "REXR": {
    "items": [],
    "count": 0,
@@ -407,19 +405,19 @@
    "note": "no news in the last 7 days",
    "name": "Performance Food Group Company"
   },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
-  },
   "TRV": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Travelers Companies, Inc."
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sotera Health Company"
   },
   "PLD": {
    "items": [],
@@ -488,6 +486,27 @@
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
   },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "HON": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Honeywell International Inc."
+  },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
   "HST": {
    "items": [
     {
@@ -526,19 +545,58 @@
    "note": null,
    "name": "Host Hotels & Resorts, Inc."
   },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
+  "LNT": {
+   "items": [
+    {
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T13:13:25+00:00",
+     "headline": "Jefferies Downgrades Alliant Energy to Hold, Lowers Price Target to $76",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64286503/jefferies-downgrades-alliant-energy-hold-lowers-price-target-76",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "جيفريز خفّض تقييم السهم لاحتفاظ ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
+      "why_en": "Jefferies cut its rating to Hold and lowered its price target to $76. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T10:12:58+00:00",
+     "headline": "Jefferies downgrades Alliant Energy stock rating, cuts price target to $76",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/jefferies-downgrades-alliant-energy-stock-rating-cuts-price-target-to-76-93CH-5094626",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "جيفريز خفّض تقييم السهم ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
+      "why_en": "Jefferies cut its rating on the stock and lowered its price target to $76. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-22T13:03:58+00:00",
+   "note": null,
+   "name": "Alliant Energy Corporation"
   },
   "BMRN": {
    "items": [],
@@ -606,6 +664,50 @@
    "newest": "2026-12-23T17:00:53+00:00",
    "note": null,
    "name": "PayPal Holdings, Inc."
+  },
+  "PAYX": {
+   "items": [
+    {
+     "at": "2026-12-24T17:05:52+00:00",
+     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report"
+    },
+    {
+     "at": "2026-12-24T14:00:13+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
+      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-24T14:22:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T18:11:43+00:00",
+     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
+      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T17:05:52+00:00",
+   "note": null,
+   "name": "Paychex, Inc."
   },
   "OPCH": {
    "items": [],
@@ -690,59 +792,6 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T17:45:06+00:00",
-     "headline": "TD Cowen Maintains Hold on Paychex, Lowers Price Target to $111",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64412727/td-cowen-maintains-hold-paychex-lowers-price-target-111",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 111 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
-      "why_en": "TD Cowen cut its price target to $111 and kept its Hold rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T14:00:13+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
-  },
   "FTV": {
    "items": [],
    "count": 0,
@@ -757,26 +806,37 @@
    "note": "no news in the last 7 days",
    "name": "Enterprise Products Partners L.P."
   },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
   "UNP": {
    "items": [
     {
      "at": "2026-12-23T15:43:26+00:00",
      "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342"
+     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
+      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-18T13:49:10+00:00",
      "headline": "RBC Capital Maintains Outperform on Union Pacific, Lowers Price Target to $327",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64287459/rbc-capital-maintains-outperform-union-pacific-lowers-price-target-327"
+     "link": "https://www.benzinga.com/news/26/12/64287459/rbc-capital-maintains-outperform-union-pacific-lowers-price-target-327",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "نفس التقييم، والسعر المستهدف نزل لـ327 دولار. رأي محلل واحد.",
+      "why_en": "The rating is unchanged and the price target was cut to $327. One analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 2,
@@ -791,19 +851,12 @@
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
   },
-  "AWK": {
-   "items": [
-    {
-     "at": "2026-12-22T14:21:21+00:00",
-     "headline": "American Water Works Unit California American Water's Monterey Peninsula Water Supply Project Gets $165M Tax-Exempt Bond Allocation From Capital Programs & Climate Financing Authority",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64372220/american-water-works-unit-california-american-water-s-monterey-peninsula-water-supply-project-gets-1"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:21:21+00:00",
-   "note": null,
-   "name": "American Water Works Company, Inc."
+  "VIK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viking Holdings Ltd"
   },
   "INCY": {
    "items": [
@@ -858,66 +911,6 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "LNT": {
-   "items": [
-    {
-     "at": "2026-12-22T13:03:58+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T13:13:25+00:00",
-     "headline": "Jefferies Downgrades Alliant Energy to Hold, Lowers Price Target to $76",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64286503/jefferies-downgrades-alliant-energy-hold-lowers-price-target-76",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "جيفريز خفّض تقييم السهم لاحتفاظ ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
-      "why_en": "Jefferies cut its rating to Hold and lowered its price target to $76. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T10:12:58+00:00",
-     "headline": "Jefferies downgrades Alliant Energy stock rating, cuts price target to $76",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/jefferies-downgrades-alliant-energy-stock-rating-cuts-price-target-to-76-93CH-5094626",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "جيفريز خفّض تقييم السهم ونزّل السعر المستهدف لـ76 دولار. العنوان مش قايل السبب.",
-      "why_en": "Jefferies cut its rating on the stock and lowered its price target to $76. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-22T13:03:58+00:00",
-   "note": null,
-   "name": "Alliant Energy Corporation"
-  },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
   "CZR": {
    "items": [],
    "count": 0,
@@ -932,12 +925,59 @@
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
   },
-  "AEP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Electric Power Company, Inc."
+  "CLRB": {
+   "items": [
+    {
+     "at": "2026-12-24T15:30:18+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018665.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم تداولاً، ومفيهاش خبر عن الشركة نفسها.",
+      "why_en": "A list of the most active stocks, with no news about the company itself.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T13:26:48+00:00",
+     "headline": "Penny Stock Cellectar Jumps on One Patient’s ‘Complete Response’—but Real Test Is Repeatability",
+     "source": "Benzinga",
+     "link": "https://finance.yahoo.com/healthcare/articles/penny-stock-cellectar-jumps-one-132648824.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "مقال عن استجابة كاملة عند مريض واحد. العنوان نفسه بيقول إن الاختبار الحقيقي هو تكرار النتيجة.",
+      "why_en": "An article about a complete response in one patient. The headline itself says the real test is whether it can be repeated.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T13:00:00+00:00",
+     "headline": "Cellectar Biosciences Reports Complete Response and Durable Survival in Heavily Pretreated Patient with Relapsed Primary Central Nervous System Lymphoma Treated with Iopofosine I 131",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/cellectar-biosciences-reports-complete-response-130000587.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة أعلنت استجابة كاملة لمريض واحد بسرطان في الجهاز العصبي على دواها. نتيجة إيجابية، بس حالة واحدة مش تجربة كاملة.",
+      "why_en": "The company reported a complete response in one patient with a nervous system lymphoma. Positive, but it is one case, not full trial results.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-24T15:30:18+00:00",
+   "note": null,
+   "name": "Cellectar Biosciences, Inc.",
+   "gainer": true
   },
   "SGLY": {
    "items": [],
@@ -948,73 +988,54 @@
    "gainer": true
   },
   "WNW": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Meiwu Technology Company Limite",
-   "gainer": true
-  },
-  "CLRB": {
    "items": [
     {
      "at": "2026-12-24T15:30:18+00:00",
      "headline": "BC-Most Active Stocks",
      "source": "Associated Press",
      "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018665.html"
-    },
-    {
-     "at": "2026-12-23T13:26:48+00:00",
-     "headline": "Penny Stock Cellectar Jumps on One Patient’s ‘Complete Response’—but Real Test Is Repeatability",
-     "source": "Benzinga",
-     "link": "https://finance.yahoo.com/healthcare/articles/penny-stock-cellectar-jumps-one-132648824.html"
-    },
-    {
-     "at": "2026-12-23T13:00:00+00:00",
-     "headline": "Cellectar Biosciences Reports Complete Response and Durable Survival in Heavily Pretreated Patient with Relapsed Primary Central Nervous System Lymphoma Treated with Iopofosine I 131",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/cellectar-biosciences-reports-complete-response-130000587.html"
     }
    ],
-   "count": 3,
+   "count": 1,
    "newest": "2026-12-24T15:30:18+00:00",
    "note": null,
-   "name": "Cellectar Biosciences, Inc.",
+   "name": "Meiwu Technology Company Limite",
    "gainer": true
   },
   "XIFR": {
    "items": [
     {
-     "at": "2026-12-24T16:42:34+00:00",
-     "headline": "Sector Update: Energy",
+     "at": "2026-12-24T17:35:18+00:00",
+     "headline": "Sector Update: Energy Stocks Rise Thursday Afternoon",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/sector-energy-164234372.html"
+     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-thursday-173518526.html"
     },
     {
-     "at": "2026-12-24T16:19:12+00:00",
-     "headline": "Why XPLR Infrastructure Stock Nearly Doubled Today",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-xplr-infrastructure-stock-nearly-161912311.html"
+     "at": "2026-12-24T17:27:15+00:00",
+     "headline": "Top Midday Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-172715526.html"
     },
     {
-     "at": "2026-12-24T15:11:03+00:00",
-     "headline": "XIFR Stock Nearly Doubles In Value On Ares’ Acquisition Deal — Retail Calls Offer A ‘Steal’",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xifr-stock-nearly-doubles-value-151103286.html"
+     "at": "2026-12-24T16:56:17+00:00",
+     "headline": "XPLR Infrastructure Soars 97% on All-Cash $11-a-Unit Ares Buyout",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-soars-97-cash-165617536.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "Ares هتشتري الشركة كاش بـ11 دولار للوحدة. العنوان مش بيقول موعد إتمام الصفقة ولا الموافقات المطلوبة.",
+      "why_en": "Ares is buying the company for $11 a unit, all in cash. The headline does not mention timing or approvals.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 7,
-   "newest": "2026-12-24T16:42:34+00:00",
+   "newest": "2026-12-24T17:35:18+00:00",
    "note": null,
    "name": "XPLR Infrastructure, LP",
-   "gainer": true
-  },
-  "NUCL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Eagle Nuclear Energy Corp.",
    "gainer": true
   },
   "AXNX": {
@@ -1025,31 +1046,65 @@
    "name": "Axonex AI Group Limited",
    "gainer": true
   },
+  "NUCL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Eagle Nuclear Energy Corp.",
+   "gainer": true
+  },
   "RGP": {
    "items": [
+    {
+     "at": "2026-12-24T17:27:15+00:00",
+     "headline": "Top Midday Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-172715526.html"
+    },
     {
      "at": "2026-12-24T12:01:54+00:00",
      "headline": "Top Premarket Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-120154525.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-120154525.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم صعوداً قبل الافتتاح، من غير خبر عن الشركة.",
+      "why_en": "A list of top premarket gainers, with no news about the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-24T11:15:11+00:00",
      "headline": "Resources Connection Shares Skyrocket After $74 Million Business Sale",
      "source": "GuruFocus.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/resources-connection-shares-skyrocket-74-111511430.html"
-    },
-    {
-     "at": "2026-12-23T23:29:28+00:00",
-     "headline": "Resources Connection Stock Jumps After Hours on $74 Million Countsy Sale",
-     "source": "InvestorsHub",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/resources-connection-stock-jumps-hours-232928425.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/resources-connection-shares-skyrocket-74-111511430.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "الشركة باعت نشاط بـ74 مليون دولار. العنوان مش بيقول هتعمل إيه بالفلوس ولا أثر البيع على الأرباح.",
+      "why_en": "The company sold a business for $74 million. The headline does not say how the cash will be used or how profit is affected.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     }
    ],
-   "count": 7,
-   "newest": "2026-12-24T12:01:54+00:00",
+   "count": 8,
+   "newest": "2026-12-24T17:27:15+00:00",
    "note": null,
    "name": "Resources Connection, Inc.",
+   "gainer": true
+  },
+  "MWYN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Marwynn Holdings, Inc.",
    "gainer": true
   },
   "JUNS": {
@@ -1091,12 +1146,90 @@
    "name": "Jupiter Neurosciences, Inc.",
    "gainer": true
   },
-  "MWYN": {
+  "JDZG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Marwynn Holdings, Inc.",
+   "name": "JIADE LIMITED",
+   "gainer": true
+  },
+  "CMRC": {
+   "items": [
+    {
+     "at": "2026-12-23T22:15:00+00:00",
+     "headline": "Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/commerce-acquired-haveli-investments-4-221500808.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "شركة Haveli هتستحوذ على الشركة بـ4.15 دولار كاش للسهم. العنوان مش بيقول موعد إتمام الصفقة.",
+      "why_en": "Haveli Investments is to acquire the company for $4.15 per share in cash. The headline does not say when the deal will close.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T22:15:00+00:00",
+   "note": null,
+   "name": "Commerce.com, Inc. - Series 1",
+   "gainer": true
+  },
+  "AGLT": {
+   "items": [
+    {
+     "at": "2026-12-23T05:11:20+00:00",
+     "headline": "Agility Robotics (AGLT) Moves Digit Into Commercial Deployments Ahead Of SPAC Listing",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة بدأت تشغيل روبوت Digit تجارياً قبل الإدراج. العنوان مش بيذكر عدد الروبوتات ولا قيمة العقود.",
+      "why_en": "The company is moving its Digit robot into commercial use ahead of its listing. The headline gives no unit numbers or contract values.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T17:43:34+00:00",
+     "headline": "1 New Under-the-Radar Humanoid Robot Stock Just Blew Past Wall Street’s Price Targets",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/1-under-radar-humanoid-robot-174334044.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "مقال رأي عن سهم روبوتات عدى أسعار المحللين المستهدفة، ومش بيذكر حدث جديد.",
+      "why_en": "An opinion piece on a robot stock passing analysts' price targets. It mentions no new event.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T14:59:14+00:00",
+     "headline": "How to Play the Agility Robotics Stock Rally After Its 24% Single-Day Surge",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/play-agility-robotics-stock-rally-145914907.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن طريقة التعامل مع السهم بعد صعوده، ومفيهوش خبر من الشركة.",
+      "why_en": "An article on how to trade the stock after a rally. It has no news from the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 7,
+   "newest": "2026-12-23T05:11:20+00:00",
+   "note": null,
+   "name": "Agility Robotics, Inc.",
    "gainer": true
   },
   "EHGO": {
@@ -1123,90 +1256,20 @@
    "name": "Eshallgo International Inc",
    "gainer": true
   },
-  "XRX": {
-   "items": [
-    {
-     "at": "2026-12-23T18:32:49+00:00",
-     "headline": "Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-127-4-days-183249289.html"
-    },
-    {
-     "at": "2026-12-23T17:36:46+00:00",
-     "headline": "These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/these-2-analog-stocks-are-finishing-the-year-on-a-hot-streak-thanks-to-ai-fears-173646676.html"
-    },
-    {
-     "at": "2026-12-23T11:35:39+00:00",
-     "headline": "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell; Xerox, SpaceX to Open Higher",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mixed-113539674.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بالأسهم المتداولة في الكلام على Wallstreetbets، وزيروكس واحدة منها. العنوان مش بيذكر أي حدث في الشركة.",
-      "why_en": "A list of stocks discussed on Wallstreetbets, with Xerox among them. The headline gives no company event.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 6,
-   "newest": "2026-12-23T18:32:49+00:00",
-   "note": null,
-   "name": "Xerox Holdings Corporation",
-   "gainer": true
-  },
-  "CMRC": {
-   "items": [
-    {
-     "at": "2026-12-23T22:15:00+00:00",
-     "headline": "Commerce to be Acquired by Haveli Investments for $4.15 per Share in Cash",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/commerce-acquired-haveli-investments-4-221500808.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T22:15:00+00:00",
-   "note": null,
-   "name": "Commerce.com, Inc. - Series 1",
-   "gainer": true
-  },
-  "JDZG": {
+  "ENVX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "JIADE LIMITED",
+   "name": "Enovix Corporation",
    "gainer": true
   },
-  "AGLT": {
-   "items": [
-    {
-     "at": "2026-12-23T05:11:20+00:00",
-     "headline": "Agility Robotics (AGLT) Moves Digit Into Commercial Deployments Ahead Of SPAC Listing",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html"
-    },
-    {
-     "at": "2026-12-22T17:43:34+00:00",
-     "headline": "1 New Under-the-Radar Humanoid Robot Stock Just Blew Past Wall Street’s Price Targets",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/1-under-radar-humanoid-robot-174334044.html"
-    },
-    {
-     "at": "2026-12-22T14:59:14+00:00",
-     "headline": "How to Play the Agility Robotics Stock Rally After Its 24% Single-Day Surge",
-     "source": "Barchart",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/play-agility-robotics-stock-rally-145914907.html"
-    }
-   ],
-   "count": 7,
-   "newest": "2026-12-23T05:11:20+00:00",
-   "note": null,
-   "name": "Agility Robotics, Inc.",
+  "TXMD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "TherapeuticsMD, Inc.",
    "gainer": true
   },
   "XTND": {
@@ -1215,6 +1278,60 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Xtend AI Robotics, Inc.",
+   "gainer": true
+  },
+  "XRX": {
+   "items": [
+    {
+     "at": "2026-12-23T18:32:49+00:00",
+     "headline": "Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-127-4-days-183249289.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "مقال عن حركة السهم وربطها بالخوف من اختراقات الذكاء الاصطناعي. مفيش إعلان من الشركة في العنوان.",
+      "why_en": "An article linking the stock's move to fears of AI hacking. The headline has no company announcement.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T17:36:46+00:00",
+     "headline": "These 2 analog stocks are finishing the year on a hot streak, thanks to AI fears",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/these-2-analog-stocks-are-finishing-the-year-on-a-hot-streak-thanks-to-ai-fears-173646676.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهمين من الشركات التقليدية والخوف من الذكاء الاصطناعي، مش عن حدث في الشركة.",
+      "why_en": "A piece on two \"analog\" stocks and AI fears, not about an event at the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T13:06:00+00:00",
+     "headline": "Xerox stock is up more than 100% on cybersecurity concerns: Is the rally built to last or paper thin?",
+     "source": "FastCompany",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xerox-stock-more-100-cybersecurity-130600285.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "مقال بيسأل هل صعود السهم بسبب مخاوف الأمن السيبراني هيستمر. مفيش إعلان من الشركة في العنوان.",
+      "why_en": "An article asking whether a rally tied to cybersecurity concerns can last. The headline has no company announcement.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 7,
+   "newest": "2026-12-23T18:32:49+00:00",
+   "note": null,
+   "name": "Xerox Holdings Corporation",
    "gainer": true
   },
   "EOSE": {
@@ -1271,41 +1388,52 @@
    "name": "Eos Energy Enterprises, Inc.",
    "gainer": true
   },
-  "ENVX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Enovix Corporation",
-   "gainer": true
-  },
-  "TXMD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "TherapeuticsMD, Inc.",
-   "gainer": true
-  },
   "QXL": {
    "items": [
     {
      "at": "2026-12-24T13:00:00+00:00",
      "headline": "Quantum X Labs Introduces Electrode-Free All-Optical Gyroscope Design for GPS-Independent Navigation",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-introduces-electrode-130000071.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-introduces-electrode-130000071.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "الشركة قدمت تصميم جديد لجيروسكوب ضوئي للملاحة من غير GPS. لسه تصميم، والعنوان مفيهوش عملاء ولا مبيعات.",
+      "why_en": "The company introduced a new optical gyroscope design for navigation without GPS. It is a design; no customers or sales are mentioned.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T22:02:26+00:00",
      "headline": "Taurus Gold Corp. (CSE: TAUR) Secures Quantum Technology Licenses Amidst Business Transition",
      "source": "CanadianMarkets.news",
-     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-corp-cse-taur-220226763.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-corp-cse-taur-220226763.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر عن شركة Taurus Gold اللي أخدت تراخيص تكنولوجيا كمية. العنوان مش بيوضح دور الشركة دي ولا المبلغ.",
+      "why_en": "The story is about Taurus Gold getting quantum technology licenses. The headline does not explain this company's role or any amount.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-22T22:00:00+00:00",
      "headline": "Taurus Gold Announces Execution of License Agreements for Quantum Gyroscope and Quantum Cybersecurity Technologies in Connection with Proposed Change of Business",
      "source": "TMX Newsfile",
-     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-announces-execution-license-220000561.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/taurus-gold-announces-execution-license-220000561.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر عن Taurus Gold وتوقيع تراخيص جيروسكوب وأمن سيبراني كمي. العنوان مش بيقول مين صاحب التراخيص ولا قيمتها.",
+      "why_en": "The story is about Taurus Gold signing quantum gyroscope and cybersecurity licenses. The headline names neither the licensor nor the value.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 5,
@@ -1314,33 +1442,75 @@
    "name": "Quantum X Labs Inc.",
    "gainer": true
   },
-  "XNDU": {
-   "items": [
-    {
-     "at": "2026-12-24T13:09:41+00:00",
-     "headline": "Canadian Stock Market Today: TSX Futures Edge Higher On Softer US Inflation Signal",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130941322.html"
-    },
-    {
-     "at": "2026-12-21T13:06:39+00:00",
-     "headline": "Canadian Stock Market Today: TSX Futures Edge Higher On Fed Inflation Gauge Watch",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130639350.html"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-24T13:09:41+00:00",
-   "note": null,
-   "name": "Xanadu Quantum Technologies Lim",
-   "gainer": true
-  },
   "SRG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Seritage Growth Properties",
+   "gainer": true
+  },
+  "NTH": {
+   "items": [
+    {
+     "at": "2026-12-21T13:30:00+00:00",
+     "headline": "Nth Cycle CEO Appointed to Federal Industry Trade Advisory Committee on Critical Minerals and Nonferrous Metals",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/economy/policy/articles/nth-cycle-ceo-appointed-federal-133000779.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تعيين الرئيس التنفيذي في لجنة استشارية حكومية للمعادن. مفيش عقد ولا تمويل مذكور.",
+      "why_en": "The CEO was appointed to a federal advisory committee on minerals. No contract or funding is mentioned.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T13:30:00+00:00",
+   "note": null,
+   "name": "Nth Cycle Holdings, Inc.",
+   "gainer": true
+  },
+  "XNDU": {
+   "items": [
+    {
+     "at": "2026-12-24T13:09:41+00:00",
+     "headline": "Canadian Stock Market Today: TSX Futures Edge Higher On Softer US Inflation Signal",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130941322.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي للسوق الكندي، مش عن الشركة.",
+      "why_en": "A daily summary of the Canadian market, not about the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-21T13:06:39+00:00",
+     "headline": "Canadian Stock Market Today: TSX Futures Edge Higher On Fed Inflation Gauge Watch",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130639350.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي للسوق الكندي وانتظار بيانات التضخم، مش عن الشركة.",
+      "why_en": "A daily summary of the Canadian market ahead of inflation data, not about the company.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-24T13:09:41+00:00",
+   "note": null,
+   "name": "Xanadu Quantum Technologies Lim",
    "gainer": true
   },
   "KDK": {
@@ -1357,7 +1527,16 @@
      "at": "2026-12-21T20:26:55+00:00",
      "headline": "Billionaire Doug Ostrover’s Firm Disclosed Two New Biotech Positions Worth Nearly $90 Million",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/healthcare/articles/billionaire-doug-ostrover-firm-disclosed-202655693.html"
+     "link": "https://finance.yahoo.com/healthcare/articles/billionaire-doug-ostrover-firm-disclosed-202655693.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر عن صندوق أعلن عن مركزين جداد في شركات أدوية حيوية بحوالي 90 مليون دولار. العنوان مش بيسمي الشركتين.",
+      "why_en": "The story is about a fund disclosing two new biotech positions worth nearly $90M. The headline does not name the two companies.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 1,
@@ -1366,39 +1545,31 @@
    "name": "Electra Therapeutics, Inc.",
    "gainer": true
   },
-  "BTDR": {
+  "ONDS": {
    "items": [
     {
-     "at": "2026-12-22T22:00:00+00:00",
-     "headline": "Cantor Fitzgerald Downgrades 4 AI Stocks—But Wall Street Still Sees Triple-Digit Upside",
-     "source": "TipRanks",
-     "link": "https://finance.yahoo.com/technology/ai/articles/cantor-fitzgerald-downgrades-4-ai-220000922.html"
+     "at": "2026-12-24T16:53:18+00:00",
+     "headline": "‘We Continue to Invest in New Counter-Drone Technologies,’ Says Ondas CEO Eric Brock. ONDS Just Rose 7% on an Army Deal Worth Up to $500 Million",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/continue-invest-counter-drone-technologies-165318946.html"
     },
     {
-     "at": "2026-12-21T21:27:02+00:00",
-     "headline": "Bitdeer Technologies Acquires Texas Power Site",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/bitdeer-technologies-acquires-texas-power-212702519.html"
+     "at": "2026-12-24T15:48:15+00:00",
+     "headline": "ONDS Secures US Army Counter-Drone Contract Worth Up To $500M — A Look At The Key Highlights",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/onds-secures-us-army-counter-154815558.html"
     },
     {
-     "at": "2026-12-21T21:21:00+00:00",
-     "headline": "Cantor Fitzgerald downgrades four AI infrastructure stocks: what to monitor",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-downgrades-four-ai-212100044.html"
+     "at": "2026-12-24T13:44:00+00:00",
+     "headline": "Ondas Secures $60M European Defense Contract: Can It Accelerate Growth?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ondas-secures-60m-european-defense-134400775.html"
     }
    ],
-   "count": 6,
-   "newest": "2026-12-22T22:00:00+00:00",
+   "count": 8,
+   "newest": "2026-12-24T16:53:18+00:00",
    "note": null,
-   "name": "Bitdeer Technologies Group",
-   "gainer": true
-  },
-  "GLOO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Gloo Holdings, Inc.",
+   "name": "Ondas Inc",
    "gainer": true
   }
  }
