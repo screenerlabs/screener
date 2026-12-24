@@ -3869,7 +3869,11 @@ const tvLayoutId = v => {
 let TV_LAYOUT = null; try { const v = localStorage.getItem(TVL); if (/^[A-Za-z0-9]{8}$/.test(v || "")) TV_LAYOUT = v; } catch (e) {}
 const tvLink = (t, mk, iv) => "https://www.tradingview.com/chart/" + (TV_LAYOUT ? TV_LAYOUT + "/" : "") + "?symbol=" + encodeURIComponent((mk || cfg().mkt) === "EGX" ? "EGX:" + t : String(t).replace("-", ".")) + "&interval=" + (iv || "D");   /* نفس فريم شارت الكارت: يومي، والجاينرز 5 دقايق */
 /* الأسهم اللي على الشاشة دلوقتي بتتبعت مع الفحص، عشان سهم Yahoo نسيه في مرة ما يختفيش */
-const dayWatch = (...keys) => [...new Set(keys.flatMap(k => (state[k]?.date === today() ? state[k].rows || [] : []).filter(r => r.ok && !(r.cat && (r.cat.offering || r.cat.bankrupt)))).map(r => r.t))].slice(0, 12);
+const dayWatch = (...keys) => {
+  const rows = keys.flatMap(k => (state[k]?.date === today() ? state[k].rows || [] : [])).filter(r => r.ok);
+  const late = r => !!(r.cat && (r.cat.offering || r.cat.bankrupt));   /* معروضة هي كمان، فبتتبعت بس في الآخر */
+  return [...new Set([...rows.filter(r => !late(r)), ...rows.filter(late)].map(r => r.t))].slice(0, 12);
+};
 function momScanPrompt() {
   const w = dayWatch("daypre", "daylong");
   return `[BH:momScan] Today is ${today()} (user is in Cairo).${w.length ? `\nWatchlist: ${w.join(",")}\nAlways include these watchlist tickers first (prepared before the open).` : ""} US stocks only (NYSE/NASDAQ common stocks; no OTC, ETFs, warrants, rights or units). Use web search (finance.yahoo.com/gainers, stockanalysis.com/markets/gainers, nasdaq.com) to list today's biggest gainers priced $1 to $20 that are up 10% or more today, plus stocks that OPENED 10% or more above yesterday's close. Up to 15 stocks.
