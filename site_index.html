@@ -1947,6 +1947,8 @@ const yn = v => v == null ? "—" : v ? L("نعم", "Yes") : L("لا", "No");
 
 /* حقل مالي مش موجود في المصدر: «غير متاح» — مش شرطة ومش «بيانات ناقصة» */
 const finTxt = (v, fmt) => (v == null || v === "" ? L("غير متاح", "Not available") : fmt(v));
+/* نمو بآلاف في المية = ربح السنة اللي فاتت كان قريب من الصفر، فالرقم نفسه مالوش معنى */
+const growthTxt = v => n(v) > 10 ? L("فوق 1000% (المقارنة بفترة ضعيفة)", "over 1000% (against a weak period)") : fr(v);
 function cardHTML(s) {
   const d = s.d || {}, t = s.b || {}, x = s.x || {}, up = (s.chg ?? 0) >= 0;
   let chips = "";
@@ -2055,8 +2057,8 @@ function cardHTML(s) {
       ${(s.score ?? sc.score) == null ? "" : `<div class="score"><span class="num">${s.score ?? sc.score}</span><div class="meter"><i style="width:${s.score ?? sc.score}%;background:${col}"></i></div><span>${catLabel(s.cat, mOf(s)) || ""}</span></div>`}
       <ul class="facts">
         <li><span>${L("هامش الربح", "Profit margin")}</span><span class="num">${finTxt(f.profitMargin, fr)}</span></li>
-        <li><span>${L("نمو الإيرادات", "Revenue growth")}</span><span class="num">${finTxt(f.revenueGrowth, fr)}</span></li>
-        <li><span>${L("نمو الأرباح", "Earnings growth")}</span><span class="num">${finTxt(f.earningsGrowth, fr)}</span></li>
+        <li><span>${L("نمو الإيرادات", "Revenue growth")}</span><span class="num">${finTxt(f.revenueGrowth, growthTxt)}</span></li>
+        <li><span>${L("نمو الأرباح", "Earnings growth")}</span><span class="num">${finTxt(f.earningsGrowth, growthTxt)}</span></li>
         <li><span>${L("الدين / حقوق الملكية", "Debt / equity")}</span><span class="num">${finTxt(f.debtToEquity, v => n(v).toFixed(2))}</span></li>
         <li><span>${L("نسبة التداول", "Current ratio")}</span><span class="num">${finTxt(f.currentRatio, v => n(v).toFixed(2))}</span></li>
         <li><span>${L("مكرر الربحية P/E", "P/E")}</span><span class="num">${finTxt(f.pe, v => n(v).toFixed(1))}</span></li>

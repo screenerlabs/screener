@@ -190,6 +190,7 @@ async function returning(p) {
   if ((await p.$eval('#list', e => e.textContent)).includes(old)) { add('oldList', 'page', 'US', 'Gainers', 'فحص الجلسة اللي فاتت لسه معروض بعد ما الصفحة اتفتحت'); await p.screenshot({ path: path.join(OUT, 'US-oldList.png') }); }
 }
 
+const usOpen = () => { const [d, t] = new Date().toLocaleString('en-GB', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(/,? /); return !/Sat|Sun/.test(d) && t >= '09:30' && t < '16:00'; };
 async function usDay(strat, type, sel) {
   const p = await open('US', strat);
   await p.evaluate(() => document.getElementById('scan').click());
@@ -202,6 +203,8 @@ async function usDay(strat, type, sel) {
   const status = await p.$eval('#status', e => e.innerText).catch(() => '');
   if (cards.length) { judge(cards, 'US', type); await shoot(p, sel, cards, type, 'US'); }
   else if (/على الشاشة|مفيش سهم مطابق/.test(status)) skipped.push(`${TYPE_AR[type]} (US): مفيش سهم مطابق دلوقتي`);
+  // بين الجلستين القايمة أسعار بعد الإقفال، وعادي مايبقاش فيها سهم طالع 10%
+  else if (/الفحص شاف 0 من [1-9]/.test(status) && !usOpen()) skipped.push(`${TYPE_AR[type]} (US): مفيش سهم مطابق برّه الجلسة`);
   else { add('load', type, 'US', '-', status.slice(0, 120) || 'الفحص ما رجعش'); await p.screenshot({ path: path.join(OUT, `US-${type}-load.png`) }); }
   // الصفقة بتتسجل في متصفح الفحص بس. أي رد مكتوب مقبول (اتسجلت أو مرفوضة بسبب)، السكوت هو العطل
   const answered = await p.evaluate(async () => {
