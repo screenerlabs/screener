@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T15:43:11Z",
+ "generated_at": "2026-12-25T16:25:59Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T15:43:11Z"
+  "fetchedAt": "2026-12-25T16:25:59Z"
  },
- "updated": "2026-12-25T10:43:11.314710-05:00",
+ "updated": "2026-12-25T11:25:59.653280-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -17,27 +17,25 @@
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
   "VLTO": {
-   "items": [
-    {
-     "at": "2026-12-18T15:45:14+00:00",
-     "headline": "Rep. Gilbert Ray Cisneros Trims Veralto Holdings Again, Selling Up To $50,000",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/politics/26/12/64296699/rep-gilbert-ray-cisneros-trims-veralto-holdings-again-selling-up-to-50000",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "عضو في الكونجرس باع لحد 50 ألف دولار. مبلغ صغير ومالوش علاقة بنشاط الشركة.",
-      "why_en": "A member of Congress sold up to $50,000. It is small and says nothing about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T15:45:14+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
    "name": "Veralto Corporation"
+  },
+  "ADC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Agree Realty Corporation"
+  },
+  "ALL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Allstate Corporation"
   },
   "KIM": {
    "items": [
@@ -62,159 +60,38 @@
    "note": null,
    "name": "Kimco Realty Corporation"
   },
-  "CUBE": {
+  "TTE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TotalEnergies SE"
+  },
+  "SHEL": {
    "items": [
     {
-     "at": "2026-12-21T12:55:28+00:00",
-     "headline": "Mizuho Upgrades CubeSmart to Outperform, Raises Price Target to $47",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ميزوهو رفع تقييم السهم لأداء أفضل من السوق والسعر المستهدف لـ47 دولار. ده رأي محلل واحد.",
-      "why_en": "Mizuho upgraded the stock to Outperform and raised its target to $47. It is one analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-23T16:47:07+00:00",
+     "headline": "Shell secures exploration license offshore Venezuela",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
     },
     {
-     "at": "2026-12-21T06:34:45+00:00",
-     "headline": "CubeSmart stock rating upgraded by Mizuho on self-storage outlook, price target raised to $47",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ميزوهو رفع تقييم السهم بسبب نظرته لقطاع التخزين الذاتي، ورفع السعر المستهدف لـ47 دولار. رأي محلل واحد.",
-      "why_en": "Mizuho upgraded the stock on its self-storage outlook and raised its target to $47. It is one analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T12:55:28+00:00",
-   "note": null,
-   "name": "CubeSmart"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
-  "ADC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Agree Realty Corporation"
-  },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "ALL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Allstate Corporation"
-  },
-  "LLY": {
-   "items": [
-    {
-     "at": "2026-12-24T13:00:07+00:00",
-     "headline": "EXCLUSIVE: Louis Navellier Sees S&P 500 Surging 30% to 9,500 by End of 2027, Favors Eli Lilly, Tech and Energy — 'There Is No Recession Risk'",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64427829/exclusive-louis-navellier-sees-sp-500-surging-30-to-9500-by-end-of-2027-favors-eli-lilly-tech-and-energy-there-is-no-recession-risk",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "رأي مستثمر في السوق كله لحد آخر 2027، وLilly مذكورة ضمن اللي بيفضلهم. العنوان مفيهوش خبر جديد عن الشركة.",
-      "why_en": "One investor's view of the whole market to the end of 2027, naming Lilly among the favorites. The headline has no new company news.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
+     "at": "2026-12-22T21:59:22+00:00",
+     "headline": "Venezuela Grants Shell Exploration License for Offshore Field",
+     "source": "Bloomberg_Markets",
+     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field"
     },
     {
-     "at": "2026-12-23T14:41:22+00:00",
-     "headline": "Here's How Much $1,000 Invested In Eli Lilly 5 Years Ago Would Be Worth Today",
+     "at": "2026-12-22T19:54:29+00:00",
+     "headline": "Venezuela's PDVSA Signs Deal With Shell For Natural Gas Exploration At Deltana Este, Venezuelan State TV Reports",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64402533/heres-how-much-1000-invested-in-eli-lilly-5-years-ago-would-be-worth-today",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيحسب استثمار قديم في السهم من 5 سنين بقى بكام. ده كلام عن الماضي، مش حدث جديد في الشركة.",
-      "why_en": "An article working out what a five-year-old investment in the stock is worth today. It looks back and reports no new company event.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-21T15:30:27+00:00",
-     "headline": "How Lilly Stacks Up Against Johnson & Johnson, Merck And The Rest Of The Pharmaceuticals Sector",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64342115/how-lilly-stacks-up-against-johnson-johnson-merck-and-the-rest-of-the-pharmaceuticals-sector",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقارنة بين ليلي وشركات أدوية تانية زي J&J وMerck. العنوان مش بيذكر حدث جديد ولا نتيجة المقارنة.",
-      "why_en": "A comparison of Lilly with other drug makers such as J&J and Merck. The headline gives no new event and no result of the comparison.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "company"
-     }
+     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports"
     }
    ],
    "count": 5,
-   "newest": "2026-12-24T13:00:07+00:00",
+   "newest": "2026-12-23T16:47:07+00:00",
    "note": null,
-   "name": "Eli Lilly and Company"
-  },
-  "RPRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
-  },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
-  "REXR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Rexford Industrial Realty, Inc."
+   "name": "Shell plc"
   },
   "OGE": {
    "items": [],
@@ -222,59 +99,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "VRNS": {
-   "items": [
-    {
-     "at": "2026-12-22T21:29:35+00:00",
-     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
-      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T21:29:35+00:00",
-   "note": null,
-   "name": "Varonis Systems, Inc."
-  },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
   },
   "KO": {
    "items": [
@@ -329,12 +153,19 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "PFGC": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+   "name": "BILL Holdings, Inc."
+  },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
   },
   "TRV": {
    "items": [],
@@ -350,19 +181,49 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
-  "SHC": {
+  "FTV": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
+   "name": "Fortive Corporation"
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
   },
   "VMRK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "AvalonBay Communities, Inc."
+   "name": "Vivmark Residential"
+  },
+  "VRNS": {
+   "items": [
+    {
+     "at": "2026-12-22T21:29:35+00:00",
+     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
+      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
+      "basis": "headline",
+      "at": "2026-12-23T13:11:10+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T21:29:35+00:00",
+   "note": null,
+   "name": "Varonis Systems, Inc."
   },
   "LIND": {
    "items": [
@@ -417,84 +278,71 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "OPCH": {
+  "MFC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
+   "name": "Manulife Financial Corporation"
   },
-  "ZTO": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Performance Food Group Company"
   },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
-  },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "LNT": {
+  "CUBE": {
    "items": [
     {
-     "at": "2026-12-22T13:03:58+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "at": "2026-12-21T12:55:28+00:00",
+     "headline": "Mizuho Upgrades CubeSmart to Outperform, Raises Price Target to $47",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47",
      "ai": {
-      "imp": "low",
+      "imp": "medium",
       "dir": "up",
-      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "why_ar": "ميزوهو رفع تقييم السهم لأداء أفضل من السوق والسعر المستهدف لـ47 دولار. ده رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock to Outperform and raised its target to $47. It is one analyst's view.",
       "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-21T06:34:45+00:00",
+     "headline": "CubeSmart stock rating upgraded by Mizuho on self-storage outlook, price target raised to $47",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ميزوهو رفع تقييم السهم بسبب نظرته لقطاع التخزين الذاتي، ورفع السعر المستهدف لـ47 دولار. رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock on its self-storage outlook and raised its target to $47. It is one analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-22T13:03:58+00:00",
+   "count": 2,
+   "newest": "2026-12-21T12:55:28+00:00",
    "note": null,
-   "name": "Alliant Energy Corporation"
+   "name": "CubeSmart"
   },
-  "FR": {
+  "NWSA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "First Industrial Realty Trust, Inc."
+   "name": "News Corporation"
   },
-  "BMRN": {
+  "DRH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
+   "name": "DiamondRock Hospitality Company"
   },
   "DXCM": {
    "items": [
@@ -519,19 +367,52 @@
    "note": null,
    "name": "DexCom, Inc."
   },
-  "DTE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DTE Energy Company"
+  "BDX": {
+   "items": [
+    {
+     "at": "2026-12-20T03:26:34+00:00",
+     "headline": "News from BD (Becton, Dickinson and Company) - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5"
+    },
+    {
+     "at": "2026-12-19T16:02:46+00:00",
+     "headline": "News from Becton Dickinson - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5"
+    },
+    {
+     "at": "2026-12-19T10:14:48+00:00",
+     "headline": "Becton Dickinson and WuXi Biologics Deepen Strategic Partnership to Accelerate Innovative Product Development and Expand Global Collaboration - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-20T03:26:34+00:00",
+   "note": null,
+   "name": "Becton, Dickinson and Company"
   },
-  "VNO": {
+  "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Vornado Realty Trust"
+   "name": "Linde plc"
+  },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [
@@ -632,72 +513,32 @@
    "note": null,
    "name": "PayPal Holdings, Inc."
   },
-  "PAYX": {
+  "GEHC": {
    "items": [
     {
-     "at": "2026-12-24T17:05:52+00:00",
-     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
-      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-21T14:44:25+00:00",
+     "headline": "FDA clears GE HealthCare Carestation 850 anesthesia system",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/company-news/fda-clears-ge-healthcare-carestation-850-anesthesia-system-93CH-5098483"
     },
     {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
+     "at": "2026-12-21T13:34:26+00:00",
+     "headline": "GE HealthCare Says FDA Cleared Its Carestation 850 Anesthesia Delivery System",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
+     "link": "https://www.benzinga.com/news/26/12/64334374/ge-healthcare-says-fda-cleared-its-carestation-850-anesthesia-delivery-system"
     }
    ],
-   "count": 5,
-   "newest": "2026-12-24T17:05:52+00:00",
+   "count": 2,
+   "newest": "2026-12-21T14:44:25+00:00",
    "note": null,
-   "name": "Paychex, Inc."
+   "name": "GE HealthCare Technologies Inc."
   },
-  "EPD": {
+  "CTRE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
+   "name": "CareTrust REIT, Inc."
   },
   "UNP": {
    "items": [
@@ -722,93 +563,6 @@
    "note": null,
    "name": "Union Pacific Corporation"
   },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
-  "HIG": {
-   "items": [
-    {
-     "at": "2026-12-22T14:10:21+00:00",
-     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target"
-    },
-    {
-     "at": "2026-12-22T11:41:01+00:00",
-     "headline": "Hartford Financial stock rating upgraded to Strong Buy by Raymond James on workers’ comp outlook",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/hartford-financial-stock-rating-upgraded-to-strong-buy-by-raymond-james-on-workers-comp-outlook-93CH-5099990"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-22T14:10:21+00:00",
-   "note": null,
-   "name": "The Hartford Insurance Group, Inc."
-  },
-  "INCY": {
-   "items": [
-    {
-     "at": "2026-12-24T05:21:01+00:00",
-     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
-      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T14:15:55+00:00",
-     "headline": "Truist Securities Maintains Hold on Incyte, Raises Price Target to $122",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64372078/truist-securities-maintains-hold-incyte-raises-price-target-122",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T14:02:49+00:00",
-     "headline": "Incyte stock rating reiterated by BMO Capital on mixed HS trial data",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/incyte-stock-rating-reiterated-by-bmo-capital-on-mixed-hs-trial-data-93CH-5100388",
-     "ai": {
-      "imp": "high",
-      "dir": "unclear",
-      "why_ar": "نتايج تجربة دواء «مختلطة». أخبار التجارب من أقوى محركات أسهم الأدوية، بس العنوان مش بيقول إيه اللي نجح.",
-      "why_en": "Mixed drug-trial data. Trial news is among the strongest movers of drug stocks, but the headline doesn't say what worked.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T05:21:01+00:00",
-   "note": null,
-   "name": "Incyte Corporation"
-  },
-  "CZR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Caesars Entertainment, Inc."
-  },
   "DLR": {
    "items": [
     {
@@ -832,12 +586,77 @@
    "note": null,
    "name": "Digital Realty Trust, Inc."
   },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
+  "PM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Philip Morris International Inc."
+  },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
+  },
   "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
+  },
+  "EVRG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Evergy, Inc."
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "CUZ": {
+   "items": [
+    {
+     "at": "2026-12-21T01:06:39+00:00",
+     "headline": "Upcoming Dividend Run For CUZ?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
+      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T01:06:39+00:00",
+   "note": null,
+   "name": "Cousins Properties Incorporated"
   },
   "SGLY": {
    "items": [],
@@ -1184,10 +1003,56 @@
    "gainer": true
   },
   "EOSE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-25T02:24:58+00:00",
+     "headline": "Why Eos Energy Enterprises  Stock Soared 17% Higher Today",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-eos-energy-enterprises-stock-022458914.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "مشتري التزم ياخد إعفاءات ضريبية من Eos بـ150 إلى 165 مليون دولار، وده بيدعم السيولة. المبلغ النهائي متوقف على الإعفاءات المؤهلة، واسم المشتري مش معلن.",
+      "why_en": "A buyer committed to purchase $150-165 million of Eos's tax credits, which supports its cash. The final sum depends on qualifying credits, and the buyer is unnamed.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T22:00:56+00:00",
+     "headline": "What Needs To Be True To Buy Bloom Energy Stock?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/needs-true-buy-bloom-energy-220056271.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده مقال رأي عن شركة تانية هي Bloom Energy، والعنوان مش بيذكر Eos خالص.",
+      "why_en": "This is an opinion piece about another company, Bloom Energy. The headline does not mention Eos at all.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-22T14:05:20+00:00",
+     "headline": "Eos Energy Enterprises Agrees to Sell Up to $165 million of Production Tax Credits",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/energy/articles/eos-energy-enterprises-agrees-sell-140520269.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة عملت اتفاق لبيع إعفاءات ضريبية على الإنتاج بقيمة تصل إلى 165 مليون دولار، وده يجيب لها سيولة. الرقم ده حد أقصى، والمبلغ الفعلي ممكن يبقى أقل.",
+      "why_en": "Eos agreed to sell up to $165 million of production tax credits, which brings in cash. The figure is a maximum, so the actual amount may be lower.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:32+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 4,
+   "newest": "2026-12-25T02:24:58+00:00",
+   "note": null,
    "name": "Eos Energy Enterprises, Inc.",
    "gainer": true
   },
