@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T14:46:23Z",
+ "generated_at": "2026-12-25T15:43:11Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T14:46:23Z"
+  "fetchedAt": "2026-12-25T15:43:11Z"
  },
- "updated": "2026-12-25T09:46:23.945542-05:00",
+ "updated": "2026-12-25T10:43:11.314710-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -39,12 +39,108 @@
    "note": null,
    "name": "Veralto Corporation"
   },
+  "KIM": {
+   "items": [
+    {
+     "at": "2026-12-21T11:50:00+00:00",
+     "headline": "Kimco Realty® Announces Revised Date for Its Fourth Quarter Earnings Conference Call - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPV2hxZ2FEVlczOTlfU2ZTbVh6MmtjdElGbjIyWTliUEtKcUFfYm13dHVSRUxSMEh6MllPQkMtYjJmUzU2U21YNFFSa1V5dnoxZnVUaDA4NXg3QkFPSXFZaDVhWkg0blpsVUE2THdfVDN0ZlBVd0RiTmpuMlhacFBnQ0lDRC1kWGNRenZYcU9wb0VDQ1BUejFKaThlSEsxS20zOVotX012QjVmVVF5UWhKQlMweVlFaTQ1V2J6cl9faXRGSjVJQkU4UUpJRnBMX2tpMXpjclhJVk9lZ3lsczdOMUtpaXJfSFEyOHB4YU12Q1Y?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الشركة غيّرت ميعاد مكالمة نتائج الربع الرابع. ده تغيير في الموعد بس، والعنوان مش بيقول السبب ولا أي أرقام.",
+      "why_en": "The company changed the date of its fourth-quarter earnings call. It is a scheduling notice; the headline gives no reason and no figures.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T11:50:00+00:00",
+   "note": null,
+   "name": "Kimco Realty Corporation"
+  },
+  "CUBE": {
+   "items": [
+    {
+     "at": "2026-12-21T12:55:28+00:00",
+     "headline": "Mizuho Upgrades CubeSmart to Outperform, Raises Price Target to $47",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ميزوهو رفع تقييم السهم لأداء أفضل من السوق والسعر المستهدف لـ47 دولار. ده رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock to Outperform and raised its target to $47. It is one analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-21T06:34:45+00:00",
+     "headline": "CubeSmart stock rating upgraded by Mizuho on self-storage outlook, price target raised to $47",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ميزوهو رفع تقييم السهم بسبب نظرته لقطاع التخزين الذاتي، ورفع السعر المستهدف لـ47 دولار. رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock on its self-storage outlook and raised its target to $47. It is one analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-21T12:55:28+00:00",
+   "note": null,
+   "name": "CubeSmart"
+  },
+  "PAYO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Payoneer Global Inc."
+  },
   "ADC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
+  },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
+  },
+  "CTRE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CareTrust REIT, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "ALL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Allstate Corporation"
   },
   "LLY": {
    "items": [
@@ -99,35 +195,26 @@
    "note": null,
    "name": "Eli Lilly and Company"
   },
-  "KIM": {
-   "items": [
-    {
-     "at": "2026-12-21T11:50:00+00:00",
-     "headline": "Kimco Realty® Announces Revised Date for Its Fourth Quarter Earnings Conference Call - GlobeNewswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPV2hxZ2FEVlczOTlfU2ZTbVh6MmtjdElGbjIyWTliUEtKcUFfYm13dHVSRUxSMEh6MllPQkMtYjJmUzU2U21YNFFSa1V5dnoxZnVUaDA4NXg3QkFPSXFZaDVhWkg0blpsVUE2THdfVDN0ZlBVd0RiTmpuMlhacFBnQ0lDRC1kWGNRenZYcU9wb0VDQ1BUejFKaThlSEsxS20zOVotX012QjVmVVF5UWhKQlMweVlFaTQ1V2J6cl9faXRGSjVJQkU4UUpJRnBMX2tpMXpjclhJVk9lZ3lsczdOMUtpaXJfSFEyOHB4YU12Q1Y?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الشركة غيّرت ميعاد مكالمة نتائج الربع الرابع. ده تغيير في الموعد بس، والعنوان مش بيقول السبب ولا أي أرقام.",
-      "why_en": "The company changed the date of its fourth-quarter earnings call. It is a scheduling notice; the headline gives no reason and no figures.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T11:50:00+00:00",
-   "note": null,
-   "name": "Kimco Realty Corporation"
-  },
-  "TTE": {
+  "RPRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "TotalEnergies SE"
+   "name": "Royalty Pharma plc"
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
+  },
+  "REXR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Rexford Industrial Realty, Inc."
   },
   "OGE": {
    "items": [],
@@ -135,6 +222,59 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
+  "VRNS": {
+   "items": [
+    {
+     "at": "2026-12-22T21:29:35+00:00",
+     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
+      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
+      "basis": "headline",
+      "at": "2026-12-23T13:11:10+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T21:29:35+00:00",
+   "note": null,
+   "name": "Varonis Systems, Inc."
+  },
+  "CUZ": {
+   "items": [
+    {
+     "at": "2026-12-21T01:06:39+00:00",
+     "headline": "Upcoming Dividend Run For CUZ?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
+      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T01:06:39+00:00",
+   "note": null,
+   "name": "Cousins Properties Incorporated"
   },
   "KO": {
    "items": [
@@ -189,52 +329,33 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "SHEL": {
-   "items": [
-    {
-     "at": "2026-12-23T16:47:07+00:00",
-     "headline": "Shell secures exploration license offshore Venezuela",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    },
-    {
-     "at": "2026-12-22T21:59:22+00:00",
-     "headline": "Venezuela Grants Shell Exploration License for Offshore Field",
-     "source": "Bloomberg_Markets",
-     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field"
-    },
-    {
-     "at": "2026-12-22T19:54:29+00:00",
-     "headline": "Venezuela's PDVSA Signs Deal With Shell For Natural Gas Exploration At Deltana Este, Venezuelan State TV Reports",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-23T16:47:07+00:00",
-   "note": null,
-   "name": "Shell plc"
-  },
-  "BILL": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "Performance Food Group Company"
   },
-  "FTV": {
+  "TRV": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
+   "name": "The Travelers Companies, Inc."
   },
-  "EPD": {
+  "PLD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+   "name": "Prologis, Inc."
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sotera Health Company"
   },
   "VMRK": {
    "items": [],
@@ -242,29 +363,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "AvalonBay Communities, Inc."
-  },
-  "VRNS": {
-   "items": [
-    {
-     "at": "2026-12-22T21:29:35+00:00",
-     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
-      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T21:29:35+00:00",
-   "note": null,
-   "name": "Varonis Systems, Inc."
   },
   "LIND": {
    "items": [
@@ -319,6 +417,13 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
+  },
   "ZTO": {
    "items": [],
    "count": 0,
@@ -326,161 +431,12 @@
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
   },
-  "SBLK": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Star Bulk Carriers Corp."
-  },
-  "MAR": {
-   "items": [
-    {
-     "at": "2026-12-21T06:00:00+00:00",
-     "headline": "The St. Regis on the Bund, Shanghai: Redefining Luxury Travel -- Where Dining, Culture and Iconic Bund Views Meet Bespoke Butler Hospitality - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQSFlfUnFzeXNaYS0wMkdPZmxEbHdfWDNrTFg2VUJadEhkR1VIcUF3MHpqOGF3bUNWZEJONkdlVXM0d3NENXVrY3JIUU5WUS1SVWhFSVZNQUZzUGFHbXZuclJ0dFBxRXdGRUhLN0liTDJWTEliMXlmTGloNENJTTdlaDBiY3RzRnlJb1ZZYi1mLXdzN1ZGTVdKanNTVWpsMUNmY2x2WUREbnc3Y0tMY3NTUnlyY0xOYkE2aG0tMU5NOVVwOEI2MUNuM0dBNWRjODhGSVhHRk9CNWZ5MkVEQlQ2TFVLbnJKM1JuQUVFT1lDUFRGRVhWSTF1c05NR1VsRnhtU09Sb3JSS19LWll2V0RKNXYwd2IxMGxHeXc?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T06:00:00+00:00",
-   "note": null,
-   "name": "Marriott International, Inc."
-  },
-  "BDX": {
-   "items": [
-    {
-     "at": "2026-12-20T03:26:34+00:00",
-     "headline": "News from BD (Becton, Dickinson and Company) - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5"
-    },
-    {
-     "at": "2026-12-19T16:02:46+00:00",
-     "headline": "News from Becton Dickinson - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5"
-    },
-    {
-     "at": "2026-12-19T10:14:48+00:00",
-     "headline": "Becton Dickinson and WuXi Biologics Deepen Strategic Partnership to Accelerate Innovative Product Development and Expand Global Collaboration - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-20T03:26:34+00:00",
-   "note": null,
-   "name": "Becton, Dickinson and Company"
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "CUBE": {
-   "items": [
-    {
-     "at": "2026-12-21T12:55:28+00:00",
-     "headline": "Mizuho Upgrades CubeSmart to Outperform, Raises Price Target to $47",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ميزوهو رفع تقييم السهم لأداء أفضل من السوق والسعر المستهدف لـ47 دولار. ده رأي محلل واحد.",
-      "why_en": "Mizuho upgraded the stock to Outperform and raised its target to $47. It is one analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-21T06:34:45+00:00",
-     "headline": "CubeSmart stock rating upgraded by Mizuho on self-storage outlook, price target raised to $47",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ميزوهو رفع تقييم السهم بسبب نظرته لقطاع التخزين الذاتي، ورفع السعر المستهدف لـ47 دولار. رأي محلل واحد.",
-      "why_en": "Mizuho upgraded the stock on its self-storage outlook and raised its target to $47. It is one analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T12:55:28+00:00",
-   "note": null,
-   "name": "CubeSmart"
-  },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
-  },
-  "CSX": {
-   "items": [
-    {
-     "at": "2026-12-23T15:39:36+00:00",
-     "headline": "Evercore ISI Group Maintains In-Line on CSX, Raises Price Target to $54",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64406223/evercore-isi-group-maintains-line-csx-raises-price-target-54"
-    },
-    {
-     "at": "2026-12-18T16:26:48+00:00",
-     "headline": "The One Risk Every CSX Investor Should Know",
-     "source": "Yahoo_Finance",
-     "link": "https://www.trefis.com/stock/csx/articles/636781/what-is-the-one-risk-every-csx-investor-should-know/2026-12-18?.tsrc=rss"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-23T15:39:36+00:00",
-   "note": null,
-   "name": "CSX Corporation"
-  },
-  "NWSA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "News Corporation"
-  },
-  "HLT": {
-   "items": [
-    {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر دعائي عن فندق واحد.",
-      "why_en": "A promotional item about one hotel.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
-   "note": null,
-   "name": "Hilton Worldwide Holdings Inc."
-  },
-  "TRV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Travelers Companies, Inc."
+   "name": "BILL Holdings, Inc."
   },
   "OKE": {
    "items": [],
@@ -489,88 +445,93 @@
    "note": "no news in the last 7 days",
    "name": "ONEOK, Inc."
   },
-  "CTRE": {
+  "HST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
+   "name": "Host Hotels & Resorts, Inc."
   },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "DRH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DiamondRock Hospitality Company"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
-  },
-  "GEHC": {
+  "LNT": {
    "items": [
     {
-     "at": "2026-12-21T14:44:25+00:00",
-     "headline": "FDA clears GE HealthCare Carestation 850 anesthesia system",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/fda-clears-ge-healthcare-carestation-850-anesthesia-system-93CH-5098483"
-    },
-    {
-     "at": "2026-12-21T13:34:26+00:00",
-     "headline": "GE HealthCare Says FDA Cleared Its Carestation 850 Anesthesia Delivery System",
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64334374/ge-healthcare-says-fda-cleared-its-carestation-850-anesthesia-delivery-system"
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
     }
    ],
-   "count": 2,
-   "newest": "2026-12-21T14:44:25+00:00",
+   "count": 1,
+   "newest": "2026-12-22T13:03:58+00:00",
    "note": null,
-   "name": "GE HealthCare Technologies Inc."
+   "name": "Alliant Energy Corporation"
   },
-  "MLI": {
+  "FR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Mueller Industries, Inc."
+   "name": "First Industrial Realty Trust, Inc."
   },
-  "MFC": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
+   "name": "BioMarin Pharmaceutical Inc."
   },
-  "AM": {
+  "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
+   "name": "Linde plc"
+  },
+  "DXCM": {
+   "items": [
+    {
+     "at": "2026-12-18T16:33:26+00:00",
+     "headline": "Truist Securities Maintains Buy on DexCom, Lowers Price Target to $96",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64301042/truist-securities-maintains-buy-dexcom-lowers-price-target-96",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "Truist خفّض السعر المستهدف إلى 96 دولار وساب التقييم زي ما هو. العنوان مش بيقول سبب التخفيض.",
+      "why_en": "Truist lowered its price target to $96 and kept its existing rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-18T16:33:26+00:00",
+   "note": null,
+   "name": "DexCom, Inc."
+  },
+  "DTE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DTE Energy Company"
+  },
+  "VNO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vornado Realty Trust"
   },
   "GILD": {
    "items": [
@@ -625,6 +586,119 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
+  "HLT": {
+   "items": [
+    {
+     "at": "2026-12-22T14:03:00+00:00",
+     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "خبر دعائي عن فندق واحد.",
+      "why_en": "A promotional item about one hotel.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T14:03:00+00:00",
+   "note": null,
+   "name": "Hilton Worldwide Holdings Inc."
+  },
+  "PYPL": {
+   "items": [
+    {
+     "at": "2026-12-23T17:00:53+00:00",
+     "headline": "TD Cowen Maintains Hold on PayPal Holdings, Lowers Price Target to $59",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64410733/td-cowen-maintains-hold-paypal-holdings-lowers-price-target-59",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 59 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
+      "why_en": "TD Cowen cut its price target to $59 and kept its Hold rating. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T17:00:53+00:00",
+   "note": null,
+   "name": "PayPal Holdings, Inc."
+  },
+  "PAYX": {
+   "items": [
+    {
+     "at": "2026-12-24T17:05:52+00:00",
+     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
+      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-24T14:00:13+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
+      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-24T14:22:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T18:11:43+00:00",
+     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
+      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T17:05:52+00:00",
+   "note": null,
+   "name": "Paychex, Inc."
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
   "UNP": {
    "items": [
     {
@@ -648,100 +722,32 @@
    "note": null,
    "name": "Union Pacific Corporation"
   },
-  "PM": {
+  "VIK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Philip Morris International Inc."
+   "name": "Viking Holdings Ltd"
   },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
-  "ALL": {
+  "HIG": {
    "items": [
     {
-     "at": "2026-12-18T15:08:56+00:00",
-     "headline": "Keefe Bruyette cuts Allstate stock price target to $232 on higher loss ratio outlook",
+     "at": "2026-12-22T14:10:21+00:00",
+     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target"
+    },
+    {
+     "at": "2026-12-22T11:41:01+00:00",
+     "headline": "Hartford Financial stock rating upgraded to Strong Buy by Raymond James on workers’ comp outlook",
      "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/keefe-bruyette-cuts-allstate-stock-price-target-to-232-on-higher-loss-ratio-outlook-93CH-5095269",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "محلل نزّل السعر المستهدف لأنه متوقع خساير تأمين أعلى.",
-      "why_en": "An analyst cut the price target, expecting higher insurance losses.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
+     "link": "https://www.investing.com/news/analyst-ratings/hartford-financial-stock-rating-upgraded-to-strong-buy-by-raymond-james-on-workers-comp-outlook-93CH-5099990"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-18T15:08:56+00:00",
+   "count": 2,
+   "newest": "2026-12-22T14:10:21+00:00",
    "note": null,
-   "name": "The Allstate Corporation"
-  },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
-  },
-  "RRC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Range Resources Corporation"
-  },
-  "EVRG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Evergy, Inc."
-  },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
+   "name": "The Hartford Insurance Group, Inc."
   },
   "INCY": {
    "items": [
@@ -796,40 +802,42 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "ELS": {
+  "CZR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
+   "name": "Caesars Entertainment, Inc."
   },
-  "FR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "First Industrial Realty Trust, Inc."
+  "DLR": {
+   "items": [
+    {
+     "at": "2026-12-21T12:00:37+00:00",
+     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "Cantor Fitzgerald نزّل السعر المستهدف لـDigital Realty إلى 205 دولار وساب تقييمه الإيجابي زي ما هو. العنوان مش بيذكر السبب.",
+      "why_en": "Cantor Fitzgerald cut its price target on Digital Realty to $205 and kept its Overweight rating. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T12:00:37+00:00",
+   "note": null,
+   "name": "Digital Realty Trust, Inc."
   },
-  "YMM": {
+  "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Full Truck Alliance Co. Ltd."
-  },
-  "APLE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Apple Hospitality REIT, Inc."
-  },
-  "AMX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "América Móvil, S.A.B. de C.V."
+   "name": "HDFC Bank Limited"
   },
   "SGLY": {
    "items": [],
@@ -1176,56 +1184,10 @@
    "gainer": true
   },
   "EOSE": {
-   "items": [
-    {
-     "at": "2026-12-25T02:24:58+00:00",
-     "headline": "Why Eos Energy Enterprises  Stock Soared 17% Higher Today",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-eos-energy-enterprises-stock-022458914.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "مشتري التزم ياخد إعفاءات ضريبية من Eos بـ150 إلى 165 مليون دولار، وده بيدعم السيولة. المبلغ النهائي متوقف على الإعفاءات المؤهلة، واسم المشتري مش معلن.",
-      "why_en": "A buyer committed to purchase $150-165 million of Eos's tax credits, which supports its cash. The final sum depends on qualifying credits, and the buyer is unnamed.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T22:00:56+00:00",
-     "headline": "What Needs To Be True To Buy Bloom Energy Stock?",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/needs-true-buy-bloom-energy-220056271.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مقال رأي عن شركة تانية هي Bloom Energy، والعنوان مش بيذكر Eos خالص.",
-      "why_en": "This is an opinion piece about another company, Bloom Energy. The headline does not mention Eos at all.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-22T14:05:20+00:00",
-     "headline": "Eos Energy Enterprises Agrees to Sell Up to $165 million of Production Tax Credits",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/eos-energy-enterprises-agrees-sell-140520269.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الشركة عملت اتفاق لبيع إعفاءات ضريبية على الإنتاج بقيمة تصل إلى 165 مليون دولار، وده يجيب لها سيولة. الرقم ده حد أقصى، والمبلغ الفعلي ممكن يبقى أقل.",
-      "why_en": "Eos agreed to sell up to $165 million of production tax credits, which brings in cash. The figure is a maximum, so the actual amount may be lower.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:32+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-25T02:24:58+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "Eos Energy Enterprises, Inc.",
    "gainer": true
   },
