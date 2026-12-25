@@ -265,6 +265,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .winfo{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
 </style>
 <main class="wrap">
+  <div id="closedNote" role="status"></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div id="alerts"></div>
   <div id="report"></div>
@@ -1520,6 +1521,7 @@ function paintStale() {
   if (!el) return;
   const w = freshHTML();
   if (el.innerHTML !== w) el.innerHTML = w;
+  const cl = closedHTML(); if ($("closedNote").innerHTML !== cl) $("closedNote").innerHTML = cl;
   /* القديم والناقص لازم يبان فوق من غير ما حد ينزل لآخر اللستة */
   const top = $("staleTop"), bad = / class="down"/.test(w) || (!(STRAT === "advanced" && !isEG()) && !!staleWarn()) ? w : "";
   if (top.innerHTML !== bad) top.innerHTML = bad;
@@ -1531,15 +1533,27 @@ function dayTxt(v, time) {
   for (const x of new Intl.DateTimeFormat(LANG === "en" ? "en-US" : "ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(d)) p[x.type] = x.value;
   return `${p.weekday} ${p.day} ${p.month}` + (time === false ? "" : ` · ${p.hour}:${p.minute} ${p.dayPeriod}`);
 }
+/* «النهارده» مسموحة بس لو الأرقام من جلسة النهارده. غير كده بنكتب تاريخ الجلسة: يوم الإجازة كان بيبان كأن السوق فاتح */
+const sesName = d => L("جلسة ", "session of ") + dayTxt(d + "T12:00:00Z", false);
+const dayWord = (mk, d) => { const c = BHSession.current(mk, Date.now()); d = d || (c.phase === "premarket" ? c.today : c.date); return d === c.today ? L("النهارده", "today") : sesName(d); };
+const barWord = bars => { const b = bars && bars[bars.length - 1], t = b && n(Array.isArray(b) ? b[0] : b.t); return t > 0 ? dayWord("US", BHSession.clock("US", t < 1e11 ? t * 1000 : t).date) : dayWord("US"); };
+function closedHTML() {
+  const mk = isEG() ? "EGX" : "US", c = mk === "EGX" ? egDay() : usDay();
+  if (c.open) return "";
+  const cur = BHSession.current(mk, Date.now()), old = state.boardMkt === cfg().mkt && state.boardSession && state.boardSession < cur.date;
+  let nx = cur.today; do nx = new Date(Date.parse(nx + "T00:00:00Z") + 864e5).toISOString().slice(0, 10); while (!BHSession.isSession(mk, nx));
+  return `<div class="calnote"><b>${mk === "EGX" ? L("البورصة المصرية مقفولة النهارده", "The Egyptian Exchange is closed today") : L("البورصة الأمريكية مقفولة النهارده", "The US market is closed today")}: ${esc(c.why)}.</b> ${old ? "" : L(`الأسعار والشموع من ${sesName(cur.date)}. `, `Prices and candles are from the ${sesName(cur.date)}. `)}${L("الجلسة الجاية", "Next session:")} ${dayTxt(nx + "T12:00:00Z", false)}.</div>`;
+}
 /* سطر «آخر تحديث» تحت زرار الفحص في كل مود: وقت البيانات المعروضة نفسها، وبالأحمر لو قديمة */
 function freshHTML() {
   const line = (at, old, extra) => `<span${old ? ' class="down"' : ""}><b>${L("آخر تحديث:", "Last update:")} ${dayTxt(at)} ${L("بتوقيت القاهرة", "Cairo time")}</b>${extra ? ` · ${extra}` : ""}</span>`;
   if (STRAT === "advanced" && !isEG()) {
     const pre = state.daypre && !state.daypre.none && dayPreTime() ? state.daypre.dataAt || state.daypre.at : 0;
     const at = Math.max(pre || 0, (state.daylong && state.daylong.at) || 0) || (state.dayone && state.dayone.at);
-    if (!at) return `<b>${L("لسه مفيش فحص للجلسة دي. دوس زرار الفحص.", "No scan for this session yet. Press the scan button.")}</b>`;
+    if (!at) return `<b>${usDay().open ? L("لسه مفيش فحص للجلسة دي. دوس زرار الفحص.", "No scan for this session yet. Press the scan button.") : L(`السوق مقفول النهارده. لو دوست الفحص هتشوف أسهم ${dayWord("US")}.`, `The market is closed today. A scan shows stocks from the ${dayWord("US")}.`)}</b>`;
     const late = nySession() === "regular" && Date.now() - at > 30 * 60e3;
-    return line(at, late, late ? L("قديمة، دوس الفحص", "old, press scan") : "");
+    const c = BHSession.current("US", Date.now());
+    return line(at, late, late ? L("قديمة، دوس الفحص", "old, press scan") : c.phase === "closed" ? `${L("أسعار", "prices from the")} ${sesName(c.date)}` : "");
   }
   const w = staleWarn().replace(/ · $/, "");
   if (!state.boardGen || state.boardMkt !== cfg().mkt) return w;
@@ -1580,7 +1594,7 @@ function regimeLabel(g) {
       : lv > m50 ? L("فوق MA50 وتحت MA200", "above MA50, below MA200")
       : L("تحت MA50 وفوق MA200", "below MA50, above MA200");
   }
-  const today = c1 != null ? L("النهارده ", "today ") + (c1 >= 0 ? "+" : "") + f2(c1) + "%" : "";
+  const today = c1 != null ? dayWord(cfg().mkt === "EGX" ? "EGX" : "US", state.boardSession) + " " + (c1 >= 0 ? "+" : "") + f2(c1) + "%" : "";
   return dir + (pos ? " — " + pos : "") + (today ? " · " + today : "");
 }
 function renderRegime() {
@@ -1591,7 +1605,7 @@ function renderRegime() {
   const cls = g.state === "up" ? "up" : g.state === "down" ? "down" : "";
   const age = boardAge();
   if (!PRO) { el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b>${g.note ? ` <span class="small" dir="auto">· ${esc(g.note)}</span>` : ""}${age ? ` <span class="small" dir="auto">· ${esc(age)}</span>` : ""}</div>`; return; }
-  el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b> <span class="small">${esc(g.index)} <span class="num">${f2(g.level)}</span> · MA50 <span class="num">${f2(g.ma50)}</span> · MA200 <span class="num">${f2(g.ma200)}</span>${g.chg1 != null ? ` · ${L("النهارده", "Today")} <span class="num ${g.chg1 >= 0 ? "up" : "down"}">${pct(g.chg1)}</span>` : ""}${g.chg5 != null ? ` · ${L("5 جلسات", "5 sessions")} <span class="num ${g.chg5 >= 0 ? "up" : "down"}">${pct(g.chg5)}</span>` : ""}${g.vix != null ? ` · VIX <span class="num">${f2(g.vix)}</span>` : ""} · ${esc(g.date)}</span>${g.note ? `<div class="small" dir="auto">${esc(g.note)}</div>` : ""}</div>`;
+  el.innerHTML = `<div class="regime"><b>${L("حالة السوق", "Market state")}: <span class="${cls}">${lab}</span></b> <span class="small">${esc(g.index)} <span class="num">${f2(g.level)}</span> · MA50 <span class="num">${f2(g.ma50)}</span> · MA200 <span class="num">${f2(g.ma200)}</span>${g.chg1 != null ? ` · ${dayWord(cfg().mkt === "EGX" ? "EGX" : "US", state.boardSession)} <span class="num ${g.chg1 >= 0 ? "up" : "down"}">${pct(g.chg1)}</span>` : ""}${g.chg5 != null ? ` · ${L("5 جلسات", "5 sessions")} <span class="num ${g.chg5 >= 0 ? "up" : "down"}">${pct(g.chg5)}</span>` : ""}${g.vix != null ? ` · VIX <span class="num">${f2(g.vix)}</span>` : ""} · ${esc(g.date)}</span>${g.note ? `<div class="small" dir="auto">${esc(g.note)}</div>` : ""}</div>`;
 }
 
 function errMsg(e) {
@@ -1768,7 +1782,7 @@ async function analyzeLive(t) {
     state.dayone = { at: Date.now(), date: today(), src, filingsAt: s.filingsAt || null, filings: Array.isArray(s.filings) ? s.filings : [], offerNews: Array.isArray(s.offerNews) ? s.offerNews : [], missing: Array.isArray(r.missing) ? r.missing : [], news: Array.isArray(s.news) ? s.news : [],
       price: n(s.price), chg: n(s.changePct), priceTime: s.priceTime || null, session: s.session || "", rows: [oneRow(s, src)] };
     state.tab = src === "fade" ? "dfade" : "dlong"; $("one").value = ""; render();
-    setStatus(`<b>${esc(t)}</b> ${L("اتحلل ببيانات لحظية", "analyzed with live data")} · ${dayTxt(state.dayone.at)} ${L("بتوقيت القاهرة", "Cairo")}`);
+    setStatus(`<b>${esc(t)}</b> ${oneClosed(state.dayone) ? `${L("اتحلل على أسعار", "analyzed on prices from the")} ${sesName(oneSes(state.dayone))}` : `${L("اتحلل ببيانات لحظية", "analyzed with live data")} · ${dayTxt(state.dayone.at)} ${L("بتوقيت القاهرة", "Cairo")}`}`);
   } catch (e) { setStatus("<b>" + esc(errMsg(e)) + "</b>"); }
   finally { busy = false; lock(); }
 }
@@ -1790,14 +1804,17 @@ function offerHTML(a, t) {
     : `<p class="small">${L("مفيش إفصاح طرح عند SEC في آخر 30 يوم.", "No offering filing at SEC in the last 30 days.")}${when} ${sec}</p>`;
   return `<div data-offer>${head}${heads ? `<p class="small"><span class="chip bad">${L("خبر طرح", "Offering news")}</span> <b>${L("عناوين بتذكر طرح أو بيع أسهم:", "Headlines that mention an offering:")}</b></p><ul class="small">${heads}</ul>` : ""}</div>`;
 }
+/* السوق مقفول: السعر آخر سعر في جلسته، فمش بنسميه لحظي */
+const oneClosed = a => a.session !== "pre" && a.session !== "open";
+const oneSes = a => { const t = Date.parse(a.priceTime); return t > 0 ? BHSession.clock("US", t).date : BHSession.current("US", Date.now()).date; };
 function liveOneHTML() {
   const a = state.dayone, r = a && a.rows && a.rows[0];
   if (!r || a.src !== STRAT || a.date !== today() || isEG()) return "";
   const mode = a.src === "fade" ? "Most Active" : "Gainers", h = a.news[0], miss = k => a.missing.includes(k);
   const why = (r.why || []).map(k => DAY_WHY[k] ? dayWhy(k) : k).join(L("، ", ", "));
-  const ses = a.session === "pre" ? L("قبل الفتح", "pre-market") : a.session === "open" ? L("الجلسة شغالة", "session open") : L("السوق مقفول، ده آخر سعر", "market closed, last price");
+  const ses = a.session === "pre" ? L("قبل الفتح", "pre-market") : a.session === "open" ? L("الجلسة شغالة", "session open") : L(`السوق مقفول، ده آخر سعر في ${sesName(oneSes(a))}`, `market closed, last price of the ${sesName(oneSes(a))}`);
   const link = h && safeUrl(h.url);
-  return `<section class="advbox" id="liveOne"><h2>${L("تحليل لحظي", "Live analysis")}: <bdi>${esc(r.t)}</bdi><small style="display:block"><bdi>$${f2(a.price)}</bdi> · <bdi>${pct2(a.chg)}</bdi> · ${ses}</small></h2>
+  return `<section class="advbox" id="liveOne"><h2>${oneClosed(a) ? L("تحليل على آخر جلسة", "Last-session analysis") : L("تحليل لحظي", "Live analysis")}: <bdi>${esc(r.t)}</bdi><small style="display:block"><bdi>$${f2(a.price)}</bdi> · <bdi>${pct2(a.chg)}</bdi> · ${ses}</small></h2>
     <p class="small${BHSession.scanExpired("US", Date.parse(a.priceTime)) ? " down" : ""}"><b>${L("آخر سعر:", "Last price:")} ${dayTxt(a.priceTime) || "—"} ${L("بتوقيت القاهرة", "Cairo time")}</b></p>
     <p class="small"><b>${L("آخر خبر", "Latest news")}</b> ${h ? `<span dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(String(h.title || "").slice(0, 160))}</a>` : esc(String(h.title || "").slice(0, 160))}</span> <small>· ${esc(agoTxt(h.time))}${h.publisher ? ` · <bdi>${esc(h.publisher)}</bdi>` : ""}</small>`
       : miss("news") ? `<b class="down">${L("مصدر الأخبار ما ردّش، فمش معروف لو فيه خبر.", "The news source didn't answer, so it's unknown whether there is news.")}</b>` : L("المصادر ما رجعتش خبر في آخر 4 أيام.", "The sources returned no news in the last 4 days.")}</p>
@@ -3521,7 +3538,7 @@ function egDay() {
 }
 function calNote(mk) {
   const c = mk === "EGX" ? egDay() : usDay();
-  if (!c.open) return `<div class="calnote">${mk === "EGX" ? L("البورصة المصرية مقفولة النهارده", "The Egyptian Exchange is closed today") : L("البورصة الأمريكية مقفولة النهارده", "The US market is closed today")}: ${esc(c.why)}. ${L("البيانات من آخر جلسة.", "Data is from the last session.")}</div>`;
+  if (!c.open) return "";   /* closedNote فوق التابات بيقولها في كل المودات */
   if (c.half) return `<div class="calnote">${L("النهارده نص يوم في البورصة الأمريكية: بتقفل 1 الضهر بتوقيت نيويورك (8 بالليل بتوقيت القاهرة).", "Half day in the US market: it closes at 1:00 PM New York time.")}</div>`;
   if (c.early) return `<div class="calnote">${L(`البورصة المصرية بتقفل بدري النهارده (${esc(c.early)}).`, `The Egyptian Exchange closes early today (${esc(c.early)}).`)}</div>`;
   return "";
@@ -3765,9 +3782,10 @@ function hawkHTML() {
   }
   if (!state.stocks.some(s => mOf(s) === mk)) return (_hyd ? `<div class="empty"><b>${L("اللوحة بتتحمّل…", "Loading the board…")}</b></div>` : `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`);
   const H = hawkSets(), g = state.regime?.[mk], rs = g?.state;
-  const mood = rs === "up" ? [L("السوق النهارده رايق", "The market is calm today"), L("ينفع تشتغل بحجم صفقة عادي.", "Normal position sizes are fine.")]
-    : rs === "down" ? [L("السوق النهارده نازل، خليك حذر", "The market is falling today, be careful"), L("المخاطرة أعلى من العادي.", "Risk is higher than usual.")]
-    : rs === "side" ? [L("السوق النهارده محايد", "The market is mixed today"), L("اشتغل على الأقوى بس.", "Stick to the strongest setups.")]
+  const dw = dayWord(mk === "EGX" ? "EGX" : "US", state.boardSession), live = dw === L("النهارده", "today");
+  const mood = rs === "up" ? [live ? L("السوق النهارده رايق", "The market is calm today") : L("السوق رايق", "The market is calm"), L("ينفع تشتغل بحجم صفقة عادي.", "Normal position sizes are fine.")]
+    : rs === "down" ? [live ? L("السوق النهارده نازل، خليك حذر", "The market is falling today, be careful") : L("السوق نازل، خليك حذر", "The market is falling, be careful"), L("المخاطرة أعلى من العادي.", "Risk is higher than usual.")]
+    : rs === "side" ? [live ? L("السوق النهارده محايد", "The market is mixed today") : L("السوق محايد", "The market is mixed"), L("اشتغل على الأقوى بس.", "Stick to the strongest setups.")]
     : [L("حالة السوق لسه مش معروفة", "Market state not known yet"), L("رقم المؤشر لسه ما وصلش من المصدر.", "The index figure has not arrived from the source yet.")];
   const side = "long";   /* صيد المكشوف اتشال من اللوحة (المكشوف بالدرجة المالية خسران في الباك تست) */
   /* سطر واحد، مصدر واحد: اللوحة المنشورة. مفيش عدادات فحص ولا وقت تاني متلزق فيه. */
@@ -3775,7 +3793,7 @@ function hawkHTML() {
   const _withPlan = _mine.filter(s => s.x && n(s.x.stop) > 0 && n(s.x.target) > 0).length;
   const _live = state.boardLive !== false;
   const upd = _mine.length ? `<p class="small" style="margin:0 0 8px">${_live ? L("اللوحة المنشورة:", "Published board:") : L("نسخة محفوظة (مش اللوحة المنشورة):", "Saved copy (not the published board):")} <b class="num">${esc(state.asOf || "—")}</b> · ${L(`${_mine.length} سهم على اللوحة، منهم ${_withPlan} بخطة منشورة`, `${_mine.length} stocks on the board, ${_withPlan} with a published plan`)} <span id="gateLine"></span></p>` : "";
-  let h = `<section class="hawk">${upd}<div class="mood ${rs === "up" ? "up" : rs === "down" ? "down" : ""}"><i></i><div><b>${mood[0]}</b><span class="small" dir="auto">${mood[1]}${g?.chg1 != null ? " " + L(`${esc(g.index || "المؤشر")} النهارده ${pct(g.chg1)}`, `${esc(g.index || "Index")} today ${pct(g.chg1)}`) + (g.chg5 != null ? L(`، و${pct(g.chg5)} في 5 جلسات.`, `, ${pct(g.chg5)} over 5 sessions.`) : ".") : ""}${g?.note ? " " + esc(g.note) : ""}</span></div></div>`;
+  let h = `<section class="hawk">${upd}<div class="mood ${rs === "up" ? "up" : rs === "down" ? "down" : ""}"><i></i><div><b>${mood[0]}</b><span class="small" dir="auto">${mood[1]}${g?.chg1 != null ? " " + L(`${esc(g.index || "المؤشر")} ${live ? dw : "في " + dw} ${pct(g.chg1)}`, `${esc(g.index || "Index")} ${dw} ${pct(g.chg1)}`) + (g.chg5 != null ? L(`، و${pct(g.chg5)} في 5 جلسات.`, `, ${pct(g.chg5)} over 5 sessions.`) : ".") : ""}${g?.note ? " " + esc(g.note) : ""}</span></div></div>`;
   if (false) h += `<div class="seg" role="group" aria-label="${L("نوع الصيد", "Hunt type")}"><button type="button" data-hawkside="long" aria-pressed="${side === "long"}">${L("صيد شراء", "Buy hunt")} · <span class="num">${H.green.length || H.soft.length}</span></button><button type="button" data-hawkside="short" aria-pressed="${side === "short"}">${L("صيد مكشوف", "Short hunt")} · <span class="num">${H.shorts.length || H.shSoft.length}</span></button></div>`;
   if (side === "long") {
     try { var _all = state.stocks.filter(function (s) { return mOf(s) === mk; });
@@ -3793,10 +3811,10 @@ function hawkHTML() {
       if (state.lastScan) h += `<div class="small" style="margin:0 0 10px;opacity:.8">`
         + L("آخر فحص عملته من المتصفح: ", "Last scan this browser ran: ") + esc(state.lastScan) + `</div>`;
     } catch (e) {}
-    h += `<h2>${L("صيد النهارده", "Today's hunt")}<small>${L(`${H.green.length} من ${state.stocks.filter(s => mOf(s) === mk).length} سهم`, `${H.green.length} of ${state.stocks.filter(s => mOf(s) === mk).length} stocks`)}</small></h2>` + hawkDiag(mk);
+    h += `<h2>${live ? L("صيد النهارده", "Today's hunt") : L("صيد ", "Hunt, ") + dw}<small>${L(`${H.green.length} من ${state.stocks.filter(s => mOf(s) === mk).length} سهم`, `${H.green.length} of ${state.stocks.filter(s => mOf(s) === mk).length} stocks`)}</small></h2>` + hawkDiag(mk);
     h += H.green.length ? H.green.map((s, i) => pickAsDay(s, i)).join("")
-      : H.soft.length ? `<div class="softnote">${H.softC ? `<b>${L("مفيش سهم تقديره A أو B النهارده.", "No grade A or B stock today.")}</b> ${L("دول في أعلى 20% في التقدير الجديد ومفيش عليهم مانع، بس لسه مش قريبين من الدعم (تقدير C). استنى لحد ما السعر ينزل قريب من الدعم المكتوب، وما تدخلش قبلها.", "These are in the top 20% of the new score with no blockers, but not near support yet (grade C). Wait until the price comes near the support shown; don't enter before that.")}` : `<b>${L("مفيش سهم تقديره A النهارده.", "No grade-A stock today.")}</b> ${L("دول أقرب فرص (تقدير B)، إشاراتهم أضعف. لو دخلت، صغّر حجم الصفقة والتزم بالستوب.", "These are the closest setups (grade B), with weaker signals. If you enter, trade smaller and respect the stop.")}`}</div>` + H.soft.map(s => pickHTML(s, "long", true)).join("")
-      : `<div class="empty"><b>${L("الصقر مالقاش صيد النهارده، استنى", "The hawk found nothing today, wait")}</b>${L("ودي في حد ذاتها معلومة: مفيش سهم إشاراته متفقة كفاية.", "That's useful in itself: no stock has signals that agree enough.")}</div>`;
+      : H.soft.length ? `<div class="softnote">${H.softC ? `<b>${L("مفيش سهم تقديره A أو B.", "No grade A or B stock.")}</b> ${L("دول في أعلى 20% في التقدير الجديد ومفيش عليهم مانع، بس لسه مش قريبين من الدعم (تقدير C). استنى لحد ما السعر ينزل قريب من الدعم المكتوب، وما تدخلش قبلها.", "These are in the top 20% of the new score with no blockers, but not near support yet (grade C). Wait until the price comes near the support shown; don't enter before that.")}` : `<b>${L("مفيش سهم تقديره A النهارده.", "No grade-A stock today.")}</b> ${L("دول أقرب فرص (تقدير B)، إشاراتهم أضعف. لو دخلت، صغّر حجم الصفقة والتزم بالستوب.", "These are the closest setups (grade B), with weaker signals. If you enter, trade smaller and respect the stop.")}`}</div>` + H.soft.map(s => pickHTML(s, "long", true)).join("")
+      : `<div class="empty"><b>${L("الصقر مالقاش صيد، استنى", "The hawk found nothing, wait")}</b>${L("ودي في حد ذاتها معلومة: مفيش سهم إشاراته متفقة كفاية.", "That's useful in itself: no stock has signals that agree enough.")}</div>`;
     if (H.spikes.length) h += `<h2>${L("طلعوا جامد، ما تشتريش", "Spiked, don't buy")}<small>${L("15% النهارده أو 25% في 5 جلسات", "15% today or 25% in 5 sessions")}</small></h2><p class="small" dir="auto" style="margin:-4px 0 8px">${L("السهم اللي طلع كده بيعمل في المتوسط أقل من السوق بعدها (−2.2% في 5 جلسات).", "Stocks that spike like this lag the market afterwards on average (−2.2% over 5 sessions).")}</p><div class="pills">${H.spikes.slice(0, 12).map(z => `<span class="pill" style="background:color-mix(in srgb,var(--down) 12%,transparent)"><i style="background:var(--down)"></i><span class="tk num">${esc(z.t)}</span><span class="num">${pct(z.chg)}${sessTag(z.d, mk)}</span></span>`).join("")}</div>`;
     if (H.watch.length) h += `<h2>${L("تحت المراقبة", "On watch")}<small>${L("قربت تبقى فرصة", "close to a setup")}</small></h2>${H.watch.map((s, i) => pickAsDay(s, i)).join("")}`;
     if (H.excl.length) h += `<button type="button" class="excl" ${H.shorts.length || H.shWatch.length ? `data-hawkside="short"` : ""}><span class="down">⚠</span><span>${L(`استبعدت ${H.excl.length + H.shorts.length} أسهم خطرة للشراء`, `Excluded ${H.excl.length + H.shorts.length} risky stocks for buying`)}${H.shorts.length ? `، <b class="down">${L(`منهم ${H.shorts.length} فرص مكشوف ←`, `${H.shorts.length} of them are short setups →`)}</b>` : H.shWatch.length ? `، <b class="down">${L(`و${H.shWatch.length} مرشحين للمكشوف ←`, `${H.shWatch.length} short candidates →`)}</b>` : ""}</span></button>`;
@@ -4071,7 +4089,7 @@ let DAYRAW = {};   // البيانات الخام للفحص الأخير (مش 
 const DAY_WHY = { noBars: ["مفيش شموع 5 دقايق", "No 5-minute bars"], under1: ["سعره أقل من 1$", "Under $1"], over20: ["سعره أكتر من 20$", "Over $20"], chgSmall: ["طالع أقل من 10% النهارده", "Up less than 10% today"],
   noAvgVol: ["مفيش متوسط حجم للمقارنة", "No average volume to compare"], noBurst: ["مفيش سيولة مفاجئة (أقل من 5 أضعاف)", "No volume burst (under 5x)"], offHigh: ["بعيد عن أعلى سعر في اليوم بأكتر من 3%", "More than 3% off the high of day"], thin: ["تداوله ضعيف", "Thin trading"],
   gapSmall: ["فتح طالع أقل من 10%", "Opened up less than 10%"], under3: ["فتح تحت 3$", "Opened under $3"], earnings: ["عليه نتايج أرباح جديدة (الفجوة دي ما بترجعش)", "Fresh earnings (these gaps don't fade)"], noBorrow: ["مفيش أسهم للاقتراض", "No shares to borrow"], noDrop: ["نازل أقل من 10% النهارده", "Down less than 10% today"], noNews: ["مفيش خبر", "No headline"], badNews: ["خبر بيضرب السهم (طرح/إفلاس/تخفيض) — مفيش ارتداد", "Bad news (offering, bankruptcy, cut) — no bounce"], noSupport: ["مفيش دعم مؤكد تحت السعر", "No confirmed support under the price"], noBounce: ["مفيش ارتداد مؤكد (لازم شمعة ترجع فوق الدعم بحجم)", "No confirmed bounce (a bar back above the level on volume)"], noTarget: ["مفيش هدف يوصل 1:2", "No target that reaches 1:2"], noGap: ["مفيش فجوة 10%+ قبل الفتح", "No 10%+ pre-market gap"], noFilings: ["مفيش ملفات منشورة", "No filings available"], noAtr: ["مفيش ATR", "No ATR"], badAtr: ["ATR غريب (40% من السعر أو أكتر)، غالباً بيانات غلط", "Odd ATR (40%+ of the price), likely bad data"], riskTooBig: ["حتى سهم واحد مخاطرته أكتر من 25$", "Even one share risks more than $25"], tooHigh: ["سعره عالي", "Price too high"] };
-const dayWhy = k => L(...(DAY_WHY[k] || ["—", "—"]));
+const dayWhy = k => { const w = L(...(DAY_WHY[k] || ["—", "—"])), d = dayWord("US"); return d === L("النهارده", "today") ? w : w.replace(/النهارده|today/, d); };
 const TF_COL = { "5m": "#8a63d2", "30m": "#1f8fd6", "1h": "#0f9d8a", D: "#e08a00", W: "#d0453f" }, TF_AR = { "5m": "5د", "30m": "30د", "1h": "ساعة", D: "يومي", W: "أسبوعي", "1d": "يومي", "1w": "أسبوعي" };
 const tfName = t => L(TF_AR[t] || t, t);
 /* السهم المصري لازم بادئة EGX: وإلا TradingView يفتح رمز شبهه في بورصة تانية، وBRK-B عندهم BRK.B */
@@ -4241,7 +4259,7 @@ function punchHTML() {
   const board = state.boardStocks || state.stocks || [];
   if (!board.length) return head + `<div class="empty"><b>${L("لسه مفيش لوحة منشورة", "No published board yet")}</b>${L("استنى الفحص يجيب البايلود.", "Wait for the scan to fetch the payload.")}</div>`;
   const list = (typeof BHMA !== "undefined") ? BHMA.rows(board, MA.topN) : [];
-  if (!list.length) return head + `<div class="empty"><b>${L("مفيش سهم مطابق لشروط النشاط النهارده", "No name meets the activity rule today")}</b>${L("الشرط: سعر 2$+، قيمة تداول 150 مليون$+، حجم 1×+، حركة 3%+ فوق أو تحت. الحجم بيتقارن بمتوسط يوم كامل، فالقايمة بتبقى فاضية أو قصيرة أول الجلسة وبتكتر مع الوقت.", "Rule: $2+ price, $150M+ traded, 1x+ relative volume, 3%+ move either way. Volume is compared with a full day's average, so the list is empty or short early in the session and grows through the day.")}</div>`;
+  if (!list.length) return head + `<div class="empty"><b>${L("مفيش سهم مطابق لشروط النشاط", "No name meets the activity rule")}</b>${L("الشرط: سعر 2$+، قيمة تداول 150 مليون$+، حجم 1×+، حركة 3%+ فوق أو تحت. الحجم بيتقارن بمتوسط يوم كامل، فالقايمة بتبقى فاضية أو قصيرة أول الجلسة وبتكتر مع الوقت.", "Rule: $2+ price, $150M+ traded, 1x+ relative volume, 3%+ move either way. Volume is compared with a full day's average, so the list is empty or short early in the session and grows through the day.")}</div>`;
   state.dayma = { at: Date.now(), rows: list };   /* الكارت بيرسم من نفس الصفوف، والزرار بيرجعلها بالخطة المنشورة */
   return head + list.map((s, i) => maCard(s, i)).join("")
     + `<p class="small xinfo" style="margin-top:12px"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("القايمة من البايلود المنشور نفسه (مش تقدير في المتصفح)، والتقدير C ما بيمنعش الظهور — لكنه مكتوب على الكارت مع سبب عدم الأهلية. والخطة والستوب والهدف زي ما هم في الملف. الكارت بقى نفس كارت الجاينرز بنفس الأقسام والترتيب؛ اللي مالهوش بيانات في الملف مكتوب عليه «غير متاح» بسببه — وVWAP وRSI والشموع محتاجة شموع 5 دقايق مش منشورة.", "The list comes from the published payload itself, not from a browser estimate. A C grade does not hide a name — it is shown on the card with the reason. The plan, stop and target are exactly as published. The card now matches the Gainers card section for section; whatever the payload doesn't carry is shown as not available with the reason — VWAP, RSI and candles need 5-minute bars that are not published.")}</p>`;
@@ -4503,7 +4521,7 @@ async function dayScan(kind, auto) {
     const ranked = kind === "short" ? rows.slice().sort((a, b) => ((b.ma && b.ma.dv) || 0) - ((a.ma && a.ma.dv) || 0)) : BHDay.setupRank(rows);
     state["day" + kind] = { at: Date.now(), date: today(), asOf: r?.asOf || "", rows: ranked,
       scanned: _scanInfo.scanned, universe: _scanInfo.universe };
-    if (kind === "long") { try { await gainersPaper(ranked, !auto || inGainersWindow()); } catch (e) {} }
+    if (kind === "long") { try { await gainersPaper(ranked, usDay().open && (!auto || inGainersWindow())); } catch (e) {} }
     if (!auto) state.tab = kind === "short" ? "dfade" : "dlong";
     save(); render();
     setStatus(dayStatusLine(kind));
@@ -4594,7 +4612,7 @@ function gapChartHTML(r) {
   marks.forEach((m, i) => { m.ly = Math.max(m.y, i ? marks[i - 1].ly + 15 : 14); });
   for (let i = marks.length - 1; i >= 0; i--) marks[i].ly = Math.min(marks[i].ly, i === marks.length - 1 ? Hh - 26 : marks[i + 1].ly - 15);
   for (const m of marks) g += `<line x1="${iw}" x2="${iw + 7}" y1="${m.y.toFixed(1)}" y2="${m.ly.toFixed(1)}" stroke="${m.col}"/><text x="${iw + 9}" y="${(m.ly + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="${m.col}">${f2(m.v)} ${m.s}</text>`;
-  g += `<text x="2" y="${Hh - 6}" font-size="11" fill="var(--mute)">${esc(all[0].d)}</text><text x="${iw}" y="${Hh - 6}" font-size="11" fill="var(--mute)" text-anchor="end">${L("أول شمعة النهارده", "today's first candle")}</text>`;
+  g += `<text x="2" y="${Hh - 6}" font-size="11" fill="var(--mute)">${esc(all[0].d)}</text><text x="${iw}" y="${Hh - 6}" font-size="11" fill="var(--mute)" text-anchor="end">${L(`أول شمعة، ${barWord(r.bars)}`, `first candle, ${barWord(r.bars)}`)}</text>`;
   return `<div class="chart" data-gapchart>${head}<svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("شارت يومي لشمعة الجاب مع دعم ومقاومة قدام", "Daily chart of the gap candle with old support and resistance")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
     <p class="small">${say(z.sup, L("دعم قديم", "old support"), "old support")} · ${say(z.res, L("مقاومة قديمة", "old resistance"), "old resistance")}.</p>
     <p class="small muted">${L("للاسترشاد بس، ومش داخل في الخطة. الشراء عند المستويات دي خسر في اختبار آخر سنتين.", "A reading aid only, not part of the plan. Buying at these levels lost money in the last two years' backtest.")}</p></div>`;
@@ -4674,7 +4692,7 @@ function dayChartHTML(r, opt) {
   const tfs = [...new Set((r.zone?.near || []).map(z => z.tf))];
   return `<div class="chart"><svg dir="ltr" style="direction:ltr" direction="ltr" text-anchor="start" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("شارت 5 دقايق مع مستطيلات الدعم والمقاومة على 5 فريمات", "5-minute chart with support and resistance rectangles on 5 timeframes")}" font-family="Sofia Sans Condensed, IBM Plex Sans Arabic, sans-serif">${g}</svg>
     <div class="lg" style="font-size:12px;line-height:1.6">${tfs.map(t => `<span><i style="background:${TF_COL[t]};opacity:.6"></i>${tfName(t)}</span>`).join("")}<span><i style="background:var(--acc)"></i>VWAP</span>${r.gapz ? `<span><i style="background:${GAP_COL};opacity:.6"></i>${L("شمعة الجاب", "Gap candle")}</span>` : ""}<span>${L("المليان دعم، المتقطع مقاومة", "Solid = support, dashed = resistance")}</span></div>
-    <p class="small">${L("شموع 5 دقايق النهارده بتوقيت نيويورك.", "Today's 5-minute candles, New York time.")}</p>${frozenNote(_fz)}</div>`;
+    <p class="small">${L(`شموع 5 دقايق، ${barWord(r.bars)}، بتوقيت نيويورك.`, `5-minute candles, ${barWord(r.bars)}, New York time.`)}</p>${frozenNote(_fz)}</div>`;
 }
 const PAT = { bullFlag: ["علم صاعد", "Bull flag"], flatTop: ["سقف مستوي (اختراق محتمل)", "Flat top (possible breakout)"], doubleTop: ["قمة مزدوجة", "Double top"], aboveVwap: ["فوق VWAP", "Above VWAP"], vwapReclaim: ["رجع فوق VWAP", "Reclaimed VWAP"], vwapLost: ["كسر تحت VWAP", "Lost VWAP"], belowVwap: ["تحت VWAP", "Below VWAP"], higherLows: ["قيعان أعلى", "Higher lows"], extended: ["بعيد جداً عن VWAP (مطاردة)", "Far above VWAP (chasing)"] };
 function dayPatHTML(pats) {
@@ -4873,7 +4891,7 @@ function daySignalLine(r) {
           : L(` · وأقرب مقاومة ${_tfTxt(_resB)} ${f2(_resB.lo)}–${f2(_resB.hi)} (بعيد ${_resD.toFixed(1)}%)`, ` · nearest ${_tfTxt(_resB)} resistance ${f2(_resB.lo)}–${f2(_resB.hi)} (${_resD.toFixed(1)}% away)`)) : "")
     : "";
   const sideNote = (nSup || nRes) ? (nSup && nRes ? "" : `<span class="chip">${nSup ? L("الشارت فيه دعم بس (مفيش مقاومة فوق السعر في المدى)", "support only on the chart (no resistance above the price in range)") : L("الشارت فيه مقاومة بس (مفيش دعم تحت السعر في المدى)", "resistance only on the chart (no support under the price in range)")}</span> `) : "";
-  return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة أول 15 دقيقة", "First 15 minutes")}:</b> ${strength} · ${liq} · ${rsiTxt}${zoneTxt2 ? ` · ${zoneTxt2}` : ""} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
+  return `<p class="small sigline">${warn}${sideNote}<b>${L("قراءة أول 15 دقيقة", "First 15 minutes")}${barWord(r.bars) === L("النهارده", "today") ? "" : ` (${barWord(r.bars)})`}:</b> ${strength} · ${liq} · ${rsiTxt}${zoneTxt2 ? ` · ${zoneTxt2}` : ""} <span class="muted">${L("(قراءات مش حافة متحققة)", "(readings, not a validated edge)")}</span></p>`;
 }
 function dayLongCard(r, i, kind) {
   const _k = kind || "long";
@@ -5288,6 +5306,7 @@ function autoRender() {
     : isEG() ? (egxSession() !== "regular" ? L("الفحص التلقائي: واقف — البورصة المصرية مقفولة (بيشتغل 10:00–2:30 بتوقيت القاهرة، الأحد–الخميس).", "Auto-check: paused — the Egyptian market is closed (runs 10:00–14:30 Cairo, Sunday–Thursday).")
       : L(`الفحص التلقائي كل 5 دقايق: آخر فحص ${autoHHMM(autoLast)} · الجاي ${autoHHMM(autoNext)}.`, `Auto-check every 5 minutes: last ${autoHHMM(autoLast)} · next ${autoHHMM(autoNext)}.`))
     : nySession() === "pre" ? L("الفحص التلقائي: شغال قبل الافتتاح — كل 10 دقايق من 4:00 لـ 9:30 نيويورك، والخطة بتتحدد بعد أول شمعة 5 دقايق من الافتتاح.", "Auto-check: running in pre-market — every 10 minutes from 04:00 to 09:30 New York; the plan is set after the first 5-minute candle of the session.")
+    : !usDay().open ? L("الفحص التلقائي: واقف، البورصة مقفولة النهارده.", "Auto-check: paused, the market is closed today.")
     : nySession() !== "regular" ? L("الفحص التلقائي: واقف — السوق مقفول (بيشتغل 4:00–4:00 بتوقيت نيويورك، قبل الافتتاح وبعده).", "Auto-check: paused — market closed (runs 04:00–16:00 New York, pre-market and regular).")
     : autoErr ? L(`<b class="down">الفحص التلقائي: محاولة ${autoHHMM(autoLast)} فشلت (${esc(autoErr)}) — الجاي ${autoHHMM(autoNext)}.</b>`, `<b class="down">Auto-check: the try at ${autoHHMM(autoLast)} failed (${esc(autoErr)}) — next ${autoHHMM(autoNext)}.</b>`)
     : L(`الفحص التلقائي كل 5 دقايق: آخر فحص ${autoHHMM(autoLast)} · الجاي ${autoHHMM(autoNext)}.`, `Auto-check every 5 minutes: last ${autoHHMM(autoLast)} · next ${autoHHMM(autoNext)}.`);
