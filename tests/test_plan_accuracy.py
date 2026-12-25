@@ -66,6 +66,7 @@ class Update(unittest.TestCase):
         self.out = os.path.join(self.dir.name, "accuracy.json")
         self.save(snap(ROW, dict(ROW, t="CCC", grade="C", plan=None)))
         self.asked = []
+        self.legacy = []
 
     def save(self, s):
         with open(os.path.join(self.store, s["session"] + ".01.json"), "w") as f:
@@ -75,7 +76,7 @@ class Update(unittest.TestCase):
         def fetch(ts, start, log=None):
             self.asked.append(set(ts))
             return {t: b for t, b in got.items() if t in ts}
-        return P.update(self.out, have, self.store, now, fetch, log=lambda *_: None)
+        return P.update(self.out, have, self.store, now, fetch, log=lambda *_: None, legacy=self.legacy)
 
     def test_uses_scan_bars_fetches_the_rest_and_runs_once_per_close(self):
         now = dt.datetime(2026, 12, 23, 22, 0, tzinfo=UTC)
@@ -90,6 +91,17 @@ class Update(unittest.TestCase):
         self.assertFalse(self.run_update(now, {}, {}))                       # مفيش جديد
         self.save(snap(dict(ROW, session="2026-12-24"), session="2026-12-24"))
         self.assertTrue(self.run_update(now, {"AAA": b, "CCC": b}, {"SPY": SPY}))    # جلسة جديدة اتسجلت
+
+    def test_legacy_log_is_reported_apart(self):
+        now = dt.datetime(2026, 12, 23, 22, 0, tzinfo=UTC)
+        b = bars(["2026-12-23", 100, 104, 99, 103])
+        self.legacy = [{"t": "OLD", "session": "2026-12-22", "price": 100, "grade": None}, {"t": "GONE", "session": "2026-12-22", "price": 5, "grade": "C"}]
+        self.assertTrue(self.run_update(now, {"AAA": b, "CCC": b}, {"SPY": SPY, "OLD": b}))
+        with open(self.out) as f:
+            j = json.load(f)
+        self.assertEqual((j["total"], j["legacy"]["n"], j["legacy"]["r1"]["n"], j["legacy"]["noData"]), (2, 2, 1, 1))
+        self.assertAlmostEqual(j["legacy"]["r1"]["avg"], 0.03)
+        self.assertIsNone(j["legacy"]["rows"][1]["last"])
 
     def test_source_down_keeps_the_old_file(self):
         with open(self.out, "w") as f:
