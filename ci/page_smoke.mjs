@@ -167,6 +167,21 @@ try {
   ok(act && act.news.open && act.news.kind === 'contract' && act.news.link && act.news.text.includes('Fixture wins supply contract') && !act.news.card, `the news tag opens the story, its link and its explanation, not the card (${act && act.news.kind})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
+  // ---- تاب «السوق»: النبذة بتتفتح في أي وضع من غير ما الوضع يتغيّر، والتابات تحت بتاعة الوضع بس ----
+  const mkt = await safeEval(a.p, async () => {
+    const wait = () => new Promise(r => setTimeout(r, 300)), sel = document.getElementById('stratSel'), out = {};
+    const tab = k => document.querySelector(`.tab[data-k=${k}]`), on = () => document.querySelector('.tab[aria-selected=true]')?.dataset.k;
+    for (const m of ['advanced', 'fade', 'simple']) {
+      sel.value = m; sel.dispatchEvent(new Event('change', { bubbles: true })); await wait();
+      const home = on(); document.querySelector('[data-qone]').click(); const opened = !document.getElementById('oneBox').hidden;
+      tab('all').click(); await wait(); out.box = (out.box ?? true) && opened && document.getElementById('oneBox').hidden;
+      out[m] = { home, mode: sel.value, on: on(), brief: !!document.querySelector('#list .mkt .mks b'), stocks: document.querySelectorAll('#list .pick').length, tabs: [...document.querySelectorAll('#tabs .tab')].map(b => b.dataset.k).join() };
+    }
+    return out;
+  });
+  ok(mkt && ['advanced', 'fade', 'simple'].every(m => mkt[m].mode === m && mkt[m].on === 'all' && mkt[m].brief), `the Market tab shows the brief and keeps the chosen mode (${mkt && JSON.stringify(mkt)})`);
+  ok(mkt && mkt.box, 'the Analyze box opens from its button and closes when another tab is opened');
+  ok(mkt && mkt.advanced.tabs === 'dlong,trades,all' && mkt.fade.tabs === 'dfade,trades,all' && !mkt.advanced.stocks && !mkt.fade.stocks && mkt.simple.stocks > 0 && [mkt.advanced.home, mkt.fade.home, mkt.simple.home].join() === 'dlong,dfade,hawk', 'each mode shows only its own tabs and stocks');
   const i = a.text.indexOf(REF.ticker);
   ok(i >= 0, `the published pick ${REF.ticker} is on the board`);
   const card = row ? row.text : '';

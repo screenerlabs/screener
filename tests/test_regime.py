@@ -28,6 +28,8 @@ class Regime(unittest.TestCase):
     def test_index_tiles(self):
         t = R.tile("NASDAQ", [100.0] * 40 + [101.0, float("nan")])
         self.assertEqual((t["name"], t["close"], t["chg"], len(t["spark"]), t["spark"][-1]), ("NASDAQ", 101.0, 1.0, 30, 101.0))
+        self.assertEqual((t["state"], t["ma50"], t["chg5"]), ("side", None, 1.0))
+        self.assertIsNone(R.tile("DOW", [100.0, 101.0])["state"])
         self.assertIsNone(R.tile("DOW", [100.0]))
 
     def test_a_missing_index_does_not_hide_the_market_state(self):

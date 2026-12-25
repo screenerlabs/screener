@@ -266,6 +266,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 </style>
 <main class="wrap">
   <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="econSoon" role="status"></div>
   <div id="alerts"></div>
   <div id="report"></div>
   <div id="readBox"></div>
@@ -527,6 +528,16 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 .dayform button,.dayform .tvl{min-height:40px;border-radius:12px}
 .dayform button,.advbox>button:not(.btn){border-radius:12px;min-height:40px;border:1px solid var(--pl);background:var(--pill);color:var(--ink);padding:0 16px;font-weight:600;cursor:pointer}
 .dayform [data-paper],.dayform [data-daylog$=":paper"]{background:var(--hot);border-color:#ff7a2a;color:#fff}
+.mkt{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:0 0 4px;font-size:13.5px;line-height:1.7}
+.mkt h2{font-size:18px;margin:0}.mkt h3{font-size:14.5px;margin:12px 0 6px}.mkt h3 small{font-weight:500;color:var(--mute)}.mkt h4{font-size:13px;margin:10px 0 2px}.mkt p{margin:2px 0}.mkt ul{margin:0;padding:0;list-style:none}
+.mki li{padding:8px 0;border-bottom:1px solid var(--line)}.mki li:last-child{border:0}.mki div{display:flex;justify-content:space-between;gap:8px}.mki em{font-style:normal;font-weight:700}
+.evn li{padding:3px 0}.mkh{font-size:16px;margin:14px 0 8px}
+.ev{border:1px solid var(--line);border-radius:11px;margin:6px 0;padding:0 12px}.ev.near{border-color:#ff6a13}.ev summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none}.ev summary::-webkit-details-marker{display:none}
+.ev time{font-weight:700;white-space:nowrap}.ev summary span{flex:1;min-width:0;line-height:1.4}.ev summary small{display:block;color:var(--mute)}.ev p,.ev ul{margin:0 0 8px}
+.ev em,#econSoon em{font-style:normal;font-size:11.5px;border:1px solid var(--pl);border-radius:9px;padding:1px 8px;white-space:nowrap}:is(.ev,#econSoon) em.high{border-color:#f03a3a;color:light-dark(#b3141f,#ff8a8a)}
+.mks{margin-top:12px;border-radius:12px;background:var(--soft);padding:2px 12px 10px;border-inline-start:4px solid var(--mute)}.mks.tup{border-color:#27b83c}.mks.tdown{border-color:#f03a3a}.mks>b{font-size:15.5px}.mks small{display:block;margin-top:6px;color:var(--mute)}
+#econSoon button{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:8px 14px;border:1px solid #ff6a13;border-radius:12px;background:var(--card);color:var(--ink);font:500 13.5px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;text-align:start;cursor:pointer}
+:is(.tab,.qchip).soon{border-color:#ff6a13}:is(.tab,.qchip).soon::before{content:"";width:9px;height:9px;border-radius:50%;background:#f03a3a;flex:none}
 .strip{direction:rtl;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:3px 8px;margin:12px 0;font-size:10.5px;line-height:1.5}
 [lang=en] .strip{direction:ltr}
 .strip button{border:0;background:none;color:inherit;width:28px;height:28px;padding:0;display:grid;place-items:center;flex:none;cursor:pointer;position:relative}.strip button::after{content:"";position:absolute;inset:-8px}
@@ -583,6 +594,7 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 <script src="bh-rules.js?v=__BUILD__" data-inline></script>
 <script src="bh-adv.js?v=__BUILD__" data-inline></script>
 <script src="bh-day.js?v=__BUILD__" data-inline></script>
+<script src="bh-market.js?v=__BUILD__" data-inline></script>
 <script src="bh-playbook.js?v=__BUILD__"></script>
 <script src="bh_data.js?v=__BUILD__"></script>
 <script>
@@ -1323,19 +1335,21 @@ function regimePrompt(mk) {
 Report: index level (live if the market is open now), its 50-day and 200-day moving averages, chg1 = % change today versus the previous close (or the last session's % change if the market has not opened yet), chg5 = % change over the last 5 sessions, prevClose = the previous session close, ${eg ? "" : "dowChg1 and nasdaqChg1 = today's % change of the Dow Jones and the Nasdaq Composite, "}% change over the last 20 sessions${eg ? "" : ", and the current VIX level"}. Only numbers from sources; null when unknown.
 ${eg ? `Also: is the Egyptian Exchange open today (${today()})? If it is closed for a public holiday give holiday (its Arabic name); if it closes early give earlyClose (Cairo time).\n` : ""}Return ONLY JSON: {"index":"${eg ? "EGX30" : "S&P 500"}","level":0,"ma50":null,"ma200":null,"chg1":null,"chg5":null,"prevClose":null,"dowChg1":null,"nasdaqChg1":null,"chg20":null,"vix":null,"marketOpenToday":null,"holiday":null,"earlyClose":null,"note":"one short line in ${LANG === "en" ? "English" : "Arabic"} on what drives the market now"}`;
 }
+/* حالة السوق والمؤشرات من ملف اللوحة نفسه. بتتقرا مع كل تحميل للوحة، فنسخة محفوظة قديمة ما تفضلش ظاهرة */
+function regimeFrom(j, mk) {
+  const g = j && j.regime;
+  if (!g || !g.state || BHSession.boardStale(j, mk, Date.now(), 60).stale) return false;
+  state.regime = state.regime || {};
+  state.regime[mk] = { date: today(), at: Date.now(), state: g.state, level: n(g.level), ma50: n(g.ma50), ma200: n(g.ma200),
+    chg1: n(g.chg1), chg5: n(g.chg5), chg20: n(g.chg20), vix: n(g.vix), index: g.index || "", note: g.note || "",
+    tiles: Array.isArray(g.indices) ? g.indices : null };
+  return true;
+}
 async function fetchRegime(mk) {
   /* الحالة محسوبة على السيرفر من المؤشر نفسه (EGX30 أو S&P 500) ومنشورة مع اللوحة. لوحة من جلسة قديمة = حالة مش معروفة */
   try {
     const j = await fetch(dataURL(mk === "EGX" ? "data/api/egx/scan.json" : "data/api/scan.json") + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(r => r.json());
-    const g = j && j.regime;
-    if (g && g.state && !BHSession.boardStale(j, mk, Date.now(), 60).stale) {
-      state.regime = state.regime || {};
-      state.regime[mk] = { date: today(), at: Date.now(), state: g.state, level: n(g.level), ma50: n(g.ma50), ma200: n(g.ma200),
-        chg1: n(g.chg1), chg5: n(g.chg5), chg20: n(g.chg20), vix: n(g.vix), index: g.index || "", note: g.note || "",
-        tiles: Array.isArray(g.indices) ? g.indices : null };
-      save(); renderRegime();
-      return;
-    }
+    if (regimeFrom(j, mk)) { save(); renderRegime(); return; }
   } catch (e) {}
   if (OUTSIDE) return;   /* برة Claude مفيش مصدر تاني */
   try {
@@ -1575,7 +1589,7 @@ function regimeLabel(g) {
 function renderRegime() {
   idxPaint();
   const g = state.regime?.[cfg().mkt], el = $("regime"); if (!el) return;
-  if (!g || state.tab === "acc" || state.tab === "hawk" || state.tab === "ext") { el.innerHTML = ""; return; }
+  if (!g || state.tab === "all" || state.tab === "acc" || state.tab === "hawk" || state.tab === "ext") { el.innerHTML = ""; return; }
   const lab = regimeLabel(g);
   const cls = g.state === "up" ? "up" : g.state === "down" ? "down" : "";
   const age = boardAge();
@@ -1915,7 +1929,7 @@ async function analyzeOne() {
       const mv = j.dayMoves || {};
       const list = STRAT === "fade" ? (mv.losers || []) : (mv.gainers || []);
       const hit = list.find(x => String(x.t || "").toUpperCase() === t);
-      state.tab = "all"; render();   /* الرسم الأول: render بيمسح القايمة، فالنتيجة بتتكتب بعده */
+      state.tab = STRAT === "fade" ? "dfade" : "dlong"; render();   /* الرسم الأول: render بيمسح القايمة، فالنتيجة بتتكتب بعده */
       if (hit) {
         $("list").innerHTML = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · 15-minute delay`)}</p>` + openMoveCard(hit);
         setStatus(`<b>${L("السهم في قايمة ", "The name is on the ")}${STRAT === "fade" ? L("النازلة", "losers") : L("الصاعدة", "gainers")}${L(" النهارده.", " list today.")}</b>`);
@@ -2103,13 +2117,14 @@ function renderTabs() {
   tabsPut(((STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${(typeof BHMA !== "undefined" ? BHMA.rows(state.boardStocks || [], 12).length : 0)}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
 }
 
+const ANY_TAB = ["all", "wl", "acc"];   /* تابات بتفتح في أي وضع من غير ما تغيّره: السوق، قايمتي، دقة السكرينر */
 function render() {
   dayExpire();
   applyStrat();
   paintStale();
   try { bandDefault(); } catch (e) {}
-  if (STRAT === "advanced" && !["dlong", "trades"].includes(state.tab)) state.tab = "dlong";
-  if (STRAT === "fade" && !["dfade", "trades"].includes(state.tab)) state.tab = "dfade";   /* من غيرها أول فتح للأكثر نشاطاً كان بيعرض كروت Long */
+  if (STRAT === "advanced" && !["dlong", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "dlong";
+  if (STRAT === "fade" && !["dfade", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "dfade";   /* من غيرها أول فتح للأكثر نشاطاً كان بيعرض كروت Long */
   if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender(); renderRead();
@@ -2127,11 +2142,13 @@ function render() {
   const rows = state.stocks.filter(s => inTab(s, state.tab)).slice().sort((a, b) => key(b) - key(a));
   const wbar = state.tab === "wl" ? `<div class="wlbar"><button type="button" data-wl="refresh">${L("حدّث كل قايمتي", "Refresh my watchlist")}</button></div><p class="small">${L("الأسهم اللي بتضيفها هنا بتتحفظ في حسابك، ومش بتتمسح مع الفحص الجديد. دوس «حدّث» عشان تعرف مين قرب من الدعم أو وصل الهدف.", "Stocks you add here are saved to your account and survive new scans. Tap “Refresh” to see which ones are near support or hit their target.")}</p>` : "";
   if (state.tab === "wl" && !rows.length) { $("list").innerHTML = wbar + `<div class="empty"><b>${L("قايمتك فاضية", "Your watchlist is empty")}</b>${L("افتح أي سهم ودوس «+ قايمتي» عشان تحفظه.", "Open any stock and tap “+ Watchlist” to save it.")}</div>`; return; }
+  if (state.tab === "all" && STRAT !== "simple") { $("list").innerHTML = marketHTML(); return; }   /* أسهم «السوق» بتاعة وضع Long: في الوضعين التانيين النبذة بس */
+  const mktTop = state.tab === "all" ? marketHTML() + `<h3 class="mkh">${L("أسهم السوق", "Market stocks")}</h3>` : "";
   if (!state.stocks.some(s => mOf(s) === cfg().mkt)) {
-    $("list").innerHTML = (_hyd ? `<div class="empty"><b>${L("اللوحة بتتحمّل…", "Loading the board…")}</b></div>` : `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`);
+    $("list").innerHTML = mktTop + (_hyd ? `<div class="empty"><b>${L("اللوحة بتتحمّل…", "Loading the board…")}</b></div>` : `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`);
     return;
   }
-  $("list").innerHTML = wbar + (rows.length ? rows.map((s, i) => (s.x && state.tab !== "trades"
+  $("list").innerHTML = wbar + mktTop + (rows.length ? rows.map((s, i) => (s.x && state.tab !== "trades"
     ? pickAsDay(s, i)
     : `<details class="card" id="c-${esc(s.t)}">${cardHTML(s)}</details>`)).join("")
     : `<div class="empty"><b>${state.tab === "opps" ? L("مفيش فرص A أو B دلوقتي", "No A or B opportunities right now") : L("لا أسهم في هذا التبويب", "No stocks in this tab")}</b>${state.tab === "opps" ? L("ده معناه إن الأسهم اللي اتفحصت إشاراتها ضعيفة أو متضاربة. جرّب فحص تاني بعدين، أو افتح الوضع المتقدم عشان تشوف كل الأسهم.", "The scanned stocks have weak or mixed signals. Try another scan later, or switch to advanced mode to see every stock.") : ""}${state.stocks.some(s => mOf(s) === cfg().mkt && !inBand(s)) ? `<br>` + L("النطاق السعري شال أسهم من اللوحة — وسّعه من الفلاتر.", "The price band hides some names — widen it in the filters.") : ""}</div>`);
@@ -3399,10 +3416,13 @@ async function hydrateBoard(h) {
     state.boardLive = !missErr; state.boardErr = missErr;
     applyPicks(state.stocks, j);
     /* قبل الافتتاح: السيرفر بينشر ملف ما قبل الفتح لوحده (scan_preopen.json) ويسيب لوحة الجلسة المغلقة زي ما هي */
+    regimeFrom(j, mk0);
+    if (mk0 !== "EGX") state.econ = j.econ && Array.isArray(j.econ.events) ? j.econ : null;
     let pj = null;
     if (cfg().mkt !== "EGX" && nySession() === "pre") {
       try { pj = await grab(dataURL("data/api/scan_preopen.json") + "?t=" + Date.now()); } catch (e) {}
       if (cfg().mkt !== mk0) return hydratePicks();
+      if (pj && pj.econ && Array.isArray(pj.econ.events) && String(pj.econ.at) > String(state.econ?.at || "")) state.econ = pj.econ;   /* نتايج 8:30 بتنزل قبل الفتح */
       /* الملف مرفوض لو مش من شموع ما قبل فتح النهارده: بنقول مفيش بيانات بدل ما نعرض رقم أمس */
       const no = BHSession.preopenRefusal(pj, j);
       if (no) {
@@ -5506,6 +5526,8 @@ $("stratSel").addEventListener("change", () => {
   const _v = $("stratSel").value;
   STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple";
   try { localStorage.setItem("bh.strat", STRAT); } catch (e) {}
+  oneClose();
+  if (ANY_TAB.includes(state.tab)) state.tab = STRAT === "advanced" ? "dlong" : STRAT === "fade" ? "dfade" : "hawk";   /* وضع جديد = تابه الأساسي */
   applyStrat(); save(); render(); lock(); dayFreshen();
 });
 $("oneBtn").addEventListener("click", analyzeOne);
@@ -5724,17 +5746,70 @@ function idxPaint() {
   }).join("");
   if (el.innerHTML !== h) el.innerHTML = h;
 }
+/* ---------- نبذة السوق في أول تاب «السوق» (bh-market.js): كل مؤشر لوحده، بيانات اليوم، والخلاصة ---------- */
+const T2 = a => L(a[0], a[1]);
+const cairoAt = (iso, day) => new Intl.DateTimeFormat(LANG === "en" ? "en-US" : "ar-EG-u-nu-latn", Object.assign({ timeZone: "Africa/Cairo", hour: "numeric", minute: "2-digit" }, day ? { weekday: "long", day: "numeric", month: "long" } : {})).format(new Date(iso));
+const mins = ms => { const m = Math.max(1, Math.round(ms / 60e3)); return m >= 60 ? L("ساعة", "1 hour") : L(m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : m <= 10 ? `${m} دقايق` : `${m} دقيقة`, `${m} min`); };
+const econVal = (v, k) => n(v[k]) == null ? "—" : `<bdi class="num" dir="ltr">${n(v[k]).toLocaleString("en-US", { maximumFractionDigits: 2 })}${v.u}</bdi>`;
+function econItem(e, now) {
+  const z = BHMarket.NEWS[e.key], left = Date.parse(e.at) - now, out = BHMarket.done(e), near = left > 0 && left <= 3600e3;
+  return `<details class="ev${near ? " near" : ""}"${near ? " open" : ""}><summary><time datetime="${esc(e.at)}">${cairoAt(e.at)}</time><span><b>${T2(z.name)}</b><small>${left > 0 ? (near ? L(`بعد ${mins(left)}`, `in ${mins(left)}`) : L("لسه ما نزلش", "Not out yet")) : out ? L("نزل", "Out") : L("ميعاده جه، والنتيجة لسه ما وصلتش", "Due; the result hasn't arrived yet")}</small></span><em class="${z.imp}">${T2(BHMarket.IMPACT[z.imp])}</em></summary>
+    <p>${T2(z.what)}</p><p><b>${L("تأثيره على السوق:", "Effect on the market:")}</b> ${T2(z.effect)}</p>
+    <ul>${e.values.map(v => `<li>${T2(BHMarket.VALUE[v.m] || [v.m, v.m])}: ${out ? `<b>${econVal(v, "actual")}</b> · ` : ""}${L("السابق", "previous")} ${econVal(v, "last")}</li>`).join("")}</ul></details>`;
+}
+function marketHTML() {
+  const mk = cfg().mkt, eg = mk === "EGX", g = state.regime?.[mk], now = Date.now(), day = eg ? egDay() : usDay();
+  const tiles = !g ? [] : g.tiles?.length ? g.tiles : g.level != null ? [{ name: g.index, close: g.level, chg: g.chg1, chg5: g.chg5, chg20: g.chg20, ma50: g.ma50, ma200: g.ma200, state: g.state }] : [];
+  const last = !!state.boardSession && state.boardSession !== BHSession.clock(eg ? "EGX" : "US").date;
+  const when = last ? L("آخر جلسة", "Last session") : L("النهارده", "Today");
+  const idx = tiles.map(t => {
+    const c = n(t.chg), tr = BHMarket.TREND[t.state], line = T2(BHMarket.trendLine(t));
+    return `<li><div><b><bdi>${esc(t.name || "")}</bdi></b><em class="${t.state === "up" ? "up" : t.state === "down" ? "down" : ""}">${tr ? T2(tr) : L("الاتجاه هيظهر مع التحديث الجاي", "The trend appears with the next update")}</em></div>
+      <p>${when} ${c == null ? "—" : `<bdi class="num ${c >= 0 ? "up" : "down"}" dir="ltr">${c >= 0 ? "+" : ""}${c.toFixed(2)}%</bdi>`}${line ? " · " + esc(line) : ""}</p></li>`;
+  }).join("");
+  const evs = eg ? undefined : state.econ ? state.econ.events : null, sp = evs ? BHMarket.split(evs, now) : null;
+  const fed = (state.events?.market || []).find(e => e.kind === "fed" && Date.parse(e.date) > now), nx = sp ? sp.next.slice(0, 3) : [];
+  const nextL = [...nx.map(e => `<li><b>${T2(BHMarket.NEWS[e.key].name)}</b> · ${cairoAt(e.at, true)} · ${T2(BHMarket.IMPACT[BHMarket.NEWS[e.key].imp])}</li>`),
+    ...(fed && !eg && !nx.some(e => e.key === "fomc") ? [`<li><b>${T2(BHMarket.NEWS.fomc.name)}</b> · ${esc(new Intl.DateTimeFormat(LANG === "en" ? "en-US" : "ar-EG-u-nu-latn", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(fed.date)))} · ${T2(BHMarket.IMPACT.high)}</li>`] : [])].join("");
+  const econ = eg ? `<p class="small">${L("مفيش مصدر موثوق لمواعيد البيانات المصرية، فمش بنعرضها.", "There is no reliable source for Egyptian data release times, so none are shown.")}</p>`
+    : (!sp ? `<p class="small">${L("مواعيد البيانات مش متاحة دلوقتي. هتظهر مع التحديث الجاي.", "Release times aren't available right now. They appear with the next update.")}</p>`
+      : sp.today.length ? sp.today.map(e => econItem(e, now)).join("") : `<p>${L("مفيش بيانات مؤثرة بتتنشر النهارده.", "No market-moving data is due today.")}</p>`)
+      + (sp ? `<p class="small">${L("المصدر: تقويم Yahoo، وساعات بيتأخر في إضافة ميعاد.", "Source: Yahoo's calendar, which is sometimes late to add a release.")}</p>` : "")
+      + (nextL ? `<h4>${L("اللي جاي", "Coming up")}</h4><ul class="evn">${nextL}</ul>` : "");
+  const s = BHMarket.summary({ state: g?.state, vix: g?.vix, tiles, events: evs, now, open: day.open, last });
+  return `<section class="mkt"><h2>${L("نبذة السوق", "Market brief")}</h2>
+    <h3>${L("اتجاه المؤشرات", "Index trends")}</h3>${idx ? `<ul class="mki">${idx}</ul>` : `<p class="small">${L("أرقام المؤشرات لسه ما وصلتش.", "The index figures haven't arrived yet.")}</p>`}
+    <h3>${L("بيانات النهارده", "Today's data")}${eg ? "" : ` <small>${L("بتوقيت القاهرة", "Cairo time")}</small>`}</h3>${econ}
+    <div class="mks${s.tone ? " t" + s.tone : ""}"><h3>${L("الخلاصة", "Bottom line")}</h3><b>${T2(s.title)}</b><ul>${s.lines.map(l => `<li>${esc(T2(l))}</li>`).join("")}</ul><small>${L("وصف للأرقام المنشورة والتأثير المعتاد، مش توقع ولا نصيحة شراء أو بيع.", "It describes the published figures and the usual effect. Not a forecast, and not advice to buy or sell.")}</small></div>
+    </section>`;
+}
+/* قبل البيانات بساعة: علامة على تاب «السوق» وسطر تحته. بيتحدّث لوحده والصفحة مفتوحة */
+function econTick() {
+  const a = isEG() ? [] : BHMarket.soon(state.econ?.events, Date.now()), el = $("econSoon"), chip = $("tabs").querySelector('[data-k="all"]');
+  if (chip) chip.classList.toggle("soon", !!a.length);
+  const e = a[0], z = e && BHMarket.NEWS[e.key], more = a.length - 1;
+  const h = !e || state.tab === "all" ? "" : `<button type="button" data-econgo><b>${L(`بعد ${mins(Date.parse(e.at) - Date.now())}:`, `In ${mins(Date.parse(e.at) - Date.now())}:`)}</b> ${T2(z.name)}${more ? L(` و${more === 1 ? "خبر كمان" : more === 2 ? "خبرين كمان" : more + " أخبار كمان"}`, ` and ${more} more`) : ""} <em class="${z.imp}">${T2(BHMarket.IMPACT[z.imp])}</em></button>`;
+  if (el.innerHTML !== h) el.innerHTML = h;
+  const box = $("list").querySelector(".mkt");
+  if (box && state.tab === "all") {   /* العداد والنتيجة يتحدثوا من غير ما القايمة كلها تترسم، واللي المستخدم فاتحه يفضل مفتوح */
+    const t = document.createElement("div"); t.innerHTML = marketHTML(); const nb = t.querySelector(".mkt"), was = [...box.querySelectorAll("details.ev")].map(d => d.open);
+    nb.querySelectorAll("details.ev").forEach((d, i) => { if (was[i] != null) d.open = was[i]; });
+    if (nb.innerHTML !== box.innerHTML) box.innerHTML = nb.innerHTML;
+  }
+}
+$("econSoon").addEventListener("click", e => { if (e.target.closest("[data-econgo]")) goTab("all"); });
+setInterval(econTick, 20000);
 /* صف التابات: الفلاتر، التاب الأساسي، حلّل، صفقاتي، السوق، وبعدهم باقي التابات. الأوضاع التلاتة في القايمة اللي فوق بس */
 function tabsPut(html) {
   const b = html.match(/<button[\s\S]*?<\/button>/g) || [], take = k => { const i = b.findIndex(z => z.includes(`data-k="${k}"`)); return i < 0 ? "" : b.splice(i, 1)[0]; };
   const home = b.shift() || "", trades = take("trades"), all = take("all"), M = L("السوق", "Market");
   $("tabs").innerHTML = `<button type="button" class="qchip f" data-qfilt aria-label="${L("الفلاتر", "Filters")}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-6 8v6l-4 2.5V12z"/></svg></button>${home}`
     + `<button type="button" class="qchip" data-qone aria-expanded="${!$("oneBox").hidden}" aria-controls="oneBox">${L("حلّل", "Analyze")}</button>${trades}`
-    + (all ? all.replace(/>[^<]*</, `>${M}<`) : `<button type="button" class="qchip" data-qall>${M}</button>`) + b.join("");
+    + (all ? all.replace(/>[^<]*</, `>${M}<`) : `<button class="tab" role="tab" data-k="all" aria-selected="${state.tab === "all"}">${M}</button>`) + b.join("");
   /* التاب المختار لازم يبان لو كان بره الشاشة. مرة واحدة لما يتغيّر، عشان سحب المستخدم ما يرجعش */
   const el = $("tabs"), on = el.querySelector(".tab[aria-selected=true]"), k = qKey();
   if (on && tabsAt !== k) { tabsAt = k; const x = on.offsetLeft - el.offsetLeft, end = x + on.offsetWidth; if (end > el.scrollLeft + el.clientWidth || x < el.scrollLeft) el.scrollLeft = end - el.clientWidth + 12; }
-  lookLabels();
+  lookLabels(); econTick();
 }
 /* خانة «حلّل سهم»: من زرار البحث فوق أو من «حلّل» في صف التابات */
 function oneToggle() {
@@ -5742,14 +5817,18 @@ function oneToggle() {
   document.querySelectorAll("#searchBtn,[data-qone]").forEach(z => z.setAttribute("aria-expanded", String(!b.hidden)));
   if (!b.hidden) { $("one").focus({ preventScroll: true }); b.scrollIntoView({ block: "center" }); }
 }
+/* الخانة بتاعة «حلّل» بس: أي تاب أو وضع تاني بيقفلها */
+function oneClose() {
+  if ($("oneBox").hidden) return;
+  $("oneBox").hidden = true;
+  document.querySelectorAll("#searchBtn,[data-qone]").forEach(z => z.setAttribute("aria-expanded", "false"));
+}
 function lookLabels() {
   $("stripNote").textContent = L("أداة فحص وتصفية وليست توصية شراء أو بيع.", "A screening tool, not a buy or sell recommendation.");
   $("menuBtn").setAttribute("aria-label", L("القايمة", "Menu")); $("searchBtn").setAttribute("aria-label", L("حلّل سهم", "Analyze a ticker")); $("bellBtn").setAttribute("aria-label", L("تنبيهات قايمتي", "Watchlist alerts")); $("reloadBtn").setAttribute("aria-label", L("حدّث اللوحة", "Reload the board"));
 }
-function setStrat(v) { const st = $("stratSel"); if (st.value === v && STRAT === v) return; st.value = v; st.dispatchEvent(new Event("change", { bubbles: true })); }
 function goTab(k) {
-  if (["all", "acc", "wl"].includes(k)) setStrat("simple");   /* التابات دي في وضع Long بس */
-  QO = null; state.focus = null; state.tab = k; save(); render(); scrollTo({ top: 0 });
+  oneClose(); QO = null; state.focus = null; state.tab = k; save(); render(); scrollTo({ top: 0 });
 }
 function sheet(title, html) {
   const d = $("sheet"); $("sheetT").textContent = title;
@@ -5758,7 +5837,6 @@ function sheet(title, html) {
 }
 $("tabs").addEventListener("click", e => {
   if (e.target.closest("[data-qone]")) { oneToggle(); return; }
-  if (e.target.closest("[data-qall]")) { goTab("all"); return; }
   if (!e.target.closest("[data-qfilt]")) return;
   if (STRAT === "simple") { $("filt").open = !$("filt").open; if ($("filt").open) $("filt").scrollIntoView({ block: "nearest" }); }
   else sheet(L("شروط الاختيار", "Selection rules"), `<p>${esc($("stratNote").textContent)}</p>`);
@@ -5818,7 +5896,7 @@ $("readBox").addEventListener("keydown", e => { if (e.key === "Enter" && e.targe
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; state.tab = b.dataset.k; state.focus = QO = null; try { bandDefault(); } catch (er2) {} save(); render();
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; oneClose(); state.tab = b.dataset.k; state.focus = QO = null; try { bandDefault(); } catch (er2) {} save(); render();
   if (!busy && state.tab === "dlong") { try { setStatus(dayStatusLine("long")); } catch (er) {} } });
 $("list").addEventListener("input", e => { if (STRAT !== "simple" || e.target.closest('[data-dayentry^="one:"],[data-dayshares^="one:"]')) dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
@@ -5997,7 +6075,7 @@ const OUTSIDE = !window.claude;
       if (typeof scan !== "function" || !sample) return;
       if (STRAT === "advanced") return;
       Promise.resolve(scan()).then(function () {
-        try { if (!document.querySelector(".card") && state.stocks.length) { state.tab = "all"; save(); render(); } } catch (e) {}
+        try { if (STRAT === "simple" && !document.querySelector(".card,.pick") && state.stocks.length) { state.tab = "all"; save(); render(); } } catch (e) {}
       });
     } catch (e) {}
   }, 600);

@@ -20,6 +20,7 @@ import os
 import sys
 
 import bh_session as S
+import econ_calendar
 
 ET = S.TZ["US"]
 CHUNK = 80
@@ -171,6 +172,7 @@ def main(argv=None):
     except (OSError, ValueError) as e:
         print("::error::مفيش scan.json صالح يتوارث: %s" % e)
         return 1
+    board["econ"] = econ_calendar.from_site(a.site)      # بيانات 8:30 نيويورك بتنزل قبل الفتح
     return 0 if write(a.site, board, limit=a.limit) else 1
 
 

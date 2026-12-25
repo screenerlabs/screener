@@ -31,6 +31,7 @@ import yfinance as yf
 
 import bh_regime
 import bh_session
+import econ_calendar
 import bh_yahoo as _bh_yahoo
 
 try:
@@ -1794,10 +1795,10 @@ def us_regime():
         spx = closes("^GSPC", "1y")
         out = bh_regime.from_closes(spx, vix, note="من S&P 500 وVIX — بيانات Yahoo")
         if out:   # مربعات المؤشرات فوق الصفحة. ناسداك وداو للعرض بس، ومش داخلين في حساب الحالة
-            tiles = [bh_regime.tile("S&P 500", spx)]
+            tiles = [bh_regime.tile("S&P 500", spx, vix=vix)]
             for name, sym in (("NASDAQ", "^IXIC"), ("DOW", "^DJI")):
                 try:
-                    tiles.append(bh_regime.tile(name, closes(sym, "3mo")))
+                    tiles.append(bh_regime.tile(name, closes(sym, "1y")))
                 except Exception as e:
                     log(f"  مؤشر {name} مش متاح: {e}")
             out["indices"] = [t for t in tiles if t]
@@ -3060,6 +3061,7 @@ def main():
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
         log(f"  أعلى وأقل ما قبل الفتح لـ {add_premarket_range(rows)} سهم من A وB")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
+        _scan["econ"] = econ_calendar.from_site(args.site, log=log)
         publish_board(args.site, _scan, rows)
         publish_ciks(args.site)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.
