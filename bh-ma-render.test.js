@@ -47,7 +47,7 @@ const ctx = {
 ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
 vm.createContext(ctx);
 process.on("unhandledRejection", noop);
-for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-playbook.js", "bh-ma.js"]) {
+for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-playbook.js", "bh-ma.js", "bh-market.js"]) {
   vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f });
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */

@@ -78,6 +78,9 @@ async function open(market, strat) {
   const ctx = await browser.createBrowserContext(), p = await ctx.newPage(), missing = new Set();
   await p.setViewport({ width: 430, height: 930, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await p.evaluateOnNewDocument(s => { try { localStorage.setItem('bh.strat', s); localStorage.setItem('bh.lang', 'ar'); } catch (e) {} }, strat);
+  /* القايمة صف مدمج لكل سهم وكارته الكامل ورا الدوسة: الفحص بيقرا الكارت الكامل نفسه، فبنظهره مكان الصف */
+  await p.evaluateOnNewDocument(css => document.addEventListener('DOMContentLoaded', () => { const e = document.createElement('style'); e.textContent = css; document.head.append(e); }),
+    '#list .pick.qd>.q{display:none!important}#list .pick.qd{padding:14px!important}#list .pick.qd>:not(.q){display:revert!important}');
   p.on('pageerror', e => add('jsError', 'page', market, strat, e.message.slice(0, 120)));
   p.on('response', r => { if (r.status() === 404 && r.url().startsWith(BASE)) missing.add(new URL(r.url()).pathname.split('/').slice(2).join('/')); });
   await useBranchPage(p);
