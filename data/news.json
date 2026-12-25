@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T16:25:59Z",
+ "generated_at": "2026-12-25T17:23:32Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T16:25:59Z"
+  "fetchedAt": "2026-12-25T17:23:32Z"
  },
- "updated": "2026-12-25T11:25:59.653280-05:00",
+ "updated": "2026-12-25T12:23:32.442676-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -29,13 +29,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
-  },
-  "ALL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Allstate Corporation"
   },
   "KIM": {
    "items": [
@@ -67,25 +60,59 @@
    "note": "no news in the last 7 days",
    "name": "TotalEnergies SE"
   },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
   "SHEL": {
    "items": [
     {
      "at": "2026-12-23T16:47:07+00:00",
      "headline": "Shell secures exploration license offshore Venezuela",
      "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "شل أخدت رخصة استكشاف في بحر فنزويلا. فرصة جديدة، بس الاستكشاف لسه في أوله والخبر مش ذاكر أرقام.",
+      "why_en": "Shell secured an exploration license offshore Venezuela. It is a new opportunity, but exploration is an early stage and the headline gives no figures.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T21:59:22+00:00",
      "headline": "Venezuela Grants Shell Exploration License for Offshore Field",
      "source": "Bloomberg_Markets",
-     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field"
+     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "فنزويلا ادت شل رخصة استكشاف لحقل بحري. خطوة إيجابية، بس العنوان مش بيقول الحجم ولا التكلفة.",
+      "why_en": "Venezuela granted Shell an exploration license for an offshore field. A positive step, but the headline does not give the size or cost.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T19:54:29+00:00",
      "headline": "Venezuela's PDVSA Signs Deal With Shell For Natural Gas Exploration At Deltana Este, Venezuelan State TV Reports",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports"
+     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "التلفزيون الفنزويلي بيقول إن شركة PDVSA وقعت مع شل اتفاق استكشاف غاز في دلتانا إستي. قيمة الاتفاق مش مذكورة.",
+      "why_en": "Venezuelan state TV reports that PDVSA signed a gas exploration deal with Shell at Deltana Este. The value of the deal is not given.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -131,24 +158,9 @@
       "at": "2026-12-25T13:11:33+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-18T17:06:35+00:00",
-     "headline": "Coca-Cola, Procter & Gamble Lead Consumer Staples' 2026 Gains, BofA Says",
-     "source": "Yahoo_Finance",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-procter-gamble-lead-170635877.html?.tsrc=rss",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "كلام من BofA عن أسهم السلع الاستهلاكية اللي قادت مكاسب القطاع في 2026، وCoca-Cola واحدة منهم. مفيش خبر جديد عن الشركة.",
-      "why_en": "BofA comments on which consumer staples stocks led the sector's 2026 gains, Coca-Cola among them. There is no new company news.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-23T11:20:02+00:00",
    "note": null,
    "name": "The Coca-Cola Company"
@@ -159,27 +171,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
-  },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "TRV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Travelers Companies, Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
   },
   "FTV": {
    "items": [],
@@ -200,7 +191,7 @@
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
+   "name": "AvalonBay Communities, Inc."
   },
   "VRNS": {
    "items": [
@@ -278,19 +269,19 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+  "MAR": {
+   "items": [
+    {
+     "at": "2026-12-21T06:00:00+00:00",
+     "headline": "The St. Regis on the Bund, Shanghai: Redefining Luxury Travel -- Where Dining, Culture and Iconic Bund Views Meet Bespoke Butler Hospitality - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQSFlfUnFzeXNaYS0wMkdPZmxEbHdfWDNrTFg2VUJadEhkR1VIcUF3MHpqOGF3bUNWZEJONkdlVXM0d3NENXVrY3JIUU5WUS1SVWhFSVZNQUZzUGFHbXZuclJ0dFBxRXdGRUhLN0liTDJWTEliMXlmTGloNENJTTdlaDBiY3RzRnlJb1ZZYi1mLXdzN1ZGTVdKanNTVWpsMUNmY2x2WUREbnc3Y0tMY3NTUnlyY0xOYkE2aG0tMU5NOVVwOEI2MUNuM0dBNWRjODhGSVhHRk9CNWZ5MkVEQlQ2TFVLbnJKM1JuQUVFT1lDUFRGRVhWSTF1c05NR1VsRnhtU09Sb3JSS19LWll2V0RKNXYwd2IxMGxHeXc?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T06:00:00+00:00",
+   "note": null,
+   "name": "Marriott International, Inc."
   },
   "CUBE": {
    "items": [
@@ -337,55 +328,52 @@
    "note": "no news in the last 7 days",
    "name": "News Corporation"
   },
-  "DRH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DiamondRock Hospitality Company"
-  },
-  "DXCM": {
-   "items": [
-    {
-     "at": "2026-12-18T16:33:26+00:00",
-     "headline": "Truist Securities Maintains Buy on DexCom, Lowers Price Target to $96",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64301042/truist-securities-maintains-buy-dexcom-lowers-price-target-96",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "Truist خفّض السعر المستهدف إلى 96 دولار وساب التقييم زي ما هو. العنوان مش بيقول سبب التخفيض.",
-      "why_en": "Truist lowered its price target to $96 and kept its existing rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-18T16:33:26+00:00",
-   "note": null,
-   "name": "DexCom, Inc."
-  },
   "BDX": {
    "items": [
     {
      "at": "2026-12-20T03:26:34+00:00",
      "headline": "News from BD (Becton, Dickinson and Company) - PR Newswire",
      "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده عنوان صفحة أخبار الشركة، مش خبر محدد.",
+      "why_en": "This is the title of the company's news page, not a specific story.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-19T16:02:46+00:00",
      "headline": "News from Becton Dickinson - PR Newswire",
      "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده عنوان صفحة بتجمع أخبار الشركة، ومفيهوش حدث معين.",
+      "why_en": "This is the title of a page that collects the company's news. It reports no specific event.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-19T10:14:48+00:00",
      "headline": "Becton Dickinson and WuXi Biologics Deepen Strategic Partnership to Accelerate Innovative Product Development and Expand Global Collaboration - PR Newswire",
      "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "الشركة وسعت شراكتها مع WuXi Biologics لتطوير المنتجات. العنوان مش ذاكر أي مبلغ.",
+      "why_en": "The company is deepening its partnership with WuXi Biologics on product development. The headline gives no amount.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 3,
@@ -393,12 +381,33 @@
    "note": null,
    "name": "Becton, Dickinson and Company"
   },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
   "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Linde plc"
+  },
+  "CSX": {
+   "items": [
+    {
+     "at": "2026-12-23T15:39:36+00:00",
+     "headline": "Evercore ISI Group Maintains In-Line on CSX, Raises Price Target to $54",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64406223/evercore-isi-group-maintains-line-csx-raises-price-target-54"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T15:39:36+00:00",
+   "note": null,
+   "name": "CSX Corporation"
   },
   "OKE": {
    "items": [],
@@ -490,28 +499,19 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "PYPL": {
-   "items": [
-    {
-     "at": "2026-12-23T17:00:53+00:00",
-     "headline": "TD Cowen Maintains Hold on PayPal Holdings, Lowers Price Target to $59",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64410733/td-cowen-maintains-hold-paypal-holdings-lowers-price-target-59",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 59 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
-      "why_en": "TD Cowen cut its price target to $59 and kept its Hold rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T17:00:53+00:00",
-   "note": null,
-   "name": "PayPal Holdings, Inc."
+  "TRV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Travelers Companies, Inc."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
   },
   "GEHC": {
    "items": [
@@ -519,13 +519,31 @@
      "at": "2026-12-21T14:44:25+00:00",
      "headline": "FDA clears GE HealthCare Carestation 850 anesthesia system",
      "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/fda-clears-ge-healthcare-carestation-850-anesthesia-system-93CH-5098483"
+     "link": "https://www.investing.com/news/company-news/fda-clears-ge-healthcare-carestation-850-anesthesia-system-93CH-5098483",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "هيئة FDA وافقت على جهاز التخدير Carestation 850. خبر إيجابي، بس ده منتج واحد والمبيعات المتوقعة مش مذكورة.",
+      "why_en": "The FDA cleared the Carestation 850 anesthesia system. Positive, but it is one product and the headline gives no expected sales.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-21T13:34:26+00:00",
      "headline": "GE HealthCare Says FDA Cleared Its Carestation 850 Anesthesia Delivery System",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64334374/ge-healthcare-says-fda-cleared-its-carestation-850-anesthesia-delivery-system"
+     "link": "https://www.benzinga.com/news/26/12/64334374/ge-healthcare-says-fda-cleared-its-carestation-850-anesthesia-delivery-system",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة أعلنت إن FDA وافقت على جهاز التخدير Carestation 850. ده منتج واحد، والعنوان مش بيقول أثره على الإيرادات.",
+      "why_en": "The company says the FDA cleared its Carestation 850 anesthesia system. It is one product, and the headline does not say what it means for revenue.",
+      "basis": "headline",
+      "at": "2026-12-25T17:12:21+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 2,
@@ -563,42 +581,12 @@
    "note": null,
    "name": "Union Pacific Corporation"
   },
-  "DLR": {
-   "items": [
-    {
-     "at": "2026-12-21T12:00:37+00:00",
-     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "Cantor Fitzgerald نزّل السعر المستهدف لـDigital Realty إلى 205 دولار وساب تقييمه الإيجابي زي ما هو. العنوان مش بيذكر السبب.",
-      "why_en": "Cantor Fitzgerald cut its price target on Digital Realty to $205 and kept its Overweight rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T12:00:37+00:00",
-   "note": null,
-   "name": "Digital Realty Trust, Inc."
-  },
-  "AM": {
+  "ALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "PM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Philip Morris International Inc."
+   "name": "The Allstate Corporation"
   },
   "ED": {
    "items": [],
@@ -620,43 +608,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Evergy, Inc."
-  },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
   },
   "SGLY": {
    "items": [],
