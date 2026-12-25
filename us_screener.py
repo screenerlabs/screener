@@ -2983,6 +2983,8 @@ def main():
         return
 
     log(f"الفحص: سعر ≥ {cfg['MIN_PRICE']}$ (بدون سقف) ، متوسط دولار 20 جلسة ≥ {cfg['MIN_DOLLAR_VOLUME']:,}$ ، عدد {cfg['TOP_N']}")
+    # مواعيد البيانات قبل الفحص: بعد آلاف الطلبات Yahoo بيرفض (429)، وفي الآخر بنجدد النتيجة بس لو نزلت
+    econ = econ_calendar.from_site(args.site, log=log) if args.site and args.mode == "full" else None
     quotes = fetch_universe(cfg)
     log("حساب متوسط حجم التداول بالدولار على 20 جلسة ...")
     av20 = avg_dollar_20(quotes, cfg)
@@ -3061,7 +3063,7 @@ def main():
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
         log(f"  أعلى وأقل ما قبل الفتح لـ {add_premarket_range(rows)} سهم من A وB")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
-        _scan["econ"] = econ_calendar.from_site(args.site, log=log)
+        _scan["econ"] = econ_calendar.refresh(econ, log=log)
         publish_board(args.site, _scan, rows)
         publish_ciks(args.site)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.
