@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import bh_regime as R  # noqa: E402
 import us_screener as us  # noqa: E402
+import egx_screener as egx  # noqa: E402
 
 
 class Regime(unittest.TestCase):
@@ -31,6 +32,18 @@ class Regime(unittest.TestCase):
         self.assertEqual((t["state"], t["ma50"], t["chg5"]), ("side", None, 1.0))
         self.assertIsNone(R.tile("DOW", [100.0, 101.0])["state"])
         self.assertIsNone(R.tile("DOW", [100.0]))
+
+    def test_egx_tiles_collect_one_close_per_session(self):
+        now = {"EGX 30": {"close": 110.0, "chg": 1.2, "chg5": 2.0, "chg1m": 3.0, "ma50": 100.0, "ma200": 90.0},
+               "EGX 100": {"close": 50.0, "chg": -0.1}}
+        prev = [{"name": "EGX 30", "hist": [["2026-12-23", 100.0], ["2026-12-24", 105.0]]}]
+        a, b = egx.index_tiles(now, prev, "2026-12-24")
+        self.assertEqual((a["name"], a["state"], a["spark"]), ("EGX 30", "up", [100.0, 110.0]))
+        self.assertEqual((b["name"], b["close"], b["chg"], b["state"]), ("EGX 100", 50.0, -0.1, None))
+        self.assertEqual([t["name"] for t in egx.index_tiles({"EGX 30": now["EGX 30"]}, [], "2026-12-24")], ["EGX 30"])
+        self.assertEqual(egx.index_tiles({}, prev, "2026-12-24"), [])
+        long = [{"name": "EGX 30", "hist": [[f"2026-10-{d:02d}", d] for d in range(1, 32)]}]
+        self.assertEqual(len(egx.index_tiles(now, long, "2026-12-24")[0]["hist"]), egx.HIST_DAYS)
 
     def test_a_missing_index_does_not_hide_the_market_state(self):
         class T:
