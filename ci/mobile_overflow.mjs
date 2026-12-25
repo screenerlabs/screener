@@ -88,6 +88,17 @@ async function sweep(w) {
       states++;
       const o = await p.evaluate(outside);
       if (o.length) bad.push(`${lang}/${mkt}/${strat}/tab${i}: ${o.slice(0, 3).join(', ')}`);
+      // والكارت المفتوح كمان: الدوسة على أول سهم بتعرض تفاصيله
+      if (await p.evaluate(() => { const b = document.querySelector('#list [data-qopen]'); if (b) b.click(); return !!b; })) {
+        await sleep(80);
+        await p.evaluate(() => document.querySelectorAll('#list details').forEach(d => { d.open = true; }));
+        await sleep(80);
+        states++;
+        const q = await p.evaluate(outside);
+        if (q.length) bad.push(`${lang}/${mkt}/${strat}/tab${i}/open: ${q.slice(0, 3).join(', ')}`);
+        await p.evaluate(() => document.querySelector('#list .qback')?.click());
+        await sleep(60);
+      }
     }
   }
   ok(states >= 24 && !bad.length, `nothing leaves the screen at ${w}px (${states} views)` + (bad.length ? ` — ${bad.length} bad:\n       ` + bad.slice(0, 8).join('\n       ') : ''));
@@ -121,11 +132,14 @@ try {
   };
   const l = await swipe('.hero img', 150, 0), r = await swipe('.hero img', -150, 0);
   ok(l.x === 0 && r.x === 0, `a sideways swipe does not move the page (${l.x}, ${r.x})`);
-  const t = await swipe('.tabs', 150, 0);
+  const t = await swipe('.tabs', -150, 0);
   ok(t.tabs > 20 && t.x === 0, `a sideways swipe on the tabs moves the tabs only (${t.tabs}px)`);
-  const d = await swipe('.hero img', 0, -200);
+  await p.setViewport({ width: 390, height: 400, deviceScaleFactor: 1, isMobile: true, hasTouch: true });   // اللستة بقت قصيرة: شاشة أقصر عشان يبقى فيه نزول
+  await sleep(300);
+  const d = await swipe('.tabs', 0, -200);   // اللوجو بقى صغير فوق خالص، فالسحب لفوق بيبدأ من تحته
   ok(d.y > 50, `an up/down swipe still scrolls the page (${d.y}px)`);
 
+  await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   // ---- الاختبار نفسه بيمسك العيب: عنصر عريض لازم يتشاف رغم الـclip ----
   const caught = await p.evaluate(fn => {
     const e = document.createElement('div');

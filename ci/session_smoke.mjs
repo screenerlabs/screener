@@ -77,7 +77,7 @@ try {
   ok(!a.text.includes('31.96'), "yesterday's +31.96% is not shown as a pre-market gap");
   await show(a, 'مفيش بيانات ما قبل الافتتاح'); await shot(a, '1-refused');
   const i = b.text.indexOf('CARS'), card = b.text.slice(i, i + 400);
-  ok(i >= 0 && /32\.0%\s*جلسة 21\/12/.test(card), "the board card names the percent's session: " + JSON.stringify((card.match(/.*%.*/) || [''])[0]));
+  ok(i >= 0 && /21\/12\s*\+31\.96%/.test(card), "the board card names the percent's session: " + JSON.stringify((card.match(/.*%.*/) || [''])[0]));
   await show(b, 'CARS'); await shot(b, '2-board-card');
   // 3: صف محفوظ بسعر ونسبة من جلسة أقدم
   const snap = await b.p.evaluate(() => { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k); if (v && v.includes('"snapV"')) return [k, v]; } return null; });

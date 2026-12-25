@@ -1791,7 +1791,17 @@ def us_regime():
             vix = r2(closes("^VIX", "5d")[-1])
         except Exception:
             vix = None
-        return bh_regime.from_closes(closes("^GSPC", "1y"), vix, note="من S&P 500 وVIX — بيانات Yahoo")
+        spx = closes("^GSPC", "1y")
+        out = bh_regime.from_closes(spx, vix, note="من S&P 500 وVIX — بيانات Yahoo")
+        if out:   # مربعات المؤشرات فوق الصفحة. ناسداك وداو للعرض بس، ومش داخلين في حساب الحالة
+            tiles = [bh_regime.tile("S&P 500", spx)]
+            for name, sym in (("NASDAQ", "^IXIC"), ("DOW", "^DJI")):
+                try:
+                    tiles.append(bh_regime.tile(name, closes(sym, "3mo")))
+                except Exception as e:
+                    log(f"  مؤشر {name} مش متاح: {e}")
+            out["indices"] = [t for t in tiles if t]
+        return out
     except Exception as e:
         log(f"  مؤشر S&P 500 مش متاح: {e}")
         return None

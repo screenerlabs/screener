@@ -25,6 +25,24 @@ class Regime(unittest.TestCase):
         self.assertEqual(g["state"], "up")
         self.assertIsNone(R.from_closes([100.0] * 10))
 
+    def test_index_tiles(self):
+        t = R.tile("NASDAQ", [100.0] * 40 + [101.0, float("nan")])
+        self.assertEqual((t["name"], t["close"], t["chg"], len(t["spark"]), t["spark"][-1]), ("NASDAQ", 101.0, 1.0, 30, 101.0))
+        self.assertIsNone(R.tile("DOW", [100.0]))
+
+    def test_a_missing_index_does_not_hide_the_market_state(self):
+        class T:
+            def __init__(self, s): self.s = s
+            def history(self, **k):
+                import pandas as pd
+                if self.s in ("^IXIC", "^VIX"):
+                    raise RuntimeError("down")
+                return pd.DataFrame({"Close": [100.0] * 220 + [102.0]})
+        with mock.patch.object(us.yf, "Ticker", T):
+            g = us.us_regime()
+        self.assertEqual([t["name"] for t in g["indices"]], ["S&P 500", "DOW"])
+        self.assertEqual(g["state"], "up")
+
     def test_us_scan_carries_it(self):
         g = R.from_closes([100.0] * 220)
         with mock.patch.object(us, "us_regime", return_value=g):
