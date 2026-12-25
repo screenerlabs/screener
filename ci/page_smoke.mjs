@@ -39,11 +39,14 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const ORIGIN = `http://127.0.0.1:${server.address().port}`;
 const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 
+/* خبر ثابت للسهم المرجعي، عشان دوسة علامة الخبر تتجرب من غير ما تعتمد على أخبار اليوم */
+const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, tickers: { [REF.ticker]: { items: [{ headline: 'Fixture wins supply contract', link: 'https://example.com/story', source: 'Test', at: '2026-01-02T10:00:00Z' }] } } });
+
 async function open() {
   const ctx = await browser.createBrowserContext();          // جهاز جديد: مفيش localStorage ولا نسخة محفوظة
   const p = await ctx.newPage();
   await p.setRequestInterception(true);
-  p.on('request', r => (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
+  p.on('request', r => r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
   const errs = [], navs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('framenavigated', f => { if (f === p.mainFrame()) navs.push(f.url()); });
@@ -139,6 +142,31 @@ try {
   ok(row && row.n > 0 && row.rows === row.n, `every card is a compact row (${row && row.rows}/${row && row.n})`);
   ok(row && [REF.target, REF.stop].every(v => row.short.includes(Number(v).toFixed(2))) && row.paper && row.tv.includes('tradingview.com'), 'the row shows the published target and stop, the paper-trade button and the TradingView link');
   ok(row && row.open === 1 && row.kept && row.back === row.n, `tapping a row opens that stock alone, it survives a redraw, and back restores the list (${row && [row.open, row.kept, row.back]})`);
+  // ---- علامة الخبر بتفتح الخبر وشرحه من غير ما تفتح الكارت، وقفل الصفقة بيسأل على السعر ----
+  const act = await safeEval(a.p, async t => {
+    const wait = () => new Promise(r => setTimeout(r, 200)), $ = id => document.getElementById(id), list = $('list');
+    const sheet = $('sheet'), el = () => [...list.querySelectorAll('.pick')].find(e => e.querySelector('span.tk').textContent.trim() === t);
+    el().querySelector('[data-qnews]').click(); await wait();
+    const news = { open: sheet.open, text: $('sheetBody').innerText, link: !!$('sheetBody').querySelector('a[href="https://example.com/story"]'), kind: $('sheetBody').querySelector('[data-newsx]')?.dataset.newsx, card: !!list.querySelector('.qback') };
+    sheet.close();
+    el().querySelector('.q [data-paper]').click(); await wait();
+    document.querySelector('.tab[data-k=trades]').click(); await wait();
+    const btn = () => list.querySelector('[data-tclose]');
+    btn().click(); await wait();
+    const asked = sheet.open && !!btn(), type = v => { $('clPx').value = v; $('clPx').dispatchEvent(new Event('input', { bubbles: true })); };
+    type(''); $('sheetBody').querySelector('[data-tcloseok]').click(); await wait();
+    const blank = sheet.open && !!btn();
+    type('١١٠٫٥'); const calc = $('clOut').textContent;
+    $('sheetBody').querySelector('[data-tcloseok]').click(); await wait();
+    const done = { open: sheet.open, still: !!btn(), row: list.querySelector('.trow').innerText };
+    list.querySelector('[data-tdel]').click(); await wait();
+    const left = list.querySelectorAll('.trow').length;
+    document.querySelector('.tab[data-k=all]').click(); await wait();
+    return { news, asked, blank, calc, done, left };
+  }, REF.ticker);
+  ok(act && act.news.open && act.news.kind === 'contract' && act.news.link && act.news.text.includes('Fixture wins supply contract') && !act.news.card, `the news tag opens the story, its link and its explanation, not the card (${act && act.news.kind})`);
+  ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
+  ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
   const i = a.text.indexOf(REF.ticker);
   ok(i >= 0, `the published pick ${REF.ticker} is on the board`);
   const card = row ? row.text : '';
