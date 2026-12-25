@@ -75,5 +75,6 @@ eq(S.boardStale(board, 'US', PRE, 60).stale, false);
   await D.check({ manifest: man, now: PRE, retryMs: 0, token: 't', repo: 'o/r', fetch: withGh({ ...base, [PO]: bad }, []) });
   await D.check({ manifest: man, now: PRE, retryMs: 0, token: 't', repo: 'o/r', fetch: withGh(base, [{ number: 7, title: D.TITLE }]) });
   eq(calls, ['GET issues', 'POST issues', 'GET issues', 'POST issues/7/comments', 'PATCH issues/7']);
+  eq([S.closeMin('US', '2026-12-24'), S.closeMin('US', '2026-12-23')], [780, 960]);   // نص يوم 13:00، والعادي 16:00
   console.log(`bh-session: ${n} checks passed`);
 })().catch(e => { console.error(e); process.exit(1); });
