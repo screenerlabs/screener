@@ -4,7 +4,7 @@
 سكرينر البورصة المصرية (EGX)
 - القائمة والأسعار والقوائم المالية: TradingView (scanner.egypt) — طلب واحد يرجّع كل السوق.
 - تاريخ الأسعار (شموع) للمستويات والمحاكاة: Yahoo Finance برمز .CA (COMI.CA).
-- مؤشرات EGX30 وEGX100: TradingView.
+- مؤشرات EGX30 وEGX70 وEGX100: TradingView.
 مصادر البورصة المصرية نفسها ومباشر وInvesting وأراب فاينانس محجوبة عن السيرفر
 (الموقع بيحمي نفسه بـ JS/bot protection، وبيقفل الطلبات الآلية)، فبنستخدم مصدر يقرأ فعلاً.
 أي حقل مش متاح بنرجّعه null، والصفحة بتعرضه "—".
@@ -69,7 +69,8 @@ def tv_scan(limit=300):
     return out
 
 
-INDICES = (("EGX 30", "EGX:EGX30"), ("EGX 100", "EGX:EGX100EWI"))   # EGX100 المنشور من البورصة = EWI (متساوي الأوزان)
+INDICES = (("EGX 30", "EGX:EGX30"), ("EGX 70", "EGX:EGX70EWI"),
+           ("EGX 100", "EGX:EGX100EWI"))   # EGX70 وEGX100 المنشورين من البورصة = EWI (متساوي الأوزان)
 HIST_DAYS = 30
 
 
