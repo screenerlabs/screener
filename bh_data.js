@@ -86,7 +86,10 @@
     var t = String(item.ticker || "").toUpperCase();
     if (!t) return Promise.resolve(null);
     return jget(baseOf(mk) + "tech/" + encodeURIComponent(t) + ".json").then(function (tech) {
-      var bars = (tech.bars || []).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+      /* الشمعة المنشورة مصفوفة [تاريخ، فتح، أعلى، أقل، إقفال، حجم]. شمعة جلسة لسه شغالة ما بتتحسبش إقفال */
+      var ses = tech.dataSession || {}, live = ses.phase === "open" ? ses.date : null;
+      var bars = (tech.bars || []).map(function (b) { return Array.isArray(b) ? { d: String(b[0]).slice(0, 10), h: b[2], l: b[3], c: b[4] } : b; })
+        .filter(function (b) { return b.c != null && b.d !== live; }).sort(function (a, b) { return a.d < b.d ? -1 : 1; });
       var after = bars.filter(function (b) { return b.d > item.from; });
       var close = function (n) { return after.length >= n ? after[n - 1].c : null; };
       var out = { id: item.id, c1: close(1), c5: close(5), c20: close(20), first: null };

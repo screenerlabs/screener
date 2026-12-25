@@ -264,6 +264,15 @@ try {
     ok(m && m.sw <= m.cw + 1, `no horizontal scroll with 44/34 safe-area at ${w}px (scrollWidth ${m && m.sw} vs clientWidth ${m && m.cw})`);
   }
   await a.p.evaluate(() => { const st = document.getElementById('sa-test'); if (st) st.remove(); });
+  // ---- دقة السكرينر برة Claude: من ملف السيرفر، ودوسة «قيّم» لازم ترد جنب الزرار ----
+  const acc = await safeEval(a.p, async () => {
+    const wait = () => new Promise(r => setTimeout(r, 900));
+    document.getElementById('menuBtn').click(); document.querySelector('[data-menu="acc"]').click(); await wait();
+    const box = () => document.querySelector('#list .acc'), nums = box() ? box().querySelectorAll('.big .num').length : 0;
+    const b = document.querySelector('[data-accsrv]'); if (b) { b.click(); await wait(); }
+    return { nums, msg: box() ? (box().querySelector('[role="status"]') || {}).innerText : null };
+  });
+  ok(acc && acc.nums === 4 && /\d/.test(acc.msg || ''), 'the accuracy tab shows the server result and the evaluate button answers: ' + JSON.stringify(acc));
   await a.ctx.close();
 
   // ---- يوم إجازة البورصة: مكتوب فوق في كل مود إن السوق مقفول والأسعار من أنهي جلسة، ومفيش كلام «النهارده» عن السوق ----

@@ -2386,7 +2386,62 @@ if (!PRO && s.st === "done") return head + `<div class="body">${simpleBody(s)}${
   return head + `<div class="body">${secGrid(body)}${acts}</div>`;
 }
 
+/* ---------- دقة السكرينر من السيرفر (plan_accuracy.py): الخطط المنشورة كل جلسة ونتيجتها، من غير سجل على الجهاز ---------- */
+let ACC = null, accSt = "", accMsg = "";   /* accSt: "" لسه، load، ok، err */
+const accDay = d => new Date(d + "T12:00:00").toLocaleDateString(LANG === "en" ? "en-US" : "ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+const accNextWeek = () => { const w = ACC.sessions.map(s => s.weekOn).filter(d => d > ACC.through).sort(); return w[0] || null; };
+async function loadAcc(tap) {
+  if (accSt === "load") return;
+  accSt = "load"; if (tap) { accMsg = ""; render(); }
+  try {
+    const r = await fetch(dataURL("data/api/accuracy.json") + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    if (!j || !j.groups || !Array.isArray(j.sessions)) throw new Error("shape");
+    ACC = j; accSt = "ok";
+    const g = j.groups.AB, nx = accNextWeek();
+    if (tap) accMsg = L(`اتقيّم لحد إقفال ${accDay(j.through)}: ${g.r1.n} توقع عدّى عليه يوم، و${g.r5.n} عدّى عليه أسبوع.`, `Evaluated through the ${accDay(j.through)} close: ${g.r1.n} predictions are a day old, ${g.r5.n} are a week old.`)
+      + (!g.r5.n && nx ? " " + L(`أول نتيجة أسبوع كاملة بعد إقفال ${accDay(nx)}.`, `The first full-week result comes after the ${accDay(nx)} close.`) : "");
+  } catch (e) {
+    accSt = "err";
+    if (tap) accMsg = L("ملف التقييم ما وصلش دلوقتي. جرّب تاني بعد دقيقة.", "The evaluation file did not load. Try again in a minute.");
+  }
+  if (state.tab === "acc") render();
+}
+function srvAccHTML() {
+  if (cfg().mkt === "EGX") return `<p class="note">${L("تسجيل السيرفر شغال على السوق الأمريكي بس لحد دلوقتي. غيّر السوق من الفلاتر عشان تشوف دقته.", "The server only records the US market so far. Switch the market in the filters to see its accuracy.")}</p>`;
+  if (!accSt) setTimeout(loadAcc, 0);
+  const btn = `<div class="accbtns"><button type="button" class="pri" data-accsrv="1"${accSt === "load" ? " disabled" : ""}>${accSt === "load" ? L("بيقيّم…", "Evaluating…") : L("قيّم التوقعات", "Evaluate predictions")}</button></div><p class="small" role="status">${accMsg}</p>`;
+  if (!ACC) return btn + (accSt === "err" ? (accMsg ? "" : `<p class="note">${L("ملف التقييم ما وصلش دلوقتي. دوس «قيّم التوقعات» عشان تجرّب تاني.", "The evaluation file did not load. Tap “Evaluate predictions” to retry.")}</p>`) : `<div class="empty"><span class="spin"></span> ${L("تحميل نتيجة التقييم…", "Loading the evaluation…")}</div>`);
+  const g = ACC.groups.AB, nx = accNextWeek(), ret = v => v == null ? "—" : pct(v * 100), num = v => `<span class="num">${v}</span>`;
+  const done = g.target + g.stop + g.time, vs = r => r.spy == null ? "" : `SPY <bdi dir="ltr">${ret(r.spy)}</bdi> · `;
+  const box = (t, v, sub) => `<div><small>${t}</small><span class="num">${v}</span><small>${sub}</small></div>`;
+  const RES = { target: L("وصل الهدف", "hit target"), stop: L("ضرب الستوب", "hit stop"), time: L("خلص الـ20 جلسة", "20 sessions up"), open: L("لسه شغال", "still open") };
+  return `<h2>${L(`${g.n} توقع A وB من ${ACC.sessions.length} جلسات`, `${g.n} A and B predictions from ${ACC.sessions.length} sessions`)}</h2>
+    <p class="small">${L(`السيرفر بيسجّل اللوحة مرة كل جلسة وبيقيّمها بعد كل إقفال. الحساب لحد إقفال ${accDay(ACC.through)}، والدخول على فتح الجلسة اللي بعد التسجيل.`, `The server records the board once per session and evaluates it after every close. Counted through the ${accDay(ACC.through)} close, entering at the open of the session after the recording.`)}</p>
+    ${btn}
+    <div class="big">
+      ${box(L("متوسط بعد يوم", "Average after 1 day"), ret(g.r1.avg), vs(g.r1) + `${g.r1.n} ${L("توقع", "predictions")}`)}
+      ${box(L("متوسط بعد أسبوع", "Average after 1 week"), ret(g.r5.avg), g.r5.n ? vs(g.r5) + `${g.r5.n} ${L("توقع", "predictions")}` : nx ? L("أول نتيجة ", "First result ") + accDay(nx) : "—")}
+      ${box(L("وصلت الهدف", "Hit target"), g.target, L(`من ${done} خطة اتقفلت`, `of ${done} closed plans`))}
+      ${box(L("ضربت الستوب", "Hit stop"), g.stop, L(`${g.open} خطة لسه شغالة`, `${g.open} plans still open`))}
+    </div>
+    <p class="small">${L("الستوب أقرب من الهدف فبيتحسم أسرع، ولحد ما تعدّي 20 جلسة الأرقام دي أولية ومش حكم على السكرينر.", "Stops sit closer than targets and resolve sooner. Until 20 sessions pass these are early numbers, not a verdict on the screener.")}${g.none ? " " + L(`${g.none} توقع اتنشر من غير خطة (هدف وستوب)، فبيتحسب في المتوسط بس.`, `${g.none} predictions were published without a plan (target and stop), so they count in the averages only.`) : ""}${g.noData ? " " + L(`${g.noData} توقع شموعه ناقصة ومش محسوب.`, `${g.noData} predictions have missing candles and are not counted.`) : ""}</p>
+    <h3>${L("أداء كل تقدير", "Performance by grade")}</h3>
+    <ul class="facts">${["A", "B", "C"].map(k => { const x = ACC.groups[k]; return `<li><span><span class="grade ${k}">${k}</span></span><span>${L("يوم", "1 day")} ${num(ret(x.r1.avg))} (${x.r1.n}) · ${L("أسبوع", "1 week")} ${num(ret(x.r5.avg))} (${x.r5.n}) · ${L("هدف", "target")} ${num(x.target)} · ${L("ستوب", "stop")} ${num(x.stop)}</span></li>`; }).join("")}</ul>
+    <h3>${L("كل جلسة لوحدها (A وB)", "Session by session (A and B)")}</h3>
+    <ul class="facts">${ACC.sessions.slice(0, 20).map(s => `<li><span>${accDay(s.session)}</span><span>${s.AB.waiting ? L("مستني إقفال الجلسة الجاية", "waiting for the next close") : `${L("يوم", "1 day")} ${num(ret(s.AB.r1.avg))} · ${L("أسبوع", "1 week")} ${num(ret(s.AB.r5.avg))}`} (${s.AB.n})</span></li>`).join("")}</ul>
+    ${ACC.plans.length ? `<details class="more"><summary>${L(`الخطط بالاسم (${ACC.plans.length}) ▾`, `Plans by name (${ACC.plans.length}) ▾`)}</summary><ul class="facts">${ACC.plans.map(p => `<li><span><span class="grade ${esc(p.g)}">${esc(p.g)}</span> <bdi>${esc(p.t)}</bdi> ${num(esc(p.s.slice(5)))}</span><span>${RES[p.res] || ""}${p.res === "open" || p.res === "time" ? " " + num(ret(p.last)) : ""}</span></li>`).join("")}</ul></details>` : ""}`;
+}
 function accHTML() {
+  const io = `<div class="io"><h3>${L("نسخة من بياناتك", "Backup your data")}</h3>
+      <p class="small">${L("صدّر السجل وقايمتي وصفقاتي والأوزان في ملف، وتقدر ترجعهم في أي وقت أو على نسخة الموقع اللي برة.", "Export your log, watchlist, trades and weights to a file, and restore them any time or on the outside site.")}</p>
+      <div class="accbtns"><button type="button" data-io="export">${L("صدّر بياناتي", "Export my data")}</button><label class="btn ghost" style="display:inline-flex;align-items:center;height:auto;min-height:44px;color:var(--ink);background:var(--soft);margin:0">${L("استورد من ملف", "Import from file")}<input id="ioFile" type="file" accept="application/json,.json" hidden></label><button type="button" data-io="paste">${L("استرجع من النص", "Restore from text")}</button></div>
+      <textarea id="ioOut" hidden aria-label="${L("نص النسخة", "Backup text")}"></textarea>
+    </div>`;
+  /* برة Claude الفحص بيقرا اللوحة المنشورة وما بيسجلش على الجهاز، فالدقة من السيرفر. سجل الجهاز بيبان لو فيه حاجة بس */
+  const out = !window.claude, srv = out || ACC ? srvAccHTML() : "";
+  if (out && !logRows.some(r => mOf(r) === cfg().mkt)) return `<section class="acc">${srv}${io}</section>`;
   if (!db) return `<div class="empty"><b>${L("السجل مش متاح", "Log not available")}</b>${L("سجل الأداء بيتحفظ في حسابك على Claude، وبيشتغل لما تفتح الصفحة من جوه Claude وانت مسجل دخول.", "The performance log is saved to your Claude account and works when you open this page inside Claude while signed in.")}</div>`;
   if (!logLoaded) return `<div class="empty"><span class="spin"></span> ${L("تحميل السجل…", "Loading the log…")}</div>`;
   const st = stats(), mk = cfg().mkt, ws = wset(mk), W = ws.W, Wmeta = ws.meta, SH = st.side === "short";
@@ -2396,6 +2451,7 @@ function accHTML() {
   const ret = v => v == null ? "—" : pct(v * 100);
   const pr = L("توقع", "predictions");
   return `<section class="acc">
+    ${srv ? srv + `<h2>${L("التوقعات المتسجلة على جهازك", "Predictions saved on your device")}</h2>` : ""}
     <h2>${mk === "EGX" ? L("السوق المصري", "Egyptian market") : L("السوق الأمريكي", "US market")}: ${st.total ? L(`${st.total} توقع متسجّل`, `${st.total} predictions logged`) : L("السجل لسه فاضي", "the log is empty")}</h2>
     ${seg}
     <p class="small">${SH ? L("المكشوف ليه سجل وأوزان لوحده، منفصلين عن الشراء. النجاح هنا = السهم نزل للهدف قبل ما يطلع للستوب.", "Shorts have their own log and weights, separate from buys. Success here = the stock fell to the target before rising to the stop.") : L("كل سوق ليه إحصائياته وأوزانه لوحده. غيّر السوق من الفلاتر عشان تشوف التاني.", "Each market has its own stats and weights. Switch the market in the filters to see the other.")}</p>
@@ -2420,11 +2476,7 @@ function accHTML() {
     <h3>${L("الأوزان الحالية", "Current weights")}</h3>
     <ul class="facts">${Object.keys(ws.def).map(k => `<li><span>${SN(k)}</span><span class="num">${(W[k] ?? 1).toFixed(2)}×${Wmeta?.prev && Wmeta.prev[k] != null && Wmeta.prev[k] !== W[k] ? ` (${L("كان", "was")} ${(+Wmeta.prev[k]).toFixed(2)})` : ""}</span></li>`).join("")}</ul>
     <p class="small">${L("الأوزان بتتعدّل مرة في الشهر بالكتير، وبعد 100 توقع ارتداد متحسم على الأقل، وكل إشارة محتاجة 15 حالة. ده عشان ما يحصلش overfitting على عينة صغيرة.", "Weights are tuned at most once a month, after at least 100 resolved bounce predictions, and each signal needs 15 cases. This avoids overfitting a small sample.")}</p>
-    <div class="io"><h3>${L("نسخة من بياناتك", "Backup your data")}</h3>
-      <p class="small">${L("صدّر السجل وقايمتي وصفقاتي والأوزان في ملف، وتقدر ترجعهم في أي وقت أو على نسخة الموقع اللي برة.", "Export your log, watchlist, trades and weights to a file, and restore them any time or on the outside site.")}</p>
-      <div class="accbtns"><button type="button" data-io="export">${L("صدّر بياناتي", "Export my data")}</button><label class="btn ghost" style="display:inline-flex;align-items:center;height:auto;min-height:44px;color:var(--ink);background:var(--soft);margin:0">${L("استورد من ملف", "Import from file")}<input id="ioFile" type="file" accept="application/json,.json" hidden></label><button type="button" data-io="paste">${L("استرجع من النص", "Restore from text")}</button></div>
-      <textarea id="ioOut" hidden aria-label="${L("نص النسخة", "Backup text")}"></textarea>
-    </div>
+    ${io}
   </section>`;
 }
 
@@ -5954,6 +6006,7 @@ $("list").addEventListener("click", async e => {
   if (asd) { accSide = asd.dataset.accside === "short" ? "short" : "long"; try { localStorage.setItem("bh.accSide", accSide); } catch (e2) {} render(); return; }
   const iob = e.target.closest("[data-io]");
   if (iob) { if (iob.dataset.io === "export") exportData(); else if (iob.dataset.io === "paste") { const v = $("ioOut")?.value; if (v && v.trim()) importData(v); else { const b = $("ioOut"); if (b) { b.hidden = false; b.value = ""; b.focus(); } setStatus(L("الصق نص النسخة في الصندوق ودوس «استرجع من النص» تاني.", "Paste the backup text into the box and tap “Restore from text” again.")); } } return; }
+  if (e.target.closest("[data-accsrv]")) { loadAcc(true); return; }
   if (ab) { const k = ab.dataset.accbtn; if (k === "eval") updateLog(); else if (k === "tune") tuneWeights(); else resetWeights(); return; }
   const re = e.target.closest("[data-re]"), rm = e.target.closest("[data-rm]");
   const pb = e.target.closest("[data-paper]"), rb = e.target.closest("[data-real]");

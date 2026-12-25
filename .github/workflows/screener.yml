@@ -247,7 +247,7 @@ jobs:
         run: |
           git config user.name screenerlabs
           git config user.email 370407756+screenerlabs@users.noreply.github.com
-          git add data/freeze data/last-good
+          git add data/freeze data/last-good data/accuracy.json
           if git diff --cached --quiet; then
             echo "no new freeze record in this run"
             exit 0
