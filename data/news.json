@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T12:51:36Z",
+ "generated_at": "2026-12-25T13:53:37Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T12:51:36Z"
+  "fetchedAt": "2026-12-25T13:53:37Z"
  },
- "updated": "2026-12-25T07:51:36.305909-05:00",
+ "updated": "2026-12-25T08:53:37.472093-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -46,58 +46,22 @@
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
   },
-  "ALL": {
-   "items": [
-    {
-     "at": "2026-12-18T15:08:56+00:00",
-     "headline": "Keefe Bruyette cuts Allstate stock price target to $232 on higher loss ratio outlook",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/keefe-bruyette-cuts-allstate-stock-price-target-to-232-on-higher-loss-ratio-outlook-93CH-5095269",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "محلل نزّل السعر المستهدف لأنه متوقع خساير تأمين أعلى.",
-      "why_en": "An analyst cut the price target, expecting higher insurance losses.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-18T14:32:38+00:00",
-     "headline": "Wells Fargo Maintains Equal-Weight on Allstate, Raises Price Target to $253",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64288940/wells-fargo-maintains-equal-weight-allstate-raises-price-target-253",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-18T15:08:56+00:00",
-   "note": null,
-   "name": "The Allstate Corporation"
-  },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
   "LLY": {
    "items": [
     {
      "at": "2026-12-24T13:00:07+00:00",
      "headline": "EXCLUSIVE: Louis Navellier Sees S&P 500 Surging 30% to 9,500 by End of 2027, Favors Eli Lilly, Tech and Energy — 'There Is No Recession Risk'",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64427829/exclusive-louis-navellier-sees-sp-500-surging-30-to-9500-by-end-of-2027-favors-eli-lilly-tech-and-energy-there-is-no-recession-risk"
+     "link": "https://www.benzinga.com/markets/equities/26/12/64427829/exclusive-louis-navellier-sees-sp-500-surging-30-to-9500-by-end-of-2027-favors-eli-lilly-tech-and-energy-there-is-no-recession-risk",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "رأي مستثمر في السوق كله لحد آخر 2027، وLilly مذكورة ضمن اللي بيفضلهم. العنوان مفيهوش خبر جديد عن الشركة.",
+      "why_en": "One investor's view of the whole market to the end of 2027, naming Lilly among the favorites. The headline has no new company news.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-23T14:41:22+00:00",
@@ -135,13 +99,6 @@
    "note": null,
    "name": "Eli Lilly and Company"
   },
-  "RPRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
-  },
   "KIM": {
    "items": [
     {
@@ -172,12 +129,142 @@
    "note": "no news in the last 7 days",
    "name": "TotalEnergies SE"
   },
-  "D": {
+  "UNP": {
+   "items": [
+    {
+     "at": "2026-12-23T15:43:26+00:00",
+     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
+      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T15:43:26+00:00",
+   "note": null,
+   "name": "Union Pacific Corporation"
+  },
+  "SHEL": {
+   "items": [
+    {
+     "at": "2026-12-23T16:47:07+00:00",
+     "headline": "Shell secures exploration license offshore Venezuela",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-22T21:59:22+00:00",
+     "headline": "Venezuela Grants Shell Exploration License for Offshore Field",
+     "source": "Bloomberg_Markets",
+     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field"
+    },
+    {
+     "at": "2026-12-22T19:54:29+00:00",
+     "headline": "Venezuela's PDVSA Signs Deal With Shell For Natural Gas Exploration At Deltana Este, Venezuelan State TV Reports",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-23T16:47:07+00:00",
+   "note": null,
+   "name": "Shell plc"
+  },
+  "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
+   "name": "OGE Energy Corp."
+  },
+  "KO": {
+   "items": [
+    {
+     "at": "2026-12-23T11:20:02+00:00",
+     "headline": "Coca-Cola vs. Lululemon: Coca-Cola Is Raising Its Profit Outlook While Lululemon Faces a Major Reset. Which Stock Wins in 2027?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/coca-cola-vs-lululemon-coca-cola-raising-its-profit-outlook-while-lululemon-faces-major",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "مقال رأي بيقارن Coca-Cola بـLululemon. العنوان بيقول إن Coca-Cola بترفع توقعات أرباحها، بس من غير أرقام ولا تاريخ الرفع.",
+      "why_en": "An opinion piece comparing Coca-Cola with Lululemon. The headline says Coca-Cola is raising its profit outlook but gives no figures or date.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T13:57:06+00:00",
+     "headline": "UBS Maintains Buy on Coca-Cola, Lowers Price Target to $105",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64371427/ubs-maintains-buy-coca-cola-lowers-price-target-105",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "UBS نزّل السعر المستهدف لـCoca-Cola إلى 105 دولار وساب تقييم الشراء زي ما هو. العنوان مش بيذكر السبب ولا الهدف القديم.",
+      "why_en": "UBS cut its price target on Coca-Cola to $105 and kept its Buy rating. The headline gives neither the reason nor the old target.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-18T17:06:35+00:00",
+     "headline": "Coca-Cola, Procter & Gamble Lead Consumer Staples' 2026 Gains, BofA Says",
+     "source": "Yahoo_Finance",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-procter-gamble-lead-170635877.html?.tsrc=rss",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "كلام من BofA عن أسهم السلع الاستهلاكية اللي قادت مكاسب القطاع في 2026، وCoca-Cola واحدة منهم. مفيش خبر جديد عن الشركة.",
+      "why_en": "BofA comments on which consumer staples stocks led the sector's 2026 gains, Coca-Cola among them. There is no new company news.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-23T11:20:02+00:00",
+   "note": null,
+   "name": "The Coca-Cola Company"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AvalonBay Communities, Inc."
   },
   "VRNS": {
    "items": [
@@ -201,126 +288,6 @@
    "newest": "2026-12-22T21:29:35+00:00",
    "note": null,
    "name": "Varonis Systems, Inc."
-  },
-  "KO": {
-   "items": [
-    {
-     "at": "2026-12-23T11:20:02+00:00",
-     "headline": "Coca-Cola vs. Lululemon: Coca-Cola Is Raising Its Profit Outlook While Lululemon Faces a Major Reset. Which Stock Wins in 2027?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/coca-cola-vs-lululemon-coca-cola-raising-its-profit-outlook-while-lululemon-faces-major"
-    },
-    {
-     "at": "2026-12-22T13:57:06+00:00",
-     "headline": "UBS Maintains Buy on Coca-Cola, Lowers Price Target to $105",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371427/ubs-maintains-buy-coca-cola-lowers-price-target-105"
-    },
-    {
-     "at": "2026-12-18T17:06:35+00:00",
-     "headline": "Coca-Cola, Procter & Gamble Lead Consumer Staples' 2026 Gains, BofA Says",
-     "source": "Yahoo_Finance",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-procter-gamble-lead-170635877.html?.tsrc=rss"
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-23T11:20:02+00:00",
-   "note": null,
-   "name": "The Coca-Cola Company"
-  },
-  "XEL": {
-   "items": [
-    {
-     "at": "2026-12-21T17:00:58+00:00",
-     "headline": "Trump administration orders Sherco coal plant unit to keep operating beyond planned Dec. 31 closure - MPR News",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaXdEUUdLaFRvMmR1SHh2X1l5aXBNSXVpVlJDcXJ1MlJMaTU5bldvdkc4U2VMdW1xU1ZjaGxQekxMMS1TaTduakt5emxld3hyRkUtSEZNbkt3YnBWRzFUS2xPVXNMcFlPTDNFU3pCaHhZT2tOSTEza29md1hqVUV4akU5b0FEOFBRLVFlS0U1OG5UcUlPQ0xfVXptU3BmSlY0NGhYcVBUcw?oc=5",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "قرار حكومي بتشغيل محطة فحم كانت هتقفل. الأثر حسب مين هيتحمل التكلفة.",
-      "why_en": "A government order keeps a coal unit running past its closure date. The effect depends on who pays the cost.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-20T23:54:57+00:00",
-     "headline": "Xcel confirms power shutoffs in Boulder County Monday as wildfire danger rises - The Boulder Reporting Lab",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNODF1M044ZEUxbjFyOEFxa1RrQUFNQmVCaW5ndTc5ajhlWVpZSkxraUZzMWxENmxlRk8wUkRVYTNQQUUzR0p2V1djczkxQXlYeG9mYWhheEZ3Mi1HZjNrRUp5ci1VNjJfYkdSSlFfRG5EU3FrYjFyejhES3I2VC1WMEl3UW5Ja1pMemc4Y29pb2Nybkc1aWVCcS1heHR6Wmtqcy1Ic0FJNXZNSE91N0tCc0ZJXzh4YzgxZWpQQ004Zw?oc=5",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "قطع كهرباء احترازي بسبب خطر الحرايق. الخطر الأكبر هو المسؤولية لو حصل حريق، ولسه ما حصلش في العنوان.",
-      "why_en": "Precautionary power cuts over wildfire danger. The larger risk is liability if a fire starts; the headline reports none.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T17:00:58+00:00",
-   "note": null,
-   "name": "Xcel Energy Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "TRV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Travelers Companies, Inc."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
-  },
-  "NWSA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "News Corporation"
-  },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
   },
   "LIND": {
    "items": [
@@ -375,35 +342,19 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "DXCM": {
+  "MAR": {
    "items": [
     {
-     "at": "2026-12-18T16:33:26+00:00",
-     "headline": "Truist Securities Maintains Buy on DexCom, Lowers Price Target to $96",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64301042/truist-securities-maintains-buy-dexcom-lowers-price-target-96",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "Truist خفّض السعر المستهدف إلى 96 دولار وساب التقييم زي ما هو. العنوان مش بيقول سبب التخفيض.",
-      "why_en": "Truist lowered its price target to $96 and kept its existing rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-21T06:00:00+00:00",
+     "headline": "The St. Regis on the Bund, Shanghai: Redefining Luxury Travel -- Where Dining, Culture and Iconic Bund Views Meet Bespoke Butler Hospitality - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQSFlfUnFzeXNaYS0wMkdPZmxEbHdfWDNrTFg2VUJadEhkR1VIcUF3MHpqOGF3bUNWZEJONkdlVXM0d3NENXVrY3JIUU5WUS1SVWhFSVZNQUZzUGFHbXZuclJ0dFBxRXdGRUhLN0liTDJWTEliMXlmTGloNENJTTdlaDBiY3RzRnlJb1ZZYi1mLXdzN1ZGTVdKanNTVWpsMUNmY2x2WUREbnc3Y0tMY3NTUnlyY0xOYkE2aG0tMU5NOVVwOEI2MUNuM0dBNWRjODhGSVhHRk9CNWZ5MkVEQlQ2TFVLbnJKM1JuQUVFT1lDUFRGRVhWSTF1c05NR1VsRnhtU09Sb3JSS19LWll2V0RKNXYwd2IxMGxHeXc?oc=5"
     }
    ],
    "count": 1,
-   "newest": "2026-12-18T16:33:26+00:00",
+   "newest": "2026-12-21T06:00:00+00:00",
    "note": null,
-   "name": "DexCom, Inc."
-  },
-  "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
+   "name": "Marriott International, Inc."
   },
   "CUBE": {
    "items": [
@@ -443,6 +394,39 @@
    "note": null,
    "name": "CubeSmart"
   },
+  "NWSA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "News Corporation"
+  },
+  "BDX": {
+   "items": [
+    {
+     "at": "2026-12-20T03:26:34+00:00",
+     "headline": "News from BD (Becton, Dickinson and Company) - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5"
+    },
+    {
+     "at": "2026-12-19T16:02:46+00:00",
+     "headline": "News from Becton Dickinson - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5"
+    },
+    {
+     "at": "2026-12-19T10:14:48+00:00",
+     "headline": "Becton Dickinson and WuXi Biologics Deepen Strategic Partnership to Accelerate Innovative Product Development and Expand Global Collaboration - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-20T03:26:34+00:00",
+   "note": null,
+   "name": "Becton, Dickinson and Company"
+  },
   "PFGC": {
    "items": [],
    "count": 0,
@@ -457,58 +441,96 @@
    "note": "no news in the last 7 days",
    "name": "Linde plc"
   },
-  "PAYX": {
+  "CSX": {
    "items": [
     {
-     "at": "2026-12-24T17:05:52+00:00",
-     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
-      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-23T15:39:36+00:00",
+     "headline": "Evercore ISI Group Maintains In-Line on CSX, Raises Price Target to $54",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64406223/evercore-isi-group-maintains-line-csx-raises-price-target-54"
     },
     {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
+     "at": "2026-12-18T16:26:48+00:00",
+     "headline": "The One Risk Every CSX Investor Should Know",
+     "source": "Yahoo_Finance",
+     "link": "https://www.trefis.com/stock/csx/articles/636781/what-is-the-one-risk-every-csx-investor-should-know/2026-12-18?.tsrc=rss"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-23T15:39:36+00:00",
+   "note": null,
+   "name": "CSX Corporation"
+  },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
+  "HLT": {
+   "items": [
     {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
+     "at": "2026-12-22T14:03:00+00:00",
+     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
      "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "خبر دعائي عن فندق واحد.",
+      "why_en": "A promotional item about one hotel.",
       "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
+      "at": "2026-12-22T15:53:27+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 5,
-   "newest": "2026-12-24T17:05:52+00:00",
+   "count": 1,
+   "newest": "2026-12-22T14:03:00+00:00",
    "note": null,
-   "name": "Paychex, Inc."
+   "name": "Hilton Worldwide Holdings Inc."
+  },
+  "TRV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Travelers Companies, Inc."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
+  },
+  "GEHC": {
+   "items": [
+    {
+     "at": "2026-12-21T14:44:25+00:00",
+     "headline": "FDA clears GE HealthCare Carestation 850 anesthesia system",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/company-news/fda-clears-ge-healthcare-carestation-850-anesthesia-system-93CH-5098483"
+    },
+    {
+     "at": "2026-12-21T13:34:26+00:00",
+     "headline": "GE HealthCare Says FDA Cleared Its Carestation 850 Anesthesia Delivery System",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64334374/ge-healthcare-says-fda-cleared-its-carestation-850-anesthesia-delivery-system"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-21T14:44:25+00:00",
+   "note": null,
+   "name": "GE HealthCare Technologies Inc."
+  },
+  "CTRE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CareTrust REIT, Inc."
   },
   "GILD": {
    "items": [
@@ -516,7 +538,16 @@
      "at": "2026-12-25T11:20:03+00:00",
      "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
      "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade"
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-23T03:37:54+00:00",
@@ -554,86 +585,50 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "PYPL": {
+  "ALL": {
    "items": [
     {
-     "at": "2026-12-23T17:00:53+00:00",
-     "headline": "TD Cowen Maintains Hold on PayPal Holdings, Lowers Price Target to $59",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64410733/td-cowen-maintains-hold-paypal-holdings-lowers-price-target-59",
+     "at": "2026-12-18T15:08:56+00:00",
+     "headline": "Keefe Bruyette cuts Allstate stock price target to $232 on higher loss ratio outlook",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/keefe-bruyette-cuts-allstate-stock-price-target-to-232-on-higher-loss-ratio-outlook-93CH-5095269",
      "ai": {
       "imp": "low",
       "dir": "down",
-      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 59 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
-      "why_en": "TD Cowen cut its price target to $59 and kept its Hold rating. The headline does not give the reason.",
+      "why_ar": "محلل نزّل السعر المستهدف لأنه متوقع خساير تأمين أعلى.",
+      "why_en": "An analyst cut the price target, expecting higher insurance losses.",
       "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
+      "at": "2026-12-22T15:53:27+00:00",
       "about": "company"
      }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T17:00:53+00:00",
-   "note": null,
-   "name": "PayPal Holdings, Inc."
-  },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "HLT": {
-   "items": [
+    },
     {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
+     "at": "2026-12-18T14:32:38+00:00",
+     "headline": "Wells Fargo Maintains Equal-Weight on Allstate, Raises Price Target to $253",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64288940/wells-fargo-maintains-equal-weight-allstate-raises-price-target-253",
      "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر دعائي عن فندق واحد.",
-      "why_en": "A promotional item about one hotel.",
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
+      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
       "basis": "headline",
       "at": "2026-12-22T15:53:27+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
+   "count": 2,
+   "newest": "2026-12-18T15:08:56+00:00",
    "note": null,
-   "name": "Hilton Worldwide Holdings Inc."
+   "name": "The Allstate Corporation"
   },
-  "DLR": {
-   "items": [
-    {
-     "at": "2026-12-21T12:00:37+00:00",
-     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T12:00:37+00:00",
-   "note": null,
-   "name": "Digital Realty Trust, Inc."
-  },
-  "VIK": {
+  "ED": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
+   "name": "Consolidated Edison, Inc."
   },
   "HDB": {
    "items": [],
@@ -641,6 +636,33 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
+  },
+  "SO": {
+   "items": [
+    {
+     "at": "2026-12-22T17:27:34+00:00",
+     "headline": "Southern Co (SONN.N) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xLVl3WnFuSmtJSUlmaGwxaldxUjJ3c2ZMcHZwLTY3OENnQWVzS0tqTnRlclZDYVlWbUFkNmRRaXc1UUVscGp4cjhBZ3hrTGtGZThLbHltekhjMklyRlYxMEVqWkpxSW5DbUp6Qmt3?oc=5"
+    },
+    {
+     "at": "2026-12-21T14:51:00+00:00",
+     "headline": "Trump says Alabama among best states to build data centers: ‘They have everything going’ - AL.com",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObFBqUmhqMG9QUW5hWlhYVHJpUmhDZVJIT1BlSTl0ZERlLW1KeW9UYTNYTENVeVVRd2VST2EzRDFOWnkzcXdhQVFVOThMalFvZm1ZbzNfbnBLZlhGMGtTbkQ1REZTRVJPbWFEQk5qSGUzNkFOdUxCcjlqTVFfcFJBcWxpTDhSNDhaN2xib0tyNmRtS2JRYjFub0JyWnNiMUFQNnNoTWJZRGg1enFXb0JubVNEMUxWTUFnaFdYVWVvZ9IB0wFBVV95cUxPeG00dFFWeG9mOUxXdDVpWjFHQ3ROekgzVXFPWGxuM3NsU2V1SDRCbjFwd1l2cFVPcjJsRWgwS25EOERTeFJRR0tFeVRhRENVNkFJT09BSGpVSlRiVU5NTmE1TFJOWXpRdkVycFczS21EM1RJMDctaURlYkhFaTBHLXE0c0RiMFdsRlgzOTUybXBrTkQ5dVhCUktTVTBzdEsyaEtNbnl5WTVkZjZFQ2lFSmRlRXAzZ3hENzZKSTZnMmJaVXhRUzl1RzBpQ1RuTE5kbHpz?oc=5"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-22T17:27:34+00:00",
+   "note": null,
+   "name": "The Southern Company"
+  },
+  "EVRG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Evergy, Inc."
   },
   "SGLY": {
    "items": [],
@@ -710,19 +732,46 @@
      "at": "2026-12-25T12:10:13+00:00",
      "headline": "Why NextEra Energy Could Make Sense To Own Through 3 ETFs",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/energy/articles/why-nextera-energy-could-sense-121013550.html"
+     "link": "https://finance.yahoo.com/energy/articles/why-nextera-energy-could-sense-121013550.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن صناديق فيها سهم NextEra Energy، مش عن XPLR. بيذكر صفقة شراء Ares لـXPLR بـ1.04 مليار دولار كخلفية بس.",
+      "why_en": "This is about funds that hold NextEra Energy, not XPLR. It mentions the $1.04 billion Ares purchase of XPLR only as background.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-25T11:53:57+00:00",
      "headline": "XPLR Infrastructure (XIFR) Scores a Huge Christmas Win as Shares Nearly Double",
      "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-scores-huge-115357465.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-scores-huge-115357465.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "Ares وافقت تشتري XPLR بـ11 دولار كاش للسهم، أعلى بحوالي 96% من آخر إقفال قبل الصفقة. الإتمام متوقع في الربع التاني من 2027 ولسه محتاج موافقات.",
+      "why_en": "Ares agreed to buy XPLR for $11 a share in cash, about 96% above the last close before the deal. Closing is expected in Q2 2027 and still needs approvals.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-25T07:08:33+00:00",
      "headline": "XPLR Infrastructure (XIFR) Stock May Be Overvalued As It Jumps 101%",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-stock-may-070833084.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-stock-may-070833084.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال تحليلي عن تقييم السهم بعد الاتفاق على شراء Ares للشركة بـ11 دولار كاش للوحدة. مفيهوش خبر جديد غير الصفقة المعلنة.",
+      "why_en": "An analysis of the stock's valuation after Ares agreed to buy the company for $11 a unit in cash. It adds no news beyond the announced deal.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 8,
@@ -777,7 +826,16 @@
      "at": "2026-12-24T21:57:02+00:00",
      "headline": "Stock Market Today, Dec. 24: Stocks Keep Climbing as Easing Trade Tensions Fuel a Santa Claus Rally",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-24-215702860.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-24-215702860.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "ملخص لحركة السوق كله. بيذكر إن Resources Connection أعلنت بيع أصول بـ74 مليون دولار، من غير ما يقول إيه الأصول ولا مين المشتري.",
+      "why_en": "A summary of the whole market. It mentions that Resources Connection announced a $74 million asset sale, without saying what is sold or who the buyer is.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-24T17:27:15+00:00",
@@ -833,26 +891,10 @@
    "gainer": true
   },
   "JUNS": {
-   "items": [
-    {
-     "at": "2026-12-21T13:00:12+00:00",
-     "headline": "PharmAla Biotech (CSE: MDMA) Achieves First Profitable Year, Expands Global Rights to ALA-002, and Secures Japanese Patent",
-     "source": "CanadianMarkets.news",
-     "link": "https://finance.yahoo.com/healthcare/articles/pharmala-biotech-cse-mdma-achieves-130012726.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الخبر عن شركة تانية اسمها PharmAla Biotech: أول سنة أرباح وبراءة اختراع في اليابان. العنوان مش بيذكر Jupiter Neurosciences.",
-      "why_en": "This is about another company, PharmAla Biotech: its first profitable year and a Japanese patent. The headline does not mention Jupiter Neurosciences.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T13:00:12+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "Jupiter Neurosciences, Inc.",
    "gainer": true
   },
@@ -886,7 +928,16 @@
      "at": "2026-12-25T11:52:02+00:00",
      "headline": "Santa Delivers Big Gains for Agility Robotics (AGLT) Investors",
      "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/santa-delivers-big-gains-agility-115202489.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/santa-delivers-big-gains-agility-115202489.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Morgan Stanley ضافت الشركة لقايمتها لأهم 100 شركة روبوتات شبيهة بالبشر. المقال بيفكّر كمان بطلبية سابقة بـ300 مليون دولار.",
+      "why_en": "Morgan Stanley added the company to its Top 100 humanoid robots list. The article also recalls an earlier $300 million order.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-23T05:11:20+00:00",
@@ -963,7 +1014,16 @@
      "at": "2026-12-25T02:24:58+00:00",
      "headline": "Why Eos Energy Enterprises  Stock Soared 17% Higher Today",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-eos-energy-enterprises-stock-022458914.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-eos-energy-enterprises-stock-022458914.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "مشتري التزم ياخد إعفاءات ضريبية من Eos بـ150 إلى 165 مليون دولار، وده بيدعم السيولة. المبلغ النهائي متوقف على الإعفاءات المؤهلة، واسم المشتري مش معلن.",
+      "why_en": "A buyer committed to purchase $150-165 million of Eos's tax credits, which supports its cash. The final sum depends on qualifying credits, and the buyer is unnamed.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-23T22:00:56+00:00",
@@ -1124,7 +1184,16 @@
      "at": "2026-12-24T20:31:47+00:00",
      "headline": "Why investors are suddenly obsessed with 2 century-old analog brands",
      "source": "Fox Business",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-investors-suddenly-obsessed-2-203147970.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-investors-suddenly-obsessed-2-203147970.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن إقبال الأفراد على Xerox وKodak بسبب القلق من الهجمات الإلكترونية والرجوع للورق. مفيش إعلان جديد من Xerox نفسها.",
+      "why_en": "About retail traders' interest in Xerox and Kodak amid worries over cyberattacks and a return to paper. There is no new announcement from Xerox itself.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-23T18:32:49+00:00",
@@ -1169,7 +1238,16 @@
      "at": "2026-12-25T11:49:41+00:00",
      "headline": "A Christmas Surprise for Xanadu Quantum (XNDU); Shares Jump Double Digits",
      "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/christmas-surprise-xanadu-quantum-xndu-114941157.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/christmas-surprise-xanadu-quantum-xndu-114941157.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "المقال بيربط الحركة بتفاؤل عام بقطاع الحوسبة الكمية، وبيذكر إن Xanadu طوّرت برنامجها PennyLane 2.0. مش بيذكر أي أثر على الإيرادات.",
+      "why_en": "The article cites general optimism about quantum computing and notes Xanadu's PennyLane 2.0 software upgrade. It gives no effect on revenue.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-24T13:09:41+00:00",
@@ -1185,50 +1263,19 @@
       "at": "2026-12-24T17:12:36+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-21T13:06:39+00:00",
-     "headline": "Canadian Stock Market Today: TSX Futures Edge Higher On Fed Inflation Gauge Watch",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130639350.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص يومي للسوق الكندي وانتظار بيانات التضخم، مش عن الشركة.",
-      "why_en": "A daily summary of the Canadian market ahead of inflation data, not about the company.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "other"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-25T11:49:41+00:00",
    "note": null,
    "name": "Xanadu Quantum Technologies Lim",
    "gainer": true
   },
   "NTH": {
-   "items": [
-    {
-     "at": "2026-12-21T13:30:00+00:00",
-     "headline": "Nth Cycle CEO Appointed to Federal Industry Trade Advisory Committee on Critical Minerals and Nonferrous Metals",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/economy/policy/articles/nth-cycle-ceo-appointed-federal-133000779.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تعيين الرئيس التنفيذي في لجنة استشارية حكومية للمعادن. مفيش عقد ولا تمويل مذكور.",
-      "why_en": "The CEO was appointed to a federal advisory committee on minerals. No contract or funding is mentioned.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T13:30:00+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "Nth Cycle Holdings, Inc.",
    "gainer": true
   },
@@ -1246,7 +1293,16 @@
      "at": "2026-12-25T08:44:35+00:00",
      "headline": "Bitdeer’s $65.6M 2025 profit becomes a $179.2M loss under US accounting rules",
      "source": "Cryptonews",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/bitdeer-65-6m-2025-profit-084435960.html"
+     "link": "https://finance.yahoo.com/markets/crypto/articles/bitdeer-65-6m-2025-profit-084435960.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "نتيجة 2025 اتحولت من ربح 65.6 مليون دولار لخسارة 179.2 مليون بعد التحول للمحاسبة الأمريكية. الفرق أساسه طريقة حساب السندات القابلة للتحويل.",
+      "why_en": "The 2025 result went from a $65.6M profit to a $179.2M loss after a switch to US accounting rules. The gap comes mainly from how convertible notes are treated.",
+      "basis": "article",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-22T22:00:00+00:00",
