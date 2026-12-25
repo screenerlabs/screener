@@ -85,7 +85,9 @@ try {
       const vis = () => [...document.querySelectorAll('#stratNote,.rules,.xinfo,footer')].filter(e => e.getClientRects().length).length;
       const total = document.querySelectorAll('#stratNote,.rules,.xinfo,footer').length, b = document.getElementById('infoBtn');
       const before = vis(); b.click(); const on = vis(); b.click();
-      const ctl = ['one', 'scan', 'staleBar', 'tabs'].filter(id => !document.getElementById(id).getClientRects().length);
+      const one = document.getElementById('one'), sb = document.getElementById('searchBtn'), seen = () => one.getClientRects().length > 0;
+      const hid = !seen(); sb.click(); const shown = seen(); sb.click();   // خانة «حلّل سهم» ورا زرار البحث
+      const ctl = (hid && shown ? [] : ['one']).concat(['scan', 'staleBar', 'tabs']).filter(id => !document.getElementById(id).getClientRects().length);
       return { total, before, on, after: vis(), ctl };
     }, st);
     ok(r && r.before === 0 && r.after === 0 && r.on === r.total && r.ctl.length === 0, `explainer text hidden in ${st}, info button shows it, controls stay (${JSON.stringify(r)})`);
@@ -120,9 +122,26 @@ try {
   const rules = await safeEval(a.p, () => window.BHRules && JSON.stringify(window.BHRules.RULES));
   ok(rules === JSON.stringify(require(path.join(ROOT, 'bh-rules.js')).RULES), 'the page runs the same bh-rules.js as the server');
   ok(!!(await safeEval(a.p, () => !!(window.BHAdv && window.BHDay))), 'bh-adv.js and bh-day.js are loaded');
+  // ---- اللستة: كل كارت صف مدمج، والدوسة على السهم بتفتح كارته كامل لوحده، والرجوع بيرجّع اللستة ----
+  const row = await safeEval(a.p, async t => {
+    const wait = () => new Promise(r => setTimeout(r, 200)), list = document.getElementById('list');
+    const vis = () => [...list.querySelectorAll('.pick')].filter(e => e.getClientRects().length);
+    const el = () => vis().find(e => e.querySelector('span.tk').textContent.trim() === t);
+    const n = vis().length, rows = list.querySelectorAll('.pick.qd>.q').length, short = el().innerText;
+    const tv = el().querySelector('.q a').href, paper = !!el().querySelector('.q [data-paper]');
+    el().querySelector('.qid').click(); await wait();
+    const open = vis().length, text = el().innerText;
+    render(); await wait();
+    const kept = vis().length === 1 && !!el();
+    list.querySelector('.qback').click(); await wait();
+    return { n, rows, short, tv, paper, open, text, kept, back: vis().length };
+  }, REF.ticker);
+  ok(row && row.n > 0 && row.rows === row.n, `every card is a compact row (${row && row.rows}/${row && row.n})`);
+  ok(row && [REF.target, REF.stop].every(v => row.short.includes(Number(v).toFixed(2))) && row.paper && row.tv.includes('tradingview.com'), 'the row shows the published target and stop, the paper-trade button and the TradingView link');
+  ok(row && row.open === 1 && row.kept && row.back === row.n, `tapping a row opens that stock alone, it survives a redraw, and back restores the list (${row && [row.open, row.kept, row.back]})`);
   const i = a.text.indexOf(REF.ticker);
   ok(i >= 0, `the published pick ${REF.ticker} is on the board`);
-  const card = a.text.slice(i, i + 1200);
+  const card = row ? row.text : '';
   const money = v => '$' + Number(v).toFixed(2);
   ok(card.includes(money(REF.target)), `card target = published target ${money(REF.target)}`);
   ok(card.includes(money(REF.stop)), `card stop = published stop ${money(REF.stop)}`);
@@ -151,6 +170,7 @@ try {
     'export -> import round trip in a browser restores settings, trades and watchlist');
   // ---- 6ب: نفس الدورة من الزرار نفسه: تصدير → ملف → استيراد في جهاز فاضي ----
   await a.p.evaluate(() => { localStorage.setItem('us-screener.v1.capital', '4321'); localStorage.setItem('bh.theme', 'light'); });
+  await a.p.click('#menuBtn');
   await a.p.click('#infoBtn');   // أدوات النسخ الاحتياطي في الفوتر، والفوتر ورا زرار i
   await a.p.click('#bkExport');
   await sleep(800);

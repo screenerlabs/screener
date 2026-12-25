@@ -40,3 +40,12 @@ def from_closes(closes, vix=None, index="S&P 500", note=""):
            "chg1": chg(1), "chg5": chg(5), "chg20": chg(20), "vix": vix, "note": note}
     out["state"] = state(out["level"], out["ma50"], out["ma200"], out["chg1"], out["chg5"], vix)
     return out
+
+
+def tile(name, closes, n=30):
+    """مربع مؤشر فوق الصفحة: آخر إقفال، ونسبته عن اللي قبله، وآخر n إقفال للرسمة. None لو البيانات ناقصة."""
+    c = [float(x) for x in closes if x is not None and x == x]
+    if len(c) < 2 or not c[-2]:
+        return None
+    return {"name": name, "close": round(c[-1], 2), "chg": round((c[-1] / c[-2] - 1) * 100, 2),
+            "spark": [round(x, 2) for x in c[-n:]]}
