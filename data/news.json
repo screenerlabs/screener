@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T21:38:59Z",
+ "generated_at": "2026-12-25T22:20:07Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T21:38:59Z"
+  "fetchedAt": "2026-12-25T22:20:07Z"
  },
- "updated": "2026-12-25T16:38:59.373909-05:00",
+ "updated": "2026-12-25T17:20:07.762725-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -16,13 +16,6 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "VLTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Veralto Corporation"
-  },
   "KIM": {
    "items": [
     {
@@ -45,6 +38,13 @@
    "newest": "2026-12-21T11:50:00+00:00",
    "note": null,
    "name": "Kimco Realty Corporation"
+  },
+  "VLTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Veralto Corporation"
   },
   "CUBE": {
    "items": [
@@ -84,13 +84,6 @@
    "note": null,
    "name": "CubeSmart"
   },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
   "ADC": {
    "items": [],
    "count": 0,
@@ -124,13 +117,6 @@
    "note": null,
    "name": "Apple Inc."
   },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
   "CTRE": {
    "items": [],
    "count": 0,
@@ -138,12 +124,12 @@
    "note": "no news in the last 7 days",
    "name": "CareTrust REIT, Inc."
   },
-  "ELS": {
+  "ED": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
+   "name": "Consolidated Edison, Inc."
   },
   "ALL": {
    "items": [],
@@ -151,6 +137,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
   },
   "RPRX": {
    "items": [],
@@ -180,13 +173,6 @@
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
   },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
   "VRNS": {
    "items": [
     {
@@ -210,43 +196,6 @@
    "note": null,
    "name": "Varonis Systems, Inc."
   },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
-  },
   "TRV": {
    "items": [],
    "count": 0,
@@ -261,12 +210,12 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
-  "ZTO": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Performance Food Group Company"
   },
   "MNST": {
    "items": [],
@@ -274,6 +223,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Monster Beverage Corporation"
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AvalonBay Communities, Inc."
   },
   "LIND": {
    "items": [
@@ -319,20 +275,6 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
   "OKE": {
    "items": [],
    "count": 0,
@@ -346,6 +288,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
   },
   "LNT": {
    "items": [
@@ -370,12 +319,12 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
-  "FR": {
+  "DXCM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "First Industrial Realty Trust, Inc."
+   "name": "DexCom, Inc."
   },
   "BMRN": {
    "items": [],
@@ -383,20 +332,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
-  },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
   },
   "DTE": {
    "items": [],
@@ -412,81 +347,12 @@
    "note": "no news in the last 7 days",
    "name": "Vornado Realty Trust"
   },
-  "GILD": {
-   "items": [
-    {
-     "at": "2026-12-25T11:20:03+00:00",
-     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
-      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T03:37:54+00:00",
-     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
-      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T17:33:54+00:00",
-     "headline": "Gilead gains approval of CAR T therapy anito-cel for multiple myeloma",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "الشركة أخدت موافقة على علاج anito-cel لسرطان المايلوما المتعددة، وده يفتح باب بيع علاج جديد. العنوان مش بيقول حجم المبيعات المتوقع.",
-      "why_en": "Gilead won approval for anito-cel, a cell therapy for multiple myeloma, so it can sell a new treatment. The headline gives no sales estimate.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-25T11:20:03+00:00",
-   "note": null,
-   "name": "Gilead Sciences, Inc."
-  },
-  "HLT": {
-   "items": [
-    {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر دعائي عن فندق واحد.",
-      "why_en": "A promotional item about one hotel.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
-   "note": null,
-   "name": "Hilton Worldwide Holdings Inc."
+  "LIN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Linde plc"
   },
   "PYPL": {
    "items": [
@@ -564,65 +430,58 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "UNP": {
+  "GILD": {
    "items": [
     {
-     "at": "2026-12-23T15:43:26+00:00",
-     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
+     "at": "2026-12-25T11:20:03+00:00",
+     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
      "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
-      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T15:43:26+00:00",
-   "note": null,
-   "name": "Union Pacific Corporation"
-  },
-  "DLR": {
-   "items": [
-    {
-     "at": "2026-12-21T12:00:37+00:00",
-     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "Cantor Fitzgerald نزّل السعر المستهدف لـDigital Realty إلى 205 دولار وساب تقييمه الإيجابي زي ما هو. العنوان مش بيذكر السبب.",
-      "why_en": "Cantor Fitzgerald cut its price target on Digital Realty to $205 and kept its Overweight rating. The headline does not give the reason.",
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
       "basis": "headline",
       "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T03:37:54+00:00",
+     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
+      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T17:33:54+00:00",
+     "headline": "Gilead gains approval of CAR T therapy anito-cel for multiple myeloma",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "الشركة أخدت موافقة على علاج anito-cel لسرطان المايلوما المتعددة، وده يفتح باب بيع علاج جديد. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Gilead won approval for anito-cel, a cell therapy for multiple myeloma, so it can sell a new treatment. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-21T12:00:37+00:00",
+   "count": 5,
+   "newest": "2026-12-25T11:20:03+00:00",
    "note": null,
-   "name": "Digital Realty Trust, Inc."
+   "name": "Gilead Sciences, Inc."
   },
   "INCY": {
    "items": [
@@ -677,19 +536,19 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "CZR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:39:00+00:00",
-     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T17:39:00+00:00",
-   "note": null,
-   "name": "Caesars Entertainment, Inc."
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
   },
   "SGLY": {
    "items": [],
