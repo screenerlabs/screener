@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T19:43:42Z",
+ "generated_at": "2026-12-25T20:20:46Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T19:43:42Z"
+  "fetchedAt": "2026-12-25T20:20:46Z"
  },
- "updated": "2026-12-25T14:43:42.421102-05:00",
+ "updated": "2026-12-25T15:20:46.858851-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -309,13 +309,6 @@
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
   },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
   "ZTO": {
    "items": [],
    "count": 0,
@@ -598,29 +591,6 @@
    "note": null,
    "name": "Union Pacific Corporation"
   },
-  "DLR": {
-   "items": [
-    {
-     "at": "2026-12-21T12:00:37+00:00",
-     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "Cantor Fitzgerald نزّل السعر المستهدف لـDigital Realty إلى 205 دولار وساب تقييمه الإيجابي زي ما هو. العنوان مش بيذكر السبب.",
-      "why_en": "Cantor Fitzgerald cut its price target on Digital Realty to $205 and kept its Overweight rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T12:00:37+00:00",
-   "note": null,
-   "name": "Digital Realty Trust, Inc."
-  },
   "VIK": {
    "items": [],
    "count": 0,
@@ -694,6 +664,29 @@
    "newest": "2026-12-24T17:39:00+00:00",
    "note": null,
    "name": "Caesars Entertainment, Inc."
+  },
+  "DLR": {
+   "items": [
+    {
+     "at": "2026-12-21T12:00:37+00:00",
+     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "Cantor Fitzgerald نزّل السعر المستهدف لـDigital Realty إلى 205 دولار وساب تقييمه الإيجابي زي ما هو. العنوان مش بيذكر السبب.",
+      "why_en": "Cantor Fitzgerald cut its price target on Digital Realty to $205 and kept its Overweight rating. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T12:00:37+00:00",
+   "note": null,
+   "name": "Digital Realty Trust, Inc."
   },
   "HDB": {
    "items": [],
@@ -1364,7 +1357,7 @@
      }
     }
    ],
-   "count": 5,
+   "count": 4,
    "newest": "2026-12-25T08:44:35+00:00",
    "note": null,
    "name": "Bitdeer Technologies Group",
