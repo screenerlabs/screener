@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T17:59:57Z",
+ "generated_at": "2026-12-25T18:46:51Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T17:59:57Z"
+  "fetchedAt": "2026-12-25T18:46:51Z"
  },
- "updated": "2026-12-25T12:59:57.559270-05:00",
+ "updated": "2026-12-25T13:46:51.354545-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -16,13 +16,6 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "VLTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Veralto Corporation"
-  },
   "KIM": {
    "items": [
     {
@@ -45,6 +38,13 @@
    "newest": "2026-12-21T11:50:00+00:00",
    "note": null,
    "name": "Kimco Realty Corporation"
+  },
+  "VLTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Veralto Corporation"
   },
   "CUBE": {
    "items": [
@@ -84,13 +84,6 @@
    "note": null,
    "name": "CubeSmart"
   },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
   "ADC": {
    "items": [],
    "count": 0,
@@ -126,19 +119,19 @@
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
   },
-  "RPRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
-  },
   "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Brixmor Property Group Inc."
+  },
+  "RPRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Royalty Pharma plc"
   },
   "REXR": {
    "items": [],
@@ -153,13 +146,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
   },
   "VRNS": {
    "items": [
@@ -184,29 +170,6 @@
    "note": null,
    "name": "Varonis Systems, Inc."
   },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
-  },
   "PFGC": {
    "items": [],
    "count": 0,
@@ -214,40 +177,19 @@
    "note": "no news in the last 7 days",
    "name": "Performance Food Group Company"
   },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
+  },
   "TRV": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Travelers Companies, Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AvalonBay Communities, Inc."
   },
   "LIND": {
    "items": [
@@ -302,6 +244,27 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "SBLK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Star Bulk Carriers Corp."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vivmark Residential"
+  },
   "OPCH": {
    "items": [],
    "count": 0,
@@ -309,12 +272,19 @@
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
   },
-  "ZTO": {
+  "MFC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Manulife Financial Corporation"
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
   },
   "BILL": {
    "items": [],
@@ -322,20 +292,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
-  },
-  "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
-  },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
   },
   "LNT": {
    "items": [
@@ -360,6 +316,20 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
   "FR": {
    "items": [],
    "count": 0,
@@ -367,12 +337,19 @@
    "note": "no news in the last 7 days",
    "name": "First Industrial Realty Trust, Inc."
   },
-  "BMRN": {
+  "DRH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
+   "name": "DiamondRock Hospitality Company"
+  },
+  "DTE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DTE Energy Company"
   },
   "LIN": {
    "items": [],
@@ -388,12 +365,12 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
-  "DTE": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DTE Energy Company"
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "VNO": {
    "items": [],
@@ -401,6 +378,59 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Vornado Realty Trust"
+  },
+  "GILD": {
+   "items": [
+    {
+     "at": "2026-12-25T11:20:03+00:00",
+     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T03:37:54+00:00",
+     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
+      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T17:33:54+00:00",
+     "headline": "Gilead gains approval of CAR T therapy anito-cel for multiple myeloma",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "الشركة أخدت موافقة على علاج anito-cel لسرطان المايلوما المتعددة، وده يفتح باب بيع علاج جديد. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Gilead won approval for anito-cel, a cell therapy for multiple myeloma, so it can sell a new treatment. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-25T11:20:03+00:00",
+   "note": null,
+   "name": "Gilead Sciences, Inc."
   },
   "HLT": {
    "items": [
@@ -508,59 +538,6 @@
    "note": "no news in the last 7 days",
    "name": "Enterprise Products Partners L.P."
   },
-  "GILD": {
-   "items": [
-    {
-     "at": "2026-12-25T11:20:03+00:00",
-     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
-      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T03:37:54+00:00",
-     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
-      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T17:33:54+00:00",
-     "headline": "Gilead gains approval of CAR T therapy anito-cel for multiple myeloma",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "الشركة أخدت موافقة على علاج anito-cel لسرطان المايلوما المتعددة، وده يفتح باب بيع علاج جديد. العنوان مش بيقول حجم المبيعات المتوقع.",
-      "why_en": "Gilead won approval for anito-cel, a cell therapy for multiple myeloma, so it can sell a new treatment. The headline gives no sales estimate.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-25T11:20:03+00:00",
-   "note": null,
-   "name": "Gilead Sciences, Inc."
-  },
   "FTV": {
    "items": [],
    "count": 0,
@@ -590,13 +567,6 @@
    "newest": "2026-12-23T15:43:26+00:00",
    "note": null,
    "name": "Union Pacific Corporation"
-  },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
   },
   "INCY": {
    "items": [
@@ -665,6 +635,20 @@
    "note": null,
    "name": "Caesars Entertainment, Inc."
   },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
+  "PAYO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Payoneer Global Inc."
+  },
   "DLR": {
    "items": [
     {
@@ -688,12 +672,42 @@
    "note": null,
    "name": "Digital Realty Trust, Inc."
   },
+  "VIK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viking Holdings Ltd"
+  },
   "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
+  },
+  "CUZ": {
+   "items": [
+    {
+     "at": "2026-12-21T01:06:39+00:00",
+     "headline": "Upcoming Dividend Run For CUZ?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
+      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T01:06:39+00:00",
+   "note": null,
+   "name": "Cousins Properties Incorporated"
   },
   "SGLY": {
    "items": [],
@@ -760,6 +774,12 @@
   "XIFR": {
    "items": [
     {
+     "at": "2026-12-25T17:58:06+00:00",
+     "headline": "NextEra Is the Quiet Winner in Ares’ $11-a-Unit XPLR Buyout",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nextera-quiet-winner-ares-11-175806635.html"
+    },
+    {
      "at": "2026-12-25T12:10:13+00:00",
      "headline": "Why NextEra Energy Could Make Sense To Own Through 3 ETFs",
      "source": "Simply Wall St.",
@@ -788,25 +808,10 @@
       "at": "2026-12-25T13:11:33+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-25T07:08:33+00:00",
-     "headline": "XPLR Infrastructure (XIFR) Stock May Be Overvalued As It Jumps 101%",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-stock-may-070833084.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال تحليلي عن تقييم السهم بعد الاتفاق على شراء Ares للشركة بـ11 دولار كاش للوحدة. مفيهوش خبر جديد غير الصفقة المعلنة.",
-      "why_en": "An analysis of the stock's valuation after Ares agreed to buy the company for $11 a unit in cash. It adds no news beyond the announced deal.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
     }
    ],
    "count": 8,
-   "newest": "2026-12-25T12:10:13+00:00",
+   "newest": "2026-12-25T17:58:06+00:00",
    "note": null,
    "name": "XPLR Infrastructure, LP",
    "gainer": true
