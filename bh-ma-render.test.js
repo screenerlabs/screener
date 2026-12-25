@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.paperOpen = paperOpen; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -318,6 +318,33 @@ await t("دخول الكارت مش بيدي 1:2 وسعر المستخدم بي�
   const h2 = ctx.dayLongCard(bad, 0, "long");
   assert.ok(!h2.includes("data-daylog=") && h2.includes("مفيش صفقة على السعر ده"), "سعر من غير 1:2 لازم يقول السبب");
   ctx.__bhType("long", bad, null);
+});
+await t("عدد الأسهم المكتوب: الخسارة والمكسب على العدد، والدخول والستوب والهدف زي ما هم، والكبير بيتحذّر منه", () => {
+  const r = scanRow(Object.assign({}, RES, { main: "vwap", vw: VW, g: g15({ status: "waitBreak", plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }));
+  const p = ctx.dayLongPlanParts(r).plan, q = ctx.planWithShares("long", p, 3);
+  assert.strictEqual(q.shares, 3);
+  for (const k of ["entry", "stop", "target"]) assert.strictEqual(q[k], p[k], k);
+  assert.ok(Math.abs(q.loss - (3 * (p.entry - p.stop) + q.feeIn + q.feeStop)) < 0.02, "الخسارة مش على العدد");
+  assert.strictEqual(ctx.planWithShares("long", p, null), p, "الخانة الفاضية = المقترح");
+  const m = payloadRow(), mp = ctx.maPlanFor(m), mq = ctx.planWithShares("ma", mp, 2);
+  assert.strictEqual(mq.shares, 2); assert.strictEqual(mq.loss, 3.55); assert.strictEqual(mq.profit, 8.78);
+  assert.ok(ctx.maCard(m, 0).includes('data-dayshares="ma:0"') && ctx.maCard(m, 0).includes('placeholder="10.417"'));
+  const h0 = ctx.dayLongCard(r, 0, "long");
+  assert.ok(h0.includes(`data-dayshares="long:0" value="" placeholder="${p.shares}"`));
+  ctx.__bhShares("long", r, 3);
+  const h = ctx.dayLongCard(r, 0, "long");
+  assert.ok(h.includes('value="3"') && h.includes("· 3 سهم ·") && !h.includes("خلي بالك"), "العدد المكتوب ضاع مع الرسم");
+  ctx.__bhShares("long", r, 500);
+  assert.ok(ctx.dayLongCard(r, 0, "long").includes("خلي بالك"), "عدد كبير من غير تحذير");
+  ctx.__bhShares("long", r, null);
+});
+await t("كارت Long: الصفقة الورقية بتتسجل بالعدد اللي مكتوب على الكارت", async () => {
+  const s = { t: "ABC", m: "US", price: 10, x: { stop: 9, target: 13, size: { shares: 25 } } };
+  ctx.__bhTrades([]); ctx.__bhState.shares = { ABC: 7 };
+  await ctx.paperOpen(s); assert.strictEqual(ctx.__bhTR()[0].shares, 7);
+  ctx.__bhTrades([]); ctx.__bhState.shares = {};
+  await ctx.paperOpen(s); assert.strictEqual(ctx.__bhTR()[0].shares, 25);
+  ctx.__bhTrades([]);
 });
 await t("VWAP والدعم المشترك: الجملة والأرقام من نفس الإشارة", () => {
   const none = g15({ status: undefined, plan: null, why: ["gapSmall"] });
