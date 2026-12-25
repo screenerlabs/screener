@@ -22,7 +22,7 @@ const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const fails = [];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // صفحة بتعيد تحميل نفسها بتهد سياق التنفيذ — بنحاول كذا مرة بدل ما الاختبار نفسه يقع
-async function safeEval(p, fn) { for (let k = 0; k < 8; k++) { try { return await p.evaluate(fn); } catch (e) { await sleep(250); } } return null; }
+async function safeEval(p, fn, arg) { for (let k = 0; k < 8; k++) { try { return await p.evaluate(fn, arg); } catch (e) { await sleep(250); } } return null; }
 const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) fails.push(msg); };
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -77,6 +77,20 @@ try {
     const m = await safeEval(a.p, () => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
     ok(m && m.sw <= m.cw + 1, `no horizontal scroll at ${w}px (scrollWidth ${m && m.sw} vs clientWidth ${m && m.cw})`);
   }
+  // ---- النصوص التعريفية مخفية في كل مود، وزرار i بيظهرها كلها ويرجّعها ----
+  for (const st of ['simple', 'advanced', 'fade']) {
+    const r = await safeEval(a.p, async st => {
+      const el = document.getElementById('stratSel'); el.value = st; el.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 400));
+      const vis = () => [...document.querySelectorAll('#stratNote,.rules,.xinfo,footer')].filter(e => e.getClientRects().length).length;
+      const total = document.querySelectorAll('#stratNote,.rules,.xinfo,footer').length, b = document.getElementById('infoBtn');
+      const before = vis(); b.click(); const on = vis(); b.click();
+      const ctl = ['one', 'scan', 'staleBar', 'tabs'].filter(id => !document.getElementById(id).getClientRects().length);
+      return { total, before, on, after: vis(), ctl };
+    }, st);
+    ok(r && r.before === 0 && r.after === 0 && r.on === r.total && r.ctl.length === 0, `explainer text hidden in ${st}, info button shows it, controls stay (${JSON.stringify(r)})`);
+  }
+  await safeEval(a.p, () => { const el = document.getElementById('stratSel'); el.value = 'simple'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   const rules = await safeEval(a.p, () => window.BHRules && JSON.stringify(window.BHRules.RULES));
   ok(rules === JSON.stringify(require(path.join(ROOT, 'bh-rules.js')).RULES), 'the page runs the same bh-rules.js as the server');
   ok(!!(await safeEval(a.p, () => !!(window.BHAdv && window.BHDay))), 'bh-adv.js and bh-day.js are loaded');
@@ -111,6 +125,7 @@ try {
     'export -> import round trip in a browser restores settings, trades and watchlist');
   // ---- 6ب: نفس الدورة من الزرار نفسه: تصدير → ملف → استيراد في جهاز فاضي ----
   await a.p.evaluate(() => { localStorage.setItem('us-screener.v1.capital', '4321'); localStorage.setItem('bh.theme', 'light'); });
+  await a.p.click('#infoBtn');   // أدوات النسخ الاحتياطي في الفوتر، والفوتر ورا زرار i
   await a.p.click('#bkExport');
   await sleep(800);
   const exported = await a.p.evaluate(() => { const t = document.getElementById('bkText'); return t && t.value ? t.value : null; });
