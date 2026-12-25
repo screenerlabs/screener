@@ -9,6 +9,8 @@ import os
 import re
 from zoneinfo import ZoneInfo
 
+import bh_yahoo
+
 ET = ZoneInfo("America/New_York")
 DAYS = 14           # النهارده وأسبوعين قدام
 REUSE_H = 6         # نفس الجدول بيتعاد استخدامه المدة دي، عشان الفحص كل 5 دقايق ما يضغطش على المصدر
@@ -69,8 +71,10 @@ def fetch(start, end):
     cal = yf.Calendars(start=start, end=end)
     rows = []
     for i in range(MAX_PAGES):
-        d = cal.get_economic_events_calendar(limit=PAGE, offset=i * PAGE)
-        if d is None or not len(d):
+        d = bh_yahoo.yf_retry(lambda: cal.get_economic_events_calendar(limit=PAGE, offset=i * PAGE), what="مواعيد البيانات")
+        if d is None:
+            raise RuntimeError("Yahoo ما ردش على صفحة %d" % (i + 1))
+        if not len(d):
             break
         for r in d.reset_index().to_dict("records"):
             t = r.get("Event Time")

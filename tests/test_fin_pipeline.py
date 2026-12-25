@@ -181,6 +181,32 @@ class FinPipeline(unittest.TestCase):
         self.assertIsNone(U.next_earnings_date({}))
 
 
+    def test_most_active_plan_stops_at_the_first_daily_support(self):
+        import pandas as pd
+        lv = {"dS": [(95.0, 2), (90.0, 1)], "dR": []}
+        bars = [100.0] * 30
+        for i, h in ((5, 108.0), (12, 112.0), (20, 125.0)):
+            bars[i] = h
+        fr = {"1d": pd.DataFrame({"High": bars, "Low": [99.0 - i * .01 for i in range(30)]})}
+        cfg = dict(U.CONFIG, **CFG)
+        p, why = U.ma_plan(100.0, lv, fr, cfg)
+        self.assertIsNone(why)
+        self.assertEqual((p["entry"], p["stop"], p["target"]), (100.0, 95.0, 112.0), "الستوب أول دعم، و108 أقل من 1:2")
+        self.assertEqual(p["size"]["risk"], round(p["size"]["shares"] * 5, 2))
+        self.assertEqual(U.ma_plan(100.0, {"dS": [(70.0, 1)]}, fr, cfg)[0], None)
+        none, why = U.ma_plan(100.0, {"dS": []}, fr, cfg)
+        self.assertIsNone(none)
+        self.assertIn("دعم", why)
+
+    def test_the_gate_checks_the_most_active_stop(self):
+        import verify_page as V
+        row = {"ticker": "AAA", "price": 100.0, "atr": 4.0, "levels": {"dS": [[95.0, 2]], "dR": []},
+               "maPlan": {"entry": 100.0, "stop": 95.0, "target": 112.0, "rr": 2.4}}
+        bad = dict(row, maPlan=dict(row["maPlan"], stop=94.0, target=113.0, rr=2.17))
+        stop = lambda r: [f for f in V.check_file("data/api/scan.json", {"rulesVersion": 2, "stocks": [r]})[0] if f["field"] in ("maPlan.stop", "stop", "rr", "target")]
+        self.assertEqual(stop(row), [])
+        self.assertEqual([f["field"] for f in stop(bad)], ["maPlan.stop"])
+
     def test_levels_for_most_active_change_no_grade_plan_or_score(self):
         """المستويات اللي بتنشر لمرشحي الأكثر نشاطاً عرض بس: مفيش تقدير ولا خطة ولا درجة اتغيّرت."""
         def rows():

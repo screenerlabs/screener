@@ -568,6 +568,33 @@ def _ma_candidate(r):
                 and ch >= MA_RULE["minAbsChg"])
 
 
+def _plan_size(price, dist, cfg):
+    """حجم الصفقة: سقف نص الكتاب (صفقتين بالكتير)، بأسهم كسرية زي IBKR، والتكلفة التقديرية رايح جاي."""
+    if not (price and dist):
+        return None
+    sh = round(cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"] / price, 4)
+    pos = round(sh * price, 2)
+    cost = 2 * max(cfg["COMMISSION_MIN"], cfg["COMMISSION_PER_SHARE"] * sh) + pos * (2 * cfg["SLIPPAGE_BPS"] / 10000.0)
+    return {"shares": sh, "risk": round(sh * dist, 2), "capital": pos, "by": "cap", "maxOpen": cfg["MAX_OPEN_ALLA"],
+            "est_round_trip_cost": round(cost, 2), "est_cost_pct": round(cost / pos * 100, 2) if pos else None}
+
+
+def ma_plan(price, levels, frames, cfg):
+    """خطة «الأكثر نشاطاً» (قرار 25 ديسمبر): دخول بالسعر الحالي، والستوب عند أول دعم يومي تحته، والهدف أول مقاومة 1:2.
+    بترجع (الخطة، None) أو (None، السبب)."""
+    sup = [v for v in (num(z[0]) for z in ((levels or {}).get("dS") or [])) if v and price and v < price]
+    if not sup:
+        return None, "مفيش دعم يومي تحت السعر نحط عنده الستوب"
+    stop = max(sup)
+    hit = target_from_frames(price, stop, frames)
+    rr = round((hit["target"] - price) / (price - stop), 2) if hit else 0      # من الأرقام المنشورة بعد التقريب
+    if rr < 2:
+        return None, "أول دعم يومي %.2f بعيد %.1f%%، ومفيش مقاومة بتحقق 1:2 من عنده" % (stop, (price - stop) / price * 100)
+    return {"entry": price, "stop": stop, "target": hit["target"], "riskPerShare": price - stop, "rr": rr,
+            "targetFrame": hit["frame"], "maxDays": 20, "stopFloor": "daily support", "riskBudget": cfg["RISK_PER_NAME"],
+            "capital": cfg["BOOK_CAPITAL"], "size": _plan_size(price, price - stop, cfg)}, None
+
+
 def rank_pool(rows, cfg):
     """يرتّب كل أسهم القائمة بـ newScore: الدرجة المالية + التذبذب (ATR%) + القرب من أعلى 52 أسبوع."""
     syms = [r["t"] for r in rows]
@@ -784,25 +811,17 @@ def rank_pool(rows, cfg):
                          "riskBudget": cfg["RISK_PER_NAME"], "capital": cfg["BOOK_CAPITAL"]})
             # فيه خطة = مفيش «سبب عدم وجود خطة»
             r["planWhy"] = r["noTarget"] = None
-            # IBKR بيسمح بأسهم كسرية: الحجم على مخاطرة ثابتة، والمركز مسقوف عند 25% من رأس المال
-            stop_pct = dist / P if P else None
-            if stop_pct:
-                # الحجم = سقف نص الكتاب (صفقتين بالكتير). مخاطرة الـ5% اتشالت من الحساب
-                cap = cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"]
-                pos = cap
-                by = "cap"
-                sh = round(pos / P, 4)
-                pos = round(sh * P, 2)
-                comm = 2 * max(cfg["COMMISSION_MIN"], cfg["COMMISSION_PER_SHARE"] * sh)
-                slip = pos * (2 * cfg["SLIPPAGE_BPS"] / 10000.0)
-                cost = comm + slip
-                base["size"] = {"shares": sh, "risk": round(sh * dist, 2), "capital": pos, "by": by,
-                                "maxOpen": cfg["MAX_OPEN_ALLA"],
-                                "est_round_trip_cost": round(cost, 2), "est_cost_pct": round(cost / pos * 100, 2) if pos else None}
+            base["size"] = _plan_size(P, dist, cfg)
+            if base["size"]:
                 base.pop("excluded", None)
-            else:
-                base["size"] = None
             r["plan"] = base
+    # خطة «الأكثر نشاطاً» لوحدها (r["plan"] بتاعة Long زي ما هي): الستوب عند أول دعم يومي
+    for r in rows:
+        if _ma_candidate(r):
+            fr = {"1d": _bars_df((stats.get(r["t"]) or {}).get("bars"))}
+            if r.get("grade") in ("A", "B"):
+                fr.update({k: v[r["t"]] for k, v in _intr.items() if (v or {}).get(r["t"]) is not None})
+            r["maPlan"], r["maWhy"] = ma_plan(num(r.get("price")), r.get("levels"), fr, cfg)
     fin = [r["score"] for r in rows]
     atrp = [(-r["atrPct"] if r["atrPct"] is not None else None) for r in rows]
     hi = [r["hi52"] for r in rows]
@@ -1967,6 +1986,7 @@ def api_scan(rows, spy20, universe_total=None, detailed=None, unranked=None, ran
             "gradeWhy": r.get("gradeWhy") or [], "noData": r.get("rulesFin") is None,
             "atrPct": r.get("atrPct"), "hi52": r.get("hi52"), "dollar20": r.get("dollar"),
             "atr": r.get("atr"), "plan": r.get("plan"),
+            **({"maPlan": r["maPlan"], "maWhy": r["maWhy"]} if "maPlan" in r else {}),
             "nextEarnings": r.get("nextEarnings"),
             "finSource": r.get("finSource"), "finFacts": r.get("finFacts"),
             # متوسطات السهم نفسه من تاريخه اليومي المنشور، عشان الكارت يعرض رقم منشور مش محسوب في الصفحة
@@ -2983,6 +3003,8 @@ def main():
         return
 
     log(f"الفحص: سعر ≥ {cfg['MIN_PRICE']}$ (بدون سقف) ، متوسط دولار 20 جلسة ≥ {cfg['MIN_DOLLAR_VOLUME']:,}$ ، عدد {cfg['TOP_N']}")
+    # مواعيد البيانات قبل الفحص: بعد آلاف الطلبات Yahoo بيرفض (429)، وفي الآخر بنجدد النتيجة بس لو نزلت
+    econ = econ_calendar.from_site(args.site, log=log) if args.site and args.mode == "full" else None
     quotes = fetch_universe(cfg)
     log("حساب متوسط حجم التداول بالدولار على 20 جلسة ...")
     av20 = avg_dollar_20(quotes, cfg)
@@ -3061,7 +3083,7 @@ def main():
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
         log(f"  أعلى وأقل ما قبل الفتح لـ {add_premarket_range(rows)} سهم من A وB")
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
-        _scan["econ"] = econ_calendar.from_site(args.site, log=log)
+        _scan["econ"] = econ_calendar.refresh(econ, log=log)
         publish_board(args.site, _scan, rows)
         publish_ciks(args.site)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.

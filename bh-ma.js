@@ -63,7 +63,7 @@
   /* ---------- الخطة: مقروءة من plan في الصف، مفيش حساب جديد ---------- */
   function plan(s) {
     s = s || {};
-    var p = s.plan;
+    var p = "maPlan" in s ? s.maPlan : s.plan;   /* maPlan: الستوب عند أول دعم يومي. ملف أقدم منها = الخطة العامة */
     if (!p) return null;
     var entry = num(p.entry), stop = num(p.stop), target = num(p.target);
     if (entry == null || stop == null || target == null || !(entry > 0) || !(stop > 0) || !(target > 0)) return null;

@@ -3019,7 +3019,7 @@ function svgChart(bars, s) {
 
 /* كارت «الأكثر نشاطاً» صفه من اللوحة المنشورة مباشرة: بنحوّله لشكل اللي الشارت بيقراه */
 function maChartRow(q) {
-  const lv = q.levels || {}, p = q.plan || {};
+  const lv = q.levels || {}, p = BHMA.plan(q) || {};
   return { t: String(q.ticker || "").toUpperCase(), m: "US", price: n(q.price),
     x: { levelsSrc: { dS: lv.dS, dR: lv.dR, wS: lv.wS, wR: lv.wR }, atr: q.atr, sma50: q.sma50, stop: n(p.stop), target: n(p.target) } };
 }
@@ -4374,13 +4374,14 @@ function maPlanFor(s, entryOverride) {
     feeIn: t.cost != null ? t.cost / 2 : 0, feeTarget: t.cost != null ? t.cost / 2 : 0,
     rr: t.rr, rrPrice: t.rr, maxDays: t.maxDays, frame: t.frame };
 }
+const maWhy = s => LANG === "en" ? (s.maWhy && !(BHMA.levels(s).nearestSup) ? "no daily support under the price for the stop" : "no resistance reaches 1:2 from the stop") : s.maWhy || s.planWhy || "مفيش مقاومة تحقق 1:2 على أي فريم";
 function maCard(s, i) {
   const g = s.grade || "C", why = s.gradeWhy || [];
   const pp = BHMA.plan(s), cat = maCat(s);
   const whyHTML = why.length ? `<p class="small down" dir="auto"><b>${L("تقدير C — ليه مش A أو B: ", "Grade C — why not A or B: ")}</b>${whyTxt({ gradeWhy: why }).join(L(" · ", " · "))}</p>` : "";
   const planHTML = pp
-    ? `<p class="small" style="margin:10px 0 0"><b>${L("الخطة زي ما هي في البايلود المنشور — الدخول عند السعر الحالي، والستوب والهدف من المقاومة والدعم:", "The plan exactly as published — entry at the current price, stop and target from resistance and support:")}</b></p>${dayKeys(maPlanFor(s), "long")}`
-    : `<p class="small"><b class="down">${L("مفيش خطة: ", "No plan: ")}${esc(s.planWhy || L("مفيش مقاومة تحقق 1:2 على أي فريم", "no resistance reaches 1:2 on any frame"))}</b></p>`;
+    ? `<p class="small" style="margin:10px 0 0"><b>${L("الخطة زي ما هي في البايلود المنشور — الدخول عند السعر الحالي، والستوب عند أول دعم يومي، والهدف أول مقاومة تحقق 1:2:", "The plan exactly as published — entry at the current price, stop at the first daily support, target at the first resistance reaching 1:2:")}</b></p>${dayKeys(maPlanFor(s), "long")}`
+    : `<p class="small"><b class="down">${L("مفيش خطة: ", "No plan: ")}${esc(maWhy(s))}</b></p>`;
   const px = n(s.price), rw = BHSession.row(s, state.boardSession), ch = n(rw.chg) ?? 0;
   return `<div class="pick" data-marow="${i}">
     ${maSignalLine(s)}
@@ -5688,7 +5689,7 @@ function rowData(el) {
     const [k, i] = at.split(":"), r = state["day" + k]?.rows?.[+i]; if (!r) return null;
     if (k === "ma") {
       const w = BHSession.row(r, state.boardSession);
-      return Object.assign(d, { px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), why: L("مفيش مقاومة تحقق 1:2", "no resistance reaches 1:2") });
+      return Object.assign(d, { px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), why: maWhy(r) });
     }
     const tp = dayLongPlanParts(r);
     return Object.assign(d, { px: n(r.price), chg: r.chg, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp) });

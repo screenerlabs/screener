@@ -64,6 +64,8 @@ def plan_rows(j):
             if not plan or num(plan.get("stop")) is None:
                 continue
             out.append((key, r, plan))
+    # خطة «الأكثر نشاطاً»: نفس الفحوصات، بس الستوب عند أول دعم يومي مش 2 ATR
+    out += [("maPlan", r, r["maPlan"]) for r in (j.get("stocks") or []) if isinstance(r, dict) and isinstance(r.get("maPlan"), dict)]
     return out
 
 
@@ -114,6 +116,10 @@ def check_file(rel, j, expected=False):
                 # الأمريكي بينشر rr صافي بعد العمولة فبيقصر شوية، والمصري إجمالي فبيطابق — نفس السماحية للاتنين
                 check(rr_calc * 0.8 <= rr_pub <= rr_calc + 0.05, tk, "rr",
                       "rr المنشور %.2f بعيد عن الأرقام %.2f" % (rr_pub, rr_calc), soft=not (us or v2))
+        if key == "maPlan":
+            sup = [x for x in (lv_price(v) for v in ((r.get("levels") or {}).get("dS") or [])) if x and x < entry]
+            check(bool(sup) and abs(stop - max(sup)) <= 0.011, tk, "maPlan.stop", "ستوب الأكثر نشاطاً %.4f مش عند أول دعم يومي %s" % (stop, max(sup, default=None)))
+            continue
         atr = num(plan.get("atr")) or num(r.get("atr"))
         if atr:
             want = max(2 * atr, 0.02 * entry)

@@ -57,5 +57,21 @@ class Econ(unittest.TestCase):
         self.assertEqual((got["at"], [e["key"] for e in got["events"]]), (old["at"], ["claims"]))
 
 
+    def test_a_rejected_page_is_retried_and_never_published_half(self):
+        import pandas as pd
+        from unittest import mock
+        page = pd.DataFrame([{"Event": "CPI YY, NSA", "Region": "US", "Event Time": pd.Timestamp(self.T), "For": "Dec", "Actual": NAN, "Last": 3.7}]).set_index("Event")
+        for answers, ok in (([RuntimeError("429 Too Many Requests"), page], True), ([RuntimeError("429")] * 3, False)):
+            cal = mock.Mock()
+            cal.get_economic_events_calendar.side_effect = answers
+            with mock.patch("yfinance.Calendars", return_value=cal), mock.patch.object(E.bh_yahoo, "yf_new_session", return_value=True) as renew, \
+                    mock.patch.object(E.bh_yahoo.time, "sleep"), mock.patch.object(E.bh_yahoo.yf_retry, "__defaults__", (3, 0, "", lambda *_: None, lambda *_: None, None)):
+                if ok:
+                    self.assertEqual([r["event"] for r in E.fetch(self.T.date(), self.T.date())], ["CPI YY, NSA"])
+                else:
+                    self.assertRaises(RuntimeError, E.fetch, self.T.date(), self.T.date())
+            self.assertTrue(renew.called)
+
+
 if __name__ == "__main__":
     unittest.main()
