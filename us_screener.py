@@ -789,6 +789,7 @@ def rank_pool(rows, cfg):
         # آخر 40 شمعة لكل صف على اللوحة، عشان ملف الشموع المنشور (data/api/tech/<t>.json) يغطي كل كارت
         # الصفحة بتفتحه، مش الأسهم العميقة بس (SHOP مثلًا كان مالوش ملف شموع خالص)
         r["_hist40"] = (st.get("bars") or [])[-40:]
+        r["_year"] = st.get("bars") or []      # لحساب دقة السكرينر (plan_accuracy.py): مش بيتنشر
         # الخطة: الستوب = الأكبر بين 2 ATR و2% من السعر (أرضية ضد الستوبات الضيقة)، والهدف أول مقاومة تحقق 1:2
         A = num(r.get("atr"))
         if P and A and P > 0:
@@ -3117,6 +3118,12 @@ def main():
             write_json(os.path.join(args.site, "data", "api", "tech", f"{r['t']}.json"),
                        {**api_tech(r, r["_hist40"], spy20, (r.get("tech") or {}).get("sectorEtf"), r.get("sectorEtf20d")),
                         "barsSource": "ranking"})
+        # دقة السكرينر: مرة بعد كل إقفال ومرة بعد تسجيل كل جلسة، من شموع الفحص نفسه
+        try:
+            import plan_accuracy
+            plan_accuracy.update(have={r["t"]: r.get("_year") for r in rows}, log=log)
+        except Exception as e:
+            log("::warning::دقة السكرينر ما اتحسبتش: %s" % e)
     if args.site:
         store = load_perf(args.site)
         perf_log(store, results)
