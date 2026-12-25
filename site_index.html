@@ -2416,6 +2416,16 @@ async function loadAcc(tap) {
   }
   if (state.tab === "acc") render();
 }
+/* سجل نسخة Claude قبل 22 ديسمبر: من غير خطط ومن غير أسهم A أو B، فبيتعرض لوحده */
+function legAccHTML(g) {
+  if (!g || !g.rows.length) return "";
+  const ret = v => v == null ? "—" : pct(v * 100), num = v => `<span class="num">${v}</span>`, days = [...new Set(g.rows.map(r => r.s))].sort();
+  const line = (t, r) => `<li><span>${t}</span><span>${num(ret(r.avg))}${r.spy == null ? "" : ` · SPY ${num(ret(r.spy))}`} (${r.n})</span></li>`;
+  return `<h3>${L("الفترة القديمة (سجل نسخة Claude)", "Earlier period (the Claude version's log)")}</h3>
+    <p class="small">${L(`${g.n} سهم اتحللوا يوم ${days.map(accDay).join(" ويوم ")}. متسجلين من غير هدف ولا ستوب، ومفيش فيهم تقدير A أو B، فمش داخلين في الأرقام اللي فوق.`, `${g.n} stocks analyzed on ${days.map(accDay).join(" and ")}. They were saved without a target or stop and none was graded A or B, so they are not part of the numbers above.`)}${g.noData ? " " + L(`${g.noData} منهم شموعه ناقصة أو سعره المتسجل مش مطابق لشموع اليوم، ومش محسوب.`, `${g.noData} of them have missing candles or a saved price that does not match that day's candles, and are not counted.`) : ""}</p>
+    <ul class="facts">${line(L("متوسط بعد يوم", "Average after 1 day"), g.r1)}${line(L("متوسط بعد أسبوع", "Average after 1 week"), g.r5)}</ul>
+    <details class="more"><summary>${L(`الأسهم بالاسم (${g.rows.length}) ▾`, `Stocks by name (${g.rows.length}) ▾`)}</summary><ul class="facts">${g.rows.map(r => `<li><span>${r.g ? `<span class="grade ${esc(r.g)}">${esc(r.g)}</span> ` : ""}<bdi>${esc(r.t)}</bdi> ${num(esc(r.s.slice(5)))}</span><span>${r.last == null ? L("مش محسوب", "not counted") : num(ret(r.last))}</span></li>`).join("")}</ul></details>`;
+}
 function srvAccHTML() {
   if (cfg().mkt === "EGX") return `<p class="note">${L("تسجيل السيرفر شغال على السوق الأمريكي بس لحد دلوقتي. غيّر السوق من الفلاتر عشان تشوف دقته.", "The server only records the US market so far. Switch the market in the filters to see its accuracy.")}</p>`;
   if (!accSt) setTimeout(loadAcc, 0);
@@ -2439,7 +2449,7 @@ function srvAccHTML() {
     <ul class="facts">${["A", "B", "C"].map(k => { const x = ACC.groups[k]; return `<li><span><span class="grade ${k}">${k}</span></span><span>${L("يوم", "1 day")} ${num(ret(x.r1.avg))} (${x.r1.n}) · ${L("أسبوع", "1 week")} ${num(ret(x.r5.avg))} (${x.r5.n}) · ${L("هدف", "target")} ${num(x.target)} · ${L("ستوب", "stop")} ${num(x.stop)}</span></li>`; }).join("")}</ul>
     <h3>${L("كل جلسة لوحدها (A وB)", "Session by session (A and B)")}</h3>
     <ul class="facts">${ACC.sessions.slice(0, 20).map(s => `<li><span>${accDay(s.session)}</span><span>${s.AB.waiting ? L("مستني إقفال الجلسة الجاية", "waiting for the next close") : `${L("يوم", "1 day")} ${num(ret(s.AB.r1.avg))} · ${L("أسبوع", "1 week")} ${num(ret(s.AB.r5.avg))}`} (${s.AB.n})</span></li>`).join("")}</ul>
-    ${ACC.plans.length ? `<details class="more"><summary>${L(`الخطط بالاسم (${ACC.plans.length}) ▾`, `Plans by name (${ACC.plans.length}) ▾`)}</summary><ul class="facts">${ACC.plans.map(p => `<li><span><span class="grade ${esc(p.g)}">${esc(p.g)}</span> <bdi>${esc(p.t)}</bdi> ${num(esc(p.s.slice(5)))}</span><span>${RES[p.res] || ""}${p.res === "open" || p.res === "time" ? " " + num(ret(p.last)) : ""}</span></li>`).join("")}</ul></details>` : ""}`;
+    ${ACC.plans.length ? `<details class="more"><summary>${L(`الخطط بالاسم (${ACC.plans.length}) ▾`, `Plans by name (${ACC.plans.length}) ▾`)}</summary><ul class="facts">${ACC.plans.map(p => `<li><span><span class="grade ${esc(p.g)}">${esc(p.g)}</span> <bdi>${esc(p.t)}</bdi> ${num(esc(p.s.slice(5)))}</span><span>${RES[p.res] || ""}${p.res === "open" || p.res === "time" ? " " + num(ret(p.last)) : ""}</span></li>`).join("")}</ul></details>` : ""}${legAccHTML(ACC.legacy)}`;
 }
 function accHTML() {
   const io = `<div class="io"><h3>${L("نسخة من بياناتك", "Backup your data")}</h3>

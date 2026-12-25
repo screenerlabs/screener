@@ -21,7 +21,7 @@ import bh_session
 import bh_yahoo
 import freeze_log
 
-VERSION = 1
+VERSION = 2
 KEEP_SESSIONS = 90          # الفحص عنده شموع سنة لكل سهم، والتسعين جلسة جواها
 LIST_MAX = 80               # خطط A وB اللي بتتعرض بالاسم، الأحدث الأول
 MAX_MISSING = 0.05          # أكتر من كده ناقص شموع = المصدر وقع، نعيد في الرن الجاي
@@ -31,6 +31,12 @@ GROUPS = {"AB": ("A", "B"), "A": ("A",), "B": ("B",), "C": ("C",)}
 
 def default_path():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "accuracy.json")
+
+
+def legacy_rows():
+    """سجل صفحة Claude القديم (data/legacy_log.json): أسعار وتقديرات من غير خطط، فبيتعرض لوحده ومش بيدخل في أرقام A وB."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "legacy_log.json")
+    return (_load(p) or {}).get("rows") or []
 
 
 def last_closed(now=None):
@@ -109,7 +115,7 @@ def summarize(pairs):
     return out
 
 
-def build(snaps, bars_of, through, now=None):
+def build(snaps, bars_of, through, now=None, legacy=()):
     """bars_of(سهم) -> [[date, open, high, low, close, ...], ...]"""
     rows = freeze_log.first_per_day(snaps)
     sessions = sorted({r["session"] for r in rows})[-KEEP_SESSIONS:]
@@ -121,9 +127,10 @@ def build(snaps, bars_of, through, now=None):
     for s in reversed(sessions):
         got = [(r, e) for r, e in pairs if r["session"] == s]
         days.append({"session": s, "n": len(got), "weekOn": nth_session(s, 5), "AB": summarize(by(GROUPS["AB"], got))})
+    old = [(r, evaluate(r, bars_of(r["t"]), spy, through)) for r in legacy]
     named = [(r, e) for r, e in by(GROUPS["AB"], pairs) if e["state"] == "ok" and e["plan"] != "none"]
     named.sort(key=lambda z: (z[1].get("closed") or "", z[0]["session"], z[0]["t"]), reverse=True)
-    return {
+    out = {
         "v": VERSION,
         "generated_at": freeze_log._iso(now or dt.datetime.now(dt.timezone.utc)),
         "dataSession": bh_session.block("US", through, "closed", fetched=now),
@@ -133,6 +140,10 @@ def build(snaps, bars_of, through, now=None):
         "plans": [{"t": r["t"], "s": r["session"], "g": r["grade"], "res": e["plan"], "days": e["days"],
                    "closed": e.get("closed"), "last": round(e["last"], 5)} for r, e in named[:LIST_MAX]],
     }
+    if old:
+        out["legacy"] = dict(summarize(old), rows=[
+            {"t": r["t"], "s": r["session"], "g": r.get("grade"), "last": round(e["last"], 5) if "last" in e else None} for r, e in old])
+    return out
 
 
 def _load(path):
@@ -170,7 +181,7 @@ def fetch_bars(tickers, start, log=print):
     return out
 
 
-def update(path=None, have=None, store=None, now=None, fetch=None, log=print):
+def update(path=None, have=None, store=None, now=None, fetch=None, log=print, legacy=None):
     """يحدّث الملف لو فيه جديد. have = {سهم: شموع} من الفحص نفسه؛ اللي ناقص بس بيتجاب. بيرجّع True لو اتكتب."""
     path = path or default_path()
     snaps = freeze_log.load_all(store or freeze_log.default_store())
@@ -179,15 +190,16 @@ def update(path=None, have=None, store=None, now=None, fetch=None, log=print):
     if not rows or not stale(_load(path), snaps, through):
         return False
     bars = {t: b for t, b in (have or {}).items() if b and str(b[-1][0])[:10] >= through}
-    first = min(r["session"] for r in rows)
-    need = {r["t"] for r in rows} | {"SPY"}
+    legacy = legacy_rows() if legacy is None else legacy
+    first = min(r["session"] for r in rows + legacy)
+    need = {r["t"] for r in rows + legacy} | {"SPY"}
     miss = need - set(bars)
     if miss:
         bars.update((fetch or fetch_bars)(miss, first, log=log))
     if not bars.get("SPY") or len(need - set(bars)) > len(need) * 0.5:
         log("  دقة السكرينر: شموع Yahoo ما رجعتش (%d من %d) — الملف القديم فضل زي ما هو" % (len(need & set(bars)), len(need)))
         return False
-    out = build(snaps, bars.get, through, now)
+    out = build(snaps, bars.get, through, now, legacy)
     out["retry"] = len(need - set(bars)) > len(need) * MAX_MISSING
     tmp = path + ".part"
     with open(tmp, "w", encoding="utf-8") as f:
