@@ -96,6 +96,23 @@ try {
     }, st);
     ok(r && r.before === 0 && r.after === 0 && r.on === r.total && r.ctl.length === 0, `explainer text hidden in ${st}, info button shows it, controls stay (${JSON.stringify(r)})`);
   }
+  // ---- زرار الفلتر بيفتح الخانات في كل مود وسوق، والمحفوظ لكل مود لوحده ----
+  const setSel = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+  await safeEval(a.p, `window.__set = ${setSel}`);
+  for (const mk of ['US', 'EGX']) for (const st of ['simple', 'advanced', 'fade']) {
+    const r = await safeEval(a.p, async ([mk, st]) => {
+      const f = document.getElementById('filt'); f.open = false; __set('mkt', mk); __set('stratSel', st); await new Promise(r => setTimeout(r, 300));
+      const click = () => document.querySelector('[data-qfilt]').click(), seen = () => [...f.querySelectorAll('input,select')].filter(e => e.getClientRects().length).map(e => e.id);
+      click(); const on = seen(); click(); return { on, off: seen(), dlg: document.getElementById('sheet').open };
+    }, [mk, st]);
+    ok(r && ['minP', 'maxP', 'minRel', 'minDV'].every(k => r.on.includes(k)) && !r.off.length && !r.dlg, `the filter button opens the filter fields in ${mk} ${st} (${JSON.stringify(r)})`);
+  }
+  const kept = await safeEval(a.p, () => {
+    const max = document.getElementById('maxP'), out = [];
+    __set('mkt', 'US'); __set('stratSel', 'fade'); out.push(max.value); __set('maxP', '37'); __set('stratSel', 'simple'); out.push(max.value); __set('stratSel', 'fade'); out.push(max.value);
+    localStorage.removeItem('bh.filt'); __set('stratSel', 'simple'); __set('stratSel', 'fade'); out.push(max.value); return out;
+  });
+  ok(JSON.stringify(kept) === '["","","37",""]', `each mode keeps its own filter (${JSON.stringify(kept)})`);
   await safeEval(a.p, () => { const el = document.getElementById('stratSel'); el.value = 'simple'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   // ---- «اسأل الصقر»: خانة واحدة على كل كارت، واللينك فيه السؤال وأرقام الخطة المنشورة وقاعدة «من غير نصيحة»، والسؤال بيفضل بعد أي رسمة ----
   const ask = await safeEval(a.p, async t => {

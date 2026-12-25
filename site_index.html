@@ -212,6 +212,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
       <div><label for="capital">رأس مالك (لحساب الصفقة)</label><input id="capital" type="number" inputmode="decimal" min="0" step="100" placeholder="مثلاً 10000"></div>
       <div class="adv"><label for="riskPct">المخاطرة في الصفقة %</label><input id="riskPct" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="1"></div>
       <div class="adv"><label for="hideNA">إخفاء البيانات الناقصة</label><select id="hideNA"><option value="0">لا، اعرضها</option><option value="1">أيوه، اخفيها</option></select></div>
+      <p class="small" id="filtRules" style="grid-column:1/-1;margin:0;color:#c9beb9"></p>
       <div style="grid-column:1/-1"><button class="btn ghost" id="filtClose" type="button" style="width:100%">تمام، اخفي الفلاتر</button></div>
     </div>
     </details>
@@ -384,7 +385,7 @@ footer b{color:var(--ink)}
 .strat button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .pick .nm{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .stratnote{margin:0 0 10px;text-align:center}
-body.strat-adv #filt,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-adv #alerts,body.strat-adv #report{display:none!important}
+body.strat-adv #filt .grid>div:has(#cnt,#longT,#shortT,#sort,#capital,#riskPct,#hideNA),body.no-grade #filt .grid>div:has(#minGrade),body:not(.strat-adv) #filtRules,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-adv #alerts,body.strat-adv #report{display:none!important}
 .advbox h2{font-size:21px;margin:14px 0 6px}.advbox h2 small{font-size:13px;color:var(--mute);font-weight:500;margin-inline-start:6px}
 .advbox .rules{margin:0 0 10px;padding-inline-start:18px;font-size:13.5px;line-height:1.7}
 .advbox .why{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}.advbox .why li{padding:6px 0;border-bottom:1px dashed var(--line)}
@@ -688,9 +689,9 @@ function dayFilt(r) {
   if (p == null) return false;
   if (p < c.min) return false;
   if (isFinite(c.max) && p > c.max) return false;
-  const rel = n(r.rvol) ?? n(r.rel);
+  const rel = n(r.rvol) ?? n(r.rel) ?? n(r.relVolume);
   if (c.rel > 0 && rel != null && rel < c.rel) return false;
-  const dv = n(r.dv20) ?? n(r.dollar20) ?? (r.g && n(r.g.dv20));
+  const dv = n(r.dv20) ?? n(r.dollar20) ?? (r.g && n(r.g.dv20)) ?? n(r.valueTraded);
   if (c.dv > 0 && dv != null && dv < c.dv) return false;
   const g = String((r.x && r.x.grade) || r.grade || "").toUpperCase();
   if (c.minGrade === "A" && g && g !== "A") return false;
@@ -701,12 +702,19 @@ const cfg = () => ({ mkt: $("mkt").value === "EGX" ? "EGX" : "US", min: n($("min
 
 const isEG = () => cfg().mkt === "EGX";
 /* نطاق السعر الافتراضي لكل وضع. اللونج زي ما هو: من 2 دولار من غير سقف، واختياراته ما تتخبيش.
-   النطاق الرخيص (1–20) للـGainers، واللوسرز 5–20 زي قاعدته. اللي بيكتبه بإيده يسبق الافتراضي. */
-const BAND = { US: { long: [2, null], gain: [1, 20], fade: [1, 20] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50] } };   /* fade = Punch: نطاق 1–20 زي قواعده */
-let pTouched = false;
+   النطاق الرخيص (1–20) للـGainers بس. اللي بيكتبه بإيده يسبق الافتراضي. */
+const BAND = { US: { long: [2, null], gain: [1, 20], fade: [2, null] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50] } };   /* fade = Most Active: من 2$ من غير سقف زي قواعده */
+let pTouched = false, filtKey = "";
+/* الفلتر محفوظ لكل وضع وسوق لوحده: فلتر Gainers ما يخبيش أسهم Long. المحفوظ بالشكل القديم كان من Long */
+const FILT_IDS = ["minP", "maxP", "minRel", "minDV", "minGrade"], FILT_DEF = { minRel: "0", minDV: "5", minGrade: "C" };
+const filtAll = () => { try { const o = JSON.parse(localStorage.getItem("bh.filt") || "null") || {}; return FILT_IDS.some(id => o[id] != null) ? { "US.simple": o } : o; } catch (e) { return {}; } };
+const filtPut = o => FILT_IDS.forEach(id => { if ($(id) && o[id] != null) $(id).value = o[id]; });
 const bandFor = () => { const b = BAND[cfg().mkt] || BAND.US; return (STRAT === "advanced" ? b.gain : STRAT === "fade" ? b.fade : b.long).slice(); };
 const setBand = b => { if ($("minP")) $("minP").value = String(b[0]); if ($("maxP")) $("maxP").value = b[1] == null ? "" : String(b[1]); };
-function bandDefault() { if (pTouched) return false; const b = bandFor(); if (String($("minP").value) !== String(b[0]) || String($("maxP").value) !== (b[1] == null ? "" : String(b[1]))) { setBand(b); return true; } return false; }
+function bandDefault() {
+  const k = `${cfg().mkt}.${STRAT}`;
+  if (k !== filtKey) { const saved = filtAll()[k]; filtKey = k; setBand(bandFor()); filtPut(FILT_DEF); if (saved) filtPut(saved); pTouched = !!saved; return true; }
+  if (pTouched) return false; const b = bandFor(); if (String($("minP").value) !== String(b[0]) || String($("maxP").value) !== (b[1] == null ? "" : String(b[1]))) { setBand(b); return true; } return false; }
 const inBand = s => { const p = n(s && s.price); if (p == null) return true; const c = cfg(); return p >= c.min && p <= c.max; };
 function bandLine() {
   const c = cfg(), eg = c.mkt === "EGX", sym = eg ? "" : "$", unit = eg ? " ج.م" : "";
@@ -2128,7 +2136,7 @@ const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + 
 
 function renderTabs() {
   if (STRAT === "advanced") { tabsPut([["dlong", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok && dayFilt(r)).length : TR.filter(z => z.status === "open" && z.m === "US").length}</span></button>`).join("")); return; }
-  tabsPut(((STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${(typeof BHMA !== "undefined" ? BHMA.rows(state.boardStocks || [], 12).length : 0)}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
+  tabsPut(((STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
 }
 
 const ANY_TAB = ["all", "wl", "acc"];   /* تابات بتفتح في أي وضع من غير ما تغيّره: السوق، قايمتي، دقة السكرينر */
@@ -3976,12 +3984,14 @@ function syncStratSel() {
 }
 function applyStrat() {
   document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
+  document.body.classList.toggle("no-grade", STRAT === "advanced" || (STRAT === "fade" && isEG()));   /* القوايم دي صفوفها من غير تقدير */
   syncStratSel();
   $("stratNote").textContent = (STRAT === "advanced" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "fade"
     ? (isEG() ? L("على المصري الوضع ده بيعرض النازلة من افتتاح الجلسة (5–20 ج.م، نازلة 10%+) — مفيش pre-market ولا بيع مكشوف. العينة مش مثبتة.", "On EGX this mode lists names down 10%+ from the session open (5–20 EGP) — there is no pre-market and no short selling. The sample is not proven.")
       : L(`الأكثر نشاطاً: أعلى قيمة تداول مع حركة حقيقية — سعر ${MA.minPrice}$ أو أكتر، قيمة تداول ${MA.minDollar20 / 1e6} مليون$ في اليوم (متوسط 20 يوم)، حجم النهارده ${MA.minRel}× متوسطه أو أكتر، وحركة ${MA.minAbsChg}%+ فوق أو تحت. أعلى ${MA.topN} سهم بقيمة التداول، وبنفس قواعد خطة الجاينرز.`, `Most Active: the highest traded value with a real move — price $${MA.minPrice}+, $${MA.minDollar20 / 1e6}M traded a day (20-day average), today\u2019s volume at ${MA.minRel}x its average or more, and a ${MA.minAbsChg}%+ move either way. Top ${MA.topN} by traded value, with the same plan rules as Gainers.`))
     : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. كسر أعلى أول 15 دقيقة، ستوب أقل أول 15 دقيقة، هدف 1:2. السوق الأمريكي بس.", "Gainers: day trading (in and out the same day). Long: flying $1–20 stocks. Break of the first 15-minute high, stop at the 15-minute low, 1:2 target. US market only.")
     : L("Long: تقدير A/B للأسهم القريبة من الدعم وماليتها كويسة.", "Long: A/B grades for stocks near support with good financials."));
+  $("filtRules").textContent = $("stratNote").textContent;
 }
 const ADV_WHY = { noBars: ["مفيش بيانات أسعار كفاية", "Not enough price data"], under1: ["سعره أقل من 1$", "Price under $1"], over20: ["سعره أكتر من 20$", "Price over $20"], lowLiq: ["تداوله أقل من مليون$ في اليوم", "Trades under $1M a day"],
   offering: ["عليه طرح أسهم في آخر 60 يوم", "Share offering in the last 60 days"], jumpSmall: ["طلع أقل من 10% بعد النتايج", "Rose less than 10% after results"], earnTomorrow: ["النتايج نزلت النهارده، الإشارة بتتحسب بكرة على الإغلاق", "Results came out today; the signal is checked at tomorrow's close"],
@@ -4248,6 +4258,8 @@ function punchCard(r, i) {
       <button type="button" data-daylog="short:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="short:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
       <a class="tvl" href="${tvLink(r.t, "US", "5")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div>` : ""}</div>`;
 }
+const maList = every => typeof BHMA === "undefined" ? [] : BHMA.rows((state.boardStocks || state.stocks || []).filter(s => every || dayFilt(s)), MA.topN);
+const hidNote = k => k > 0 ? `<p class="small down"><b>${L(`${k} سهم مستبعد بفلتر الصفحة: ${filtDesc()}`, `${k} stock(s) hidden by the page filter: ${filtDesc()}`)}</b></p>` : "";
 function punchHTML() {
   const a = state.punch;
   const head = `<section class="advbox"><h2>${L("الأكثر نشاطاً", "Most Active")}<small class="xinfo">${L("أعلى قيمة تداول مع حركة حقيقية — نفس قواعد الجاينرز في الخطة والكارت", "Highest traded value with a real move — same plan and card rules as Gainers")}</small></h2>
@@ -4258,10 +4270,11 @@ function punchHTML() {
     ${dayBarHTML()}</section>`;
   const board = state.boardStocks || state.stocks || [];
   if (!board.length) return head + `<div class="empty"><b>${L("لسه مفيش لوحة منشورة", "No published board yet")}</b>${L("استنى الفحص يجيب البايلود.", "Wait for the scan to fetch the payload.")}</div>`;
-  const list = (typeof BHMA !== "undefined") ? BHMA.rows(board, MA.topN) : [];
+  const all = maList(true), list = maList(), hid = all.length - list.length;
+  if (all.length && !list.length) return head + hidNote(hid);
   if (!list.length) return head + `<div class="empty"><b>${L("مفيش سهم مطابق لشروط النشاط", "No name meets the activity rule")}</b>${L("الشرط: سعر 2$+، قيمة تداول 150 مليون$+، حجم 1×+، حركة 3%+ فوق أو تحت. الحجم بيتقارن بمتوسط يوم كامل، فالقايمة بتبقى فاضية أو قصيرة أول الجلسة وبتكتر مع الوقت.", "Rule: $2+ price, $150M+ traded, 1x+ relative volume, 3%+ move either way. Volume is compared with a full day's average, so the list is empty or short early in the session and grows through the day.")}</div>`;
   state.dayma = { at: Date.now(), rows: list };   /* الكارت بيرسم من نفس الصفوف، والزرار بيرجعلها بالخطة المنشورة */
-  return head + list.map((s, i) => maCard(s, i)).join("")
+  return head + hidNote(hid) + list.map((s, i) => maCard(s, i)).join("")
     + `<p class="small xinfo" style="margin-top:12px"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("القايمة من البايلود المنشور نفسه (مش تقدير في المتصفح)، والتقدير C ما بيمنعش الظهور — لكنه مكتوب على الكارت مع سبب عدم الأهلية. والخطة والستوب والهدف زي ما هم في الملف. الكارت بقى نفس كارت الجاينرز بنفس الأقسام والترتيب؛ اللي مالهوش بيانات في الملف مكتوب عليه «غير متاح» بسببه — وVWAP وRSI والشموع محتاجة شموع 5 دقايق مش منشورة.", "The list comes from the published payload itself, not from a browser estimate. A C grade does not hide a name — it is shown on the card with the reason. The plan, stop and target are exactly as published. The card now matches the Gainers card section for section; whatever the payload doesn't carry is shown as not available with the reason — VWAP, RSI and candles need 5-minute bars that are not published.")}</p>`;
 }
 
@@ -4443,12 +4456,12 @@ async function egOpenMoves(kind) {
     box.innerHTML = head + `<div class="empty"><b>${L("البيانات لسه على جلسة قديمة — مفيش قايمة النهارده", "The data is still on an older session — no list for today")}</b><br>${esc(mv.note || "")}</div>`;
     return;
   }
-  const list = kind === "fade" ? (mv.losers || []) : (mv.gainers || []);
-  if (!list.length) {
+  const every = kind === "fade" ? (mv.losers || []) : (mv.gainers || []), list = every.filter(dayFilt);
+  if (!every.length) {
     box.innerHTML = head + `<div class="empty"><b>${kind === "fade" ? L("مفيش نازلة 10%+ من الافتتاح دلوقتي", "Nothing is 10% or more below its open right now") : L("مفيش صاعدة 10%+ من الافتتاح دلوقتي", "Nothing is 10% or more above its open right now")}</b>${L("القايمة بتتحدث مع كل فحص، والشروط: سعر 5–20 ج.م وحركة 10%+ من الافتتاح.", "The list refreshes with every scan; the rule is 5–20 EGP and a 10%+ move from the open.")}</div>`;
     return;
   }
-  box.innerHTML = head + list.map(openMoveCard).join("");
+  box.innerHTML = head + hidNote(every.length - list.length) + list.map(openMoveCard).join("");
 }
 function openMoveCard(r) {
   const cur = CUR("EGX");
@@ -4531,7 +4544,7 @@ async function dayScan(kind, auto) {
 function dayStatusLine(kind) {
   if (kind === "long" && typeof dayPreTime === "function" && dayPreTime() && state.daypre) kind = "pre";
   if (kind === "short") {   /* القايمة بتترسم من اللوحة المنشورة، فالعدد لازم يتحسب منها مش من الفحص الحي */
-    const k = BHMA.rows(state.boardStocks || state.stocks || [], MA.topN).length;
+    const k = maList().length;
     return k ? L(`على الشاشة ${k} سهم ✓`, `Showing ${k} stock(s) ✓`) : L("مفيش سهم مطابق لشروط النشاط دلوقتي.", "No name meets the activity rule right now.");
   }
   const d = state["day" + kind];
@@ -5006,7 +5019,7 @@ function dayLongHTML() {
   if (!a) return head + pre + `<div class="empty"><b>${L("دوس «افحص الأسهم الطايرة»", "Tap “Scan flying stocks”")}</b>${L("الفحص بيشتغل كل ما تدوس، وقت السوق الأمريكي (4:30 العصر لـ 11 بالليل بتوقيت القاهرة).", "The scan runs each time you tap it, during US market hours.")}</div>`;
   const _vis = a.rows.filter(dayFilt), _hid = a.rows.length - _vis.length;
   const ok = _vis.filter(r => r.ok), rest = _vis.filter(r => !r.ok);
-  const _fn = _hid ? `<p class="small down"><b>${L(`${_hid} سهم مستبعد بفلتر الصفحة: ${filtDesc()}`, `${_hid} stock(s) hidden by the page filter: ${filtDesc()}`)}</b></p>` : "";
+  const _fn = hidNote(_hid);
   return head + _fn + (dayPreTime() || !ok.length ? pre : "") + (ok.length ? ok.map((r, i) => dayLongCard(r, a.rows.indexOf(r))).join("") : `<div class="empty"><b>${L("مفيش سهم طاير دلوقتي", "No flying stock right now")}</b>${L("جرّب تاني بعد شوية.", "Try again in a bit.")}</div>`)
     + (rest.length ? `<details class="pt"><summary><i></i><span><small>${L("اتفحصوا ومطابقوش", "Checked, didn't match")}</small><em>${rest.length} ${L("سهم", "stocks")}</em></span><b></b></summary><div class="ptb"><ul class="why">${rest.map(r => `<li><b>${esc(r.t)}</b> <span class="num">$${f2(r.price)} ${pct2(r.chg)}</span>: ${r.why.map(dayWhy).join(L("، ", ", "))}</li>`).join("")}</ul></div></details>` : "")
     + `<p class="small xinfo" style="margin-top:12px">${L("الاختبار (شموع 5 دقايق، أكتوبر–ديسمبر 2026، بعد العمولات): مطاردة كل سهم طاير خسرت 7.5$ في الصفقة. كسر قمة أول 5 دقايق مع اتجاه يومي صاعد كسب +4.7$ (42 صفقة بس). الرجوع للـ VWAP مع اتجاه صاعد في أول 90 دقيقة −0.4$ (85 صفقة). الاتنين مع بعض +0.5$ (109 صفقة). البيانات 60 يوم بس، فده لسه مش مثبت. جرّبه ورقي الأول وسجّل صفقاتك. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "Test (5-minute bars, Oct–Dec 2026, after commissions): chasing every flying stock lost $7.5 a trade. The first 5-minute high break with a daily uptrend made +$4.7 (only 42 trades). The VWAP pullback with an uptrend in the first 90 minutes was −$0.4 (85 trades). Both together +$0.5 (109 trades). Only 60 days of data, so this is not proven. Paper-trade it first and log your trades. A screening tool only, not a buy or sell recommendation.")}</p>`;
@@ -5879,8 +5892,7 @@ function sheet(title, html) {
 $("tabs").addEventListener("click", e => {
   if (e.target.closest("[data-qone]")) { oneToggle(); return; }
   if (!e.target.closest("[data-qfilt]")) return;
-  if (STRAT === "simple") { $("filt").open = !$("filt").open; if ($("filt").open) $("filt").scrollIntoView({ block: "nearest" }); }
-  else sheet(L("شروط الاختيار", "Selection rules"), `<p>${esc($("stratNote").textContent)}</p>`);
+  $("filt").open = !$("filt").open; if ($("filt").open) $("filt").scrollIntoView({ block: "nearest" });
 });
 $("menuBtn").addEventListener("click", () => {
   const T = { wl: L("قايمتي", "My watchlist"), acc: L("دقة السكرينر", "Screener accuracy"), tools: L("نسخ احتياطي ولينك TradingView", "Backup and TradingView link") };
@@ -5994,11 +6006,9 @@ $("list").addEventListener("click", async e => {
 });
 ["longT", "shortT"].forEach(id => $(id).addEventListener("change", () => { state.stocks.forEach(s => { if (s.st === "done") analyze(s); }); save(); render(); }));
 /* فلتر الصفحة: محفوظ في النسخة المحلية، وبيمشي زي ما المستخدم كتبه بعد أي تحديث للصفحة */
-const FILT_IDS = ["minP", "maxP", "minRel", "minDV", "minGrade"];
-const filtSave = () => { try { const o = {}; FILT_IDS.forEach(id => { const el = $(id); if (el) o[id] = el.value; }); localStorage.setItem("bh.filt", JSON.stringify(o)); } catch (e) {} };
-const filtLoad = () => { try { const o = JSON.parse(localStorage.getItem("bh.filt") || "null"); if (!o) return; FILT_IDS.forEach(id => { const el = $(id); if (el && o[id] != null) el.value = o[id]; }); pTouched = true; } catch (e) {} };
+const filtSave = () => { try { const o = filtAll(); o[filtKey] = Object.fromEntries(FILT_IDS.map(id => [id, $(id).value])); localStorage.setItem("bh.filt", JSON.stringify(o)); } catch (e) {} };
 FILT_IDS.forEach(id => { const el = $(id); if (!el) return; el.addEventListener("input", () => { pTouched = true; filtSave(); }); el.addEventListener("change", () => { pTouched = true; filtSave(); render(); }); });
-try { filtLoad(); } catch (e) {}
+bandDefault();
 $("sort").addEventListener("change", render);
 $("minGrade").addEventListener("change", render);
 ["capital", "riskPct"].forEach(id => $(id).addEventListener("change", () => { try { localStorage.setItem(KEY + "." + id, $(id).value); } catch (e) {} state.stocks.forEach(s => { if (s.st === "done") { try { analyze(s); } catch (e) {} } }); render(); }));
@@ -6061,12 +6071,12 @@ function applyStatic() {
 $("mkt").addEventListener("change", () => {
   const eg = isEG();
   if (eg && (STRAT === "advanced" || STRAT === "fade")) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); egOpenMoves(STRAT === "fade" ? "fade" : "gainers"); }
-  pTouched = false; setBand(bandFor()); $("minDV").value = "5";
+  bandDefault();
   try { localStorage.setItem(KEY + ".mkt", $("mkt").value); } catch (e) {}
   if (state.tab === "short" || state.tab === "acc") {} applyStatic(); render(); lock();
   refreshRegime();
 });
-try { const v = localStorage.getItem(KEY + ".mkt"); if (v === "EGX") { $("mkt").value = "EGX"; $("maxP").value = "50"; $("minDV").value = "5"; } } catch (e) {}
+try { const v = localStorage.getItem(KEY + ".mkt"); if (v === "EGX") { $("mkt").value = "EGX"; bandDefault(); } } catch (e) {}
 $("langSel").addEventListener("change", () => {
   LANG = $("langSel").value === "en" ? "en" : "ar";
   try { localStorage.setItem("bh.lang", LANG); } catch (e) {}
