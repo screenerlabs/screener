@@ -91,6 +91,32 @@ try {
     ok(r && r.before === 0 && r.after === 0 && r.on === r.total && r.ctl.length === 0, `explainer text hidden in ${st}, info button shows it, controls stay (${JSON.stringify(r)})`);
   }
   await safeEval(a.p, () => { const el = document.getElementById('stratSel'); el.value = 'simple'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  // ---- «اسأل الصقر»: خانة واحدة على كل كارت، واللينك فيه السؤال وأرقام الخطة المنشورة وقاعدة «من غير نصيحة»، والسؤال بيفضل بعد أي رسمة ----
+  const ask = await safeEval(a.p, async t => {
+    document.querySelector('.tab[data-k=all]')?.click(); await new Promise(r => setTimeout(r, 300));
+    const cards = [...document.querySelectorAll('#list .pick')], n = cards.filter(c => c.querySelectorAll('.askhawk').length === 1).length;
+    const box = () => [...document.querySelectorAll('#list .askhawk')].find(b => b.dataset.ask === t);
+    if (!box()) return null;
+    const stop = e => { if (e.target.closest('[data-askgo]')) e.preventDefault(); };
+    window.addEventListener('click', stop, true);
+    const go = () => { const l = box().querySelector('[data-askgo]'); l.click(); return l.href; };
+    box().open = true; await new Promise(r => setTimeout(r, 50));
+    const i = box().querySelector('[data-askin]'); i.value = 'سؤال تجربة'; i.dispatchEvent(new Event('input', { bubbles: true }));
+    const url = go();
+    render(); await new Promise(r => setTimeout(r, 50));
+    const kept = box().open && box().querySelector('[data-askin]').value === 'سؤال تجربة';
+    box().querySelector('[data-askcmp]').click();
+    const p = box().querySelector('[data-askpeer]'); p.value = 'zzzz'; p.dispatchEvent(new Event('input', { bubbles: true }));
+    const cmp = go();
+    window.removeEventListener('click', stop, true);
+    return { cards: cards.length, n, url, kept, cmp };
+  }, REF.ticker);
+  const askQ = ask && new URL(ask.url).searchParams.get('q') || '', usd = v => '$' + Number(v).toFixed(2);
+  ok(ask && ask.cards > 0 && ask.n === ask.cards, `one Ask the Hawk box on every card (${ask && ask.n}/${ask && ask.cards})`);
+  ok(ask && ask.url.startsWith('https://claude.ai/new?q=') && ask.url.length <= 7000 && askQ.startsWith('سؤال تجربة') && askQ.includes(usd(REF.stop)) && askQ.includes(usd(REF.target)) && askQ.includes('من غير نصيحة شراء أو بيع'),
+    `the Claude link carries the question, the published stop and target, and the no-advice rule (${ask && ask.url.length} chars)`);
+  ok(ask && ask.kept, 'a typed question survives a redraw of the board');
+  ok(ask && /ZZZZ مش على اللوحة/.test(new URL(ask.cmp).searchParams.get('q')), 'comparing with a stock that is not on the board says so');
   const rules = await safeEval(a.p, () => window.BHRules && JSON.stringify(window.BHRules.RULES));
   ok(rules === JSON.stringify(require(path.join(ROOT, 'bh-rules.js')).RULES), 'the page runs the same bh-rules.js as the server');
   ok(!!(await safeEval(a.p, () => !!(window.BHAdv && window.BHDay))), 'bh-adv.js and bh-day.js are loaded');

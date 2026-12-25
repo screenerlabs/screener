@@ -386,6 +386,20 @@ body.strat-adv #filt,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-a
 .advbox h2{font-size:21px;margin:14px 0 6px}.advbox h2 small{font-size:13px;color:var(--mute);font-weight:500;margin-inline-start:6px}
 .advbox .rules{margin:0 0 10px;padding-inline-start:18px;font-size:13.5px;line-height:1.7}
 .advbox .why{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}.advbox .why li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.askhawk{margin-top:12px;border:1.5px solid var(--acc);border-radius:14px;background:color-mix(in srgb,var(--acc) 5%,var(--card))}
+.askhawk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.askhawk>summary::-webkit-details-marker{display:none}
+.askhawk>summary img{width:26px;height:26px;border-radius:7px;flex:0 0 26px}
+.askhawk>summary::after{content:"▾";margin-inline-start:auto;color:var(--acc)}
+.askhawk[open]>summary::after{content:"▴"}
+.askhawk>div{padding:2px 12px 12px}
+.askqs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.askqs button{min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font:500 13px/1.4 "IBM Plex Sans Arabic",system-ui,sans-serif;cursor:pointer}
+.askqs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.askhawk input{display:block;width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:400 16px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;margin-bottom:8px}
+.askhawk input[hidden]{display:none}.askhawk [data-askpeer]:not(:placeholder-shown){text-transform:uppercase}
+.askhawk .readchat{font-size:15.5px}
+.askhawk .small{margin:8px 0 0}
 .readchat{display:block;text-align:center;padding:13px 16px;border-radius:12px;background:var(--acc);color:#160d09;font-weight:700;text-decoration:none}.dayform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.dayform input{width:110px}.dayform .tvl{font-size:13px;margin-inline-start:auto}.daybar.lockd{background:color-mix(in srgb,var(--down) 14%,transparent)}.dayheads{margin:4px 0 6px;padding-inline-start:4px;list-style:none}.dayheads li{padding:2px 0}
 .pick .chip.cat{background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up);font-weight:700}
 .pacts.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -5332,6 +5346,128 @@ $("readBox").addEventListener("click", e => {
   else if (b && b.dataset.readnews) readNews(b.dataset.readnews, cfg().mkt, true);
   else if (b) { state.read = null; render(); }
 });
+/* ---------- اسأل الصقر: سؤال عن السهم بيفتح Claude، والسؤال وأرقام الكارت مكتوبين فيه ----------
+   مفيش مفتاح ولا سيرفر: لينك claude.ai/new بحساب صاحب الجهاز، ونسخة في الحافظة لو التطبيق فتح الشات فاضي.
+   الأرقام بتتقرا من الكارت المعروض نفسه وقت الدوسة، فاللي بيوصل Claude هو اللي المستخدم شايفه بالظبط.
+   شرح ومقارنة بس: القاعدة مكتوبة في آخر كل طلب. */
+const ASK_MAX = 7000;   /* أقصى طول للينك. الحرف العربي بياخد 6 خانات في اللينك، واللينك الطويل ممكن يترفض */
+const ASK = new Map();  /* السهم -> {open, q, peer, cmp}: عشان السؤال ما يتمسحش لما اللوحة تترسم من جديد */
+let askFocus = null;
+const askSt = t => { if (!ASK.has(t)) ASK.set(t, { open: false, q: "", peer: "", cmp: false }); return ASK.get(t); };
+const askTk = v => String(v || "").toUpperCase().replace(/[^A-Z0-9.\-]/g, "").slice(0, 12);
+const askTidy = v => String(v || "").replace(/\s+/g, " ").trim();
+const askTicker = el => el.matches("details.card") ? el.id.replace(/^c-/, "") : askTidy(el.querySelector("span.tk")?.textContent);
+/* أرقام الكارت كسطور «الاسم: القيمة». الأهم الأول، عشان لو الطلب طول الشرح هو اللي يتقص مش الأرقام */
+function askFacts(el) {
+  const OFF = ".askhawk,.dayform,.pacts,.chbox,.xinfo,.rules,svg,canvas,button,summary,[style*='display:none']", out = [];
+  const text = e => { const c = e.cloneNode(true); c.querySelectorAll(OFF).forEach(x => x.remove()); c.querySelectorAll("div").forEach(x => x.append(" ")); return askTidy(c.textContent); };
+  const add = v => { if (v && !out.includes(v)) out.push(v.length > 260 ? v.slice(0, 259) + "…" : v); };
+  const px = el.querySelector(".top > .num, .top > .px");
+  if (px) add(L("السعر والتغيّر", "Price and change") + ": " + text(px));
+  el.querySelectorAll(".say").forEach(e => add(text(e)));
+  for (const k of el.querySelectorAll(".keys > div")) {
+    if (k.closest("[style*='display:none']")) continue;
+    const lab = askTidy(k.querySelector("small")?.textContent), inp = k.querySelector("input"), c = k.cloneNode(true);
+    c.querySelector("small")?.remove();
+    const v = [inp ? inp.value : "", askTidy(c.textContent)].filter(Boolean).join(" ");
+    if (lab && v && v !== "—") add(lab + ": " + v);
+  }
+  const chips = [...el.querySelectorAll(".chip")].filter(e => !e.closest(OFF)).map(text).filter(Boolean);
+  if (chips.length) add([...new Set(chips)].join(L("، ", ", ")));
+  for (const e of el.querySelectorAll("p, li")) {
+    if (e.matches(".say") || e.closest(OFF)) continue;
+    const c = e.cloneNode(true); c.querySelectorAll(".chip,.grade").forEach(x => x.remove()); add(text(c));
+  }
+  return out;
+}
+/* كارت السهم: المعروض قدام المستخدم، وإلا كارت اللوحة لنفس السوق */
+function askCard(t) {
+  const on = [...document.querySelectorAll("#list .pick")].find(e => askTicker(e) === t);
+  if (on) return on;
+  const s = state.stocks.find(z => z.t === t && mOf(z) === cfg().mkt);
+  if (!s) return null;
+  const d = document.createElement("div"); d.innerHTML = pickAsDay(s, 0); return d.querySelector(".pick");
+}
+function askQs(t) {
+  const el = askCard(t), plan = !!(el && el.querySelector(".keys .down"));
+  return [
+    STRAT === "simple" ? L("ليه السهم ده ظاهر؟", "Why is it listed?") : L("السهم ده بيتحرك ليه؟", "Why is it moving?"),
+    plan ? L("الستوب والهدف اتحسبوا إزاي؟", "How were the stop and target set?") : L("ليه مفيش خطة؟", "Why is there no plan?"),
+    L("إيه المخاطر؟", "What are the risks?")];
+}
+function askText(t) {
+  const st = askSt(t), eg = isEG(), peer = st.cmp ? askTk(st.peer) : "", el = askCard(t), other = peer && peer !== t ? askCard(peer) : null;
+  const q = askTidy(st.q).slice(0, 300) || (st.cmp ? "" : askQs(t)[0]);
+  const cmp = st.cmp ? (peer && peer !== t ? L(`قارنلي بين ${t} و${peer} في السعر والدرجة والمالية والمخاطر.`, `Compare ${t} and ${peer} on price, score, financials and risks.`) : L(`قارنلي ${t} بسهم شبهه من نفس القطاع.`, `Compare ${t} with a similar stock in its sector.`)) : "";
+  const nm = e => askTidy(e && e.querySelector(".nm")?.textContent).slice(0, 60);
+  const block = (k, e, f) => `${k}${nm(e) ? ` (${nm(e)})` : ""}:\n${f.map(x => "- " + x).join("\n")}`;
+  const fa = el ? askFacts(el) : [], fb = other ? askFacts(other) : [];
+  const rule = L("جاوبني بالمصري البسيط وابدأ بالإجابة على طول. اعتمد على أرقام BessHawk دي، ولو محتاج معلومة مش فيها دوّر على الويب واكتب مصدرها وتاريخها، ولو مش لاقيها قول كده. شرح ومقارنة بس: من غير نصيحة شراء أو بيع ومن غير توقع للسعر. لو سؤالي «أشتري؟» اشرحلي الأرقام والمخاطر وسيب القرار ليا.",
+    "Answer in plain English and start with the answer. Rely on these BessHawk numbers; if you need something that is not here, search the web and give its source and date, and say so if you can't find it. Explain and compare only: no advice to buy or sell and no price prediction. If I ask “should I buy?”, explain the numbers and risks and leave the decision to me.");
+  const make = () => [[cmp, q].filter(Boolean).join(" "),
+    `${L("السهم", "Stock")}: ${t} · ${eg ? L("البورصة المصرية", "Egyptian Exchange") : L("البورصة الأمريكية", "US market")}\n${L("بيانات BessHawk", "BessHawk data")} · ${askTidy($("staleBar")?.textContent).slice(0, 200)}`,
+    fa.length ? block(t, el, fa) : "",
+    st.cmp && peer && peer !== t ? (fb.length ? block(peer, other, fb) : L(`${peer} مش على اللوحة دلوقتي، فدوّر على أرقامه.`, `${peer} is not on the board right now, so look its numbers up.`)) : "",
+    rule].filter(Boolean).join("\n\n");
+  let out = make();
+  while (askURL(out).length > ASK_MAX && fa.length + fb.length > 2) { (fb.length > fa.length ? fb : fa).pop(); out = make(); }
+  return out;
+}
+const askURL = txt => "https://claude.ai/new?q=" + encodeURIComponent(txt);
+function askHTML(t) {
+  const st = askSt(t), T = `<bdi>${esc(t)}</bdi>`;
+  return `<details class="askhawk" data-ask="${esc(t)}"${st.open ? " open" : ""}><summary><img src="icon-192.png" alt="" loading="lazy"><span>${L("اسأل الصقر عن", "Ask the Hawk about")} ${T}</span></summary><div>
+    <div class="askqs">${askQs(t).map(q => `<button type="button" data-askq="${esc(q)}" aria-pressed="${!st.cmp && st.q === q}">${esc(q)}</button>`).join("")}<button type="button" data-askcmp aria-pressed="${st.cmp}">${L("قارنه بسهم تاني", "Compare it")}</button></div>
+    <input type="text" data-askpeer maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="${L("رمز السهم التاني", "The other ticker")}" placeholder="${L("رمز السهم التاني", "The other ticker")}" value="${esc(st.peer)}"${st.cmp ? "" : " hidden"}>
+    <input type="text" data-askin maxlength="300" autocomplete="off" enterkeyhint="go" aria-label="${L("سؤالك", "Your question")}" placeholder="${L("أو اكتب سؤالك…", "Or type your question…")}" value="${esc(st.q)}">
+    <a class="readchat" data-askgo href="https://claude.ai/new" target="_blank" rel="noopener">${L("اسأل في Claude", "Ask in Claude")}</a>
+    <p class="small">${L("بيفتح Claude والسؤال وأرقام الكارت مكتوبين. دوس إرسال. شرح بس، مش نصيحة شراء أو بيع.", "Opens Claude with your question and the card's numbers filled in. Press send. Explanation only, not advice to buy or sell.")}</p></div></details>`;
+}
+/* الكروت بتترسم من أماكن كتير (لوحة، جاينرز، بانش، مصري، تفاصيل)، فالخانة بتتضاف بعد أي رسمة بدل ما تتكرر في كل كارت */
+function askMount() {
+  if (state.tab === "trades" || state.tab === "acc") return;
+  for (const el of $("list").querySelectorAll(".pick, details.card")) {
+    if (el.querySelector(".askhawk")) continue;
+    const t = askTicker(el); if (!t) continue;
+    (el.matches("details.card") ? el.querySelector(".body") || el : el).insertAdjacentHTML("beforeend", askHTML(t));
+  }
+  if (askFocus && !askFocus.el.isConnected) {   /* اللوحة اترسمت وهو بيكتب: المؤشر يرجع مكانه */
+    const b = [...$("list").querySelectorAll(".askhawk")].find(x => x.dataset.ask === askFocus.t), i = b && b.querySelector(askFocus.sel), at = askFocus.at;
+    askFocus = null;
+    if (i && !i.hidden) { i.focus({ preventScroll: true }); try { i.setSelectionRange(at, at); } catch (e) {} }
+  }
+}
+if (window.MutationObserver) new MutationObserver(askMount).observe($("list"), { childList: true, subtree: true });
+$("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
+const askMark = e => { const i = e.target.closest?.("[data-askin],[data-askpeer]"); askFocus = i ? { el: i, t: i.closest(".askhawk").dataset.ask, sel: i.matches("[data-askin]") ? "[data-askin]" : "[data-askpeer]", at: i.selectionStart ?? i.value.length } : null; };
+document.addEventListener("focusin", askMark);
+document.addEventListener("pointerdown", askMark);
+/* window في مرحلة الـcapture: قبل مستمعين اللوحة، عشان الدوسة هنا ما تتقريش كأنها على الكارت */
+window.addEventListener("input", e => {
+  const b = e.target.closest?.(".askhawk"); if (!b) return;
+  e.stopPropagation(); askMark(e);
+  const st = askSt(b.dataset.ask);
+  if (e.target.matches("[data-askpeer]")) st.peer = e.target.value; else st.q = e.target.value;
+  b.querySelectorAll("[data-askq]").forEach(x => x.setAttribute("aria-pressed", String(!st.cmp && x.dataset.askq === st.q)));
+}, true);
+window.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("[data-askin],[data-askpeer]")) { e.preventDefault(); e.target.closest(".askhawk").querySelector("[data-askgo]").click(); } }, true);
+window.addEventListener("click", e => {
+  const b = e.target.closest?.(".askhawk"); if (!b) return;
+  e.stopPropagation();
+  const st = askSt(b.dataset.ask), q = e.target.closest("[data-askq]"), c = e.target.closest("[data-askcmp]"), go = e.target.closest("[data-askgo]");
+  if (go) {   /* اللينك بيتكتب وقت الدوسة، وبعدها المتصفح بيفتحه عادي */
+    const txt = askText(b.dataset.ask); go.href = askURL(txt);
+    try { navigator.clipboard.writeText(txt).catch(() => {}); } catch (er) {}
+    return;
+  }
+  if (!q && !c) return;
+  const i = b.querySelector("[data-askin]"), p = b.querySelector("[data-askpeer]");
+  if (c) { st.cmp = !st.cmp; if (st.cmp && askQs(b.dataset.ask).includes(st.q)) st.q = ""; } else { st.cmp = false; st.q = q.dataset.askq; }
+  i.value = st.q; p.hidden = !st.cmp;
+  b.querySelectorAll("[data-askq]").forEach(x => x.setAttribute("aria-pressed", String(!st.cmp && x.dataset.askq === st.q)));
+  b.querySelector("[data-askcmp]").setAttribute("aria-pressed", String(st.cmp));
+  if (st.cmp) p.focus();
+}, true);
 $("readBox").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "readPass") $("readBox").querySelector("[data-readpass]").click(); });
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
