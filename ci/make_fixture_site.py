@@ -69,6 +69,9 @@ for _t, _px in [("REFA", 100.0)] + [("ZZ%03d" % i, 20.0 + i % 50) for i in range
                "sources": ["fixture"]}, open(os.path.join(api, "fund", _t + ".json"), "w"))
 json.dump({"generated_at": gen, "bars": bars(10.0, 40), "atr14": 0.3, "ma50": 9.8, "ma200": None, "sources": ["fixture"]},
           open(os.path.join(api, "egx", "tech", egx_rows[0]["ticker"] + ".json"), "w"))
+# بيان اقتصادي بعد 45 دقيقة: رقم الجرس والتنبيه يتجربوا على الصفحة
+due = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=45)
+us["econ"] = {"at": due.isoformat(), "events": [{"at": due.isoformat(), "key": "cpi", "values": [{"m": "yy", "u": "%", "actual": None, "last": 3.1}]}]}
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
 json.dump({"generated_at": gen, "updated_et": asof, "rows": [{"t": r["ticker"], "price": r["price"]} for r in rows]},

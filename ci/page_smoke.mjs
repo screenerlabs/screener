@@ -132,22 +132,25 @@ try {
     const el = () => vis().find(e => e.querySelector('span.tk').textContent.trim() === t);
     const n = vis().length, rows = list.querySelectorAll('.pick.qd>.q').length, short = el().innerText;
     const tv = el().querySelector('.q a').href, paper = !!el().querySelector('.q [data-paper]');
+    const cash = [...el().querySelectorAll('.q2 b')].map(b => b.textContent).join(' ');
     el().querySelector('.qid').click(); await wait();
-    const open = vis().length, text = el().innerText;
+    const open = vis().length, text = el().innerText, amt = k => el().querySelector(`[data-${k}]`).textContent;
+    const money = [cash.includes(amt('gain')), cash.includes(amt('loss').replace('−', '-'))].join();
     render(); await wait();
     const kept = vis().length === 1 && !!el();
     list.querySelector('.qback').click(); await wait();
-    return { n, rows, short, tv, paper, open, text, kept, back: vis().length };
+    return { n, rows, short, money, tv, paper, open, text, kept, back: vis().length };
   }, REF.ticker);
   ok(row && row.n > 0 && row.rows === row.n, `every card is a compact row (${row && row.rows}/${row && row.n})`);
   ok(row && [REF.target, REF.stop].every(v => row.short.includes(Number(v).toFixed(2))) && row.paper && row.tv.includes('tradingview.com'), 'the row shows the published target and stop, the paper-trade button and the TradingView link');
   ok(row && row.open === 1 && row.kept && row.back === row.n, `tapping a row opens that stock alone, it survives a redraw, and back restores the list (${row && [row.open, row.kept, row.back]})`);
+  ok(row && row.money === 'true,true', `the row's gain and loss are the card's own amounts (${row && row.money})`);
   // ---- علامة الخبر بتفتح الخبر وشرحه من غير ما تفتح الكارت، وقفل الصفقة بيسأل على السعر ----
   const act = await safeEval(a.p, async t => {
     const wait = () => new Promise(r => setTimeout(r, 200)), $ = id => document.getElementById(id), list = $('list');
     const sheet = $('sheet'), el = () => [...list.querySelectorAll('.pick')].find(e => e.querySelector('span.tk').textContent.trim() === t);
     el().querySelector('[data-qnews]').click(); await wait();
-    const news = { open: sheet.open, text: $('sheetBody').innerText, link: !!$('sheetBody').querySelector('a[href="https://example.com/story"]'), kind: $('sheetBody').querySelector('[data-newsx]')?.dataset.newsx, card: !!list.querySelector('.qback') };
+    const tag = el().querySelector('.q .qn i').textContent, news = { tag, open: sheet.open, text: $('sheetBody').innerText, link: !!$('sheetBody').querySelector('a[href="https://example.com/story"]'), kind: $('sheetBody').querySelector('[data-newsx]')?.dataset.newsx, card: !!list.querySelector('.qback') };
     sheet.close();
     el().querySelector('.q [data-paper]').click(); await wait();
     document.querySelector('.tab[data-k=trades]').click(); await wait();
@@ -165,8 +168,16 @@ try {
     return { news, asked, blank, calc, done, left };
   }, REF.ticker);
   ok(act && act.news.open && act.news.kind === 'contract' && act.news.link && act.news.text.includes('Fixture wins supply contract') && !act.news.card, `the news tag opens the story, its link and its explanation, not the card (${act && act.news.kind})`);
+  ok(act && act.news.tag === 'إيجابي', `the news tag says whether the story is positive, negative or neutral (${act && act.news.tag})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
+  // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----
+  const bell = await safeEval(a.p, async () => {
+    const b = document.getElementById('bellBtn'), d = document.getElementById('sheet'), out = { n: b.dataset.n, on: b.classList.contains('dotted') };
+    b.click(); out.text = d.innerText; d.querySelector('[data-econgo]')?.click(); await new Promise(r => setTimeout(r, 300));
+    out.shut = !d.open; out.tab = document.querySelector('.tab[aria-selected=true]')?.dataset.k; return out;
+  });
+  ok(bell && bell.on && bell.n === '1' && bell.text.includes('CPI') && bell.shut && bell.tab === 'all', `the bell counts data due within the hour, explains it and opens the Market tab (${bell && bell.n})`);
   // ---- تاب «السوق»: النبذة بتتفتح في أي وضع من غير ما الوضع يتغيّر، والتابات تحت بتاعة الوضع بس ----
   const mkt = await safeEval(a.p, async () => {
     const wait = () => new Promise(r => setTimeout(r, 300)), sel = document.getElementById('stratSel'), out = {};
