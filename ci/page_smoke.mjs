@@ -42,9 +42,10 @@ const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sa
 /* خبر ثابت للسهم المرجعي، عشان دوسة علامة الخبر تتجرب من غير ما تعتمد على أخبار اليوم */
 const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, tickers: { [REF.ticker]: { items: [{ headline: 'Fixture wins supply contract', link: 'https://example.com/story', source: 'Test', at: '2026-01-02T10:00:00Z' }] } } });
 
-async function open() {
+async function open(now) {
   const ctx = await browser.createBrowserContext();          // جهاز جديد: مفيش localStorage ولا نسخة محفوظة
   const p = await ctx.newPage();
+  if (now) await p.evaluateOnNewDocument(t => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }, Date.parse(now));
   await p.setRequestInterception(true);
   p.on('request', r => r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
   const errs = [], navs = [];
@@ -264,6 +265,18 @@ try {
   }
   await a.p.evaluate(() => { const st = document.getElementById('sa-test'); if (st) st.remove(); });
   await a.ctx.close();
+
+  // ---- يوم إجازة البورصة: مكتوب فوق في كل مود إن السوق مقفول والأسعار من أنهي جلسة، ومفيش كلام «النهارده» عن السوق ----
+  const [hol, day] = await Promise.all([open('2026-12-25T15:00:00Z'), open('2026-12-22T16:00:00Z')]);
+  for (const m of ['simple', 'advanced', 'fade']) {
+    await hol.p.select('#stratSel', m); await sleep(800);
+    const h = await safeEval(hol.p, () => ({ note: document.getElementById('closedNote').innerText, text: document.body.innerText }));
+    ok(h && /مقفولة النهارده/.test(h.note) && /الاثنين 28 ديسمبر/.test(h.note), `${m}: a market holiday is announced with the next session`);
+    ok(h && !/السوق النهارده|صيد النهارده|500 النهارده/.test(h.text), `${m}: a market holiday is not described as a session of today`);
+  }
+  ok(hol.errs.length === 0, 'no JavaScript error on a market holiday');
+  ok((await safeEval(day.p, () => document.getElementById('closedNote').innerText)) === '', 'an open day shows no closed-market note');
+  await hol.ctx.close(); await day.ctx.close();
 
   // ---- 4: الملف المنشور مش موجود: لازم الصفحة تقول كده ----
   const scan = path.join(SITE, 'data/api/scan.json');
