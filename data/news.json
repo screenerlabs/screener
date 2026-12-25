@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T20:59:58Z",
+ "generated_at": "2026-12-25T21:38:59Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T20:59:58Z"
+  "fetchedAt": "2026-12-25T21:38:59Z"
  },
- "updated": "2026-12-25T15:59:58.107055-05:00",
+ "updated": "2026-12-25T16:38:59.373909-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -46,12 +46,50 @@
    "note": null,
    "name": "Kimco Realty Corporation"
   },
-  "ED": {
+  "CUBE": {
+   "items": [
+    {
+     "at": "2026-12-21T12:55:28+00:00",
+     "headline": "Mizuho Upgrades CubeSmart to Outperform, Raises Price Target to $47",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ميزوهو رفع تقييم السهم لأداء أفضل من السوق والسعر المستهدف لـ47 دولار. ده رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock to Outperform and raised its target to $47. It is one analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-21T06:34:45+00:00",
+     "headline": "CubeSmart stock rating upgraded by Mizuho on self-storage outlook, price target raised to $47",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ميزوهو رفع تقييم السهم بسبب نظرته لقطاع التخزين الذاتي، ورفع السعر المستهدف لـ47 دولار. رأي محلل واحد.",
+      "why_en": "Mizuho upgraded the stock on its self-storage outlook and raised its target to $47. It is one analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-21T12:55:28+00:00",
+   "note": null,
+   "name": "CubeSmart"
+  },
+  "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
+   "name": "Payoneer Global Inc."
   },
   "ADC": {
    "items": [],
@@ -59,6 +97,53 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
+  },
+  "AAPL": {
+   "items": [
+    {
+     "at": "2026-12-25T16:30:23+00:00",
+     "headline": "How Apple Stacks Up Against Dell Technologies And Seagate Technology",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64440836/how-apple-stacks-up-against-dell-technologies-and-seagate-technology"
+    },
+    {
+     "at": "2026-12-24T21:20:02+00:00",
+     "headline": "Apple's New Way to Pay for an iPhone Could Keep Upgrades Coming in 2027",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/apples-new-way-pay-iphone-could-keep-upgrades-coming-2027"
+    },
+    {
+     "at": "2026-12-24T17:30:50+00:00",
+     "headline": "Kevin Simpson On CNBC Sells Covered Calls On Apple",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64437320/kevin-simpson-cnbc-sells-covered-calls-apple"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-25T16:30:23+00:00",
+   "note": null,
+   "name": "Apple Inc."
+  },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
+  },
+  "CTRE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CareTrust REIT, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
   },
   "ALL": {
    "items": [],
@@ -74,12 +159,33 @@
    "note": "no news in the last 7 days",
    "name": "Royalty Pharma plc"
   },
-  "TTE": {
+  "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "TotalEnergies SE"
+   "name": "Brixmor Property Group Inc."
+  },
+  "REXR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Rexford Industrial Realty, Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
   },
   "VRNS": {
    "items": [
@@ -104,19 +210,42 @@
    "note": null,
    "name": "Varonis Systems, Inc."
   },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
+  "CUZ": {
+   "items": [
+    {
+     "at": "2026-12-21T01:06:39+00:00",
+     "headline": "Upcoming Dividend Run For CUZ?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
+      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T01:06:39+00:00",
+   "note": null,
+   "name": "Cousins Properties Incorporated"
   },
-  "ZTO": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Performance Food Group Company"
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sotera Health Company"
   },
   "TRV": {
    "items": [],
@@ -132,22 +261,28 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
-  "FTV": {
+  "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
+   "name": "ZTO Express (Cayman) Inc."
   },
-  "EPD": {
+  "MNST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+   "name": "Monster Beverage Corporation"
   },
   "LIND": {
    "items": [
+    {
+     "at": "2026-12-25T09:07:00+00:00",
+     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5"
+    },
     {
      "at": "2026-12-23T16:01:25+00:00",
      "headline": "Lindblad sets plans to expand its fleet with the buyout looming",
@@ -177,55 +312,19 @@
       "at": "2026-12-24T13:12:05+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-22T00:20:02+00:00",
-     "headline": "Lindblad Expeditions: 3 Key Takeaways for Long-Term Investors",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/lindblad-expeditions-3-key-takeaways-long-term-investors",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي للمستثمرين على المدى الطويل عن الشركة. العنوان مفيهوش حدث جديد.",
-      "why_en": "An opinion piece on the company for long-term investors. The headline reports no new event.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 3,
-   "newest": "2026-12-23T16:01:25+00:00",
+   "count": 4,
+   "newest": "2026-12-25T09:07:00+00:00",
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "MFC": {
+  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
-  "SBLK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Star Bulk Carriers Corp."
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
+   "name": "Option Care Health, Inc."
   },
   "BILL": {
    "items": [],
@@ -271,64 +370,19 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
-  "CUBE": {
-   "items": [
-    {
-     "at": "2026-12-21T12:55:28+00:00",
-     "headline": "Mizuho Upgrades CubeSmart to Outperform, Raises Price Target to $47",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64333076/mizuho-upgrades-cubesmart-outperform-raises-price-target-47",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ميزوهو رفع تقييم السهم لأداء أفضل من السوق والسعر المستهدف لـ47 دولار. ده رأي محلل واحد.",
-      "why_en": "Mizuho upgraded the stock to Outperform and raised its target to $47. It is one analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-21T06:34:45+00:00",
-     "headline": "CubeSmart stock rating upgraded by Mizuho on self-storage outlook, price target raised to $47",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/cubesmart-stock-rating-upgraded-by-mizuho-on-selfstorage-outlook-price-target-raised-to-47-93CH-5097520",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ميزوهو رفع تقييم السهم بسبب نظرته لقطاع التخزين الذاتي، ورفع السعر المستهدف لـ47 دولار. رأي محلل واحد.",
-      "why_en": "Mizuho upgraded the stock on its self-storage outlook and raised its target to $47. It is one analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-21T12:55:28+00:00",
-   "note": null,
-   "name": "CubeSmart"
-  },
-  "NWSA": {
+  "FR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "News Corporation"
+   "name": "First Industrial Realty Trust, Inc."
   },
-  "DRH": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DiamondRock Hospitality Company"
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "LIN": {
    "items": [],
@@ -344,32 +398,6 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
-  "SAP": {
-   "items": [
-    {
-     "at": "2026-12-22T12:58:39+00:00",
-     "headline": "SAP Stock Ticks Up as Software Giant Enters Exclusive Talks for AI Excel Rival Pigment - TipRanks",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaTd5SFFNaUttMlJjTGFqY0Y3cXgzdWhBY3l6WnhxTUxTU3JLSXhjWnFKMDNpRU5IYXlIdzVqNlZINWZmTy1hSXJNMllUYjJrUG1PY1lYQnNNc3J6am84LTluLTkwTlhfNFZIYTR1V0VvNDNhTHdUS2VXQ1c4WGhEUWt2T1I1ZVNmckUyWHJGZHZTU0xwdFgxVTJjUllKUVlxeXg5aF9pOUFuTFdZWS1hZGZwcms1UmM?oc=5"
-    },
-    {
-     "at": "2026-12-22T09:57:10+00:00",
-     "headline": "SAP Eyes AI Planning Platform Used by Anthropic and Uber",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m-a/26/12/64366453/sap-eyes-ai-planning-platform-used-by-anthropic-and-uber"
-    },
-    {
-     "at": "2026-12-22T08:19:58+00:00",
-     "headline": "SAP in talks to acquire AI planning firm Pigment",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/stock-market-news/sap-in-talks-to-acquire-ai-planning-firm-pigment-93CH-5099661"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-22T12:58:39+00:00",
-   "note": null,
-   "name": "SAP SE"
-  },
   "DTE": {
    "items": [],
    "count": 0,
@@ -377,65 +405,12 @@
    "note": "no news in the last 7 days",
    "name": "DTE Energy Company"
   },
-  "OPCH": {
+  "VNO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "HLT": {
-   "items": [
-    {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر دعائي عن فندق واحد.",
-      "why_en": "A promotional item about one hotel.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
-   "note": null,
-   "name": "Hilton Worldwide Holdings Inc."
-  },
-  "PYPL": {
-   "items": [
-    {
-     "at": "2026-12-23T17:00:53+00:00",
-     "headline": "TD Cowen Maintains Hold on PayPal Holdings, Lowers Price Target to $59",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64410733/td-cowen-maintains-hold-paypal-holdings-lowers-price-target-59",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 59 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
-      "why_en": "TD Cowen cut its price target to $59 and kept its Hold rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T17:00:53+00:00",
-   "note": null,
-   "name": "PayPal Holdings, Inc."
-  },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
+   "name": "Vornado Realty Trust"
   },
   "GILD": {
    "items": [
@@ -490,6 +465,52 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
+  "HLT": {
+   "items": [
+    {
+     "at": "2026-12-22T14:03:00+00:00",
+     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "خبر دعائي عن فندق واحد.",
+      "why_en": "A promotional item about one hotel.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T14:03:00+00:00",
+   "note": null,
+   "name": "Hilton Worldwide Holdings Inc."
+  },
+  "PYPL": {
+   "items": [
+    {
+     "at": "2026-12-23T17:00:53+00:00",
+     "headline": "TD Cowen Maintains Hold on PayPal Holdings, Lowers Price Target to $59",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64410733/td-cowen-maintains-hold-paypal-holdings-lowers-price-target-59",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "بنك TD Cowen خفّض السعر المستهدف لـ 59 دولار وساب التقييم Hold زي ما هو. العنوان مش بيقول السبب.",
+      "why_en": "TD Cowen cut its price target to $59 and kept its Hold rating. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T17:00:53+00:00",
+   "note": null,
+   "name": "PayPal Holdings, Inc."
+  },
   "PAYX": {
    "items": [
     {
@@ -542,6 +563,20 @@
    "newest": "2026-12-24T17:05:52+00:00",
    "note": null,
    "name": "Paychex, Inc."
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
   },
   "UNP": {
    "items": [
@@ -642,77 +677,19 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
-  "PM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Philip Morris International Inc."
-  },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "CUZ": {
+  "CZR": {
    "items": [
     {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-24T17:39:00+00:00",
+     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5"
     }
    ],
    "count": 1,
-   "newest": "2026-12-21T01:06:39+00:00",
+   "newest": "2026-12-24T17:39:00+00:00",
    "note": null,
-   "name": "Cousins Properties Incorporated"
+   "name": "Caesars Entertainment, Inc."
   },
   "SGLY": {
    "items": [],
@@ -782,7 +759,16 @@
      "at": "2026-12-25T17:58:06+00:00",
      "headline": "NextEra Is the Quiet Winner in Ares’ $11-a-Unit XPLR Buyout",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/nextera-quiet-winner-ares-11-175806635.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nextera-quiet-winner-ares-11-175806635.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن استفادة NextEra من صفقة شراء Ares لوحدات XPLR بـ11 دولار كاش. التركيز على NextEra، والصفقة نفسها معلنة قبل المقال.",
+      "why_en": "An opinion piece on how NextEra gains from Ares buying XPLR units for $11 in cash. The focus is NextEra, and the deal was already announced.",
+      "basis": "article",
+      "at": "2026-12-25T21:11:19+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-25T12:10:13+00:00",
@@ -1359,24 +1345,9 @@
       "at": "2026-12-24T17:12:36+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-21T21:27:02+00:00",
-     "headline": "Bitdeer Technologies Acquires Texas Power Site",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/bitdeer-technologies-acquires-texas-power-212702519.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "الشركة اشترت موقع طاقة في تكساس. العنوان مش بيقول السعر ولا القدرة الكهربائية.",
-      "why_en": "The company acquired a power site in Texas. The headline gives no price or power capacity.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 4,
+   "count": 2,
    "newest": "2026-12-25T08:44:35+00:00",
    "note": null,
    "name": "Bitdeer Technologies Group",
