@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T18:46:51Z",
+ "generated_at": "2026-12-25T19:43:42Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T18:46:51Z"
+  "fetchedAt": "2026-12-25T19:43:42Z"
  },
- "updated": "2026-12-25T13:46:51.354545-05:00",
+ "updated": "2026-12-25T14:43:42.421102-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -16,6 +16,13 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
+  "VLTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Veralto Corporation"
+  },
   "KIM": {
    "items": [
     {
@@ -38,13 +45,6 @@
    "newest": "2026-12-21T11:50:00+00:00",
    "note": null,
    "name": "Kimco Realty Corporation"
-  },
-  "VLTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Veralto Corporation"
   },
   "CUBE": {
    "items": [
@@ -84,6 +84,13 @@
    "note": null,
    "name": "CubeSmart"
   },
+  "PAYO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Payoneer Global Inc."
+  },
   "ADC": {
    "items": [],
    "count": 0,
@@ -119,19 +126,19 @@
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
   },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
   "RPRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Royalty Pharma plc"
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
   },
   "REXR": {
    "items": [],
@@ -146,6 +153,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
   },
   "VRNS": {
    "items": [
@@ -170,6 +184,29 @@
    "note": null,
    "name": "Varonis Systems, Inc."
   },
+  "CUZ": {
+   "items": [
+    {
+     "at": "2026-12-21T01:06:39+00:00",
+     "headline": "Upcoming Dividend Run For CUZ?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
+      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T01:06:39+00:00",
+   "note": null,
+   "name": "Cousins Properties Incorporated"
+  },
   "PFGC": {
    "items": [],
    "count": 0,
@@ -177,12 +214,12 @@
    "note": "no news in the last 7 days",
    "name": "Performance Food Group Company"
   },
-  "ZTO": {
+  "SHC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Sotera Health Company"
   },
   "TRV": {
    "items": [],
@@ -190,6 +227,27 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Travelers Companies, Inc."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vivmark Residential"
   },
   "LIND": {
    "items": [
@@ -244,27 +302,6 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "SBLK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Star Bulk Carriers Corp."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
-  },
   "OPCH": {
    "items": [],
    "count": 0,
@@ -279,12 +316,12 @@
    "note": "no news in the last 7 days",
    "name": "Manulife Financial Corporation"
   },
-  "MNST": {
+  "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
+   "name": "ZTO Express (Cayman) Inc."
   },
   "BILL": {
    "items": [],
@@ -292,6 +329,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
+  },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
   },
   "LNT": {
    "items": [
@@ -316,20 +367,6 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
-  "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
-  },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
   "FR": {
    "items": [],
    "count": 0,
@@ -337,19 +374,12 @@
    "note": "no news in the last 7 days",
    "name": "First Industrial Realty Trust, Inc."
   },
-  "DRH": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DiamondRock Hospitality Company"
-  },
-  "DTE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DTE Energy Company"
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "LIN": {
    "items": [],
@@ -365,12 +395,12 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
-  "BMRN": {
+  "DTE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
+   "name": "DTE Energy Company"
   },
   "VNO": {
    "items": [],
@@ -568,6 +598,36 @@
    "note": null,
    "name": "Union Pacific Corporation"
   },
+  "DLR": {
+   "items": [
+    {
+     "at": "2026-12-21T12:00:37+00:00",
+     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "Cantor Fitzgerald نزّل السعر المستهدف لـDigital Realty إلى 205 دولار وساب تقييمه الإيجابي زي ما هو. العنوان مش بيذكر السبب.",
+      "why_en": "Cantor Fitzgerald cut its price target on Digital Realty to $205 and kept its Overweight rating. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T12:00:37+00:00",
+   "note": null,
+   "name": "Digital Realty Trust, Inc."
+  },
+  "VIK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viking Holdings Ltd"
+  },
   "INCY": {
    "items": [
     {
@@ -635,79 +695,12 @@
    "note": null,
    "name": "Caesars Entertainment, Inc."
   },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
-  "DLR": {
-   "items": [
-    {
-     "at": "2026-12-21T12:00:37+00:00",
-     "headline": "Cantor Fitzgerald Maintains Overweight on Digital Realty Trust, Lowers Price Target to $205",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64331414/cantor-fitzgerald-maintains-overweight-digital-realty-trust-lowers-price-target-205",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "Cantor Fitzgerald نزّل السعر المستهدف لـDigital Realty إلى 205 دولار وساب تقييمه الإيجابي زي ما هو. العنوان مش بيذكر السبب.",
-      "why_en": "Cantor Fitzgerald cut its price target on Digital Realty to $205 and kept its Overweight rating. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T12:00:37+00:00",
-   "note": null,
-   "name": "Digital Realty Trust, Inc."
-  },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
   "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
-  },
-  "CUZ": {
-   "items": [
-    {
-     "at": "2026-12-21T01:06:39+00:00",
-     "headline": "Upcoming Dividend Run For CUZ?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
-      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T01:06:39+00:00",
-   "note": null,
-   "name": "Cousins Properties Incorporated"
   },
   "SGLY": {
    "items": [],
