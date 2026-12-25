@@ -4,7 +4,7 @@
 سكرينر البورصة المصرية (EGX)
 - القائمة والأسعار والقوائم المالية: TradingView (scanner.egypt) — طلب واحد يرجّع كل السوق.
 - تاريخ الأسعار (شموع) للمستويات والمحاكاة: Yahoo Finance برمز .CA (COMI.CA).
-- مؤشر EGX30: TradingView.
+- مؤشرات EGX30 وEGX100: TradingView.
 مصادر البورصة المصرية نفسها ومباشر وInvesting وأراب فاينانس محجوبة عن السيرفر
 (الموقع بيحمي نفسه بـ JS/bot protection، وبيقفل الطلبات الآلية)، فبنستخدم مصدر يقرأ فعلاً.
 أي حقل مش متاح بنرجّعه null، والصفحة بتعرضه "—".
@@ -69,6 +69,37 @@ def tv_scan(limit=300):
     return out
 
 
+INDICES = (("EGX 30", "EGX:EGX30"), ("EGX 100", "EGX:EGX100EWI"))   # EGX100 المنشور من البورصة = EWI (متساوي الأوزان)
+HIST_DAYS = 30
+
+
+def index_tiles(all_idx, prev, date):
+    """المؤشرات اللي بتظهر فوق وفي تاب السوق، كل واحد باتجاهه لوحده.
+    المصدر مش بيدي تاريخ للمؤشرات، فالرسمة بتتجمع من إقفالات الملف المنشور قبل كده: إقفال لكل جلسة."""
+    old = {t.get("name"): t.get("hist") or [] for t in prev or []}
+    out = []
+    for name, _ in INDICES:
+        d = (all_idx or {}).get(name) or {}
+        close = num(d.get("close"))
+        if close is None:
+            continue
+        hist = sorted([h for h in old.get(name, []) if h[0] < date] + [[date, r2(close)]])[-HIST_DAYS:]
+        m50, m200, c1, c5 = (num(d.get(k)) for k in ("ma50", "ma200", "chg", "chg5"))
+        out.append({"name": name, "close": r2(close), "chg": r2(c1), "chg5": r2(c5), "chg20": r2(num(d.get("chg1m"))),
+                    "ma50": r2(m50), "ma200": r2(m200), "state": bh_regime.state(close, m50, m200, c1, c5),
+                    "hist": hist, "spark": [h[1] for h in hist]})
+    return out
+
+
+def prev_tiles(path):
+    """مؤشرات آخر لوحة منشورة (الموقع بيترجع قبل الفحص). مفيش ملف أو ملف قديم = قايمة فاضية."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return (json.load(f).get("regime") or {}).get("indices") or []
+    except (OSError, ValueError):
+        return []
+
+
 def index_regime(idx):
     """حالة السوق المصري بنفس حساب الأمريكي: المستوى مقابل متوسط 50 و200 + حركة 5 جلسات + حركة النهارده."""
     lv, m50, m200 = num(idx.get("close")), num(idx.get("ma50")), num(idx.get("ma200"))
@@ -79,17 +110,26 @@ def index_regime(idx):
             "note": "من EGX30 — بيانات TradingView (بتتأخر 15 دقيقة وقت الجلسة)"}
 
 
-def tv_index():
-    body = {"symbols": {"tickers": ["EGX:EGX30"]}, "options": {"lang": "en"},
+def tv_indices():
+    """كل مؤشرات INDICES في طلب واحد. مؤشر مش راجع = مش موجود في القاموس."""
+    body = {"symbols": {"tickers": [t for _, t in INDICES]}, "options": {"lang": "en"},
             "columns": ["name", "description", "close", "change", "Perf.5D", "Perf.1M", "volume", "SMA50", "SMA200"]}
+    out = {}
     try:
         r = requests.post(TV, headers=UA, json=body, timeout=20)
-        d = r.json()["data"][0]["d"]
-        return {"name": "EGX30", "desc": d[1], "close": num(d[2]), "chg": num(d[3]),
-                "chg5": num(d[4]), "chg1m": num(d[5]), "ma50": num(d[7]), "ma200": num(d[8])}
+        r.raise_for_status()
+        got = {x["s"]: x["d"] for x in r.json().get("data") or []}
+        for name, sym in INDICES:
+            d = got.get(sym)
+            if d:
+                out[name] = {"name": name.replace(" ", ""), "desc": d[1], "close": num(d[2]), "chg": num(d[3]),
+                             "chg5": num(d[4]), "chg1m": num(d[5]), "ma50": num(d[7]), "ma200": num(d[8])}
     except Exception as e:
-        log(f"  مؤشر EGX30 مش متاح: {e}")
-        return {"name": "EGX30", "close": None, "chg": None, "chg1m": None}
+        log(f"  مؤشرات البورصة المصرية مش متاحة: {e}")
+    for name, _ in INDICES:
+        if name not in out:
+            log(f"  مؤشر {name} مش متاح")
+    return out
 
 
 def session_state(now):
@@ -414,7 +454,7 @@ def _near(levels, price, side):
     return r2(min(c)) if c else None
 
 
-def api_scan(rows, idx, now, moves=None):
+def api_scan(rows, idx, now, moves=None, all_idx=None, prev=None):
     state, note = session_state(now)
     # جلسة الملف من وقت بيانات TradingView نفسها، مش من ساعة التشغيل
     cur, phase = bh_session.current("EGX", now)
@@ -470,7 +510,7 @@ def api_scan(rows, idx, now, moves=None):
             "size": (r.get("egxPlan") or {}).get("size"), "atr": r.get("atr"),
             "rel": r.get("rel"), "dollar20": r.get("dollar"), "noData": not r.get("hasFin"),
         } for r in rows if r.get("grade") in ("A", "B")],
-        "regime": index_regime(idx),
+        "regime": {**index_regime(idx), "indices": index_tiles(all_idx, prev, date)},
         "dayMoves": moves or {"basis": "open", "stale": True, "gainers": [], "losers": [],
                               "note": "مفيش جلسة مفتوحة"},
         "sources": [{"title": "TradingView (EGX)", "url": "https://www.tradingview.com/markets/stocks-egypt/"},
@@ -539,7 +579,8 @@ def main():
         log(f"فشل قراءة قائمة EGX: {e}")
         return
     log(f"  {len(raw)} سهم في السوق")
-    idx = tv_index()
+    all_idx = tv_indices()
+    idx = all_idx.get("EGX 30") or {"name": "EGX30", "close": None, "chg": None, "chg1m": None}
     rows = []
     for tv in raw:
         p, v = num(tv.get("close")), num(tv.get("Value.Traded"))
@@ -580,7 +621,7 @@ def main():
     _state, _ = session_state(now)
     _moves = day_moves(rows, now, _state)
     log(f"  من الافتتاح: {len(_moves['gainers'])} صاعدة، {len(_moves['losers'])} هابطة — {_moves['note']}")
-    publish_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now, _moves), "stamp": stamp()}, rows=out_rows)
+    publish_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now, _moves, all_idx, prev_tiles(os.path.join(base, "scan.json"))), "stamp": stamp()}, rows=out_rows)
     write_json(os.path.join(base, "full.json"), {**stamp(), "asOf": now.strftime("%Y-%m-%d %H:%M"),
                                                  "index": idx, "rows": out_rows})
     log(f"تم: {len(out_rows)} سهم محلَّل، القائمة {len(out_rows)}، EGX30 {idx.get('close')} ({idx.get('chg')}%)")
