@@ -19,6 +19,7 @@ import datetime as dt
 import json
 import time
 import math
+import re
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -63,9 +64,11 @@ CONFIG = {
 }
 
 ALLOWED_EXCHANGES = {"NYQ", "NMS", "NGM", "NCM", "ASE"}   # NYSE و NASDAQ
-# أي رمز/اسم فيه إشارة إلى ETF أو ETN أو warrant أو right أو unit أو OTC → مستبعد
-BAD_WORDS = ("etf", "e.t.f", "etn", "warrant", "right", "unit", "fund", "trust", "index",
-             "notes due", "preferred", "depositary", "adr", "otc")
+# أي اسم فيه إشارة إلى ETF أو ETN أو warrant أو right أو unit أو OTC → مستبعد.
+# كلمة كاملة بس: "unit" كجزء من كلمة كانت بتشيل United (UNH وUPS وUAL)، و"etf" كانت بتشيل Netflix.
+BAD_NAME = re.compile(r"(?<![a-z0-9])(?:etfs?|e\.t\.f|etns?|warrants?|rights?|units?|funds?|index|notes due|"
+                      r"preferred|depositary|adrs?|otc)(?![a-z0-9])")
+TRUST_NAME = re.compile(r"(?<![a-z0-9])trusts?(?![a-z0-9])")
 
 
 def num(x):
@@ -190,7 +193,11 @@ def is_plain_equity(q):
     if any(ch in sym for ch in ".-^="):
         return False
     name = (q.get("longName") or q.get("shortName") or "").lower()
-    return not any(w in name for w in BAD_WORDS)
+    if BAD_NAME.search(name):
+        return False
+    # Trust ممكن يكون شركة (Digital Realty وNorthern Trust) أو وعاء دهب/فضة، وياهو بيسمّي الاتنين EQUITY.
+    # الشركة بس اللي ليها توقعات أرباح.
+    return not TRUST_NAME.search(name) or num(q.get("epsForward")) is not None
 
 
 def build_table(quotes, cfg, avgvol20=None):
