@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-25T13:53:37Z",
+ "generated_at": "2026-12-25T14:46:23Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-25T13:53:37Z"
+  "fetchedAt": "2026-12-25T14:46:23Z"
  },
- "updated": "2026-12-25T08:53:37.472093-05:00",
+ "updated": "2026-12-25T09:46:23.945542-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -129,55 +129,6 @@
    "note": "no news in the last 7 days",
    "name": "TotalEnergies SE"
   },
-  "UNP": {
-   "items": [
-    {
-     "at": "2026-12-23T15:43:26+00:00",
-     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
-      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T15:43:26+00:00",
-   "note": null,
-   "name": "Union Pacific Corporation"
-  },
-  "SHEL": {
-   "items": [
-    {
-     "at": "2026-12-23T16:47:07+00:00",
-     "headline": "Shell secures exploration license offshore Venezuela",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    },
-    {
-     "at": "2026-12-22T21:59:22+00:00",
-     "headline": "Venezuela Grants Shell Exploration License for Offshore Field",
-     "source": "Bloomberg_Markets",
-     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field"
-    },
-    {
-     "at": "2026-12-22T19:54:29+00:00",
-     "headline": "Venezuela's PDVSA Signs Deal With Shell For Natural Gas Exploration At Deltana Este, Venezuelan State TV Reports",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-23T16:47:07+00:00",
-   "note": null,
-   "name": "Shell plc"
-  },
   "OGE": {
    "items": [],
    "count": 0,
@@ -237,6 +188,32 @@
    "newest": "2026-12-23T11:20:02+00:00",
    "note": null,
    "name": "The Coca-Cola Company"
+  },
+  "SHEL": {
+   "items": [
+    {
+     "at": "2026-12-23T16:47:07+00:00",
+     "headline": "Shell secures exploration license offshore Venezuela",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4686300-shell-secures-exploration-license-offshore-venezuela?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-22T21:59:22+00:00",
+     "headline": "Venezuela Grants Shell Exploration License for Offshore Field",
+     "source": "Bloomberg_Markets",
+     "link": "https://www.bloomberg.com/news/articles/2026-12-22/venezuela-grants-shell-exploration-license-for-offshore-field"
+    },
+    {
+     "at": "2026-12-22T19:54:29+00:00",
+     "headline": "Venezuela's PDVSA Signs Deal With Shell For Natural Gas Exploration At Deltana Este, Venezuelan State TV Reports",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64389786/venezuela-s-pdvsa-signs-deal-shell-natural-gas-exploration-deltana-este-venezuelan-state-tv-reports"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-23T16:47:07+00:00",
+   "note": null,
+   "name": "Shell plc"
   },
   "BILL": {
    "items": [],
@@ -342,6 +319,20 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
+  },
+  "SBLK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Star Bulk Carriers Corp."
+  },
   "MAR": {
    "items": [
     {
@@ -355,6 +346,39 @@
    "newest": "2026-12-21T06:00:00+00:00",
    "note": null,
    "name": "Marriott International, Inc."
+  },
+  "BDX": {
+   "items": [
+    {
+     "at": "2026-12-20T03:26:34+00:00",
+     "headline": "News from BD (Becton, Dickinson and Company) - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5"
+    },
+    {
+     "at": "2026-12-19T16:02:46+00:00",
+     "headline": "News from Becton Dickinson - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5"
+    },
+    {
+     "at": "2026-12-19T10:14:48+00:00",
+     "headline": "Becton Dickinson and WuXi Biologics Deepen Strategic Partnership to Accelerate Innovative Product Development and Expand Global Collaboration - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-20T03:26:34+00:00",
+   "note": null,
+   "name": "Becton, Dickinson and Company"
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
   },
   "CUBE": {
    "items": [
@@ -394,46 +418,6 @@
    "note": null,
    "name": "CubeSmart"
   },
-  "NWSA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "News Corporation"
-  },
-  "BDX": {
-   "items": [
-    {
-     "at": "2026-12-20T03:26:34+00:00",
-     "headline": "News from BD (Becton, Dickinson and Company) - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRkgxdTF1dVdwU2ozc3pZTjNUblpfLXFLUWphUzgtYjBvbFZoWlJacHJyRVlZUmZKUG04Q1A4emZIWURidnJhMDdaQjB5NjhYVzRTZHZiUTFiSWpTTnlYcVJLRV95NldDbWxfcnNvZndoaFlpRjFQOVkwTkxKZkdjdGQ5ci01R3BZWkFXdk9DT0tBWDJrTUl3MzJBcGZzQUg3RldN?oc=5"
-    },
-    {
-     "at": "2026-12-19T16:02:46+00:00",
-     "headline": "News from Becton Dickinson - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rUy1IQWdfZHRGVVdka0FWeElleXZsMXVfZmY1cTNaMTB6a2pBUm8tdHdzUE00T2xwYU5iSnpfRXZaNFYwdnlzMnFXZUZ3RW9iSFAxaXBqdDVRNzdSa0E?oc=5"
-    },
-    {
-     "at": "2026-12-19T10:14:48+00:00",
-     "headline": "Becton Dickinson and WuXi Biologics Deepen Strategic Partnership to Accelerate Innovative Product Development and Expand Global Collaboration - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOcm9Od1pTYjFOejB2THdkNW5jT2FCVjlXNmVoUXRkTHR3ZWJzYVl5dUNibTVzeXVxRFZMSG9wN3hrR1M5dnVsZlRZY3MyZy14eS1QdE9zazQyUTBqRHdUZHpNdFphODQ0Q1B5MEFrNWpQTGJDUzJyUlFYa0hCVnBfX1VhdXVlRno4YmJCd2JTQUhPYTRUTXZwOFl4WC16Sk9aV01YbmxpclYxUGpZM3NEeU9oX1N6ejdSVldjR1lNd0d6b3lOclRVYW5qeFF1RzV3WUNJbHFBbWZ6NXlsZUUtRFhGTWZMZ24zZzVRYzdUX2ZXSm0wSU0tSzFVRUd4OGw1OGlqdzB3YXdZc2JTcHk0ZmZRamZuaTA3bjdQR3J3ek5mNG5kaVpqZzV3?oc=5"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-20T03:26:34+00:00",
-   "note": null,
-   "name": "Becton, Dickinson and Company"
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
   "LIN": {
    "items": [],
    "count": 0,
@@ -461,12 +445,12 @@
    "note": null,
    "name": "CSX Corporation"
   },
-  "OKE": {
+  "NWSA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
+   "name": "News Corporation"
   },
   "HLT": {
    "items": [
@@ -498,12 +482,54 @@
    "note": "no news in the last 7 days",
    "name": "The Travelers Companies, Inc."
   },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
+  "CTRE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CareTrust REIT, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
+  },
+  "DRH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DiamondRock Hospitality Company"
+  },
+  "PAYO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Payoneer Global Inc."
+  },
   "PLD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
   },
   "GEHC": {
    "items": [
@@ -525,12 +551,26 @@
    "note": null,
    "name": "GE HealthCare Technologies Inc."
   },
-  "CTRE": {
+  "MLI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
+   "name": "Mueller Industries, Inc."
+  },
+  "MFC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Manulife Financial Corporation"
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
   },
   "GILD": {
    "items": [
@@ -585,6 +625,50 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
+  "UNP": {
+   "items": [
+    {
+     "at": "2026-12-23T15:43:26+00:00",
+     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
+      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T15:43:26+00:00",
+   "note": null,
+   "name": "Union Pacific Corporation"
+  },
+  "PM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Philip Morris International Inc."
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
+  },
   "ALL": {
    "items": [
     {
@@ -601,24 +685,9 @@
       "at": "2026-12-22T15:53:27+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-18T14:32:38+00:00",
-     "headline": "Wells Fargo Maintains Equal-Weight on Allstate, Raises Price Target to $253",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64288940/wells-fargo-maintains-equal-weight-allstate-raises-price-target-253",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
-      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 2,
+   "count": 1,
    "newest": "2026-12-18T15:08:56+00:00",
    "note": null,
    "name": "The Allstate Corporation"
@@ -637,25 +706,12 @@
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
   },
-  "SO": {
-   "items": [
-    {
-     "at": "2026-12-22T17:27:34+00:00",
-     "headline": "Southern Co (SONN.N) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xLVl3WnFuSmtJSUlmaGwxaldxUjJ3c2ZMcHZwLTY3OENnQWVzS0tqTnRlclZDYVlWbUFkNmRRaXc1UUVscGp4cjhBZ3hrTGtGZThLbHltekhjMklyRlYxMEVqWkpxSW5DbUp6Qmt3?oc=5"
-    },
-    {
-     "at": "2026-12-21T14:51:00+00:00",
-     "headline": "Trump says Alabama among best states to build data centers: ‘They have everything going’ - AL.com",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObFBqUmhqMG9QUW5hWlhYVHJpUmhDZVJIT1BlSTl0ZERlLW1KeW9UYTNYTENVeVVRd2VST2EzRDFOWnkzcXdhQVFVOThMalFvZm1ZbzNfbnBLZlhGMGtTbkQ1REZTRVJPbWFEQk5qSGUzNkFOdUxCcjlqTVFfcFJBcWxpTDhSNDhaN2xib0tyNmRtS2JRYjFub0JyWnNiMUFQNnNoTWJZRGg1enFXb0JubVNEMUxWTUFnaFdYVWVvZ9IB0wFBVV95cUxPeG00dFFWeG9mOUxXdDVpWjFHQ3ROekgzVXFPWGxuM3NsU2V1SDRCbjFwd1l2cFVPcjJsRWgwS25EOERTeFJRR0tFeVRhRENVNkFJT09BSGpVSlRiVU5NTmE1TFJOWXpRdkVycFczS21EM1RJMDctaURlYkhFaTBHLXE0c0RiMFdsRlgzOTUybXBrTkQ5dVhCUktTVTBzdEsyaEtNbnl5WTVkZjZFQ2lFSmRlRXAzZ3hENzZKSTZnMmJaVXhRUzl1RzBpQ1RuTE5kbHpz?oc=5"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-22T17:27:34+00:00",
-   "note": null,
-   "name": "The Southern Company"
+  "RRC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Range Resources Corporation"
   },
   "EVRG": {
    "items": [],
@@ -663,6 +719,117 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Evergy, Inc."
+  },
+  "CUZ": {
+   "items": [
+    {
+     "at": "2026-12-21T01:06:39+00:00",
+     "headline": "Upcoming Dividend Run For CUZ?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/upcoming-dividend-run-cuz",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن ميعاد توزيع أرباح السهم الجاي. مفيش في العنوان خبر جديد عن شغل الشركة.",
+      "why_en": "An article about the stock's upcoming dividend date. The headline has no new information about the business.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T01:06:39+00:00",
+   "note": null,
+   "name": "Cousins Properties Incorporated"
+  },
+  "INCY": {
+   "items": [
+    {
+     "at": "2026-12-24T05:21:01+00:00",
+     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T14:15:55+00:00",
+     "headline": "Truist Securities Maintains Hold on Incyte, Raises Price Target to $122",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64372078/truist-securities-maintains-hold-incyte-raises-price-target-122",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
+      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T14:02:49+00:00",
+     "headline": "Incyte stock rating reiterated by BMO Capital on mixed HS trial data",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/incyte-stock-rating-reiterated-by-bmo-capital-on-mixed-hs-trial-data-93CH-5100388",
+     "ai": {
+      "imp": "high",
+      "dir": "unclear",
+      "why_ar": "نتايج تجربة دواء «مختلطة». أخبار التجارب من أقوى محركات أسهم الأدوية، بس العنوان مش بيقول إيه اللي نجح.",
+      "why_en": "Mixed drug-trial data. Trial news is among the strongest movers of drug stocks, but the headline doesn't say what worked.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T05:21:01+00:00",
+   "note": null,
+   "name": "Incyte Corporation"
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "FR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "First Industrial Realty Trust, Inc."
+  },
+  "YMM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Full Truck Alliance Co. Ltd."
+  },
+  "APLE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Apple Hospitality REIT, Inc."
+  },
+  "AMX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "América Móvil, S.A.B. de C.V."
   },
   "SGLY": {
    "items": [],
@@ -970,7 +1137,7 @@
      }
     }
    ],
-   "count": 7,
+   "count": 6,
    "newest": "2026-12-25T11:52:02+00:00",
    "note": null,
    "name": "Agility Robotics, Inc.",
@@ -1118,7 +1285,7 @@
      }
     }
    ],
-   "count": 5,
+   "count": 4,
    "newest": "2026-12-24T13:00:00+00:00",
    "note": null,
    "name": "Quantum X Labs Inc.",
