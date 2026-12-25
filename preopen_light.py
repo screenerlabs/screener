@@ -25,7 +25,7 @@ import econ_calendar
 ET = S.TZ["US"]
 CHUNK = 80
 MIN_FRESH = 20
-DROP = ("plan", "planWhy", "levels")     # محسوبين على إغلاق الجلسة اللي فاتت
+DROP = ("plan", "planWhy", "maPlan", "maWhy", "levels")     # محسوبين على إغلاق الجلسة اللي فاتت
 
 
 def _frame(df, t):

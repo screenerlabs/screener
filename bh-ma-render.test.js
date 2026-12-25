@@ -192,6 +192,15 @@ await t("سهم من غير خطة: الكارت بيقول مفيش خطة بس
   assert.ok(html.indexOf(":paper") < 0 && html.indexOf(":real") < 0, "زرار صفقة من غير خطة");
 });
 
+await t("خطة الأكثر نشاطاً المنشورة لوحدها (الستوب عند أول دعم) بتغلب الخطة العامة، ولو مفيش بتقول السبب", () => {
+  const html = ctx.maCard(payloadRow({ maPlan: { entry: 48.0, stop: 47.11, target: 50.5, rr: 2.81, maxDays: 20, riskBudget: 50, capital: 1000, size: { shares: 10.4, risk: 9.26, est_round_trip_cost: 1.7 } }, maWhy: null }), 0);
+  assert.ok(html.includes("$47.11") && html.includes("$50.50") && !html.includes("$46.22"), "الكارت مش بيعرض ستوب الدعم");
+  const ch = ctx.maChartRow(payloadRow({ maPlan: { entry: 48.0, stop: 47.11, target: 50.5, rr: 2.81 } })).x;
+  assert.deepStrictEqual([ch.stop, ch.target], [47.11, 50.5], "الشارت بيرسم خطة غير اللي على الكارت");
+  const none = ctx.maCard(payloadRow({ maPlan: null, maWhy: "مفيش دعم يومي تحت السعر نحط عنده الستوب" }), 0);
+  assert.ok(none.includes("مفيش دعم يومي تحت السعر") && none.indexOf(":paper") < 0, "الخطة العامة رجعت بدل السبب");
+});
+
 await t("سهم من غير مستويات: «غير متاح» بدل ما القسم يختفي", () => {
   const html = ctx.maCard(payloadRow({ levels: { dS: [], dR: [], wS: [], wR: [] } }), 0);
   assert.ok(html.indexOf("غير متاح: البايلود المنشور مافيهوش مستويات") >= 0, "قسم المستويات اختفى");
