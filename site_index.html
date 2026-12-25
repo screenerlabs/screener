@@ -491,6 +491,7 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 .qc small{display:block;font-size:10px;color:light-dark(#4b4d55,#e4e5e9);margin-bottom:5px}
 .qc b{font-size:12.5px;font-weight:600;white-space:nowrap}
 .qc i{display:inline-block;max-width:calc(100% - 4px);font-style:normal;font-size:9.5px;line-height:15px;padding:0 6px;border:1px solid var(--pl);border-radius:8px;background:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.qc{position:relative}.qn{border:0;background:none;color:inherit;padding:0;max-width:100%;font:inherit;cursor:pointer}.qn::after{content:"";position:absolute;inset:-6px 0}.qn i{max-width:100%;border-color:color-mix(in srgb,#ff6a13 60%,var(--pl));color:light-dark(#b03600,#ff9a5c)}
 .qc svg{width:19px;height:17px;vertical-align:top}
 .qno{grid-column:4/7;text-align:center;font-size:10px;line-height:1.45;color:var(--mute);padding:1px 7px 0;box-shadow:-1px 0 var(--line)}
 .qno b{display:block;color:var(--down);font-size:11.5px;font-weight:600}
@@ -535,6 +536,10 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 #sheet::backdrop{background:rgba(0,0,0,.6)}
 .shead{display:flex;align-items:center;justify-content:space-between;font-size:16px}
 #sheet .srow{display:block;width:100%;min-height:48px;text-align:start;border:1px solid var(--pl);border-radius:12px;background:var(--pill);color:var(--ink);font:600 14px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:9px 14px;margin:0 0 8px;cursor:pointer}
+#sheet a.srow{text-decoration:none}#sheet .srow.go{background:#ff6a13;border-color:#ff6a13;color:#160d09;text-align:center}#sheet .srow.go+.srow{text-align:center}
+.nwh{font-size:15px;line-height:1.6;margin:4px 0}.clask label{display:block;color:var(--ink);font-weight:700;margin:4px 0 8px}
+#clPx{width:100%;box-sizing:border-box;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:700 22px/1 "IBM Plex Sans",system-ui,sans-serif;text-align:center}
+.clv{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}#clOut{min-height:26px;font-size:16px;text-align:center}
 #sheet .srow[aria-pressed=true]{border-color:#ff6a13}
 #sheet .alerts{border:0;padding:0;margin:0 0 12px}
 @media(min-width:900px){
@@ -2677,7 +2682,7 @@ function tradesHTML() {
     ${trBar(z)}
     ${tradeZonesHTML(z)}
     ${z.note ? `<div class="meta2" dir="auto">${esc(z.note)}</div>` : ""}
-    ${z.status === "open" ? `<div class="cl"><input id="ex-${esc(z.id)}" type="number" inputmode="decimal" step="0.01" aria-label="${L("سعر الخروج", "Exit price")}" placeholder="${L("سعر الخروج", "Exit price")}" value="${z.last ?? ""}"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button>${z.openedAt ? `<button type="button" data-tvline="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("انسخ لـ TradingView", "Copy for TradingView")}</button>` : ""}<button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
+    ${z.status === "open" ? `<div class="cl"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button>${z.openedAt ? `<button type="button" data-tvline="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("انسخ لـ TradingView", "Copy for TradingView")}</button>` : ""}<button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
   const dr = state.trDraft || {};
   const form = mode === "real" ? `<form class="tform" id="tform"><b class="full">${L("سجّل صفقة حقيقية", "Log a real trade")}</b>
     <div><label for="tfT">${L("الرمز", "Ticker")}</label><input id="tfT" required maxlength="10" value="${esc(dr.t || "")}" autocomplete="off"></div>
@@ -2709,21 +2714,43 @@ function tradesHTML() {
     <h3>${L("صفقات مفتوحة", "Open trades")} (${open.length})</h3>${open.map(row).join("") || `<p class="small">${L("مفيش صفقات مفتوحة.", "No open trades.")}</p>`}
     <h3>${L("آخر الصفقات المقفولة", "Recently closed")}</h3>${closed.map(row).join("") || `<p class="small">${L("لسه مفيش.", "None yet.")}</p>`}</section>`;
 }
+/* قفل الصفقة بيسأل على السعر الأول: ممكن تتقفل قبل الهدف أو الإلغاء. آخر سعر عندنا بيبقى مكتوب، وصاحب الصفقة يغيّره */
+const pxRead = v => {
+  let q = String(v ?? "").replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/٫/g, ".").replace(/[٬\s$]/g, "");
+  q = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(q) ? q.replace(/,/g, "") : q.replace(/^(\d*),(\d+)$/, "$1.$2");
+  return /^(\d+\.?\d*|\.\d+)$/.test(q) && Number(q) > 0 ? Number(q) : null;
+};
+function closeAsk(z) {
+  const known = !z._noPx && n(z.last) > 0 && (z.lastAt || z._pxSrc) ? n(z.last) : null, cur = CUR(z.m);   /* صفقة لسه ما اتسعّرتش: الخانة بتفضل فاضية بدل سعر الدخول */
+  const cell = (k, v) => n(v) > 0 ? `<span>${k} <b class="num">${cur}${f2(n(v))}</b></span>` : "";
+  sheet(L(`قفل صفقة ${z.t}`, `Close ${z.t}`), `<form class="clask"><label for="clPx">${L("قفلتها على سعر كام؟", "What price did you close at?")}</label>
+    <input id="clPx" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="${known ?? ""}" placeholder="${L("سعر القفل", "Closing price")}" aria-describedby="clOut">
+    <p class="small">${known ? L("ده آخر سعر عندنا. غيّره لو قفلت على سعر تاني.", "This is the last price we have. Change it if you closed at another one.") : L("مفيش سعر حديث للسهم، فاكتب سعر القفل بإيدك.", "There's no recent price for this stock, so type your closing price.")}</p>
+    <p class="clv">${cell(L("الدخول", "Entry"), z.entry)}${cell(L("الهدف", "Target"), z.target)}${cell(L("الوقف", "Stop"), z.stop)}</p>
+    <p id="clOut" aria-live="polite" data-id="${esc(z.id)}"></p>
+    <button type="submit" class="srow go" data-tcloseok="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button><button type="button" class="srow" data-sheetclose>${L("سيبها مفتوحة", "Keep it open")}</button></form>`);
+  closeCalc(); $("clPx").focus(); $("clPx").select();
+}
+function closeCalc() {
+  const o = $("clOut"), z = TR.find(y => y.id === o.dataset.id), px = pxRead($("clPx").value), pl = z && px ? trPL(z, px) : null;
+  o.className = !pl ? "" : pl.amt < 0 ? "down" : "up";
+  o.innerHTML = pl ? `${pl.amt < 0 ? L("خسارة", "Loss") : L("مكسب", "Gain")} <b class="num" dir="ltr">${pct2(pl.pct)}${pl.amt ? ` · ${pl.amt < 0 ? "−" : "+"}${CUR(z.m)}${f2(Math.abs(pl.amt))}` : ""}</b>` : "";
+}
+async function closeOk(id) {
+  const z = TR.find(y => y.id === id), px = pxRead($("clPx")?.value), o = $("clOut");
+  if (!z || z.status !== "open") { $("sheet").close(); return; }
+  if (!px) { o.className = "down"; o.textContent = L("اكتب سعر القفل الأول.", "Type the closing price first."); $("clPx").focus(); return; }
+  const done = Object.assign({}, z, { status: "closed", exit: px, closed: today(), closeWhy: "manual", last: px, lastAt: Date.now() });
+  if (!await trSave(done)) { o.className = "down"; o.textContent = L("تعذر حفظ القفل. الصفقة لسه مفتوحة، جرّب تاني.", "Could not save it. The trade is still open; try again."); return; }
+  const pl = trPL(done); $("sheet").close();
+  setStatus(L(`قفلت ${esc(z.t)} على ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`, `Closed ${esc(z.t)} at ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`)); render();
+}
 async function tradesClick(e) {
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
   const cb = e.target.closest("[data-tclose]");
   if (cb) {
     const z = TR.find(y => y.id === cb.dataset.tclose); if (!z) return true;
-    let px = n($("ex-" + z.id)?.value);
-    /* لو السعر لسه هو سعر الدخول ومفيش تحديث، هات السعر الحالي الأول بدل ما تقفل على صفر */
-    if ((px == null || px === z.entry) && !(z.lastAt && Date.now() - z.lastAt < 15 * 60e3)) {
-      if (busy || !sample) { setStatus("<b>" + L("اكتب سعر الخروج الحقيقي، أو دوس «حدّث الأسعار» الأول.", "Type the real exit price, or tap “Refresh prices” first.") + "</b>"); return true; }
-      busy = true; lock(); setStatus(`<span class="spin"></span> ${L(`بجيب سعر ${esc(z.t)} الحالي عشان أقفل عليه…`, `Getting the current ${esc(z.t)} price to close at…`)}`, .5);
-      try { const r = await ask(`Today is ${today()}. Use web search for the latest traded price of ${z.m === "EGX" ? "Egyptian Exchange (EGX) stock" : "US stock"} ${z.t} right now (include pre-market or after-hours if that is the latest trade). Only a real number from a source; null if unknown.\nReturn ONLY JSON: {"price":null,"asOf":""}`); px = n(r?.price); } catch (er) { px = null; }
-      busy = false; lock();
-      if (px == null) { setStatus("<b>" + L("ماقدرتش أجيب السعر الحالي. اكتب سعر الخروج بإيدك.", "Could not get the current price. Type the exit price yourself.") + "</b>"); return true; }
-    }
-    if (px) { await trSave(Object.assign({}, z, { status: "closed", exit: px, closed: today(), closeWhy: "manual", last: px, lastAt: Date.now() })); const pl = trPL(Object.assign({}, z, { exit: px })); setStatus(L(`قفلت ${esc(z.t)} على ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`, `Closed ${esc(z.t)} at ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`) + (pl && Math.abs(pl.pct) < .5 ? "<br>" + L("السعر تقريباً ما اتحركش من وقت ما فتحت، عشان كده الربح أو الخسارة قريبين من صفر.", "The price barely moved since you opened, so the result is close to zero.") : "")); render(); }
+    closeAsk(z);
     return true;
   }
   const tvb = e.target.closest("[data-tvline]");
@@ -3295,6 +3322,9 @@ function aiNewsHTML(t, gainer) {
   const it = aiPick(t);
   if (!it && readOf(t, "US")) return "";   /* القراية اللي وقت الطلب ظاهرة فوق */
   if (!it) return gainer && state.news ? `<p class="small" data-ainews="wait">${L("Claude لسه ما قراش أخبار السهم ده. اكتبه في «حلّل» وهيقراها دلوقتي.", "Claude hasn't read this stock's news yet. Type it in Analyze and it reads it now.")}</p>` : "";
+  return aiItemHTML(it);
+}
+function aiItemHTML(it) {
   const a = it.ai, link = /^https?:\/\//i.test(it.link || "") ? it.link : "";
   const head = esc(String(it.headline || "").slice(0, 150));
   return `<div class="small newsx" data-ainews="${esc(a.imp)}"><b>${L("Claude قرا الخبر", "Claude read the news")}</b> <span class="chip ${a.imp === "high" ? "warn" : ""}">${L(...AI_IMP[a.imp])}</span> <span class="chip">${L(...AI_DIR[a.dir])}</span>${a.about === "other" ? ` <span class="chip warn">${L("مش عن الشركة دي مباشرة", "Not directly about this company")}</span>` : ""}
@@ -5583,12 +5613,26 @@ let QO = null, QY = 0, tabsAt = "";   /* السهم المفتوح دلوقتي�
 const qSess = (d, m) => d && d !== BHSession.clock(m).date ? String(d) : "";   /* نفس شرط sessTag */
 const qKey = () => [cfg().mkt, STRAT, state.tab].join("|");
 const NEWS_SHORT = { bankruptcy: ["إفلاس", "Bankr."], offering: ["طرح", "Offering"], legal: ["قضية", "Legal"], merger: ["استحواذ", "M&A"], fda: ["FDA", "FDA"], earnings: ["نتايج", "Results"], guidance: ["توقعات", "Guide"], contract: ["عقد", "Contract"], analyst: ["محللين", "Analyst"], product: ["منتج", "Product"], other: ["خبر", "News"] };
-const dayHead = r => r.g?.news?.main?.title || r.cat?.heads?.[0]?.title || "";   /* الجاينرز: أهم خبر على الكارت نفسه الأول */
-function qNews(t, own, first) {
-  const h = String(first || (!isEG() && newsOf(t)?.items || [])[0]?.headline || own || "").trim();
-  if (!h) return "";
-  const k = (BHPlay.TYPES.find(z => z[1].test(h)) || ["other"])[0];
-  return `<i title="${esc(h.slice(0, 160))}">${L(...(NEWS_SHORT[k] || NEWS_SHORT.other))}</i>`;
+/* الخبر اللي ورا علامة الصف: خبر الجاينرز من كارته الأول، وبعده آخر خبر منشور للسهم، وبعده عنوان اللوحة. نفس الخبر بيتفتح بالدوسة */
+const dayHead = r => r.g?.news?.main || r.cat?.heads?.[0] || null;
+function rowNews(t, own, url, main) {
+  const items = (!isEG() && newsOf(t)?.items) || [], it = main ? items.find(x => askTidy(x.headline) === askTidy(main.title)) : items[0];
+  const title = askTidy(main?.title || it?.headline || own); if (!title) return null;
+  return { title, it: it || null, url: safeUrl(main?.url || it?.link || (it ? "" : url) || ""), pub: main?.publisher || it?.source || "", at: String(main?.time || it?.at || "").slice(0, 10) };
+}
+function newsTag(w) {
+  const k = (BHPlay.TYPES.find(z => z[1].test(w.title)) || ["other"])[0], lab = L(...(NEWS_SHORT[k] || NEWS_SHORT.other));
+  return `<button type="button" class="qn" data-qnews aria-haspopup="dialog" aria-label="${L("افتح الخبر:", "Open the news:")} ${esc(lab)}"><i title="${esc(w.title.slice(0, 160))}">${lab}</i></button>`;
+}
+/* الخبر وشرحه: قراية Claude لنفس الخبر لو موجودة، ولو لأ الشرح العام من العنوان. عرض بس */
+function newsSheet(d) {
+  const w = d.nw, read = w.it?.ai && AI_IMP[w.it.ai.imp] && AI_DIR[w.it.ai.dir];
+  let ex = "";
+  if (!read) try { ex = newsExplainHTML({ news: BHPlay.newsRead({ news: [{ title: w.title, url: w.url || null, tone: "neutral" }] }), plan: d.plan ? { target: d.plan.t } : null }, { t: d.t, name: d.name, price: d.px, prevClose: d.prev }); } catch (e) { console.error(e); }
+  const head = read ? "" : `<p class="nwh" dir="auto"><b>${esc(w.title)}</b></p>${w.pub || w.at ? `<p class="small"><bdi>${esc([w.pub, w.at].filter(Boolean).join(" · "))}</bdi></p>` : ""}`;
+  sheet(L(`خبر ${d.t}`, `${d.t} news`), `${head}${read ? aiItemHTML(w.it) : ex}
+    ${w.url ? `<a class="srow" href="${esc(w.url)}" target="_blank" rel="noopener">${L("افتح الخبر الأصلي", "Open the original story")}</a>` : ""}
+    ${read || !sample ? "" : `<button type="button" class="srow" data-nwread="${esc(d.t)}">${L("خلّي Claude يقرا آخر أخبار السهم ويشرحها", "Have Claude read and explain the latest news")}</button>`}`);
 }
 /* نفس قاعدة «اتجاه يومي صاعد» اللي في الكارت: الإقفال فوق متوسط 20، ومتوسط 20 فوق متوسط 50 */
 function qTrend(x) {
@@ -5604,24 +5648,24 @@ function rowData(el) {
   const d = { t, cur: CUR(cfg().mkt), paper, iv: STRAT === "simple" || at?.startsWith("ma:") ? "D" : "5" }, bs = isEG() ? null : state.boardSma?.get(t);
   if (el.classList.contains("pre")) {   /* قايمة ما قبل الفتح: الخطة مبدئية ومش بتتسجل */
     const r = [...(state.dayone?.rows || []), ...(state.daypre?.rows || [])].find(z => z.t === t); if (!r) return null;
-    return Object.assign(d, { px: n(r.price), chg: r.gap, news: qNews(t, "", dayHead(r)), trend: r.trend?.known ? !!r.trend.ok : null, plan: plan(dayPreProvPlan(r)), draft: true, why: L("محتاج سعر قبل الفتح أو هدف 1:2", "needs a pre-market high or a 1:2 target") });
+    return Object.assign(d, { px: n(r.price), chg: r.gap, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: r.trend?.known ? !!r.trend.ok : null, plan: plan(dayPreProvPlan(r)), draft: true, why: L("محتاج سعر قبل الفتح أو هدف 1:2", "needs a pre-market high or a 1:2 target") });
   }
   if (at) {
     const [k, i] = at.split(":"), r = state["day" + k]?.rows?.[+i]; if (!r) return null;
     if (k === "ma") {
       const w = BHSession.row(r, state.boardSession);
-      return Object.assign(d, { px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), news: qNews(t, r.headline), trend: qTrend(r), plan: plan(BHMA.plan(r)), why: L("مفيش مقاومة تحقق 1:2", "no resistance reaches 1:2") });
+      return Object.assign(d, { px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), why: L("مفيش مقاومة تحقق 1:2", "no resistance reaches 1:2") });
     }
     const tp = dayLongPlanParts(r);
-    return Object.assign(d, { px: n(r.price), chg: r.chg, news: qNews(t, "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp) });
+    return Object.assign(d, { px: n(r.price), chg: r.chg, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp) });
   }
   const s = STRAT === "simple" || !isEG() ? state.stocks.find(z => z.t === t && mOf(z) === cfg().mkt) : null;
   if (!s) {   /* قايمة الحركة المصرية من الافتتاح: سعر ونسبة بس، من غير خطة */
     const b = r => askTidy(el.querySelector(r)?.textContent);
-    return Object.assign(d, { pxT: b(".px .num"), chg: parseFloat(b(".px .chg")) , news: "", trend: null, plan: null, why: L("قايمة حركة من الافتتاح، من غير خطة", "a move-from-the-open list, no plan") });
+    return Object.assign(d, { pxT: b(".px .num"), chg: parseFloat(b(".px .chg")) , nw: null, trend: null, plan: null, why: L("قايمة حركة من الافتتاح، من غير خطة", "a move-from-the-open list, no plan") });
   }
   const x = s.x || {}, pl = s.plan || {};
-  return Object.assign(d, { px: n(s.price), chg: chgOf(s), tag: chgOf(s) == null ? "" : qSess(s.chgDate, mOf(s)), news: qNews(t, s.headline), trend: qTrend(x.sma20 != null ? x : bs),
+  return Object.assign(d, { px: n(s.price), chg: chgOf(s), tag: chgOf(s) == null ? "" : qSess(s.chgDate, mOf(s)), name: s.name, prev: n(s.prevClose), nw: rowNews(t, s.headline, s.newsUrl), trend: qTrend(x.sma20 != null ? x : bs),
     plan: plan({ entry: s.price, stop: n(x.stop) ?? n(pl.stop), target: n(x.target) ?? n(pl.target) }), why: LANG === "en" ? "no resistance above the entry reaches 1:2" : x.noTarget || x.planWhy || "مفيش مقاومة فوق الدخول تحقق 1:2" });
 }
 const TV_MARK = '<svg width="17" height="10" viewBox="0 3 36 20" aria-hidden="true"><g fill="currentColor"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.500-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></g></svg>';
@@ -5629,7 +5673,7 @@ function rowHTML(d) {
   const p = d.plan, c = n(d.chg), off = v => { const k = (v / p.e - 1) * 100; return (k >= 0 ? "+" : "-") + Math.abs(k).toFixed(1) + "%"; };
   const cell = (k, v) => `<div class="qc"><small>${k}</small>${v}</div>`, num = v => v == null ? "—" : v.toLocaleString("en-US", { minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 4 : 2 });
   return `<div class="q1"><div class="qid"><b>${esc(d.t)}</b><span>${d.pxT ? esc(d.pxT) : num(d.px)}${d.tag ? `<small title="${L("السعر من جلسة", "Price from the session of")} ${esc(d.tag)}">${esc(d.tag.slice(8, 10) + "/" + d.tag.slice(5, 7))}</small>` : ""}</span><em class="${c == null || isNaN(c) ? "z" : c < 0 ? "d" : ""}">${c == null || isNaN(c) ? "—" : (c >= 0 ? "+" : "") + c.toFixed(2) + "%"}</em></div>
-    ${cell(L("الخبر", "News"), d.news || `<i>${L("مفيش", "None")}</i>`)}${cell(L("الاتجاه", "Trend"), qArrow(d.trend))}
+    ${cell(L("الخبر", "News"), d.nw ? newsTag(d.nw) : `<i>${L("مفيش", "None")}</i>`)}${cell(L("الاتجاه", "Trend"), qArrow(d.trend))}
     ${p ? cell(d.draft ? L("دخول مبدئي", "Draft entry") : L("الدخول", "Entry"), `<b>${num(p.e)}</b>`) + cell(L("الهدف", "Target"), `<b class="up">${num(p.t)}</b>`) + cell(L("الوقف", "Stop"), `<b class="down">${num(p.s)}</b>`)
       : `<div class="qno" dir="${LANG === "en" ? "ltr" : "rtl"}"><b>${L("مفيش خطة", "No plan")}</b><span>${esc(d.why || "")}</span></div>`}
     <button type="button" class="qgo" data-qopen aria-label="${L("تفاصيل", "Details for")} ${esc(d.t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button></div>
@@ -5666,6 +5710,7 @@ function rowClose() {
 window.addEventListener("click", e => {
   if (e.target.closest?.("[data-qback]")) { e.stopPropagation(); rowClose(); return; }
   const q = e.target.closest?.("#list .q"); if (!q) return;
+  if (e.target.closest("[data-qnews]")) { e.stopPropagation(); const d = rowData(q.parentElement); if (d?.nw) newsSheet(d); return; }
   if (e.target.closest("[data-qopen]") || !e.target.closest("a,button")) { e.stopPropagation(); rowOpen(askTicker(q.parentElement)); }
 }, true);
 /* مؤشرات السوق فوق: من نفس ملف اللوحة. ملف قديم من غير indices = مؤشر حالة السوق لوحده */
@@ -5729,9 +5774,15 @@ $("reloadBtn").addEventListener("click", () => { if (!busy) hydratePicks(); });
 $("sheet").addEventListener("click", e => {
   const m = e.target.closest("[data-menu]")?.dataset.menu;
   if (e.target === $("sheet") || e.target.closest("[data-sheetclose],#infoBtn") || m) $("sheet").close();
+  const rd = e.target.closest("[data-nwread]");
+  if (rd) { $("sheet").close(); readNews(rd.dataset.nwread, cfg().mkt); $("readBox").scrollIntoView({ block: "center" }); return; }
+  const cl = e.target.closest("[data-tcloseok]");
+  if (cl) { closeOk(cl.dataset.tcloseok); return; }
   if (m === "tools") { if (!document.body.classList.contains("info-on")) $("infoBtn").click(); $("bk").scrollIntoView(); }
   else if (m) goTab(m);
 });
+$("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); });
+$("sheet").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-tcloseok]"); if (b) closeOk(b.dataset.tcloseok); });
 if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); }).observe($("list"), { childList: true, subtree: true });
 $("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
 const askMark = e => { const i = e.target.closest?.("[data-askin],[data-askpeer]"); askFocus = i ? { el: i, t: i.closest(".askhawk").dataset.ask, sel: i.matches("[data-askin]") ? "[data-askin]" : "[data-askpeer]", at: i.selectionStart ?? i.value.length } : null; };
