@@ -189,6 +189,8 @@ class FinPipeline(unittest.TestCase):
         self.assertIsNone(why)
         self.assertEqual((p["entry"], p["stop"], p["target"], p["rr"]), (100.0, 95.0, 110.0, 2.0))
         self.assertEqual((p["size"]["shares"], p["size"]["capital"], p["size"]["risk"], p["riskBudget"]), (5, 500.0, 25.0, 25.0))
+        # مقاومة مكسبها بين 50$ و100$ هي الهدف، وأبعد من 100$ الهدف يرجع 50$
+        self.assertEqual([plan(100.0, [95.0], [r])[0]["target"] for r in (114.0, 120.0, 120.5)], [114.0, 120.0, 110.0])
         # ستوب قريب: المكسب لسه 50$
         self.assertEqual(plan(100.0, [99.0])[0]["target"], 110.0)
         # ستوب 10%: 2.5 بتبقى 3 أسهم وخسارة 30$، فالهدف ضعف الخسارة
@@ -209,7 +211,7 @@ class FinPipeline(unittest.TestCase):
               "return [p.shares,p.loss,p.capital,p.cost]})]))" % json.dumps(pairs))
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         rules, page = json.loads(subprocess.check_output(["node", "-e", js], cwd=root))
-        for k in ("maxLoss", "size", "minPos", "hardLoss", "hardSize", "gain"):
+        for k in ("maxLoss", "size", "minPos", "hardLoss", "hardSize", "gain", "gainMax"):
             self.assertEqual(rules[k], U.MA_RULE[k], k)
         for (e, s), got in zip(pairs, page):
             z = U._plan_size(e, e - s, U.CONFIG, U.MA_RULE["maxLoss"])
@@ -228,7 +230,7 @@ class FinPipeline(unittest.TestCase):
         size = lambda budget, sh: [f["field"] for f in V.check_file("data/api/scan.json", {"rulesVersion": 2, "stocks": [
             dict(row, maPlan=dict(row["maPlan"], riskBudget=budget, size={"shares": sh}))]})[0] if f["field"] == "maPlan.size"]
         tgt = lambda target, dR: [f["field"] for f in V.check_file("data/api/scan.json", {"rulesVersion": 2, "stocks": [dict(
-            row, levels={"dS": [[95.0, 2]], "dR": dR}, maPlan=dict(row["maPlan"], target=target, rr=(target - 100) / 5, targetRule="gain50", size={"shares": 5}))]})[0] if f["field"] == "maPlan.target"]
+            row, levels={"dS": [[95.0, 2]], "dR": dR}, maPlan=dict(row["maPlan"], target=target, rr=(target - 100) / 5, targetRule="gain50-100", size={"shares": 5}))]})[0] if f["field"] == "maPlan.target"]
         self.assertEqual((tgt(110.0, [[110.0, 1]]), tgt(110.0, [[108.0, 1]]), tgt(109.0, [])), ([], ["maPlan.target"], ["maPlan.target"]))
         self.assertEqual((size(25.0, 5), size(25.0, 7), size(25.0, 4.5), size(50.0, 7)), ([], ["maPlan.size"], ["maPlan.size"], []))
 

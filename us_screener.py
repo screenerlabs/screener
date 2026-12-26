@@ -554,8 +554,8 @@ MA_RULE = {"minPrice": 2.0, "minDollar20": 150e6, "minRel": 1.0, "minAbsChg": 3.
            # حجم الصفقة: 25$ خسارة عند الستوب وبحد 500$، متقرب لأعلى سهم صحيح. أقل من 100$ = الستوب بعيد،
            # والتقريب لو وصّل الخسارة لأكتر من 50$ أو الصفقة لأكتر من 1000$ = مفيش خطة (نفس BHMA.RULES)
            "maxLoss": 25.0, "size": 500.0, "minPos": 100.0, "hardLoss": 50.0, "hardSize": 1000.0,
-           # الهدف: السعر اللي بيدي مكسب 50$، ومفيش خطة لو فيه مقاومة معتبرة (levels.dR) قبله
-           "gain": 50.0}
+           # الهدف: أقرب مقاومة معتبرة (levels.dR) لو مكسبها بين 50$ و100$. أبعد من كده أو مفيش = مكسب 50$، وقبل الـ50$ = مفيش خطة
+           "gain": 50.0, "gainMax": 100.0}
 
 
 def _ma_candidate(r):
@@ -590,8 +590,9 @@ def _plan_size(price, dist, cfg, max_loss=None):
 
 
 def ma_plan(price, levels, cfg):
-    """خطة «الأكثر نشاطاً» (قرار 26 ديسمبر): دخول بالسعر الحالي، والستوب عند أول دعم يومي تحته، والهدف السعر اللي بيدي مكسب 50$
-    (وضعف الخسارة لو تقريب الأسهم وصّلها لأكتر من 25$). مقاومة يومي معتبرة (أبعد من 1 ATR) قبل الهدف = مفيش خطة.
+    """خطة «الأكثر نشاطاً» (قرار 26 ديسمبر): دخول بالسعر الحالي، والستوب عند أول دعم يومي تحته، والهدف أقرب مقاومة يومي معتبرة
+    (أبعد من 1 ATR) لو مكسبها بين 50$ و100$. مفيش مقاومة لحد الـ100$ = الهدف مكسب 50$، ومقاومة قبل الـ50$ = مفيش خطة.
+    أقل مكسب بيبقى ضعف الخسارة لو تقريب الأسهم وصّلها لأكتر من 25$.
     الحجم: خسارة 25$ وبحد 500$، لأعلى سهم صحيح. ستوب بعيد لدرجة إن الصفقة تبقى أقل من 100$ = مفيش خطة، والسهم فاضل في القايمة.
     بترجع (الخطة، None) أو (None، السبب)."""
     sup = [v for v in (num(z[0]) for z in ((levels or {}).get("dS") or [])) if v and price and v < price]
@@ -605,11 +606,14 @@ def ma_plan(price, levels, cfg):
     if size["risk"] > MA_RULE["hardLoss"] or size["capital"] > MA_RULE["hardSize"]:
         return None, "السهم غالي على حجم الصفقة: سهم واحد بـ%.2f$ وخسارته عند الستوب %.2f$" % (size["capital"], size["risk"])
     target = math.ceil((price + max(MA_RULE["gain"], 2 * size["shares"] * (price - stop)) / size["shares"]) * 100 - 1e-6) / 100
-    block = min((v for v in (num(z[0]) for z in ((levels or {}).get("dR") or [])) if v and price < v < target), default=None)
-    if block:
-        return None, "مقاومة قبل الهدف: %.2f، والهدف اللي بيدي مكسب %d$ عند %.2f" % (block, MA_RULE["gain"], target)
+    res = min((v for v in (num(z[0]) for z in ((levels or {}).get("dR") or [])) if v and v > price), default=None)
+    if res and res < target:
+        return None, "مقاومة قبل الهدف: %.2f، وأقل هدف (مكسب %d$) عند %.2f" % (res, MA_RULE["gain"], target)
+    at_res = bool(res and (res - price) * size["shares"] <= MA_RULE["gainMax"] + 0.005)
+    if at_res:
+        target = res
     return {"entry": price, "stop": stop, "target": target, "riskPerShare": price - stop,
-            "rr": round((target - price) / (price - stop), 2), "targetRule": "gain50", "targetFrame": None, "maxDays": 20,
+            "rr": round((target - price) / (price - stop), 2), "targetRule": "gain50-100", "targetFrame": "1d" if at_res else None, "maxDays": 20,
             "stopFloor": "daily support", "riskBudget": MA_RULE["maxLoss"], "capital": MA_RULE["size"], "size": size}, None
 
 
@@ -834,7 +838,7 @@ def rank_pool(rows, cfg):
             if base["size"]:
                 base.pop("excluded", None)
             r["plan"] = base
-    # خطة «الأكثر نشاطاً» لوحدها (r["plan"] بتاعة Long زي ما هي): الستوب عند أول دعم يومي، والهدف مكسب 50$
+    # خطة «الأكثر نشاطاً» لوحدها (r["plan"] بتاعة Long زي ما هي): الستوب عند أول دعم يومي، والهدف مكسب 50$ لـ100$
     for r in rows:
         if _ma_candidate(r):
             r["maPlan"], r["maWhy"] = ma_plan(num(r.get("price")), r.get("levels"), cfg)
