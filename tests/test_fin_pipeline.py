@@ -202,6 +202,18 @@ class FinPipeline(unittest.TestCase):
             self.assertIsNone(none)
             self.assertIn(word, why)
 
+    def test_gainers_gain_rule_matches_most_active(self):
+        """Gainers بياخد الهدف وعدد الأسهم من BHMA.gainPlan: لازم يطلع نفس خطة ma_plan على نفس الدخول والستوب والمقاومات."""
+        import json
+        import subprocess
+        cases = [(9.0, 8.4, [10.8]), (9.0, 8.4, []), (9.0, 8.4, [12.0]), (9.0, 8.4, [9.8, 10.8]), (3.17, 2.8, [4.1]), (18.4, 18.1, [20.31]), (1.52, 1.31, [])]
+        js = "const M=require('./bh-ma.js');console.log(JSON.stringify(%s.map(a=>M.gainPlan(...a))))" % json.dumps(cases)
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        page = json.loads(subprocess.check_output(["node", "-e", js], cwd=root))
+        for (e, s, res), got in zip(cases, page):
+            p, _ = U.ma_plan(e, {"dS": [(s, 1)], "dR": [(r, 1) for r in res]}, dict(U.CONFIG, **CFG))
+            self.assertEqual((p["target"], p["size"]["shares"]) if p else None, (got["target"], got["shares"]) if "target" in got else None, (e, s, res))
+
     def test_most_active_size_matches_the_page(self):
         """السيرفر والصفحة لازم يطلعوا نفس الحجم والخسارة والتكلفة."""
         import json

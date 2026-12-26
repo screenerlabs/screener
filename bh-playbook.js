@@ -10,6 +10,8 @@
         up to the 11:00 bar. No break by then -> no trade.
      4. stop: the 15-minute low. Stop farther than 15% under the entry -> no trade.
      5. target: entry + 2 x risk (1:2). A trade not closed by the end of the day is sold at the close.
+        The page keeps this entry and stop, and takes the target and the shares from BHMA.gainPlan (26 Dec 2026):
+        a $50 to $100 gain, the same rule as Most Active.
    Size: floor(500$ / entry) shares, cut so the loss at the stop is at most 25$ before costs (BHDay.plan does this).
 
    Backtest (Yahoo 5m, 12 Oct to 18 Dec 2026, US stocks, SEC filing on the day or the day before as the news proxy,
