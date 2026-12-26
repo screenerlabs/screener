@@ -184,6 +184,16 @@ await t("الحقول اللي اتوصلت النهارده كلها على ك�
   }
 });
 
+await t("قيمة الجلسة والمتوسط جنب بعض، والعلامة بتقول السهم جه من أنهي ترتيب", () => {
+  const html = o => ctx.maCard(payloadRow(Object.assign({ volume: 1e7 }, o)), 0);
+  const s = html({ maTag: "today" });
+  assert.ok(s.includes("$480.0M") && s.includes("$93.1M") && s.includes("5.2×"), "الرقمين مش على الكارت");
+  assert.ok(s.includes('class="mvt today">مفاجئ'), "علامة المفاجئ");
+  assert.ok(html({ maTag: "avg" }).includes('class="mvt avg">ثابت<'), "علامة الثابت");
+  assert.ok(html({ maTag: "both" }).includes('class="mvt both">ثابت + عالي'), "علامة الاتنين");
+  assert.ok(html({ maTag: "avg", volume: null }).includes('<b dir="ltr">—</b>'), "حجم ناقص لازم يبان —");
+});
+
 await t("سهم من غير خطة: الكارت بيقول مفيش خطة بسببه ومابيديش زرار صفقة", () => {
   const row = payloadRow({ plan: null, planWhy: "أقرب مقاومة يومي 49.39 بتدي 1:1.45 بس" });
   const html = ctx.maCard(row, 0);

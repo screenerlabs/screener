@@ -32,6 +32,28 @@ t("top N is ordered by traded value", () => {
   assert.deepStrictEqual(MA.rows(list, 2).map(r => r.ticker), ["HIGH", "MID"]);
 });
 
+t("one list from both rankings, each row tagged with where it came from", () => {
+  const list = [
+    row({ ticker: "STEADY", price: 10, volume: 1e7, dollar20: 9e8 }),    // 100M today
+    row({ ticker: "SUDDEN", price: 10, volume: 5e7, dollar20: 4e7 }),    // 500M today
+    row({ ticker: "BOTH", price: 10, volume: 3e7, dollar20: 2e8 }),      // 300M today
+    row({ ticker: "THIN", price: 10, volume: 1e7, dollar20: 4e7 })];
+  assert.deepStrictEqual(MA.rows(list).map(r => [r.ticker, r.maTag]), [["SUDDEN", "today"], ["BOTH", "both"], ["STEADY", "avg"]]);
+  assert.strictEqual("maTag" in list[0], false);
+});
+
+t("each ranking keeps its own top N", () => {
+  const list = [
+    row({ ticker: "A1", volume: 1.6e7, dollar20: 9e8 }), row({ ticker: "A2", volume: 1.7e7, dollar20: 8e8 }),
+    row({ ticker: "T1", volume: 9e7, dollar20: 1.6e8 }), row({ ticker: "T2", volume: 8e7, dollar20: 1.7e8 })];
+  assert.deepStrictEqual(MA.rows(list, 1).map(r => [r.ticker, r.maTag]), [["T1", "today"], ["A1", "avg"]]);
+});
+
+t("no session volume: today's value is null, not zero, and the average still ranks", () => {
+  const s = row({ ticker: "PRE", volume: null });
+  assert.strictEqual(MA.dollarToday(s), null);
+  assert.deepStrictEqual(MA.rows([s]).map(r => r.maTag), ["avg"]);
+});
 
 /* ---------- قراءة الكارت من صف البايلود المنشور ---------- */
 const ROW = {

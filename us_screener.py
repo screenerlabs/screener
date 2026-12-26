@@ -559,7 +559,8 @@ def _ma_candidate(r):
     بيدخل بس عشان المستويات تتنشر لأسهم الكارت ده كمان. مش بيدخل التقدير ولا الخطة ولا الدرجة.
     """
     px = num(r.get("price"))
-    dv = num(r.get("dollar"))
+    # الأكبر من متوسط 20 جلسة وقيمة الجلسة نفسها، زي BHMA.dollarMax
+    dv = max((v for v in (num(r.get("dollar")), num(r.get("dollarToday"))) if v is not None), default=None)
     rel = num(r.get("rel"))
     ch = abs(num(r.get("chg")) or 0.0)
     return bool(px is not None and px >= MA_RULE["minPrice"]
