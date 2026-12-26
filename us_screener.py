@@ -553,7 +553,9 @@ def _facts_count(m):
 MA_RULE = {"minPrice": 2.0, "minDollar20": 150e6, "minRel": 1.0, "minAbsChg": 3.0,
            # حجم الصفقة: 25$ خسارة عند الستوب وبحد 500$، متقرب لأعلى سهم صحيح. أقل من 100$ = الستوب بعيد،
            # والتقريب لو وصّل الخسارة لأكتر من 50$ أو الصفقة لأكتر من 1000$ = مفيش خطة (نفس BHMA.RULES)
-           "maxLoss": 25.0, "size": 500.0, "minPos": 100.0, "hardLoss": 50.0, "hardSize": 1000.0}
+           "maxLoss": 25.0, "size": 500.0, "minPos": 100.0, "hardLoss": 50.0, "hardSize": 1000.0,
+           # الهدف: السعر اللي بيدي مكسب 50$، ومفيش خطة لو فيه مقاومة معتبرة (levels.dR) قبله
+           "gain": 50.0}
 
 
 def _ma_candidate(r):
@@ -587,8 +589,9 @@ def _plan_size(price, dist, cfg, max_loss=None):
             "est_round_trip_cost": round(cost, 2), "est_cost_pct": round(cost / pos * 100, 2) if pos else None}
 
 
-def ma_plan(price, levels, frames, cfg):
-    """خطة «الأكثر نشاطاً» (قرار 25 ديسمبر): دخول بالسعر الحالي، والستوب عند أول دعم يومي تحته، والهدف أول مقاومة 1:2.
+def ma_plan(price, levels, cfg):
+    """خطة «الأكثر نشاطاً» (قرار 26 ديسمبر): دخول بالسعر الحالي، والستوب عند أول دعم يومي تحته، والهدف السعر اللي بيدي مكسب 50$
+    (وضعف الخسارة لو تقريب الأسهم وصّلها لأكتر من 25$). مقاومة يومي معتبرة (أبعد من 1 ATR) قبل الهدف = مفيش خطة.
     الحجم: خسارة 25$ وبحد 500$، لأعلى سهم صحيح. ستوب بعيد لدرجة إن الصفقة تبقى أقل من 100$ = مفيش خطة، والسهم فاضل في القايمة.
     بترجع (الخطة، None) أو (None، السبب)."""
     sup = [v for v in (num(z[0]) for z in ((levels or {}).get("dS") or [])) if v and price and v < price]
@@ -601,13 +604,13 @@ def ma_plan(price, levels, frames, cfg):
     size = _plan_size(price, price - stop, cfg, MA_RULE["maxLoss"])
     if size["risk"] > MA_RULE["hardLoss"] or size["capital"] > MA_RULE["hardSize"]:
         return None, "السهم غالي على حجم الصفقة: سهم واحد بـ%.2f$ وخسارته عند الستوب %.2f$" % (size["capital"], size["risk"])
-    hit = target_from_frames(price, stop, frames)
-    rr = round((hit["target"] - price) / (price - stop), 2) if hit else 0      # من الأرقام المنشورة بعد التقريب
-    if rr < 2:
-        return None, "أول دعم يومي %.2f بعيد %.1f%%، ومفيش مقاومة بتحقق 1:2 من عنده" % (stop, (price - stop) / price * 100)
-    return {"entry": price, "stop": stop, "target": hit["target"], "riskPerShare": price - stop, "rr": rr,
-            "targetFrame": hit["frame"], "maxDays": 20, "stopFloor": "daily support", "riskBudget": MA_RULE["maxLoss"],
-            "capital": MA_RULE["size"], "size": size}, None
+    target = math.ceil((price + max(MA_RULE["gain"], 2 * size["shares"] * (price - stop)) / size["shares"]) * 100 - 1e-6) / 100
+    block = min((v for v in (num(z[0]) for z in ((levels or {}).get("dR") or [])) if v and price < v < target), default=None)
+    if block:
+        return None, "مقاومة قبل الهدف: %.2f، والهدف اللي بيدي مكسب %d$ عند %.2f" % (block, MA_RULE["gain"], target)
+    return {"entry": price, "stop": stop, "target": target, "riskPerShare": price - stop,
+            "rr": round((target - price) / (price - stop), 2), "targetRule": "gain50", "targetFrame": None, "maxDays": 20,
+            "stopFloor": "daily support", "riskBudget": MA_RULE["maxLoss"], "capital": MA_RULE["size"], "size": size}, None
 
 
 def rank_pool(rows, cfg):
@@ -831,13 +834,10 @@ def rank_pool(rows, cfg):
             if base["size"]:
                 base.pop("excluded", None)
             r["plan"] = base
-    # خطة «الأكثر نشاطاً» لوحدها (r["plan"] بتاعة Long زي ما هي): الستوب عند أول دعم يومي
+    # خطة «الأكثر نشاطاً» لوحدها (r["plan"] بتاعة Long زي ما هي): الستوب عند أول دعم يومي، والهدف مكسب 50$
     for r in rows:
         if _ma_candidate(r):
-            fr = {"1d": _bars_df((stats.get(r["t"]) or {}).get("bars"))}
-            if r.get("grade") in ("A", "B"):
-                fr.update({k: v[r["t"]] for k, v in _intr.items() if (v or {}).get(r["t"]) is not None})
-            r["maPlan"], r["maWhy"] = ma_plan(num(r.get("price")), r.get("levels"), fr, cfg)
+            r["maPlan"], r["maWhy"] = ma_plan(num(r.get("price")), r.get("levels"), cfg)
     fin = [r["score"] for r in rows]
     atrp = [(-r["atrPct"] if r["atrPct"] is not None else None) for r in rows]
     hi = [r["hi52"] for r in rows]

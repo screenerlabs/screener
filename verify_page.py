@@ -125,6 +125,10 @@ def check_file(rel, j, expected=False):
                 check(sh >= 1 and sh == int(sh) and (sh - 1) * (entry - stop) <= lim + 0.01 and (sh - 1) * entry <= 500.01
                       and sh * (entry - stop) <= 50.01 and sh * entry <= 1000.01, tk, "maPlan.size",
                       "حجم صفقة الأكثر نشاطاً %s سهم مش ماشي مع خسارة 25$ وصفقة 500$" % sz.get("shares"))
+            if plan.get("targetRule") == "gain50":
+                res = [x for x in (lv_price(v) for v in ((r.get("levels") or {}).get("dR") or [])) if x and entry < x < target - 0.005]
+                check((target - entry) * (num(sz.get("shares")) or 0) >= 49.99 and not res, tk, "maPlan.target",
+                      "هدف الأكثر نشاطاً %.2f مش مكسب 50$ أو قبله مقاومة %s" % (target, res))
             continue
         atr = num(plan.get("atr")) or num(r.get("atr"))
         if atr:
