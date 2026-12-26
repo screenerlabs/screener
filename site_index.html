@@ -4413,7 +4413,7 @@ function maValHTML(s) {
   const a = n(s.dollar20), d = BHMA.dollarToday(s), old = qSess(BHSession.row(s, state.boardSession).chgDate, "US"), day = old ? old.slice(8, 10) + "/" + old.slice(5, 7) : "";
   const tag = { avg: L("ثابت", "Steady"), today: day ? L("مفاجئ الجلسة دي", "Sudden this session") : L("مفاجئ النهارده", "Sudden today"), both: day ? L("ثابت + عالي", "Steady + high") : L("ثابت + عالي النهارده", "Steady + high today") }[s.maTag];
   const val = (k, lab, v) => `<span class="mvn ${k}"><small>${lab}</small> <b dir="ltr">${v == null ? "—" : "$" + big(v)}</b></span>`;
-  return `<div class="mv">${tag ? `<span class="mvt ${s.maTag}">${tag}</span>` : ""}${val("d", day ? L(`جلسة ${day}`, `Session ${day}`) : L("النهارده", "Today"), d)}${val("a", L("متوسط 20 جلسة", "20-session avg"), a)}${a > 0 && d != null ? `<span class="mvx" dir="ltr">${(d / a).toFixed(1)}×</span>` : ""}</div>`;
+  return `<div class="mv">${tag ? `<span class="mvt ${s.maTag}">${tag}</span>` : ""}${val("d", day ? L(`جلسة ${day}`, `Session ${day}`) : L("النهارده", "Today"), d)}${val("a", L("متوسط 20 جلسة", "20-day avg"), a)}${a > 0 && d != null ? `<span class="mvx" dir="ltr">${(d / a).toFixed(1)}×</span>` : ""}</div>`;
 }
 function maSetupHTML(s) {
   const rd = BHMA.readings(s), R = BHMA.RULES;
