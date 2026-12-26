@@ -4480,10 +4480,13 @@ function maLevelsSVG(s) {
     <p class="small">${L("مستطيلات المستويات من البايلود المنشور (يومي وأسبوعي). ملف الشموع اليومية للسهم ده لسه ما وصلش، فالرسم مستويات من غير شموع.", "Level bands come from the published payload (daily and weekly). This name's daily candle file has not arrived, so this shows levels without candles.")}</p></div>`;
 }
 /* خطة الكارت = دخول وستوب وهدف البايلود زي ما هم، والحجم على خسارة 25$ (BHMA.sizeOf)؛ سعر الدخول اللي المستخدم بيكتبه بيغيّر عدد الأسهم بس */
+const maEntryBad = (s, e) => { const p = BHMA.plan(s); return !p || !(e > 0) ? "" : e <= p.stop ? L(`سعرك تحت الستوب ${f2(p.stop)}، فالخطة دي ما تنفعش عليه.`, `Your entry is under the stop ${f2(p.stop)}, so this plan does not fit it.`)
+  : e >= p.target ? L(`سعرك وصل الهدف ${f2(p.target)} أو عدّاه، فمفيش مكسب باقي في الخطة.`, `Your entry is at or past the target ${f2(p.target)}, so the plan has no gain left.`) : ""; };
 function maPlanFor(s, entryOverride) {
   const pp = BHMA.plan(s);
   if (!pp) return null;
   const e = n(entryOverride);
+  if (maEntryBad(s, e)) return null;
   const t = (e > 0 && Math.abs(e - pp.entry) > 1e-9) ? BHMA.sizeAt(s, e) : pp;
   if (!t) return null;
   return { entry: t.entry, stop: t.stop, target: t.target,
@@ -4499,6 +4502,7 @@ const maSizeWhy = s => { const z = BHMA.noSize(s), R = BHMA.RULES; return !z ? n
 /* سطر الحجم على الكارت: الخسارة الفعلية بعد التقريب */
 const maSizeNote = p => `<p class="small">${L(`${p.cut ? `الستوب بعيد ${f2(p.stopPct)}%، فالصفقة اتصغرت. ` : ""}العدد متحسب على خسارة ${p.riskBudget}$ وبحد ${p.maxCapital}$، ومتقرب لأعلى سهم صحيح: قيمة الصفقة $${f2(p.capital)}، والخسارة الفعلية عند الستوب $${f2(p.loss)} (قبل العمولة).`, `${p.cut ? `The stop is ${f2(p.stopPct)}% away, so the trade is smaller. ` : ""}Sized for a $${p.riskBudget} loss and at most $${p.maxCapital}, rounded up to a whole share: the trade is $${f2(p.capital)} and the actual loss at the stop is $${f2(p.loss)} (before fees).`)}</p>`;
 const maWhy = s => maSizeWhy(s) || (LANG === "en" ? (s.maWhy && !(BHMA.levels(s).nearestSup) ? "no daily support under the price for the stop" : s.maWhy && BHMA.firstRes(s) ? `resistance before the target: $${f2(BHMA.firstRes(s))} sits below the price that gains $${BHMA.RULES.gain}` : "no plan was published for this stock") : s.maWhy || s.planWhy || "مفيش خطة منشورة للسهم ده");
+const maOutHTML = s => { const p = maPlanFor(s, typedEntry("ma", s)); return p ? dayPlanLine("ma", s, p, typedShares("ma", s)) : `<b class="down">${maEntryBad(s, typedEntry("ma", s))}</b>`; };
 function maCard(s, i) {
   const g = s.grade || "C", why = s.gradeWhy || [];
   const pp = BHMA.plan(s), cat = maCat(s);
@@ -4521,9 +4525,9 @@ function maCard(s, i) {
     ${maLevelsHTML(s)}
     ${planHTML}
     ${earnLine(s.ticker, pp, s)}
-    <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="ma:${i}" value="${pp ? pp.entry : (px ?? "")}"></label>
+    <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="ma:${i}" value="${typedEntry("ma", s) ?? (pp ? pp.entry : (px ?? ""))}"></label>
       ${pp ? sharesField("ma", i, s, pp) : ""}
-      <span class="small" data-dayout="ma:${i}">${pp && typedShares("ma", s) ? dayPlanLine("ma", s, maPlanFor(s), typedShares("ma", s)) : ""}</span>
+      <span class="small" data-dayout="ma:${i}">${DAY_NOTE.get(entKey("ma", s)) || (pp && (typedShares("ma", s) || typedEntry("ma", s)) ? maOutHTML(s) : "")}</span>
       ${pp ? `<button type="button" data-daylog="ma:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="ma:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>` : `<span class="small down"><b>${L("مفيش خطة على السهم ده — مفيش زرار صفقة، والسبب مكتوب فوق.", "No plan on this stock — no trade button, and the reason is written above.")}</b></span>`}
       <a class="tvl" href="${tvLink(s.ticker)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div>
   </div>`;
@@ -5357,7 +5361,7 @@ async function dayClick(e) {
   const p = planWithShares(kind, dayPlanFor(kind, +i, ent), sh);
   if (!p) {
     const _t = kind === "short" ? null : dayLongPlanParts(r, ent);
-    const why = dayNoPlanWhy(_t);
+    const why = (kind === "ma" && maEntryBad(r, ent)) || dayNoPlanWhy(_t);
     _fb(L("مفيش صفقة: ", "No trade: ") + why);
     setStatus("<b>" + L("مفيش صفقة: ", "No trade: ") + why + "</b>"); return true;
   }
@@ -5393,7 +5397,9 @@ function dayInput(e) {
       if (btns) { const d = document.createElement("div"); d.innerHTML = dayLongCard(r, +i, kind); btns.innerHTML = d.querySelector("[data-daybtns]").innerHTML; }
       return;
     }
+    if (kind === "ma" && !isSh) { if (v > 0) DAY_ENT.set(key, v); else DAY_ENT.delete(key); }
     const p = dayPlanFor(kind, +i, n(document.querySelector(`[data-dayentry="${at}"]`)?.value));
+    if (kind === "ma" && !p) { if (out) out.innerHTML = maOutHTML(r); return; }
     if (out) out.innerHTML = p ? dayPlanLine(kind, r, p, typedShares(kind, r)) : "";
     if (si) si.placeholder = sharesHint(p);
     return;
@@ -5816,9 +5822,8 @@ function qCalc(kind, r) {
   const ent = typedEntry(kind, r), sh = typedShares(kind, r), e = ent ?? base.entry;
   let p = base, bad = "";
   if (kind === "ma") {
-    if (e <= base.stop) bad = L(`سعرك تحت الستوب ${f2(base.stop)}، فالخطة دي ما تنفعش عليه.`, `Your entry is under the stop ${f2(base.stop)}, so this plan does not fit it.`);
-    else if (e >= base.target) bad = L(`سعرك وصل الهدف ${f2(base.target)} أو عدّاه، فمفيش مكسب باقي في الخطة.`, `Your entry is at or past the target ${f2(base.target)}, so the plan has no gain left.`);
-    else p = maPlanFor(r, e);
+    bad = maEntryBad(r, e);
+    if (!bad) p = maPlanFor(r, e);
   } else if (ent != null) { const t = dayLongPlanParts(r, ent); if (t.plan) p = t.plan; else bad = L("مفيش صفقة على السعر ده: ", "No trade at this price: ") + dayNoPlanWhy(t); }
   const q = bad ? null : planWithShares(kind, p, sh ?? base.shares);
   return { base, q, bad, warn: q ? qWarn(q) : "", on: ent != null || sh != null, ent: e, sh: sh ?? base.shares };
@@ -5836,20 +5841,29 @@ function qCalcOut(c) {
     ${row(L("الخسارة لو ضرب الستوب", "Loss at the stop"), m(b.loss, "-"), m(q.loss, "-"), "down")}</tbody></table>${c.warn ? `<p>${c.warn}</p>` : ""}`;
 }
 function qCalcHTML(d) {
-  const c = d.calc, q = c.q || c.base, open = QC.has(d.ck);
+  const c = d.calc, q = c.q || { entry: c.ent, shares: c.sh }, open = QC.has(d.ck);
   return `<div class="qs${c.on ? " me" : ""}" dir="${LANG === "en" ? "ltr" : "rtl"}"><span>${c.on ? L("أسهمك", "Your shares") : L("عدد الأسهم", "Shares")} <b dir="ltr">${shN(q.shares)}</b></span><span>${L("قيمة الصفقة", "Trade value")} <b dir="ltr">${qUsd(q.entry * q.shares)}</b></span><button type="button" class="qcb" data-qcalc="${esc(d.ck)}" aria-expanded="${open}">${open ? L("اقفل", "Close") : c.on ? L("عدّل", "Edit") : L("احسب بأرقامي", "My numbers")}</button></div>
   ${open ? `<div class="qcalc" dir="${LANG === "en" ? "ltr" : "rtl"}" data-qk="${esc(d.ck)}"><div class="f"><label>${L("سعر دخولك", "Your entry")}<input type="number" step="0.0001" inputmode="decimal" data-qe value="${c.ent}"></label><label>${L("عدد أسهمك", "Your shares")}<input type="number" min="0" step="any" inputmode="decimal" data-qs value="${c.sh}"></label></div><div data-qout>${qCalcOut(c)}</div>${c.on ? `<button type="button" class="r" data-qreset>${L("رجّع أرقام الخطة", "Back to the plan's numbers")}</button>` : ""}</div>` : ""}`;
 }
 const qFind = q => { const at = q.parentElement.querySelector("[data-dayentry]")?.dataset.dayentry; if (!at) return null; const [k, i] = at.split(":"); return { k, r: state["day" + k]?.rows?.[+i] }; };
+/* زرار الصفقة بيسجل من خانات الكارت المخفي (dayClick)، فبتمشي مع خانات الحاسبة */
+function qSync(q, f, inp) {
+  const el = q.parentElement, a = el.querySelector("[data-dayentry]"), b = el.querySelector("[data-dayshares]"), c = qCalc(f.k, f.r), k = entKey(f.k, f.r);
+  if (a) a.value = inp?.matches("[data-qe]") && inp.value !== "" ? inp.value : DAY_ENT.get(k) ?? c?.base.entry ?? "";
+  if (b) b.value = inp?.matches("[data-qs]") ? inp.value : DAY_SH.get(k) ?? "";
+  const o = el.querySelector("[data-dayout]"); if (o) o.innerHTML = "";
+}
 const qRedraw = q => { q.innerHTML = rowHTML(rowData(q.parentElement)); };
 window.addEventListener("input", e => {
   const box = e.target.closest?.(".qcalc"); if (!box) return;
   e.stopPropagation();
   const q = box.closest(".q"), f = qFind(q), v = n(e.target.value), M = e.target.matches("[data-qe]") ? DAY_ENT : DAY_SH, key = entKey(f.k, f.r);
   if (v > 0) M.set(key, v); else M.delete(key);
+  DAY_NOTE.delete(key); qSync(q, f, e.target);
   const t = document.createElement("div"); t.innerHTML = rowHTML(rowData(q.parentElement));   /* الخانات نفسها ما بتترسمش تاني، عشان المؤشر يفضل مكانه */
   for (const c of [".q1", ".qs", ".q2", "[data-qout]"]) q.querySelector(c).replaceWith(t.querySelector(c));
   const nr = t.querySelector("[data-qreset]"), or = box.querySelector("[data-qreset]"); if (nr && !or) box.append(nr); else if (!nr) or?.remove();
+  if (e.target.validity.badInput || (e.target.value !== "" && !(v > 0))) q.querySelector("[data-qout]").innerHTML = `<p>${L("اكتب رقم أكبر من صفر.", "Enter a number above zero.")}</p>`;
 }, true);
 function rowData(el) {
   const t = askTicker(el); if (!t) return null;
@@ -5865,7 +5879,7 @@ function rowData(el) {
     const [k, i] = at.split(":"), r = state["day" + k]?.rows?.[+i]; if (!r) return null;
     if (k === "ma") {
       const w = BHSession.row(r, state.boardSession);
-      return Object.assign(d, { mv: maValHTML(r), px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), sz: BHMA.plan(r), why: maWhy(r) }, qMine(k, r));
+      return Object.assign(d, { mv: maValHTML(r), px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), why: maWhy(r) }, qMine(k, r));
     }
     const tp = dayLongPlanParts(r);
     return Object.assign(d, { px: n(r.price), chg: r.chg, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp) }, /^(long|one)$/.test(k) ? qMine(k, r) : null);
@@ -5923,7 +5937,7 @@ window.addEventListener("click", e => {
   const q = e.target.closest?.("#list .q"); if (!q) return;
   const cb = e.target.closest("[data-qcalc]"), rs = e.target.closest("[data-qreset]");
   if (cb) { e.stopPropagation(); const k = cb.dataset.qcalc; QC.has(k) ? QC.delete(k) : QC.add(k); qRedraw(q); return; }
-  if (rs) { e.stopPropagation(); const f = qFind(q), k = entKey(f.k, f.r); DAY_ENT.delete(k); DAY_SH.delete(k); qRedraw(q); return; }
+  if (rs) { e.stopPropagation(); const f = qFind(q), k = entKey(f.k, f.r); DAY_ENT.delete(k); DAY_SH.delete(k); DAY_NOTE.delete(k); qSync(q, f); qRedraw(q); return; }
   if (e.target.closest(".qcalc")) { e.stopPropagation(); return; }
   if (e.target.closest("[data-qnews]")) { e.stopPropagation(); const d = rowData(q.parentElement); if (d?.nw) newsSheet(d); return; }
   if (e.target.closest("[data-qopen]") || !e.target.closest("a,button")) { e.stopPropagation(); rowOpen(askTicker(q.parentElement)); }
