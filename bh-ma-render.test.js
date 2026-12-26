@@ -194,6 +194,18 @@ await t("قيمة الجلسة والمتوسط جنب بعض، والعلامة
   assert.ok(html({ maTag: "avg", volume: null }).includes('<b dir="ltr">—</b>'), "حجم ناقص لازم يبان —");
 });
 
+await t("حجم الأكثر نشاطاً على خسارة 25$: الكارت بيقول الصفقة اتصغرت، والستوب البعيد أوي بيبان بدل الخطة", () => {
+  const at = stop => payloadRow({ maPlan: { entry: 48, stop, target: 80, rr: 3, size: { shares: 10.4, risk: 99, capital: 500 } }, maWhy: null });
+  const cut = ctx.maCard(at(43.2), 0);
+  assert.ok(cut.includes("اتصغرت") && cut.includes("قيمة الصفقة $288.00، والخسارة الفعلية عند الستوب $28.80") && cut.includes('data-daylog="ma:0:paper"'), "سطر التصغير");
+  assert.ok(ctx.maCard(at(47), 0).includes("قيمة الصفقة $528.00"), "ستوب قريب");
+  const far = ctx.maCard(at(30), 0);
+  assert.ok(far.includes("الستوب بعيد: أول دعم يومي $30.00") && !far.includes("data-daylog"), "الستوب البعيد");
+  assert.ok(ctx.sharesWarn("ma", at(43.2), { entry: 48, stop: 43.2, shares: 9 }).includes("28.80"), "التحذير فوق الخسارة المقترحة");
+  assert.strictEqual(ctx.sharesWarn("ma", at(43.2), { entry: 48, stop: 43.2, shares: 6 }), "", "العدد المقترح نفسه من غير تحذير");
+  assert.strictEqual(ctx.sharesWarn("ma", at(43.2), { entry: 44, stop: 43.2, shares: 11 }), "", "دخول أقرب للستوب: السقف 500$ مش قيمة الصفقة المصغرة");
+});
+
 await t("سهم من غير خطة: الكارت بيقول مفيش خطة بسببه ومابيديش زرار صفقة", () => {
   const row = payloadRow({ plan: null, planWhy: "أقرب مقاومة يومي 49.39 بتدي 1:1.45 بس" });
   const html = ctx.maCard(row, 0);
@@ -347,7 +359,7 @@ await t("عدد الأسهم المكتوب: الخسارة والمكسب عل�
   assert.strictEqual(ctx.planWithShares("long", p, null), p, "الخانة الفاضية = المقترح");
   const m = payloadRow(), mp = ctx.maPlanFor(m), mq = ctx.planWithShares("ma", mp, 2);
   assert.strictEqual(mq.shares, 2); assert.strictEqual(mq.loss, 3.55); assert.strictEqual(mq.profit, 8.78);
-  assert.ok(ctx.maCard(m, 0).includes('data-dayshares="ma:0"') && ctx.maCard(m, 0).includes('placeholder="10.417"'));
+  assert.ok(ctx.maCard(m, 0).includes('data-dayshares="ma:0"') && ctx.maCard(m, 0).includes('placeholder="11"'));
   const h0 = ctx.dayLongCard(r, 0, "long");
   assert.ok(h0.includes(`data-dayshares="long:0" value="" placeholder="${p.shares}"`));
   ctx.__bhShares("long", r, 3);

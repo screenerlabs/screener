@@ -83,15 +83,15 @@ t("المستويات: صف مفيهوش مستويات بيرجع صفر — ا
   assert.strictEqual(MA.levels({}).count, 0);
 });
 
-t("الخطة من الصف زي ما هي: نفس الستوب والهدف والحجم", () => {
+t("الخطة: الستوب والهدف من الصف، والحجم على خسارة 25$ وبحد 500$", () => {
   const p = MA.plan(ROW);
   assert.strictEqual(p.entry, 48.0);
   assert.strictEqual(p.stop, 46.2229);
   assert.strictEqual(p.target, 52.39);
-  assert.strictEqual(p.shares, 10.4167);
+  assert.strictEqual(p.shares, 11);
   assert.strictEqual(p.rr, 2.47);
-  assert.ok(Math.abs(p.loss - 18.51) < 0.01, "الخسارة");
-  assert.ok(Math.abs(p.profit - 45.73) < 0.05, "المكسب " + p.profit);
+  assert.ok(Math.abs(p.loss - 19.55) < 0.01, "الخسارة");
+  assert.ok(Math.abs(p.profit - 48.29) < 0.05, "المكسب " + p.profit);
   assert.ok(Math.abs(p.stopPct - 3.7) < 0.02, "نسبة الستوب");
   assert.ok(Math.abs(p.targetPct - 9.15) < 0.02, "نسبة الهدف");
   assert.strictEqual(MA.plan({ plan: null }), null);
@@ -103,10 +103,36 @@ t("سعر دخول مختلف بيغيّر الحجم بس — الستوب وا
   assert.strictEqual(p.entry, 60);
   assert.strictEqual(p.stop, 46.2229);
   assert.strictEqual(p.target, 52.39);
-  assert.ok(p.shares < 10.4167, "الحجم لازم يقل لما الدخول يبعد عن الستوب");
-  assert.ok(Math.abs(p.loss - 50.0) < 0.1, "الخسارة على سقف المخاطرة " + p.loss);
+  assert.ok(p.shares < 11, "الحجم لازم يقل لما الدخول يبعد عن الستوب");
+  assert.ok(p.shares === 2 && Math.abs(p.loss - 27.55) < 0.01, "الخسارة على سقف المخاطرة " + p.loss);
   /* دخول تحت الستوب = مفيش صفقة منطقية: بترجع خطة الملف زي ما هي */
   assert.strictEqual(MA.sizeAt(ROW, 40).entry, 48.0);
+});
+
+t("خسارة 25$ لأعلى سهم صحيح: ستوب قريب = 500$، ستوب أبعد = صفقة أصغر، وستوب أبعد من 25% = الستوب بعيد", () => {
+  /* ملف قديم مكتوب فيه حجم 500$ ومخاطرة 50$: الصفحة بتحسب الحجم بالقاعدة الجديدة */
+  const at = stop => ({ price: 100, maPlan: { entry: 100, stop, target: 200, rr: 9, riskBudget: 50, size: { shares: 5, risk: 5 * (100 - stop), capital: 500 } } });
+  const got = stop => { const p = MA.plan(at(stop)); return p && [p.shares, p.capital, p.loss, p.cut]; };
+  assert.deepStrictEqual(got(98), [5, 500, 10, false]);
+  assert.deepStrictEqual(got(95), [5, 500, 25, false]);
+  assert.deepStrictEqual(got(90), [3, 300, 30, true]);
+  assert.deepStrictEqual(got(75), [1, 100, 25, true]);
+  assert.strictEqual(got(74), null);
+  const why = s => { const z = MA.noSize(s); return z && [z.why, z.stop, z.pct]; };
+  assert.deepStrictEqual(why(at(74)), ["far", 74, 26]);
+  assert.strictEqual(why(at(75)), null);
+  /* سهم غالي: سهم كامل بيعدي 50$ خسارة أو 1000$ = مفيش خطة، وتحتهم سهم واحد */
+  const px = (entry, stop) => ({ maPlan: { entry, stop, target: entry * 2 } });
+  assert.deepStrictEqual([MA.plan(px(900, 880)).shares, MA.plan(px(900, 880)).loss], [1, 20]);
+  assert.deepStrictEqual([MA.plan(px(900, 840)), why(px(900, 840))[0]], [null, "big"]);
+  assert.strictEqual(why(px(1200, 1190))[0], "big");
+  for (let k = 1; k < 250; k++) { const p = MA.plan({ maPlan: { entry: 37.31, stop: 37.31 * (1 - k / 1000), target: 99 } }); const one = p.shares - 1, d = p.entry - p.stop; assert.ok(Number.isInteger(p.shares) && one * d <= 25.001 && one * p.entry <= 500.001 && p.loss <= 50, k + " " + p.loss + " " + p.capital); }
+  /* الملف الجديد: maPlan فاضية، والسبب من المستويات اليومية */
+  assert.deepStrictEqual(why({ price: 100, maPlan: null, levels: { dS: [[60, 1], [70, 2]], wS: [[95, 1]] } }), ["far", 70, 30]);
+  assert.strictEqual(why({ price: 100, maPlan: null, levels: { dS: [[96, 1]] } }), null);
+  assert.strictEqual(why({ price: 100, maPlan: null }), null);
+  /* السهم فاضل في القايمة في كل الحالات */
+  assert.strictEqual(MA.rows([row(Object.assign({ ticker: "FAR" }, at(74)))]).length, 1);
 });
 
 t("القراءات: المتوسطات والـ52 أسبوع والـATR من الصف", () => {

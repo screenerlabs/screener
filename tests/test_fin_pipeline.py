@@ -194,9 +194,37 @@ class FinPipeline(unittest.TestCase):
         self.assertEqual((p["entry"], p["stop"], p["target"]), (100.0, 95.0, 112.0), "الستوب أول دعم، و108 أقل من 1:2")
         self.assertEqual(p["size"]["risk"], round(p["size"]["shares"] * 5, 2))
         self.assertEqual(U.ma_plan(100.0, {"dS": [(70.0, 1)]}, fr, cfg)[0], None)
+        # خسارة 25$ لأعلى سهم صحيح: ستوب 5% = 5 أسهم، ستوب 10% = 2.5 بتبقى 3، وأبعد من 25% = الستوب بعيد
+        self.assertEqual((p["size"]["capital"], p["size"]["risk"], p["riskBudget"]), (500.0, 25.0, 25.0))
+        far = {"1d": pd.DataFrame({"High": [100.0 + i for i in range(30)] + [160.0] + [120.0 - i for i in range(10)], "Low": [90.0] * 41})}
+        w = U.ma_plan(100.0, {"dS": [(90.0, 1)]}, far, cfg)[0]
+        self.assertEqual((w["size"]["shares"], w["size"]["capital"], w["size"]["risk"], w["size"]["by"]), (3, 300.0, 30.0, "risk"))
+        none, why = U.ma_plan(100.0, {"dS": [(74.0, 1)]}, far, cfg)
+        self.assertIsNone(none)
+        self.assertIn("الستوب بعيد", why)
+        none, why = U.ma_plan(900.0, {"dS": [(840.0, 1)]}, far, cfg)
+        self.assertIsNone(none)
+        self.assertIn("السهم غالي", why)
         none, why = U.ma_plan(100.0, {"dS": []}, fr, cfg)
         self.assertIsNone(none)
         self.assertIn("دعم", why)
+
+    def test_most_active_size_matches_the_page(self):
+        """السيرفر والصفحة لازم يطلعوا نفس الحجم والخسارة والتكلفة."""
+        import json
+        import subprocess
+        pairs = [(65.9, 51.65), (41.56, 39.79), (6.09, 6.01), (10.78, 9.573), (612.4, 580.0), (2.31, 1.75)]
+        js = ("const M=require('./bh-ma.js');console.log(JSON.stringify([M.RULES,%s.map(([e,s])=>{const p=M.plan({maPlan:{entry:e,stop:s,target:e*9}});"
+              "return [p.shares,p.loss,p.capital,p.cost]})]))" % json.dumps(pairs))
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        rules, page = json.loads(subprocess.check_output(["node", "-e", js], cwd=root))
+        for k in ("maxLoss", "size", "minPos", "hardLoss", "hardSize"):
+            self.assertEqual(rules[k], U.MA_RULE[k], k)
+        for (e, s), got in zip(pairs, page):
+            z = U._plan_size(e, e - s, U.CONFIG, U.MA_RULE["maxLoss"])
+            for a, b in zip((z["shares"], z["risk"], z["capital"], z["est_round_trip_cost"]), got):
+                self.assertAlmostEqual(a, b, delta=0.011, msg=str((e, s)))
+            self.assertEqual(z["shares"], int(z["shares"]))
 
     def test_the_gate_checks_the_most_active_stop(self):
         import verify_page as V
@@ -206,6 +234,9 @@ class FinPipeline(unittest.TestCase):
         stop = lambda r: [f for f in V.check_file("data/api/scan.json", {"rulesVersion": 2, "stocks": [r]})[0] if f["field"] in ("maPlan.stop", "stop", "rr", "target")]
         self.assertEqual(stop(row), [])
         self.assertEqual([f["field"] for f in stop(bad)], ["maPlan.stop"])
+        size = lambda budget, sh: [f["field"] for f in V.check_file("data/api/scan.json", {"rulesVersion": 2, "stocks": [
+            dict(row, maPlan=dict(row["maPlan"], riskBudget=budget, size={"shares": sh}))]})[0] if f["field"] == "maPlan.size"]
+        self.assertEqual((size(25.0, 5), size(25.0, 7), size(25.0, 4.5), size(50.0, 7)), ([], ["maPlan.size"], ["maPlan.size"], []))
 
     def test_levels_for_most_active_change_no_grade_plan_or_score(self):
         """المستويات اللي بتنشر لمرشحي الأكثر نشاطاً عرض بس: مفيش تقدير ولا خطة ولا درجة اتغيّرت."""

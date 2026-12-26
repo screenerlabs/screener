@@ -4,14 +4,18 @@
    Gainers ما بيتأثرش: فضل A/B بس.
 
    الكارت نفسه هو كارت الجاينرز: نفس الأقسام بنفس الترتيب. كل رقم هنا مقروء من صف البايلود المنشور
-   (price, atr, atrPct, hi52, sma50, dollar20, levels, plan, nextEarnings) — المكتبة دي مابتحسبش خطة
-   ولا تقدير ولا ستوب ولا هدف: الخطة زي ما هي في الملف، واللي مالهوش بيانات بيرجع null عشان الكارت
+   (price, atr, atrPct, hi52, sma50, dollar20, levels, plan, nextEarnings) — المكتبة دي مابتحسبش
+   تقدير ولا ستوب ولا هدف: دول زي ما هم في الملف. اللي بيتحسب هنا هو حجم الصفقة بس (sizeOf)، واللي مالهوش بيانات بيرجع null عشان الكارت
    يكتب «غير متاح» بسببه بدل ما يخفيه. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.BHMA = factory();
 })(typeof self !== "undefined" ? self : this, function () {
-  var RULES = { minPrice: 2, minDollar20: 150e6, minRel: 1.0, minAbsChg: 3, topN: 12 };
+  var RULES = { minPrice: 2, minDollar20: 150e6, minRel: 1.0, minAbsChg: 3, topN: 12,
+    /* حجم الصفقة: 25$ خسارة عند الستوب وبحد 500$، وعدد الأسهم بيتقرب لأعلى رقم صحيح
+       فالخسارة الفعلية ممكن تعدي الـ25$ شوية وبتبان زي ما هي. لو التقريب وصّلها لأكتر من 50$ أو الصفقة لأكتر من 1000$ = مفيش خطة. أقل من 100$ (ستوب أبعد من 25%) = الستوب بعيد، مفيش خطة.
+       نفس الأرقام في us_screener.py (MA_RULE)، والاختبارات بتقارن الاتنين */
+    maxLoss: 25, size: 500, minPos: 100, hardLoss: 50, hardSize: 1000, commMin: 0.35, commPerShare: 0.0035, slipPct: 0.001 };
   /* أقسام الكارت بترتيبها — نفس ترتيب كارت الجاينرز. الاختبار بيتأكد إن الكارتين فيهم نفس الأقسام بنفس الترتيب. */
   var SECTIONS = ["signal", "head", "grade", "news", "catalyst", "setup", "chart", "levels", "plan", "form"];
   function num(v) {
@@ -81,41 +85,61 @@
     return { sup: sup, res: res, nearestSup: nearestSup, nearestRes: nearestRes, count: sup.length + res.length };
   }
 
-  /* ---------- الخطة: مقروءة من plan في الصف، مفيش حساب جديد ---------- */
+  /* ---------- الحجم: 25$ ÷ مسافة الستوب، وبحد 500$، متقرب لأعلى رقم صحيح (مفيش كسور أسهم) ---------- */
+  function sizeOf(entry, stop) {
+    var sh = Math.ceil(Math.min(RULES.size / entry, RULES.maxLoss / (entry - stop)) - 1e-6), pos = sh * entry;
+    return { shares: sh, risk: r2(sh * (entry - stop)), capital: r2(pos),
+      cost: r2(2 * Math.max(RULES.commMin, RULES.commPerShare * sh) + 2 * RULES.slipPct * pos) };
+  }
+  function tooFar(entry, stop) { return RULES.maxLoss / (entry - stop) * entry < RULES.minPos - 1e-6; }
+  /* سهم غالي: التقريب لسهم كامل بيعدي حد الخسارة أو حجم الصفقة بكتير */
+  function tooBig(entry, stop) { var z = sizeOf(entry, stop); return z.risk > RULES.hardLoss + 1e-6 || z.capital > RULES.hardSize + 1e-6; }
+  /* الستوب أبعد من 5%، فالصفقة أصغر من 500$ عشان الخسارة */
+  function isCut(entry, stop, z) { return RULES.maxLoss / (entry - stop) < RULES.size / entry - 1e-6 && z.capital < RULES.size; }
+  function rawPlan(s) { return "maPlan" in s ? s.maPlan : s.plan; }   /* maPlan: الستوب عند أول دعم يومي. ملف أقدم منها = الخطة العامة */
+  /* مفيش حجم مناسب: الستوب بعيد (صفقة بخسارة 25$ تبقى أقل من 100$) أو السهم غالي: {why, stop, pct, loss, cost}، وإلا null */
+  function noSize(s) {
+    s = s || {};
+    var p = rawPlan(s), e = num(p ? p.entry : s.price), st = p ? num(p.stop) : null;
+    if (!p) (((s.levels || {}).dS) || []).forEach(function (z) {
+      var v = num(Array.isArray(z) ? z[0] : z);
+      if (v > 0 && v < e && (st == null || v > st)) st = v;
+    });
+    var why = !(e > 0 && st > 0 && st < e) ? null : tooFar(e, st) ? "far" : tooBig(e, st) ? "big" : null, z = why && sizeOf(e, st);
+    return why ? { why: why, stop: st, pct: r2((1 - st / e) * 100), shares: z.shares, loss: z.risk, cost: z.capital } : null;
+  }
+
+  /* ---------- الخطة: الدخول والستوب والهدف من الصف، والحجم من sizeOf ---------- */
   function plan(s) {
     s = s || {};
-    var p = "maPlan" in s ? s.maPlan : s.plan;   /* maPlan: الستوب عند أول دعم يومي. ملف أقدم منها = الخطة العامة */
+    var p = rawPlan(s);
     if (!p) return null;
     var entry = num(p.entry), stop = num(p.stop), target = num(p.target);
-    if (entry == null || stop == null || target == null || !(entry > 0) || !(stop > 0) || !(target > 0)) return null;
-    var sz = p.size || {}, shares = num(sz.shares), risk = num(sz.risk), cost = num(sz.est_round_trip_cost);
+    if (entry == null || stop == null || target == null || !(entry > 0) || !(stop > 0) || !(target > 0) || !(stop < entry)) return null;
+    if (tooFar(entry, stop) || tooBig(entry, stop)) return null;
+    var z = sizeOf(entry, stop);
     return {
       entry: entry, stop: stop, target: target, rr: num(p.rr),
-      shares: shares, risk: risk, cost: cost,
-      capital: num(sz.capital), riskBudget: num(p.riskBudget),
+      shares: z.shares, risk: z.risk, cost: z.cost,
+      capital: z.capital, maxCapital: RULES.size, riskBudget: RULES.maxLoss, cut: isCut(entry, stop, z),
       stopPct: r2(Math.abs((stop / entry - 1) * 100)), targetPct: r2((target / entry - 1) * 100),
-      loss: risk != null ? r2(risk) : (shares != null ? r2((entry - stop) * shares) : null),
-      profit: shares != null ? r2((target - entry) * shares) : null,
+      loss: z.risk, profit: r2((target - entry) * z.shares),
       maxDays: num(p.maxDays), frame: p.targetFrame || null
     };
   }
-  /* نفس طريقة تحجيم البايلود (رأس المال وسقف المخاطرة اللي في الخطة) لو المستخدم كتب سعر دخول مختلف.
+  /* نفس قاعدة الحجم لو المستخدم كتب سعر دخول مختلف.
      الستوب والهدف ما بيتغيروش: هما بتوع الخطة المنشورة. */
   function sizeAt(s, entry) {
     var p = plan(s);
     if (!p) return null;
     var e = num(entry);
     if (e == null || !(e > 0) || e <= p.stop) return p;
-    var byCap = p.capital != null ? p.capital / e : null;
-    var byRisk = p.riskBudget != null ? p.riskBudget / (e - p.stop) : null;
-    var sh = Math.min(byCap == null ? Infinity : byCap, byRisk == null ? Infinity : byRisk);
-    if (!isFinite(sh) || sh <= 0) return p;
-    sh = Math.floor(sh * 10000) / 10000;
+    var z = sizeOf(e, p.stop);
     return Object.assign({}, p, {
-      entry: e, shares: sh,
-      risk: r2((e - p.stop) * sh), loss: r2((e - p.stop) * sh), profit: r2((p.target - e) * sh),
+      entry: e, shares: z.shares, capital: z.capital, cut: isCut(e, p.stop, z),
+      risk: z.risk, loss: z.risk, profit: r2((p.target - e) * z.shares),
       stopPct: r2(Math.abs((p.stop / e - 1) * 100)), targetPct: r2((p.target / e - 1) * 100),
-      cost: p.cost != null && p.shares ? r2(p.cost / p.shares * sh) : p.cost
+      cost: z.cost
     });
   }
 
@@ -147,6 +171,6 @@
   return {
     RULES: RULES, SECTIONS: SECTIONS,
     dollarToday: dollarToday, dollarMax: dollarMax, gaps: gaps, eligible: eligible, rows: rows, inGainers: inGainers,
-    levels: levels, plan: plan, sizeAt: sizeAt, readings: readings, earnings: earnings
+    levels: levels, plan: plan, sizeAt: sizeAt, noSize: noSize, readings: readings, earnings: earnings
   };
 });
