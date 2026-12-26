@@ -182,32 +182,25 @@ class FinPipeline(unittest.TestCase):
 
 
     def test_most_active_plan_stops_at_the_first_daily_support(self):
-        import pandas as pd
-        lv = {"dS": [(95.0, 2), (90.0, 1)], "dR": []}
-        bars = [100.0] * 30
-        for i, h in ((5, 108.0), (12, 112.0), (20, 125.0)):
-            bars[i] = h
-        fr = {"1d": pd.DataFrame({"High": bars, "Low": [99.0 - i * .01 for i in range(30)]})}
         cfg = dict(U.CONFIG, **CFG)
-        p, why = U.ma_plan(100.0, lv, fr, cfg)
+        plan = lambda px, dS, dR=(): U.ma_plan(px, {"dS": [(v, 1) for v in dS], "dR": [(v, 1) for v in dR]}, cfg)
+        # ستوب 5%: 5 أسهم، خسارة 25$، والهدف مكسب 50$ = 110
+        p, why = plan(100.0, [90.0, 95.0], [110.0, 125.0])
         self.assertIsNone(why)
-        self.assertEqual((p["entry"], p["stop"], p["target"]), (100.0, 95.0, 112.0), "الستوب أول دعم، و108 أقل من 1:2")
-        self.assertEqual(p["size"]["risk"], round(p["size"]["shares"] * 5, 2))
-        self.assertEqual(U.ma_plan(100.0, {"dS": [(70.0, 1)]}, fr, cfg)[0], None)
-        # خسارة 25$ لأعلى سهم صحيح: ستوب 5% = 5 أسهم، ستوب 10% = 2.5 بتبقى 3، وأبعد من 25% = الستوب بعيد
-        self.assertEqual((p["size"]["capital"], p["size"]["risk"], p["riskBudget"]), (500.0, 25.0, 25.0))
-        far = {"1d": pd.DataFrame({"High": [100.0 + i for i in range(30)] + [160.0] + [120.0 - i for i in range(10)], "Low": [90.0] * 41})}
-        w = U.ma_plan(100.0, {"dS": [(90.0, 1)]}, far, cfg)[0]
-        self.assertEqual((w["size"]["shares"], w["size"]["capital"], w["size"]["risk"], w["size"]["by"]), (3, 300.0, 30.0, "risk"))
-        none, why = U.ma_plan(100.0, {"dS": [(74.0, 1)]}, far, cfg)
-        self.assertIsNone(none)
-        self.assertIn("الستوب بعيد", why)
-        none, why = U.ma_plan(900.0, {"dS": [(840.0, 1)]}, far, cfg)
-        self.assertIsNone(none)
-        self.assertIn("السهم غالي", why)
-        none, why = U.ma_plan(100.0, {"dS": []}, fr, cfg)
-        self.assertIsNone(none)
-        self.assertIn("دعم", why)
+        self.assertEqual((p["entry"], p["stop"], p["target"], p["rr"]), (100.0, 95.0, 110.0, 2.0))
+        self.assertEqual((p["size"]["shares"], p["size"]["capital"], p["size"]["risk"], p["riskBudget"]), (5, 500.0, 25.0, 25.0))
+        # مقاومة مكسبها بين 50$ و100$ هي الهدف، وأبعد من 100$ الهدف يرجع 50$
+        self.assertEqual([plan(100.0, [95.0], [r])[0]["target"] for r in (114.0, 120.0, 120.5)], [114.0, 120.0, 110.0])
+        # ستوب قريب: المكسب لسه 50$
+        self.assertEqual(plan(100.0, [99.0])[0]["target"], 110.0)
+        # ستوب 10%: 2.5 بتبقى 3 أسهم وخسارة 30$، فالهدف ضعف الخسارة
+        w = plan(100.0, [90.0])[0]
+        self.assertEqual((w["size"]["shares"], w["size"]["risk"], w["size"]["by"], w["target"]), (3, 30.0, "risk", 120.0))
+        for args, word in (((100.0, [95.0], [109.0]), "مقاومة قبل الهدف: 109.00"), ((100.0, [74.0]), "الستوب بعيد"),
+                           ((900.0, [840.0]), "السهم غالي"), ((100.0, []), "دعم")):
+            none, why = plan(*args)
+            self.assertIsNone(none)
+            self.assertIn(word, why)
 
     def test_most_active_size_matches_the_page(self):
         """السيرفر والصفحة لازم يطلعوا نفس الحجم والخسارة والتكلفة."""
@@ -218,7 +211,7 @@ class FinPipeline(unittest.TestCase):
               "return [p.shares,p.loss,p.capital,p.cost]})]))" % json.dumps(pairs))
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         rules, page = json.loads(subprocess.check_output(["node", "-e", js], cwd=root))
-        for k in ("maxLoss", "size", "minPos", "hardLoss", "hardSize"):
+        for k in ("maxLoss", "size", "minPos", "hardLoss", "hardSize", "gain", "gainMax"):
             self.assertEqual(rules[k], U.MA_RULE[k], k)
         for (e, s), got in zip(pairs, page):
             z = U._plan_size(e, e - s, U.CONFIG, U.MA_RULE["maxLoss"])
@@ -236,6 +229,9 @@ class FinPipeline(unittest.TestCase):
         self.assertEqual([f["field"] for f in stop(bad)], ["maPlan.stop"])
         size = lambda budget, sh: [f["field"] for f in V.check_file("data/api/scan.json", {"rulesVersion": 2, "stocks": [
             dict(row, maPlan=dict(row["maPlan"], riskBudget=budget, size={"shares": sh}))]})[0] if f["field"] == "maPlan.size"]
+        tgt = lambda target, dR: [f["field"] for f in V.check_file("data/api/scan.json", {"rulesVersion": 2, "stocks": [dict(
+            row, levels={"dS": [[95.0, 2]], "dR": dR}, maPlan=dict(row["maPlan"], target=target, rr=(target - 100) / 5, targetRule="gain50-100", size={"shares": 5}))]})[0] if f["field"] == "maPlan.target"]
+        self.assertEqual((tgt(110.0, [[110.0, 1]]), tgt(110.0, [[108.0, 1]]), tgt(109.0, [])), ([], ["maPlan.target"], ["maPlan.target"]))
         self.assertEqual((size(25.0, 5), size(25.0, 7), size(25.0, 4.5), size(50.0, 7)), ([], ["maPlan.size"], ["maPlan.size"], []))
 
     def test_levels_for_most_active_change_no_grade_plan_or_score(self):

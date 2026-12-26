@@ -15,7 +15,9 @@
     /* حجم الصفقة: 25$ خسارة عند الستوب وبحد 500$، وعدد الأسهم بيتقرب لأعلى رقم صحيح
        فالخسارة الفعلية ممكن تعدي الـ25$ شوية وبتبان زي ما هي. لو التقريب وصّلها لأكتر من 50$ أو الصفقة لأكتر من 1000$ = مفيش خطة. أقل من 100$ (ستوب أبعد من 25%) = الستوب بعيد، مفيش خطة.
        نفس الأرقام في us_screener.py (MA_RULE)، والاختبارات بتقارن الاتنين */
-    maxLoss: 25, size: 500, minPos: 100, hardLoss: 50, hardSize: 1000, commMin: 0.35, commPerShare: 0.0035, slipPct: 0.001 };
+    maxLoss: 25, size: 500, minPos: 100, hardLoss: 50, hardSize: 1000,
+    /* الهدف بيتحسب على السيرفر: أقرب مقاومة معتبرة لو مكسبها بين 50$ و100$، وإلا 50$، ومفيش خطة لو مقاومة قبل الـ50$ */
+    gain: 50, gainMax: 100, commMin: 0.35, commPerShare: 0.0035, slipPct: 0.001 };
   /* أقسام الكارت بترتيبها — نفس ترتيب كارت الجاينرز. الاختبار بيتأكد إن الكارتين فيهم نفس الأقسام بنفس الترتيب. */
   var SECTIONS = ["signal", "head", "grade", "news", "catalyst", "setup", "chart", "levels", "plan", "form"];
   function num(v) {
@@ -109,6 +111,14 @@
     return why ? { why: why, stop: st, pct: r2((1 - st / e) * 100), shares: z.shares, loss: z.risk, cost: z.capital } : null;
   }
 
+  /* أقرب مقاومة يومي معتبرة منشورة فوق السعر: هي سبب «مقاومة قبل الهدف» */
+  function firstRes(s) {
+    s = s || {};
+    var px = num(s.price), out = null;
+    (((s.levels || {}).dR) || []).forEach(function (z) { var v = num(Array.isArray(z) ? z[0] : z); if (v > px && (out == null || v < out)) out = v; });
+    return out;
+  }
+
   /* ---------- الخطة: الدخول والستوب والهدف من الصف، والحجم من sizeOf ---------- */
   function plan(s) {
     s = s || {};
@@ -171,6 +181,6 @@
   return {
     RULES: RULES, SECTIONS: SECTIONS,
     dollarToday: dollarToday, dollarMax: dollarMax, gaps: gaps, eligible: eligible, rows: rows, inGainers: inGainers,
-    levels: levels, plan: plan, sizeAt: sizeAt, noSize: noSize, readings: readings, earnings: earnings
+    levels: levels, plan: plan, sizeAt: sizeAt, noSize: noSize, firstRes: firstRes, readings: readings, earnings: earnings
   };
 });
