@@ -238,6 +238,8 @@ class FinPipeline(unittest.TestCase):
         self.assertTrue(U._ma_candidate(row))
         self.assertFalse(U._ma_candidate(dict(row, price=1.9)))
         self.assertFalse(U._ma_candidate(dict(row, dollar=1e8)))
+        self.assertTrue(U._ma_candidate(dict(row, dollar=4e7, dollarToday=3e8)), "فلوس دخلت النهارده على سهم متوسطه قليل")
+        self.assertFalse(U._ma_candidate(dict(row, dollar=4e7, dollarToday=1e8)))
         self.assertFalse(U._ma_candidate(dict(row, rel=0.9)))
         self.assertFalse(U._ma_candidate(dict(row, chg=-2.9)))
         self.assertTrue(U._ma_candidate(dict(row, chg=-4.0)))

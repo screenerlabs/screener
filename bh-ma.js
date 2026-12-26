@@ -1,4 +1,5 @@
 /* Most Active: أعلى قيمة تداول مع حركة حقيقية — من البايلود المنشور، مش من قايمة الذكاء الاصطناعي.
+   قايمة واحدة من ترتيبين: أعلى 12 بمتوسط 20 جلسة + أعلى 12 بقيمة الجلسة (السعر × حجمها)، وكل صف عليه maTag بيقول جه من أنهي.
    التقدير ما يمنعش الظهور: سهم C بيدخل لو الحركة والسيولة موجودين، والتقدير وسبب عدم الأهلية بيبانوا على الكارت.
    Gainers ما بيتأثرش: فضل A/B بس.
 
@@ -19,10 +20,20 @@
     return null;
   }
   function r2(v) { return v == null ? null : Math.round(v * 100) / 100; }
+  /* قيمة تداول الجلسة نفسها. قبل الفتح الحجم بيتنشر null، فالقيمة null مش صفر */
+  function dollarToday(s) {
+    var px = num(s && s.price), v = num(s && s.volume);
+    return px != null && v != null && v > 0 ? px * v : null;
+  }
+  /* الأكبر من القيمتين: السهم بيدخل لو أي واحدة فيهم عدّت الحد */
+  function dollarMax(s) {
+    var a = num(s && s.dollar20), d = dollarToday(s);
+    return a == null ? d : d == null ? a : Math.max(a, d);
+  }
   function gaps(s) {
     s = s || {};
     var out = [];
-    var px = num(s.price), dv = num(s.dollar20), rel = num(s.relVolume), ch = Math.abs(num(s.changePct) == null ? 0 : num(s.changePct));
+    var px = num(s.price), dv = dollarMax(s), rel = num(s.relVolume), ch = Math.abs(num(s.changePct) == null ? 0 : num(s.changePct));
     if (px == null || px < RULES.minPrice) out.push("price");
     if (dv == null || dv < RULES.minDollar20) out.push("dollar");
     if (rel == null || rel < RULES.minRel) out.push("rel");
@@ -31,9 +42,19 @@
   }
   function eligible(s) { return gaps(s).length === 0; }
   function rows(stocks, topN) {
-    return (stocks || []).filter(eligible)
-      .sort(function (a, b) { return (num(b.dollar20) || 0) - (num(a.dollar20) || 0); })
-      .slice(0, topN || RULES.topN);
+    var ok = (stocks || []).filter(eligible), N = topN || RULES.topN;
+    var top = function (val) {
+      return ok.filter(function (s) { return val(s) >= RULES.minDollar20; })
+        .sort(function (a, b) { return val(b) - val(a); }).slice(0, N);
+    };
+    var avg = top(function (s) { return num(s.dollar20) || 0; }), day = top(function (s) { return dollarToday(s) || 0; });
+    var by = function (s) { var d = dollarToday(s); return d == null ? num(s.dollar20) || 0 : d; };
+    return ok.filter(function (s) { return avg.indexOf(s) >= 0 || day.indexOf(s) >= 0; })
+      .sort(function (a, b) { return by(b) - by(a); })
+      .map(function (s) {
+        var a = avg.indexOf(s) >= 0, d = day.indexOf(s) >= 0;
+        return Object.assign({}, s, { maTag: a && d ? "both" : a ? "avg" : "today" });
+      });
   }
   function inGainers(s) { return !!(s && (s.grade === "A" || s.grade === "B")); }
 
@@ -103,7 +124,7 @@
     s = s || {};
     var px = num(s.price), sma50 = num(s.sma50), hi52 = num(s.hi52);
     return {
-      price: px, chg: num(s.changePct), relVolume: num(s.relVolume), dollar20: num(s.dollar20),
+      price: px, chg: num(s.changePct), relVolume: num(s.relVolume), dollar20: num(s.dollar20), dollarToday: dollarToday(s),
       atr: num(s.atr), atrPct: num(s.atrPct), sma50: sma50, hi52: hi52,
       vsSma50Pct: (px != null && sma50) ? r2((px / sma50 - 1) * 100) : null,
       off52HighPct: hi52 != null ? r2((1 - hi52) * 100) : null,
@@ -125,7 +146,7 @@
 
   return {
     RULES: RULES, SECTIONS: SECTIONS,
-    gaps: gaps, eligible: eligible, rows: rows, inGainers: inGainers,
+    dollarToday: dollarToday, dollarMax: dollarMax, gaps: gaps, eligible: eligible, rows: rows, inGainers: inGainers,
     levels: levels, plan: plan, sizeAt: sizeAt, readings: readings, earnings: earnings
   };
 });
