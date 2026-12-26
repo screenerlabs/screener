@@ -111,6 +111,20 @@
     return why ? { why: why, stop: st, pct: r2((1 - st / e) * 100), shares: z.shares, loss: z.risk, cost: z.capital } : null;
   }
 
+  /* نفس قاعدة المكسب والخسارة على دخول وستوب جاهزين (Gainers، قرار 26 ديسمبر) — نفس حساب ma_plan في us_screener.py.
+     res: المقاومات اليومي المعتبرة (أبعد من 1 ATR). بترجع {shares, target, atRes} أو {why: "far"|"big"|"res", ...} */
+  function gainPlan(entry, stop, res) {
+    if (!(stop > 0) || !(entry > stop)) return null;
+    if (tooFar(entry, stop)) return { why: "far" };
+    if (tooBig(entry, stop)) return { why: "big" };
+    var z = sizeOf(entry, stop), min = Math.ceil((entry + Math.max(RULES.gain, 2 * z.shares * (entry - stop)) / z.shares) * 100 - 1e-6) / 100, first = null;
+    (res || []).forEach(function (v) { if (v > entry && (first == null || v < first)) first = v; });
+    first = r2(first);
+    if (first != null && first < min) return { why: "res", res: first, min: min };
+    var at = first != null && (first - entry) * z.shares <= RULES.gainMax + 0.005;
+    return { shares: z.shares, target: at ? first : min, atRes: at };
+  }
+
   /* أقرب مقاومة يومي معتبرة منشورة فوق السعر: هي سبب «مقاومة قبل الهدف» */
   function firstRes(s) {
     s = s || {};
@@ -181,6 +195,6 @@
   return {
     RULES: RULES, SECTIONS: SECTIONS,
     dollarToday: dollarToday, dollarMax: dollarMax, gaps: gaps, eligible: eligible, rows: rows, inGainers: inGainers,
-    levels: levels, plan: plan, sizeAt: sizeAt, noSize: noSize, firstRes: firstRes, readings: readings, earnings: earnings
+    levels: levels, plan: plan, sizeAt: sizeAt, sizeOf: sizeOf, gainPlan: gainPlan, noSize: noSize, firstRes: firstRes, readings: readings, earnings: earnings
   };
 });

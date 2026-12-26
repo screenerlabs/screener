@@ -77,7 +77,7 @@ function scanRow(over) {
          plan: { entry: 48.0, stop: 46.2229, target: 52.39 }, status: "triggered", orHigh: 48.2, orLow: 47.1 },
     cat: { hasNews: true, tone: "pos", offering: false, bankrupt: false, heads: [{ title: "Omega Healthcare beats on revenue", tone: "pos", url: "https://example.com/n1", time: null }] },
     bars: bars, vwap: [48.1, 48.3, 48.4],
-    zone: { status: "ok", best: { bot: 46.8, top: 46.9, tfs: ["D", "W"] }, near: [{ tf: "D", kind: "sup", lo: 46.8, hi: 46.9 }, { tf: "D", kind: "res", lo: 52.3, hi: 52.5 }] },
+    zone: { status: "ok", best: { bot: 46.8, top: 46.9, tfs: ["D", "W"] }, near: [{ tf: "D", kind: "sup", lo: 46.8, hi: 46.9 }, { tf: "D", kind: "res", lo: 53, hi: 53.2 }] },
     conf: { items: [{ k: "aboveVwap", val: 48.1, ok: true }] }, pats: [{ k: "bullFlag", side: "bull" }],
     pats2: null, pend: null, main: "orb",
     orb: { plan: { entry: 48.0, stop: 46.2229, target: 52.39, shares: 10.4, loss: 18.5, profit: 45.7, rr: 2.47, stopPct: 3.7, targetPct: 9.15, feeIn: 0.85, feeTarget: 0.85 }, orHigh: 48.2, orLow: 47.1, gapper: false, status: "triggered" },
@@ -336,7 +336,7 @@ await t("كسر أول 15 دقيقة: الدخول والستوب من أول 15
     assert.ok(h.includes("data-daylog="));
   }
 });
-await t("دخول الكارت مش بيدي 1:2 وسعر المستخدم بيدي: زرار الصفقة بيظهر على سعره بس", () => {
+await t("دخول الكارت مالوش خطة وسعر المستخدم ليه: زرار الصفقة بيظهر على سعره بس", () => {
   const r = scanRow(Object.assign({}, RES, { main: "vwap", vw: VW, g: g15({ status: "waitBreak", plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }));
   const res = ctx.dayLongPlanParts(r).plan.target, hi = +(res - 1).toFixed(2);
   const bad = Object.assign({}, r, { g: g15({ status: "waitBreak", plan: { entry: hi, stop: 47.1, target: 60 } }) });
@@ -347,15 +347,30 @@ await t("دخول الكارت مش بيدي 1:2 وسعر المستخدم بي�
   assert.ok(h.includes('data-daylog="long:0:paper"') && h.includes('value="48.2"'), "الزرار أو السعر المكتوب ضاع");
   ctx.__bhType("long", bad, hi);
   const h2 = ctx.dayLongCard(bad, 0, "long");
-  assert.ok(!h2.includes("data-daylog=") && h2.includes("مفيش صفقة على السعر ده"), "سعر من غير 1:2 لازم يقول السبب");
+  assert.ok(!h2.includes("data-daylog=") && h2.includes("مفيش صفقة على السعر ده"), "سعر من غير خطة لازم يقول السبب");
   ctx.__bhType("long", bad, null);
+});
+await t("Gainers بنفس قاعدة المكسب والخسارة: مقاومة من 50$ لـ100$، وإلا 50$، ومقاومة قبلها = مفيش خطة", () => {
+  const near = lo => lo ? [{ tf: "D", kind: "res", lo, hi: lo + 0.2 }, { tf: "5m", kind: "res", lo: 9.3, hi: 9.4 }] : [];
+  const at = lo => scanRow({ price: 9, atrF: { D: 0.4 }, zone: { status: "noZone", best: null, plan: null, near: near(lo) }, g: g15({ status: "waitBreak", orHigh: 9, orLow: 8.4, plan: { entry: 9, stop: 8.4, target: 10.2 } }) });
+  /* ستوب 0.60: 25$ ÷ 0.60 = 41.7 -> 42 سهم، خسارة 25.20$، ومكسب 50$ محتاج 1.20 فوق الدخول (ضعف الخسارة) */
+  const go = lo => { const x = ctx.dayLongPlanParts(at(lo)), p = x.plan; return p ? [x.src, p.shares, p.loss, p.target, p.profit] : [x.src, x.res, x.min]; };
+  assert.deepStrictEqual(go(10.8), ["at", 42, 25.2, 10.8, 75.6]);
+  assert.deepStrictEqual(go(null), ["gain", 42, 25.2, 10.2, 50.4]);
+  assert.deepStrictEqual(go(12), ["gain", 42, 25.2, 10.2, 50.4], "مقاومة بعد الـ100$ مش هدف");
+  assert.deepStrictEqual(go(9.8), ["res", 9.8, 10.2]);
+  assert.deepStrictEqual(go(9.3), ["gain", 42, 25.2, 10.2, 50.4], "مستوى أقرب من 1 ATR يومي مش مقاومة، وفريم 5 دقايق للرسم بس");
+  const h = ctx.dayLongCard(at(9.8), 0, "long"), ok = ctx.dayLongCard(at(null), 0, "long");
+  noTrade(h, "مقاومة قبل الـ50$"); assert.ok(h.includes("مقاومة قبل الهدف: $9.80"), "السبب مش مكتوب");
+  assert.ok(ok.includes("الهدف: مكسب 50$") && ok.includes("الخسارة الفعلية عند الستوب $25.20") && !ok.includes("1:2"), "الكلام مش عن القاعدة الجديدة");
+  assert.strictEqual(ctx.sharesWarn("long", at(null), { entry: 9, stop: 8.4, shares: 42 }), "", "العدد المقترح نفسه من غير تحذير");
 });
 await t("عدد الأسهم المكتوب: الخسارة والمكسب على العدد، والدخول والستوب والهدف زي ما هم، والكبير بيتحذّر منه", () => {
   const r = scanRow(Object.assign({}, RES, { main: "vwap", vw: VW, g: g15({ status: "waitBreak", plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }));
   const p = ctx.dayLongPlanParts(r).plan, q = ctx.planWithShares("long", p, 3);
   assert.strictEqual(q.shares, 3);
   for (const k of ["entry", "stop", "target"]) assert.strictEqual(q[k], p[k], k);
-  assert.ok(Math.abs(q.loss - (3 * (p.entry - p.stop) + q.feeIn + q.feeStop)) < 0.02, "الخسارة مش على العدد");
+  assert.ok(Math.abs(q.loss - 3 * (p.entry - p.stop)) < 0.011, "الخسارة مش على العدد");
   assert.strictEqual(ctx.planWithShares("long", p, null), p, "الخانة الفاضية = المقترح");
   const m = payloadRow(), mp = ctx.maPlanFor(m), mq = ctx.planWithShares("ma", mp, 2);
   assert.strictEqual(mq.shares, 2); assert.strictEqual(mq.loss, 3.55); assert.strictEqual(mq.profit, 8.78);
