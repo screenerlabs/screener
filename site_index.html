@@ -503,6 +503,7 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 .qno b{display:block;color:var(--down);font-size:11.5px;font-weight:600}
 .qno span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .qgo{border:0;background:none;color:var(--ink);padding:0;width:24px;height:44px;display:grid;place-items:center;cursor:pointer}
+.qs{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;margin:6px 0 6px 4px;padding:4px 10px;border:1px solid var(--pl);border-radius:8px;background:var(--soft);font-size:12px;line-height:1.5}.qs b{font-size:14px;font-variant-numeric:tabular-nums}.qs em{font-style:normal;font-size:11px;color:var(--mute)}
 .q2{display:grid;grid-template-columns:104fr 93fr 80fr 79fr;gap:7px;margin:4px 0 0 4px}.q2.two{grid-template-columns:1fr 1fr}
 .q2>*{height:23px;border:1px solid var(--pl);border-radius:8px;background:var(--pill);color:var(--ink);font:500 10px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 3px;white-space:nowrap;text-decoration:none;position:relative;overflow:hidden}
 .q2>a,.q2>button{cursor:pointer;overflow:visible}.q2>a::after,.q2>button::after{content:"";position:absolute;inset:-8px 0}
@@ -4332,6 +4333,7 @@ function punchHTML() {
     <ul class="rules small">
       <li>${L(`الاختيار: سعره ${MA.minPrice}$ أو أكتر، وقيمة تداوله ${MA.minDollar20 / 1e6} مليون$ أو أكتر (يا إما النهارده، يا إما متوسط 20 جلسة)، وحجمه النهارده ${MA.minRel}× متوسطه أو أكتر، وحركته ${MA.minAbsChg}% أو أكتر فوق أو تحت (مش مهم الاتجاه، المهم إن فيه حركة حقيقية).`, `Selection: price ${MA.minPrice}$ or more, ${MA.minDollar20 / 1e6}M$ or more traded (either today or the 20-session average), today's volume at ${MA.minRel}x its own average or more, and a move of ${MA.minAbsChg}% or more either way (direction doesn't matter; a real move does).`)}</li>
       <li>${L(`القايمة من ترتيبين: أعلى ${MA.topN} بمتوسط 20 جلسة، وأعلى ${MA.topN} بقيمة النهارده (السعر × الأسهم المتداولة النهارده). «ثابت» = من ترتيب المتوسط بس، «مفاجئ النهارده» = من ترتيب النهارده بس، «ثابت + عالي النهارده» = من الاتنين. القايمة مترتبة بقيمة النهارده، ووقت الجلسة الرقم ده لحد دلوقتي مش يوم كامل.`, `The list joins two rankings: the top ${MA.topN} by 20-session average and the top ${MA.topN} by today's value (price × shares traded today). "Steady" = from the average ranking only, "Sudden today" = from today's ranking only, "Steady + high today" = from both. The list is sorted by today's value, which during the session counts trading so far, not a full day.`)}</li>
+      <li>${L(`حجم الصفقة: خسارة ${BHMA.RULES.maxLoss}$ عند الستوب (أول دعم يومي) قبل العمولة، وبحد ${BHMA.RULES.size}$ للصفقة، والعدد متقرب لأعلى سهم صحيح، فالرقم الفعلي ممكن يعدي الحد ومكتوب على الكارت. لو التقريب وصّل الخسارة لأكتر من ${BHMA.RULES.hardLoss}$ أو الصفقة لأكتر من ${BHMA.RULES.hardSize}$ مفيش خطة. الستوب الأبعد = أسهم أقل، ولو الصفقة هتبقى أقل من ${BHMA.RULES.minPos}$ الكارت بيكتب «الستوب بعيد» والسهم بيفضل في القايمة.`, `Trade size: a $${BHMA.RULES.maxLoss} loss at the stop (the first daily support) before fees, and $${BHMA.RULES.size} a trade, rounded up to a whole share, so the actual figure can pass the limit and is written on the card. If rounding takes the loss over $${BHMA.RULES.hardLoss} or the trade over $${BHMA.RULES.hardSize} there is no plan. A farther stop means fewer shares; if the trade would be under $${BHMA.RULES.minPos} the card says the stop is far and the stock stays in the list.`)}</li>
       <li>${L(`الأرقام دي ثابتة في الصفحة وبتتغير من الكود (MA في site_index.html) — مش مخفية.`, `These numbers are fixed in the page and changed in the code (MA in site_index.html) — not hidden.`)}</li>
       <li>${L("بعد الاختيار، كل حاجة زي الجاينرز بالظبط: نفس التقدير، ونفس بناء الخطة (الهدف أول مقاومة تحقق 1:2 على أي فريم معتبر، والستوب زي ما هو)، ونفس سبب «مفيش خطة» المكتوب، ونفس زرار الصفقة الورقية، ونفس الفلتر وقفل اليوم (صفقتين في اليوم).", "After selection everything is exactly as in Gainers: same grading, same plan construction (target = the first qualifying resistance reaching 1:2 on any frame, stop rule unchanged), the same written no-plan reason, the same paper-trade button, the same filter and the same day lock (two trades a day).")}</li></ul>
     ${dayBarHTML()}</section>`;
@@ -4342,7 +4344,7 @@ function punchHTML() {
   if (!list.length) return head + `<div class="empty"><b>${L("مفيش سهم مطابق لشروط النشاط", "No name meets the activity rule")}</b>${L("الشرط: سعر 2$+، قيمة تداول 150 مليون$+ (النهارده أو المتوسط)، حجم 1×+، حركة 3%+ فوق أو تحت. الحجم بيتقارن بمتوسط يوم كامل، فالقايمة بتبقى فاضية أو قصيرة أول الجلسة وبتكتر مع الوقت.", "Rule: $2+ price, $150M+ traded (today or on average), 1x+ relative volume, 3%+ move either way. Volume is compared with a full day's average, so the list is empty or short early in the session and grows through the day.")}</div>`;
   state.dayma = { at: Date.now(), rows: list };   /* الكارت بيرسم من نفس الصفوف، والزرار بيرجعلها بالخطة المنشورة */
   return head + hidNote(hid) + list.map((s, i) => maCard(s, i)).join("")
-    + `<p class="small xinfo" style="margin-top:12px"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("القايمة من البايلود المنشور نفسه (مش تقدير في المتصفح)، والتقدير C ما بيمنعش الظهور — لكنه مكتوب على الكارت مع سبب عدم الأهلية. والخطة والستوب والهدف زي ما هم في الملف. الكارت بقى نفس كارت الجاينرز بنفس الأقسام والترتيب؛ اللي مالهوش بيانات في الملف مكتوب عليه «غير متاح» بسببه — وVWAP وRSI والشموع محتاجة شموع 5 دقايق مش منشورة.", "The list comes from the published payload itself, not from a browser estimate. A C grade does not hide a name — it is shown on the card with the reason. The plan, stop and target are exactly as published. The card now matches the Gainers card section for section; whatever the payload doesn't carry is shown as not available with the reason — VWAP, RSI and candles need 5-minute bars that are not published.")}</p>`;
+    + `<p class="small xinfo" style="margin-top:12px"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("القايمة من البايلود المنشور نفسه (مش تقدير في المتصفح)، والتقدير C ما بيمنعش الظهور — لكنه مكتوب على الكارت مع سبب عدم الأهلية. والدخول والستوب والهدف زي ما هم في الملف، وعدد الأسهم محسوب على خسارة 25$. الكارت بقى نفس كارت الجاينرز بنفس الأقسام والترتيب؛ اللي مالهوش بيانات في الملف مكتوب عليه «غير متاح» بسببه — وVWAP وRSI والشموع محتاجة شموع 5 دقايق مش منشورة.", "The list comes from the published payload itself, not from a browser estimate. A C grade does not hide a name — it is shown on the card with the reason. The entry, stop and target are exactly as published; the share count is sized for a $25 loss. The card now matches the Gainers card section for section; whatever the payload doesn't carry is shown as not available with the reason — VWAP, RSI and candles need 5-minute bars that are not published.")}</p>`;
 }
 
 /* ---------- كارت «الأكثر نشاطاً»: نفس كارت الجاينرز في الأقسام والترتيب ----------
@@ -4466,7 +4468,7 @@ function maLevelsSVG(s) {
     <div class="lg" style="font-size:12px;line-height:1.6"><span><i style="background:var(--up);opacity:.6"></i>${L("دعم", "support")}</span><span><i style="background:var(--down);opacity:.6"></i>${L("مقاومة", "resistance")}</span><span>${L("الرقم على الشريط = عدد اللمسات", "the number on a band = touches")}</span></div>
     <p class="small">${L("مستطيلات المستويات من البايلود المنشور (يومي وأسبوعي). ملف الشموع اليومية للسهم ده لسه ما وصلش، فالرسم مستويات من غير شموع.", "Level bands come from the published payload (daily and weekly). This name's daily candle file has not arrived, so this shows levels without candles.")}</p></div>`;
 }
-/* خطة الكارت = خطة البايلود زي ما هي؛ سعر الدخول اللي المستخدم بيكتبه بيغيّر عدد الأسهم بس */
+/* خطة الكارت = دخول وستوب وهدف البايلود زي ما هم، والحجم على خسارة 25$ (BHMA.sizeOf)؛ سعر الدخول اللي المستخدم بيكتبه بيغيّر عدد الأسهم بس */
 function maPlanFor(s, entryOverride) {
   const pp = BHMA.plan(s);
   if (!pp) return null;
@@ -4479,13 +4481,19 @@ function maPlanFor(s, entryOverride) {
     feeIn: t.cost != null ? t.cost / 2 : 0, feeTarget: t.cost != null ? t.cost / 2 : 0,
     rr: t.rr, rrPrice: t.rr, maxDays: t.maxDays, frame: t.frame };
 }
-const maWhy = s => LANG === "en" ? (s.maWhy && !(BHMA.levels(s).nearestSup) ? "no daily support under the price for the stop" : "no resistance reaches 1:2 from the stop") : s.maWhy || s.planWhy || "مفيش مقاومة تحقق 1:2 على أي فريم";
+/* مفيش حجم مناسب (الستوب بعيد أو السهم غالي): السهم فاضل في القايمة، والكارت بيقول السبب بدل الخطة */
+const maSizeWhy = s => { const z = BHMA.noSize(s), R = BHMA.RULES; return !z ? null : z.why === "far"
+  ? L(`الستوب بعيد: أول دعم يومي $${f2(z.stop)} تحت السعر بـ${z.pct.toFixed(1)}%، وبخسارة ${R.maxLoss}$ الصفقة هتبقى أقل من ${R.minPos}$`, `The stop is far: the first daily support $${f2(z.stop)} is ${z.pct.toFixed(1)}% below the price, and at a $${R.maxLoss} loss the trade would be under $${R.minPos}`)
+  : L(`السهم غالي على حجم الصفقة: سهم واحد بـ$${f2(z.cost)} وخسارته عند الستوب $${f2(z.loss)}`, `The stock is too expensive for the trade size: one share costs $${f2(z.cost)} and loses $${f2(z.loss)} at the stop`); };
+/* سطر الحجم على الكارت: الخسارة الفعلية بعد التقريب */
+const maSizeNote = p => `<p class="small">${L(`${p.cut ? `الستوب بعيد ${f2(p.stopPct)}%، فالصفقة اتصغرت. ` : ""}العدد متحسب على خسارة ${p.riskBudget}$ وبحد ${p.maxCapital}$، ومتقرب لأعلى سهم صحيح: قيمة الصفقة $${f2(p.capital)}، والخسارة الفعلية عند الستوب $${f2(p.loss)} (قبل العمولة).`, `${p.cut ? `The stop is ${f2(p.stopPct)}% away, so the trade is smaller. ` : ""}Sized for a $${p.riskBudget} loss and at most $${p.maxCapital}, rounded up to a whole share: the trade is $${f2(p.capital)} and the actual loss at the stop is $${f2(p.loss)} (before fees).`)}</p>`;
+const maWhy = s => maSizeWhy(s) || (LANG === "en" ? (s.maWhy && !(BHMA.levels(s).nearestSup) ? "no daily support under the price for the stop" : "no resistance reaches 1:2 from the stop") : s.maWhy || s.planWhy || "مفيش مقاومة تحقق 1:2 على أي فريم");
 function maCard(s, i) {
   const g = s.grade || "C", why = s.gradeWhy || [];
   const pp = BHMA.plan(s), cat = maCat(s);
   const whyHTML = why.length ? `<p class="small down" dir="auto"><b>${L("تقدير C — ليه مش A أو B: ", "Grade C — why not A or B: ")}</b>${whyTxt({ gradeWhy: why }).join(L(" · ", " · "))}</p>` : "";
   const planHTML = pp
-    ? `<p class="small" style="margin:10px 0 0"><b>${L("الخطة زي ما هي في البايلود المنشور — الدخول عند السعر الحالي، والستوب عند أول دعم يومي، والهدف أول مقاومة تحقق 1:2:", "The plan exactly as published — entry at the current price, stop at the first daily support, target at the first resistance reaching 1:2:")}</b></p>${dayKeys(maPlanFor(s), "long")}`
+    ? `<p class="small" style="margin:10px 0 0"><b>${L("الخطة — الدخول عند السعر الحالي، والستوب عند أول دعم يومي، والهدف أول مقاومة تحقق 1:2:", "The plan — entry at the current price, stop at the first daily support, target at the first resistance reaching 1:2:")}</b></p>${dayKeys(maPlanFor(s), "long")}${maSizeNote(pp)}`
     : `<p class="small"><b class="down">${L("مفيش خطة: ", "No plan: ")}${esc(maWhy(s))}</b></p>`;
   const px = n(s.price), rw = BHSession.row(s, state.boardSession), ch = n(rw.chg) ?? 0;
   return `<div class="pick" data-marow="${i}">
@@ -5279,12 +5287,12 @@ function planWithShares(kind, p, sh) {
   const r2 = v => Math.round(v * 100) / 100, k = n(p.shares) > 0 ? sh / n(p.shares) : 0;
   return Object.assign({}, p, { shares: sh, loss: r2((p.entry - p.stop) * sh), profit: r2((p.target - p.entry) * sh), feeIn: r2(p.feeIn * k), feeTarget: r2(p.feeTarget * k) });
 }
-/* العدد اختيار المستخدم، فالكبير بيتحذّر منه ومش بيتمنع. الحدود هي اللي الخطة نفسها متحسبة عليها (1% سماح للتقريب) */
+/* العدد اختيار المستخدم، فالكبير بيتحذّر منه ومش بيتمنع. الحدود هي اللي الخطة نفسها متحسبة عليها بعد التقريب (1% سماح) */
 function sharesWarn(kind, r, p) {
-  const m = kind === "ma" ? BHMA.plan(r) || {} : { riskBudget: BHDay.RULES.maxLoss, capital: BHDay.RULES.size };
-  const risk = (p.entry - p.stop) * p.shares, value = p.entry * p.shares, out = [];
-  if (m.riskBudget > 0 && risk > m.riskBudget * 1.01) out.push(L(`الخسارة عند الستوب أكبر من حد الصفقة ($${f2(m.riskBudget)})`, `the loss at the stop is over the trade limit ($${f2(m.riskBudget)})`));
-  if (m.capital > 0 && value > m.capital * 1.01) out.push(L(`قيمة الصفقة $${f2(value)} أكبر من حجم الصفقة ($${f2(m.capital)})`, `the trade is worth $${f2(value)}, over the trade size ($${f2(m.capital)})`));
+  const m = kind === "ma" ? BHMA.sizeAt(r, p.entry) || {} : { riskBudget: BHDay.RULES.maxLoss, capital: BHDay.RULES.size };
+  const cap = Math.max(m.maxCapital || 0, m.capital || 0), lim = Math.max(m.riskBudget || 0, m.risk || 0), risk = (p.entry - p.stop) * p.shares, value = p.entry * p.shares, out = [];
+  if (lim > 0 && risk > lim * 1.01) out.push(L(`الخسارة عند الستوب أكبر من حد الصفقة ($${f2(lim)})`, `the loss at the stop is over the trade limit ($${f2(lim)})`));
+  if (cap > 0 && value > cap * 1.01) out.push(L(`قيمة الصفقة $${f2(value)} أكبر من حجم الصفقة ($${f2(cap)})`, `the trade is worth $${f2(value)}, over the trade size ($${f2(cap)})`));
   return out.length ? ` <b class="down">${L("خلي بالك: ", "Careful: ")}${out.join(L("، و", ", and "))}.</b>` : "";
 }
 /* سطر أرقام الصفقة على السعر والعدد المكتوبين */
@@ -5796,7 +5804,7 @@ function rowData(el) {
     const [k, i] = at.split(":"), r = state["day" + k]?.rows?.[+i]; if (!r) return null;
     if (k === "ma") {
       const w = BHSession.row(r, state.boardSession);
-      return Object.assign(d, { mv: maValHTML(r), px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), why: maWhy(r) });
+      return Object.assign(d, { mv: maValHTML(r), px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), sz: BHMA.plan(r), why: maWhy(r) });
     }
     const tp = dayLongPlanParts(r);
     return Object.assign(d, { px: n(r.price), chg: r.chg, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp) });
@@ -5819,7 +5827,7 @@ function rowHTML(d) {
     ${p ? cell(d.draft ? L("دخول مبدئي", "Draft entry") : L("الدخول", "Entry"), `<b>${num(p.e)}</b>`) + cell(L("الهدف", "Target"), `<b class="up">${num(p.t)}</b>`) + cell(L("الوقف", "Stop"), `<b class="down">${num(p.s)}</b>`)
       : `<div class="qno" dir="${LANG === "en" ? "ltr" : "rtl"}"><b>${L("مفيش خطة", "No plan")}</b><span>${esc(d.why || "")}</span></div>`}
     <button type="button" class="qgo" data-qopen aria-label="${L("تفاصيل", "Details for")} ${esc(d.t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button></div>
-    ${d.mv || ""}<div class="q2${p ? "" : " two"}"><a href="${tvLink(d.t, cfg().mkt, d.iv)}" target="_blank" rel="noopener">${TV_MARK}<span>TradingView</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h16v-6M14 3h7v7M21 3l-10 10"/></svg></a>
+    ${d.mv || ""}${p && d.sz ? `<div class="qs" dir="${LANG === "en" ? "ltr" : "rtl"}"><span>${L("عدد الأسهم", "Shares")} <b dir="ltr">${shN(d.sz.shares)}</b></span><span>${L("قيمة الصفقة", "Trade value")} <b dir="ltr">${"$" + f2(d.sz.capital)}</b></span>${d.sz.cut ? `<em>${L("صفقة مصغّرة", "Reduced")}</em>` : ""}</div>` : ""}<div class="q2${p ? "" : " two"}"><a href="${tvLink(d.t, cfg().mkt, d.iv)}" target="_blank" rel="noopener">${TV_MARK}<span>TradingView</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h16v-6M14 3h7v7M21 3l-10 10"/></svg></a>
     ${p && d.paper ? `<button type="button" class="qp" ${d.paper}>${L("صفقة تجريبية", "Paper trade")}</button>` : `<button type="button" data-qopen>${L("كل التفاصيل", "All details")}</button>`}
     ${p ? `<span class="qg">${L("المكسب", "Gain")} <b dir="ltr">${cash(p.gain, "+", p.t)}</b></span><span class="ql">${L("الخسارة", "Loss")} <b dir="ltr">${cash(p.loss, "-", p.s)}</b></span>` : ""}</div>`;
 }

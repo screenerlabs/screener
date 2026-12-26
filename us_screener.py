@@ -550,7 +550,10 @@ def _facts_count(m):
     return sum(1 for k in SCORE_INPUT_KEYS if (m or {}).get(k) is not None)
 
 
-MA_RULE = {"minPrice": 2.0, "minDollar20": 150e6, "minRel": 1.0, "minAbsChg": 3.0}
+MA_RULE = {"minPrice": 2.0, "minDollar20": 150e6, "minRel": 1.0, "minAbsChg": 3.0,
+           # حجم الصفقة: 25$ خسارة عند الستوب وبحد 500$، متقرب لأعلى سهم صحيح. أقل من 100$ = الستوب بعيد،
+           # والتقريب لو وصّل الخسارة لأكتر من 50$ أو الصفقة لأكتر من 1000$ = مفيش خطة (نفس BHMA.RULES)
+           "maxLoss": 25.0, "size": 500.0, "minPos": 100.0, "hardLoss": 50.0, "hardSize": 1000.0}
 
 
 def _ma_candidate(r):
@@ -569,31 +572,42 @@ def _ma_candidate(r):
                 and ch >= MA_RULE["minAbsChg"])
 
 
-def _plan_size(price, dist, cfg):
-    """حجم الصفقة: سقف نص الكتاب (صفقتين بالكتير)، بأسهم كسرية زي IBKR، والتكلفة التقديرية رايح جاي."""
+def _plan_size(price, dist, cfg, max_loss=None):
+    """حجم الصفقة: سقف نص الكتاب (صفقتين بالكتير)، بأسهم كسرية زي IBKR، والتكلفة التقديرية رايح جاي.
+    max_loss («الأكثر نشاطاً» بس): العدد على خسارة الرقم ده عند الستوب، والسقف MA_RULE["size"]، ومتقرب لأعلى سهم صحيح."""
     if not (price and dist):
         return None
-    sh = round(cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"] / price, 4)
+    sh, by = round(cfg["MAX_POS_PCT"] * cfg["BOOK_CAPITAL"] / price, 4), "cap"
+    if max_loss:
+        cap, risk = MA_RULE["size"] / price, max_loss / dist
+        sh, by = math.ceil(min(cap, risk) - 1e-6), "risk" if risk < cap else "cap"
     pos = round(sh * price, 2)
     cost = 2 * max(cfg["COMMISSION_MIN"], cfg["COMMISSION_PER_SHARE"] * sh) + pos * (2 * cfg["SLIPPAGE_BPS"] / 10000.0)
-    return {"shares": sh, "risk": round(sh * dist, 2), "capital": pos, "by": "cap", "maxOpen": cfg["MAX_OPEN_ALLA"],
+    return {"shares": sh, "risk": round(sh * dist, 2), "capital": pos, "by": by, "maxOpen": cfg["MAX_OPEN_ALLA"],
             "est_round_trip_cost": round(cost, 2), "est_cost_pct": round(cost / pos * 100, 2) if pos else None}
 
 
 def ma_plan(price, levels, frames, cfg):
     """خطة «الأكثر نشاطاً» (قرار 25 ديسمبر): دخول بالسعر الحالي، والستوب عند أول دعم يومي تحته، والهدف أول مقاومة 1:2.
+    الحجم: خسارة 25$ وبحد 500$، لأعلى سهم صحيح. ستوب بعيد لدرجة إن الصفقة تبقى أقل من 100$ = مفيش خطة، والسهم فاضل في القايمة.
     بترجع (الخطة، None) أو (None، السبب)."""
     sup = [v for v in (num(z[0]) for z in ((levels or {}).get("dS") or [])) if v and price and v < price]
     if not sup:
         return None, "مفيش دعم يومي تحت السعر نحط عنده الستوب"
     stop = max(sup)
+    if MA_RULE["maxLoss"] / (price - stop) * price < MA_RULE["minPos"] - 1e-6:
+        return None, "الستوب بعيد: أول دعم يومي %.2f تحت السعر بـ%.1f%%، وبخسارة %d$ الصفقة هتبقى أقل من %d$" % (
+            stop, (price - stop) / price * 100, MA_RULE["maxLoss"], MA_RULE["minPos"])
+    size = _plan_size(price, price - stop, cfg, MA_RULE["maxLoss"])
+    if size["risk"] > MA_RULE["hardLoss"] or size["capital"] > MA_RULE["hardSize"]:
+        return None, "السهم غالي على حجم الصفقة: سهم واحد بـ%.2f$ وخسارته عند الستوب %.2f$" % (size["capital"], size["risk"])
     hit = target_from_frames(price, stop, frames)
     rr = round((hit["target"] - price) / (price - stop), 2) if hit else 0      # من الأرقام المنشورة بعد التقريب
     if rr < 2:
         return None, "أول دعم يومي %.2f بعيد %.1f%%، ومفيش مقاومة بتحقق 1:2 من عنده" % (stop, (price - stop) / price * 100)
     return {"entry": price, "stop": stop, "target": hit["target"], "riskPerShare": price - stop, "rr": rr,
-            "targetFrame": hit["frame"], "maxDays": 20, "stopFloor": "daily support", "riskBudget": cfg["RISK_PER_NAME"],
-            "capital": cfg["BOOK_CAPITAL"], "size": _plan_size(price, price - stop, cfg)}, None
+            "targetFrame": hit["frame"], "maxDays": 20, "stopFloor": "daily support", "riskBudget": MA_RULE["maxLoss"],
+            "capital": MA_RULE["size"], "size": size}, None
 
 
 def rank_pool(rows, cfg):

@@ -119,6 +119,12 @@ def check_file(rel, j, expected=False):
         if key == "maPlan":
             sup = [x for x in (lv_price(v) for v in ((r.get("levels") or {}).get("dS") or [])) if x and x < entry]
             check(bool(sup) and abs(stop - max(sup)) <= 0.011, tk, "maPlan.stop", "ستوب الأكثر نشاطاً %.4f مش عند أول دعم يومي %s" % (stop, max(sup, default=None)))
+            sz, lim = plan.get("size") or {}, num(plan.get("riskBudget"))
+            if lim and lim <= 25:      # ملف أقدم من قاعدة الـ25$ مكتوب فيه 50، والصفحة بتحسب حجمه بنفسها
+                sh = num(sz.get("shares")) or 0      # متقرب لأعلى سهم صحيح: من غير آخر سهم لازم يكون جوه الحدين
+                check(sh >= 1 and sh == int(sh) and (sh - 1) * (entry - stop) <= lim + 0.01 and (sh - 1) * entry <= 500.01
+                      and sh * (entry - stop) <= 50.01 and sh * entry <= 1000.01, tk, "maPlan.size",
+                      "حجم صفقة الأكثر نشاطاً %s سهم مش ماشي مع خسارة 25$ وصفقة 500$" % sz.get("shares"))
             continue
         atr = num(plan.get("atr")) or num(r.get("atr"))
         if atr:
