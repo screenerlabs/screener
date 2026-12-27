@@ -96,6 +96,11 @@ class OneStopRuleForBothMarkets(unittest.TestCase):
         plan = egx_screener.egx_plan({"price": 100, "tech": {"atr": 0.5}, "levels": {"dR": [[104.5, 2]]}})
         self.assertEqual(plan["stop"], 98.0)
 
+    def test_egx_shares_are_whole(self):
+        plan = egx_screener.egx_plan({"price": 13.67, "tech": {"atr": 0.49}, "levels": {"dR": [[15.77, 2]]}})
+        self.assertEqual(plan["size"]["shares"], 1828)
+        self.assertLessEqual(plan["size"]["value"], 25000)
+
     def test_same_function_as_us(self):
         self.assertEqual(us.stop_distance(100, 3), 6)
         self.assertEqual(us.stop_distance(100, 0.5), 2)

@@ -411,6 +411,21 @@ await t("«احسب بأرقامي»: الستوب والهدف زي الخطة 
   assert.strictEqual(g.q.shares, 60); assert.strictEqual(g.q.target, b.target); assert.strictEqual(g.q.stop, b.stop);
   ctx.__bhShares("long", r, null);
 });
+await t("المصري: عدد الأسهم صحيح على الصف، والسعر المكتوب بيعيد الستوب والهدف بقاعدة 2 ATR و1:2، والصفقة بتتسجل بنفس الأرقام", async () => {
+  const s = { t: "NINH", m: "EGX", price: 13.67, x: { stop: 12.69, target: 15.77, atr: 0.49, book: 50000, levelsSrc: { dR: [14.2, 15.77, 17] } } };
+  const c = ctx.qCalc("eg", s), h = ctx.qCalcHTML({ calc: c, ck: "x" });
+  assert.strictEqual(c.q.shares, 1828); assert.ok(!c.on && !c.warn && h.includes("1828") && h.includes("24,989") && !h.includes("$"), h);
+  ctx.__bhState.shares = { NINH: 100.7 }; assert.strictEqual(ctx.qCalc("eg", s).q.shares, 100);
+  ctx.__bhType("eg", s, 13.9);
+  const q = ctx.qCalc("eg", s).q;
+  assert.deepStrictEqual([q.stop, q.target, q.shares], [12.92, 17, 100]);   /* 15.77 بقت أقل من 1:2 */
+  ctx.__bhTrades([]); await ctx.paperOpen(s);
+  const z = ctx.__bhTR()[0]; assert.deepStrictEqual([z.entry, z.stop, z.target, z.shares], [13.9, 12.92, 17, 100]);
+  ctx.__bhType("eg", s, 16.9); ctx.__bhTrades([]); await ctx.paperOpen(s);
+  assert.ok(ctx.qCalc("eg", s).bad && !ctx.__bhTR().length, "سعر من غير مقاومة 1:2 اتقبل");
+  ctx.__bhType("eg", s, null); ctx.__bhState.shares = { NINH: 5000 }; assert.ok(ctx.qCalc("eg", s).warn.includes("خلي بالك"));
+  ctx.__bhState.shares = {}; ctx.__bhTrades([]);
+});
 await t("كارت Long: الصفقة الورقية بتتسجل بالعدد اللي مكتوب على الكارت", async () => {
   const s = { t: "ABC", m: "US", price: 10, x: { stop: 9, target: 13, size: { shares: 25 } } };
   ctx.__bhTrades([]); ctx.__bhState.shares = { ABC: 7 };

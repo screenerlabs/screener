@@ -1226,7 +1226,7 @@ async function autoPaper(mk) {
     /* الخطة من السيرفر بس: مفيش ستوب وهدف منشورين → مفيش صفقة ورقية */
     const px = n(s.price), pl = (s.x.fromBoard && n(s.x.stop) > 0 && n(s.x.target) > 0) ? { stop: n(s.x.stop), target: n(s.x.target) } : null;
     if (!pl) continue;
-    const sh = n(s.x.size && s.x.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? 25000 / px : 500 / px) : null);
+    const sh = n(s.x.size && s.x.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? wholeSh("EGX", 25000 / px) : 500 / px) : null);
     if (!(sh > 0)) continue;
     const z = BHRules.paperFromSignal({ t: s.t, m: mk, name: s.name, price: s.price, x: Object.assign({}, s.x, { price: px }) }, today(), { id, shares: sh, strat: "simple", plan: pl });
     if (z && await trSave(z)) k++;
@@ -2624,7 +2624,7 @@ const trPL = (z, px) => { const p = px ?? z.exit ?? z.last; if (p == null || !z.
 async function paperShort(s) {
   if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   const x = s.x || {}, sh = x.sh; if (!sh) return;
-  const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? 25000 / px : 500 / px) : null);
+  const px = n(s.price), qty = n(sh.size && sh.size.shares) ?? (px > 0 ? (mOf(s) === "EGX" ? wholeSh("EGX", 25000 / px) : 500 / px) : null);
   if (!(qty > 0) || !(n(sh.stop) > 0) || !(n(sh.target) > 0)) { setStatus("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", side: "short", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px, shares: qty, stop: sh.stop, target: sh.target, reason: "short", grade: sh.grade || null, status: "open", last: px, note: "" };
   if (await logTrade(z, s)) { setStatus(L(`فتحت صفقة مكشوف تجريبية على ${esc(s.t)} بسعر ${f2(z.entry)} ✓`, `Opened a paper short on ${esc(s.t)} at ${f2(z.entry)} ✓`) + tvCopiedMsg()); try { render(); } catch (e) {} }
@@ -2632,7 +2632,15 @@ async function paperShort(s) {
   renderTabs();
 }
 /* العدد اللي المستخدم كتبه بإيده على كارت Long، لو كتب */
-const editedShares = s => { const v = n((state.shares || {})[String(s.t || "").toUpperCase()]); return v > 0 ? v : null; };
+const editedShares = s => { const v = wholeSh(mOf(s), n((state.shares || {})[String(s.t || "").toUpperCase()])); return v > 0 ? v : null; };
+/* البورصة المصرية مفيهاش كسور أسهم: العدد بيتقرب لتحت عشان قيمة الصفقة ما تعديش نص رأس المال */
+function wholeSh(m, v) { return m === "EGX" && v > 0 ? Math.floor(v + 1e-9) : v; }
+function wholeSize(m, z, entry, stop) {
+  const sh = n(z && z.shares);
+  if (m !== "EGX" || !(sh > 0) || !(entry > 0) || !(stop > 0)) return z;
+  const w = wholeSh(m, sh);
+  return w > 0 ? Object.assign({}, z, { shares: w, value: w * entry, risk: w * (entry - stop) }) : null;
+}
 /* شريط الصفقة من الإلغاء للهدف وجملة الحالة */
 function trBar(z) {
   if (z.status !== "open" || !z.stop || !z.target || z.last == null || z.target === z.stop) return "";
@@ -2720,9 +2728,10 @@ async function paperOpen(s, btn) {
   };
   if (!db) { say("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); return; }
   /* الخطة من نفس اللي الكارت بيعرضه: plan المنشور من السيرفر، وبعده الحقول القديمة لو موجودة */
-  const x = s.x || {}, pl = s.plan || {};
-  const _stop = n(pl.stop) ?? n(x.stop), _target = n(pl.target) ?? n(x.target);
-  const px0 = n(s.price), qty0 = editedShares(s) ?? n((pl.size && pl.size.shares) || (x.size && x.size.shares)) ?? (px0 > 0 ? (mOf(s) === "EGX" ? 25000 / px0 : 500 / px0) : null);
+  const x = s.x || {}, pl = s.plan || {}, eg = mOf(s) === "EGX" ? qCalcEg(s) : null;
+  if (eg && !eg.q) { say("<b>" + eg.bad + "</b>"); return; }
+  const _stop = eg ? eg.q.stop : n(pl.stop) ?? n(x.stop), _target = eg ? eg.q.target : n(pl.target) ?? n(x.target);
+  const px0 = eg ? eg.q.entry : n(s.price), qty0 = eg ? eg.q.shares : editedShares(s) ?? n((pl.size && pl.size.shares) || (x.size && x.size.shares)) ?? (px0 > 0 ? (mOf(s) === "EGX" ? wholeSh("EGX", 25000 / px0) : 500 / px0) : null);
   if (!(qty0 > 0) || !(_stop > 0) || !(_target > 0)) { say("<b>" + L("مفيش خطة منشورة للسهم ده، فمفيش صفقة ورقية.", "No published plan for this name, so no paper trade.") + "</b>"); return; }
   const z = { id: "p_" + Date.now().toString(36), type: "paper", t: s.t, m: mOf(s), name: s.name || "", opened: today(), entry: px0, shares: qty0, stop: _stop, target: _target, atr: x.atr ?? pl.atr ?? null, maxDays: pl.maxDays || x.maxDays || 20, signalDate: today(), newScore: x.newScore ?? null, reason: x.grade === "A" || x.grade === "B" ? "grade" + x.grade : x.lag ? "lag" : x.near ? "bounce" : x.grade === "A" ? "gradeA" : x.seasonUp ? "season" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: x.grade || null, status: "open", last: n(s.price), note: "" };
   if (await logTrade(z, s)) { say(L(`فتحت صفقة ورقية على ${esc(s.t)}: ${shN(z.shares)} سهم بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)}: ${shN(z.shares)} sh at ${f2(z.entry)} ✓`) + tvCopiedMsg(), TV_COPIED ? L("✓ اتسجلت", "✓ logged") + tvCopiedTag() : null);
@@ -3200,18 +3209,20 @@ function riskPct(s, loss) {
   return " · " + f2(pc) + L("% من رأس المال", "% of capital");
 }
 function sharesOf(s) {
-  const k = String((s && s.t) || "").toUpperCase();
-  const v = n((state.shares || {})[k]);
-  if (v != null && v > 0) return v;
+  const v = s ? editedShares(s) : null;
+  if (v != null) return v;
   const d = s && s.x && s.x.size ? n(s.x.size.shares) : null;
   return d != null && d > 0 ? d : null;
 }
-/* عدد الأسهم اللي الكارت بيحسب عليه المكسب والخسارة: اللي المستخدم كتبه، وإلا حجم الخطة، وإلا سقف نص رأس المال */
-function cardShares(s) {
-  const x = s.x || {}, pl = s.plan || {}, P = n(s.price), sh = sharesOf(s), book = n(x.book) ?? (mOf(s) === "EGX" ? 50000 : 1000);
-  if (sh != null) return sh;
-  return (n(x.stop) ?? n(pl.stop)) > 0 && (n(x.target) ?? n(pl.target)) > 0 && P > 0 && book > 0 ? Math.round((book * .5 / P) * 100) / 100 : null;
+/* عدد الخطة من غير تعديل المستخدم: الحجم المنشور، وإلا سقف نص رأس المال */
+function planShares(s) {
+  const x = s.x || {}, pl = s.plan || {}, P = n(s.price), d = n(x.size && x.size.shares), book = n(x.book) ?? (mOf(s) === "EGX" ? 50000 : 1000);
+  if (d > 0) return d;
+  const v = (n(x.stop) ?? n(pl.stop)) > 0 && (n(x.target) ?? n(pl.target)) > 0 && P > 0 && book > 0 ? wholeSh(mOf(s), Math.round((book * .5 / P) * 100) / 100) : null;
+  return v > 0 ? v : null;
 }
+/* عدد الأسهم اللي الكارت بيحسب عليه المكسب والخسارة: اللي المستخدم كتبه، وإلا عدد الخطة */
+const cardShares = s => editedShares(s) ?? planShares(s);
 function repaintShares(el, s) {
   const sh = sharesOf(s), P = n(s.price), st = n(s.x && s.x.stop), tg = n(s.x && s.x.target), cur = CUR(mOf(s));
   const loss = sh != null && st != null && P != null ? (P - st) * sh : null;
@@ -3291,6 +3302,7 @@ function pickAsDay(s, i) {
       <div><small>${L("أقصى مدة", "Horizon")}</small><span class="num">${x.maxDays || 20}</span></div>
     </div>`}
     ${chartWrap(s)}
+    ${mOf(s) === "EGX" ? `<p class="small" data-egmine>${egMineTxt(s)}</p>` : ""}
     <div class="dayform">${stop && target ? `<button type="button" data-paper="${esc(s.t)}">${L("صفقة ورقية", "Paper trade")}</button>` : ""}<button type="button" data-focus="${esc(s.t)}">${L("كل التفاصيل", "All details")}</button><a class="tvl" href="${tvLink(s.t, mOf(s))}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div>`;
 }
 /* السيرفر هو اللي بيقيّم وبيحسب الخطة: بناخد اختياراته وخططه زي ما هي، للاتنين US وEGX */
@@ -3398,7 +3410,7 @@ function applyPicks(list, payload) {
       supPublished: !!(q && "sup" in q) || !!(p && "sup" in p),
       fromBoard: true,
       rr: rrReal(price, plan.stop, plan.target) ?? plan.rr,
-      maxDays: plan.horizon || plan.maxDays || 20, size: plan.size,
+      maxDays: plan.horizon || plan.maxDays || 20, size: wholeSize(mk, plan.size, price, n(plan.stop)),
       atr: plan.atr ?? (q && q.atr),
       noFin: !!(p ? p.noData : (q && q.noFin)), missingFin: !!(p ? p.noData : (q && q.noFin)),
       factors: (st.x && st.x.factors) || [] });
@@ -5769,6 +5781,7 @@ const qArrow = up => up == null ? "—" : `<svg viewBox="0 0 34 28" role="img" a
 /* حاسبة «احسب بأرقامي» على الصف: السعر والعدد من المستخدم، والستوب والهدف بقواعد المود نفسه.
    Most Active: ستوب وهدف الخطة المنشورة. Gainers: dayLongPlanParts على السعر المكتوب (نفس قاعدة الـ50$ لـ100$). */
 const QC = new Set();
+const qEgp = v => { const d = Math.abs(v) < 100 ? 2 : 0, a = v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); return LANG === "en" ? "E£" + a : a + " ج.م"; };
 const qUsd = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* العدد اختيار المستخدم: تحذير بس، مش منع */
 function qWarn(q) {
@@ -5776,7 +5789,30 @@ function qWarn(q) {
   return risk > M * 1.2 ? `<b>${L(`خلي بالك: لو الستوب اتضرب هتخسر ${qUsd(q.loss)}، وقاعدتك حوالي ${M}$ للصفقة.`, `Careful: at the stop you lose ${qUsd(q.loss)}; your rule is about $${M} a trade.`)}</b>`
     : q.entry * q.shares > S * 1.1 ? `<b>${L(`خلي بالك: قيمة الصفقة ${qUsd(q.entry * q.shares)}، وقاعدتك حوالي ${S}$ للصفقة.`, `Careful: the trade is worth ${qUsd(q.entry * q.shares)}; your rule is about $${S} a trade.`)}</b>` : "";
 }
+/* المصري بقاعدته: ستوب 2 ATR تحت الدخول (بأرضية 2%)، والهدف أول مقاومة يومي تحقق 1:2 — زي egx_plan في السيرفر */
+function egPlanAt(s, entry) {
+  const x = s.x || {}, atr = n(x.atr), r2 = v => Math.round(v * 100) / 100;
+  if (!(atr > 0)) return { why: L("متوسط حركة السهم (ATR) مش متاح، فالستوب ما ينفعش يتحسب على سعر تاني.", "The stock's ATR is not available, so the stop can't be worked out at another price.") };
+  const risk = Math.max(2 * atr, .02 * entry), stop = entry - risk;
+  if (!(stop > 0)) return { why: L("السعر ده أقل من مسافة الستوب.", "This price is smaller than the stop distance.") };
+  const target = ((x.levelsSrc || {}).dR || []).map(n).filter(v => v > entry && (v - entry) / risk >= 2).sort((a, b) => a - b)[0];
+  return target ? { stop: r2(stop), target: r2(target) } : { why: L("مفيش صفقة على السعر ده: مفيش مقاومة فوقه تحقق 1:2.", "No trade at this price: no resistance above it reaches 1:2.") };
+}
+function qCalcEg(s) {
+  const x = s.x || {}, pl = s.plan || {}, entry = n(s.price), stop = n(x.stop) ?? n(pl.stop), target = n(x.target) ?? n(pl.target), ps = planShares(s), mine = editedShares(s), ent = typedEntry("eg", s);
+  if (!(entry > 0) || !(stop > 0) || !(target > 0) || !(ps > 0)) return null;
+  const at = (e, st, tg, sh) => ({ entry: e, stop: st, target: tg, shares: sh, loss: (e - st) * sh, profit: (tg - e) * sh }), sh = mine ?? ps, cap = (n(x.book) ?? 50000) * .5;
+  const p = ent != null && Math.abs(ent - entry) > 1e-9 ? egPlanAt(s, ent) : { stop, target }, q = p.why ? null : at(ent ?? entry, p.stop, p.target, sh);
+  const warn = q && q.entry * q.shares > cap * 1.01 ? `<b>${L(`خلي بالك: قيمة الصفقة ${qEgp(q.entry * q.shares)}، وقاعدتك لحد ${qEgp(cap)} للصفقة.`, `Careful: the trade is worth ${qEgp(q.entry * q.shares)}; your rule is up to ${qEgp(cap)} a trade.`)}</b>` : "";
+  return { eg: true, base: at(entry, stop, target, ps), q, bad: p.why || "", warn, on: ent != null || mine != null, ent: ent ?? entry, sh };
+}
+/* الكارت الكامل بيعرض الخطة على السعر الحالي، والصفقة الورقية بتتسجل بأرقام المستخدم: لازم يبان */
+function egMineTxt(s) {
+  const c = typedEntry("eg", s) != null ? qCalcEg(s) : null; if (!c) return "";
+  return `<b>${c.q ? L(`الصفقة الورقية هتتسجل بأرقامك: ${shN(c.q.shares)} سهم بسعر ${f2(c.q.entry)}، ستوب ${f2(c.q.stop)}، هدف ${f2(c.q.target)}.`, `The paper trade uses your numbers: ${shN(c.q.shares)} shares at ${f2(c.q.entry)}, stop ${f2(c.q.stop)}, target ${f2(c.q.target)}.`) : c.bad}</b>`;
+}
 function qCalc(kind, r) {
+  if (kind === "eg") return qCalcEg(r);
   const base = kind === "ma" ? maPlanFor(r) : dayLongPlanParts(r).plan; if (!base) return null;
   const ent = typedEntry(kind, r), sh = typedShares(kind, r), e = ent ?? base.entry;
   let p = base, bad = "";
@@ -5789,7 +5825,7 @@ function qCalc(kind, r) {
 }
 const qMine = (kind, r) => { const c = qCalc(kind, r); return c ? { calc: c, ck: entKey(kind, r), plan: c.q ? { e: c.q.entry, s: c.q.stop, t: c.q.target, loss: c.q.loss, gain: c.q.profit } : { e: c.base.entry, s: c.base.stop, t: c.base.target, loss: c.base.loss, gain: c.base.profit } } : null; };
 function qCalcOut(c) {
-  const b = c.base, q = c.q, m = (v, sg = "") => `<bdi dir="ltr">${sg}$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</bdi>`;
+  const b = c.base, q = c.q, m = (v, sg = "") => c.eg ? `<bdi>${LANG === "en" ? sg + qEgp(v) : `<bdi dir="ltr">${sg}${qEgp(v).replace(" ج.م", "")}</bdi> ج.م`}</bdi>` : `<bdi dir="ltr">${sg}$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</bdi>`;
   const row = (h, a, z, cl = "") => `<tr><th scope="row">${h}</th><td class="${cl}">${a}</td><td class="${cl}">${z}</td></tr>`;
   if (!q) return `<p>${c.bad}</p>`;
   const lv = (x, y) => `<bdi dir="ltr">${f2(x)}</bdi>`;
@@ -5801,28 +5837,41 @@ function qCalcOut(c) {
 }
 function qCalcHTML(d) {
   const c = d.calc, q = c.q || { entry: c.ent, shares: c.sh }, open = QC.has(d.ck);
-  return `<div class="qs${c.on ? " me" : ""}" dir="${LANG === "en" ? "ltr" : "rtl"}"><span>${c.on ? L("أسهمك", "Your shares") : L("عدد الأسهم", "Shares")} <b dir="ltr">${shN(q.shares)}</b></span><span>${L("قيمة الصفقة", "Trade value")} <b dir="ltr">${qUsd(q.entry * q.shares)}</b></span><button type="button" class="qcb" data-qcalc="${esc(d.ck)}" aria-expanded="${open}">${open ? L("اقفل", "Close") : c.on ? L("عدّل", "Edit") : L("احسب بأرقامي", "My numbers")}</button></div>
-  ${open ? `<div class="qcalc" dir="${LANG === "en" ? "ltr" : "rtl"}" data-qk="${esc(d.ck)}"><div class="f"><label>${L("سعر دخولك", "Your entry")}<input type="number" step="0.0001" inputmode="decimal" data-qe value="${c.ent}"></label><label>${L("عدد أسهمك", "Your shares")}<input type="number" min="0" step="any" inputmode="decimal" data-qs value="${c.sh}"></label></div><div data-qout>${qCalcOut(c)}</div>${c.on ? `<button type="button" class="r" data-qreset>${L("رجّع أرقام الخطة", "Back to the plan's numbers")}</button>` : ""}</div>` : ""}`;
+  return `<div class="qs${c.on ? " me" : ""}" dir="${LANG === "en" ? "ltr" : "rtl"}"><span>${c.on ? L("أسهمك", "Your shares") : L("عدد الأسهم", "Shares")} <b dir="ltr">${shN(q.shares)}</b></span><span>${L("قيمة الصفقة", "Trade value")} <b dir="${c.eg && LANG !== "en" ? "rtl" : "ltr"}">${(c.eg ? qEgp : qUsd)(q.entry * q.shares)}</b></span><button type="button" class="qcb" data-qcalc="${esc(d.ck)}" aria-expanded="${open}">${open ? L("اقفل", "Close") : c.on ? L("عدّل", "Edit") : L("احسب بأرقامي", "My numbers")}</button></div>
+  ${open ? `<div class="qcalc" dir="${LANG === "en" ? "ltr" : "rtl"}" data-qk="${esc(d.ck)}"><div class="f"><label>${L("سعر دخولك", "Your entry")}<input type="number" step="0.0001" inputmode="decimal" data-qe value="${c.ent}"></label><label>${L("عدد أسهمك", "Your shares")}<input type="number" min="${c.eg ? 1 : 0}" step="${c.eg ? 1 : "any"}" inputmode="${c.eg ? "numeric" : "decimal"}" data-qs value="${c.sh}"></label></div><div data-qout>${qCalcOut(c)}</div>${c.on ? `<button type="button" class="r" data-qreset>${L("رجّع أرقام الخطة", "Back to the plan's numbers")}</button>` : ""}</div>` : ""}`;
 }
-const qFind = q => { const at = q.parentElement.querySelector("[data-dayentry]")?.dataset.dayentry; if (!at) return null; const [k, i] = at.split(":"); return { k, r: state["day" + k]?.rows?.[+i] }; };
+const qFind = q => { const at = q.parentElement.querySelector("[data-dayentry]")?.dataset.dayentry; if (!at) { const t = askTicker(q.parentElement), r = isEG() && state.stocks.find(z => z.t === t && mOf(z) === "EGX"); return r ? { k: "eg", r } : null; } const [k, i] = at.split(":"); return { k, r: state["day" + k]?.rows?.[+i] }; };
 /* زرار الصفقة بيسجل من خانات الكارت المخفي (dayClick)، فبتمشي مع خانات الحاسبة */
 function qSync(q, f, inp) {
+  if (f.k === "eg") {   /* الكارت الكامل بيقرا من نفس العدد */
+    const el = q.parentElement, b = el.querySelector("[data-sh]"), t = el.querySelector("[data-egmine]");
+    if (b) { b.value = cardShares(f.r) ?? ""; repaintShares(b, f.r); }
+    if (t) t.innerHTML = egMineTxt(f.r);
+    save(); return;
+  }
   const el = q.parentElement, a = el.querySelector("[data-dayentry]"), b = el.querySelector("[data-dayshares]"), c = qCalc(f.k, f.r), k = entKey(f.k, f.r);
   if (a) a.value = inp?.matches("[data-qe]") && inp.value !== "" ? inp.value : DAY_ENT.get(k) ?? c?.base.entry ?? "";
   if (b) b.value = inp?.matches("[data-qs]") ? inp.value : DAY_SH.get(k) ?? "";
   const o = el.querySelector("[data-dayout]"); if (o) o.innerHTML = "";
+}
+/* عدد المصري محفوظ في نفس مكان خانة الكارت الكامل */
+function setShares(s, v) {
+  const o = Object.assign({}, state.shares), w = wholeSh("EGX", v);
+  o[String(s.t).toUpperCase()] = w > 0 ? w : undefined;
+  state.shares = o;
 }
 const qRedraw = q => { q.innerHTML = rowHTML(rowData(q.parentElement)); };
 window.addEventListener("input", e => {
   const box = e.target.closest?.(".qcalc"); if (!box) return;
   e.stopPropagation();
   const q = box.closest(".q"), f = qFind(q), v = n(e.target.value), M = e.target.matches("[data-qe]") ? DAY_ENT : DAY_SH, key = entKey(f.k, f.r);
-  if (v > 0) M.set(key, v); else M.delete(key);
+  const ok = f.k === "eg" && M === DAY_SH ? v >= 1 : v > 0;
+  if (f.k === "eg" && M === DAY_SH) setShares(f.r, v); else if (v > 0) M.set(key, v); else M.delete(key);
   DAY_NOTE.delete(key); qSync(q, f, e.target);
   const t = document.createElement("div"); t.innerHTML = rowHTML(rowData(q.parentElement));   /* الخانات نفسها ما بتترسمش تاني، عشان المؤشر يفضل مكانه */
   for (const c of [".q1", ".qs", ".q2", "[data-qout]"]) q.querySelector(c).replaceWith(t.querySelector(c));
   const nr = t.querySelector("[data-qreset]"), or = box.querySelector("[data-qreset]"); if (nr && !or) box.append(nr); else if (!nr) or?.remove();
-  if (e.target.validity.badInput || (e.target.value !== "" && !(v > 0))) q.querySelector("[data-qout]").innerHTML = `<p>${L("اكتب رقم أكبر من صفر.", "Enter a number above zero.")}</p>`;
+  if (e.target.validity.badInput || (e.target.value !== "" && !ok)) q.querySelector("[data-qout]").innerHTML = `<p>${L("اكتب رقم أكبر من صفر.", "Enter a number above zero.")}</p>`;
 }, true);
 function rowData(el) {
   const t = askTicker(el); if (!t) return null;
@@ -5850,7 +5899,7 @@ function rowData(el) {
   }
   const x = s.x || {}, pl = s.plan || {}, st = n(x.stop) ?? n(pl.stop), tg = n(x.target) ?? n(pl.target), q = cardShares(s);
   return Object.assign(d, { px: n(s.price), chg: chgOf(s), tag: chgOf(s) == null ? "" : qSess(s.chgDate, mOf(s)), name: s.name, prev: n(s.prevClose), nw: rowNews(t, s.headline, s.newsUrl), trend: qTrend(x.sma20 != null ? x : bs),
-    plan: plan({ entry: s.price, stop: st, target: tg, loss: q && st ? (n(s.price) - st) * q : null, profit: q && tg ? (tg - n(s.price)) * q : null }), why: LANG === "en" ? "no resistance above the entry reaches 1:2" : x.noTarget || x.planWhy || "مفيش مقاومة فوق الدخول تحقق 1:2" });
+    plan: plan({ entry: s.price, stop: st, target: tg, loss: q && st ? (n(s.price) - st) * q : null, profit: q && tg ? (tg - n(s.price)) * q : null }), why: LANG === "en" ? "no resistance above the entry reaches 1:2" : x.noTarget || x.planWhy || "مفيش مقاومة فوق الدخول تحقق 1:2" }, mOf(s) === "EGX" ? qMine("eg", s) : null);
 }
 const TV_MARK = '<svg width="17" height="10" viewBox="0 3 36 20" aria-hidden="true"><g fill="currentColor"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.500-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></g></svg>';
 function rowHTML(d) {
@@ -5896,7 +5945,7 @@ window.addEventListener("click", e => {
   const q = e.target.closest?.("#list .q"); if (!q) return;
   const cb = e.target.closest("[data-qcalc]"), rs = e.target.closest("[data-qreset]");
   if (cb) { e.stopPropagation(); const k = cb.dataset.qcalc; QC.has(k) ? QC.delete(k) : QC.add(k); qRedraw(q); return; }
-  if (rs) { e.stopPropagation(); const f = qFind(q), k = entKey(f.k, f.r); DAY_ENT.delete(k); DAY_SH.delete(k); DAY_NOTE.delete(k); qSync(q, f); qRedraw(q); return; }
+  if (rs) { e.stopPropagation(); const f = qFind(q), k = entKey(f.k, f.r); if (f.k === "eg") setShares(f.r, null); DAY_ENT.delete(k); DAY_SH.delete(k); DAY_NOTE.delete(k); qSync(q, f); qRedraw(q); return; }
   if (e.target.closest(".qcalc")) { e.stopPropagation(); return; }
   if (e.target.closest("[data-qnews]")) { e.stopPropagation(); const d = rowData(q.parentElement); if (d?.nw) newsSheet(d); return; }
   if (e.target.closest("[data-qopen]") || !e.target.closest("a,button")) { e.stopPropagation(); rowOpen(askTicker(q.parentElement)); }
