@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.paperOpen = paperOpen; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.paperOpen = paperOpen; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.dayDollar = dayDollar; globalThis.gainersPaper = gainersPaper; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -364,6 +364,13 @@ await t("Gainers بنفس قاعدة المكسب والخسارة: مقاومة
   noTrade(h, "مقاومة قبل الـ50$"); assert.ok(h.includes("مقاومة قبل الهدف: $9.80"), "السبب مش مكتوب");
   assert.ok(ok.includes("الهدف: مكسب 50$") && ok.includes("الخسارة الفعلية عند الستوب $25.20") && !ok.includes("1:2"), "الكلام مش عن القاعدة الجديدة");
   assert.strictEqual(ctx.sharesWarn("long", at(null), { entry: 9, stop: 8.4, shares: 42 }), "", "العدد المقترح نفسه من غير تحذير");
+});
+await t("سيولة Gainers: الأكبر من متوسط 20 يوم وتداول النهارده، والورقي التلقائي محتاج 10 مليون$", async () => {
+  assert.strictEqual(ctx.dayDollar({ g: { dv20: 3e6 }, dolNow: 12e6 }), 12e6); assert.strictEqual(ctx.dayDollar({ g: { dv20: 15e6 }, dolNow: 2e6 }), 15e6);
+  assert.strictEqual(ctx.dayDollar({ g: { dv20: 3e6 } }), 3e6); assert.strictEqual(ctx.dayDollar({ dolNow: 4e6 }), 4e6); assert.strictEqual(ctx.dayDollar({}), null);
+  const at = (dv20, dolNow) => scanRow(Object.assign({}, RES, { dolNow, g: g15({ dv20, status: "triggered", trigger: { price: 48.2 }, plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }));
+  for (const [r, k] of [[at(3e6, 8e6), 0], [at(3e6, 11e6), 1], [at(11e6, 1e6), 1]]) { ctx.__bhTrades([]); await ctx.gainersPaper([r]); assert.strictEqual(ctx.__bhTR().length, k); }
+  ctx.__bhTrades([]);
 });
 await t("عدد الأسهم المكتوب: الخسارة والمكسب على العدد، والدخول والستوب والهدف زي ما هم، والكبير بيتحذّر منه", () => {
   const r = scanRow(Object.assign({}, RES, { main: "vwap", vw: VW, g: g15({ status: "waitBreak", plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }));
