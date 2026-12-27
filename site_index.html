@@ -697,6 +697,10 @@ function filtDesc() {
   else if (c.minGrade === "B") bits.push(L("تقدير B فأعلى", "grade B or better"));
   return bits.join(" · ");
 }
+/* قيمة التداول: الأكبر من متوسط 20 يوم والفلوس اللي دخلت النهارده (dolNow من شموع Gainers)، زي شرط «الأكثر نشاطاً» */
+const dayDollar = r => { const a = n(r.dv20) ?? n(r.dollar20) ?? (r.g && n(r.g.dv20)), d = n(r.dolNow); return a == null ? d : d == null ? a : Math.max(a, d); };
+/* حد السيولة في Gainers (قرار 27 ديسمبر): افتراضي الفلتر، وشرط الصفقة الورقية التلقائية */
+const GAIN_DV = 10e6;
 /* فلتر الصفحة: بيتطبق على القايمة المعروضة نفسها، مش على الفحص */
 function dayFilt(r) {
   if (!r) return false;
@@ -706,7 +710,7 @@ function dayFilt(r) {
   if (isFinite(c.max) && p > c.max) return false;
   const rel = n(r.rvol) ?? n(r.rel) ?? n(r.relVolume);
   if (c.rel > 0 && rel != null && rel < c.rel) return false;
-  const dv = n(r.dv20) ?? n(r.dollar20) ?? (r.g && n(r.g.dv20)) ?? n(r.valueTraded);
+  const dv = dayDollar(r) ?? n(r.valueTraded);
   if (c.dv > 0 && dv != null && dv < c.dv) return false;
   const g = String((r.x && r.x.grade) || r.grade || "").toUpperCase();
   if (c.minGrade === "A" && g && g !== "A") return false;
@@ -728,7 +732,7 @@ const bandFor = () => { const b = BAND[cfg().mkt] || BAND.US; return (STRAT === 
 const setBand = b => { if ($("minP")) $("minP").value = String(b[0]); if ($("maxP")) $("maxP").value = b[1] == null ? "" : String(b[1]); };
 function bandDefault() {
   const k = `${cfg().mkt}.${STRAT}`;
-  if (k !== filtKey) { const saved = filtAll()[k]; filtKey = k; setBand(bandFor()); filtPut(FILT_DEF); if (saved) filtPut(saved); pTouched = !!saved; return true; }
+  if (k !== filtKey) { const saved = filtAll()[k]; filtKey = k; setBand(bandFor()); filtPut(FILT_DEF); const gn = k === "US.advanced"; if (gn) $("minDV").value = String(GAIN_DV / 1e6); if (saved) filtPut(gn && !saved.v && saved.minDV === FILT_DEF.minDV ? Object.assign({}, saved, { minDV: String(GAIN_DV / 1e6) }) : saved);   /* محفوظ قبل حد الـ10 مليون وفيه الـ5 القديمة = ياخد الجديد. اللي المستخدم غيّره بيفضل */ pTouched = !!saved; return true; }
   if (pTouched) return false; const b = bandFor(); if (String($("minP").value) !== String(b[0]) || String($("maxP").value) !== (b[1] == null ? "" : String(b[1]))) { setBand(b); return true; } return false; }
 const inBand = s => { const p = n(s && s.price); if (p == null) return true; const c = cfg(); return p >= c.min && p <= c.max; };
 function bandLine() {
@@ -4245,7 +4249,7 @@ function dayLongRow(s) {
   const avg = BHDay.avgVol5m(s.bars5m), flagAt = BHDay.flagBar({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg });
   const orb = BHDay.orbSetup({ bars: tb, prevClose: n(s.prevClose), avgVol5m: avg }), vw = BHDay.vwapSetup({ bars: tb, flagAt }), trend = BHDay.trendUp(dly);
   const gp = BHPlay.gainers({ prevClose: n(s.prevClose), prePrice: n(s.prePrice) ?? n(s.open) ?? price, preHigh: n(s.preHigh), daily: dly, news: s.news, filings: s.filings, bars5m: s.bars5m, session: "open" });
-  const row = { g: gp, t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
+  const row = { g: gp, dolNow: tb.length ? tb.reduce((a, b) => a + b.c * (b.v || 0), 0) : null, t: dayTk(s.ticker), name: String(s.name || "").slice(0, 60), price, prevClose: n(s.prevClose), ok: !!(m.ok || flagAt != null || orb.gapper), why: m.why || [], flagAt, orb, vw, trend, chg: m.chg ?? n(s.changePct), rvol: m.rvol, hod: m.hod, fromHod: m.fromHod,
     bars: tb.map(r => [Math.round(r.t / 1000), r.o, r.h, r.l, r.c, r.v]), vwap: lv.vwap, res: lv.res, sup: lv.sup, zoneAll: z.zones, pats: BHDay.patterns(tb),
     pats2: BHDay.patternSignals(tb, { prevClose: n(s.prevClose), prevHigh: pd ? n(pd[2]) : null, prevLow: pd ? n(pd[3]) : null }),
     conf: BHDay.confirmUp(tb, avg), avgVol5m: avg,
@@ -4597,6 +4601,7 @@ async function gainersPaper(rows, openNew = true) {
   if (!openNew) return;
   for (const r of rows) {
     const g = r.g; if (!g || g.status !== "triggered" || !g.trigger) continue;
+    if (!((dayDollar(r) ?? 0) >= GAIN_DV)) continue;   /* نفس حد السيولة بتاع القايمة */
     if (TR.some(z => z.t === r.t && z.opened === day && z.type === "paper" && z.reason === "dayOrb15")) continue;
     const _cp = dayLongPlanParts(r); if (!_cp || !_cp.plan) continue;   /* نفس خطة الكارت */
     const p = _cp.plan;
@@ -5105,10 +5110,10 @@ function dayLongHTML() {
   const a = state.daylong;
   const head = `<section class="advbox"><h2>${L("لونج: الأسهم الطايرة", "Long: flying stocks")}<small class="xinfo">${L("1–20$، طالعة 10%+ بسيولة مفاجئة", "$1–20, up 10%+ on a volume burst")}</small></h2>
     <ul class="rules small">
-      <li>${L(`السكرينر بيلاقي: سهم ${BHPlay.RULES.gainers.minPrice}$–${BHPlay.RULES.gainers.maxPrice}$ طالع ${Math.round(BHPlay.RULES.gainers.minGap * 100)}%+ (قبل الفتح أو بعده)، عليه خبر، وتداوله ${BHPlay.RULES.gainers.minDollarVol / 1e6} مليون$+ في اليوم (متوسط 20 يوم).`, `Finds: a $${BHPlay.RULES.gainers.minPrice}–$${BHPlay.RULES.gainers.maxPrice} stock up ${Math.round(BHPlay.RULES.gainers.minGap * 100)}%+ (before or after the open), with a headline, $${BHPlay.RULES.gainers.minDollarVol / 1e6}M+ traded a day (20-day average).`)}</li>
+      <li>${L(`السكرينر بيلاقي: سهم ${BHPlay.RULES.gainers.minPrice}$–${BHPlay.RULES.gainers.maxPrice}$ طالع ${Math.round(BHPlay.RULES.gainers.minGap * 100)}%+ (قبل الفتح أو بعده)، عليه خبر، وتداوله ${GAIN_DV / 1e6} مليون$ أو أكتر (النهارده أو متوسط 20 يوم، الأكبر فيهم).`, `Finds: a $${BHPlay.RULES.gainers.minPrice}–$${BHPlay.RULES.gainers.maxPrice} stock up ${Math.round(BHPlay.RULES.gainers.minGap * 100)}%+ (before or after the open), with a headline, $${GAIN_DV / 1e6}M or more traded (today or the 20-day average, whichever is higher).`)}</li>
       <li>${L("نطاق أول 15 دقيقة = أعلى وأقل سعر في أول 3 شموع 5 دقايق (9:30–9:45 نيويورك). الدخول: أمر شراء معلّق عند أعلى النطاق، ولازم يتكسر قبل شمعة 11:00 وإلا مفيش صفقة. الستوب: أقل النطاق (ستوب أبعد من 15% تحت الدخول = مفيش صفقة). الهدف: أقرب مقاومة يومي واضحة مكسبها من 50$ لـ100$، ولو مفيش يبقى مكسب 50$، ولو فيه مقاومة قبل الـ50$ مفيش صفقة. اللي ما قفلش بيتقفل على إقفال اليوم. الحجم: خسارة حوالي 25$ وصفقة حوالي 500$، متقرب لأعلى سهم صحيح.", "The opening range is the high and low of the first three 5-minute bars (09:30-09:45 New York). Entry: a buy stop at the range high, and the break must come before the 11:00 bar or there is no trade. Stop: the range low (a stop more than 15% under the entry means no trade). Target: the nearest clear daily resistance gaining $50 to $100, or a $50 gain when there is none; a resistance before $50 means no trade. It is sold at the close if it is still open. Size: about a $25 loss and about a $500 trade, rounded up to a whole share.")}</li>
       <li>${L("الترتيب: اللي عليه طرح أسهم أو إفلاس في الآخر، والاتجاه الصاعد الأول، وبعدين الأقرب لسعر الدخول. الشارت فيه كمان مستطيلات الدعوم على 5 فريمات.", "Order: offerings or bankruptcy last, uptrend first, then the closest to its entry. The chart also shows support rectangles on 5 timeframes.")}</li>
-      <li class="down"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("تأثير الخبر تقدير ثابت حسب نوعه، مش مقاس على السهم ده. وباك تست القاعدة دي (كسر أعلى أول 15 دقيقة، وهدف من 50$ لـ100$، من أكتوبر لـ21 ديسمبر 2026): 48 صفقة، 44% كسبانة، +3.30$ صافي للصفقة، t = 0.78، يعني مش معنوية — وديسمبر لوحده 6 صفقات كلها خسرت، بمتوسط −17.32$ للصفقة. العينة صغيرة، فجرّبها على الورق الأول. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "The news impact is a fixed estimate by type, not measured on this stock. The backtest behind this rule (break of the first 15-minute high, target a $50 to $100 gain, October to 21 December 2026): 48 trades, 44% winners, +3.30 dollars net a trade, t = 0.78, so not significant — and all 6 December trades lost, -17.32 dollars a trade on average. The sample is small, so paper-trade it first. A screening tool only, not a buy or sell recommendation.")}</li></ul>
+      <li class="down"><b>${L("ملاحظات أمانة:", "Honesty notes:")}</b> ${L("تأثير الخبر تقدير ثابت حسب نوعه، مش مقاس على السهم ده. وباك تست القاعدة دي (كسر أعلى أول 15 دقيقة، وهدف من 50$ لـ100$، وسيولة 10 مليون$، من أكتوبر لـ21 ديسمبر 2026): 27 صفقة، 48% كسبانة، +7.64$ صافي للصفقة، t = 1.28، يعني مش معنوية — وديسمبر لوحده 3 صفقات كلها خسرت، بمتوسط −21.90$ للصفقة. وحد الـ10 مليون$ اتختار على نفس البيانات دي. العينة صغيرة، فجرّبها على الورق الأول. أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "The news impact is a fixed estimate by type, not measured on this stock. The backtest behind this rule (break of the first 15-minute high, target a $50 to $100 gain, $10M liquidity, October to 21 December 2026): 27 trades, 48% winners, +7.64 dollars net a trade, t = 1.28, so not significant — and all 3 December trades lost, -21.90 dollars a trade on average. The $10M liquidity limit was picked on this same data. The sample is small, so paper-trade it first. A screening tool only, not a buy or sell recommendation.")}</li></ul>
     ${dayBarHTML()}
     <p class="small"><label><input type="checkbox" id="dayAuto" ${state.dayAuto !== false ? "checked" : ""}> ${L("فحص تلقائي كل 5 دقايق وقت الجلسة (Long و Gainers و Losers)", "Auto-check every 5 minutes during the session (Long, Gainers and Losers)")}</label>${a ? ` · ${L("آخر فحص", "Last scan")}: ${dayTxt(a.at)}` : ""}</p></section>`;
   const pre = dayPreHTML();
@@ -6123,7 +6128,7 @@ $("list").addEventListener("click", async e => {
 });
 ["longT", "shortT"].forEach(id => $(id).addEventListener("change", () => { state.stocks.forEach(s => { if (s.st === "done") analyze(s); }); save(); render(); }));
 /* فلتر الصفحة: محفوظ في النسخة المحلية، وبيمشي زي ما المستخدم كتبه بعد أي تحديث للصفحة */
-const filtSave = () => { try { const o = filtAll(); o[filtKey] = Object.fromEntries(FILT_IDS.map(id => [id, $(id).value])); localStorage.setItem("bh.filt", JSON.stringify(o)); } catch (e) {} };
+const filtSave = () => { try { const o = filtAll(); o[filtKey] = Object.assign({ v: 2 }, Object.fromEntries(FILT_IDS.map(id => [id, $(id).value]))); localStorage.setItem("bh.filt", JSON.stringify(o)); } catch (e) {} };
 FILT_IDS.forEach(id => { const el = $(id); if (!el) return; el.addEventListener("input", () => { pTouched = true; filtSave(); }); el.addEventListener("change", () => { pTouched = true; filtSave(); render(); }); });
 bandDefault();
 $("sort").addEventListener("change", render);
