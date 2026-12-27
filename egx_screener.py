@@ -382,12 +382,12 @@ def egx_plan(row, capital=50000.0, risk=2500.0):
         return None
     target, rr = hit
     cap = capital * 0.5          # صفقتين مفتوحتين بالكتير: كل مركز نص الكتاب، وهو الحجم الفعلي
-    shares = cap / price
+    shares = int(cap // price)   # البورصة المصرية مفيهاش كسور أسهم
     by = "cap"
     return {"entry": r2(price), "stop": r2(stop), "target": target, "rr": rr, "targetFrame": "1d", "maxDays": 20,
             "capital": capital, "riskBudget": risk,
             "riskPerShare": r2(risk_ps),
-            "size": {"shares": round(shares, 4), "value": r2(shares * price), "risk": r2(shares * risk_ps), "riskAmt": risk, "by": by, "maxOpen": 2}}
+            "size": {"shares": shares, "value": r2(shares * price), "risk": r2(shares * risk_ps), "riskAmt": risk, "by": by, "maxOpen": 2}}
 
 
 def day_moves(rows, now, state):
