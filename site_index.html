@@ -639,8 +639,8 @@ try {
 /* الحفظ: في المتصفح، ونسخة احتياطية من آخر فحص في حسابك، عشان النتايج ما تضيعش لما التطبيق يتحدّث أو تفتحه من جهاز تاني */
 let cloudT = null;
 const save = () => {
-  try { state.snapV = SNAP_V; localStorage.setItem(KEY, JSON.stringify(Object.assign({}, state, { dayone: null, read: null }))); } catch (e) {}
-  if (typeof db !== "undefined" && db && state.stocks.length) { clearTimeout(cloudT); cloudT = setTimeout(() => { try { Promise.resolve(db.doc("cfg/lastScan").set({ v: 1, ts: Date.now(), state: JSON.stringify(Object.assign({}, state, { dayone: null, read: null })) })).catch(() => {}); } catch (e) {} }, 4000); }
+  try { state.snapV = SNAP_V; localStorage.setItem(KEY, JSON.stringify(Object.assign({}, state, { dayone: null, read: null, off1: null }))); } catch (e) {}
+  if (typeof db !== "undefined" && db && state.stocks.length) { clearTimeout(cloudT); cloudT = setTimeout(() => { try { Promise.resolve(db.doc("cfg/lastScan").set({ v: 1, ts: Date.now(), state: JSON.stringify(Object.assign({}, state, { dayone: null, read: null, off1: null })) })).catch(() => {}); } catch (e) {} }, 4000); }
 };
 try { if (localStorage.getItem("bh.hawk") !== "1") { state.tab = "hawk"; state.focus = null; localStorage.setItem("bh.hawk", "1"); } } catch (e) {}
 
@@ -720,6 +720,8 @@ function dayFilt(r) {
 const cfg = () => ({ mkt: $("mkt").value === "EGX" ? "EGX" : "US", min: n($("minP").value) ?? 1, max: n($("maxP").value) || Infinity, cnt: +$("cnt").value, rel: n($("minRel").value) ?? 0, dv: (n($("minDV").value) ?? 5) * 1e6, longT: n($("longT").value) ?? 65, shortT: n($("shortT").value) ?? 35, sort: $("sort").value, minGrade: $("minGrade").value, capital: n($("capital").value), risk: n($("riskPct").value) ?? 1 });
 
 const isEG = () => cfg().mkt === "EGX";
+/* السهم المفتوح من «حلّل» وهو مش في القايمة المعروضة (state.off1) بيتلاقى قبل أسهم اللوحة. مالوش دعوة بعدّادات اللوحة */
+const stk = t => state.off1 && isEG() && state.off1.t === t ? state.off1 : state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt);
 /* نطاق السعر الافتراضي لكل وضع. اللونج زي ما هو: من 2 دولار من غير سقف، واختياراته ما تتخبيش.
    النطاق الرخيص (1–20) للـGainers بس. اللي بيكتبه بإيده يسبق الافتراضي. */
 const BAND = { US: { long: [2, null], gain: [1, 20], fade: [2, null] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50] } };   /* fade = Most Active: من 2$ من غير سقف زي قواعده */
@@ -966,6 +968,7 @@ function newsTag(z) {
   return txt ? `<b class="${q === "promotional" ? "down" : q === "material" ? "up" : ""}">[${esc(txt)}]</b> ` : "";
 }
 function analyze(s) {
+  if (s.off) return;   /* بره اللوحة: أرقام السيرفر زي ما هي */
   const d = s.d || {}, t = s.b || {}, f = d.fundamentals || {};
   newsJudge(d);
   const bars = parseBars(t.bars), P = n(s.price);
@@ -1949,6 +1952,29 @@ function readHTML() {
 let readShown = "";
 function renderRead() { const h = readHTML(); if (h === readShown) return; readShown = h; $("readBox").innerHTML = h; }   /* من غير تغيير ما بنرسمش، عشان كلمة السر ما تتمسحش وهي بتتكتب */
 
+/* أي سهم مصري بره القايمة المعروضة: صفه من اللوحة أو من data/api/egx/others.json (باقي السوق، نفس حساب السيرفر).
+   بيرجع false لو السهم مش في الملفين، وnull لو ملف باقي السوق ما اتقراش */
+async function openEgx(t, j) {
+  const hit = p => ((p && p.stocks) || []).find(x => String(x.ticker || "").toUpperCase() === t);
+  let p = j, q = hit(j);
+  if (!q) {
+    p = await fetch(dataURL("data/api/egx/others.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!p || !(p.stocks || []).length) return null;
+    q = hit(p); if (!q) return false;
+  }
+  const s = { t, m: "EGX", name: q.name || "", st: "done", x: null }, keep = [state.boardStocks, state.boardSma];
+  applyPicks([s], Object.assign({}, p, { stocks: [q], picks: p === j ? (j.picks || []).filter(x => x.t === q.ticker) : [] }));
+  [state.boardStocks, state.boardSma] = keep;
+  if (s.off) s.off = Object.assign({ board: p.boardSize }, s.off);
+  const i = state.stocks.findIndex(x => x.t === t && mOf(x) === "EGX");
+  if (i >= 0 && s.off) state.stocks[i] = s;   /* في قايمتي: نفس السعر الجديد */
+  state.off1 = s; state.focus = t; QO = null;
+  state.tab = STRAT === "advanced" ? "dlong" : STRAT === "fade" ? "dfade" : "hawk";
+  save(); render(); return true;
+}
+const egxMiss = (t, r) => r === null ? L("ملف باقي أسهم السوق ما اتقراش. جرّب تاني بعد شوية.", "The file with the rest of the market could not be read. Try again shortly.")
+  : L("مفيش سهم بالرمز ده في البورصة المصرية. راجع الحروف.", "No stock with this ticker on the Egyptian Exchange. Check the letters.");
+
 async function analyzeOne() {
   /* «حلل سهم» بيقرا اللوحة المنشورة بس — نفس الدرجة والخطة والدعم والمقاومة، من غير حساب تاني */
   const t = $("one").value.trim().toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 8);
@@ -1975,8 +2001,10 @@ async function analyzeOne() {
         $("list").innerHTML = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · 15-minute delay`)}</p>` + openMoveCard(hit);
         setStatus(`<b>${L("السهم في قايمة ", "The name is on the ")}${STRAT === "fade" ? L("النازلة", "losers") : L("الصاعدة", "gainers")}${L(" النهارده.", " list today.")}</b>`);
       } else {
-        $("list").innerHTML = `<div class="empty"><b>${L(`مش في قايمة ${STRAT === "fade" ? "النازلة" : "الصاعدة"} النهارده`, `Not on today's ${STRAT === "fade" ? "losers" : "gainers"} list`)}</b>${L("القايمة بتشترط سعر 5–20 ج.م وحركة 10%+ من الافتتاح. مفيش حساب تاني من طريق مختلف.", "The list requires 5–20 EGP and a 10%+ move from the open. There is no second calculation.")}${mv.stale ? "<br>" + esc(mv.note || "") : ""}</div>`;
-        setStatus(`<b>${esc(t)}</b> ${L("مش في قايمة المود النهارده.", "is not on this mode's list today.")}`);
+        /* مش في قايمة المود: نفس كارت التحليل بدل شاشة فاضية */
+        const r = await openEgx(t, j);
+        if (!r) { state.off1 = state.focus = null; render(); }
+        setStatus(`<b>${esc(t)}</b>: ${r ? L(`مش في قايمة ${STRAT === "fade" ? "النازلة" : "الصاعدة"} النهارده (سعر 5–20 ج.م وحركة 10%+ من الافتتاح). ده تحليله العادي.`, `not on today's ${STRAT === "fade" ? "losers" : "gainers"} list (5–20 EGP and a 10%+ move from the open). This is its regular analysis.`) : egxMiss(t, r)}`);
       }
       busy = false; lock(); $("one").value = "";
       return;
@@ -1985,11 +2013,15 @@ async function analyzeOne() {
     const stocks = j.stocks || [];
     const q = stocks.find(x => String(x.ticker || "").toUpperCase() === t);
     if (!q) {
-      const n = stocks.length;
-      state.tab = "all";
-      $("list").innerHTML = `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}</div>`;
-      setStatus(`<b>${esc(t)}</b> ${L("مش على اللوحة المنشورة.", "is not on the published board.")}`);
-      render();
+      const r = mk === "EGX" ? await openEgx(t, j) : false;
+      if (r) setStatus(`<b>${esc(t)}</b>: ${L("اتحلل من آخر فحص للسوق المصري، وهو بره اللوحة.", "analyzed from the last scan of the Egyptian market; it is outside the board.")}`);
+      else {
+        const n = stocks.length;
+        state.off1 = state.focus = null; state.tab = "all"; render();   /* render بيمسح القايمة، فالرسالة بتتكتب بعده */
+        $("list").innerHTML = mk === "EGX" ? `<div class="empty"><b>${esc(t)}</b>${egxMiss(t, r)}</div>`
+          : `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}</div>`;
+        setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}`);
+      }
       busy = false; lock(); $("one").value = "";
       return;
     }
@@ -1998,7 +2030,7 @@ async function analyzeOne() {
         chg: n(q.changePct), vol: n(q.volume), rel: n(q.relVolume), st: "done", x: null });
     }
     applyPicks(state.stocks, j);
-    state.tab = "all"; state.focus = null; QO = { t, key: qKey() }; QY = 0; render(); rowMount();
+    state.tab = "all"; state.focus = state.off1 = null; QO = { t, key: qKey() }; QY = 0; render(); rowMount();
     /* السهم مستخبي بالفلتر أو من غير تحليل: تفاصيله بتتفتح لوحدها */
     if (!$("list").querySelector(".pick.qo")) { QO = null; state.tab = "hawk"; state.focus = t; render(); }
     save();
@@ -2150,7 +2182,7 @@ const STABS_EN = [["hawk", "Hawk board"], ["opps", "Opportunities"], ["wl", "Wat
 const TABS_EN = [["hawk", "Hawk board"], ["all", "All"], ["up", "Gainers"], ["down", "Losers"], ["near", "Near support"], ["long", "Long-term"], ["watch", "Watch"], ["short", "Short sell"], ["wl", "Watchlist"], ["trades", "My trades"], ["acc", "Screener accuracy"]];
 const hideNA = () => $("hideNA").value === "1";
 const GR = { A: 3, B: 2, C: 1 };
-const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "wl" ? isW(s) : !inBand(s) ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.x?.grade == null ? false : s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : s.x?.grade == null && (cfg().minGrade !== "C" || (k !== "all" && k !== "wl")) ? false : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
+const inTab = (s, k) => mOf(s) !== cfg().mkt ? false : k === "wl" ? isW(s) : s.off ? false : !inBand(s) ? false : k === "hawk" ? hawkSets().count.has(s) : k === "opps" ? s.x?.grade == null ? false : s.st !== "done" || s.x?.grade === "A" || s.x?.grade === "B" : s.x?.grade == null && (cfg().minGrade !== "C" || (k !== "all" && k !== "wl")) ? false : k !== "wl" && cfg().minGrade !== "C" && s.x?.grade && GR[s.x.grade] < GR[cfg().minGrade] ? false : hideNA() && s.cat === "na" ? false : k === "all" ? true : k === "up" ? (s.chg ?? 0) >= 0 : k === "down" ? (s.chg ?? 0) < 0 : k === "near" ? !!s.x?.near : k === "wl" ? isW(s) : s.cat === k;
 const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + (s.score ?? 0) / 100, rel: s => s.rel ?? -1, score: s => s.score ?? -1, bounce: s => s.x?.bounce ?? -1, dist: s => s.x?.dist != null && !s.x.broken ? -s.x.dist : -1e9 };
 
 function renderTabs() {
@@ -2158,6 +2190,8 @@ function renderTabs() {
   tabsPut(((STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
 }
 
+/* كارت «حلّل» مفتوح فوق قايمة الصاعدة أو النازلة المصرية */
+const oneOpen = () => isEG() && !!state.off1 && state.focus === state.off1.t && ((STRAT === "advanced" && state.tab === "dlong") || (STRAT === "fade" && state.tab === "dfade"));
 const ANY_TAB = ["all", "wl", "acc"];   /* تابات بتفتح في أي وضع من غير ما تغيّره: السوق، قايمتي، دقة السكرينر */
 function render() {
   dayExpire();
@@ -2169,6 +2203,7 @@ function render() {
   if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender(); renderRead();
+  if (oneOpen()) { $("meta").textContent = ""; $("list").innerHTML = hawkHTML(); lock(); return; }
   if (isEG() && ((STRAT === "advanced" && state.tab === "dlong") || (STRAT === "fade" && state.tab === "dfade"))) { $("meta").textContent = ""; egOpenMoves(STRAT === "fade" ? "fade" : "gainers"); lock(); return; }
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = liveOneHTML() + dayLongHTML(); lock(); return; }
   if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = liveOneHTML() + punchHTML(); lock(); return; }
@@ -3149,7 +3184,7 @@ function chartWrap(s) {
 async function loadChart(box, t) {
   const isMA = box.dataset.src === "board";
   const q = isMA ? (state.boardStocks || []).find(z => String(z.ticker || "").toUpperCase() === t) : null;
-  const s = isMA ? (q && maChartRow(q)) : state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt); if (!s) return;
+  const s = isMA ? (q && maChartRow(q)) : stk(t); if (!s) return;
   try {
     /* المسار اللي السيرفر بينشر عليه فعلاً: data/api/tech/<الرمز>.json (us_screener.py:2860) */
     const p = dataURL((mOf(s) === "EGX" ? "data/api/egx/tech/" : "data/api/tech/") + encodeURIComponent(t) + ".json");
@@ -3242,7 +3277,7 @@ document.addEventListener("input", function (ev) {
   const el = ev.target;
   if (!el || !el.dataset || !el.dataset.sh) return;
   const tk = String(el.dataset.sh).toUpperCase();
-  const s = state.stocks.find(x => String(x.t).toUpperCase() === tk && mOf(x) === cfg().mkt);
+  const s = stk(tk);
   if (!s) return;
   const v = n(el.value);
   state.shares = state.shares || {};
@@ -3254,7 +3289,7 @@ document.addEventListener("change", function (ev) {
   const el = ev.target;
   if (!el || !el.dataset || !el.dataset.sh) return;
   const tk = String(el.dataset.sh).toUpperCase();
-  const s = state.stocks.find(x => String(x.t).toUpperCase() === tk && mOf(x) === cfg().mkt);
+  const s = stk(tk);
   if (!s) return;
   const sh = sharesOf(s);
   el.value = sh != null ? shN(sh) : "";
@@ -3350,6 +3385,7 @@ function applyPicks(list, payload) {
       }
     }
     /* النسب المالية المنشورة على الصف نفسه: الكارت يعرضها من الملف، مش شرطات لحد ما التحليل يحصل */
+    if (q) st.off = q.off || null;
     if (q && q.fundamentals) st.d = Object.assign({}, st.d || {}, { fundamentals: q.fundamentals });
     if (q && q.fin != null) st.score = q.fin;
     /* تصنيف «بيانات ناقصة» محفوظ في المتصفح من قبل ما الدرجة المالية تتنشر: مالوش معنى جنب درجة موجودة */
@@ -3874,11 +3910,19 @@ function hawkDiag(mk) {
   const g = ["A", "B", "C"].map(k => c(s => s.x.grade === k));
   return `<p class="small" dir="auto" style="margin:-2px 0 10px">${L(`اتفحص ${all.length} سهم · التقديرات: A ${g[0]} · B ${g[1]} · C ${g[2]}`, `Scanned ${all.length} · grades: A ${g[0]} · B ${g[1]} · C ${g[2]}`)}${parts.length ? "<br>" + L("منهم: ", "Of these: ") + parts.join(" · ") : ""}</p>`;
 }
+/* ليه السهم ده مش على اللوحة */
+function offNote(s) {
+  const o = s.off; if (!o) return "";
+  const b = `${L("ده تحليل سهم بره اللوحة المنشورة، ومالوش تقدير A أو B: ", "This name is outside the published board, so it has no A or B grade: ")}`;
+  return `<div class="calnote" data-off="${esc(o.why)}"><b>${b}</b>${o.why === "price" ? L("سعره أعلى من حد السعر في الفحص.", "its price is above the scan's limit.")
+    : o.why === "value" ? L("قيمة تداوله في آخر جلسة أقل من الحد الأدنى في الفحص.", "its last-session traded value is below the scan's minimum.")
+    : L(`اللوحة فيها أعلى ${o.board} سهم في قيمة التداول، وده ترتيبه ${o.rank}.`, `the board carries the top ${o.board} names by traded value; this one ranks ${o.rank}.`)}</div>`;
+}
 function hawkHTML() {
   const mk = cfg().mkt;
   if (state.focus) {
-    const s = state.stocks.find(y => y.t === state.focus && mOf(y) === mk);
-    if (s) return `<button type="button" class="back" data-unfocus="1">${L("→ رجوع للوحة الصقر", "← Back to the Hawk board")}</button><details class="card" open id="c-${esc(s.t)}">${cardHTML(s)}</details>`;
+    const s = stk(state.focus);
+    if (s) return offNote(s) + `<button type="button" class="back" data-unfocus="1">${L("→ رجوع للوحة الصقر", "← Back to the Hawk board")}</button><details class="card" open id="c-${esc(s.t)}">${cardHTML(s)}</details>`;
     state.focus = null;
   }
   if (!state.stocks.some(s => mOf(s) === mk)) return (_hyd ? `<div class="empty"><b>${L("اللوحة بتتحمّل…", "Loading the board…")}</b></div>` : `<div class="empty"><b>${L("لا توجد نتائج بعد", "No results yet")}</b>${L("حدد الشروط واضغط «ابدأ الفحص». الفحص الكامل بياخد من دقيقتين لـ 5 دقايق.", "Set your filters and tap “Start scan”. A full scan takes 2 to 5 minutes.")}</div>`);
@@ -3890,7 +3934,7 @@ function hawkHTML() {
     : [L("حالة السوق لسه مش معروفة", "Market state not known yet"), L("رقم المؤشر لسه ما وصلش من المصدر.", "The index figure has not arrived from the source yet.")];
   const side = "long";   /* صيد المكشوف اتشال من اللوحة (المكشوف بالدرجة المالية خسران في الباك تست) */
   /* سطر واحد، مصدر واحد: اللوحة المنشورة. مفيش عدادات فحص ولا وقت تاني متلزق فيه. */
-  const _mine = state.stocks.filter(s => mOf(s) === mk);
+  const _mine = state.stocks.filter(s => mOf(s) === mk && !s.off);
   const _withPlan = _mine.filter(s => s.x && n(s.x.stop) > 0 && n(s.x.target) > 0).length;
   const _live = state.boardLive !== false;
   const upd = _mine.length ? `<p class="small" style="margin:0 0 8px">${_live ? L("اللوحة المنشورة:", "Published board:") : L("نسخة محفوظة (مش اللوحة المنشورة):", "Saved copy (not the published board):")} <b class="num">${esc(state.asOf || "—")}</b> · ${L(`${_mine.length} سهم على اللوحة، منهم ${_withPlan} بخطة منشورة`, `${_mine.length} stocks on the board, ${_withPlan} with a published plan`)} <span id="gateLine"></span></p>` : "";
@@ -4559,7 +4603,7 @@ Return ONLY JSON: {"asOf":"","stocks":[{"ticker":"","name":"","price":null,"prev
 
 /* ---------- المصري: Gainers وLosers من افتتاح الجلسة (بيانات TradingView، بتتأخر 15 دقيقة) ---------- */
 async function egOpenMoves(kind) {
-  const box = $("list"), here = () => isEG() && STRAT === (kind === "fade" ? "fade" : "advanced") && state.tab !== "trades";
+  const box = $("list"), here = () => isEG() && STRAT === (kind === "fade" ? "fade" : "advanced") && state.tab !== "trades" && !oneOpen();
   box.innerHTML = `<div class="empty"><span class="spin"></span> ${L("بقرا الحركة من الافتتاح…", "Reading the move from the open…")}</div>`;
   let j = null;
   try { j = await fetch(dataURL("data/api/egx/scan.json") + "?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()); } catch (e) {}
@@ -5682,7 +5726,7 @@ function askFacts(el) {
 function askCard(t) {
   const on = [...document.querySelectorAll("#list .pick")].find(e => askTicker(e) === t);
   if (on) return on;
-  const s = state.stocks.find(z => z.t === t && mOf(z) === cfg().mkt);
+  const s = stk(t);
   if (!s) return null;
   const d = document.createElement("div"); d.innerHTML = pickAsDay(s, 0); return d.querySelector(".pick");
 }
@@ -5892,7 +5936,7 @@ function rowData(el) {
     const tp = dayLongPlanParts(r);
     return Object.assign(d, { px: n(r.price), chg: r.chg, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp) }, /^(long|one)$/.test(k) ? qMine(k, r) : null);
   }
-  const s = STRAT === "simple" || !isEG() ? state.stocks.find(z => z.t === t && mOf(z) === cfg().mkt) : null;
+  const s = STRAT === "simple" || !isEG() ? stk(t) : null;
   if (!s) {   /* قايمة الحركة المصرية من الافتتاح: سعر ونسبة بس، من غير خطة */
     const b = r => askTidy(el.querySelector(r)?.textContent);
     return Object.assign(d, { pxT: b(".px .num"), chg: parseFloat(b(".px .chg")) , nw: null, trend: null, plan: null, why: L("قايمة حركة من الافتتاح، من غير خطة", "a move-from-the-open list, no plan") });
@@ -6152,7 +6196,7 @@ $("list").addEventListener("click", async e => {
     return;
   }
   const psb = e.target.closest("[data-papersh]");
-  if (psb) { const s = state.stocks.find(x => x.t === psb.dataset.papersh && mOf(x) === cfg().mkt); if (s) await paperShort(s); return; }
+  if (psb) { const s = stk(psb.dataset.papersh); if (s) await paperShort(s); return; }
   const exb = e.target.closest("[data-ext]");
   if (exb) { extScan(); return; }
   const exf = e.target.closest("[data-extfull]");
@@ -6162,14 +6206,15 @@ $("list").addEventListener("click", async e => {
   if (e.target.closest("[data-unfocus]")) { state.focus = null; save(); render(); return; }
   const hs = e.target.closest("[data-hawkside]");
   if (hs) { state.hawkSide = hs.dataset.hawkside; save(); render(); return; }
-  if (rb) { const s = state.stocks.find(x => x.t === rb.dataset.real && mOf(x) === cfg().mkt); if (s) { state.trMode = "real"; state.trDraft = { t: s.t, price: n(s.price), stop: s.x?.stop ?? null, target: s.x?.target ?? null, shares: sharesOf(s), reason: s.x?.near ? "bounce" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: s.x?.grade || null }; state.tab = "trades"; save(); render(); try { $("tfT").focus(); } catch (e) {} } return; }
+  if (rb) { const s = stk(rb.dataset.real); if (s) { state.trMode = "real"; state.trDraft = { t: s.t, price: n(s.price), stop: s.x?.stop ?? null, target: s.x?.target ?? null, shares: sharesOf(s), reason: s.x?.near ? "bounce" : s.d?.newsVerdict === "positive" ? "news" : "other", grade: s.x?.grade || null }; state.tab = "trades"; save(); render(); try { $("tfT").focus(); } catch (e) {} } return; }
   if (await tradesClick(e)) return;
   const wb = e.target.closest("[data-w]"), wr = e.target.closest("[data-wl]");
-  if (wb) { const s = state.stocks.find(x => x.t === wb.dataset.w && mOf(x) === cfg().mkt); if (s) await wlToggle(s); return; }
+  if (wb) { const s = stk(wb.dataset.w); if (s && s === state.off1 && !state.stocks.some(x => x.t === s.t && mOf(x) === "EGX")) state.stocks.push(s); if (s) await wlToggle(s); return; }
   if (wr) { wlRefresh(); return; }
-  if (rm) { const s = state.stocks.find(x => x.t === rm.dataset.rm && mOf(x) === cfg().mkt); if (s && isW(s)) await wlToggle(s); state.stocks = state.stocks.filter(x => !(x.t === rm.dataset.rm && mOf(x) === cfg().mkt)); save(); render(); return; }
+  if (rm) { const s = stk(rm.dataset.rm); if (s && isW(s)) await wlToggle(s); if (s && s === state.off1) state.off1 = state.focus = null; state.stocks = state.stocks.filter(x => !(x.t === rm.dataset.rm && mOf(x) === cfg().mkt)); save(); render(); return; }
   if (re && !busy && sample) {
-    const s = state.stocks.find(x => x.t === re.dataset.re && mOf(x) === cfg().mkt); if (!s) return;
+    const s = stk(re.dataset.re); if (!s) return;
+    if (s === state.off1 || s.off) { $("one").value = s.t; await analyzeOne(); return; }
     busy = true; stopAll = false; lock(); setStatus(`<span class="spin"></span> ${L("تحليل", "Analyzing")} ${esc(s.t)}…`, .3);
     await detail(s); if (s.st === "done") await verifyNews([s]); if (s.st === "done") setStatus(`${L("تم تحديث", "Refreshed")} ${esc(s.t)} ✓`); else if (!stopAll) setStatus("<b>" + esc(s.err) + "</b>");
     busy = false; lock();

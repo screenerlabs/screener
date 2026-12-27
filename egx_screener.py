@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -35,7 +36,10 @@ TV_COLS = ["name", "description", "close", "change", "volume", "Value.Traded", "
            "open", "high", "low", "relative_volume_10d_calc", "update_mode", "time",
            "price_earnings_ttm", "price_book_ratio", "return_on_equity", "debt_to_equity", "gross_margin", "net_margin",
            "operating_margin", "revenue_growth_yoy", "earnings_growth_yoy", "current_ratio",
-           "free_cash_flow", "total_revenue", "Recommend.All", "beta_1_year"]
+           "free_cash_flow", "total_revenue", "Recommend.All", "beta_1_year",
+           # بديل الشموع: الأسهم المدرجة حديثاً (زي KORA) مالهاش تاريخ على Yahoo
+           "ATR", "RSI", "SMA50", "SMA200", "High.1M", "Low.1M", "High.3M", "Low.3M",
+           "price_52_week_high", "price_52_week_low", "average_volume_30d_calc"]
 
 
 def tv_scan(limit=300):
@@ -186,6 +190,33 @@ def tech_block(daily, price):
     return out
 
 
+def after_split(year, weekly, tv_high):
+    """Yahoo ساعات ما بيعدّلش الشموع القديمة بعد تقسيم السهم أو الأسهم المجانية (ORHD: قمة 44 والسعر 10، فالهدف طلع 38).
+    لو قمة السنة عنده أعلى من TradingView بـ10%+، بنسيب الشموع اللي بعد آخر قفزة أكبر من حدود الـ20% اليومية بس."""
+    if year.empty or not tv_high or float(year["High"].max()) <= tv_high * 1.1:
+        return year, weekly
+    step = year["Close"] / year["Close"].shift()
+    jumps = step.index[(step < 0.78) | (step > 1.3)]
+    if not len(jumps):
+        return year, weekly
+    cut = jumps[-1]
+    return year[year.index >= cut], weekly[weekly.index >= cut] if not weekly.empty else weekly
+
+
+def tv_fallback(tv, price):
+    """سهم من غير شموع: المؤشرات الفنية من TradingView، والمستويات = قمة وقاع آخر شهر و3 شهور والسنة.
+    أسعار حصلت فعلاً، بس مش مستويات متجربة أكتر من مرة، فمابنبنيش عليها خطة (شوف NO_BARS_WHY)."""
+    tech = {"dma50": r2(num(tv.get("SMA50"))), "dma200": r2(num(tv.get("SMA200"))), "trend": None,
+            "atr": r2(num(tv.get("ATR"))), "atrPct": None, "rs20": None, "rsi14": r2(num(tv.get("RSI")), 1), "vwap": None}
+    if price and num(tv.get("ATR")):
+        tech["atrPct"] = r2(num(tv["ATR"]) / price * 100, 1)
+    lows = {r2(num(tv.get(k))) for k in ("Low.1M", "Low.3M", "price_52_week_low")} - {None}
+    highs = {r2(num(tv.get(k))) for k in ("High.1M", "High.3M", "price_52_week_high")} - {None}
+    levels = {"dS": [[v, 1] for v in sorted(lows, reverse=True) if price and v < price],
+              "dR": [[v, 1] for v in sorted(highs) if price and v >= price * 1.005], "wS": [], "wR": []}
+    return tech, levels
+
+
 def metrics(tv, tech, idx_chg1m):
     """تحويل بيانات TradingView لأرقام درجة القوة المالية (نفس بنود السكرينر)."""
     def frac(v):
@@ -218,9 +249,14 @@ def metrics(tv, tech, idx_chg1m):
 def egx_row(tv, cfg, idx):
     sym = tv["sym"]
     price = num(tv.get("close"))
-    daily = bars(sym, "6mo", "1d")
     weekly = bars(sym, "3y", "1wk")
     year = bars(sym, "1y", "1d")
+    full = len(year)
+    year, weekly = after_split(year, weekly, num(tv.get("price_52_week_high")))
+    cut = len(year) < full
+    if len(year) < 15:      # أقل من كده مفيش ATR ولا مستويات
+        year = weekly = pd.DataFrame()
+    daily = year if year.empty else year[year.index >= year.index[-1] - pd.DateOffset(months=6)]
     if price is None and not daily.empty:
         price = r2(float(daily["Close"].iloc[-1]))
     tech = tech_block(year if not year.empty else daily, price)
@@ -228,12 +264,17 @@ def egx_row(tv, cfg, idx):
     if price:
         levels["dS"], levels["dR"] = support_resistance(daily, price, 3, 0.02, cfg["LEVELS_PER_SIDE"])
         levels["wS"], levels["wR"] = support_resistance(weekly, price, 2, 0.035, cfg["LEVELS_PER_SIDE"])
+    no_bars = year.empty
+    if no_bars:
+        tech, levels = tv_fallback(tv, price)
     h52 = l52 = pos = None
     src = year if not year.empty else daily
-    if not src.empty:
+    if not src.empty and not cut:
         h52, l52 = r2(float(src["High"].max())), r2(float(src["Low"].min()))
         if price and h52 and l52 and h52 > l52:
             pos = r2((price - l52) / (h52 - l52) * 100, 1)
+    else:
+        h52, l52 = r2(num(tv.get("price_52_week_high"))), r2(num(tv.get("price_52_week_low")))
     # أعلى وأقل اليوم من نفس مصدر السعر: شموع Yahoo المصرية بتتأخر يوم، فالكارت كان بيعرض مدى أمس جنب سعر النهارده
     day_h, day_l = num(tv.get("high")), num(tv.get("low"))
     if day_h and h52:
@@ -245,6 +286,8 @@ def egx_row(tv, cfg, idx):
     avg = None
     if not daily.empty and len(daily) >= 20:
         avg = float(daily["Volume"].tail(20).mean())
+    elif no_bars:
+        avg = num(tv.get("average_volume_30d_calc"))
     vol = num(tv.get("volume"))
     rel = r2(vol / avg) if (vol and avg) else None
     m = metrics(tv, tech, (idx or {}).get("chg1m"))
@@ -331,10 +374,18 @@ def egx_grade(rows, idx):
     return rows
 
 
+NO_BARS_WHY = ("مفيش شموع تاريخية كفاية للسهم ده في المصدر المجاني، فالدعوم والمقاومات هي قمة وقاع "
+               "آخر شهر و3 شهور والسنة بس. مش كفاية لحساب خطة")
+
+
 def egx_plan_why(row):
     """سبب عدم وجود خطة، بكلام واضح — بيتعرض على الكارت بدل ما يقول «مفيش خطة» وبس."""
     price = num(row.get("price"))
     atr = num((row.get("tech") or {}).get("atr"))
+    if (row.get("off") or {}).get("why") == "value":
+        return "قيمة تداوله في آخر جلسة أقل من الحد الأدنى للسكرينر، فالدخول والخروج منه صعب — مفيش خطة"
+    if row.get("barsFetch", "ok") != "ok":
+        return NO_BARS_WHY
     if not price:
         return "مفيش سعر متاح للسهم ده"
     if not atr or atr <= 0:
@@ -361,7 +412,7 @@ def egx_plan(row, capital=50000.0, risk=2500.0):
     ومخاطرة 5% من كتاب 50,000 ج.م (يعني 2,500 ج.م للصفقة) — نفس نسبة الأمريكي."""
     price = num(row.get("price"))
     atr = num((row.get("tech") or {}).get("atr"))
-    if not price or not atr or atr <= 0:
+    if not price or not atr or atr <= 0 or row.get("barsFetch", "ok") != "ok" or (row.get("off") or {}).get("why") == "value":
         return None
     # كانت max(price - 2ATR, 0.98·price) = سقف 2% مش أرضية: الستوب عمره ما بعد أكتر من 2%،
     # فالمخاطرة بتصغر والـrr بيكبر. دلوقتي نفس قاعدة الأمريكي بالحرف.
@@ -519,6 +570,36 @@ def api_scan(rows, idx, now, moves=None, all_idx=None, prev=None):
     }
 
 
+def off_board(raw, board, args, cfg, idx, budget=420):
+    """باقي أسهم السوق اللي مش على اللوحة: نفس الحساب بالظبط، عشان «حلّل» يرد على أي سهم مصري.
+    من غير تقدير A/B/C: التقدير ترتيب بين أسهم اللوحة. السهم اللي وقته خلص أو فشل مش بيدخل الملف."""
+    end = time.monotonic() + budget
+    have = {r["t"] for r in board}
+
+    def one(item):
+        rank, tv = item
+        if time.monotonic() > end:
+            return None
+        try:
+            r = egx_row(tv, cfg, idx)
+        except Exception as e:
+            log(f"  {tv['sym']} (بره اللوحة) ✗ {e}")
+            return None
+        p, v = num(tv.get("close")), num(tv.get("Value.Traded")) or 0
+        r["off"] = {"rank": rank, "why": "price" if p > args.max_price else "value" if v < args.min_value else "rank"}
+        r["egxPlan"], r["atr"] = egx_plan(r), (r.get("tech") or {}).get("atr")
+        return r
+
+    todo = [(i, tv) for i, tv in enumerate(raw, 1) if tv["sym"] not in have and (num(tv.get("close")) or 0) > 0]
+    with ThreadPoolExecutor(6) as ex:
+        rows = [r for r in ex.map(one, todo) if r]
+    egx_grade(rows, idx)
+    for r in rows:
+        r.update(grade=None, gradeWhy=["offBoard"], newRank=None)
+    log(f"  بره اللوحة: {len(rows)} من {len(todo)} سهم اتحلل")
+    return rows
+
+
 def api_fund(row):
     m, tech, lv = row.get("m") or {}, row.get("tech") or {}, row.get("levels") or {}
     return {
@@ -625,6 +706,18 @@ def main():
     publish_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now, _moves, all_idx, prev_tiles(os.path.join(base, "scan.json"))), "stamp": stamp()}, rows=out_rows)
     write_json(os.path.join(base, "full.json"), {**stamp(), "asOf": now.strftime("%Y-%m-%d %H:%M"),
                                                  "index": idx, "rows": out_rows})
+    # بعد نشر ملف اللوحة: أي مشكلة هنا ما تأثرش عليها. الملف بيتكتب دايماً لأن الصفحة بتقراه
+    try:
+        rest = off_board(raw, out_rows, args, cfg, idx)
+    except Exception as e:
+        log(f"  تحليل باقي السوق فشل: {e}")
+        rest = []
+    for r in rest:
+        write_json(os.path.join(base, "tech", f"{r['t']}.json"), api_tech(r, idx))
+    api = api_scan(rest, idx, now, None, all_idx)
+    write_json(os.path.join(base, "others.json"),
+               {**{k: api[k] for k in ("generated_at", "dataSession", "rulesVersion", "levelsRule", "asOf", "session")},
+                "boardSize": len(out_rows), "stocks": [{**s, "off": r["off"]} for s, r in zip(api["stocks"], rest)]})
     log(f"تم: {len(out_rows)} سهم محلَّل، القائمة {len(out_rows)}، EGX30 {idx.get('close')} ({idx.get('chg')}%)")
 
 
