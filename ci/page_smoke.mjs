@@ -114,6 +114,21 @@ try {
   });
   ok(JSON.stringify(kept) === '["","","37",""]', `each mode keeps its own filter (${JSON.stringify(kept)})`);
   await safeEval(a.p, () => { const el = document.getElementById('stratSel'); el.value = 'simple'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  // ---- «حلّل» على المصري: سهم بره اللوحة بيفتح كارته في كل مود، ورمز غلط بيرد برسالة، وسهم اللوحة زي ما هو ----
+  for (const st of ['simple', 'advanced', 'fade']) {
+    const r = await safeEval(a.p, async st => {
+      __set('mkt', 'EGX'); __set('stratSel', st);
+      const list = document.getElementById('list'), stat = document.getElementById('status'), wait = ms => new Promise(r => setTimeout(r, ms));
+      const go = async t => { document.getElementById('one').value = t; document.getElementById('oneBtn').click(); await wait(900); return stat.innerText; };
+      const st1 = await go('OFFA'), off = list.innerText.includes('1.66') && st1.includes('OFFA'), why = !!list.querySelector('[data-off]')?.getClientRects().length;
+      render(); await wait(300);
+      const kept = !!document.getElementById('c-OFFA'), bad = await go('QQQQ');
+      return { off, why, kept, bad, gone: !document.getElementById('c-OFFA') };
+    }, st);
+    ok(r && r.off && r.why && r.kept && r.gone && /QQQQ.*مفيش سهم بالرمز ده/.test(r.bad), `an Egyptian stock outside the board opens from Analyze in ${st}, and a wrong ticker gets an answer (${JSON.stringify(r)})`);
+  }
+  await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
+  await sleep(1500);
   // ---- «اسأل الصقر»: خانة واحدة على كل كارت، واللينك فيه السؤال وأرقام الخطة المنشورة وقاعدة «من غير نصيحة»، والسؤال بيفضل بعد أي رسمة ----
   const ask = await safeEval(a.p, async t => {
     document.querySelector('.tab[data-k=all]')?.click(); await new Promise(r => setTimeout(r, 300));

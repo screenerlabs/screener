@@ -74,6 +74,9 @@ due = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=45)
 us["econ"] = {"at": due.isoformat(), "events": [{"at": due.isoformat(), "key": "cpi", "values": [{"m": "yy", "u": "%", "actual": None, "last": 3.1}]}]}
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
+# باقي السوق المصري (egx_screener.off_board): سهم بره اللوحة لازم «حلّل» يفتحه
+off = {**stock(950, 1.66), "ticker": "OFFA", "grade": None, "off": {"rank": 50, "why": "rank"}}
+json.dump({**egx, "boardSize": 12, "stocks": [off]}, open(os.path.join(api, "egx", "others.json"), "w"))
 json.dump({"generated_at": gen, "updated_et": asof, "rows": [{"t": r["ticker"], "price": r["price"]} for r in rows]},
           open(os.path.join(site, "data", "quick.json"), "w"))
 print(json.dumps({"ticker": "REFA", **REF}))
