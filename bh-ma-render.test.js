@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.paperOpen = async s => { let q = null; paperAsk = o => { q = { o, done: null }; const p = o.at(globalThis.__bhAsk ?? o.entry); q.why = p.why; if (!p.why) q.done = o.save(p); }; await paperOpen(s); if (q) await q.done; return q; }; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.dayDollar = dayDollar; globalThis.gainersPaper = gainersPaper; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.dayRowOld = dayRowOld; globalThis.egMovesOld = egMovesOld; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.paperOpen = async s => { let q = null; paperAsk = o => { q = { o, done: null }; const p = o.at(globalThis.__bhAsk ?? o.entry); q.why = p.why; if (!p.why) q.done = o.save(p); }; await paperOpen(s); if (q) await q.done; return q; }; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.dayDollar = dayDollar; globalThis.gainersPaper = gainersPaper; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -473,6 +473,24 @@ await t("28 ديسمبر: سهم مؤهل بأرقام جلسة قديمة بي�
     assert.ok(draw([row("USAR", D28, { changePct: 1 })], D28).includes("مفيش سهم مطابق"), "قايمة فاضية بأرقام النهارده ليها رسالتها");
     for (const iso of ["2026-12-28T22:00:00Z", "2026-12-29T06:00:00Z"]) { at(iso); assert.ok(draw([row("USAR", D28)], D28).includes("USAR"), iso); }
   } finally { ctx.Date = R; [S.boardStocks, S.boardSession] = keep; }
+});
+await t("Gainers والمصري: سهم أرقامه من جلسة أقدم بيترمي، وسهم الجلسة الشغالة بيفضل", () => {
+  const R = Date, at = iso => { ctx.Date = class extends R { constructor(...a) { a.length ? super(...a) : super(iso); } static now() { return R.parse(iso); } }; };
+  const long = iso => ctx.dayRowOld({ lastAt: R.parse(iso) }, "long"), pre = iso => ctx.dayRowOld({ preTime: iso }, "pre");
+  try {
+    at("2026-12-28T14:32:00Z");   /* الاثنين 9:32 نيويورك، والجلسة اللي قبلها الخميس */
+    assert.strictEqual(long("2026-12-24T17:55:00Z"), true); assert.strictEqual(long("2026-12-28T14:30:00Z"), false);
+    assert.strictEqual(ctx.dayRowOld({ lastAt: null }, "long"), false);
+    at("2026-12-28T10:00:00Z");   /* 5:00 نيويورك */
+    assert.strictEqual(pre("2026-12-24T21:00:00.000Z"), true); assert.strictEqual(pre("2026-12-28T09:55:00.000Z"), false);
+    at("2026-12-27T15:00:00Z"); assert.strictEqual(long("2026-12-24T17:55:00Z"), false, "يوم الإجازة آخر جلسة بتفضل");
+    at("2026-12-28T23:00:00Z"); assert.strictEqual(pre("2026-12-28T22:00:00.000Z"), false, "بعد الإقفال نفس اليوم");
+    /* المصري: الأحد 27 و الاثنين 28 جلسات */
+    at("2026-12-28T08:10:00Z");   /* 10:10 القاهرة وأول فحص لسه ما نزلش */
+    assert.strictEqual(ctx.egMovesOld({ stale: false, dataTime: "2026-12-27 14:25" }), true); assert.strictEqual(ctx.egMovesOld({ stale: false, dataTime: "2026-12-28 10:00" }), false);
+    assert.strictEqual(ctx.egMovesOld({ stale: true, dataTime: "2026-12-28 10:00" }), true); assert.strictEqual(ctx.egMovesOld({ stale: false, dataTime: null }), true);
+    at("2026-12-28T06:00:00Z"); assert.strictEqual(ctx.egMovesOld({ stale: false, dataTime: "2026-12-27 14:25" }), false, "قبل الفتح: آخر جلسة");
+  } finally { ctx.Date = R; }
 });
 await t("كارت Long: الصفقة الورقية بتتسجل بالعدد اللي مكتوب على الكارت", async () => {
   const s = { t: "ABC", m: "US", price: 10, x: { stop: 9, target: 13, size: { shares: 25 } } };
