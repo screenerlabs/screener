@@ -246,11 +246,8 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .seg{display:flex;gap:6px;margin:6px 0 12px}
 .seg button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.snap{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
-.snap>summary{list-style:none;cursor:pointer;padding:12px}.snap>summary::-webkit-details-marker{display:none}
-.snap .st{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.snap .st b{font-size:20px}
-.snap .sv{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;margin-top:4px}
-.snap>.sb{padding:0 10px 10px}.snap .pick{margin:0 0 10px}.snap .acts{margin:0}
+.snap .qf{direction:rtl;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin:5px 0 0 4px;padding-top:5px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mute);cursor:default}[lang=en] .snap .qf{direction:ltr}
+.snap .qf button{margin-inline-start:auto;border:0;background:none;color:light-dark(#b03600,#ff9a5c);font:600 11.5px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:8px 4px;cursor:pointer}
 .trow{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .trow .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .trow .tk{font-size:22px}
@@ -582,7 +579,7 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
   .idx{grid-column:1/-1;grid-row:2;gap:14px}.idx>div{height:74px;padding:10px 0 0 16px}.idx b{font-size:13px}.idx span{font-size:17px}.idx em{font-size:12px;position:absolute;left:130px;top:34px}.idx svg{width:120px;height:44px;right:14px;bottom:12px}
   .hero h1 img{height:44px}.wm{font-size:23px}
   .panel .btn.main{height:50px}
-  #list,.hawk{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}:is(#list,.hawk)>*{grid-column:1/-1}:is(#list,.hawk)>.pick.qd{grid-column:auto}
+  #list,.hawk{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}:is(#list,.hawk)>*{grid-column:1/-1}:is(#list,.hawk)>:is(.pick.qd,.snap:has(>.qd)){grid-column:auto}
   .q{padding:11px 12px 11px 18px}.qid b{font-size:20px}.qid span{font-size:15px}.qid em{font-size:12px;line-height:18px}.qc small{font-size:12px}.qc b{font-size:16px}.qc i{font-size:11.5px;line-height:19px;padding:0 9px}.qc svg{width:25px;height:22px}.qno{font-size:12px}.qno b{font-size:14px}.q2{gap:10px;margin:9px 0 0}.q2>*{height:32px;font-size:12.5px;border-radius:10px}.q2 b{font-size:13px}
   @media(max-width:1239px){.idx svg{width:80px;right:8px}}
   .pick.qo,#list>details.card{width:100%;max-width:860px;justify-self:center}
@@ -2201,6 +2198,7 @@ function renderTabs() {
 const oneOpen = () => isEG() && !!state.off1 && state.focus === state.off1.t && ((STRAT === "advanced" && state.tab === "dlong") || (STRAT === "fade" && state.tab === "dfade"));
 const ANY_TAB = ["all", "wl", "acc"];   /* تابات بتفتح في أي وضع من غير ما تغيّره: السوق، قائمتي، دقة السكرينر */
 function render() {
+  if (state.tab !== "wl" || !snapList().some(z => z.id === SNAP_ON)) SNAP_ON = null;
   dayExpire();
   applyStrat();
   paintStale();
@@ -2225,7 +2223,7 @@ function render() {
   const rows = state.stocks.filter(s => inTab(s, state.tab)).slice().sort((a, b) => key(b) - key(a));
   const wbar = state.tab === "wl" ? `<div class="wlbar"><button type="button" data-wl="refresh">${L("حدّث كل قائمتي", "Refresh my watchlist")}</button></div><p class="small">${L("الأسهم اللي بتضيفها هنا بتتحفظ في حسابك، ومش بتتمسح مع الفحص الجديد. دوس «حدّث» عشان تعرف مين قرب من الدعم أو وصل الهدف.", "Stocks you add here are saved to your account and survive new scans. Tap “Refresh” to see which ones are near support or hit their target.")}</p>` : "";
   const snaps = state.tab === "wl" ? snapsHTML() : "";
-  if (snaps && !rows.length) { $("list").innerHTML = snaps; return; }
+  if (snaps && (SNAP_ON || !rows.length)) { $("list").innerHTML = snaps; return; }
   if (state.tab === "wl" && !rows.length) { $("list").innerHTML = wbar + `<div class="empty"><b>${L("قايمتك فاضية", "Your watchlist is empty")}</b>${L("أول ما تفتح صفقة تجريبية، كارت السهم بيتحفظ هنا زي ما كان وقت الدخول. وتقدر كمان تفتح أي سهم وتدوس «+ قائمتي».", "When you open a paper trade, the stock's card is saved here as it was at your entry. You can also open any stock and tap “+ Watchlist”.")}</div>`; return; }
   if (state.tab === "all" && STRAT !== "simple") { $("list").innerHTML = marketHTML(); return; }   /* أسهم «السوق» بتاعة وضع Long: في الوضعين التانيين النبذة بس */
   const mktTop = state.tab === "all" ? marketHTML() + `<h3 class="mkh">${L("أسهم السوق", "Market stocks")}</h3>` : "";
@@ -2805,7 +2803,7 @@ const tvCopiedMsg = () => TV_COPIED == null ? "" : "<br>" + (TV_COPIED ? L("ات
 const tvCopiedTag = () => TV_COPIED ? L(" · اتنسخ لـ TradingView", " · copied for TradingView") : "";
 /* ---------- «قائمتي»: نسخة ثابتة من الكارت وقت فتح الصفقة التجريبية ----------
    الكارت بيتاخد زي ما هو معروض ويتحفظ مضغوط على الصفقة نفسها، فبيفضل موجود لو السهم خرج من اللوحة. ما بيتحدّثش */
-const SNAP_MAX = 90000, SNAPS = new Map(), SNAP_OPEN = new Set();   /* السيرفر بيرفض صفقة فوق 100 ألف حرف */
+const SNAP_MAX = 90000, SNAPS = new Map();   /* السيرفر بيرفض صفقة فوق 100 ألف حرف */
 /* تنضيف للعرض بس: من غير زراير ولا خانات ولا أي كود. بيتعمل وقت الحفظ ووقت العرض، عشان الصفقة ممكن تيجي من ملف نسخة احتياطية */
 function snapClean(html) {
   const t = document.createElement("template"); t.innerHTML = html;
@@ -2817,15 +2815,40 @@ function snapClean(html) {
   return t.innerHTML;
 }
 const snapB64 = async (b, C) => { const r = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(C)).arrayBuffer()); let o = ""; for (let i = 0; i < r.length; i += 8192) o += String.fromCharCode(...r.subarray(i, i + 8192)); return btoa(o); };
+/* أرقام الصف المدمج زي ما كانت على اللوحة، من غير خطتها: الدخول والستوب والهدف بييجوا من الصفقة نفسها */
+const snapRow = d => d && Object.fromEntries(["px", "pxT", "chg", "tag", "name", "prev", "nw", "trend", "mv", "iv"].filter(k => d[k] != null).map(k => [k, d[k]]));
+/* كارت السهم من اللوحة دلوقتي، لو لسه عليها، بنفس الوضع اللي الصفقة اتفتحت منه */
+function snapLive(z) {
+  const at = a => (a || []).findIndex(x => (x.t || x.ticker) === z.t), ma = z.m === "US" ? at(state.dayma?.rows) : -1, g = z.m === "US" ? at(state.daylong?.rows) : -1;
+  const q = (state.stocks || []).find(x => x.t === z.t && mOf(x) === z.m && x.x);
+  const h = z.strat === "fade" && ma >= 0 ? maCard(state.dayma.rows[ma], ma) : z.strat === "advanced" && g >= 0 ? dayLongCard(state.daylong.rows[g], g, "long") : q ? pickAsDay(q, 0) : "";
+  const e = document.createElement("div"); e.innerHTML = h; return e.querySelector(".pick");
+}
+async function snapBars(z) {
+  try {
+    const r = await Promise.race([fetch(dataURL((z.m === "EGX" ? "data/api/egx/tech/" : "data/api/tech/") + encodeURIComponent(z.t) + ".json") + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 8000))]);
+    const j = r.ok ? await r.json() : {}; return { bars: j.bars || (j.tech && j.tech.bars) || [], levels: j.levels, ma50: n(j.ma50) };
+  } catch (e) { return { bars: [] }; }
+}
+/* صف لكارت اتحفظ من غيره: من اللوحة، وإلا من الشموع اليومية المنشورة */
+function snapRowNow(z, tech) {
+  const bars = tech.bars;
+  const el = snapLive(z); let d = null; try { d = el && rowData(el); } catch (e) {}
+  if (d) return snapRow(d);
+  const c = bars.map(b => n(b[4])).filter(v => v > 0), k = c.length, avg = m => k >= m ? c.slice(-m).reduce((a, b) => a + b, 0) / m : null;
+  return snapRow({ px: k ? c[k - 1] : n(z.last), chg: k > 1 ? (c[k - 1] / c[k - 2] - 1) * 100 : null, tag: k ? qSess(String(bars[bars.length - 1][0]).slice(0, 10), z.m) : null, name: z.name, prev: k > 1 ? c[k - 2] : null, trend: qTrend({ close: c[k - 1], sma20: avg(20), sma50: tech.ma50 ?? avg(50) }), nw: rowNews(z.t, "", ""), iv: z.kind === "day" ? "5" : "D" }) || {};
+}
 async function snapCard(el, t) {
   try {
     const src = el?.closest(".pick,details.card") || askCard(t); if (!src) return null;
-    const c = (src.matches("details.card") && src.querySelector(".body") || src).cloneNode(true);
+    let d = null; try { d = rowData(src); } catch (e) {}
+    const r = snapRow(d), c = (src.matches("details.card") && src.querySelector(".body") || src).cloneNode(true);
     c.querySelectorAll(".keys input").forEach(i => i.setAttribute("value", i.value));
     const box = c.querySelector(".chbox[data-box]");   /* شارت لسه ما اتفتحش: بيتحمّل للنسخة، ولو اتأخر الكارت بيتحفظ من غيره */
     if (box && !box.querySelector("svg rect:not([data-zone])")) await Promise.race([loadChart(box, box.dataset.box.toUpperCase()), new Promise(r => setTimeout(r, 4000))]);
     const h = snapClean(c.innerHTML), v = typeof CompressionStream === "function" ? { z: await snapB64(h, new CompressionStream("gzip")) } : { h };
-    return (v.z || v.h).length > SNAP_MAX ? null : v;
+    if (r) v.r = r;
+    return JSON.stringify(v).length > SNAP_MAX ? null : v;
   } catch (e) { console.error(e); return null; }
 }
 async function snapRead(c) {
@@ -2836,63 +2859,74 @@ async function snapRead(c) {
 /* صفقة تجريبية من غير كارت محفوظ (اتفتحت قبل «قائمتي»، أو الحفظ ما نفعش): كارتها بيتجمع من بيانات الصفقة نفسها.
    اللي الصفحة فتحتها لوحدها بيتجمع لها بس لو قبل «قائمتي» */
 const SNAP_T0 = Date.parse("2026-12-28T16:07:00Z"), SNAP_TRY = new Set();
-const snapWant = z => z.type === "paper" && !z.card && !z.nocard && !z.pending && ((z.openedAt || 0) >= SNAP_T0 ? z.status === "open" && !z.zauto : z.status === "open" || z.opened >= "2026-12-28");
-async function snapBuild(z) {
-  const eg = z.m === "EGX", cur = CUR(z.m), k = z.side === "short" ? -1 : 1, cell = (a, v, c = "") => `<div><small>${a}</small><span class="num ${c}" dir="ltr">${v}</span></div>`;
-  let chart = "";
-  try {
-    const r = await Promise.race([fetch(dataURL((eg ? "data/api/egx/tech/" : "data/api/tech/") + encodeURIComponent(z.t) + ".json") + "?v=" + Math.floor(Date.now() / 60000), { cache: "no-store" }), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 8000))]);
-    const j = r.ok ? await r.json() : {}, bars = j.bars || (j.tech && j.tech.bars) || [];
-    if (bars.length >= 5) chart = `<details class="chw"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox">${svgChart(bars, Object.assign({ t: z.t, m: z.m, price: z.entry, x: { stop: z.stop, target: z.target, atr: z.atr, levelsSrc: j.levels } }, z.zones ? { zones: z.zones } : {}))}<p class="small">${L("شموع يومية من وقت ما الكارت اتجمع، والدخول والستوب والهدف بتوع صفقتك.", "Daily candles from when this card was put together, with your trade's entry, stop and target.")}</p></div></details>`;
-  } catch (e) {}
+const snapWant = z => z.type === "paper" && !z.card && !z.nocard && !z.pending && z.status === "open" && !((z.openedAt || 0) >= SNAP_T0 && z.zauto);
+async function snapBuild(z, tech) {
+  const cur = CUR(z.m), k = z.side === "short" ? -1 : 1, cell = (a, v, c = "") => `<div><small>${a}</small><span class="num ${c}" dir="ltr">${v}</span></div>`;
+  const chart = tech.bars.length < 5 ? "" : `<details class="chw"><summary>${L("الشارت مع الدعوم والمقاومة", "Chart with support and resistance")}</summary><div class="chbox">${svgChart(tech.bars, Object.assign({ t: z.t, m: z.m, price: z.entry, x: { stop: z.stop, target: z.target, atr: z.atr, levelsSrc: tech.levels } }, z.zones ? { zones: z.zones } : {}))}<p class="small">${L("شموع يومية من وقت ما الكارت اتجمع، والدخول والستوب والهدف بتوع صفقتك.", "Daily candles from when this card was put together, with your trade's entry, stop and target.")}</p></div></details>`;
   /* السهم لسه على اللوحة: بياناته دلوقتي بتتحفظ تحت، ومكتوب عليها وقتها */
   let now = "";
   try {
-    const at = a => (a || []).findIndex(x => (x.t || x.ticker) === z.t), g = state.daylong?.rows, m = z.m === "US" ? maList() : [];
-    const b = z.strat === "fade" ? at(m) >= 0 && maCard(m[at(m)], 0) : z.strat === "advanced" ? at(g) >= 0 && dayLongCard(g[at(g)], 0, "long") : "";
-    const q = (state.stocks || []).find(x => x.t === z.t && mOf(x) === z.m && x.x), h = b || (q ? pickAsDay(q, 0) : "");
-    if (h) { const t = document.createElement("template"); t.innerHTML = h; t.content.querySelectorAll(".chw").forEach(e => e.remove()); now = `<h3>${L(`بيانات السهم ${dayTxt(Date.now())} القاهرة`, `The stock's data, ${dayTxt(Date.now())} Cairo`)}</h3><p class="small">${L("دي أرقام اللوحة وقت تجميع الكارت، مش أرقام صفقتك.", "These are the board's numbers when this card was put together, not your trade's.")}</p>${t.content.querySelector(".pick")?.innerHTML || ""}`; }
+    const el = snapLive(z);
+    if (el) { el.querySelectorAll(".chw").forEach(e => e.remove()); now = `<h3>${L(`بيانات السهم ${dayTxt(Date.now())} القاهرة`, `The stock's data, ${dayTxt(Date.now())} Cairo`)}</h3><p class="small">${L("دي أرقام اللوحة وقت تجميع الكارت، مش أرقام صفقتك.", "These are the board's numbers when this card was put together, not your trade's.")}</p>${el.innerHTML}`; }
   } catch (e) { console.error(e); }
   return `<p class="small"><b>${L("الكارت الأصلي ما اتحفظش وقت الدخول، فده متجمع من بيانات صفقتك المحفوظة.", "The original card was not saved at your entry, so this one is put together from your trade's saved data.")}</b></p>
     <div class="keys">${cell(L("دخولك", "Your entry"), cur + f2(z.entry))}${cell(L("عدد الأسهم", "Shares"), shN(z.shares))}${n(z.target) > 0 ? cell(L("الهدف", "Target"), cur + f2(z.target), "up") + cell(L("المكسب لو وصل الهدف", "Gain at the target"), "+" + cur + f2((z.target - z.entry) * k * z.shares), "up") : ""}${n(z.stop) > 0 ? cell(L("الستوب", "Stop"), cur + f2(z.stop), "down") + cell(L("الخسارة لو ضرب الستوب", "Loss at the stop"), "−" + cur + f2((z.entry - z.stop) * k * z.shares), "down") : ""}</div>${tradeZonesHTML(z)}${chart}${now}`;
 }
-/* بيتجمع مرة واحدة ويتحفظ على الصفقة، وبعدها ثابت زي باقي الكروت */
+/* الناقص بيتجمع مرة واحدة ويتحفظ على الصفقة، وبعدها ثابت: كارت كامل، أو الصف بس لكارت اتحفظ قبل ما الصف يتحفظ معاه */
+const snapNeed = z => snapWant(z) || !!(z.card && !z.card.r && z.status === "open");
 async function snapFill() {
-  for (const z of TR.filter(y => y.m === cfg().mkt && snapWant(y) && !SNAP_TRY.has(y.id))) {
+  for (const z of TR.filter(y => y.m === cfg().mkt && snapNeed(y) && !SNAP_TRY.has(y.id))) {
     SNAP_TRY.add(z.id);
     try {
-      const h = snapClean(await snapBuild(z)), v = typeof CompressionStream === "function" ? { z: await snapB64(h, new CompressionStream("gzip")) } : { h };
-      const y = TR.find(q => q.id === z.id); if (!y || y.card || y.nocard || y.entry !== z.entry) { SNAP_TRY.delete(z.id); continue; }
-      if ((v.z || v.h).length <= SNAP_MAX) await trSave(Object.assign({}, y, { card: Object.assign(v, { built: Date.now() }) }));
+      const tech = await snapBars(z), r = snapRowNow(z, tech); let card = z.card && Object.assign({}, z.card, { r });
+      if (!card) { const h = snapClean(await snapBuild(z, tech)); card = Object.assign(typeof CompressionStream === "function" ? { z: await snapB64(h, new CompressionStream("gzip")) } : { h }, { built: Date.now(), r }); }
+      const y = TR.find(q => q.id === z.id); if (!y || y.nocard || !snapNeed(y) || y.entry !== z.entry) { SNAP_TRY.delete(z.id); continue; }
+      if (JSON.stringify(card).length <= SNAP_MAX) await trSave(Object.assign({}, y, { card }));
     } catch (e) { console.error(e); }
     if (state.tab === "wl") render();
   }
 }
-const snapList = () => TR.filter(z => (z.card || snapWant(z)) && z.m === cfg().mkt).sort((a, b) => (b.openedAt || 0) - (a.openedAt || 0));
+/* الصفقات المفتوحة بس: أول ما الصفقة تتقفل، بإيدك أو بالستوب والهدف، كارتها بيختفي من «قائمتي» وبيفضل سجلها في «صفقاتي» */
+const snapList = () => TR.filter(z => z.status === "open" && (z.card || snapWant(z)) && z.m === cfg().mkt).sort((a, b) => (b.openedAt || 0) - (a.openedAt || 0));
 const wlCount = () => snapList().length + state.stocks.filter(s => inTab(s, "wl")).length;
+/* نفس الصف المدمج بتاع القوايم (rowHTML): السعر والخبر والاتجاه زي ما اتحفظوا، والدخول والهدف والستوب والمبالغ من الصفقة */
+let SNAP_ON = null;
+function snapData(z) {
+  const r = z.card?.r || {}, k = z.side === "short" ? -1 : 1, sh = n(z.shares) || 0, eg = z.m === "EGX", nw = r.nw && r.nw.title ? Object.assign({}, r.nw, { title: String(r.nw.title), url: safeUrl(r.nw.url || "") }) : null;
+  const qs = `<div class="qs" dir="${LANG === "en" ? "ltr" : "rtl"}"><span>${L("أسهمك", "Your shares")} <b dir="ltr">${shN(sh)}</b></span><span>${L("قيمة الصفقة", "Trade value")} <b dir="${eg && LANG !== "en" ? "rtl" : "ltr"}">${(eg ? qEgp : qUsd)(z.entry * sh)}</b></span></div>`;
+  return { t: z.t, cur: CUR(z.m), paper: "", iv: r.iv === "5" ? "5" : "D", px: n(r.px) ?? n(z.last), pxT: r.pxT, chg: n(r.chg), tag: r.tag ? String(r.tag) : "", name: r.name || z.name, prev: n(r.prev), nw, trend: r.trend ?? null, mv: snapClean(r.mv || "") + qs,
+    plan: n(z.stop) > 0 && n(z.target) > 0 ? { e: z.entry, s: z.stop, t: z.target, loss: (z.entry - z.stop) * k * sh, gain: (z.target - z.entry) * k * sh } : null, why: L("الصفقة من غير ستوب أو هدف", "the trade has no stop or target") };
+}
 function snapsHTML() {
   const a = snapList(); if (!a.length) return "";
-  if (a.some(z => !z.card && !SNAP_TRY.has(z.id))) setTimeout(snapFill, 0);
-  a.forEach(z => { if (z.card && SNAP_OPEN.has(z.id) && !SNAPS.has(z.id)) setTimeout(() => { const d = document.querySelector(`[data-snap="${CSS.escape(z.id)}"]`); if (d) snapShow(d); }, 0); });
-  return `<h3>${L("كروت صفقاتي التجريبية", "Cards from my paper trades")}</h3><p class="small">${L("كل كارت محفوظ زي ما كان وقت ما فتحت الصفقة، ومش بيتحدّث. دوس عليه عشان تفتحه.", "Each card is kept as it was when you opened the trade and does not update. Tap one to open it.")}</p>` + a.map(z => {
-    const pl = trPL(z), cur = CUR(z.m), cell = (k, v, c = "") => n(v) > 0 ? `<span>${k} <b class="num ${c}" dir="ltr">${cur}${f2(v)}</b></span>` : "";
-    return `<details class="snap" data-snap="${esc(z.id)}"${SNAP_OPEN.has(z.id) ? " open" : ""}><summary><div class="st"><span><b>${esc(z.t)}</b> <span class="small">${rsn(z.reason)} · ${z.status === "open" ? L("مفتوحة", "Open") : L("مقفولة", "Closed")}</span></span><span class="num ${pl && pl.pct < 0 ? "down" : "up"}" dir="ltr">${pl ? pct2(pl.pct) : "—"}</span></div>
-      <div class="sv">${cell(L("دخولك", "Your entry"), z.entry)}${cell(L("الهدف", "Target"), z.target, "up")}${cell(L("الستوب", "Stop"), z.stop, "down")}<span>${L("عدد الأسهم", "Shares")} <b class="num" dir="ltr">${shN(z.shares)}</b></span></div>
-      <div class="small">${!z.card ? L("بنجمّع الكارت…", "Putting the card together…") : z.card.built ? L(`الصفقة من ${esc(z.opened)}، والكارت اتجمع ${dayTxt(z.card.built)} القاهرة`, `Trade from ${esc(z.opened)}; card put together ${dayTxt(z.card.built)} Cairo`) : L(`الكارت من ${dayTxt(z.openedAt)} القاهرة`, `Card from ${dayTxt(z.openedAt)} Cairo`)}</div></summary>
-      <div class="sb"><div data-snapbox>${SNAPS.get(z.id) || ""}</div><div class="acts"><a class="tvl" href="${tvLink(z.t, z.m)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a><button type="button" data-snaprm="${esc(z.id)}">${L("شيل الكارت من القائمة", "Remove the card")}</button></div></div></details>`; }).join("");
+  if (a.some(z => snapNeed(z) && !SNAP_TRY.has(z.id))) setTimeout(snapFill, 0);
+  const one = a.find(z => z.id === SNAP_ON);
+  if (one) {
+    if (one.card && !SNAPS.has(one.id)) setTimeout(() => snapShow(one.id), 0);
+    return `<button type="button" class="qback" data-snapback>${L("→ رجوع للقايمة", "← Back to the list")}</button><div class="snap" data-snap="${esc(one.id)}"><div class="pick qo"><div data-snapbox>${SNAPS.get(one.id) || `<span class="spin"></span>`}</div><div class="dayform"><a class="tvl" href="${tvLink(one.t, one.m, snapData(one).iv)}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></div></div>`;
+  }
+  return `<h3>${L("كروت صفقاتي المفتوحة", "Cards of my open paper trades")}</h3>` + a.map(z => {
+    const pl = trPL(z);
+    return `<div class="snap" data-snap="${esc(z.id)}"><div class="pick qd"><div class="q">${rowHTML(snapData(z))}<div class="qf" dir="auto"><span>${!z.card ? L("بنجمّع الكارت…", "Putting the card together…") : z.card.built ? L(`الكارت اتجمع ${dayTxt(z.card.built)}`, `Card put together ${dayTxt(z.card.built)}`) : L(`محفوظ من ${dayTxt(z.openedAt)}`, `Saved ${dayTxt(z.openedAt)}`)}</span><span>${pl ? `· ${L("الصفقة", "Trade")} <b class="num ${pl.pct < 0 ? "down" : "up"}" dir="ltr">${pct2(pl.pct)}</b>` : ""}</span><button type="button" data-snaprm="${esc(z.id)}">${L("شيل الكارت", "Remove")}</button></div></div></div></div>`; }).join("") + `<p class="small">${L("كل كارت محفوظ زي ما كان وقت الصفقة، ومش بيتحدّث. دوس عليه يفتح كامل، أو تابع السهم من زرار TradingView. ولما الصفقة تتقفل كارتها بيتشال من هنا لوحده.", "Each card is kept as it was at the trade and does not update. Tap it to open it in full, or follow the stock with the TradingView button. When the trade closes, its card leaves this list by itself.")}</p>`;
 }
-async function snapShow(d) {
-  const id = d.dataset.snap, z = TR.find(y => y.id === id); if (!z || !z.card || SNAPS.has(id)) return;
-  let h; try { h = `<div class="pick">${await snapRead(z.card)}</div>`; } catch (e) { h = `<p class="small down">${L("تعذر فتح الكارت المحفوظ.", "Could not open the saved card.")}</p>`; }
+async function snapShow(id) {
+  const z = TR.find(y => y.id === id); if (!z || !z.card || SNAPS.has(id)) return;
+  let h; try { h = await snapRead(z.card); } catch (e) { h = `<p class="small down">${L("تعذر فتح الكارت المحفوظ.", "Could not open the saved card.")}</p>`; }
   SNAPS.set(id, h);
   const b = document.querySelector(`[data-snap="${CSS.escape(id)}"] [data-snapbox]`); if (b) b.innerHTML = h;
 }
-$("list").addEventListener("toggle", e => { const d = e.target; if (!d.matches?.(".snap") || !d.isConnected) return; SNAP_OPEN[d.open ? "add" : "delete"](d.dataset.snap); if (d.open) snapShow(d); }, true);
+function snapClick(e, el) {
+  const z = TR.find(y => y.id === el.dataset.snap); if (!z || e.target.closest("a,.qf")) return;
+  e.stopPropagation();
+  if (e.target.closest("[data-qnews]")) { const d = snapData(z); if (d.nw) newsSheet(d); return; }
+  QY = scrollY; SNAP_ON = z.id; render(); scrollTo({ top: $("tabs").offsetTop }); $("list").querySelector(".qback")?.focus({ preventScroll: true });
+}
+$("list").addEventListener("click", e => { if (e.target.closest("[data-snapback]")) { SNAP_ON = null; render(); scrollTo({ top: QY }); } });
 $("list").addEventListener("click", async e => {
   const b = e.target.closest("[data-snaprm]"); if (!b) return;
   const z = TR.find(y => y.id === b.dataset.snaprm); if (!z) return;
   const nz = Object.assign({}, z); delete nz.card; nz.nocard = true;   /* الصفقة نفسها بتفضل في «صفقاتي» */
-  if (await trSave(nz)) { SNAPS.delete(z.id); SNAP_OPEN.delete(z.id); render(); } else setStatus("<b>" + L("تعذر شيل الكارت. جرّب تاني.", "Could not remove the card. Try again.") + "</b>");
+  if (await trSave(nz)) { SNAPS.delete(z.id); render(); } else setStatus("<b>" + L("تعذر شيل الكارت. جرّب تاني.", "Could not remove the card. Try again.") + "</b>");
 });
 function tradeZonesHTML(z) {
   if (!Array.isArray(z.zones) || !z.zones.length) return "";
@@ -6202,7 +6236,7 @@ function rowMount() {
     el.classList.remove("qo"); el.classList.add("qd"); el.prepend(q);
   }
   list.querySelectorAll(".qh").forEach(e => { if (!open) e.classList.remove("qh"); });
-  const back = list.querySelector(".qback");
+  const back = list.querySelector("[data-qback]");   /* زرار «قائمتي» ليه رسمه الخاص */
   if (!open) { back?.remove(); return; }
   for (let e = open; e !== list; e = e.parentElement) for (const z of e.parentElement.children) if (z !== e && !z.matches(".qback")) z.classList.add("qh");
   if (!back) list.insertAdjacentHTML("afterbegin", `<button type="button" class="qback" data-qback>${L("→ رجوع للقايمة", "← Back to the list")}</button>`);
@@ -6218,6 +6252,7 @@ function rowClose() {
 window.addEventListener("click", e => {
   if (e.target.closest?.("[data-qback]")) { e.stopPropagation(); rowClose(); return; }
   const q = e.target.closest?.("#list .q"); if (!q) return;
+  const sn = q.closest("[data-snap]"); if (sn) { snapClick(e, sn); return; }
   const cb = e.target.closest("[data-qcalc]"), rs = e.target.closest("[data-qreset]");
   if (cb) { e.stopPropagation(); const k = cb.dataset.qcalc; QC.has(k) ? QC.delete(k) : QC.add(k); qRedraw(q); return; }
   if (rs) { e.stopPropagation(); const f = qFind(q), k = entKey(f.k, f.r); if (f.k === "eg") setShares(f.r, null); DAY_ENT.delete(k); DAY_SH.delete(k); DAY_NOTE.delete(k); qSync(q, f); qRedraw(q); return; }
@@ -6395,7 +6430,7 @@ $("readBox").addEventListener("keydown", e => { if (e.key === "Enter" && e.targe
 $("one").addEventListener("keydown", e => { if (e.key === "Enter") analyzeOne(); });
 $("status").addEventListener("click", e => { if (e.target.closest("[data-scanshow]")) showFailedScan(); });
 $("list").addEventListener("change", e => { const f = e.target.closest("#ioFile"); if (!f || !f.files || !f.files[0]) return; const r = new FileReader(); r.onload = () => importData(String(r.result || "")); r.readAsText(f.files[0]); f.value = ""; });
-$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; oneClose(); state.tab = b.dataset.k; state.focus = QO = null; try { bandDefault(); } catch (er2) {} save(); render();
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; oneClose(); state.tab = b.dataset.k; state.focus = QO = SNAP_ON = null; try { bandDefault(); } catch (er2) {} save(); render();
   if (!busy && state.tab === "dlong") { try { setStatus(dayStatusLine("long")); } catch (er) {} } });
 $("list").addEventListener("input", e => { if (STRAT !== "simple" || e.target.closest('[data-dayentry^="one:"],[data-dayshares^="one:"]')) dayInput(e); });
 $("list").addEventListener("change", e => { if (STRAT === "advanced" && e.target.closest("#dayAuto")) dayInput(e); });
