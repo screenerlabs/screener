@@ -1907,6 +1907,26 @@ def _day_chg(r, date):
     return r.get("chg") if _row_session(r, date)[1] == date else None
 
 
+def drop_not_trading(rows, now=None):
+    """يشيل السهم اللي ما اتداولش في الجلسة: VRNS اتشترت الشركة ووقف تداولها، وفضلت على اللوحة بدرجة A.
+
+    أول نص ساعة بنقارن بالجلسة اللي قبلها، لأن سهم ممكن يفتح متأخر. ولو القديم كتير فالعطل في المصدر مش في الأسهم، فبنسيبهم.
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    cur, phase = bh_session.current("US", now)
+    et = now.astimezone(ET)
+    if phase == "open" and et.hour * 60 + et.minute < 10 * 60:
+        cur = bh_session.prev_session("US", cur)
+    gone = {r["t"] for r in rows if (bh_session.local_date("US", num(r.get("priceAt"))) or "9999") < cur.isoformat()}
+    if not gone:
+        return rows
+    if len(gone) > max(5, len(rows) * 0.02):
+        log(f"::warning::{len(gone)} من {len(rows)} سهم سعرهم أقدم من جلسة {cur} — عطل في المصدر، مفيش حد اتشال")
+        return rows
+    log(f"  اتشال من اللوحة (ما اتداولش من قبل جلسة {cur}): {', '.join(sorted(gone))}")
+    return [r for r in rows if r["t"] not in gone]
+
+
 def add_premarket_range(rows, now=None):
     """أعلى وأقل ما قبل فتح النهارده لأسهم A وB، من شموع 5 دقايق. سهم ما اتداولش قبل الفتح بيفضل من غير رقم."""
     import preopen_light
@@ -3102,6 +3122,8 @@ def main():
         _n_sma = sum(1 for _r in rows if _r.get("_sma"))
         log(f"  المتوسطات اليومية منشورة لـ {_n_sma} من {len(rows)} صف")
         log(f"  أعلى وأقل ما قبل الفتح لـ {add_premarket_range(rows)} سهم من A وB")
+        rows = drop_not_trading(rows)
+        results = [r for r in results if r["t"] in {x["t"] for x in rows}]
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
         _scan["econ"] = econ_calendar.refresh(econ, log=log)
         publish_board(args.site, _scan, rows)
