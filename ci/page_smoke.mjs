@@ -198,6 +198,10 @@ try {
     const sn = list.querySelector('.snap'); paper.card = { text: sn.innerText, chart: sn.querySelectorAll('.chbox svg rect').length, live: sn.querySelectorAll('input,.pick button,[data-chart]').length, rows: sn.querySelectorAll('.q,.askhawk').length };
     document.querySelector('.tab[data-k=trades]').click(); await wait();
     const btn = () => list.querySelector('[data-tclose]');
+    // تصحيح سعر دخول صفقة مفتوحة
+    const rows = () => JSON.parse(localStorage.getItem('bh.db.trades')), id = Object.keys(rows())[0];
+    list.querySelector('[data-tentry]').click(); await wait(); put(String(plan)); okb().click(); await wait();
+    paper.fixed = { entry: rows()[id].entry, card: !!rows()[id].card, shut: !sheet.open };
     btn().click(); await wait();
     const asked = sheet.open && !!btn(), type = v => { $('clPx').value = v; $('clPx').dispatchEvent(new Event('input', { bubbles: true })); };
     type(''); $('sheetBody').querySelector('[data-tcloseok]').click(); await wait();
@@ -216,6 +220,7 @@ try {
   ok(pt && pt.open && pt.plan > 0 && pt.refused && /0\.5%/.test(pt.gap), `a paper trade asks for the entry price, refuses one under the stop and shows the gap to the current price (${pt && pt.gap})`);
   ok(pt && pt.shut && pt.n === 1 && pt.trade.entry === pt.mine && pt.trade.stop === Number(REF.stop) && pt.trade.target === Number(REF.target) && pt.trade.last === pt.plan, `the paper trade is logged once at the typed entry (${pt && JSON.stringify(pt.trade)})`);
   ok(pt && pt.card && [REF.ticker, pt.mine.toFixed(2), Number(REF.target).toFixed(2)].every(v => pt.card.text.includes(v)) && !pt.card.live && !pt.card.rows, `the card is kept in My list as a frozen copy (${pt && pt.card && [pt.card.chart, pt.card.live, pt.card.rows]})`);
+  ok(pt && pt.fixed && pt.fixed.entry === pt.plan && pt.fixed.card && pt.fixed.shut, `the entry of an open paper trade can be corrected and keeps its card (${pt && JSON.stringify(pt.fixed)})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
   // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----
