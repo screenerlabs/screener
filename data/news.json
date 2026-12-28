@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T21:23:05Z",
+ "generated_at": "2026-12-28T22:05:18Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T21:23:05Z"
+  "fetchedAt": "2026-12-28T22:05:18Z"
  },
- "updated": "2026-12-28T16:23:05.712535-05:00",
+ "updated": "2026-12-28T17:05:18.611151-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -52,13 +52,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
   },
   "ADC": {
    "items": [],
@@ -252,19 +245,26 @@
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
   },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
-  },
   "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
+  },
+  "ADT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ADT Inc."
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
   },
   "CUZ": {
    "items": [],
@@ -280,43 +280,12 @@
    "note": "no news in the last 7 days",
    "name": "Xcel Energy Inc."
   },
-  "XOM": {
-   "items": [
-    {
-     "at": "2026-12-25T16:45:13+00:00",
-     "headline": "Rep. Kevin Hern Trims ExxonMobil Holdings Again, Selling Up To $50,000",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/politics/26/12/64440859/rep-kevin-hern-trims-exxonmobil-holdings-again-selling-up-to-50000",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "عضو في الكونجرس باع أسهم إكسون بمبلغ لحد 50 ألف دولار. مبلغ صغير جدًا ومالوش علاقة بشغل الشركة.",
-      "why_en": "A member of Congress sold up to $50,000 of Exxon shares. The amount is very small and says nothing about the business.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-24T14:30:20+00:00",
-     "headline": "How Exxonmobil Hldg Stacks Up Against Chevron And Imperial Oil",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428822/how-exxonmobil-hldg-stacks-up-against-chevron-and-imperial-oil",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيقارن إكسون بشيفرون وإمبريال أويل. مفيش في العنوان حدث جديد يخص الشركة.",
-      "why_en": "An article comparing Exxon with Chevron and Imperial Oil. The headline reports no new event at the company.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-25T16:45:13+00:00",
-   "note": null,
-   "name": "ExxonMobil Holdings Corporation"
+  "RDN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Radian Group Inc."
   },
   "VRTX": {
    "items": [
@@ -423,12 +392,12 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "RDN": {
+  "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
+   "name": "ZTO Express (Cayman) Inc."
   },
   "SHC": {
    "items": [
@@ -453,13 +422,6 @@
    "note": null,
    "name": "Sotera Health Company"
   },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AvalonBay Communities, Inc."
-  },
   "BILL": {
    "items": [],
    "count": 0,
@@ -473,13 +435,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
-  },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
   },
   "DXCM": {
    "items": [],
@@ -502,6 +457,20 @@
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
   },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
+  },
   "FR": {
    "items": [],
    "count": 0,
@@ -517,10 +486,17 @@
    "name": "Honeywell International Inc."
   },
   "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
+   "items": [
+    {
+     "at": "2026-12-28T21:46:12+00:00",
+     "headline": "ONEOK Takes Over #205 Spot From CRH",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:46:12+00:00",
+   "note": null,
    "name": "ONEOK, Inc."
   },
   "PAYX": {
@@ -710,6 +686,20 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
+  "DUK": {
+   "items": [
+    {
+     "at": "2026-12-22T13:12:47+00:00",
+     "headline": "Barclays Maintains Overweight on Duke Energy, Raises Price Target to $126",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64370018/barclays-maintains-overweight-duke-energy-raises-price-target-126"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T13:12:47+00:00",
+   "note": null,
+   "name": "Duke Energy Corporation"
+  },
   "FTV": {
    "items": [],
    "count": 0,
@@ -829,6 +819,29 @@
    "note": null,
    "name": "Mondelez International, Inc."
   },
+  "SO": {
+   "items": [
+    {
+     "at": "2026-12-22T17:27:34+00:00",
+     "headline": "Southern Co (SONN.N) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xLVl3WnFuSmtJSUlmaGwxaldxUjJ3c2ZMcHZwLTY3OENnQWVzS0tqTnRlclZDYVlWbUFkNmRRaXc1UUVscGp4cjhBZ3hrTGtGZThLbHltekhjMklyRlYxMEVqWkpxSW5DbUp6Qmt3?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي صفحة سعر وأخبار على رويترز باسم شركة ساذرن، مش خبر. العنوان مفيهوش أي حدث جديد.",
+      "why_en": "This is a Reuters stock price and news page under Southern Co's name, not a news story. The headline reports no new event.",
+      "basis": "headline",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T17:27:34+00:00",
+   "note": null,
+   "name": "The Southern Company"
+  },
   "BNY": {
    "items": [],
    "count": 0,
@@ -891,17 +904,10 @@
      }
     }
    ],
-   "count": 5,
+   "count": 4,
    "newest": "2026-12-24T05:21:01+00:00",
    "note": null,
    "name": "Incyte Corporation"
-  },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
   },
   "CRML": {
    "items": [
@@ -1132,6 +1138,14 @@
    "name": "Rafael Holdings, Inc.",
    "gainer": true
   },
+  "TII": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Titan Mining Corporation",
+   "gainer": true
+  },
   "NFE": {
    "items": [
     {
@@ -1328,14 +1342,6 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Velo3D, Inc.",
-   "gainer": true
-  },
-  "BALY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Bally's Corporation",
    "gainer": true
   }
  }
