@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T12:57:19Z",
+ "generated_at": "2026-12-28T14:06:43Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-24",
   "phase": "premarket",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T12:57:19Z"
+  "fetchedAt": "2026-12-28T14:06:43Z"
  },
- "updated": "2026-12-28T07:57:19.602438-05:00",
+ "updated": "2026-12-28T09:06:43.360124-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -677,6 +677,33 @@
    "name": "Critical Metals Corp.",
    "gainer": true
   },
+  "USAR": {
+   "items": [
+    {
+     "at": "2026-12-28T13:28:01+00:00",
+     "headline": "MP Materials vs. USA Rare Earth: Which Rare Earth Stock Is the Better Buy in 2027?",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-vs-usa-rare-132801630.html"
+    },
+    {
+     "at": "2026-12-28T13:26:51+00:00",
+     "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html"
+    },
+    {
+     "at": "2026-12-28T12:57:29+00:00",
+     "headline": "Premarket movers:  Nvidia, Micron fall; USA Rare Earth jumps",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-nvidia-micron-fall-125729311.html"
+    }
+   ],
+   "count": 8,
+   "newest": "2026-12-28T13:28:01+00:00",
+   "note": null,
+   "name": "USA Rare Earth, Inc.",
+   "gainer": true
+  },
   "SGLY": {
    "items": [],
    "count": 0,
@@ -712,26 +739,26 @@
   "XIFR": {
    "items": [
     {
-     "at": "2026-12-28T09:21:08+00:00",
-     "headline": "Ares to acquire XPLR Infrastructure for about $1bn",
-     "source": "Power Technology",
-     "link": "https://finance.yahoo.com/news/ares-acquire-xplr-infrastructure-1bn-092108221.html"
+     "at": "2026-12-28T13:51:17+00:00",
+     "headline": "RBC Capital Downgrades XPLR Infrastructure to Sector Perform From Outperform, Price Target $11",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rbc-capital-downgrades-xplr-infrastructure-135117858.html"
     },
     {
-     "at": "2026-12-28T08:45:00+00:00",
-     "headline": "Strength Seen in XPLR Infrastructure (XIFR): Can Its 95.6% Jump Turn into More Strength?",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/strength-seen-xplr-infrastructure-xifr-084500251.html"
+     "at": "2026-12-28T13:40:44+00:00",
+     "headline": "XPLR Infrastructure Says Merger Agreement With ACI Includes $58 Million Termination Fee",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-says-merger-agreement-134044964.html"
     },
     {
-     "at": "2026-12-28T07:08:00+00:00",
-     "headline": "Company News for Dec 28, 2026",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/company-news-dec-28-2026-070800222.html"
+     "at": "2026-12-28T13:27:29+00:00",
+     "headline": "XPLR Infrastructure CFO Jessica Geoffroy Resigns; Brian Chung Named Successor",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-cfo-jessica-geoffroy-132729685.html"
     }
    ],
    "count": 8,
-   "newest": "2026-12-28T09:21:08+00:00",
+   "newest": "2026-12-28T13:51:17+00:00",
    "note": null,
    "name": "XPLR Infrastructure, LP",
    "gainer": true
@@ -910,6 +937,12 @@
   "EOSE": {
    "items": [
     {
+     "at": "2026-12-28T12:00:00+00:00",
+     "headline": "ETF Winners of Last Week: Rare Earth Rocks",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/etf-winners-last-week-rare-120000357.html"
+    },
+    {
      "at": "2026-12-25T02:24:58+00:00",
      "headline": "Why Eos Energy Enterprises  Stock Soared 17% Higher Today",
      "source": "Motley Fool",
@@ -925,8 +958,8 @@
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-25T02:24:58+00:00",
+   "count": 2,
+   "newest": "2026-12-28T12:00:00+00:00",
    "note": null,
    "name": "Eos Energy Enterprises, Inc.",
    "gainer": true
@@ -942,32 +975,30 @@
   "QXL": {
    "items": [
     {
-     "at": "2026-12-24T13:00:00+00:00",
-     "headline": "Quantum X Labs Introduces Electrode-Free All-Optical Gyroscope Design for GPS-Independent Navigation",
+     "at": "2026-12-28T13:32:00+00:00",
+     "headline": "Quantum X Labs Announces a U.S. Patent Allowance for Its Exclusively Licensed Core AI-Powered Quantum Error Correction Decoder, Following Benchmark Results on Data from Multiple Quantum Hardware Platforms",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-introduces-electrode-130000071.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "الشركة قدمت تصميم جديد لجيروسكوب ضوئي للملاحة من غير GPS. لسه تصميم، والعنوان مفيهوش عملاء ولا مبيعات.",
-      "why_en": "The company introduced a new optical gyroscope design for navigation without GPS. It is a design; no customers or sales are mentioned.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-announces-u-133200184.html"
     }
    ],
    "count": 1,
-   "newest": "2026-12-24T13:00:00+00:00",
+   "newest": "2026-12-28T13:32:00+00:00",
    "note": null,
    "name": "Quantum X Labs Inc.",
    "gainer": true
   },
   "EVEX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-28T13:20:23+00:00",
+     "headline": "The Easy Case For Archer Stock Misses Midnight",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/easy-case-archer-stock-misses-132023439.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:20:23+00:00",
+   "note": null,
    "name": "Eve Holding, Inc.",
    "gainer": true
   },
@@ -1011,24 +1042,9 @@
       "at": "2026-12-25T13:11:33+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-24T13:09:41+00:00",
-     "headline": "Canadian Stock Market Today: TSX Futures Edge Higher On Softer US Inflation Signal",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-130941322.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص يومي للسوق الكندي، مش عن الشركة.",
-      "why_en": "A daily summary of the Canadian market, not about the company.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "other"
-     }
     }
    ],
-   "count": 2,
+   "count": 1,
    "newest": "2026-12-25T11:49:41+00:00",
    "note": null,
    "name": "Xanadu Quantum Technologies Lim",
@@ -1072,14 +1088,6 @@
    "newest": "2026-12-25T08:44:35+00:00",
    "note": null,
    "name": "Bitdeer Technologies Group",
-   "gainer": true
-  },
-  "CURV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Torrid Holdings Inc.",
    "gainer": true
   }
  }
