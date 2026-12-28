@@ -426,6 +426,28 @@ await t("المصري: عدد الأسهم صحيح على الصف، والسع
   ctx.__bhType("eg", s, null); ctx.__bhState.shares = { NINH: 5000 }; assert.ok(ctx.qCalc("eg", s).warn.includes("خلي بالك"));
   ctx.__bhState.shares = {}; ctx.__bhTrades([]);
 });
+await t("28 ديسمبر: سهم مؤهل بأرقام جلسة قديمة بيختفي من الأكثر نشاطاً", () => {
+  const R = Date, at = iso => { ctx.Date = class extends R { constructor(...a) { a.length ? super(...a) : super(iso); } static now() { return R.parse(iso); } }; };
+  const row = (ticker, day, over) => payloadRow(Object.assign({ ticker, price: 48, changePct: 7.33, relVolume: 1.28, dollar20: 154e6, volume: 5e6, priceDate: day, chgDate: day }, over));
+  const D24 = "2026-12-24", D28 = "2026-12-28", S = ctx.__bhState, keep = [S.boardStocks, S.boardSession];
+  const draw = (rows, sess) => { S.boardStocks = rows; S.boardSession = sess; return ctx.punchHTML(); };
+  try {
+    at("2026-12-27T15:00:00Z");   /* الأحد: الخميس هو آخر جلسة، فالقايمة عادية */
+    let h = draw([row("ASST", D24), row("USAR", D24)], D24);
+    assert.ok(h.includes("ASST") && h.includes("USAR") && h.includes(":paper"), "يوم الإجازة القايمة تفضل زي ما هي");
+    for (const iso of ["2026-12-28T13:00:00Z", "2026-12-28T14:40:00Z"]) {   /* قبل الفتح، وبعده قبل أول فحص */
+      at(iso); h = draw([row("ASST", D24), row("USAR", D24)], D24);
+      assert.ok(!h.includes("ASST") && !h.includes("USAR") && h.includes("لسه مفيش أرقام لجلسة النهارده") && h.includes("24 ديسمبر"), iso);
+      assert.ok(ctx.dayStatusLine("short").includes("مفيش سهم"), "سطر الحالة بيعدّ القديم");
+    }
+    at("2026-12-28T15:00:00Z");   /* لوحة النهارده وفيها صف لسه بأرقام الخميس */
+    h = draw([row("ASST", D24, { volume: 9e6 }), row("USAR", D28)], D28);
+    assert.ok(!h.includes("ASST") && h.includes("USAR") && h.includes(":paper"));
+    assert.deepStrictEqual([...S.dayma.rows.map(x => x.ticker)], ["USAR"]);
+    assert.ok(draw([row("USAR", D28, { changePct: 1 })], D28).includes("مفيش سهم مطابق"), "قايمة فاضية بأرقام النهارده ليها رسالتها");
+    for (const iso of ["2026-12-28T22:00:00Z", "2026-12-29T06:00:00Z"]) { at(iso); assert.ok(draw([row("USAR", D28)], D28).includes("USAR"), iso); }
+  } finally { ctx.Date = R; [S.boardStocks, S.boardSession] = keep; }
+});
 await t("كارت Long: الصفقة الورقية بتتسجل بالعدد اللي مكتوب على الكارت", async () => {
   const s = { t: "ABC", m: "US", price: 10, x: { stop: 9, target: 13, size: { shares: 25 } } };
   ctx.__bhTrades([]); ctx.__bhState.shares = { ABC: 7 };
