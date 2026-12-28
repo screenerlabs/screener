@@ -508,6 +508,8 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 .qno b{display:block;color:var(--down);font-size:11.5px;font-weight:600}
 .qno span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .qgo{border:0;background:none;color:var(--ink);padding:0;width:24px;height:44px;display:grid;place-items:center;cursor:pointer}
+.qw{margin:6px 0 0 4px;padding:3px 10px;border:1px solid light-dark(#e8a06c,#a5501a);border-radius:8px;background:light-dark(#fff0e4,#3a1d08);color:light-dark(#a33200,#ffa56b);font-size:12px;font-weight:600;line-height:1.5;text-align:center}
+.qw.d{border-color:light-dark(#e59a9e,#8e2830);background:light-dark(#fde8e9,#3a0f14);color:light-dark(#b3161f,#ffb3b3)}.qw.u{border-color:light-dark(#7cc792,#1c7d34);background:light-dark(#e3f6e8,#0b3315);color:var(--up)}
 .qs{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;margin:6px 0 6px 4px;padding:4px 10px;border:1px solid var(--pl);border-radius:8px;background:var(--soft);font-size:12px;line-height:1.5}.qs b{font-size:14px;font-variant-numeric:tabular-nums}.qs em{font-style:normal;font-size:11px;color:var(--mute)}
 .qs .qcb{flex:none;height:26px;border:1px solid color-mix(in srgb,#ff6a13 55%,var(--pl));border-radius:8px;background:var(--card);color:light-dark(#b03600,#ff9a5c);font:600 11px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:0 9px;cursor:pointer;position:relative}.qs .qcb::after{content:"";position:absolute;inset:-9px 0}
 .qs.me{border-color:#ff6a13;background:color-mix(in srgb,#ff6a13 9%,var(--card))}
@@ -4505,17 +4507,52 @@ function dayLongRow(s) {
 /* الإشارة اللي الخطة مبنية عليها: مصدر واحد للأرقام والكلام والزرار والصفقة الورقية التلقائية.
    كسر أول 15 دقيقة الأول. لو حالته خلصت مفيش خطة خالص. من غير أي إشارة مفيش خطة: السعر الحالي مش دخول */
 const DAY_OVER = ["noBreak", "stopTooWide", "noShares"];
+/* فحص قديم مفتوح على الشاشة: لو الساعة عدّت 11 نيويورك في نفس الجلسة، الكسر اللي كان مستني بيتلغي من غير فحص جديد */
+function dayPastCutoff(r) {
+  const b = Array.isArray(r.bars) ? r.bars : [], last = b.length ? b[b.length - 1][0] * 1000 : null;
+  if (last == null) return false;
+  const p = BHDay.nyParts(Date.now());
+  return BHDay.nyParts(last).day === p.day && p.min >= 660;
+}
 function daySetup(r) {
-  const g = r.g || {};
+  const g = r.g || {}, o = r.orb || {};
+  if (g.status === "waitBreak" && dayPastCutoff(r)) return { k: "over", why: "noBreak", plan: null };
   if (DAY_OVER.includes(g.status)) return { k: "over", why: g.status, plan: null };
   if (g.status === "buildingRange" || g.status === "waitOpen") return { k: "wait", why: g.status, plan: null };
   if ((g.status === "waitBreak" || g.status === "triggered") && g.plan) return { k: "orb15", plan: g.plan };
+  /* كسر أول 5 دقايق ما حصلش لحد 11: الصفقة اتلغت، ومش بيتحط مكانها خطة تانية */
+  if (o.gapper && o.plan && (o.status === "expired" || (o.status === "waiting" && dayPastCutoff(r)))) return { k: "over", why: "noBreak", plan: null };
   if (r.main === "orb" && r.orb && r.orb.plan) return { k: "orb", plan: r.orb.plan };
   if (r.main === "vwap" && r.vw && r.vw.plan) return { k: "vwap", plan: r.vw.plan };
   if (r.zone && r.zone.plan) return { k: "zone", plan: r.zone.plan };
   return { k: "none", plan: null };
 }
 const dayMainPlan = r => daySetup(r).plan;
+/* حالة خطة الكسر: مستنية، ولا اتكسرت ورجعت تحت الدخول، ولا خلصت (وصلت الهدف أو ضربت الوقف).
+   بتتقرا من شموع الجلسة بعد شمعة الكسر. شمعة فيها الوقف والهدف مع بعض بتتحسب وقف */
+function dayBreakState(r, p) {
+  const S = daySetup(r), px = n(r.price);
+  if (!p || (S.k !== "orb15" && S.k !== "orb")) return null;
+  const st = S.k === "orb15" ? r.g.status : r.orb.status, at = S.k === "orb15" ? r.g.trigger && r.g.trigger.t : r.orb.trigAt;
+  if (st !== "triggered") return px > 0 && px < p.entry ? { k: "wait" } : null;
+  if (at != null) for (const b of r.bars || []) {
+    if (b[0] * 1000 <= at) continue;
+    if (n(b[3]) != null && b[3] <= p.stop) return { k: "stop", at: b[0] * 1000 };
+    if (n(b[2]) != null && b[2] >= p.target) return { k: "target", at: b[0] * 1000 };
+  }
+  if (px > 0 && px <= p.stop) return { k: "stop" };
+  return px > 0 && px < p.entry ? { k: "back" } : null;
+}
+function dayBreakHTML(r, p) {
+  const s = dayBreakState(r, p); if (!s) return "";
+  const v = x => `<bdi dir="ltr">${f2(x)}</bdi>`;
+  const [cl, t] = { wait: ["w", L(`مستني الكسر فوق ${v(p.entry)}`, `Waiting for a break above ${v(p.entry)}`)],
+    back: ["w", L(`كسر ${v(p.entry)} ورجع تحته`, `Broke ${v(p.entry)}, now back below it`)],
+    stop: ["d", L(`الصفقة خلصت: كسر ${v(p.entry)} وضرب الوقف ${v(p.stop)}`, `Trade over: broke ${v(p.entry)}, then hit the stop ${v(p.stop)}`)],
+    target: ["u", L(`الصفقة خلصت: كسر ${v(p.entry)} ووصل الهدف ${v(p.target)}`, `Trade over: broke ${v(p.entry)}, then hit the target ${v(p.target)}`)] }[s.k];
+  return `<div class="qw ${cl}" data-brk="${s.k}" dir="${LANG === "en" ? "ltr" : "rtl"}">${t}</div>`;
+}
+const dayNoBreakTxt = () => L("ما كسرش لحد 11 نيويورك (6 المغرب القاهرة)", "no break by 11:00 New York");
 /* ---------- الأكثر نشاطاً: أعلى قيمة تداول مع حركة حقيقية — نفس بناء خطة الجاينرز بالظبط ---------- */
 const MA = { minPrice: 2, minDollar20: 150e6, minRel: 1.0, minAbsChg: 3, topN: 12 };
 function maRow(s) {
@@ -5102,7 +5139,7 @@ function daySetupHTML(r, hasPlan) {
     : v.status === "below" ? L(`السعر تحت الـ VWAP بـ ${Math.abs(v.distPct).toFixed(1)}%. استنى يرجع فوقه.`, `Price is ${Math.abs(v.distPct).toFixed(1)}% under VWAP. Wait for it to get back above.`)
     : v.status === "late" ? L("عدّى أول 90 دقيقة. الاختبار بيقول الدخول بعدها أضعف.", "Past the first 90 minutes. The test says later entries are weaker.") : "";
   const which = S === "orb15" ? L("الخطة: كسر أعلى أول 15 دقيقة، والستوب عند أقل سعر فيها.", "Plan: a break of the first 15-minute high, stop at its low.")
-    : S === "over" ? L("مفيش خطة: فرصة كسر أول 15 دقيقة خلصت.", "No plan: the 15-minute break setup is over.")
+    : S === "over" ? L("مفيش خطة: فرصة الكسر خلصت.", "No plan: the break setup is over.")
     : S === "wait" ? L("مفيش خطة لسه: مستنيين أول 15 دقيقة تكمل.", "No plan yet: the first 15 minutes are still forming.")
     : S === "zone" ? L("الخطة: الدخول عند الدعم المشترك.", "Plan: entry at the shared support.")
     : S === "orb" ? L(`الخطة: كسر قمة أول 5 دقايق (الاختبار مع اتجاه صاعد: +$${B.orbUp} في الصفقة على ${B.orbUpN} صفقة بس).`, `Plan: first 5-minute high break (test with an uptrend: +$${B.orbUp} a trade over only ${B.orbUpN} trades).`)
@@ -5273,7 +5310,7 @@ function dayLongCard(r, i, kind) {
     ${r.pats2 && r.pats2.length ? `<p class="small">${L("أنماط مسجّلة (بتتسجل كإشارة، مش حافة متحققة):", "Recorded patterns (logged as a signal, not a validated edge):")} ${r.pats2.map(x => `<span class="chip">${P2L[x.name] || x.name} · ${x.side === "bull" ? L("صعودي", "bullish") : x.side === "bear" ? L("هبوطي", "bearish") : L("غير محدد", "undetermined")} · ${L("فريم 5 دقايق", "5-minute frame")}</span>`).join(" ")}</p>` : ""}
     ${_S.plan ? "" : `<p class="small" style="margin:10px 0 0"><b class="down">${dayNoSetupText(_S)}</b></p>`}
     ${_S.plan && !p ? `<p class="small" style="margin:10px 0 0"><b class="down">${L("مفيش خطة: ", "No plan: ")}${dayNoPlanWhy(_tp)}.</b></p>` : ""}
-    ${p ? `<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${dayEntryLabel(_S.k, r.g && r.g.status)}</b></p>${dayKeys(p, "long")}${daySizeNote(p)}`
+    ${p ? `${dayBreakHTML(r, p)}<p class="small" style="margin:10px 0 0"><b>${dayTargetLabel(_tp)}</b> · <b>${dayEntryLabel(_S.k, r.g && r.g.status)}</b></p>${dayKeys(p, "long")}${daySizeNote(p)}`
       : ""}
     ${earnLine(r.t, p)}
     <div class="dayform"><label>${L("سعر دخولك", "Your entry")} <input type="number" step="0.0001" inputmode="decimal" data-dayentry="${_k}:${i}" value="${_ent ?? (p ? p.entry : r.price ?? "")}"></label>
@@ -5468,12 +5505,13 @@ function dayEntryLabel(k, st) {
     : L("أمر شراء محدد عند الدعم المشترك، والستوب تحته، والهدف مكسب من 50$ لـ100$:", "Buy limit at the shared support, stop under it, target a $50 to $100 gain:");
 }
 function dayNoSetupText(S) {
+  if (S.why === "noBreak") return L("مفيش خطة، الصفقة اتلغت: ", "No plan, the trade is cancelled: ") + dayNoBreakTxt() + ".";
   return S.k === "over" || S.k === "wait" ? L("مفيش خطة: ", "No plan: ") + L(BHPlay.WHY_AR[S.why] || S.why, { noBreak: "no break of the 15-minute high by 11:00 New York", stopTooWide: "the 15-minute stop is too far", noShares: "no shares fit the $25 loss limit", buildingRange: "the first 15 minutes are still forming", waitOpen: "waiting for the open" }[S.why] || S.why) + "."
     : L("مفيش خطة: مفيش إشارة دخول شغالة على السهم دلوقتي.", "No plan: no live entry setup on this stock right now.");
 }
 function dayLongPlanParts(r, entryOverride) {
   const base = dayMainPlan(r);
-  if (!base) return { plan: null, src: "nosetup", res: null, tf: null };
+  if (!base) return { plan: null, src: daySetup(r).why === "noBreak" ? "nobreak" : "nosetup", res: null, tf: null };
   let entry = entryOverride != null && n(entryOverride) > 0 ? n(entryOverride) : base.entry;
   let stop = n(base.stop) > 0 && n(base.stop) < entry ? n(base.stop) : null;
   if (stop == null || (entry - stop) / entry > 0.15) stop = entry * (1 - BHDay.RULES.long.stopPct);
@@ -5508,7 +5546,8 @@ function dayPlanLine(kind, r, p, sh) {
   return L(`ستوب ${f2(q.stop)} · هدف ${f2(q.target)} · ${q.shares} سهم · خسارة −$${f2(q.loss)} · مكسب +$${f2(q.profit)}`, `stop ${f2(q.stop)} · target ${f2(q.target)} · ${q.shares} sh · loss −$${f2(q.loss)} · profit +$${f2(q.profit)}`) + (sh > 0 ? sharesWarn(kind, r, q) : "");
 }
 function dayNoPlanWhy(t) {
-  return t && t.src === "nosetup" ? L("مفيش إشارة دخول شغالة", "no live entry setup")
+  return t && t.src === "nobreak" ? dayNoBreakTxt()
+    : t && t.src === "nosetup" ? L("مفيش إشارة دخول شغالة", "no live entry setup")
     : t && t.src === "res" ? L(`مقاومة قبل الهدف: $${f2(t.res)}، وأقل هدف (مكسب ${BHMA.RULES.gain}$) عند $${f2(t.min)}`, `resistance before the target: $${f2(t.res)}, and the lowest target (a $${BHMA.RULES.gain} gain) is $${f2(t.min)}`)
     : t && t.src === "far" ? L("الستوب بعيد على حجم الصفقة", "the stop is too far for the trade size")
     : t && t.src === "big" ? L("السهم غالي على حجم الصفقة", "the stock is too expensive for the trade size")
@@ -6126,7 +6165,7 @@ function rowData(el) {
       return Object.assign(d, { mv: maValHTML(r), px: n(r.price), chg: w.chg, tag: w.chg == null ? "" : qSess(w.chgDate, "US"), name: r.name, prev: n(r.prevClose), nw: rowNews(t, r.headline, r.newsUrl), trend: qTrend(r), plan: plan(BHMA.plan(r)), why: maWhy(r) }, qMine(k, r));
     }
     const tp = dayLongPlanParts(r);
-    return Object.assign(d, { px: n(r.price), chg: r.chg, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp) }, /^(long|one)$/.test(k) ? qMine(k, r) : null);
+    return Object.assign(d, { px: n(r.price), chg: r.chg, name: r.name, prev: n(r.prevClose), nw: rowNews(t, "", "", dayHead(r)), trend: qTrend(r.x || bs), plan: plan(tp.plan), why: dayNoPlanWhy(tp), off: tp.src === "nobreak", brk: dayBreakHTML(r, tp.plan) }, /^(long|one)$/.test(k) ? qMine(k, r) : null);
   }
   const s = STRAT === "simple" || !isEG() ? stk(t) : null;
   if (!s) {   /* قايمة الحركة المصرية من الافتتاح: سعر ونسبة بس، من غير خطة */
@@ -6144,9 +6183,9 @@ function rowHTML(d) {
   return `<div class="q1"><div class="qid"><b>${esc(d.t)}</b><span>${d.pxT ? esc(d.pxT) : num(d.px)}${d.tag ? `<small title="${L("السعر من جلسة", "Price from the session of")} ${esc(d.tag)}">${esc(d.tag.slice(8, 10) + "/" + d.tag.slice(5, 7))}</small>` : ""}</span><em class="${c == null || isNaN(c) ? "z" : c < 0 ? "d" : ""}">${c == null || isNaN(c) ? "—" : (c >= 0 ? "+" : "") + c.toFixed(2) + "%"}</em></div>
     ${cell(L("الخبر", "News"), d.nw ? rowNewsTag(d.nw) : `<i>${L("مفيش", "None")}</i>`)}${cell(L("الاتجاه", "Trend"), qArrow(d.trend))}
     ${p ? cell(d.draft ? L("دخول مبدئي", "Draft entry") : L("الدخول", "Entry"), `<b>${num(p.e)}</b>`) + cell(L("الهدف", "Target"), `<b class="up">${num(p.t)}</b>`) + cell(L("الوقف", "Stop"), `<b class="down">${num(p.s)}</b>`)
-      : `<div class="qno" dir="${LANG === "en" ? "ltr" : "rtl"}"><b>${L("مفيش خطة", "No plan")}</b><span>${esc(d.why || "")}</span></div>`}
+      : `<div class="qno" dir="${LANG === "en" ? "ltr" : "rtl"}"><b>${d.off ? L("الصفقة اتلغت", "Trade cancelled") : L("مفيش خطة", "No plan")}</b><span>${esc(d.why || "")}</span></div>`}
     <button type="button" class="qgo" data-qopen aria-label="${L("تفاصيل", "Details for")} ${esc(d.t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button></div>
-    ${d.mv || ""}${d.calc ? qCalcHTML(d) : ""}<div class="q2${p ? "" : " two"}"><a href="${tvLink(d.t, cfg().mkt, d.iv)}" target="_blank" rel="noopener">${TV_MARK}<span>TradingView</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h16v-6M14 3h7v7M21 3l-10 10"/></svg></a>
+    ${d.brk || ""}${d.mv || ""}${d.calc ? qCalcHTML(d) : ""}<div class="q2${p ? "" : " two"}"><a href="${tvLink(d.t, cfg().mkt, d.iv)}" target="_blank" rel="noopener">${TV_MARK}<span>TradingView</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h16v-6M14 3h7v7M21 3l-10 10"/></svg></a>
     ${p && d.paper ? `<button type="button" class="qp" ${d.paper}>${L("صفقة تجريبية", "Paper trade")}</button>` : `<button type="button" data-qopen>${L("كل التفاصيل", "All details")}</button>`}
     ${p ? `<span class="qg">${L("المكسب", "Gain")} <b dir="ltr">${cash(p.gain, "+", p.t)}</b></span><span class="ql">${L("الخسارة", "Loss")} <b dir="ltr">${cash(p.loss, "-", p.s)}</b></span>` : ""}</div>`;
 }
