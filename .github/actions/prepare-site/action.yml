@@ -51,6 +51,15 @@ runs:
       shell: bash
       run: python3 ci/last_good.py --restore --site "${{ inputs.site }}"
 
+    # ملف باقي السوق المصري مش في الـmanifest: فحص أمريكي طويل بدأ قبل ما المصري ينشر كان هيمسحه أو يرجّعه لورا
+    - name: Keep the newest rest-of-market EGX file
+      shell: bash
+      run: |
+        L=$(mktemp -d); LIVE=$(python3 -c "import json;print(json.load(open('bh-data-manifest.json'))['live'])")
+        curl -fsSL "${LIVE}data/api/egx/others.json?t=$(date +%s)" -o "$L/others.json" || { echo "::notice::مفيش others.json على الحي"; rm -f "$L/others.json"; }
+        mkdir -p "${{ inputs.site }}/data/api/egx"
+        python3 keep_newest.py "${{ inputs.site }}/data/api/egx" "$L"
+
     - name: Publish check
       if: inputs.mode != 'preview'
       shell: bash
