@@ -168,6 +168,18 @@ class BoardSession(unittest.TestCase):
         self.assertEqual([r["changePct"] for r in j["stocks"]], [0.5, 0.5, 0.5, None])
         self.assertEqual(j["stocks"][3]["priceDate"], "2026-12-21")
 
+    def test_name_that_stopped_trading_leaves_the_board(self):
+        """VRNS اتشترت وآخر تداول ليها 24 ديسمبر، وكانت لسه على لوحة 28 ديسمبر بدرجة A."""
+        today, old = at("2026-12-28T14:31:00+00:00").timestamp(), at("2026-12-24T18:00:00+00:00").timestamp()
+        older = at("2026-12-23T21:00:00+00:00").timestamp()
+        rows = [{"t": "T%d" % i, "priceAt": today} for i in range(100)] + [{"t": "VRNS", "priceAt": old}, {"t": "BEPC", "priceAt": older}, {"t": "NOTIME"}]
+        left = lambda now, rs=rows: {r["t"] for r in us.drop_not_trading(rs, at(now))} - {"T%d" % i for i in range(100)}
+        self.assertEqual(left("2026-12-28T16:10:00+00:00"), {"NOTIME"})
+        self.assertEqual(left("2026-12-28T14:40:00+00:00"), {"VRNS", "NOTIME"})          # أول نص ساعة: ممكن يكون لسه ما فتحش
+        self.assertEqual(left("2026-12-29T13:00:00+00:00"), {"NOTIME"})                  # قبل فتح اليوم اللي بعده
+        stale = [{"t": "S%d" % i, "priceAt": old} for i in range(50)]
+        self.assertEqual(len(us.drop_not_trading(rows + stale, at("2026-12-28T16:10:00+00:00"))), 153)   # عطل مصدر: مفيش حد يتشال
+
     def test_every_written_file_carries_its_session(self):
         with tempfile.TemporaryDirectory() as d:
             for rel, mk in (("data/api/x.json", "US"), ("data/api/egx/x.json", "EGX")):
