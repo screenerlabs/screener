@@ -194,8 +194,11 @@ try {
     const saved = Object.values(JSON.parse(localStorage.getItem('bh.db.trades') || '{}'));
     paper.shut = !sheet.open; paper.n = saved.length; paper.trade = saved[0] && { entry: saved[0].entry, stop: saved[0].stop, target: saved[0].target, last: saved[0].last };
     document.querySelector('.tab[data-k=wl]').click(); await wait();
-    list.querySelector('.snap>summary').click(); await wait(); await wait();
-    const sn = list.querySelector('.snap'); paper.card = { text: sn.innerText, chart: sn.querySelectorAll('.chbox svg rect').length, live: sn.querySelectorAll('input,.pick button,[data-chart]').length, rows: sn.querySelectorAll('.q,.askhawk').length };
+    const sn = () => list.querySelector('.snap'); await wait();
+    paper.row = { text: sn().innerText, tv: sn().querySelector('.q2 a').href, n: list.querySelectorAll('.snap .q').length };
+    sn().querySelector('.qid').click(); await wait(); await wait();
+    paper.card = { text: sn().innerText, chart: sn().querySelectorAll('.chbox svg rect').length, live: sn().querySelectorAll('input,button,[data-chart]').length, rows: sn().querySelectorAll('.q,.askhawk').length, tv: !!sn().querySelector('a.tvl') };
+    list.querySelector('[data-snapback]').click(); await wait(); paper.back = list.querySelectorAll('.snap .q').length;
     document.querySelector('.tab[data-k=trades]').click(); await wait();
     const btn = () => list.querySelector('[data-tclose]');
     // تصحيح سعر دخول صفقة مفتوحة
@@ -208,6 +211,9 @@ try {
     const blank = sheet.open && !!btn();
     type('١١٠٫٥'); const calc = $('clOut').textContent;
     $('sheetBody').querySelector('[data-tcloseok]').click(); await wait();
+    // الصفقة اتقفلت: كارتها بيختفي من «قائمتي» لوحده، وسجلها بيفضل
+    document.querySelector('.tab[data-k=wl]').click(); await wait(); paper.gone = list.querySelectorAll('.snap').length === 0 && !!rows()[id];
+    document.querySelector('.tab[data-k=trades]').click(); await wait();
     const done = { open: sheet.open, still: !!btn(), row: list.querySelector('.trow').innerText };
     list.querySelector('[data-tdel]').click(); await wait();
     const left = list.querySelectorAll('.trow').length;
@@ -219,7 +225,9 @@ try {
   const pt = act && act.paper;
   ok(pt && pt.open && pt.plan > 0 && pt.refused && /0\.5%/.test(pt.gap), `a paper trade asks for the entry price, refuses one under the stop and shows the gap to the current price (${pt && pt.gap})`);
   ok(pt && pt.shut && pt.n === 1 && pt.trade.entry === pt.mine && pt.trade.stop === Number(REF.stop) && pt.trade.target === Number(REF.target) && pt.trade.last === pt.plan, `the paper trade is logged once at the typed entry (${pt && JSON.stringify(pt.trade)})`);
-  ok(pt && pt.card && [REF.ticker, pt.mine.toFixed(2), Number(REF.target).toFixed(2)].every(v => pt.card.text.includes(v)) && !pt.card.live && !pt.card.rows, `the card is kept in My list as a frozen copy (${pt && pt.card && [pt.card.chart, pt.card.live, pt.card.rows]})`);
+  ok(pt && pt.row && pt.row.n === 1 && pt.back === 1 && pt.row.tv.includes('tradingview.com') && [REF.ticker, pt.mine.toFixed(2), Number(REF.target).toFixed(2), Number(REF.stop).toFixed(2)].every(v => pt.row.text.includes(v)), `My list shows the trade as a board row with its own entry and a TradingView link (${pt && pt.row && pt.row.tv})`);
+  ok(pt && pt.gone, 'closing the trade takes its card off My list and keeps its record');
+  ok(pt && pt.card && pt.card.text.includes(Number(REF.target).toFixed(2)) && pt.card.chart > 5 && pt.card.tv && !pt.card.live && !pt.card.rows, `tapping it opens the frozen card (${pt && pt.card && [pt.card.chart, pt.card.live, pt.card.rows]})`);
   ok(pt && pt.fixed && pt.fixed.entry === pt.plan && pt.fixed.card && pt.fixed.shut, `the entry of an open paper trade can be corrected and keeps its card (${pt && JSON.stringify(pt.fixed)})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
