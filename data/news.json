@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T19:50:24Z",
+ "generated_at": "2026-12-28T20:42:13Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T19:50:24Z"
+  "fetchedAt": "2026-12-28T20:42:13Z"
  },
- "updated": "2026-12-28T14:50:24.151378-05:00",
+ "updated": "2026-12-28T15:42:13.873506-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -52,6 +52,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
+  },
+  "ADC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Agree Realty Corporation"
   },
   "BRX": {
    "items": [],
@@ -259,13 +266,6 @@
    "note": "no news in the last 7 days",
    "name": "Qiagen N.V."
   },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
   "XEL": {
    "items": [],
    "count": 0,
@@ -279,6 +279,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Radian Group Inc."
+  },
+  "SHC": {
+   "items": [
+    {
+     "at": "2026-12-22T05:02:59+00:00",
+     "headline": "Sotera Health Company (SHC.O) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtbzNhUmctT0ZuTHlJZ0g0eEtkRFFkZ1htdVc2dmstY2dTU0RBUk1fMTRyVTZZR3V5ek54elRGT0xIa2hON0RmYzloYUFJRTJibDc3RmIzVTdfdkdRYzBQeE5hcWRPSDRaSHNzaQ?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T05:02:59+00:00",
+   "note": null,
+   "name": "Sotera Health Company"
   },
   "XOM": {
    "items": [
@@ -385,13 +399,6 @@
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
   },
-  "EXEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Exelixis, Inc."
-  },
   "LIND": {
    "items": [
     {
@@ -445,207 +452,12 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "SHC": {
-   "items": [
-    {
-     "at": "2026-12-22T05:02:59+00:00",
-     "headline": "Sotera Health Company (SHC.O) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtbzNhUmctT0ZuTHlJZ0g0eEtkRFFkZ1htdVc2dmstY2dTU0RBUk1fMTRyVTZZR3V5ek54elRGT0xIa2hON0RmYzloYUFJRTJibDc3RmIzVTdfdkdRYzBQeE5hcWRPSDRaSHNzaQ?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T05:02:59+00:00",
-   "note": null,
-   "name": "Sotera Health Company"
-  },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
   "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
-  "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
-  },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
-  },
-  "LNT": {
-   "items": [
-    {
-     "at": "2026-12-22T13:03:58+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:03:58+00:00",
-   "note": null,
-   "name": "Alliant Energy Corporation"
-  },
-  "FR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "First Industrial Realty Trust, Inc."
-  },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
-  "BBVA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
-  },
-  "HON": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Honeywell International Inc."
-  },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-24T17:05:52+00:00",
-     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
-      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T17:05:52+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
   },
   "GILD": {
    "items": [
@@ -700,6 +512,166 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AvalonBay Communities, Inc."
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
+  "PAYX": {
+   "items": [
+    {
+     "at": "2026-12-24T17:05:52+00:00",
+     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
+      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-24T14:00:13+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
+      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-24T14:22:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T18:11:43+00:00",
+     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
+      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T17:05:52+00:00",
+   "note": null,
+   "name": "Paychex, Inc."
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
+  "LNT": {
+   "items": [
+    {
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T13:03:58+00:00",
+   "note": null,
+   "name": "Alliant Energy Corporation"
+  },
+  "FR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "First Industrial Realty Trust, Inc."
+  },
+  "HON": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Honeywell International Inc."
+  },
+  "LIN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Linde plc"
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
+  },
   "EMR": {
    "items": [],
    "count": 0,
@@ -720,6 +692,52 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
+  },
+  "HLT": {
+   "items": [
+    {
+     "at": "2026-12-22T14:03:00+00:00",
+     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "خبر دعائي عن فندق واحد.",
+      "why_en": "A promotional item about one hotel.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T14:03:00+00:00",
+   "note": null,
+   "name": "Hilton Worldwide Holdings Inc."
+  },
+  "UNP": {
+   "items": [
+    {
+     "at": "2026-12-23T15:43:26+00:00",
+     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
+      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T15:43:26+00:00",
+   "note": null,
+   "name": "Union Pacific Corporation"
   },
   "HIG": {
    "items": [
@@ -773,52 +791,6 @@
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
   },
-  "HLT": {
-   "items": [
-    {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر دعائي عن فندق واحد.",
-      "why_en": "A promotional item about one hotel.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
-   "note": null,
-   "name": "Hilton Worldwide Holdings Inc."
-  },
-  "UNP": {
-   "items": [
-    {
-     "at": "2026-12-23T15:43:26+00:00",
-     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
-      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T15:43:26+00:00",
-   "note": null,
-   "name": "Union Pacific Corporation"
-  },
   "NEE": {
    "items": [],
    "count": 0,
@@ -856,19 +828,19 @@
    "note": "no news in the last 7 days",
    "name": "Toast, Inc."
   },
-  "VICI": {
+  "MFC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "VICI Properties Inc."
+   "name": "Manulife Financial Corporation"
   },
-  "HSIC": {
+  "BBVA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Henry Schein, Inc."
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
   },
   "BNY": {
    "items": [],
@@ -876,6 +848,41 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
+  },
+  "CZR": {
+   "items": [
+    {
+     "at": "2026-12-24T17:39:00+00:00",
+     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T17:39:00+00:00",
+   "note": null,
+   "name": "Caesars Entertainment, Inc."
+  },
+  "SO": {
+   "items": [
+    {
+     "at": "2026-12-22T17:27:34+00:00",
+     "headline": "Southern Co (SONN.N) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xLVl3WnFuSmtJSUlmaGwxaldxUjJ3c2ZMcHZwLTY3OENnQWVzS0tqTnRlclZDYVlWbUFkNmRRaXc1UUVscGp4cjhBZ3hrTGtGZThLbHltekhjMklyRlYxMEVqWkpxSW5DbUp6Qmt3?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T17:27:34+00:00",
+   "note": null,
+   "name": "The Southern Company"
+  },
+  "VIK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viking Holdings Ltd"
   },
   "INCY": {
    "items": [
@@ -973,20 +980,20 @@
    "name": "Critical Metals Corp.",
    "gainer": true
   },
-  "BIII-UN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Black Spade Acquisition III Co",
-   "gainer": true
-  },
   "BDAI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Biddance AI Systems, Inc.",
+   "gainer": true
+  },
+  "COOT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Australian Oilseeds Holdings Li",
    "gainer": true
   },
   "CTW": {
@@ -997,12 +1004,12 @@
    "name": "CTW",
    "gainer": true
   },
-  "COOT": {
+  "BIII-UN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Australian Oilseeds Holdings Li",
+   "name": "Black Spade Acquisition III Co",
    "gainer": true
   },
   "BODI": {
@@ -1029,28 +1036,36 @@
    "name": "The Beachbody Company, Inc.",
    "gainer": true
   },
-  "XRX": {
+  "FLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "BINGEX LIMITED",
+   "gainer": true
+  },
+  "RFL": {
    "items": [
     {
-     "at": "2026-12-24T20:31:47+00:00",
-     "headline": "Why investors are suddenly obsessed with 2 century-old analog brands",
-     "source": "Fox Business",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-investors-suddenly-obsessed-2-203147970.html",
+     "at": "2026-12-28T12:00:00+00:00",
+     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
      "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن إقبال الأفراد على Xerox وKodak بسبب القلق من الهجمات الإلكترونية والرجوع للورق. مفيش إعلان جديد من Xerox نفسها.",
-      "why_en": "About retail traders' interest in Xerox and Kodak amid worries over cyberattacks and a return to paper. There is no new announcement from Xerox itself.",
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
+      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
       "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
+      "at": "2026-12-28T17:11:36+00:00",
       "about": "company"
      }
     }
    ],
    "count": 1,
-   "newest": "2026-12-24T20:31:47+00:00",
+   "newest": "2026-12-28T12:00:00+00:00",
    "note": null,
-   "name": "Xerox Holdings Corporation",
+   "name": "Rafael Holdings, Inc.",
    "gainer": true
   },
   "SPPL": {
@@ -1083,20 +1098,28 @@
    "name": "SIMPPLE LTD.",
    "gainer": true
   },
-  "FLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "BINGEX LIMITED",
-   "gainer": true
-  },
-  "BRLS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Borealis Foods Inc.",
+  "XRX": {
+   "items": [
+    {
+     "at": "2026-12-28T15:30:26+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153026811.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم تداولًا، مش خبر عن الشركة. ومش بتقول سبب الحركة.",
+      "why_en": "A list of the most active stocks, not news about the company. It doesn't say why the stock is moving.",
+      "basis": "headline",
+      "at": "2026-12-22T21:12:30+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T15:30:26+00:00",
+   "note": null,
+   "name": "Xerox Holdings Corporation",
    "gainer": true
   },
   "TII": {
@@ -1105,30 +1128,6 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Titan Mining Corporation",
-   "gainer": true
-  },
-  "RFL": {
-   "items": [
-    {
-     "at": "2026-12-28T12:00:00+00:00",
-     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
-      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:00:00+00:00",
-   "note": null,
-   "name": "Rafael Holdings, Inc.",
    "gainer": true
   },
   "NFE": {
@@ -1170,20 +1169,20 @@
    "name": "New Fortress Energy Inc.",
    "gainer": true
   },
-  "CSAI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Cloudastructure, Inc.",
-   "gainer": true
-  },
   "EHGO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Eshallgo International Inc",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
    "gainer": true
   },
   "BALY": {
@@ -1194,41 +1193,27 @@
    "name": "Bally's Corporation",
    "gainer": true
   },
-  "SDOT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Sadot Group Inc.",
-   "gainer": true
-  },
-  "UAMY": {
+  "TMC": {
    "items": [
     {
-     "at": "2026-12-28T18:10:02+00:00",
-     "headline": "Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lower-antimony-prices-delayed-deliveries-181002331.html"
-    },
-    {
-     "at": "2026-12-25T15:07:37+00:00",
-     "headline": "USA Rare Earth Rose 5% on Christmas Eve Despite a U.S.-China Truce Extension That Sank Rare-Earth Stocks Overnight",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html"
+     "at": "2026-12-26T15:30:00+00:00",
+     "headline": "New to The Street Show #786 Premieres Tonight on Bloomberg Television with SafeSpace Global, Roadzen, CleanGo Innovations and The Metals Company",
+     "source": "ACCESS Newswire",
+     "link": "https://finance.yahoo.com/technology/ai/articles/street-show-786-premieres-tonight-153000703.html"
     }
    ],
-   "count": 2,
-   "newest": "2026-12-28T18:10:02+00:00",
+   "count": 1,
+   "newest": "2026-12-26T15:30:00+00:00",
    "note": null,
-   "name": "United States Antimony Corporat",
+   "name": "TMC the metals company Inc.",
    "gainer": true
   },
-  "LXEH": {
+  "CSAI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Lixiang Education Holding Co., ",
+   "name": "Cloudastructure, Inc.",
    "gainer": true
   },
   "CAN": {
@@ -1255,48 +1240,20 @@
    "name": "Canaan Inc.",
    "gainer": true
   },
-  "UP": {
+  "NLST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
+   "name": "Netlist, Inc.",
    "gainer": true
   },
-  "USAR": {
-   "items": [
-    {
-     "at": "2026-12-28T19:15:40+00:00",
-     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
-    },
-    {
-     "at": "2026-12-28T17:23:48+00:00",
-     "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"
-    },
-    {
-     "at": "2026-12-28T16:23:39+00:00",
-     "headline": "USA Rare Earth Stock Jumps 20% in a Week and Is Still 80% Below Its June High",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-jumps-162339352.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "unclear",
-      "why_ar": "مقال تحليلي عن حركة السهم مش حدث جديد. بيقول إن قاعدة البنتاجون وتوترات الصين مفيش وراهم طلبات من عملاء، وإن الشركة لسه بتخسر من التشغيل.",
-      "why_en": "An analysis of the share move, not a new event. It says no customer orders are tied to the Pentagon rule or China tension, and that the company still has operating losses.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-28T19:15:40+00:00",
-   "note": null,
-   "name": "USA Rare Earth, Inc.",
+  "SDOT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Sadot Group Inc.",
    "gainer": true
   },
   "AREC": {
@@ -1307,6 +1264,14 @@
    "name": "American Resources Corporation",
    "gainer": true
   },
+  "LXEH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lixiang Education Holding Co., ",
+   "gainer": true
+  },
   "TDUP": {
    "items": [],
    "count": 0,
@@ -1315,19 +1280,33 @@
    "name": "ThredUp Inc.",
    "gainer": true
   },
-  "TMC": {
+  "MCHX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Marchex, Inc.",
+   "gainer": true
+  },
+  "UAMY": {
    "items": [
     {
-     "at": "2026-12-26T15:30:00+00:00",
-     "headline": "New to The Street Show #786 Premieres Tonight on Bloomberg Television with SafeSpace Global, Roadzen, CleanGo Innovations and The Metals Company",
-     "source": "ACCESS Newswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/street-show-786-premieres-tonight-153000703.html"
+     "at": "2026-12-28T18:10:02+00:00",
+     "headline": "Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lower-antimony-prices-delayed-deliveries-181002331.html"
+    },
+    {
+     "at": "2026-12-25T15:07:37+00:00",
+     "headline": "USA Rare Earth Rose 5% on Christmas Eve Despite a U.S.-China Truce Extension That Sank Rare-Earth Stocks Overnight",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-26T15:30:00+00:00",
+   "count": 2,
+   "newest": "2026-12-28T18:10:02+00:00",
    "note": null,
-   "name": "TMC the metals company Inc.",
+   "name": "United States Antimony Corporat",
    "gainer": true
   }
  }
