@@ -2000,7 +2000,7 @@ async function analyzeOne() {
     state.boardPublished = j.published ?? ((j.stocks || []).length || state.boardPublished || null);
     /* Gainers وLosers: البحث في قايمة المود نفسه، مش في قايمة اللونج */
     if (STRAT === "advanced" || STRAT === "fade") {
-      const mv = j.dayMoves || {};
+      const mv = j.dayMoves && !egMovesOld(j.dayMoves) ? j.dayMoves : {};
       const list = STRAT === "fade" ? (mv.losers || []) : (mv.gainers || []);
       const hit = list.find(x => String(x.t || "").toUpperCase() === t);
       state.tab = STRAT === "fade" ? "dfade" : "dlong"; render();   /* الرسم الأول: render بيمسح القايمة، فالنتيجة بتتكتب بعده */
@@ -4827,8 +4827,8 @@ async function egOpenMoves(kind) {
   if (!mv) { box.innerHTML = `<div class="empty"><b>${L("مفيش بيانات مصرية منشورة.", "No Egyptian data published.")}</b></div>`; return; }
   const cur = CUR("EGX");
   const head = `<p class="small">${L(`من افتتاح الجلسة · بيانات ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · بتتأخر 15 دقيقة`, `From the session open · data ${dayTxt(j.generated_at) || esc(mv.dataTime || "—")} · 15-minute delay`)}</p>`;
-  if (mv.stale) {
-    box.innerHTML = head + `<div class="empty"><b>${L("البيانات لسه على جلسة قديمة — مفيش قايمة النهارده", "The data is still on an older session — no list for today")}</b><br>${esc(mv.note || "")}</div>`;
+  if (egMovesOld(mv)) {
+    box.innerHTML = head + `<div class="empty"><b>${L("البيانات لسه على جلسة قديمة — مفيش قايمة النهارده", "The data is still on an older session — no list for today")}</b><br>${mv.stale ? esc(mv.note || "") : L("القايمة بتتملي بعد أول فحص في الجلسة.", "The list fills after the first scan of the session.")}</div>`;
     return;
   }
   const every = kind === "fade" ? (mv.losers || []) : (mv.gainers || []), list = every.filter(dayFilt);
@@ -4886,6 +4886,11 @@ async function gainersPaper(rows, openNew = true) {
 function dayExpire() {
   for (const k of ["daylong", "dayshort", "dayfade", "daypre", "dayone"]) if (state[k] && BHSession.scanExpired("US", state[k].at)) delete state[k];
 }
+/* الفحص نفسه من النهارده بس السهم أرقامه من جلسة أقدم: أول دقايق بعد الفتح Yahoo لسه بيرجّع قايمة الجلسة اللي فاتت، وقبل الفتح
+   السهم اللي ما اتداولش بيرجع بسعر بعد إقفال الجلسة اللي فاتت. بيترمي قبل القايمة وقبل الصفقة الورقية */
+const dayRowOld = (r, kind) => { const at = kind === "pre" ? Date.parse(r.preTime || "") : r.lastAt; return at > 0 && BHSession.scanExpired("US", at); };
+/* المصري: الملف بيتكتب «مش قديم» وقت الفحص، وبيفضل كده لحد أول فحص في الجلسة اللي بعدها. فبنقارن يومه بالساعة */
+const egMovesOld = mv => !!mv.stale || !(String(mv.dataTime || "").slice(0, 10) >= BHSession.scanSession("EGX", Date.now()));
 /* auto: فحص من غير ما المستخدم يدوس، فمش بيغيّر التاب، ومش بيفتح صفقة ورقية بعد 11 نيويورك على كسر حصل من بدري */
 async function dayScan(kind, auto) {
   if (isEG()) { setStatus("<b>" + L("القايمة محسوبة من افتتاح الجلسة ببيانات TradingView.", "The list is measured from the session open with TradingView data.") + "</b>"); await egOpenMoves(kind === "fade" ? "fade" : "gainers"); return; }
@@ -4897,7 +4902,7 @@ async function dayScan(kind, auto) {
     const r = await ask(kind === "pre" ? preScanPrompt() : kind === "short" ? punchScanPrompt() : momScanPrompt());
     const list = (Array.isArray(r?.stocks) ? r.stocks : []).filter(s => dayTk(s.ticker));
     DAYRAW[kind] = list;
-    const rows = list.map(s => { try { return kind === "pre" ? dayPreRow(r.session === "post" ? Object.assign({}, s, { session: "post" }) : s) : kind === "short" ? maRow(s) : dayLongRow(s); } catch (e) { return null; } }).filter(Boolean);
+    const rows = list.map(s => { try { return kind === "pre" ? dayPreRow(r.session === "post" ? Object.assign({}, s, { session: "post" }) : s) : kind === "short" ? maRow(s) : dayLongRow(s); } catch (e) { return null; } }).filter(x => x && !dayRowOld(x, kind));
     const _scanInfo = { scanned: list.length, universe: (r && r.universe != null) ? r.universe : null };
     if (kind === "pre") {
       const ranked = BHDay.preRank(rows);
