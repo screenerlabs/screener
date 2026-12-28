@@ -4519,7 +4519,10 @@ function punchCard(r, i) {
       <button type="button" data-daylog="short:${i}:paper">${L("صفقة ورقية", "Paper trade")}</button><button type="button" data-daylog="short:${i}:real" class="pri">${L("سجّل صفقة حقيقية", "Log a real trade")}</button>
       <a class="tvl" href="${tvLink(r.t, "US", "5")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div>` : ""}</div>`;
 }
-const maList = every => typeof BHMA === "undefined" ? [] : BHMA.rows((state.boardStocks || state.stocks || []).filter(s => every || dayFilt(Object.assign({}, s, { dv20: BHMA.dollarMax(s) }))), MA.topN);   /* فلتر القيمة بياخد الأكبر من النهارده والمتوسط، زي شرط القايمة */
+/* سهم مؤهل بأرقام جلسة أقدم من الجلسة الجارية (من 4:00 نيويورك لحد أول فحص بعد الفتح) بيختفي: مش دليل إنه بيتحرك النهارده.
+   28 ديسمبر: ASST فضل جنب USAR بأرقام الخميس، وهو يومها حجمه 0.2× وحركته 1% */
+const maOldSess = s => { const d = BHSession.row(s, state.boardSession).chgDate; return d && d < BHSession.scanSession("US", Date.now()) ? d : ""; };
+const maList = every => typeof BHMA === "undefined" ? [] : BHMA.rows((state.boardStocks || state.stocks || []).filter(s => !maOldSess(s)).filter(s => every || dayFilt(Object.assign({}, s, { dv20: BHMA.dollarMax(s) }))), MA.topN);   /* فلتر القيمة بياخد الأكبر من النهارده والمتوسط، زي شرط القايمة */
 const hidNote = k => k > 0 ? `<p class="small down"><b>${L(`${k} سهم مستبعد بفلتر الصفحة: ${filtDesc()}`, `${k} stock(s) hidden by the page filter: ${filtDesc()}`)}</b></p>` : "";
 function punchHTML() {
   const a = state.punch;
@@ -4536,6 +4539,8 @@ function punchHTML() {
   if (!board.length) return head + `<div class="empty"><b>${L("لسه مفيش لوحة منشورة", "No published board yet")}</b>${L("استنى الفحص يجيب البايلود.", "Wait for the scan to fetch the payload.")}</div>`;
   const all = maList(true), list = maList(), hid = all.length - list.length;
   if (all.length && !list.length) return head + hidNote(hid);
+  const oldD = list.length ? "" : BHMA.rows(board, MA.topN).map(maOldSess).sort().pop();
+  if (oldD) return head + `<div class="empty"><b>${L("لسه مفيش أرقام لجلسة النهارده", "No figures for today's session yet")}</b>${L(`أسهم ${sesName(oldD)} اتخفت عشان مش مؤكد إنها بتتحرك النهارده. القايمة بتتملي لوحدها بعد أول فحص بعد الافتتاح.`, `Stocks from the ${sesName(oldD)} are hidden because they are not confirmed as moving today. The list fills by itself after the first scan that follows the open.`)}</div>`;
   if (!list.length) return head + `<div class="empty"><b>${L("مفيش سهم مطابق لشروط النشاط", "No name meets the activity rule")}</b>${L("الشرط: سعر 2$+، قيمة تداول 150 مليون$+ (النهارده أو المتوسط)، حجم 1×+، حركة 3%+ فوق أو تحت. الحجم بيتقارن بمتوسط يوم كامل، فالقايمة بتبقى فاضية أو قصيرة أول الجلسة وبتكتر مع الوقت.", "Rule: $2+ price, $150M+ traded (today or on average), 1x+ relative volume, 3%+ move either way. Volume is compared with a full day's average, so the list is empty or short early in the session and grows through the day.")}</div>`;
   state.dayma = { at: Date.now(), rows: list };   /* الكارت بيرسم من نفس الصفوف، والزرار بيرجعلها بالخطة المنشورة */
   return head + hidNote(hid) + list.map((s, i) => maCard(s, i)).join("")
