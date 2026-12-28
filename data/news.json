@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T20:42:13Z",
+ "generated_at": "2026-12-28T21:23:05Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
-  "phase": "open",
+  "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T20:42:13Z"
+  "fetchedAt": "2026-12-28T21:23:05Z"
  },
- "updated": "2026-12-28T15:42:13.873506-05:00",
+ "updated": "2026-12-28T16:23:05.712535-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -52,6 +52,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
+  },
+  "PAYO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Payoneer Global Inc."
   },
   "ADC": {
    "items": [],
@@ -245,6 +252,13 @@
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
   },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
+  },
   "OGE": {
    "items": [],
    "count": 0,
@@ -259,40 +273,12 @@
    "note": "no news in the last 7 days",
    "name": "Cousins Properties Incorporated"
   },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
-  },
   "XEL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Xcel Energy Inc."
-  },
-  "RDN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
-  },
-  "SHC": {
-   "items": [
-    {
-     "at": "2026-12-22T05:02:59+00:00",
-     "headline": "Sotera Health Company (SHC.O) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtbzNhUmctT0ZuTHlJZ0g0eEtkRFFkZ1htdVc2dmstY2dTU0RBUk1fMTRyVTZZR3V5ek54elRGT0xIa2hON0RmYzloYUFJRTJibDc3RmIzVTdfdkdRYzBQeE5hcWRPSDRaSHNzaQ?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T05:02:59+00:00",
-   "note": null,
-   "name": "Sotera Health Company"
   },
   "XOM": {
    "items": [
@@ -363,24 +349,9 @@
       "at": "2026-12-28T15:26:36+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-21T21:03:08+00:00",
-     "headline": "Vertex Says Myotonic Dystrophy Drug VX-670 Showed No Splicing Correction At Doses Up To 8 Mg/Kg; 12 Mg/Kg Dose Showed 38.6% Mean Correction",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64360899/vertex-says-myotonic-dystrophy-drug-vx-670-showed-no-splicing-correction-doses-8-mg-kg-12-mg-kg-dose",
-     "ai": {
-      "imp": "high",
-      "dir": "unclear",
-      "why_ar": "نتيجة مختلطة لدوا VX-670: مفيش تصحيح لحد جرعة 8 مجم/كجم، ومتوسط 38.6% عند جرعة 12. تحسّن المرضى والأمان مش مذكورين.",
-      "why_en": "Mixed data for VX-670: no correction at doses up to 8 mg/kg, but a 38.6% average at 12 mg/kg. Patient benefit and safety are not stated.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-27T22:36:02+00:00",
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
@@ -452,65 +423,35 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "ZTO": {
+  "RDN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Radian Group Inc."
   },
-  "GILD": {
+  "SHC": {
    "items": [
     {
-     "at": "2026-12-25T11:20:03+00:00",
-     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "at": "2026-12-22T05:02:59+00:00",
+     "headline": "Sotera Health Company (SHC.O) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtbzNhUmctT0ZuTHlJZ0g0eEtkRFFkZ1htdVc2dmstY2dTU0RBUk1fMTRyVTZZR3V5ek54elRGT0xIa2hON0RmYzloYUFJRTJibDc3RmIzVTdfdkdRYzBQeE5hcWRPSDRaSHNzaQ?oc=5",
      "ai": {
       "imp": "routine",
       "dir": "none",
-      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
-      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "why_ar": "دي صفحة سعر وأخبار سهم سوتيرا هيلث على رويترز، مش خبر. العنوان مفيهوش أي حدث جديد.",
+      "why_en": "This is Reuters' stock price and news page for Sotera Health, not a news story. The headline reports no new event.",
       "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T03:37:54+00:00",
-     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
-      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T17:33:54+00:00",
-     "headline": "Gilead gains approval of CAR T therapy anito-cel for multiple myeloma",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "الشركة أخدت موافقة على علاج anito-cel لسرطان المايلوما المتعددة، وده يفتح باب بيع علاج جديد. العنوان مش بيقول حجم المبيعات المتوقع.",
-      "why_en": "Gilead won approval for anito-cel, a cell therapy for multiple myeloma, so it can sell a new treatment. The headline gives no sales estimate.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
+      "at": "2026-12-28T21:11:20+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 5,
-   "newest": "2026-12-25T11:20:03+00:00",
+   "count": 1,
+   "newest": "2026-12-22T05:02:59+00:00",
    "note": null,
-   "name": "Gilead Sciences, Inc."
+   "name": "Sotera Health Company"
   },
   "VMRK": {
    "items": [],
@@ -533,6 +474,13 @@
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
   },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
+  },
   "DXCM": {
    "items": [],
    "count": 0,
@@ -546,6 +494,27 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Monster Beverage Corporation"
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
+  "FR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "First Industrial Realty Trust, Inc."
+  },
+  "HON": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Honeywell International Inc."
   },
   "OKE": {
    "items": [],
@@ -607,13 +576,6 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
   "LNT": {
    "items": [
     {
@@ -637,33 +599,12 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
-  "FR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "First Industrial Realty Trust, Inc."
-  },
-  "HON": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Honeywell International Inc."
-  },
   "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Linde plc"
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
   },
   "BMRN": {
    "items": [],
@@ -672,12 +613,65 @@
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
   },
-  "EMR": {
+  "GILD": {
+   "items": [
+    {
+     "at": "2026-12-25T11:20:03+00:00",
+     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T03:37:54+00:00",
+     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
+      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T17:33:54+00:00",
+     "headline": "Gilead gains approval of CAR T therapy anito-cel for multiple myeloma",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4685866-gilead-gains-approval-car-t-therapy-anito-cel-multiple-myeloma?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "الشركة أخدت موافقة على علاج anito-cel لسرطان المايلوما المتعددة، وده يفتح باب بيع علاج جديد. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Gilead won approval for anito-cel, a cell therapy for multiple myeloma, so it can sell a new treatment. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-25T11:20:03+00:00",
+   "note": null,
+   "name": "Gilead Sciences, Inc."
+  },
+  "CHD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Emerson Electric Co."
+   "name": "Church & Dwight Co., Inc."
   },
   "VNO": {
    "items": [],
@@ -716,6 +710,13 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
   "UNP": {
    "items": [
     {
@@ -738,6 +739,20 @@
    "newest": "2026-12-23T15:43:26+00:00",
    "note": null,
    "name": "Union Pacific Corporation"
+  },
+  "NEE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NextEra Energy, Inc."
+  },
+  "TOST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Toast, Inc."
   },
   "HIG": {
    "items": [
@@ -777,13 +792,6 @@
    "note": null,
    "name": "The Hartford Insurance Group, Inc."
   },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
   "HALO": {
    "items": [],
    "count": 0,
@@ -791,12 +799,12 @@
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
   },
-  "NEE": {
+  "HSIC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "NextEra Energy, Inc."
+   "name": "Henry Schein, Inc."
   },
   "MDLZ": {
    "items": [
@@ -821,61 +829,12 @@
    "note": null,
    "name": "Mondelez International, Inc."
   },
-  "TOST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
-  },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
-  "BBVA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
-  },
   "BNY": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
-  },
-  "CZR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:39:00+00:00",
-     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T17:39:00+00:00",
-   "note": null,
-   "name": "Caesars Entertainment, Inc."
-  },
-  "SO": {
-   "items": [
-    {
-     "at": "2026-12-22T17:27:34+00:00",
-     "headline": "Southern Co (SONN.N) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xLVl3WnFuSmtJSUlmaGwxaldxUjJ3c2ZMcHZwLTY3OENnQWVzS0tqTnRlclZDYVlWbUFkNmRRaXc1UUVscGp4cjhBZ3hrTGtGZThLbHltekhjMklyRlYxMEVqWkpxSW5DbUp6Qmt3?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T17:27:34+00:00",
-   "note": null,
-   "name": "The Southern Company"
   },
   "VIK": {
    "items": [],
@@ -950,13 +909,31 @@
      "at": "2026-12-28T19:15:40+00:00",
      "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
      "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
+     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "خبر عن قطاع المعادن النادرة: الصين بتدرس حظر تصدير ممكن يفيد المنتجين برّاها. لسه تهديد مش قرار، والمقال بيفكّر إن موجات زي دي قبل كده انتهت وحش.",
+      "why_en": "Sector news: China is weighing a rare-earth export ban, which could help producers elsewhere. It is a threat, not a decision, and the article notes a past rush ended badly.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-28T17:23:48+00:00",
      "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر أساسًا عن شركة USA Rare Earth وصندوق للقطاع، مع كلام إن الصين بتدرس قيود تصدير لسه ماتقررتش. مفيش حدث جديد عند كريتيكال ميتالز نفسها.",
+      "why_en": "Mainly about USA Rare Earth and a sector fund, as China weighs export limits that are not decided. There is no new event at Critical Metals itself.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-28T15:30:26+00:00",
@@ -988,14 +965,6 @@
    "name": "Biddance AI Systems, Inc.",
    "gainer": true
   },
-  "COOT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Australian Oilseeds Holdings Li",
-   "gainer": true
-  },
   "CTW": {
    "items": [],
    "count": 0,
@@ -1010,6 +979,38 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Black Spade Acquisition III Co",
+   "gainer": true
+  },
+  "COOT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Australian Oilseeds Holdings Li",
+   "gainer": true
+  },
+  "FFR": {
+   "items": [
+    {
+     "at": "2026-12-28T13:30:00+00:00",
+     "headline": "FF EAI Robotics (FFR) Accelerates Its Embodied AI Ecosystem with CES 2027 Product Debuts, Landmark Education Partnership and U.S. Factory Pilot Production",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/technology/ai/articles/ff-eai-robotics-ffr-accelerates-133000406.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "الشركة بدأت إنتاج تجريبي في مصنع روبوتات بأمريكا، واتفقت مع منطقة مدارس، وهتعرض منتجات في يناير. ده تحديث من الشركة نفسها، ومفيش قيمة مالية للشراكة في العنوان.",
+      "why_en": "The company began pilot production at a US robot factory, partnered with a school district and will show products in January. This is its own update, and the headline gives no deal value.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:30:00+00:00",
+   "note": null,
+   "name": "FF EAI Robotics Ecosystem Inc.",
    "gainer": true
   },
   "BODI": {
@@ -1044,60 +1045,6 @@
    "name": "BINGEX LIMITED",
    "gainer": true
   },
-  "RFL": {
-   "items": [
-    {
-     "at": "2026-12-28T12:00:00+00:00",
-     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
-      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:00:00+00:00",
-   "note": null,
-   "name": "Rafael Holdings, Inc.",
-   "gainer": true
-  },
-  "SPPL": {
-   "items": [
-    {
-     "at": "2026-12-28T17:10:48+00:00",
-     "headline": "Simpple Developing AI Model-as-a-Service Platform; Shares Rise",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-developing-ai-model-platform-171048262.html"
-    },
-    {
-     "at": "2026-12-28T11:10:00+00:00",
-     "headline": "SIMPPLE Ltd. Announces Commencement of AI Platform Development through U.S. Subsidiary VectNex Inc.",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-ltd-announces-commencement-ai-111000289.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الشركة بدأت تطوّر منصة ذكاء اصطناعي، وناوية تحوّل شغلها ليها من الربع التاني 2027. المشروع لسه في أوله، والجزء اللي اتقرى مفيهوش إيرادات متوقعة.",
-      "why_en": "The company is starting to develop an AI platform and aims to shift its business to it from Q2 2027. It is early, and the part read gives no expected revenue.",
-      "basis": "article",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-28T17:10:48+00:00",
-   "note": null,
-   "name": "SIMPPLE LTD.",
-   "gainer": true
-  },
   "XRX": {
    "items": [
     {
@@ -1122,12 +1069,67 @@
    "name": "Xerox Holdings Corporation",
    "gainer": true
   },
-  "TII": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Titan Mining Corporation",
+  "SPPL": {
+   "items": [
+    {
+     "at": "2026-12-28T17:10:48+00:00",
+     "headline": "Simpple Developing AI Model-as-a-Service Platform; Shares Rise",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-developing-ai-model-platform-171048262.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "سيمبل بتطوّر منصة بتقدم نماذج ذكاء اصطناعي كخدمة. لسه في مرحلة التطوير، والعنوان مش بيقول التكلفة ولا العملاء ولا الإيرادات المتوقعة.",
+      "why_en": "Simpple is developing a platform that offers AI models as a service. It is still in development, and the headline gives no cost, customers or expected revenue.",
+      "basis": "headline",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-28T11:10:00+00:00",
+     "headline": "SIMPPLE Ltd. Announces Commencement of AI Platform Development through U.S. Subsidiary VectNex Inc.",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-ltd-announces-commencement-ai-111000289.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الشركة بدأت تطوّر منصة ذكاء اصطناعي، وناوية تحوّل شغلها ليها من الربع التاني 2027. المشروع لسه في أوله، والجزء اللي اتقرى مفيهوش إيرادات متوقعة.",
+      "why_en": "The company is starting to develop an AI platform and aims to shift its business to it from Q2 2027. It is early, and the part read gives no expected revenue.",
+      "basis": "article",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T17:10:48+00:00",
+   "note": null,
+   "name": "SIMPPLE LTD.",
+   "gainer": true
+  },
+  "RFL": {
+   "items": [
+    {
+     "at": "2026-12-28T12:00:00+00:00",
+     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
+      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:00:00+00:00",
+   "note": null,
+   "name": "Rafael Holdings, Inc.",
    "gainer": true
   },
   "NFE": {
@@ -1177,6 +1179,22 @@
    "name": "Eshallgo International Inc",
    "gainer": true
   },
+  "CSAI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Cloudastructure, Inc.",
+   "gainer": true
+  },
+  "LXEH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lixiang Education Holding Co., ",
+   "gainer": true
+  },
   "UP": {
    "items": [],
    "count": 0,
@@ -1185,21 +1203,22 @@
    "name": "Wheels Up Experience Inc.",
    "gainer": true
   },
-  "BALY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Bally's Corporation",
-   "gainer": true
-  },
   "TMC": {
    "items": [
     {
      "at": "2026-12-26T15:30:00+00:00",
      "headline": "New to The Street Show #786 Premieres Tonight on Bloomberg Television with SafeSpace Global, Roadzen, CleanGo Innovations and The Metals Company",
      "source": "ACCESS Newswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/street-show-786-premieres-tonight-153000703.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/street-show-786-premieres-tonight-153000703.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "إعلان عن حلقة تلفزيونية مدفوعة فيها المدير المالي لشركة ذا ميتالز كومباني مع 3 شركات تانية. ده ترويج ومفيهوش حدث جديد للشركة.",
+      "why_en": "An announcement of a sponsored TV show featuring The Metals Company's CFO and three other companies. It is promotion, with no new company event.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
@@ -1208,12 +1227,28 @@
    "name": "TMC the metals company Inc.",
    "gainer": true
   },
-  "CSAI": {
+  "NLST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Cloudastructure, Inc.",
+   "name": "Netlist, Inc.",
+   "gainer": true
+  },
+  "AREC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "American Resources Corporation",
+   "gainer": true
+  },
+  "MCHX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Marchex, Inc.",
    "gainer": true
   },
   "CAN": {
@@ -1240,38 +1275,6 @@
    "name": "Canaan Inc.",
    "gainer": true
   },
-  "NLST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Netlist, Inc.",
-   "gainer": true
-  },
-  "SDOT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Sadot Group Inc.",
-   "gainer": true
-  },
-  "AREC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "American Resources Corporation",
-   "gainer": true
-  },
-  "LXEH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Lixiang Education Holding Co., ",
-   "gainer": true
-  },
   "TDUP": {
    "items": [],
    "count": 0,
@@ -1280,33 +1283,59 @@
    "name": "ThredUp Inc.",
    "gainer": true
   },
-  "MCHX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Marchex, Inc.",
-   "gainer": true
-  },
   "UAMY": {
    "items": [
     {
      "at": "2026-12-28T18:10:02+00:00",
      "headline": "Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)",
      "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lower-antimony-prices-delayed-deliveries-181002331.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lower-antimony-prices-delayed-deliveries-181002331.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "صندوق استثمار كتب في خطاب الربع التالت إن سعر الأنتيمون الأقل وتأخر التسليم أضعفوا الشركة، وإنه قلل حصته. خفض توقعات إيرادات 2026 مذكور كحاجة حصلت قبل كده.",
+      "why_en": "A fund's third-quarter letter says lower antimony prices and late deliveries hurt the company, and that it cut its stake. The lowered 2026 revenue guidance it cites is not new.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-25T15:07:37+00:00",
      "headline": "USA Rare Earth Rose 5% on Christmas Eve Despite a U.S.-China Truce Extension That Sank Rare-Earth Stocks Overnight",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر أساسًا عن USA Rare Earth والقطاع بعد مد الهدنة التجارية بين أمريكا والصين. يونايتد ستيتس أنتيموني مذكورة بشكل عابر ومفيش حدث جديد عندها.",
+      "why_en": "Mainly about USA Rare Earth and the sector after the US-China trade truce was extended. United States Antimony is only mentioned in passing, with no new event.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 2,
    "newest": "2026-12-28T18:10:02+00:00",
    "note": null,
    "name": "United States Antimony Corporat",
+   "gainer": true
+  },
+  "VELO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Velo3D, Inc.",
+   "gainer": true
+  },
+  "BALY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Bally's Corporation",
    "gainer": true
   }
  }
