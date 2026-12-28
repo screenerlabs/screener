@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T14:06:43Z",
+ "generated_at": "2026-12-28T15:12:37Z",
  "dataSession": {
   "market": "US",
-  "date": "2026-12-24",
-  "phase": "premarket",
+  "date": "2026-12-28",
+  "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T14:06:43Z"
+  "fetchedAt": "2026-12-28T15:12:37Z"
  },
- "updated": "2026-12-28T09:06:43.360124-05:00",
+ "updated": "2026-12-28T10:12:37.662538-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -16,12 +16,28 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "VLTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Veralto Corporation"
+  "EW": {
+   "items": [
+    {
+     "at": "2026-12-22T16:52:14+00:00",
+     "headline": "Mizuho Maintains Outperform on Edwards Lifesciences, Raises Price Target to $125",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64381886/mizuho-maintains-outperform-edwards-lifesciences-raises-price-target-125",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "بنك Mizuho رفع السعر المستهدف لـ 125 دولار وساب تقييمه الإيجابي زي ما هو. ده رأي محلل، مش خبر من الشركة نفسها.",
+      "why_en": "Mizuho raised its price target to $125 and kept its positive rating. This is an analyst's view, not news from the company.",
+      "basis": "headline",
+      "at": "2026-12-22T21:12:30+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T16:52:14+00:00",
+   "note": null,
+   "name": "Edwards Lifesciences Corporation"
   },
   "KIM": {
    "items": [],
@@ -30,19 +46,52 @@
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
   },
-  "ADC": {
+  "CUBE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Agree Realty Corporation"
+   "name": "CubeSmart"
   },
-  "ED": {
+  "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
+   "name": "Brixmor Property Group Inc."
+  },
+  "CTRE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CareTrust REIT, Inc."
+  },
+  "CB": {
+   "items": [
+    {
+     "at": "2026-12-22T14:54:37+00:00",
+     "headline": "Chubb to acquire Central America-based insurer for ~$1.2B",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4685727-chubb-to-acquire-central-america-based-insurer-for-12b?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-22T14:27:59+00:00",
+     "headline": "Chubb To Acquire ASSA Seguros For $1.2 Bln In Cash",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/chubb-acquire-assa-seguros-12-bln-cash"
+    },
+    {
+     "at": "2026-12-22T14:00:45+00:00",
+     "headline": "Chubb To Acquire Central America's ASSA Seguros For Approximately $1.2B In Cash, Expanding Latin American Insurance Business",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64371624/chubb-acquire-central-america-s-assa-seguros-approximately-1-2b-cash-expanding-latin-american-insura"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-22T14:54:37+00:00",
+   "note": null,
+   "name": "Chubb Limited"
   },
   "ALL": {
    "items": [],
@@ -51,112 +100,19 @@
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
   },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
   "RPRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Royalty Pharma plc"
-  },
-  "TTE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TotalEnergies SE"
-  },
-  "D": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
-  },
-  "VRNS": {
-   "items": [
-    {
-     "at": "2026-12-22T21:29:35+00:00",
-     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
-      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T21:29:35+00:00",
-   "note": null,
-   "name": "Varonis Systems, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "VRTX": {
-   "items": [
-    {
-     "at": "2026-12-27T22:36:02+00:00",
-     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay"
-    },
-    {
-     "at": "2026-12-22T13:05:07+00:00",
-     "headline": "38.6% Splicing Correction Puts Vertex Back in DM1 Conversation",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/biotech/26/12/64369739/38-6-splicing-correction-puts-vertex-back-in-dm1-conversation"
-    },
-    {
-     "at": "2026-12-21T21:03:08+00:00",
-     "headline": "Vertex Says Myotonic Dystrophy Drug VX-670 Showed No Splicing Correction At Doses Up To 8 Mg/Kg; 12 Mg/Kg Dose Showed 38.6% Mean Correction",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64360899/vertex-says-myotonic-dystrophy-drug-vx-670-showed-no-splicing-correction-doses-8-mg-kg-12-mg-kg-dose"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-27T22:36:02+00:00",
-   "note": null,
-   "name": "Vertex Pharmaceuticals Incorporated"
-  },
-  "XEL": {
-   "items": [
-    {
-     "at": "2026-12-21T17:00:58+00:00",
-     "headline": "Trump administration orders Sherco coal plant unit to keep operating beyond planned Dec. 31 closure - MPR News",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaXdEUUdLaFRvMmR1SHh2X1l5aXBNSXVpVlJDcXJ1MlJMaTU5bldvdkc4U2VMdW1xU1ZjaGxQekxMMS1TaTduakt5emxld3hyRkUtSEZNbkt3YnBWRzFUS2xPVXNMcFlPTDNFU3pCaHhZT2tOSTEza29md1hqVUV4akU5b0FEOFBRLVFlS0U1OG5UcUlPQ0xfVXptU3BmSlY0NGhYcVBUcw?oc=5",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "قرار حكومي بتشغيل محطة فحم كانت هتقفل. الأثر حسب مين هيتحمل التكلفة.",
-      "why_en": "A government order keeps a coal unit running past its closure date. The effect depends on who pays the cost.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-21T17:00:58+00:00",
-   "note": null,
-   "name": "Xcel Energy Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
   },
   "BAM": {
    "items": [
@@ -184,6 +140,146 @@
    "note": null,
    "name": "Brookfield Asset Management Ltd."
   },
+  "CART": {
+   "items": [
+    {
+     "at": "2026-12-22T16:35:44+00:00",
+     "headline": "DOJ asks for more info on DoorDash/Instacart deal -- report",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4685835-doj-asks-for-more-info-on-doordashinstacart-deal---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "high",
+      "dir": "down",
+      "why_ar": "تقرير بيقول إن وزارة العدل الأمريكية طلبت معلومات زيادة عن صفقة DoorDash وInstacart. ده ممكن يأخر الصفقة، بس العنوان مش بيقول إنها اترفضت.",
+      "why_en": "A report says the US Justice Department asked for more information on the DoorDash/Instacart deal. That could slow the deal, but the headline does not say it was blocked.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T16:35:44+00:00",
+   "note": null,
+   "name": "Maplebear Inc."
+  },
+  "REXR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Rexford Industrial Realty, Inc."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
+  "D": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Dominion Energy, Inc."
+  },
+  "LNT": {
+   "items": [
+    {
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T13:03:58+00:00",
+   "note": null,
+   "name": "Alliant Energy Corporation"
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "VRNS": {
+   "items": [
+    {
+     "at": "2026-12-28T14:33:29+00:00",
+     "headline": "Proofpoint Completes $6.3B Acquisition Of Varonis",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64448545/proofpoint-completes-6-3b-acquisition-varonis"
+    },
+    {
+     "at": "2026-12-22T21:29:35+00:00",
+     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
+      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
+      "basis": "headline",
+      "at": "2026-12-23T13:11:10+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T14:33:29+00:00",
+   "note": null,
+   "name": "Varonis Systems, Inc."
+  },
+  "XEL": {
+   "items": [
+    {
+     "at": "2026-12-21T17:00:58+00:00",
+     "headline": "Trump administration orders Sherco coal plant unit to keep operating beyond planned Dec. 31 closure - MPR News",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaXdEUUdLaFRvMmR1SHh2X1l5aXBNSXVpVlJDcXJ1MlJMaTU5bldvdkc4U2VMdW1xU1ZjaGxQekxMMS1TaTduakt5emxld3hyRkUtSEZNbkt3YnBWRzFUS2xPVXNMcFlPTDNFU3pCaHhZT2tOSTEza29md1hqVUV4akU5b0FEOFBRLVFlS0U1OG5UcUlPQ0xfVXptU3BmSlY0NGhYcVBUcw?oc=5",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "قرار حكومي بتشغيل محطة فحم كانت هتقفل. الأثر حسب مين هيتحمل التكلفة.",
+      "why_en": "A government order keeps a coal unit running past its closure date. The effect depends on who pays the cost.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T17:00:58+00:00",
+   "note": null,
+   "name": "Xcel Energy Inc."
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
   "XOM": {
    "items": [
     {
@@ -210,40 +306,38 @@
    "note": null,
    "name": "ExxonMobil Holdings Corporation"
   },
+  "VRTX": {
+   "items": [
+    {
+     "at": "2026-12-27T22:36:02+00:00",
+     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay"
+    },
+    {
+     "at": "2026-12-22T13:05:07+00:00",
+     "headline": "38.6% Splicing Correction Puts Vertex Back in DM1 Conversation",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/biotech/26/12/64369739/38-6-splicing-correction-puts-vertex-back-in-dm1-conversation"
+    },
+    {
+     "at": "2026-12-21T21:03:08+00:00",
+     "headline": "Vertex Says Myotonic Dystrophy Drug VX-670 Showed No Splicing Correction At Doses Up To 8 Mg/Kg; 12 Mg/Kg Dose Showed 38.6% Mean Correction",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64360899/vertex-says-myotonic-dystrophy-drug-vx-670-showed-no-splicing-correction-doses-8-mg-kg-12-mg-kg-dose"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-27T22:36:02+00:00",
+   "note": null,
+   "name": "Vertex Pharmaceuticals Incorporated"
+  },
   "PLD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
-  },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AvalonBay Communities, Inc."
   },
   "REG": {
    "items": [],
@@ -296,19 +390,33 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "OKE": {
+  "MNST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
+   "name": "Monster Beverage Corporation"
   },
-  "MRK": {
+  "VMRK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Merck & Co., Inc."
+   "name": "AvalonBay Communities, Inc."
+  },
+  "GMAB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Genmab A/S"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
   },
   "DXCM": {
    "items": [],
@@ -317,79 +425,33 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
-  "HALO": {
+  "OKE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
+   "name": "ONEOK, Inc."
   },
-  "CUBE": {
+  "HST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CubeSmart"
+   "name": "Host Hotels & Resorts, Inc."
   },
-  "SAP": {
-   "items": [
-    {
-     "at": "2026-12-22T12:58:39+00:00",
-     "headline": "SAP Stock Ticks Up as Software Giant Enters Exclusive Talks for AI Excel Rival Pigment - TipRanks",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaTd5SFFNaUttMlJjTGFqY0Y3cXgzdWhBY3l6WnhxTUxTU3JLSXhjWnFKMDNpRU5IYXlIdzVqNlZINWZmTy1hSXJNMllUYjJrUG1PY1lYQnNNc3J6am84LTluLTkwTlhfNFZIYTR1V0VvNDNhTHdUS2VXQ1c4WGhEUWt2T1I1ZVNmckUyWHJGZHZTU0xwdFgxVTJjUllKUVlxeXg5aF9pOUFuTFdZWS1hZGZwcms1UmM?oc=5",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "SAP دخلت مفاوضات حصرية مع Pigment، شركة ذكاء اصطناعي بتنافس Excel. دي لسه مفاوضات مش اتفاق نهائي، والعنوان مش بيقول السعر.",
-      "why_en": "SAP entered exclusive talks for Pigment, an AI rival to Excel. These are talks, not a final agreement, and the headline gives no price.",
-      "basis": "headline",
-      "at": "2026-12-25T21:11:19+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T09:57:10+00:00",
-     "headline": "SAP Eyes AI Planning Platform Used by Anthropic and Uber",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m-a/26/12/64366453/sap-eyes-ai-planning-platform-used-by-anthropic-and-uber",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "SAP مهتمة بمنصة تخطيط بالذكاء الاصطناعي بتستخدمها Anthropic وUber. العنوان مش بيقول السعر ولا إن فيه اتفاق نهائي.",
-      "why_en": "SAP is interested in an AI planning platform used by Anthropic and Uber. The headline gives no price and does not say a deal is final.",
-      "basis": "headline",
-      "at": "2026-12-25T21:11:19+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T08:19:58+00:00",
-     "headline": "SAP in talks to acquire AI planning firm Pigment",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/stock-market-news/sap-in-talks-to-acquire-ai-planning-firm-pigment-93CH-5099661",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "SAP بتتفاوض على شراء Pigment، شركة تخطيط بالذكاء الاصطناعي. الصفقة لسه ما اتأكدتش، والعنوان مش بيقول قيمتها.",
-      "why_en": "SAP is in talks to buy Pigment, an AI planning firm. The deal is not confirmed, and the headline does not give its value.",
-      "basis": "headline",
-      "at": "2026-12-25T21:11:19+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-22T12:58:39+00:00",
-   "note": null,
-   "name": "SAP SE"
-  },
-  "PFGC": {
+  "FR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+   "name": "First Industrial Realty Trust, Inc."
+  },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "LIN": {
    "items": [],
@@ -451,12 +513,19 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "TOST": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [
@@ -511,6 +580,34 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
+  "EMR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Emerson Electric Co."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "VNO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vornado Realty Trust"
+  },
+  "ORI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Old Republic International Corporation"
+  },
   "HLT": {
    "items": [
     {
@@ -534,12 +631,35 @@
    "note": null,
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "EMR": {
+  "UNP": {
+   "items": [
+    {
+     "at": "2026-12-23T15:43:26+00:00",
+     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
+      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T15:43:26+00:00",
+   "note": null,
+   "name": "Union Pacific Corporation"
+  },
+  "TOST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Emerson Electric Co."
+   "name": "Toast, Inc."
   },
   "INCY": {
    "items": [
@@ -594,39 +714,6 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
-  },
-  "SN": {
-   "items": [
-    {
-     "at": "2026-12-23T22:52:23+00:00",
-     "headline": "Why Did SharkNinja Stock Fall?",
-     "source": "Yahoo_Finance",
-     "link": "https://www.trefis.com/stock/sn/articles/638073/why-did-sharkninja-stock-fall/2026-12-23?.tsrc=rss"
-    },
-    {
-     "at": "2026-12-23T21:38:00+00:00",
-     "headline": "SharkNinja, Inc. Investigation Notice: Levi & Korsinsky Notifies Investors of Pending Investigation Into SharkNinja, Inc. (SN) - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQSDdRN0RTcHpta0UyUHRjSHBWbFlBZndGTERqMm14QlZxVWt6YnJEb0IxcDlZc3E4T3hzSHZhUFJCM3BIaVlyMFo1VDh3aUJKUXhXM2pOX2hXbkRZVUJZbjByd2ZTX3YtUFZrc2NNcnN5UzFMWl9wNkpxTGVCZXdJRWFGSl9BX1ZsbW9MR1BITmEyem0yN1lSUHRQTHhST3pqQTRUZUJ2eHRCME1ad24ydWpmUTdBVDNrWFJ5a05RblF4enAtY3N0NEFwdjFOMmo1bjN4LV9sZGdBbkZlSEZna3VrTHdyem41YVozZzhaYjBKcFpZUWZXQWdBQ1NrUFNIcnNSRA?oc=5"
-    },
-    {
-     "at": "2026-12-23T16:06:47+00:00",
-     "headline": "SharkNinja's CyroGlow inquiry to produce near-term volatility but long-term buying opportunity -- Stifel",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686197-sharkninjas-cyroglow-inquiry-to-produce-near-term-volatility-but-long-term-buying-opportunity---stifel?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-23T22:52:23+00:00",
-   "note": null,
-   "name": "SharkNinja, Inc."
-  },
   "BNY": {
    "items": [],
    "count": 0,
@@ -634,15 +721,14 @@
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
   },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
-  },
   "CRML": {
    "items": [
+    {
+     "at": "2026-12-28T14:13:13+00:00",
+     "headline": "MP Materials Climbs 4% and USA Rare Earth Jumps 8% After Trump Says He’ll Let the China Chip Export Bill Become Law Without His Signature",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-climbs-4-usa-141313053.html"
+    },
     {
      "at": "2026-12-28T12:15:55+00:00",
      "headline": "Top Premarket Gainers",
@@ -654,268 +740,78 @@
      "headline": "USA Rare Earth Rose 5% on Christmas Eve Despite a U.S.-China Truce Extension That Sank Rare-Earth Stocks Overnight",
      "source": "24/7 Wall St.",
      "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html"
-    },
-    {
-     "at": "2026-12-24T17:12:09+00:00",
-     "headline": "Rare earth stocks sink as US-China trade truce extension eases worries of global supply",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/rare-earths-stocks-sink-as-us-china-agree-to-extend-trade-truce-135143195.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "الخبر عن قطاع المعادن النادرة كله: تمديد الهدنة التجارية بين أمريكا والصين قلل القلق على المعروض العالمي. العنوان مش بيذكر Critical Metals بالاسم.",
-      "why_en": "This is about the whole rare earth sector: an extended US-China trade truce eased worries about global supply. The headline does not name Critical Metals.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "other"
-     }
     }
    ],
-   "count": 6,
-   "newest": "2026-12-28T12:15:55+00:00",
+   "count": 4,
+   "newest": "2026-12-28T14:13:13+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "gainer": true
   },
-  "USAR": {
-   "items": [
-    {
-     "at": "2026-12-28T13:28:01+00:00",
-     "headline": "MP Materials vs. USA Rare Earth: Which Rare Earth Stock Is the Better Buy in 2027?",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-vs-usa-rare-132801630.html"
-    },
-    {
-     "at": "2026-12-28T13:26:51+00:00",
-     "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html"
-    },
-    {
-     "at": "2026-12-28T12:57:29+00:00",
-     "headline": "Premarket movers:  Nvidia, Micron fall; USA Rare Earth jumps",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-nvidia-micron-fall-125729311.html"
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-28T13:28:01+00:00",
-   "note": null,
-   "name": "USA Rare Earth, Inc.",
-   "gainer": true
-  },
-  "SGLY": {
+  "BDAI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Compower Ltd.",
+   "name": "Biddance AI Systems, Inc.",
    "gainer": true
   },
-  "CLRB": {
-   "items": [
-    {
-     "at": "2026-12-24T15:30:18+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018665.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم تداولاً، ومفيهاش خبر عن الشركة نفسها.",
-      "why_en": "A list of the most active stocks, with no news about the company itself.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T15:30:18+00:00",
-   "note": null,
-   "name": "Cellectar Biosciences, Inc.",
-   "gainer": true
-  },
-  "XIFR": {
-   "items": [
-    {
-     "at": "2026-12-28T13:51:17+00:00",
-     "headline": "RBC Capital Downgrades XPLR Infrastructure to Sector Perform From Outperform, Price Target $11",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rbc-capital-downgrades-xplr-infrastructure-135117858.html"
-    },
-    {
-     "at": "2026-12-28T13:40:44+00:00",
-     "headline": "XPLR Infrastructure Says Merger Agreement With ACI Includes $58 Million Termination Fee",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-says-merger-agreement-134044964.html"
-    },
-    {
-     "at": "2026-12-28T13:27:29+00:00",
-     "headline": "XPLR Infrastructure CFO Jessica Geoffroy Resigns; Brian Chung Named Successor",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-cfo-jessica-geoffroy-132729685.html"
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-28T13:51:17+00:00",
-   "note": null,
-   "name": "XPLR Infrastructure, LP",
-   "gainer": true
-  },
-  "AXNX": {
+  "NBB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Axonex AI Group Limited",
+   "name": "Nuveen Taxable Municipal Income Fund",
    "gainer": true
   },
-  "WNW": {
-   "items": [
-    {
-     "at": "2026-12-24T15:30:18+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018665.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم تداولاً، ومفيهاش خبر عن الشركة نفسها.",
-      "why_en": "A list of the most active stocks, with no news about the company itself.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T15:30:18+00:00",
-   "note": null,
-   "name": "Meiwu Technology Company Limite",
+  "COOT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Australian Oilseeds Holdings Li",
    "gainer": true
   },
-  "NUCL": {
+  "SPPL": {
    "items": [
     {
-     "at": "2026-12-28T12:30:00+00:00",
-     "headline": "Noble Plains Uranium Announces Signing of Arrangement Agreement with Eagle Nuclear Energy",
-     "source": "TMX Newsfile",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/noble-plains-uranium-announces-signing-123000054.html"
-    },
-    {
-     "at": "2026-12-28T12:30:00+00:00",
-     "headline": "Eagle Nuclear Energy Enters into Definitive Agreement to Acquire Noble Plains Uranium",
+     "at": "2026-12-28T11:10:00+00:00",
+     "headline": "SIMPPLE Ltd. Announces Commencement of AI Platform Development through U.S. Subsidiary VectNex Inc.",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/energy/articles/eagle-nuclear-energy-enters-definitive-123000448.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-ltd-announces-commencement-ai-111000289.html"
     }
    ],
-   "count": 2,
-   "newest": "2026-12-28T12:30:00+00:00",
+   "count": 1,
+   "newest": "2026-12-28T11:10:00+00:00",
    "note": null,
-   "name": "Eagle Nuclear Energy Corp.",
+   "name": "SIMPPLE LTD.",
    "gainer": true
   },
-  "RGP": {
+  "CNDT": {
    "items": [
     {
-     "at": "2026-12-24T21:57:02+00:00",
-     "headline": "Stock Market Today, Dec. 24: Stocks Keep Climbing as Easing Trade Tensions Fuel a Santa Claus Rally",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-24-215702860.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "ملخص لحركة السوق كله. بيذكر إن Resources Connection أعلنت بيع أصول بـ74 مليون دولار، من غير ما يقول إيه الأصول ولا مين المشتري.",
-      "why_en": "A summary of the whole market. It mentions that Resources Connection announced a $74 million asset sale, without saying what is sold or who the buyer is.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
+     "at": "2026-12-28T13:55:00+00:00",
+     "headline": "Conduent Announces an Upsized $225 Million Committed Receivables Sale Facility, Bolstering Liquidity and Cash Flow",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-announces-upsized-225-million-135500559.html"
     },
     {
-     "at": "2026-12-24T17:27:15+00:00",
-     "headline": "Top Midday Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-172715526.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم صعوداً في نص اليوم. العنوان مفيهوش خبر عن الشركة نفسها.",
-      "why_en": "A list of top midday gainers. The headline has no news about the company itself.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-24T21:57:02+00:00",
-   "note": null,
-   "name": "Resources Connection, Inc.",
-   "gainer": true
-  },
-  "MWYN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Marwynn Holdings, Inc.",
-   "gainer": true
-  },
-  "JDZG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "JIADE LIMITED",
-   "gainer": true
-  },
-  "JUNS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Jupiter Neurosciences, Inc.",
-   "gainer": true
-  },
-  "CMRC": {
-   "items": [
+     "at": "2026-12-24T17:54:00+00:00",
+     "headline": "Conduent Completes $70 Million Tolling Sale, Advancing Deleveraging and Portfolio Transformation",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-completes-70-million-tolling-175400450.html"
+    },
     {
-     "at": "2026-12-26T00:11:44+00:00",
-     "headline": "Commerce.com (CMRC) Stock Sees Fair Value Cut As Analysts Align With Take Private Deal",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/commerce-com-cmrc-stock-sees-001144974.html"
+     "at": "2026-12-24T17:13:00+00:00",
+     "headline": "Quarterhill Completes Acquisition of Conduent Tolling Solutions Business",
+     "source": "CNW Group",
+     "link": "https://finance.yahoo.com/news/quarterhill-completes-acquisition-conduent-tolling-171300413.html"
     }
    ],
-   "count": 1,
-   "newest": "2026-12-26T00:11:44+00:00",
+   "count": 4,
+   "newest": "2026-12-28T13:55:00+00:00",
    "note": null,
-   "name": "Commerce.com, Inc. - Series 1",
-   "gainer": true
-  },
-  "AGLT": {
-   "items": [
-    {
-     "at": "2026-12-25T11:52:02+00:00",
-     "headline": "Santa Delivers Big Gains for Agility Robotics (AGLT) Investors",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/santa-delivers-big-gains-agility-115202489.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley ضافت الشركة لقايمتها لأهم 100 شركة روبوتات شبيهة بالبشر. المقال بيفكّر كمان بطلبية سابقة بـ300 مليون دولار.",
-      "why_en": "Morgan Stanley added the company to its Top 100 humanoid robots list. The article also recalls an earlier $300 million order.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T11:52:02+00:00",
-   "note": null,
-   "name": "Agility Robotics, Inc.",
+   "name": "Conduent Incorporated",
    "gainer": true
   },
   "EHGO": {
@@ -926,168 +822,86 @@
    "name": "Eshallgo International Inc",
    "gainer": true
   },
-  "TXMD": {
+  "MWYN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "TherapeuticsMD, Inc.",
+   "name": "Marwynn Holdings, Inc.",
    "gainer": true
   },
-  "EOSE": {
+  "FLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "BINGEX LIMITED",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
+   "gainer": true
+  },
+  "FEDU": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Four Seasons Education (Cayman)",
+   "gainer": true
+  },
+  "MSC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Studio City International Holdi",
+   "gainer": true
+  },
+  "NFE": {
    "items": [
     {
-     "at": "2026-12-28T12:00:00+00:00",
-     "headline": "ETF Winners of Last Week: Rare Earth Rocks",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/etf-winners-last-week-rare-120000357.html"
+     "at": "2026-12-28T14:20:00+00:00",
+     "headline": "New Fortress Energy's FLNG 1 Is Back Online and Producing LNG Offshore Altamira",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/energy/articles/fortress-energys-flng-1-back-142000641.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T14:20:00+00:00",
+   "note": null,
+   "name": "New Fortress Energy Inc.",
+   "gainer": true
+  },
+  "USAR": {
+   "items": [
+    {
+     "at": "2026-12-28T14:13:13+00:00",
+     "headline": "MP Materials Climbs 4% and USA Rare Earth Jumps 8% After Trump Says He’ll Let the China Chip Export Bill Become Law Without His Signature",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-climbs-4-usa-141313053.html"
     },
     {
-     "at": "2026-12-25T02:24:58+00:00",
-     "headline": "Why Eos Energy Enterprises  Stock Soared 17% Higher Today",
+     "at": "2026-12-28T13:33:00+00:00",
+     "headline": "Will the VAC Acquisition Transform Energy Fuels' Growth Outlook?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/energy/articles/vac-acquisition-transform-energy-fuels-133300134.html"
+    },
+    {
+     "at": "2026-12-28T13:28:01+00:00",
+     "headline": "MP Materials vs. USA Rare Earth: Which Rare Earth Stock Is the Better Buy in 2027?",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-eos-energy-enterprises-stock-022458914.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "مشتري التزم ياخد إعفاءات ضريبية من Eos بـ150 إلى 165 مليون دولار، وده بيدعم السيولة. المبلغ النهائي متوقف على الإعفاءات المؤهلة، واسم المشتري مش معلن.",
-      "why_en": "A buyer committed to purchase $150-165 million of Eos's tax credits, which supports its cash. The final sum depends on qualifying credits, and the buyer is unnamed.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-vs-usa-rare-132801630.html"
     }
    ],
-   "count": 2,
-   "newest": "2026-12-28T12:00:00+00:00",
+   "count": 8,
+   "newest": "2026-12-28T14:13:13+00:00",
    "note": null,
-   "name": "Eos Energy Enterprises, Inc.",
-   "gainer": true
-  },
-  "ENVX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Enovix Corporation",
-   "gainer": true
-  },
-  "QXL": {
-   "items": [
-    {
-     "at": "2026-12-28T13:32:00+00:00",
-     "headline": "Quantum X Labs Announces a U.S. Patent Allowance for Its Exclusively Licensed Core AI-Powered Quantum Error Correction Decoder, Following Benchmark Results on Data from Multiple Quantum Hardware Platforms",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-announces-u-133200184.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:32:00+00:00",
-   "note": null,
-   "name": "Quantum X Labs Inc.",
-   "gainer": true
-  },
-  "EVEX": {
-   "items": [
-    {
-     "at": "2026-12-28T13:20:23+00:00",
-     "headline": "The Easy Case For Archer Stock Misses Midnight",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/easy-case-archer-stock-misses-132023439.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:20:23+00:00",
-   "note": null,
-   "name": "Eve Holding, Inc.",
-   "gainer": true
-  },
-  "XRX": {
-   "items": [
-    {
-     "at": "2026-12-24T20:31:47+00:00",
-     "headline": "Why investors are suddenly obsessed with 2 century-old analog brands",
-     "source": "Fox Business",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-investors-suddenly-obsessed-2-203147970.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن إقبال الأفراد على Xerox وKodak بسبب القلق من الهجمات الإلكترونية والرجوع للورق. مفيش إعلان جديد من Xerox نفسها.",
-      "why_en": "About retail traders' interest in Xerox and Kodak amid worries over cyberattacks and a return to paper. There is no new announcement from Xerox itself.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T20:31:47+00:00",
-   "note": null,
-   "name": "Xerox Holdings Corporation",
-   "gainer": true
-  },
-  "XNDU": {
-   "items": [
-    {
-     "at": "2026-12-25T11:49:41+00:00",
-     "headline": "A Christmas Surprise for Xanadu Quantum (XNDU); Shares Jump Double Digits",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/christmas-surprise-xanadu-quantum-xndu-114941157.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "المقال بيربط الحركة بتفاؤل عام بقطاع الحوسبة الكمية، وبيذكر إن Xanadu طوّرت برنامجها PennyLane 2.0. مش بيذكر أي أثر على الإيرادات.",
-      "why_en": "The article cites general optimism about quantum computing and notes Xanadu's PennyLane 2.0 software upgrade. It gives no effect on revenue.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T11:49:41+00:00",
-   "note": null,
-   "name": "Xanadu Quantum Technologies Lim",
-   "gainer": true
-  },
-  "NTH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Nth Cycle Holdings, Inc.",
-   "gainer": true
-  },
-  "SRG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Seritage Growth Properties",
-   "gainer": true
-  },
-  "BTDR": {
-   "items": [
-    {
-     "at": "2026-12-25T08:44:35+00:00",
-     "headline": "Bitdeer’s $65.6M 2025 profit becomes a $179.2M loss under US accounting rules",
-     "source": "Cryptonews",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/bitdeer-65-6m-2025-profit-084435960.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "نتيجة 2025 اتحولت من ربح 65.6 مليون دولار لخسارة 179.2 مليون بعد التحول للمحاسبة الأمريكية. الفرق أساسه طريقة حساب السندات القابلة للتحويل.",
-      "why_en": "The 2025 result went from a $65.6M profit to a $179.2M loss after a switch to US accounting rules. The gap comes mainly from how convertible notes are treated.",
-      "basis": "article",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T08:44:35+00:00",
-   "note": null,
-   "name": "Bitdeer Technologies Group",
+   "name": "USA Rare Earth, Inc.",
    "gainer": true
   }
  }
