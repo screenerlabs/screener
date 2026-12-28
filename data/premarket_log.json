@@ -285,21 +285,59 @@
      "preVolume": null,
      "preVolumeNote": "extended-hours volume is not published by the free source",
      "preFirst": "04:00",
-     "preLast": "09:25"
+     "preLast": "09:25",
+     "open": 4.04,
+     "openGapPct": 15.76,
+     "first5Close": 3.9612,
+     "dayHigh": 4.14,
+     "dayLow": 3.27,
+     "close": 3.73,
+     "rvol5m": 0.84,
+     "confirmed": false,
+     "target": {
+      "res": 4.489,
+      "frame": "1d"
+     },
+     "entryPreOpen": {
+      "entry": 4.01,
+      "exit": 3.8095,
+      "why": "stop",
+      "at": "2026-12-28 09:35:00-05:00",
+      "shares": 124.69,
+      "gross": -25.0,
+      "cost": 3.8,
+      "net": -28.8
+     },
+     "targetAfterConfirm": {
+      "res": 4.489,
+      "frame": "1d"
+     },
+     "entryAfterConfirm": {
+      "entry": 3.9612,
+      "exit": 3.7631,
+      "why": "stop",
+      "at": "2026-12-28 09:35:00-05:00",
+      "shares": 126.22,
+      "gross": -25.0,
+      "cost": 3.81,
+      "net": -28.81
+     },
+     "settled": true
     }
    ],
-   "settled": false,
+   "settled": true,
    "captured_at": "2026-12-28T10:09:30.044103-05:00",
-   "pool": 358
+   "pool": 358,
+   "settled_at": "2026-12-28T17:19:04.160466-05:00"
   }
  ],
- "updated": "2026-12-28T10:09:30.044103-05:00",
- "generated_at": "2026-12-28T15:10:06Z",
+ "updated": "2026-12-28T17:19:04.160466-05:00",
+ "generated_at": "2026-12-28T22:19:31Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
-  "phase": "open",
+  "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T15:10:06Z"
+  "fetchedAt": "2026-12-28T22:19:31Z"
  }
 }
