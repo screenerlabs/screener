@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T16:14:13Z",
+ "generated_at": "2026-12-28T17:15:34Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T16:14:13Z"
+  "fetchedAt": "2026-12-28T17:15:34Z"
  },
- "updated": "2026-12-28T11:14:13.713128-05:00",
+ "updated": "2026-12-28T12:15:34.119313-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -39,6 +39,13 @@
    "note": null,
    "name": "Edwards Lifesciences Corporation"
   },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
+  },
   "CART": {
    "items": [
     {
@@ -61,6 +68,20 @@
    "newest": "2026-12-22T16:35:44+00:00",
    "note": null,
    "name": "Maplebear Inc."
+  },
+  "RDN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Radian Group Inc."
+  },
+  "CTRE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CareTrust REIT, Inc."
   },
   "CB": {
    "items": [
@@ -115,6 +136,13 @@
    "note": null,
    "name": "Chubb Limited"
   },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
+  },
   "ALL": {
    "items": [],
    "count": 0,
@@ -122,32 +150,12 @@
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
   },
-  "HIG": {
-   "items": [
-    {
-     "at": "2026-12-22T14:10:21+00:00",
-     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target"
-    },
-    {
-     "at": "2026-12-22T11:41:01+00:00",
-     "headline": "Hartford Financial stock rating upgraded to Strong Buy by Raymond James on workers’ comp outlook",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/hartford-financial-stock-rating-upgraded-to-strong-buy-by-raymond-james-on-workers-comp-outlook-93CH-5099990"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-22T14:10:21+00:00",
-   "note": null,
-   "name": "The Hartford Insurance Group, Inc."
-  },
-  "KIM": {
+  "RPRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
+   "name": "Royalty Pharma plc"
   },
   "TTE": {
    "items": [],
@@ -163,49 +171,80 @@
    "note": "no news in the last 7 days",
    "name": "Dominion Energy, Inc."
   },
-  "AIG": {
+  "VRNS": {
    "items": [
     {
-     "at": "2026-12-23T23:20:02+00:00",
-     "headline": "AIG's Earnings Call: The Good, the Bad, and the Unknown",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/aigs-earnings-call-good-bad-and-unknown"
+     "at": "2026-12-28T14:33:29+00:00",
+     "headline": "Proofpoint Completes $6.3B Acquisition Of Varonis",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64448545/proofpoint-completes-6-3b-acquisition-varonis",
+     "ai": {
+      "imp": "high",
+      "dir": "unclear",
+      "why_ar": "بروف بوينت خلّصت شراء فارونيس بـ6.3 مليار دولار، يعني الصفقة تمت. العنوان مش بيقول المساهمين هياخدوا كام للسهم.",
+      "why_en": "Proofpoint has completed its $6.3B purchase of Varonis, so the takeover is done. The headline does not give the amount per share.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T21:29:35+00:00",
+     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
+      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
+      "basis": "headline",
+      "at": "2026-12-23T13:11:10+00:00",
+      "about": "company"
+     }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-23T23:20:02+00:00",
+   "count": 2,
+   "newest": "2026-12-28T14:33:29+00:00",
    "note": null,
-   "name": "American International Group, Inc."
+   "name": "Varonis Systems, Inc."
   },
-  "XEL": {
+  "LNT": {
    "items": [
     {
-     "at": "2026-12-21T17:00:58+00:00",
-     "headline": "Trump administration orders Sherco coal plant unit to keep operating beyond planned Dec. 31 closure - MPR News",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaXdEUUdLaFRvMmR1SHh2X1l5aXBNSXVpVlJDcXJ1MlJMaTU5bldvdkc4U2VMdW1xU1ZjaGxQekxMMS1TaTduakt5emxld3hyRkUtSEZNbkt3YnBWRzFUS2xPVXNMcFlPTDNFU3pCaHhZT2tOSTEza29md1hqVUV4akU5b0FEOFBRLVFlS0U1OG5UcUlPQ0xfVXptU3BmSlY0NGhYcVBUcw?oc=5",
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
      "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "قرار حكومي بتشغيل محطة فحم كانت هتقفل. الأثر حسب مين هيتحمل التكلفة.",
-      "why_en": "A government order keeps a coal unit running past its closure date. The effect depends on who pays the cost.",
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
       "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
+      "at": "2026-12-22T17:11:26+00:00",
       "about": "company"
      }
     }
    ],
    "count": 1,
-   "newest": "2026-12-21T17:00:58+00:00",
+   "newest": "2026-12-22T13:03:58+00:00",
    "note": null,
-   "name": "Xcel Energy Inc."
+   "name": "Alliant Energy Corporation"
   },
-  "BILL": {
+  "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "OGE Energy Corp."
+  },
+  "XEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Xcel Energy Inc."
   },
   "BAM": {
    "items": [
@@ -260,12 +299,12 @@
    "note": null,
    "name": "Brookfield Asset Management Ltd."
   },
-  "OGE": {
+  "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
+   "name": "ZTO Express (Cayman) Inc."
   },
   "PLD": {
    "items": [],
@@ -273,13 +312,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
   },
   "XOM": {
    "items": [
@@ -312,24 +344,9 @@
       "at": "2026-12-28T15:26:36+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-21T17:13:23+00:00",
-     "headline": "Prio, PetroChina, TotalEnergies, ExxonMobil win Brazil oil cargo auction - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVUxua2YtUXdzNkU5RzVhamJCN2l2cXktZjlpeEdLWU1WenY1cXk1eEFkeEE2a1VLUk5QQVpKdnJUWnRJZkdFU3pRMzJtNFdTUUgzMF80b3cwVTZjRWNFYlNqcm4tQmdBZmhNMXFlTTliRUNGRmpRTWNxbjZWQ3FLYm4za1BTeFJvUm1URDJnU2hna2p1ZlEtMkIyOHA1cmk2YUJJUUxlTHZzNS0yMFJZdXBTYXIwTFdFTnczN0JB?oc=5",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "إكسون واحدة من كذا شركة كسبت شحنات بترول في مزاد في البرازيل. الكمية والسعر مش مذكورين في العنوان.",
-      "why_en": "Exxon is one of several companies that won oil cargoes in a Brazilian auction. The headline gives no volume or price.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-25T16:45:13+00:00",
    "note": null,
    "name": "ExxonMobil Holdings Corporation"
@@ -387,117 +404,26 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
   "VMRK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
+   "name": "AvalonBay Communities, Inc."
   },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-24T17:05:52+00:00",
-     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
-      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T17:05:52+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
   },
-  "VRNS": {
-   "items": [
-    {
-     "at": "2026-12-28T14:33:29+00:00",
-     "headline": "Proofpoint Completes $6.3B Acquisition Of Varonis",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64448545/proofpoint-completes-6-3b-acquisition-varonis",
-     "ai": {
-      "imp": "high",
-      "dir": "unclear",
-      "why_ar": "بروف بوينت خلّصت شراء فارونيس بـ6.3 مليار دولار، يعني الصفقة تمت. العنوان مش بيقول المساهمين هياخدوا كام للسهم.",
-      "why_en": "Proofpoint has completed its $6.3B purchase of Varonis, so the takeover is done. The headline does not give the amount per share.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T21:29:35+00:00",
-     "headline": "Varonis Shareholders Approve Acquisition By Proofpoint",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64393451/varonis-shareholders-approve-acquisition-proofpoint",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مساهمين فارونيس وافقوا على استحواذ Proofpoint على الشركة، ودي خطوة أساسية لإتمام الصفقة. العنوان مش بيقول السعر ولا ميعاد الإتمام.",
-      "why_en": "Varonis shareholders approved the takeover by Proofpoint, a key step toward closing. The headline does not give the price or the closing date.",
-      "basis": "headline",
-      "at": "2026-12-23T13:11:10+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-28T14:33:29+00:00",
-   "note": null,
-   "name": "Varonis Systems, Inc."
+  "EXEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Exelixis, Inc."
   },
   "LIND": {
    "items": [
@@ -552,12 +478,61 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "SBLK": {
+   "items": [
+    {
+     "at": "2026-12-27T13:31:35+00:00",
+     "headline": "Star Bulk Carriers Corp. (4FAP.MU) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCUHdDS3dwUHJjd3EtRDZpUzdZaVRUWkUteExodkg3NmF6eTBWc1UyaklFc0c2eDNiVUc5ajlhTzhUbFJNQnliOHl4OGFQWVVvMXVXRUJKcVdvTGF5U2Nxd0hWZjZXODB6VmJMTA?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T13:31:35+00:00",
+   "note": null,
+   "name": "Star Bulk Carriers Corp."
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
   "QGEN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Qiagen N.V."
+  },
+  "MFC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Manulife Financial Corporation"
+  },
+  "BBVA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
   },
   "HON": {
    "items": [],
@@ -573,6 +548,59 @@
    "note": "no news in the last 7 days",
    "name": "ONEOK, Inc."
   },
+  "PAYX": {
+   "items": [
+    {
+     "at": "2026-12-24T17:05:52+00:00",
+     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
+      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-24T14:00:13+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
+      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-24T14:22:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T18:11:43+00:00",
+     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
+      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T17:05:52+00:00",
+   "note": null,
+   "name": "Paychex, Inc."
+  },
   "CHD": {
    "items": [],
    "count": 0,
@@ -580,72 +608,19 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "HALO": {
+  "HST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
+   "name": "Host Hotels & Resorts, Inc."
   },
-  "SAP": {
-   "items": [
-    {
-     "at": "2026-12-22T12:58:39+00:00",
-     "headline": "SAP Stock Ticks Up as Software Giant Enters Exclusive Talks for AI Excel Rival Pigment - TipRanks",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaTd5SFFNaUttMlJjTGFqY0Y3cXgzdWhBY3l6WnhxTUxTU3JLSXhjWnFKMDNpRU5IYXlIdzVqNlZINWZmTy1hSXJNMllUYjJrUG1PY1lYQnNNc3J6am84LTluLTkwTlhfNFZIYTR1V0VvNDNhTHdUS2VXQ1c4WGhEUWt2T1I1ZVNmckUyWHJGZHZTU0xwdFgxVTJjUllKUVlxeXg5aF9pOUFuTFdZWS1hZGZwcms1UmM?oc=5",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "SAP دخلت مفاوضات حصرية مع Pigment، شركة ذكاء اصطناعي بتنافس Excel. دي لسه مفاوضات مش اتفاق نهائي، والعنوان مش بيقول السعر.",
-      "why_en": "SAP entered exclusive talks for Pigment, an AI rival to Excel. These are talks, not a final agreement, and the headline gives no price.",
-      "basis": "headline",
-      "at": "2026-12-25T21:11:19+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T09:57:10+00:00",
-     "headline": "SAP Eyes AI Planning Platform Used by Anthropic and Uber",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m-a/26/12/64366453/sap-eyes-ai-planning-platform-used-by-anthropic-and-uber",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "SAP مهتمة بمنصة تخطيط بالذكاء الاصطناعي بتستخدمها Anthropic وUber. العنوان مش بيقول السعر ولا إن فيه اتفاق نهائي.",
-      "why_en": "SAP is interested in an AI planning platform used by Anthropic and Uber. The headline gives no price and does not say a deal is final.",
-      "basis": "headline",
-      "at": "2026-12-25T21:11:19+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T08:19:58+00:00",
-     "headline": "SAP in talks to acquire AI planning firm Pigment",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/stock-market-news/sap-in-talks-to-acquire-ai-planning-firm-pigment-93CH-5099661",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "SAP بتتفاوض على شراء Pigment، شركة تخطيط بالذكاء الاصطناعي. الصفقة لسه ما اتأكدتش، والعنوان مش بيقول قيمتها.",
-      "why_en": "SAP is in talks to buy Pigment, an AI planning firm. The deal is not confirmed, and the headline does not give its value.",
-      "basis": "headline",
-      "at": "2026-12-25T21:11:19+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-22T12:58:39+00:00",
-   "note": null,
-   "name": "SAP SE"
-  },
-  "PFGC": {
+  "DRH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+   "name": "DiamondRock Hospitality Company"
   },
   "CUBE": {
    "items": [],
@@ -654,12 +629,33 @@
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
   },
+  "MLI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Mueller Industries, Inc."
+  },
   "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Linde plc"
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [
@@ -714,40 +710,12 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "EMR": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Emerson Electric Co."
-  },
-  "GEHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "GE HealthCare Technologies Inc."
-  },
-  "TOST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
-  },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
+   "name": "Halozyme Therapeutics, Inc."
   },
   "HLT": {
    "items": [
@@ -795,19 +763,131 @@
    "note": null,
    "name": "Union Pacific Corporation"
   },
+  "NEE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NextEra Energy, Inc."
+  },
+  "TOST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Toast, Inc."
+  },
+  "HIG": {
+   "items": [
+    {
+     "at": "2026-12-22T14:10:21+00:00",
+     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد لأعلى درجة عندها وحطت سعر مستهدف 150 دولار. ده رأي محللين مش حدث من الشركة، والعنوان مش بيقول السبب.",
+      "why_en": "Raymond James raised its rating on The Hartford to its top grade with a $150 target. This is an analyst opinion, not a company event, and the headline gives no reason.",
+      "basis": "headline",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T11:41:01+00:00",
+     "headline": "Hartford Financial stock rating upgraded to Strong Buy by Raymond James on workers’ comp outlook",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/hartford-financial-stock-rating-upgraded-to-strong-buy-by-raymond-james-on-workers-comp-outlook-93CH-5099990",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد بسبب نظرتها لتأمين إصابات العمل. ده رأي محللين، والعنوان مش بيقول تفاصيل النظرة دي.",
+      "why_en": "Raymond James upgraded The Hartford because of its outlook for workers' compensation insurance. This is an analyst opinion, and the headline does not detail that outlook.",
+      "basis": "headline",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-22T14:10:21+00:00",
+   "note": null,
+   "name": "The Hartford Insurance Group, Inc."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "HSIC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Henry Schein, Inc."
+  },
+  "PAYO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Payoneer Global Inc."
+  },
   "MDLZ": {
    "items": [
     {
      "at": "2026-12-22T14:01:03+00:00",
      "headline": "UBS Maintains Neutral on Mondelez International, Lowers Price Target to $70",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371640/ubs-maintains-neutral-mondelez-international-lowers-price-target-70"
+     "link": "https://www.benzinga.com/news/26/12/64371640/ubs-maintains-neutral-mondelez-international-lowers-price-target-70",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "يو بي إس خفضت السعر المستهدف لمونديليز لـ70 دولار وسابت التقييم محايد زي ما هو. العنوان مش بيقول السعر القديم ولا السبب.",
+      "why_en": "UBS cut its price target on Mondelez to $70 and kept its Neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
    "newest": "2026-12-22T14:01:03+00:00",
    "note": null,
    "name": "Mondelez International, Inc."
+  },
+  "CMS": {
+   "items": [
+    {
+     "at": "2026-12-21T20:08:00+00:00",
+     "headline": "Michigan denies Consumers’ plan to sell 13 dams to a private equity firm - AP News",
+     "source": "AP_News",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYXZoR3duSl81RDRkNjlMTEdpN2VRQ25FdUN2ajRXQ2hWREx5ZnNHNkExamV2RXdIckl0TllfaTVSM3lZeHNnMFREWkltV2R0T09CQU9QZ0pSZHZZVHZWNHZkempGd0lqSzkwdTVQSmgzdTQ3V0x1dFhlVGswUWUzSXdXRVpIS0tiWm8yVWUxYWEwdkpLcFFhLXFrMlZpOW9CM1NxREdTTVpLMmdT?oc=5",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "ولاية ميشيجان رفضت خطة Consumers لبيع 13 سد لشركة استثمار خاص. العنوان مش قايل التكلفة على الشركة.",
+      "why_en": "Michigan denied Consumers' plan to sell 13 dams to a private equity firm. The headline does not say what this will cost the company.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-21T20:08:00+00:00",
+   "note": null,
+   "name": "CMS Energy Corporation"
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
   },
   "BNY": {
    "items": [],
@@ -816,22 +896,116 @@
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
   },
-  "ED": {
+  "AM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
+   "name": "Antero Midstream Corporation"
   },
-  "CHYM": {
+  "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Chime Financial, Inc."
+   "name": "HDFC Bank Limited"
+  },
+  "INCY": {
+   "items": [
+    {
+     "at": "2026-12-24T05:21:01+00:00",
+     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T14:15:55+00:00",
+     "headline": "Truist Securities Maintains Hold on Incyte, Raises Price Target to $122",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64372078/truist-securities-maintains-hold-incyte-raises-price-target-122",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف زاد. رأي محلل واحد، وتأثيره غالباً محدود.",
+      "why_en": "The rating is unchanged and the price target went up. One analyst view, usually with a limited effect.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T14:02:49+00:00",
+     "headline": "Incyte stock rating reiterated by BMO Capital on mixed HS trial data",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/incyte-stock-rating-reiterated-by-bmo-capital-on-mixed-hs-trial-data-93CH-5100388",
+     "ai": {
+      "imp": "high",
+      "dir": "unclear",
+      "why_ar": "نتايج تجربة دواء «مختلطة». أخبار التجارب من أقوى محركات أسهم الأدوية، بس العنوان مش بيقول إيه اللي نجح.",
+      "why_en": "Mixed drug-trial data. Trial news is among the strongest movers of drug stocks, but the headline doesn't say what worked.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T05:21:01+00:00",
+   "note": null,
+   "name": "Incyte Corporation"
+  },
+  "AEE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ameren Corporation"
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "CUZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cousins Properties Incorporated"
+  },
+  "BTSG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BrightSpring Health Services, Inc."
+  },
+  "LNC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Lincoln National Corporation"
   },
   "CRML": {
    "items": [
+    {
+     "at": "2026-12-28T17:08:11+00:00",
+     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
+    },
     {
      "at": "2026-12-28T15:08:50+00:00",
      "headline": "Rare earth stocks jump as Trump says he will let China chip bill become law",
@@ -861,25 +1035,10 @@
       "at": "2026-12-28T15:26:36+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-28T12:15:55+00:00",
-     "headline": "Top Premarket Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-121555602.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بالأسهم الطالعة قبل الافتتاح، والسهم واحد منها. مفيش فيها سبب أو حدث جديد من الشركة.",
-      "why_en": "A list of premarket gainers that includes this stock. It gives no new event from the company.",
-      "basis": "article",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-28T15:08:50+00:00",
+   "newest": "2026-12-28T17:08:11+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "gainer": true
@@ -892,14 +1051,6 @@
    "name": "Biddance AI Systems, Inc.",
    "gainer": true
   },
-  "MCN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Madison Covered Call & Equity S",
-   "gainer": true
-  },
   "COOT": {
    "items": [],
    "count": 0,
@@ -908,8 +1059,62 @@
    "name": "Australian Oilseeds Holdings Li",
    "gainer": true
   },
+  "BODI": {
+   "items": [
+    {
+     "at": "2026-12-28T13:00:00+00:00",
+     "headline": "BODi Launches BODi 365, Delivering a New Workout Every Day of the Year",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/healthcare/articles/bodi-launches-bodi-365-delivering-130000366.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "بودي أطلقت برنامج فيه تمرين جديد كل يوم في 2027، ومتاح للمشتركين من غير تكلفة زيادة. ده إعلان ترويجي ومفيهوش أرقام مبيعات أو مشتركين متوقعة.",
+      "why_en": "BODi launched a program with a new workout every day of 2027, at no extra cost to subscribers. It is a promotional release with no sales or subscriber forecast.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:00:00+00:00",
+   "note": null,
+   "name": "The Beachbody Company, Inc.",
+   "gainer": true
+  },
+  "FLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "BINGEX LIMITED",
+   "gainer": true
+  },
+  "BRLS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Borealis Foods Inc.",
+   "gainer": true
+  },
+  "EHGO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Eshallgo International Inc",
+   "gainer": true
+  },
   "SPPL": {
    "items": [
+    {
+     "at": "2026-12-28T17:10:48+00:00",
+     "headline": "Simpple Developing AI Model-as-a-Service Platform; Shares Rise",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-developing-ai-model-platform-171048262.html"
+    },
     {
      "at": "2026-12-28T11:10:00+00:00",
      "headline": "SIMPPLE Ltd. Announces Commencement of AI Platform Development through U.S. Subsidiary VectNex Inc.",
@@ -926,118 +1131,10 @@
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-28T11:10:00+00:00",
+   "count": 2,
+   "newest": "2026-12-28T17:10:48+00:00",
    "note": null,
    "name": "SIMPPLE LTD.",
-   "gainer": true
-  },
-  "CNDT": {
-   "items": [
-    {
-     "at": "2026-12-28T16:09:49+00:00",
-     "headline": "Conduent stock surges on $225M receivables facility deal",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-stock-surges-225m-receivables-160949663.html"
-    },
-    {
-     "at": "2026-12-28T15:43:29+00:00",
-     "headline": "Conduent Secures $225 Million Committed Receivables Sale Facility; Shares Jump",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-secures-225-million-committed-154329692.html"
-    },
-    {
-     "at": "2026-12-28T13:55:00+00:00",
-     "headline": "Conduent Announces an Upsized $225 Million Committed Receivables Sale Facility, Bolstering Liquidity and Cash Flow",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-announces-upsized-225-million-135500559.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "كوندوينت أخدت تسهيل ملزم لحد 225 مليون دولار لبيع مستحقاتها، بدل برنامج غير ملزم بـ60 مليون. ده بيزوّد السيولة المتاحة، والمبلغ الفعلي ليه شروط.",
-      "why_en": "Conduent got a committed facility to sell up to $225M of receivables, replacing a $60M uncommitted one. It adds available cash, though the usable amount has conditions.",
-      "basis": "article",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 6,
-   "newest": "2026-12-28T16:09:49+00:00",
-   "note": null,
-   "name": "Conduent Incorporated",
-   "gainer": true
-  },
-  "BRLS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Borealis Foods Inc.",
-   "gainer": true
-  },
-  "FLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "BINGEX LIMITED",
-   "gainer": true
-  },
-  "SDOT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Sadot Group Inc.",
-   "gainer": true
-  },
-  "FEDU": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Four Seasons Education (Cayman)",
-   "gainer": true
-  },
-  "ANVS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Annovis Bio, Inc.",
-   "gainer": true
-  },
-  "BALY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Bally's Corporation",
-   "gainer": true
-  },
-  "MSC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Studio City International Holdi",
-   "gainer": true
-  },
-  "UP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
-   "gainer": true
-  },
-  "EHGO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Eshallgo International Inc",
    "gainer": true
   },
   "NFE": {
@@ -1046,7 +1143,16 @@
      "at": "2026-12-28T15:20:38+00:00",
      "headline": "New Fortress Energy stock jumps as FLNG 1 resumes LNG output",
      "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/fortress-energy-stock-jumps-flng-152038765.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/fortress-energy-stock-jumps-flng-152038765.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "وحدة الغاز المسال FLNG 1 في المكسيك رجعت تنتج يوم 24 ديسمبر بعد تغيير توربينة عطلت في سبتمبر. لسه في مرحلة التشغيل التجريبي، والخبر مش بيقول حجم الإنتاج.",
+      "why_en": "The FLNG 1 gas unit off Mexico restarted on December 24 after a turbine that failed in September was replaced. It is still being commissioned, and no output figure is given.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-28T14:20:00+00:00",
@@ -1070,6 +1176,117 @@
    "name": "New Fortress Energy Inc.",
    "gainer": true
   },
+  "RFL": {
+   "items": [
+    {
+     "at": "2026-12-28T12:00:00+00:00",
+     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
+      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:00:00+00:00",
+   "note": null,
+   "name": "Rafael Holdings, Inc.",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
+   "gainer": true
+  },
+  "LXEH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lixiang Education Holding Co., ",
+   "gainer": true
+  },
+  "SDOT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Sadot Group Inc.",
+   "gainer": true
+  },
+  "CAN": {
+   "items": [
+    {
+     "at": "2026-12-25T19:32:00+00:00",
+     "headline": "China Moves to Expand Bitcoin Mining Ban to Hardware Makers, Repair Firms",
+     "source": "CryptoProwl",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/china-moves-expand-bitcoin-mining-193200010.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "الخبر عن القطاع: الصين طرحت مسودة توسع حظر التعدين ليشمل تصنيع وبيع الأجهزة، وكنعان من أكبر المصنعين. لسه مسودة مفتوحة للتعليق لحد 21 يناير 2027.",
+      "why_en": "Sector news: a Chinese draft would widen the mining ban to making and selling machines, and Canaan is a leading maker. It is only a draft, open for comment until January 21, 2027.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-24T17:30:00+00:00",
+     "headline": "Retail giant with stores in 40+ countries tests 24/7 payments",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/retail-giant-stores-40-countries-173000508.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الخبر عن كارفور اللي جربت الدفع بين فروعها بعملة USDC المستقرة. مفيهوش أي حاجة عن كنعان.",
+      "why_en": "This story is about the retailer Carrefour testing cross-border payments in the USDC stablecoin. It says nothing about Canaan.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-25T19:32:00+00:00",
+   "note": null,
+   "name": "Canaan Inc.",
+   "gainer": true
+  },
+  "BALY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Bally's Corporation",
+   "gainer": true
+  },
+  "ANVS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Annovis Bio, Inc.",
+   "gainer": true
+  },
+  "NLST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Netlist, Inc.",
+   "gainer": true
+  },
   "TDUP": {
    "items": [],
    "count": 0,
@@ -1078,40 +1295,96 @@
    "name": "ThredUp Inc.",
    "gainer": true
   },
+  "AREC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "American Resources Corporation",
+   "gainer": true
+  },
+  "MCHX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Marchex, Inc.",
+   "gainer": true
+  },
+  "FUBO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "fuboTV Inc.",
+   "gainer": true
+  },
+  "MWYN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Marwynn Holdings, Inc.",
+   "gainer": true
+  },
   "USAR": {
    "items": [
     {
-     "at": "2026-12-28T15:40:41+00:00",
-     "headline": "Cerebras Sinks 9% as OpenAI’s Reported $13.5 Billion Cash Burn and Chip Export Bill Hit AI Stocks",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cerebras-sinks-9-openai-reported-154041051.html"
+     "at": "2026-12-28T17:08:11+00:00",
+     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
     },
     {
-     "at": "2026-12-28T15:30:26+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153026811.html"
-    },
-    {
-     "at": "2026-12-28T15:08:50+00:00",
-     "headline": "Rare earth stocks jump as Trump says he will let China chip bill become law",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rare-earth-stocks-jump-trump-150850933.html",
+     "at": "2026-12-28T16:23:39+00:00",
+     "headline": "USA Rare Earth Stock Jumps 20% in a Week and Is Still 80% Below Its June High",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-jumps-162339352.html",
      "ai": {
-      "imp": "low",
+      "imp": "routine",
       "dir": "unclear",
-      "why_ar": "الخبر عن القطاع: ترامب هيسيب قانون يحد من وصول الصين لرقايق الذكاء الاصطناعي يعدّي، وقال إنه هيضر العلاقة مع الصين. مفيش حدث من الشركة نفسها.",
-      "why_en": "Sector news: Trump will let a bill limiting China's access to AI chips become law and says it will hurt ties with China. No event at the company itself.",
+      "why_ar": "مقال تحليلي عن حركة السهم مش حدث جديد. بيقول إن قاعدة البنتاجون وتوترات الصين مفيش وراهم طلبات من عملاء، وإن الشركة لسه بتخسر من التشغيل.",
+      "why_en": "An analysis of the share move, not a new event. It says no customer orders are tied to the Pentagon rule or China tension, and that the company still has operating losses.",
       "basis": "article",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "other"
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-28T16:20:03+00:00",
+     "headline": "USA Rare Earth Stock Could Make Investors Richer in 2027. Here’s the One Thing That Has to Go Right.",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-could-162003757.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "unclear",
+      "why_ar": "مقال رأي عن USA Rare Earth مش خبر جديد. بيقول إن الشركة لسه لازم تثبت إنها تقدر تنتج معادن ومغناطيس صالحين للبيع بكميات كبيرة.",
+      "why_en": "An opinion piece on USA Rare Earth, not new news. It says the company still has to prove it can make commercially usable minerals and magnets at scale.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
      }
     }
    ],
    "count": 8,
-   "newest": "2026-12-28T15:40:41+00:00",
+   "newest": "2026-12-28T17:08:11+00:00",
    "note": null,
    "name": "USA Rare Earth, Inc.",
+   "gainer": true
+  },
+  "UAMY": {
+   "items": [
+    {
+     "at": "2026-12-25T15:07:37+00:00",
+     "headline": "USA Rare Earth Rose 5% on Christmas Eve Despite a U.S.-China Truce Extension That Sank Rare-Earth Stocks Overnight",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T15:07:37+00:00",
+   "note": null,
+   "name": "United States Antimony Corporat",
    "gainer": true
   }
  }
