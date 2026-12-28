@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-28T18:53:00Z",
+ "generated_at": "2026-12-28T19:50:24Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T18:53:00Z"
+  "fetchedAt": "2026-12-28T19:50:24Z"
  },
- "updated": "2026-12-28T13:53:00.088207-05:00",
+ "updated": "2026-12-28T14:50:24.151378-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -52,13 +52,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
   },
   "BRX": {
    "items": [],
@@ -155,6 +148,13 @@
    "note": "no news in the last 7 days",
    "name": "Royalty Pharma plc"
   },
+  "D": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Dominion Energy, Inc."
+  },
   "BAM": {
    "items": [
     {
@@ -245,35 +245,12 @@
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
   },
-  "D": {
+  "CUZ": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
-  },
-  "LNT": {
-   "items": [
-    {
-     "at": "2026-12-22T13:03:58+00:00",
-     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
-      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
-      "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:03:58+00:00",
-   "note": null,
-   "name": "Alliant Energy Corporation"
+   "name": "Cousins Properties Incorporated"
   },
   "QGEN": {
    "items": [],
@@ -289,13 +266,6 @@
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
   },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
-  },
   "XEL": {
    "items": [],
    "count": 0,
@@ -303,19 +273,12 @@
    "note": "no news in the last 7 days",
    "name": "Xcel Energy Inc."
   },
-  "SHC": {
-   "items": [
-    {
-     "at": "2026-12-22T05:02:59+00:00",
-     "headline": "Sotera Health Company (SHC.O) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtbzNhUmctT0ZuTHlJZ0g0eEtkRFFkZ1htdVc2dmstY2dTU0RBUk1fMTRyVTZZR3V5ek54elRGT0xIa2hON0RmYzloYUFJRTJibDc3RmIzVTdfdkdRYzBQeE5hcWRPSDRaSHNzaQ?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T05:02:59+00:00",
-   "note": null,
-   "name": "Sotera Health Company"
+  "RDN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Radian Group Inc."
   },
   "XOM": {
    "items": [
@@ -482,19 +445,26 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "RDN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
+  "SHC": {
+   "items": [
+    {
+     "at": "2026-12-22T05:02:59+00:00",
+     "headline": "Sotera Health Company (SHC.O) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtbzNhUmctT0ZuTHlJZ0g0eEtkRFFkZ1htdVc2dmstY2dTU0RBUk1fMTRyVTZZR3V5ek54elRGT0xIa2hON0RmYzloYUFJRTJibDc3RmIzVTdfdkdRYzBQeE5hcWRPSDRaSHNzaQ?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T05:02:59+00:00",
+   "note": null,
+   "name": "Sotera Health Company"
   },
   "VMRK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "AvalonBay Communities, Inc."
+   "name": "Vivmark Residential"
   },
   "BILL": {
    "items": [],
@@ -524,6 +494,57 @@
    "note": "no news in the last 7 days",
    "name": "Monster Beverage Corporation"
   },
+  "OKE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ONEOK, Inc."
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
+  },
+  "LNT": {
+   "items": [
+    {
+     "at": "2026-12-22T13:03:58+00:00",
+     "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "باركليز رفع السعر المستهدف لـ69 دولار وساب التقييم المحايد زي ما هو. العنوان مش قايل السبب.",
+      "why_en": "Barclays raised its price target to $69 and kept its Equal-Weight rating. The headline does not say why.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T13:03:58+00:00",
+   "note": null,
+   "name": "Alliant Energy Corporation"
+  },
   "FR": {
    "items": [],
    "count": 0,
@@ -531,19 +552,26 @@
    "note": "no news in the last 7 days",
    "name": "First Industrial Realty Trust, Inc."
   },
+  "MFC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Manulife Financial Corporation"
+  },
+  "BBVA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
+  },
   "HON": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Honeywell International Inc."
-  },
-  "OKE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ONEOK, Inc."
   },
   "PAYX": {
    "items": [
@@ -605,12 +633,12 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "HST": {
+  "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
+   "name": "Linde plc"
   },
   "BMRN": {
    "items": [],
@@ -672,12 +700,12 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "LIN": {
+  "EMR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Linde plc"
+   "name": "Emerson Electric Co."
   },
   "VNO": {
    "items": [],
@@ -692,6 +720,44 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
+  },
+  "HIG": {
+   "items": [
+    {
+     "at": "2026-12-22T14:10:21+00:00",
+     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد لأعلى درجة عندها وحطت سعر مستهدف 150 دولار. ده رأي محللين مش حدث من الشركة، والعنوان مش بيقول السبب.",
+      "why_en": "Raymond James raised its rating on The Hartford to its top grade with a $150 target. This is an analyst opinion, not a company event, and the headline gives no reason.",
+      "basis": "headline",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-22T11:41:01+00:00",
+     "headline": "Hartford Financial stock rating upgraded to Strong Buy by Raymond James on workers’ comp outlook",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/hartford-financial-stock-rating-upgraded-to-strong-buy-by-raymond-james-on-workers-comp-outlook-93CH-5099990",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد بسبب نظرتها لتأمين إصابات العمل. ده رأي محللين، والعنوان مش بيقول تفاصيل النظرة دي.",
+      "why_en": "Raymond James upgraded The Hartford because of its outlook for workers' compensation insurance. This is an analyst opinion, and the headline does not detail that outlook.",
+      "basis": "headline",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-22T14:10:21+00:00",
+   "note": null,
+   "name": "The Hartford Insurance Group, Inc."
   },
   "FTV": {
    "items": [],
@@ -760,58 +826,6 @@
    "note": "no news in the last 7 days",
    "name": "NextEra Energy, Inc."
   },
-  "TOST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
-  },
-  "HIG": {
-   "items": [
-    {
-     "at": "2026-12-22T14:10:21+00:00",
-     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد لأعلى درجة عندها وحطت سعر مستهدف 150 دولار. ده رأي محللين مش حدث من الشركة، والعنوان مش بيقول السبب.",
-      "why_en": "Raymond James raised its rating on The Hartford to its top grade with a $150 target. This is an analyst opinion, not a company event, and the headline gives no reason.",
-      "basis": "headline",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T11:41:01+00:00",
-     "headline": "Hartford Financial stock rating upgraded to Strong Buy by Raymond James on workers’ comp outlook",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/hartford-financial-stock-rating-upgraded-to-strong-buy-by-raymond-james-on-workers-comp-outlook-93CH-5099990",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد بسبب نظرتها لتأمين إصابات العمل. ده رأي محللين، والعنوان مش بيقول تفاصيل النظرة دي.",
-      "why_en": "Raymond James upgraded The Hartford because of its outlook for workers' compensation insurance. This is an analyst opinion, and the headline does not detail that outlook.",
-      "basis": "headline",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-22T14:10:21+00:00",
-   "note": null,
-   "name": "The Hartford Insurance Group, Inc."
-  },
-  "HSIC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Henry Schein, Inc."
-  },
   "MDLZ": {
    "items": [
     {
@@ -835,19 +849,26 @@
    "note": null,
    "name": "Mondelez International, Inc."
   },
-  "CZR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:39:00+00:00",
-     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T17:39:00+00:00",
-   "note": null,
-   "name": "Caesars Entertainment, Inc."
+  "TOST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Toast, Inc."
+  },
+  "VICI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "VICI Properties Inc."
+  },
+  "HSIC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Henry Schein, Inc."
   },
   "BNY": {
    "items": [],
@@ -919,16 +940,16 @@
   "CRML": {
    "items": [
     {
+     "at": "2026-12-28T19:15:40+00:00",
+     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
+    },
+    {
      "at": "2026-12-28T17:23:48+00:00",
      "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
      "source": "24/7 Wall St.",
      "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"
-    },
-    {
-     "at": "2026-12-28T17:08:11+00:00",
-     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
     },
     {
      "at": "2026-12-28T15:30:26+00:00",
@@ -947,17 +968,17 @@
     }
    ],
    "count": 7,
-   "newest": "2026-12-28T17:23:48+00:00",
+   "newest": "2026-12-28T19:15:40+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "gainer": true
   },
-  "CEE": {
+  "BIII-UN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "The Central and Eastern Europe ",
+   "name": "Black Spade Acquisition III Co",
    "gainer": true
   },
   "BDAI": {
@@ -968,20 +989,20 @@
    "name": "Biddance AI Systems, Inc.",
    "gainer": true
   },
-  "COOT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Australian Oilseeds Holdings Li",
-   "gainer": true
-  },
   "CTW": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "CTW",
+   "gainer": true
+  },
+  "COOT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Australian Oilseeds Holdings Li",
    "gainer": true
   },
   "BODI": {
@@ -1032,6 +1053,36 @@
    "name": "Xerox Holdings Corporation",
    "gainer": true
   },
+  "SPPL": {
+   "items": [
+    {
+     "at": "2026-12-28T17:10:48+00:00",
+     "headline": "Simpple Developing AI Model-as-a-Service Platform; Shares Rise",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-developing-ai-model-platform-171048262.html"
+    },
+    {
+     "at": "2026-12-28T11:10:00+00:00",
+     "headline": "SIMPPLE Ltd. Announces Commencement of AI Platform Development through U.S. Subsidiary VectNex Inc.",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/ai/articles/simpple-ltd-announces-commencement-ai-111000289.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الشركة بدأت تطوّر منصة ذكاء اصطناعي، وناوية تحوّل شغلها ليها من الربع التاني 2027. المشروع لسه في أوله، والجزء اللي اتقرى مفيهوش إيرادات متوقعة.",
+      "why_en": "The company is starting to develop an AI platform and aims to shift its business to it from Q2 2027. It is early, and the part read gives no expected revenue.",
+      "basis": "article",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T17:10:48+00:00",
+   "note": null,
+   "name": "SIMPPLE LTD.",
+   "gainer": true
+  },
   "FLX": {
    "items": [],
    "count": 0,
@@ -1040,12 +1091,20 @@
    "name": "BINGEX LIMITED",
    "gainer": true
   },
-  "SPPL": {
+  "BRLS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "SIMPPLE LTD.",
+   "name": "Borealis Foods Inc.",
+   "gainer": true
+  },
+  "TII": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Titan Mining Corporation",
    "gainer": true
   },
   "RFL": {
@@ -1070,76 +1129,6 @@
    "newest": "2026-12-28T12:00:00+00:00",
    "note": null,
    "name": "Rafael Holdings, Inc.",
-   "gainer": true
-  },
-  "BRLS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Borealis Foods Inc.",
-   "gainer": true
-  },
-  "BIII-UN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Black Spade Acquisition III Co",
-   "gainer": true
-  },
-  "CNDT": {
-   "items": [
-    {
-     "at": "2026-12-28T16:09:49+00:00",
-     "headline": "Conduent stock surges on $225M receivables facility deal",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-stock-surges-225m-receivables-160949663.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "كوندوينت عملت اتفاق ملزم لبيع مستحقاتها لحد 225 مليون دولار، بدل برنامج غير ملزم بـ60 مليون، ومستمر لديسمبر 2029. ده بيزود السيولة، بس الخبر مش بيقول التكلفة.",
-      "why_en": "Conduent got a committed $225M facility to sell its receivables, replacing an uncommitted $60M one, through December 2029. It adds liquidity, but the story does not give the cost.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T15:43:29+00:00",
-     "headline": "Conduent Secures $225 Million Committed Receivables Sale Facility; Shares Jump",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-secures-225-million-committed-154329692.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "كوندوينت أمّنت تسهيل ملزم بـ225 مليون دولار لبيع مستحقاتها، وده مصدر سيولة للشركة. العنوان مش بيقول التكلفة ولا الشروط.",
-      "why_en": "Conduent secured a committed $225M facility to sell its receivables, which gives it a source of cash. The headline does not give the cost or terms.",
-      "basis": "headline",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T13:55:00+00:00",
-     "headline": "Conduent Announces an Upsized $225 Million Committed Receivables Sale Facility, Bolstering Liquidity and Cash Flow",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/conduent-announces-upsized-225-million-135500559.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "كوندوينت أخدت تسهيل ملزم لحد 225 مليون دولار لبيع مستحقاتها، بدل برنامج غير ملزم بـ60 مليون. ده بيزوّد السيولة المتاحة، والمبلغ الفعلي ليه شروط.",
-      "why_en": "Conduent got a committed facility to sell up to $225M of receivables, replacing a $60M uncommitted one. It adds available cash, though the usable amount has conditions.",
-      "basis": "article",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-28T16:09:49+00:00",
-   "note": null,
-   "name": "Conduent Incorporated",
    "gainer": true
   },
   "NFE": {
@@ -1181,20 +1170,20 @@
    "name": "New Fortress Energy Inc.",
    "gainer": true
   },
-  "EHGO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Eshallgo International Inc",
-   "gainer": true
-  },
   "CSAI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Cloudastructure, Inc.",
+   "gainer": true
+  },
+  "EHGO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Eshallgo International Inc",
    "gainer": true
   },
   "BALY": {
@@ -1205,14 +1194,6 @@
    "name": "Bally's Corporation",
    "gainer": true
   },
-  "LXEH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Lixiang Education Holding Co., ",
-   "gainer": true
-  },
   "SDOT": {
    "items": [],
    "count": 0,
@@ -1221,12 +1202,33 @@
    "name": "Sadot Group Inc.",
    "gainer": true
   },
-  "UP": {
+  "UAMY": {
+   "items": [
+    {
+     "at": "2026-12-28T18:10:02+00:00",
+     "headline": "Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lower-antimony-prices-delayed-deliveries-181002331.html"
+    },
+    {
+     "at": "2026-12-25T15:07:37+00:00",
+     "headline": "USA Rare Earth Rose 5% on Christmas Eve Despite a U.S.-China Truce Extension That Sank Rare-Earth Stocks Overnight",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T18:10:02+00:00",
+   "note": null,
+   "name": "United States Antimony Corporat",
+   "gainer": true
+  },
+  "LXEH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
+   "name": "Lixiang Education Holding Co., ",
    "gainer": true
   },
   "CAN": {
@@ -1253,43 +1255,27 @@
    "name": "Canaan Inc.",
    "gainer": true
   },
-  "SGLY": {
+  "UP": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Compower Ltd.",
-   "gainer": true
-  },
-  "MCHX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Marchex, Inc.",
-   "gainer": true
-  },
-  "NLST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Netlist, Inc.",
+   "name": "Wheels Up Experience Inc.",
    "gainer": true
   },
   "USAR": {
    "items": [
     {
+     "at": "2026-12-28T19:15:40+00:00",
+     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
+    },
+    {
      "at": "2026-12-28T17:23:48+00:00",
      "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
      "source": "24/7 Wall St.",
      "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"
-    },
-    {
-     "at": "2026-12-28T17:08:11+00:00",
-     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html"
     },
     {
      "at": "2026-12-28T16:23:39+00:00",
@@ -1308,9 +1294,40 @@
     }
    ],
    "count": 8,
-   "newest": "2026-12-28T17:23:48+00:00",
+   "newest": "2026-12-28T19:15:40+00:00",
    "note": null,
    "name": "USA Rare Earth, Inc.",
+   "gainer": true
+  },
+  "AREC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "American Resources Corporation",
+   "gainer": true
+  },
+  "TDUP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "ThredUp Inc.",
+   "gainer": true
+  },
+  "TMC": {
+   "items": [
+    {
+     "at": "2026-12-26T15:30:00+00:00",
+     "headline": "New to The Street Show #786 Premieres Tonight on Bloomberg Television with SafeSpace Global, Roadzen, CleanGo Innovations and The Metals Company",
+     "source": "ACCESS Newswire",
+     "link": "https://finance.yahoo.com/technology/ai/articles/street-show-786-premieres-tonight-153000703.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-26T15:30:00+00:00",
+   "note": null,
+   "name": "TMC the metals company Inc.",
    "gainer": true
   }
  }
