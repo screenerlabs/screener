@@ -321,6 +321,32 @@ await t("الفرصة خلصت (ما كسرش لحد 11): مفيش خطة ولا
     assert.strictEqual(ctx.dayLongPlanParts(r, 48).plan, null, st + ": سعر مكتوب باليد ما يرجعش الخطة");
   }
 });
+/* EHGO يوم 28 ديسمبر: كسر 4.87، وصل 5.40، وبعدها نزل تحت الوقف 4.17 */
+const brkRow = (st, bars, price, o) => scanRow(Object.assign({}, RES, { price, main: "orb", g: g15({ status: undefined, plan: null, why: ["noNews"] }),
+  bars: bars.map((b, i) => [1766000100 + i * 300, ...b, 1000]), orb: { gapper: true, status: st, trigAt: st === "triggered" ? 1766000400000 : null, plan: { entry: 4.87, stop: 4.17, target: 7.67 } } }, o));
+const B0 = [4.33, 4.86, 4.2, 4.82], B1 = [4.8, 5.06, 4.75, 5.06], brk = r => { const p = ctx.dayLongPlanParts(r).plan, s = ctx.dayBreakState(r, p); return s && s.k; };
+await t("علامة الكسر: مستني، رجع تحته، ضرب الوقف، وصل الهدف", () => {
+  assert.strictEqual(brk(brkRow("waiting", [B0], 4.5)), "wait");
+  assert.strictEqual(brk(brkRow("triggered", [B0, B1], 5.06)), null, "فوق الدخول والصفقة شغالة: مفيش علامة");
+  assert.strictEqual(brk(brkRow("triggered", [B0, B1, [5, 5, 4.4, 4.5]], 4.5)), "back");
+  assert.strictEqual(brk(brkRow("triggered", [B0, B1, [5, 5, 3.75, 3.82]], 3.86)), "stop");
+  assert.strictEqual(brk(brkRow("triggered", [B0, B1, [5, 5, 3.75, 3.82], [4, 5.2, 4, 5.1]], 5.1)), "stop", "ضرب الوقف ورجع فوق الدخول: برضه خلصت");
+  assert.strictEqual(brk(brkRow("triggered", [B0, B1, [5, 9, 5, 8], [5, 5, 3.75, 3.82]], 3.86)), "target");
+  const w = ctx.dayLongCard(brkRow("waiting", [B0], 4.5), 0, "long"), s = ctx.dayLongCard(brkRow("triggered", [B0, B1, [5, 5, 3.75, 3.82]], 3.86), 0, "long");
+  assert.ok(w.includes("مستني الكسر فوق")); assert.ok(s.includes("وضرب الوقف") && !s.includes("مستني الكسر فوق"));
+  assert.strictEqual(brk(scanRow(Object.assign({}, RES, { price: 47.5, g: g15({ status: "waitBreak", plan: { entry: 48.2, stop: 47.1, target: 50.4 } }) }))), "wait", "كسر أول 15 دقيقة");
+});
+await t("كسر أول 5 دقايق ما حصلش لحد 11: الصفقة اتلغت ومفيش خطة تانية مكانها", () => {
+  const zone = { status: "ok", best: { bot: 4.3, top: 4.4, tfs: ["D"] }, plan: { entry: 4.4, stop: 4.2 }, near: [] };
+  const r = brkRow("expired", [B0], 4.5, { main: null, zone }), h = ctx.dayLongCard(r, 0, "long");
+  noTrade(h, "expired"); assert.ok(h.includes("الصفقة اتلغت")); assert.strictEqual(ctx.dayLongPlanParts(r).src, "nobreak");
+  /* فحص قديم مفتوح: نفس اليوم قبل 11 الخطة مستنية، وبعد 11 اتلغت من غير فحص جديد */
+  const real = Date.now, o = brkRow("waiting", [B0], 4.5), day = new Date(1766000100000).toISOString().slice(0, 10);
+  try {
+    Date.now = () => Date.parse(day + "T15:59:00Z"); assert.strictEqual(ctx.daySetup(o).k, "orb");
+    Date.now = () => Date.parse(day + "T16:00:00Z"); assert.strictEqual(ctx.daySetup(o).k, "over");
+  } finally { Date.now = real; }
+});
 await t("مفيش إشارة شغالة: السعر الحالي مش بيتحط دخول", () => {
   const h = ctx.dayLongCard(scanRow(Object.assign({}, NOLIVE, { g: g15({ status: undefined, plan: null, why: ["gapSmall"] }) })), 0, "long");
   noTrade(h, "no setup");
