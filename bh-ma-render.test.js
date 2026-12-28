@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.paperOpen = paperOpen; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.dayDollar = dayDollar; globalThis.gainersPaper = gainersPaper; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.paperOpen = async s => { let q = null; paperAsk = o => { q = { o, done: null }; const p = o.at(globalThis.__bhAsk ?? o.entry); q.why = p.why; if (!p.why) q.done = o.save(p); }; await paperOpen(s); if (q) await q.done; return q; }; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.dayDollar = dayDollar; globalThis.gainersPaper = gainersPaper; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -433,6 +433,16 @@ await t("كارت Long: الصفقة الورقية بتتسجل بالعدد ا
   ctx.__bhTrades([]); ctx.__bhState.shares = {};
   await ctx.paperOpen(s); assert.strictEqual(ctx.__bhTR()[0].shares, 25);
   ctx.__bhTrades([]);
+});
+await t("سعر الدخول المكتوب وقت فتح الصفقة: بيتسجل هو، والستوب والهدف المنشورين ثابتين، وبرا الخطة بيترفض", async () => {
+  const s = { t: "ABC", m: "US", price: 10, x: { stop: 9, target: 13, size: { shares: 25 } } };
+  ctx.__bhTrades([]); ctx.__bhAsk = 9.6; await ctx.paperOpen(s);
+  const z = ctx.__bhTR()[0]; assert.deepStrictEqual([z.entry, z.stop, z.target, z.shares, z.last], [9.6, 9, 13, 25, 10]);
+  for (const bad of [9, 13, 8]) { ctx.__bhTrades([]); ctx.__bhAsk = bad; assert.ok((await ctx.paperOpen(s)).why && !ctx.__bhTR().length, "سعر برا الخطة اتقبل: " + bad); }
+  const e = { t: "NINH", m: "EGX", price: 13.67, x: { stop: 12.69, target: 15.77, atr: 0.49, book: 50000, levelsSrc: { dR: [14.2, 15.77, 17] } } };
+  ctx.__bhTrades([]); ctx.__bhAsk = 13.9; await ctx.paperOpen(e);
+  const y = ctx.__bhTR()[0]; assert.deepStrictEqual([y.entry, y.stop, y.target], [13.9, 12.92, 17]);
+  ctx.__bhAsk = undefined; ctx.__bhTrades([]);
 });
 await t("VWAP والدعم المشترك: الجملة والأرقام من نفس الإشارة", () => {
   const none = g15({ status: undefined, plan: null, why: ["gapSmall"] });

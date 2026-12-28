@@ -215,7 +215,9 @@ async function usDay(strat, type, sel) {
   // الصفقة بتتسجل في متصفح الفحص بس. أي رد مكتوب مقبول (اتسجلت أو مرفوضة بسبب)، السكوت هو العطل
   const answered = await p.evaluate(async () => {
     const b = document.querySelector('#list [data-daylog$=":paper"]'); if (!b) return null;
-    b.click(); await new Promise(r => setTimeout(r, 900));
+    b.click(); await new Promise(r => setTimeout(r, 300));
+    const go = document.querySelector('#sheet[open] [data-paperok]'); if (go) go.click();   // خانة سعر الدخول: نأكد على سعر الخطة
+    await new Promise(r => setTimeout(r, 900));
     return /سجّلت|مفيش صفقة|مقفول|مش اتحفظت/.test(document.getElementById('status').innerText);
   });
   if (answered === false) { add('deadButton', type, 'US', cards[0].ticker, 'دوسنا «صفقة ورقية» والصفحة ما قالتش حاجة'); await p.screenshot({ path: path.join(OUT, `US-${type}-deadButton.png`) }); }

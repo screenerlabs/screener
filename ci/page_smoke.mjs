@@ -186,6 +186,16 @@ try {
     const tag = el().querySelector('.q .qn i').textContent, news = { tag, open: sheet.open, text: $('sheetBody').innerText, link: !!$('sheetBody').querySelector('a[href="https://example.com/story"]'), kind: $('sheetBody').querySelector('[data-newsx]')?.dataset.newsx, card: !!list.querySelector('.qback') };
     sheet.close();
     el().querySelector('.q [data-paper]').click(); await wait();
+    const put = v => { $('paPx').value = v; $('paPx').dispatchEvent(new Event('input', { bubbles: true })); }, okb = () => $('sheetBody').querySelector('[data-paperok]');
+    const plan = Number($('paPx').value), mine = +(plan * 0.995).toFixed(2), paper = { open: sheet.open, plan, mine };
+    put('0.01'); paper.refused = okb().disabled && !!$('paOut').querySelector('.down');
+    put(String(mine).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])); paper.gap = $('paOut').innerText;
+    okb().click(); okb()?.click(); await wait();
+    const saved = Object.values(JSON.parse(localStorage.getItem('bh.db.trades') || '{}'));
+    paper.shut = !sheet.open; paper.n = saved.length; paper.trade = saved[0] && { entry: saved[0].entry, stop: saved[0].stop, target: saved[0].target, last: saved[0].last };
+    document.querySelector('.tab[data-k=wl]').click(); await wait();
+    list.querySelector('.snap>summary').click(); await wait(); await wait();
+    const sn = list.querySelector('.snap'); paper.card = { text: sn.innerText, chart: sn.querySelectorAll('.chbox svg rect').length, live: sn.querySelectorAll('input,.pick button,[data-chart]').length, rows: sn.querySelectorAll('.q,.askhawk').length };
     document.querySelector('.tab[data-k=trades]').click(); await wait();
     const btn = () => list.querySelector('[data-tclose]');
     btn().click(); await wait();
@@ -198,10 +208,14 @@ try {
     list.querySelector('[data-tdel]').click(); await wait();
     const left = list.querySelectorAll('.trow').length;
     document.querySelector('.tab[data-k=all]').click(); await wait();
-    return { news, asked, blank, calc, done, left };
+    return { news, paper, asked, blank, calc, done, left };
   }, REF.ticker);
   ok(act && act.news.open && act.news.kind === 'contract' && act.news.link && act.news.text.includes('Fixture wins supply contract') && !act.news.card, `the news tag opens the story, its link and its explanation, not the card (${act && act.news.kind})`);
   ok(act && act.news.tag === 'إيجابي', `the news tag says whether the story is positive, negative or neutral (${act && act.news.tag})`);
+  const pt = act && act.paper;
+  ok(pt && pt.open && pt.plan > 0 && pt.refused && /0\.5%/.test(pt.gap), `a paper trade asks for the entry price, refuses one under the stop and shows the gap to the current price (${pt && pt.gap})`);
+  ok(pt && pt.shut && pt.n === 1 && pt.trade.entry === pt.mine && pt.trade.stop === Number(REF.stop) && pt.trade.target === Number(REF.target) && pt.trade.last === pt.plan, `the paper trade is logged once at the typed entry (${pt && JSON.stringify(pt.trade)})`);
+  ok(pt && pt.card && [REF.ticker, pt.mine.toFixed(2), Number(REF.target).toFixed(2)].every(v => pt.card.text.includes(v)) && !pt.card.live && !pt.card.rows, `the card is kept in My list as a frozen copy (${pt && pt.card && [pt.card.chart, pt.card.live, pt.card.rows]})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
   // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----
@@ -225,7 +239,7 @@ try {
   });
   ok(mkt && ['advanced', 'fade', 'simple'].every(m => mkt[m].mode === m && mkt[m].on === 'all' && mkt[m].brief), `the Market tab shows the brief and keeps the chosen mode (${mkt && JSON.stringify(mkt)})`);
   ok(mkt && mkt.box, 'the Analyze box opens from its button and closes when another tab is opened');
-  ok(mkt && mkt.advanced.tabs === 'dlong,trades,all' && mkt.fade.tabs === 'dfade,trades,all' && !mkt.advanced.stocks && !mkt.fade.stocks && mkt.simple.stocks > 0 && [mkt.advanced.home, mkt.fade.home, mkt.simple.home].join() === 'dlong,dfade,hawk', 'each mode shows only its own tabs and stocks');
+  ok(mkt && mkt.advanced.tabs === 'dlong,trades,wl,all' && mkt.fade.tabs === 'dfade,trades,wl,all' && !mkt.advanced.stocks && !mkt.fade.stocks && mkt.simple.stocks > 0 && [mkt.advanced.home, mkt.fade.home, mkt.simple.home].join() === 'dlong,dfade,hawk', 'each mode shows only its own tabs and stocks');
   const i = a.text.indexOf(REF.ticker);
   ok(i >= 0, `the published pick ${REF.ticker} is on the board`);
   const card = row ? row.text : '';
