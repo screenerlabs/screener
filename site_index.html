@@ -178,7 +178,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
       <div class="icons"><button type="button" class="icb" id="searchBtn" aria-label="حلّل سهم" aria-expanded="false" aria-controls="oneBox"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M21.500 21.500l-5.500-5.500"/></svg></button><button type="button" class="icb" id="bellBtn" aria-label="تنبيهات قائمتي" aria-haspopup="dialog"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 10a6.500 6.500 0 0 1 13 0c0 5 2 6.500 2.500 8H3c.5-1.500 2.500-3 2.500-8zM12 3.500V2M10 21h4"/></svg></button></div>
     </div>
     <div class="ctlrow">
-        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Long</option><option value="advanced">Gainers</option><option value="fade">Most Active</option><option value="accum">تجميع</option></select>
+        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Long</option><option value="advanced">Gainers</option><option value="fade">Most Active</option><option value="accum">Accumulation</option></select>
         <select id="themeSel" class="sel" aria-label="Theme"><option value="dark">ليلي</option><option value="light">نهاري</option></select>
         <select id="langSel" class="sel" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option></select>
         <select id="mkt" class="sel" aria-label="Market"><option value="US">US.Market</option><option value="EGX">EG.Market</option></select>
@@ -3123,8 +3123,8 @@ function tradesHTML() {
     <div class="full"><label for="tfN">${L("ملاحظات", "Notes")}</label><textarea id="tfN" placeholder="${L("ليه دخلت؟ وإيه اللي هيخليك تخرج؟", "Why did you enter? What would make you exit?")}"></textarea></div>
     <div class="full"><button type="submit">${L("احفظ الصفقة", "Save trade")}</button></div></form>` : "";
   return `<section class="acc"><div class="seg" role="group" aria-label="${L("نوع الصفقات", "Trade type")}"><button type="button" data-tmode="paper" aria-pressed="${mode === "paper"}">${L("تجريبية", "Paper")}</button><button type="button" data-tmode="real" aria-pressed="${mode === "real"}">${L("حقيقية", "Real")}</button></div>
-    ${_hidden ? `<p class="softnote">${L(`فيه ${_hidden} صفقة على نفس السوق من وضع تاني (Long / Gainers / Most Active / تجميع) مش ظاهرة في القايمة دي — العداد فوق بيحسبها. حوّل الوضع عشان تشوفها.`, `${_hidden} trade(s) on this market were opened under another mode (Long / Gainers / Most Active / Accumulation) and are not listed here — the badge counts them. Switch mode to see them.`)}</p>` : ""}
-    ${STRAT === "accum" ? `<p class="softnote">${L("دي صفقات «تجميع» بس. ", "These are Accumulation trades only. ")}${accumTest(mk)}</p>` : ""}
+    ${_hidden ? `<p class="softnote">${L(`فيه ${_hidden} صفقة على نفس السوق من وضع تاني (Long / Gainers / Most Active / Accumulation) مش ظاهرة في القايمة دي — العداد فوق بيحسبها. حوّل الوضع عشان تشوفها.`, `${_hidden} trade(s) on this market were opened under another mode (Long / Gainers / Most Active / Accumulation) and are not listed here — the badge counts them. Switch mode to see them.`)}</p>` : ""}
+    ${STRAT === "accum" ? `<p class="softnote">${L("دي صفقات Accumulation بس. ", "These are Accumulation trades only. ")}${accumTest(mk)}</p>` : ""}
     ${STRAT === "fade" ? `<p class="softnote">${L("دي صفقات الأكثر نشاطاً بس، منفصلة تماماً عن صفقات Long و Gainers. مفيش باك تست لسه للوضع ده، فمفيش رقم مقارنة.", "These are Most Active trades only, fully separate from Long and Gainers. There is no backtest for this mode yet, so there is no comparison number.")}</p>` : ""}
     ${STRAT === "advanced" ? `<p class="softnote">${L("دي صفقات Gainers (مضاربة يومية) بس، ومنفصلة عن صفقات Long. اقفل كل صفقة قبل إقفال السوق. الربح والخسارة هنا صافيين بعد العمولات وتكلفة الشورت.", "Advanced (day trading) trades only, kept apart from Simple. Close every trade before the market closes. P&L here is net of commissions and the short cost.")}</p>${dayJournalHTML(list)}` : ""}<p class="small">${mode === "paper" ? L("صفقات وهمية من غير فلوس. افتحها من زرار «صفقة تجريبية» في أي سهم واكتب سعر دخولك، ودوس «حدّث الأسعار» عشان تتقفل لوحدها لو وصلت الهدف أو ضربت الإلغاء.", "Pretend trades with no money. Open them with “Paper trade” on any stock, type your entry price, and tap “Refresh prices” so they close on their own at the target or stop.") : L("دفتر صفقاتك الحقيقية. سجّل كل صفقة وسببها، وبعد كام صفقة هتعرف أنهي نوع بيكسّبك.", "Your real trading journal. Log each trade and its reason, and after a few you'll see which kind pays.")}</p>
     <div class="accbtns"><button type="button" class="pri" data-trefresh="1">${L("حدّث الأسعار", "Refresh prices")}</button><button type="button" data-weekly="1">${L("ملخص الأسبوع", "Weekly summary")}</button></div>
@@ -4394,13 +4394,13 @@ function syncControls() {
     const t = $("themeSel"); if (t) { t.options[0].text = L("ليلي", "Night"); t.options[1].text = L("نهاري", "Day"); t.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
     const l = $("langSel"); if (l) { l.options[0].text = "عربي"; l.options[1].text = "English"; l.value = LANG === "en" ? "en" : "ar"; }
     const mk = $("mkt"); if (mk) { mk.options[0].text = "US.Market"; mk.options[1].text = "EG.Market"; }
-    const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = L("تجميع", "Accumulation"); st.value = STRAT; }
+    const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = "Accumulation"; st.value = STRAT; }
   } catch (e) {}
 }
 function syncStratSel() {
   /* المود في الأعلى يمشي مع التاب: Gainers = تاب لونج، Losers = تاب لوزرز */
   const st = $("stratSel"); if (!st) return;
-  st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = L("تجميع", "Accumulation");
+  st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = "Accumulation";
   st.value = STRAT;
 }
 function applyStrat() {
@@ -4960,8 +4960,8 @@ const accSum = (v, m, sg = "") => `<span style="white-space:nowrap"><bdi dir="lt
 const accPx = (m, t) => ACUM[m]?.px?.get(t) ?? n((state.boardMkt === m && (state.boardStocks || []).find(x => x.ticker === t) || {}).price);   /* سهم اللوحة المصرية سعره في ملف اللوحة، مش في ملف باقي السوق */
 const accumRows = () => ((ACUM[accMk()] || {}).stocks || []).filter(s => dayFilt({ price: s.close, rel: s.rv, dv20: s.value }));
 const accumRules = () => isEG()
-  ? L("تجميع: السهم فضل 40 جلسة في نطاق ضيق، والجلسة دي أول إقفال فوق قمته بحجم 3 أضعاف متوسطه أو أكتر.", "Accumulation: the stock spent 40 sessions in a tight range, and this session is its first close above the top, on 3x its average volume or more.")
-  : L("تجميع: شغال على السوق المصري بس. نفس الفكرة خسرت في اختبار الأسهم الأمريكية.", "Accumulation: Egyptian market only. The same idea lost money in the US test.");
+  ? L("Accumulation: السهم فضل 40 جلسة في نطاق ضيق، والجلسة دي أول إقفال فوق قمته بحجم 3 أضعاف متوسطه أو أكتر.", "Accumulation: the stock spent 40 sessions in a tight range, and this session is its first close above the top, on 3x its average volume or more.")
+  : L("Accumulation: شغال على السوق المصري بس. نفس الفكرة خسرت في اختبار الأسهم الأمريكية.", "Accumulation: Egyptian market only. The same idea lost money in the US test.");
 /* نتيجة نفس القواعد في الاختبار: متوسط الصفقة بعد التكلفة ونسبة الكسبانة */
 function accumTest(m) {
   const t = (ACUM[m] || {}).test; if (!t) return "";
