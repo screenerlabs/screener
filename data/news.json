@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T14:51:05Z",
+ "generated_at": "2026-12-29T15:49:45Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-29",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T14:51:05Z"
+  "fetchedAt": "2026-12-29T15:49:45Z"
  },
- "updated": "2026-12-29T09:51:05.553992-05:00",
+ "updated": "2026-12-29T10:49:45.388374-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -41,13 +41,6 @@
    "note": null,
    "name": "Edwards Lifesciences Corporation"
   },
-  "KIM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
-  },
   "CART": {
    "items": [
     {
@@ -71,6 +64,34 @@
    "note": null,
    "name": "Maplebear Inc."
   },
+  "VLTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Veralto Corporation"
+  },
+  "PAYO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Payoneer Global Inc."
+  },
+  "OHI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Omega Healthcare Investors, Inc."
+  },
+  "CB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Chubb Limited"
+  },
   "ADC": {
    "items": [],
    "count": 0,
@@ -78,70 +99,50 @@
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
   },
-  "CB": {
+  "HIG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Hartford Insurance Group, Inc."
+  },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
+  },
+  "AIG": {
    "items": [
     {
-     "at": "2026-12-22T14:54:37+00:00",
-     "headline": "Chubb to acquire Central America-based insurer for ~$1.2B",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685727-chubb-to-acquire-central-america-based-insurer-for-12b?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "at": "2026-12-23T23:20:02+00:00",
+     "headline": "AIG's Earnings Call: The Good, the Bad, and the Unknown",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/aigs-earnings-call-good-bad-and-unknown",
+     "brief": "Key PointsAIG stepped back from its full-year net premiums written growth target.",
      "ai": {
-      "imp": "medium",
+      "imp": "routine",
       "dir": "unclear",
-      "why_ar": "تشب هتشتري شركة تأمين في أمريكا الوسطى بحوالي 1.2 مليار دولار. صفقة كبيرة، بس العنوان مش بيقول هتزوّد الأرباح قد إيه.",
-      "why_en": "Chubb is buying a Central American insurer for about $1.2B. It is a large deal, but the headline does not say how much it would add to profit.",
+      "why_ar": "مقال بيعلق على مكالمة نتايج AIG وفيه الحلو والوحش واللي لسه مش معروف. العنوان مفيهوش أي أرقام ولا نتايج جديدة.",
+      "why_en": "A commentary on AIG's earnings call that covers good, bad and unknown points. The headline gives no figures and no new results.",
       "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
+      "at": "2026-12-28T17:11:36+00:00",
       "about": "company"
      }
     }
    ],
    "count": 1,
-   "newest": "2026-12-22T14:54:37+00:00",
+   "newest": "2026-12-23T23:20:02+00:00",
    "note": null,
-   "name": "Chubb Limited"
+   "name": "American International Group, Inc."
   },
-  "ALL": {
+  "EXEL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Allstate Corporation"
-  },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
-  "RPRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
-  },
-  "TTE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TotalEnergies SE"
-  },
-  "D": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
-  },
-  "XEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Xcel Energy Inc."
+   "name": "Exelixis, Inc."
   },
   "BAM": {
    "items": [
@@ -196,12 +197,26 @@
    "note": null,
    "name": "Brookfield Asset Management Ltd."
   },
-  "OGE": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
+   "name": "BILL Holdings, Inc."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
   },
   "XOM": {
    "items": [
@@ -275,20 +290,6 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
-  },
   "DXCM": {
    "items": [],
    "count": 0,
@@ -296,112 +297,40 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
-  "MNST": {
+  "PLD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
-      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
+   "name": "Prologis, Inc."
   },
   "VMRK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "AvalonBay Communities, Inc."
+   "name": "Vivmark Residential"
   },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-24T17:05:52+00:00",
-     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
-     "brief": "Key PointsManagement cut the management solutions segment growth guidance to 4% to 4.5%.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
-      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "brief": "Morgan Stanley analyst James Faucette maintains Paychex (NASDAQ:PAYX) with a Equal-Weight and raises the price target from $108 to $109.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "brief": "Paychex beats Q2 EPS estimates, raises adjusted EPS guidance, maintains revenue outlook; analysts adjust price targets.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T17:05:52+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
-  },
-  "HST": {
+  "AZN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
+   "name": "AstraZeneca PLC"
   },
-  "BILL": {
+  "DOC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "Healthpeak Properties, Inc."
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
   },
   "LIND": {
    "items": [
@@ -456,12 +385,12 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "QGEN": {
+  "BDX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
+   "name": "Becton, Dickinson and Company"
   },
   "HON": {
    "items": [],
@@ -469,6 +398,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Honeywell International Inc."
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
   },
   "OKE": {
    "items": [
@@ -493,20 +436,6 @@
    "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
    "name": "ONEOK, Inc."
-  },
-  "LNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Alliant Energy Corporation"
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
   },
   "CUBE": {
    "items": [],
@@ -570,13 +499,6 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
-  },
   "CHD": {
    "items": [],
    "count": 0,
@@ -584,19 +506,19 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "ADT": {
+  "VNO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ADT Inc."
+   "name": "Vornado Realty Trust"
   },
-  "TOST": {
+  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
+   "name": "Option Care Health, Inc."
   },
   "HLT": {
    "items": [],
@@ -636,26 +558,19 @@
    "note": "no news in the last 7 days",
    "name": "Duke Energy Corporation"
   },
-  "HIG": {
+  "MNST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Hartford Insurance Group, Inc."
+   "name": "Monster Beverage Corporation"
   },
-  "FTV": {
+  "GEHC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
+   "name": "GE HealthCare Technologies Inc."
   },
   "NEE": {
    "items": [],
@@ -664,49 +579,12 @@
    "note": "no news in the last 7 days",
    "name": "NextEra Energy, Inc."
   },
-  "MDLZ": {
+  "WEC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Mondelez International, Inc."
-  },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
-  "INCY": {
-   "items": [
-    {
-     "at": "2026-12-24T05:21:01+00:00",
-     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
-      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T05:21:01+00:00",
-   "note": null,
-   "name": "Incyte Corporation"
-  },
-  "HSIC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Henry Schein, Inc."
+   "name": "WEC Energy Group, Inc."
   },
   "BNY": {
    "items": [],
@@ -715,13 +593,33 @@
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
   },
-  "SNTI": {
+  "TOST": {
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Senti Biosciences Holdings, Inc",
-   "gainer": true
+   "note": "no news in the last 7 days",
+   "name": "Toast, Inc."
+  },
+  "EVRG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Evergy, Inc."
+  },
+  "AEP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Electric Power Company, Inc."
+  },
+  "SARO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "StandardAero, Inc."
   },
   "YDDL": {
    "items": [
@@ -738,12 +636,35 @@
    "name": "One and One Green Technologies.",
    "gainer": true
   },
-  "JUNS": {
+  "AUC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Jupiter Neurosciences, Inc.",
+   "name": "ATIF Holdings Limited",
+   "gainer": true
+  },
+  "SNTI": {
+   "items": [
+    {
+     "at": "2026-12-29T15:30:17+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017818.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T15:30:17+00:00",
+   "note": null,
+   "name": "Senti Biosciences Holdings, Inc",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
    "gainer": true
   },
   "GEMI": {
@@ -773,6 +694,14 @@
    "name": "Gemini Space Station, Inc.",
    "gainer": true
   },
+  "CSAI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Cloudastructure, Inc.",
+   "gainer": true
+  },
   "RFL": {
    "items": [
     {
@@ -800,6 +729,12 @@
   "CRML": {
    "items": [
     {
+     "at": "2026-12-29T14:51:59+00:00",
+     "headline": "USA Rare Earth Is Up 7% Today and 43% in a Week on China Export Fears. What Will It Take to Get USAR Stock Back to $12?",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-7-today-145159575.html"
+    },
+    {
      "at": "2026-12-29T13:27:07+00:00",
      "headline": "Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price",
      "source": "24/7 Wall St.",
@@ -819,56 +754,35 @@
       "at": "2026-12-28T21:11:20+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-28T17:23:48+00:00",
-     "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر أساسًا عن شركة USA Rare Earth وصندوق للقطاع، مع كلام إن الصين بتدرس قيود تصدير لسه ماتقررتش. مفيش حدث جديد عند كريتيكال ميتالز نفسها.",
-      "why_en": "Mainly about USA Rare Earth and a sector fund, as China weighs export limits that are not decided. There is no new event at Critical Metals itself.",
-      "basis": "article",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 8,
-   "newest": "2026-12-29T13:27:07+00:00",
+   "newest": "2026-12-29T14:51:59+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "gainer": true
   },
-  "BDAI": {
+  "SAGT": {
+   "items": [
+    {
+     "at": "2026-12-29T13:00:00+00:00",
+     "headline": "Sagtec Global Limited CEO and Founder Commits US$5.775 Million Investment at US$1.50 Per Share, Above Prevailing Market Price",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/articles/sagtec-global-limited-ceo-founder-130000471.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T13:00:00+00:00",
+   "note": null,
+   "name": "SAGTEC GLOBAL LIMITED",
+   "gainer": true
+  },
+  "JUNS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Biddance AI Systems, Inc.",
-   "gainer": true
-  },
-  "MOBX": {
-   "items": [
-    {
-     "at": "2026-12-29T14:40:00+00:00",
-     "headline": "Mobix Labs Sees Growth in Defense, Wireless Sensing",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/mobix-labs-sees-growth-defense-144000920.html"
-    },
-    {
-     "at": "2026-12-29T12:00:00+00:00",
-     "headline": "Mobix Labs Sees Second Consecutive Quarter of Growth, Up 10%-12%, on Defense and Wireless Sensing",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/mobix-labs-sees-second-consecutive-120000570.html"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-29T14:40:00+00:00",
-   "note": null,
-   "name": "Mobix Labs, Inc.",
+   "name": "Jupiter Neurosciences, Inc.",
    "gainer": true
   },
   "NFE": {
@@ -910,95 +824,93 @@
    "name": "New Fortress Energy Inc.",
    "gainer": true
   },
-  "SAGT": {
+  "MOBX": {
    "items": [
     {
-     "at": "2026-12-29T13:00:00+00:00",
-     "headline": "Sagtec Global Limited CEO and Founder Commits US$5.775 Million Investment at US$1.50 Per Share, Above Prevailing Market Price",
+     "at": "2026-12-29T14:40:00+00:00",
+     "headline": "Mobix Labs Sees Growth in Defense, Wireless Sensing",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/technology/articles/mobix-labs-sees-growth-defense-144000920.html"
+    },
+    {
+     "at": "2026-12-29T12:00:00+00:00",
+     "headline": "Mobix Labs Sees Second Consecutive Quarter of Growth, Up 10%-12%, on Defense and Wireless Sensing",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/technology/articles/mobix-labs-sees-second-consecutive-120000570.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-29T14:40:00+00:00",
+   "note": null,
+   "name": "Mobix Labs, Inc.",
+   "gainer": true
+  },
+  "GRML": {
+   "items": [
+    {
+     "at": "2026-12-28T20:00:00+00:00",
+     "headline": "Greenland Mines (GRML) Urges Semiconductor Industry to Diversify Rare Earth Supply Chains",
+     "source": "NewMediaWire",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/greenland-mines-grml-urges-semiconductor-200000379.html"
+    },
+    {
+     "at": "2026-12-28T14:00:00+00:00",
+     "headline": "Greenland Mines Calls on Chipmakers to Back New Rare Earth Supply Amid China Export Concerns",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/articles/sagtec-global-limited-ceo-founder-130000471.html"
+     "link": "https://finance.yahoo.com/energy/articles/greenland-mines-calls-chipmakers-back-140000635.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T20:00:00+00:00",
+   "note": null,
+   "name": "Greenland Mines Ltd",
+   "gainer": true
+  },
+  "VELO": {
+   "items": [
+    {
+     "at": "2026-12-29T14:00:00+00:00",
+     "headline": "Velo3D Appoints Shai Shahar as Chief Financial Officer",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/velo3d-appoints-shai-shahar-chief-140000741.html"
     }
    ],
    "count": 1,
-   "newest": "2026-12-29T13:00:00+00:00",
+   "newest": "2026-12-29T14:00:00+00:00",
    "note": null,
-   "name": "SAGTEC GLOBAL LIMITED",
+   "name": "Velo3D, Inc.",
    "gainer": true
   },
-  "IQMXW": {
+  "METCB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "IQM Quantum Computers Oyj Warrants to purchase American Depositary Shares",
+   "name": "Ramaco Resources, Inc.",
    "gainer": true
   },
-  "UP": {
+  "BDAI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
+   "name": "Biddance AI Systems, Inc.",
    "gainer": true
   },
-  "SES": {
-   "items": [
-    {
-     "at": "2026-12-29T13:15:00+00:00",
-     "headline": "SES Signs Letter of Intent for the Supply of up to 250,000 NDAA-compliant Drone Battery Cells with a Leading U.S. Pack Manufacturer",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/ses-signs-letter-intent-supply-131500086.html"
-    },
-    {
-     "at": "2026-12-29T11:39:00+00:00",
-     "headline": "3 Beaten-Down Penny Auto Stocks of 2026 to Buy for 2027",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/3-beaten-down-penny-auto-113900085.html"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-29T13:15:00+00:00",
-   "note": null,
-   "name": "SES AI Corporation",
+  "SKIL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Skillsoft Corp.",
    "gainer": true
   },
-  "UAMY": {
-   "items": [
-    {
-     "at": "2026-12-28T18:10:02+00:00",
-     "headline": "Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lower-antimony-prices-delayed-deliveries-181002331.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "صندوق استثمار كتب في خطاب الربع التالت إن سعر الأنتيمون الأقل وتأخر التسليم أضعفوا الشركة، وإنه قلل حصته. خفض توقعات إيرادات 2026 مذكور كحاجة حصلت قبل كده.",
-      "why_en": "A fund's third-quarter letter says lower antimony prices and late deliveries hurt the company, and that it cut its stake. The lowered 2026 revenue guidance it cites is not new.",
-      "basis": "article",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-25T15:07:37+00:00",
-     "headline": "USA Rare Earth Rose 5% on Christmas Eve Despite a U.S.-China Truce Extension That Sank Rare-Earth Stocks Overnight",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-rose-5-150737324.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر أساسًا عن USA Rare Earth والقطاع بعد مد الهدنة التجارية بين أمريكا والصين. يونايتد ستيتس أنتيموني مذكورة بشكل عابر ومفيش حدث جديد عندها.",
-      "why_en": "Mainly about USA Rare Earth and the sector after the US-China trade truce was extended. United States Antimony is only mentioned in passing, with no new event.",
-      "basis": "article",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-28T18:10:02+00:00",
-   "note": null,
-   "name": "United States Antimony Corporat",
+  "MCRB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Seres Therapeutics, Inc.",
    "gainer": true
   },
   "COOT": {
@@ -1013,6 +925,12 @@
  "market": {
   "MARKET-US": {
    "items": [
+    {
+     "at": "2026-12-29T15:30:26+00:00",
+     "headline": "Dallas Fed Services Revenues For December 3.0 Vs 4.5 Prior",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64478688/dallas-fed-services-revenues-december-3-0-vs-4-5-prior"
+    },
     {
      "at": "2026-12-29T14:00:56+00:00",
      "headline": "S&P Case-Shiller HPI Composite MoM Seasonally Adjusted 0.2% vs 0.1% Prior",
@@ -1155,28 +1073,10 @@
       "more_en": "After Trump announced a US strike on Cuba, the SPY fund fell 0.7% before the market opened. SPY trades like a share and follows the S&P 500, so its drop reflects worry about the whole market, not one company. Military events make the future harder to judge, so some people cut risk. Pre-market trading is thinner and can change quickly. The rest of the article is behind a paywall, so further detail is not available.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-28T11:57:10+00:00",
-     "headline": "Stock Futures Fall Amid US Strike on Cuba, China Chip Export Concerns",
-     "source": "Yahoo_Finance",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-fall-amid-us-115710583.html?.tsrc=rss",
-     "brief": "US equity futures were tracking in the red on Monday as investors assessed the US military strike…",
-     "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "العقود الآجلة للأسهم الأمريكية نزلت بسبب الضربة على كوبا، ومعاها قلق من تصدير الرقائق للصين. المتاح من الخبر مش بيشرح تفاصيل الرقائق.",
-      "why_en": "US stock futures fell on the strike on Cuba and on worries about chip exports to China. The available text does not explain the chip issue.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "العقود الآجلة، اللي بتدّي فكرة عن بداية السوق، كانت نازلة قبل الفتح. العنوان بيذكر سببين: الضربة العسكرية الأمريكية على كوبا، وقلق بخصوص تصدير الرقائق الإلكترونية والصين. التوتر العسكري بيزود الحذر في السوق كله. وقيود التصدير ممكن تقلل مبيعات شركات الرقائق، ودي ليها وزن كبير في المؤشرات. باقي المقال مقفول باشتراك، فمش معروف لو فيه قرار جديد للرقائق ولا مين المتأثر.",
-      "more_en": "Futures, which hint at how the market may open, were lower. The headline gives two reasons: the US military strike on Cuba and concerns about chip exports and China. Military tension makes the whole market more cautious. Export limits can reduce sales for chip companies, which carry a lot of weight in the main indexes. The rest is behind a paywall, so it is not known whether there is a new chip decision or who is affected.",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-29T14:53:39Z"
+   "checked": "2026-12-29T15:52:12Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1344,7 +1244,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-29T14:53:39Z"
+   "checked": "2026-12-29T15:52:12Z"
   }
  }
 }
