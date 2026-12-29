@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T18:52:01Z",
+ "generated_at": "2026-12-29T19:51:48Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-29",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T18:52:01Z"
+  "fetchedAt": "2026-12-29T19:51:48Z"
  },
- "updated": "2026-12-29T13:52:01.821345-05:00",
+ "updated": "2026-12-29T14:51:48.127551-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -38,47 +38,12 @@
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
   },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
-  },
-  "ADC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Agree Realty Corporation"
-  },
   "CUBE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
-  },
-  "OHI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Omega Healthcare Investors, Inc."
-  },
-  "YUM": {
-   "items": [
-    {
-     "at": "2026-12-24T13:04:33+00:00",
-     "headline": "Yum! Brands refinances $484M loan, expands revolver to $2B",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/yum-brands-refinances-484m-loan-expands-revolver-to-2b-93CH-5103831"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T13:04:33+00:00",
-   "note": null,
-   "name": "Yum! Brands, Inc."
   },
   "WTRG": {
    "items": [
@@ -118,6 +83,20 @@
    "note": null,
    "name": "Essential Utilities, Inc."
   },
+  "ADC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Agree Realty Corporation"
+  },
+  "OHI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Omega Healthcare Investors, Inc."
+  },
   "CURB": {
    "items": [],
    "count": 0,
@@ -127,6 +106,13 @@
   },
   "AAPL": {
    "items": [
+    {
+     "at": "2026-12-29T19:28:29+00:00",
+     "headline": "What's Going On With Apple Stock?",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64490181/whats-going-on-with-apple-stock",
+     "brief": "Apple shares edge lower Tuesday ahead of a Wednesday deadline to submit internal documents for a judge's review in its Epic Games dispute."
+    },
     {
      "at": "2026-12-29T16:45:19+00:00",
      "headline": "Rep. Lucy McBath Adds To Apple Position Again, Buying Up To $50,000",
@@ -139,17 +125,10 @@
      "headline": "'Apple and Epic Have Until Tomorrow to Submit 50 Documents to Judge' - MacRumors",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64472210/apple-and-epic-have-until-tomorrow-submit-50-documents-judge-macrumors"
-    },
-    {
-     "at": "2026-12-27T12:00:08+00:00",
-     "headline": "Apple Dominates the Magnificent Seven as Dan Ives Spots a Bigger AI Prize: This Week in Appleverse",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/tech/26/12/64442489/apple-stock-performance-ai-ambitions-iphone-security-warning",
-     "brief": "Apple headlines spotlight its 2026 stock performance, expanding AI ambitions and security warnings affecting select iPhone users."
     }
    ],
    "count": 5,
-   "newest": "2026-12-29T16:45:19+00:00",
+   "newest": "2026-12-29T19:28:29+00:00",
    "note": null,
    "name": "Apple Inc."
   },
@@ -160,12 +139,12 @@
    "note": "no news in the last 7 days",
    "name": "Chubb Limited"
   },
-  "RPRX": {
+  "ED": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Royalty Pharma plc"
+   "name": "Consolidated Edison, Inc."
   },
   "ELS": {
    "items": [],
@@ -173,6 +152,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Equity LifeStyle Properties, Inc."
+  },
+  "RPRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Royalty Pharma plc"
   },
   "BRX": {
    "items": [],
@@ -241,19 +227,19 @@
    "note": "no news in the last 7 days",
    "name": "Dominion Energy, Inc."
   },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
   "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
   },
   "QGEN": {
    "items": [],
@@ -289,65 +275,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
-  },
-  "XOM": {
-   "items": [
-    {
-     "at": "2026-12-29T13:48:45+00:00",
-     "headline": "TD Cowen Maintains Buy on ExxonMobil Holdings, Lowers Price Target to $189",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64474247/td-cowen-maintains-buy-exxonmobil-holdings-lowers-price-target-189",
-     "brief": "TD Cowen analyst Jason Gabelman maintains ExxonMobil Holdings (NYSE:XOM) with a Buy and lowers the price target from $193 to $189.",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك تي دي كوين خفض السعر المستهدف لإكسون موبيل من 193 لـ189 دولار، وساب تقييمه زي ما هو: شراء. تعديل صغير من بنك واحد.",
-      "why_en": "TD Cowen cut its price target on ExxonMobil to $189 from $193 and kept its Buy rating. It is a small change by one bank.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "المحلل جيسون جابلمان من تي دي كوين خفض السعر المستهدف لإكسون موبيل من 193 لـ189 دولار. السعر المستهدف هو تقدير المحلل للسعر اللي ممكن السهم يوصله، وده رأي مش ضمان. التقييم نفسه ما اتغيرش، يعني نظرة البنك العامة للشركة زي ما هي. التخفيض حوالي 2% بس، وعشان كده أهميته قليلة. الملخص ما قالش سبب التعديل.",
-      "more_en": "Analyst Jason Gabelman at TD Cowen lowered the bank's price target on ExxonMobil to $189 from $193. A price target is an analyst's estimate of where a share could trade, so it is an opinion and not a guarantee. The rating itself did not change, which means the bank's overall view of the company is the same. The cut is only about 2%, so it matters little. The brief does not say why the target was changed.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T10:20:45+00:00",
-     "headline": "ExxonMobil stock price target cut to $189 by TD Cowen on crack spreads",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/exxonmobil-stock-price-target-cut-to-189-by-td-cowen-on-crack-spreads-93CH-5105830",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بنك TD Cowen خفض السعر المستهدف لسهم إكسون موبيل لـ189 دولار بسبب هوامش التكرير. العنوان مش بيقول الرقم القديم ولا لو التقييم اتغير.",
-      "why_en": "TD Cowen cut its price target on ExxonMobil to $189, citing crack spreads. The headline does not give the old target or say whether the rating changed.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "محللين في TD Cowen خفضوا السعر المستهدف لإكسون لـ189 دولار. السعر المستهدف هو تقدير المحلل لقيمة السهم، مش ضمان. السبب المذكور هو هوامش التكرير، يعني الفرق بين سعر البترول الخام وسعر المنتجات زي البنزين. لما الفرق ده يقل، ربح معامل التكرير غالباً بيقل. ده رأي جهة واحدة ومش نتايج من الشركة. العنوان مش بيقول الهدف القديم ولا حجم التأثير على الأرباح.",
-      "more_en": "Analysts at TD Cowen lowered their ExxonMobil price target to $189. A price target is an analyst's estimate of a share's worth, not a promise. The reason given is crack spreads, the gap between the price of crude oil and products such as petrol. When that gap shrinks, refineries usually earn less. This is one firm's view, not company results. The headline does not give the old target or the expected effect on profit.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-25T16:45:13+00:00",
-     "headline": "Rep. Kevin Hern Trims ExxonMobil Holdings Again, Selling Up To $50,000",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/politics/26/12/64440859/rep-kevin-hern-trims-exxonmobil-holdings-again-selling-up-to-50000",
-     "brief": "The partial sale was Hern's fourth ExxonMobil trade in two years, bringing his record to three sales and one purchase. The disclosure was filed with a five-day reporting lag.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "عضو في الكونجرس باع أسهم إكسون بمبلغ لحد 50 ألف دولار. مبلغ صغير جدًا ومالوش علاقة بشغل الشركة.",
-      "why_en": "A member of Congress sold up to $50,000 of Exxon shares. The amount is very small and says nothing about the business.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-29T13:48:45+00:00",
-   "note": null,
-   "name": "ExxonMobil Holdings Corporation"
   },
   "VRTX": {
    "items": [
@@ -398,13 +325,6 @@
    "newest": "2026-12-28T19:05:01+00:00",
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
-  },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
   },
   "LIND": {
    "items": [
@@ -459,6 +379,13 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
+  },
   "DXCM": {
    "items": [],
    "count": 0,
@@ -473,12 +400,43 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
   "VMRK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "AvalonBay Communities, Inc."
+  },
+  "OKE": {
+   "items": [
+    {
+     "at": "2026-12-28T21:46:12+00:00",
+     "headline": "ONEOK Takes Over #205 Spot From CRH",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
+     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
+      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:46:12+00:00",
+   "note": null,
+   "name": "ONEOK, Inc."
   },
   "GMAB": {
    "items": [
@@ -510,6 +468,13 @@
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
   },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
   "ZTO": {
    "items": [],
    "count": 0,
@@ -517,50 +482,12 @@
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
   },
-  "MNST": {
+  "HST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
-  "OKE": {
-   "items": [
-    {
-     "at": "2026-12-28T21:46:12+00:00",
-     "headline": "ONEOK Takes Over #205 Spot From CRH",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
-     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
-      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:46:12+00:00",
-   "note": null,
-   "name": "ONEOK, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
+   "name": "Host Hotels & Resorts, Inc."
   },
   "HON": {
    "items": [],
@@ -576,12 +503,12 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
-  "HST": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "SHC": {
    "items": [],
@@ -646,12 +573,12 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "BMRN": {
+  "CHD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
+   "name": "Church & Dwight Co., Inc."
   },
   "GILD": {
    "items": [
@@ -693,20 +620,6 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
   "HLT": {
    "items": [],
    "count": 0,
@@ -714,26 +627,12 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "DUK": {
+  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "VNO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vornado Realty Trust"
+   "name": "Option Care Health, Inc."
   },
   "NEE": {
    "items": [],
@@ -749,6 +648,13 @@
    "note": "no news in the last 7 days",
    "name": "Mondelez International, Inc."
   },
+  "DUK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Duke Energy Corporation"
+  },
   "HIG": {
    "items": [],
    "count": 0,
@@ -762,6 +668,34 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "StandardAero, Inc."
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "VNO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vornado Realty Trust"
+  },
+  "MFC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Manulife Financial Corporation"
+  },
+  "BBVA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
   },
   "BNY": {
    "items": [],
@@ -793,19 +727,12 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "DOC": {
+  "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
-  "TOST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
+   "name": "HDFC Bank Limited"
   },
   "LNT": {
    "items": [],
@@ -814,20 +741,6 @@
    "note": "no news in the last 7 days",
    "name": "Alliant Energy Corporation"
   },
-  "ALH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Alliance Laundry Holdings Inc."
-  },
-  "AEP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Electric Power Company, Inc."
-  },
   "VIK": {
    "items": [],
    "count": 0,
@@ -835,8 +748,21 @@
    "note": "no news in the last 7 days",
    "name": "Viking Holdings Ltd"
   },
+  "AMX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "América Móvil, S.A.B. de C.V."
+  },
   "SEED": {
    "items": [
+    {
+     "at": "2026-12-29T19:23:33+00:00",
+     "headline": "Top Midday Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-192333701.html"
+    },
     {
      "at": "2026-12-29T15:30:17+00:00",
      "headline": "BC-Most Active Stocks",
@@ -870,10 +796,18 @@
      }
     }
    ],
-   "count": 2,
-   "newest": "2026-12-29T15:30:17+00:00",
+   "count": 3,
+   "newest": "2026-12-29T19:23:33+00:00",
    "note": null,
    "name": "Origin Agritech Limited",
+   "gainer": true
+  },
+  "WTF": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Waton Financial Limited",
    "gainer": true
   },
   "AUC": {
@@ -885,45 +819,11 @@
    "gainer": true
   },
   "YDDL": {
-   "items": [
-    {
-     "at": "2026-12-29T13:00:00+00:00",
-     "headline": "One and One Green Technologies Expects 2026 Revenue of $73 Million to $74 Million; Metals Recovery Line Start-Up Moves to First Quarter of 2027",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/one-one-green-technologies-expects-130000429.html",
-     "ai": {
-      "imp": "high",
-      "dir": "unclear",
-      "why_ar": "الشركة متوقعة إيرادات 2026 بين 73 و74 مليون دولار، بزيادة حوالي 12%، وربح أعلى من السنة اللي فاتت. في المقابل، خط استخلاص المعادن الجديد اتأجل للربع الأول من 2027.",
-      "why_en": "The company expects 2026 revenue of $73 million to $74 million, up about 12%, and higher profit than last year. But its new metals recovery line has slipped to the first quarter of 2027.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "وان آند وان بتعيد تدوير الخردة المعدنية في الفلبين. متوقعة إيرادات أعلى بحوالي 12%، وصافي ربح فوق 11.8 مليون دولار بتوع 2025. معظم الزيادة جت من ارتفاع أسعار النحاس، أما الكميات المباعة ففضلت شبه ثابتة، يعني النمو مرتبط بسعر النحاس. خط الإنتاج الجديد كان المفروض يبدأ قبل آخر 2026 واتأجل للربع الأول من 2027، والمعدات موجودة والتركيب شغال. الأرقام مبدئية ولسه ما اتراجعتش من مراجع الحسابات، والنتايج الكاملة متوقعة قبل آخر أبريل 2027.",
-      "more_en": "One and One recycles scrap metal in the Philippines. It expects revenue to rise about 12% and net income to beat the $11.8 million of 2025. Most of the increase came from higher copper prices, while volumes sold stayed broadly stable, so the growth depends on the copper price. The new production line was due to start before the end of 2026 and is now expected in the first quarter of 2027; equipment is on site and being installed. The figures are preliminary and unaudited, and full results are expected by the end of April 2027.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T13:00:00+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "One and One Green Technologies.",
-   "gainer": true
-  },
-  "WTF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Waton Financial Limited",
-   "gainer": true
-  },
-  "SNTI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Senti Biosciences Holdings, Inc",
    "gainer": true
   },
   "CSAI": {
@@ -934,44 +834,12 @@
    "name": "Cloudastructure, Inc.",
    "gainer": true
   },
-  "RFL": {
-   "items": [
-    {
-     "at": "2026-12-28T12:00:00+00:00",
-     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
-      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:00:00+00:00",
-   "note": null,
-   "name": "Rafael Holdings, Inc.",
-   "gainer": true
-  },
-  "VAI": {
+  "SNTI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Valor Energy Incorporated",
-   "gainer": true
-  },
-  "POAS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Phaos Technology Holdings (Caym",
+   "name": "Senti Biosciences Holdings, Inc",
    "gainer": true
   },
   "NFE": {
@@ -1013,6 +881,46 @@
    "name": "New Fortress Energy Inc.",
    "gainer": true
   },
+  "RFL": {
+   "items": [
+    {
+     "at": "2026-12-28T12:00:00+00:00",
+     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
+      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:00:00+00:00",
+   "note": null,
+   "name": "Rafael Holdings, Inc.",
+   "gainer": true
+  },
+  "VAI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Valor Energy Incorporated",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
+   "gainer": true
+  },
   "SAGT": {
    "items": [
     {
@@ -1039,12 +947,27 @@
    "name": "SAGTEC GLOBAL LIMITED",
    "gainer": true
   },
-  "UP": {
+  "JUNS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
+   "name": "Jupiter Neurosciences, Inc.",
+   "gainer": true
+  },
+  "RC": {
+   "items": [
+    {
+     "at": "2026-12-27T09:08:55+00:00",
+     "headline": "Ready Capital (RC) Stock Sees Fair Value Cut As Analysts Weigh Recovery And Credit Risk",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ready-capital-rc-stock-sees-090855685.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T09:08:55+00:00",
+   "note": null,
+   "name": "Ready Capital Corporation",
    "gainer": true
   },
   "CRML": {
@@ -1094,6 +1017,14 @@
    "name": "Critical Metals Corp.",
    "gainer": true
   },
+  "SKIL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Skillsoft Corp.",
+   "gainer": true
+  },
   "MOBX": {
    "items": [
     {
@@ -1137,37 +1068,6 @@
    "name": "Mobix Labs, Inc.",
    "gainer": true
   },
-  "RC": {
-   "items": [
-    {
-     "at": "2026-12-27T09:08:55+00:00",
-     "headline": "Ready Capital (RC) Stock Sees Fair Value Cut As Analysts Weigh Recovery And Credit Risk",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ready-capital-rc-stock-sees-090855685.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-27T09:08:55+00:00",
-   "note": null,
-   "name": "Ready Capital Corporation",
-   "gainer": true
-  },
-  "JUNS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Jupiter Neurosciences, Inc.",
-   "gainer": true
-  },
-  "SKIL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Skillsoft Corp.",
-   "gainer": true
-  },
   "YSG": {
    "items": [],
    "count": 0,
@@ -1182,6 +1082,22 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Biddance AI Systems, Inc.",
+   "gainer": true
+  },
+  "QSPC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Quantum Space, Inc.",
+   "gainer": true
+  },
+  "SOS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "SOS Limited",
    "gainer": true
   },
   "GRML": {
@@ -1223,8 +1139,30 @@
    "name": "Greenland Mines Ltd",
    "gainer": true
   },
+  "CMTG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Claros Mortgage Trust, Inc.",
+   "gainer": true
+  },
+  "IQMXW": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "IQM Quantum Computers Oyj Warrants to purchase American Depositary Shares",
+   "gainer": true
+  },
   "GEMI": {
    "items": [
+    {
+     "at": "2026-12-29T19:09:00+00:00",
+     "headline": "Zcash Will Be \"Fully\" Post-Quantum by End of January, Cameron Winklevoss Says",
+     "source": "CryptoProwl",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/zcash-fully-post-quantum-end-190900265.html"
+    },
     {
      "at": "2026-12-29T16:11:15+00:00",
      "headline": "Nasdaq sold Gemini shares to the Winklevoss fund at $1.25, a 95% loss on its 2025 price",
@@ -1256,37 +1194,12 @@
       "at": "2026-12-29T17:12:07+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-29T09:40:17+00:00",
-     "headline": "Correction: Gemini Space Station's Winklevoss Capital Reports $1.48 Million Share Purchase",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/correction-gemini-space-station-apos-094017523.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "تصحيح لخبر سابق: صندوق وينكلفوس كابيتال أعلن شراء أسهم في جيميناي بـ1.48 مليون دولار. المبلغ صغير، والتصحيح في صياغة الخبر بس.",
-      "why_en": "A correction to an earlier story: Winklevoss Capital reported buying $1.48 million of Gemini shares. The amount is small and the correction only changes the wording.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "الخبر بيقول إن صندوق وينكلفوس كابيتال، المرتبط بجيميناي، أعلن شراء أسهم فيها بـ1.48 مليون دولار. الوكالة صححت العنوان وأول فقرة عشان تشيل إشارة لناسداك مالهاش لزوم. شراء الأطراف القريبة من الإدارة بيتشاف غالبًا كعلامة ثقة، بس المبلغ هنا محدود. الجزء اللي قدرنا نقراه ما فيهوش سعر الشراء ولا السبب.",
-      "more_en": "The story says Winklevoss Capital, which is linked to Gemini, reported buying $1.48 million of its shares. The news agency corrected the headline and first paragraph to remove an unnecessary reference to Nasdaq. Buying by parties close to management is often seen as a sign of confidence, but the amount here is limited. The part of the story we could read does not give the purchase price or the reason.",
-      "about": "company"
-     }
     }
    ],
-   "count": 6,
-   "newest": "2026-12-29T16:11:15+00:00",
+   "count": 7,
+   "newest": "2026-12-29T19:09:00+00:00",
    "note": null,
    "name": "Gemini Space Station, Inc.",
-   "gainer": true
-  },
-  "IQMXW": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "IQM Quantum Computers Oyj Warrants to purchase American Depositary Shares",
    "gainer": true
   },
   "COOT": {
@@ -1301,6 +1214,13 @@
  "market": {
   "MARKET-US": {
    "items": [
+    {
+     "at": "2026-12-29T19:17:00+00:00",
+     "headline": "Wells Fargo revamps S&P 500 price target for 2027",
+     "source": "Yahoo_Finance",
+     "link": "https://www.thestreet.com/investing/stocks/wells-fargo-revamps-sp-500-price-target-2027?.tsrc=rss",
+     "brief": "One stubborn headwind could limit easy stock gains."
+    },
     {
      "at": "2026-12-29T15:30:26+00:00",
      "headline": "Dallas Fed Services Revenues For December 3.0 Vs 4.5 Prior",
@@ -1386,23 +1306,6 @@
      }
     },
     {
-     "at": "2026-12-28T16:42:33+00:00",
-     "headline": "Wells Fargo sets S&P 500 target at 8,200–8,400 for 2027",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686966-wells-fargo-sets-sp-500-target-at-82008400-for-2027?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "بنك ويلز فارجو حدد مستوى من 8,200 لـ8,400 لمؤشر S&P 500 في 2027. ده توقع بنك، والعنوان مش بيقول أسبابه ولا المستوى الحالي.",
-      "why_en": "Wells Fargo set a 2027 target of 8,200 to 8,400 for the S&P 500. It is a bank's forecast, and the headline gives neither the reasons nor the current level.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "ويلز فارجو، وهو بنك أمريكي كبير، حط نطاق من 8,200 لـ8,400 لمؤشر S&P 500 في 2027. المؤشر ده بيقيس أداء 500 شركة أمريكية كبيرة. البنوك بتنشر أرقام زي دي قرب نهاية كل سنة، وهي تقديرات مبنية على افتراضات عن الأرباح والفايدة. العنوان مش بيقول الافتراضات دي، ولا النطاق أعلى من المستوى الحالي بقد إيه، ولا لو كان البنك غيّر رأيه.",
-      "more_en": "Wells Fargo, a large US bank, set a range of 8,200 to 8,400 for the S&P 500 in 2027. That index tracks 500 large US companies. Banks usually publish such numbers around year end, and they are estimates built on assumptions about profits and interest rates. The headline does not give those assumptions, how the range compares with today's level, or whether the bank changed its view.",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-28T15:37:59+00:00",
      "headline": "Dallas Fed Mfg Business Index For December -1.9 Vs 6.8 Prior",
      "source": "Benzinga_Wire",
@@ -1474,10 +1377,17 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-29T18:55:04Z"
+   "checked": "2026-12-29T19:54:27Z"
   },
   "MARKET-EGX": {
    "items": [
+    {
+     "at": "2026-12-29T18:58:32+00:00",
+     "headline": "اختراق 51 ألف نقطة يفتح الطريق أمام EGX30 لاستهداف مستويات جديدة",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/29/2016920",
+     "brief": "أبوالنصر: أسهم الأغذية والأدوية مرشحة لفرص جيدة خلال الفترة المقبلة اقترب المؤشر الرئيسي للبورصة المصرية من اختبار مستوى 51 ألف نقطة، بعد ارتداد إيجابي عزز تماسكه أعلى منطقة الدعم 50,500 نقطة، وسط تحسن نسبي في أداء عدد من الأسهم القيادية، بالتزامن مع استمرار التحركات الإيجابية لأسهم الشركات الصغيرة والمتوسطة. ورجح محللون فنيون استمرار التحركات الصاعدة…"
+    },
     {
      "at": "2026-12-29T16:38:54+00:00",
      "headline": "التضخم يدفع أصحاب امتيازات المطاعم فى أمريكا إلى الإفلاس",
@@ -1566,22 +1476,6 @@
      }
     },
     {
-     "at": "2026-12-29T10:42:14+00:00",
-     "headline": "26 يناير.. النطق بالحكم في دعوى إهدار حقوق مساهمين “بولفارا”",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/29/2016815",
-     "brief": "كشفت شركة العربية وبولفارا للغزل والنسيج، عن قرار المحكمة بتأجيل النظر في الدعوى رقم 41 لسنة 18 ق المقامة ضد الشركة إلى جلسة 26 يناير 2027 للنطق بالحكم.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المحكمة أجلت دعوى مساهم ضد العربية وبولفارا لجلسة 26 يناير للنطق بالحكم. ده ميعاد يخص شركة واحدة، والحكم لسه مش معروف.",
-      "why_en": "A court set 26 January for its ruling in a shareholder's case against Arab Polvara. It is a date for one company, and the outcome is not known.",
-      "basis": "article",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-29T09:45:27+00:00",
      "headline": "الرقابة المالية تطرح شهادات الكربون للتداول بالبورصة خلال أيام",
      "source": "جريدة البورصة",
@@ -1633,7 +1527,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-29T18:55:04Z"
+   "checked": "2026-12-29T19:54:27Z"
   }
  }
 }
