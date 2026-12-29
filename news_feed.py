@@ -5,7 +5,8 @@
 المصدر الثاني: xoomar.com (إفصاحات 8-K بأرقام بنود وتسميات مقروءة، 10 طلبات/دقيقة بدون مفتاح).
 مفيش خبر ≠ مفيش أحداث: السجل بيسجّل «مفيش خبر في آخر 7 أيام» بدل ما يسيب خانة فاضية.
 """
-import html, json, os, re, sys, time, urllib.parse, urllib.request
+import email.utils, html, json, os, re, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET_XML
 import datetime as dt
 from zoneinfo import ZoneInfo
 
@@ -32,6 +33,12 @@ MARKET_URL = "https://www.instnews.net/api/news?tickers=SPY&limit=60"
 MARKET_WORDS = re.compile(
     r"\b(stocks?|equit(y|ies)|futures|wall street|s&p|nasdaq|dow|fed|fomc|powell|rates?|inflation|cpi|pce|ppi|gdp|jobs|payrolls|jobless"
     r"|unemployment|tariffs?|yields?|treasur(y|ies)|oil|crude|opec|recession|earnings|retail sales|consumer|ism|pmi|shutdown|dollar)\b", re.I)
+# المصري: خدمة RSS الرسمية لجريدة البورصة. قسم «البورصة والشركات» كله، ومن الباقي اللي عنوانه عن السوق بس.
+# (Google News شغال، بس شروطه بتمنع عرض نتايجه على موقع عام)
+EGX_SOURCE = "جريدة البورصة"
+EGX_URLS = ("https://alborsaanews.com/category/" + urllib.parse.quote("البورصة-والشركات") + "/feed", "https://alborsaanews.com/feed/")
+EGX_WORDS = re.compile(r"البورصة المصرية|بالبورصة|مؤشرات? البورصة|EGX|سعر الفائدة|أسعار الفائدة|التضخم|البنك المركزي|سعر الجنيه|الطروحات|السيولة الأجنبية", re.I)
+EGX_SKIP = re.compile(r"الذهب|عيار|لـ ?[\"«“”]البورصة")         # أسعار الدهب، وحوارات «جريدة البورصة»
 
 
 def log(m): print(m, flush=True)
@@ -185,7 +192,7 @@ def words(title):
     return {w for w in re.findall(r"\w+", title.lower()) if len(w) > 3}
 
 
-def pick_market(rows, now):
+def pick_market(rows, now, match=MARKET_WORDS):
     """أخبار السوق: من غير تويتر ولا تكرار، اللي عن السوق نفسه الأول، والناتج من الأحدث للأقدم."""
     out, seen = [], []
     good = []
@@ -195,7 +202,7 @@ def pick_market(rows, now):
             continue
         good.append((at, title, x))
     good.sort(key=lambda g: g[0], reverse=True)
-    for at, title, x in [g for g in good if MARKET_WORDS.search(g[1])] + [g for g in good if not MARKET_WORDS.search(g[1])]:
+    for at, title, x in [g for g in good if match.search(g[1])] + [g for g in good if not match.search(g[1])]:
         w = words(title)
         if len(out) >= MARKET_MAX or any(w and len(w & s) / len(w | s) >= 0.5 for s in seen):
             continue
@@ -204,18 +211,48 @@ def pick_market(rows, now):
     return [i for _, i in sorted(out, key=lambda o: o[0], reverse=True)]
 
 
+def rss_rows(raw, source):
+    """RSS بنفس شكل صفوف instnews. خبر من غير وقت أو لينك بيتساب."""
+    out = []
+    for x in ET_XML.fromstring(raw).iter("item"):
+        title, link = html.unescape((x.findtext("title") or "").replace("\u200b", "")).strip(), (x.findtext("link") or "").strip()
+        try:
+            at = email.utils.parsedate_to_datetime(x.findtext("pubDate") or "").isoformat()
+        except (TypeError, ValueError):
+            continue
+        text = re.sub(r"<p>\s*(المقال|The post)\s.*", "", x.findtext("description") or "", flags=re.S)
+        if title and link.startswith("https://") and not EGX_SKIP.search(title):
+            out.append({"title": title, "published": at, "source": source, "link": link, "summary": text})
+    return out
+
+
+def egx_rows():
+    board, rest = (rss_rows(get_text(u), EGX_SOURCE) for u in EGX_URLS)
+    have = {x["link"] for x in board}
+    return board + [x for x in rest if x["link"] not in have and EGX_WORDS.search(x["title"])]
+
+
+def get_text(url, timeout=20):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
 def market_news(old):
-    """{MARKET-US: سجل}. المصدر وقع = آخر أخبار منشورة ومعاها failed، مش «مفيش أخبار»."""
+    """{MARKET-US: سجل، MARKET-EGX: سجل}، كل سوق لوحده. المصدر وقع = آخر أخبار منشورة ومعاها failed، مش «مفيش أخبار»."""
     now = dt.datetime.now(dt.timezone.utc)
-    rec = {"items": [], "name": MARKET_NAMES["MARKET-US"], "checked": bh_session.iso(dt.datetime.now(ET))}
-    try:
-        rec["items"] = pick_market(get_json(MARKET_URL).get("items") or [], now)
-    except Exception as e:
-        log(f"  market news failed: {str(e)[:60]}")
-        was = ((old or {}).get("market") or {}).get("MARKET-US") or {}
-        rec.update(items=[x for x in was.get("items") or [] if fresh(x.get("at"), MARKET_DAYS)], failed=True, checked=was.get("checked"))
-    log(f"  market news: {len(rec['items'])}")
-    return {"MARKET-US": rec}
+    get = {"MARKET-US": lambda: pick_market(get_json(MARKET_URL).get("items") or [], now),
+           "MARKET-EGX": lambda: pick_market(egx_rows(), now, EGX_WORDS)}
+    out = {}
+    for k, name in MARKET_NAMES.items():
+        rec = out[k] = {"items": [], "name": name, "checked": bh_session.iso(dt.datetime.now(ET))}
+        try:
+            rec["items"] = get[k]()
+        except Exception as e:
+            log(f"  {k} news failed: {str(e)[:60]}")
+            was = ((old or {}).get("market") or {}).get(k) or {}
+            rec.update(items=[x for x in was.get("items") or [] if fresh(x.get("at"), MARKET_DAYS)], failed=True, checked=was.get("checked"))
+        log(f"  {k} news: {len(rec['items'])}")
+    return out
 
 
 def one(t, delay):
@@ -302,7 +339,7 @@ def main():
     delay = 2.1  # 30 طلب في الدقيقة
     out = {"generated_at": bh_session.iso(dt.datetime.now(ET)), "dataSession": bh_session.block("US", *bh_session.current("US")),
            "updated": dt.datetime.now(ET).isoformat(), "days": DAYS,
-           "sources": {"headlines": "instnews.net", "gainers": "Yahoo Finance", "filings": "xoomar.com (8-K)"},
+           "sources": {"headlines": "instnews.net", "gainers": "Yahoo Finance", "egxMarket": "alborsaanews.com", "filings": "xoomar.com (8-K)"},
            "note": ("newest item only, with its time and source. An empty entry means the source returned nothing in the window, "
                     "not that nothing happened."),
            "tickers": {}}

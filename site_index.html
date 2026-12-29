@@ -550,7 +550,7 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 .dayform [data-paper],.dayform [data-daylog$=":paper"]{background:var(--hot);border-color:#ff7a2a;color:#fff}
 .nage{font-weight:700}.nage.new{background:#0d7426;color:#fff}.nage.old{background:var(--soft);color:var(--mute);font-weight:500}
 .nmore summary{cursor:pointer;color:light-dark(#b03600,#ff9a5c);font-weight:600;min-height:32px;display:flex;align-items:center}.nmore p{margin:0 0 6px}
-.nit{border:1px solid var(--line);border-radius:11px;margin:8px 0;padding:8px 12px}.nit.new{border-color:light-dark(#7cc792,#1c7d34)}.nit.old .nhd{color:var(--mute)}.nhd{font-weight:600;margin:4px 0 0}.nit .nsrc{color:var(--mute);font-size:12px}
+.nit{border:1px solid var(--line);border-radius:11px;margin:8px 0;padding:8px 12px}.nit.new{border-color:light-dark(#7cc792,#1c7d34)}.nit.old .nhd{color:var(--mute)}.nhd{font-weight:600;margin:4px 0 0}.nit .readchat{display:inline-block;background:none;color:light-dark(#b03600,#ff9a5c);padding:6px 0;font-weight:600}.nit .nsrc{color:var(--mute);font-size:12px}
 .qc .qage{display:block;margin:2px 0 0;font-size:9.5px;color:var(--mute);white-space:nowrap}.qc .qage.new{color:var(--up);font-weight:700}
 .mkt{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:0 0 4px;font-size:13.5px;line-height:1.7}
 .mkt h2{font-size:18px;margin:0}.mkt h3{font-size:14.5px;margin:12px 0 6px}.mkt h3 small{font-weight:500;color:var(--mute)}.mkt h4{font-size:13px;margin:10px 0 2px}.mkt p{margin:2px 0}.mkt ul{margin:0;padding:0;list-style:none}
@@ -6329,8 +6329,8 @@ function econItem(e, now) {
 /* أخبار السوق كله: من news_feed.py (market)، الأحدث فوق. شرح بس، ومالهاش دخل في الخلاصة ولا الاختيار */
 function marketNewsHTML(mk) {
   const rec = state.news?.market?.["MARKET-" + mk], items = rec?.items || [];
-  const head = `<h3>${L("أخبار السوق", "Market news")}${rec?.checked ? ` <small>${L("آخر مراجعة", "Checked")} ${esc(agoTxt(rec.checked))}</small>` : ""}</h3>`;
-  if (!items.length) return head + `<p class="small">${mk === "EGX" ? L("أخبار البورصة المصرية لسه مالهاش مصدر هنا.", "There is no news source for the Egyptian Exchange here yet.") : rec && !rec.failed ? L("المصدر ما رجّعش أخبار في آخر 4 أيام.", "The source returned no news in the last 4 days.") : L("أخبار السوق مش متاحة دلوقتي.", "Market news isn't available right now.")}</p>`;
+  const head = `<h3>${mk === "EGX" ? L("أخبار السوق والشركات", "Market and company news") : L("أخبار السوق", "Market news")}${rec?.checked ? ` <small>${L("آخر مراجعة", "Checked")} ${esc(agoTxt(rec.checked))}</small>` : ""}</h3>`;
+  if (!items.length) return head + `<p class="small">${rec && !rec.failed ? L("المصدر ما رجّعش أخبار في آخر 4 أيام.", "The source returned no news in the last 4 days.") : L("أخبار السوق مش متاحة دلوقتي.", "Market news isn't available right now.")}</p>`;
   const row = it => { const a = it.ai && AI_IMP[it.ai.imp] && AI_DIR[it.ai.dir] ? it.ai : null, u = safeUrl(it.link), h = esc(String(it.headline || "").slice(0, 200)), k = newsAge(it.at, mk);
     return `<div class="nit ${k || ""}" data-mnews>${ageChip(it.at, mk)}${a ? ` <span class="chip ${a.imp === "high" ? "warn" : ""}">${L(...AI_IMP[a.imp])}</span> <span class="chip">${L(...AI_DIR[a.dir])}</span>` : ""}
       <p class="nhd" dir="auto">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${h}</a>` : h}</p><p class="nsrc"><bdi>${esc(it.source || "")}</bdi> · ${esc(newsWhen(it.at))}</p>
