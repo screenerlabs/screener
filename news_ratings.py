@@ -21,6 +21,7 @@ DIRECTION = ("up", "down", "unclear", "none")
 BASIS = ("headline", "article")
 ABOUT = ("company", "other")          # other = الخبر عن شركة تانية أو القطاع، مش عن السهم ده
 MAX_WHY = 240
+MAX_MORE = 700                        # الشرح الأوفى (more_ar/more_en): اختياري، ولازم الاتنين مع بعض
 KEEP_DAYS = 10
 # كلام نصيحة أو توقع مضمون: الكارت بيشرح بس. ("Buy rating" و"بتشتري شركة" عاديين ومش ممنوعين)
 ADVICE = re.compile(
@@ -52,18 +53,22 @@ def problem(r):
         return "bad about"
     if when(r.get("at")) is None:
         return "bad time"
-    for k in ("why_ar", "why_en"):
+    more = [k for k in ("more_ar", "more_en") if r.get(k) is not None]
+    if len(more) == 1:
+        return "more_ar and more_en go together"
+    for k in ("why_ar", "why_en", *more):
         t = r.get(k)
         if not isinstance(t, str) or not t.strip():
             return f"{k} is missing"
-        if len(t) > MAX_WHY:
+        if len(t) > (MAX_MORE if k in more else MAX_WHY):
             return f"{k} is too long"
         if MARKUP.search(t):
             return f"{k} has a link or markup"
         if ADVICE.search(t):
             return f"{k} reads as advice"
-    if not re.search(r"[\u0600-\u06FF]", r["why_ar"]):
-        return "why_ar is not Arabic"
+    for k in ("why_ar", *more[:1]):
+        if not re.search(r"[\u0600-\u06FF]", r[k]):
+            return f"{k} is not Arabic"
     return None
 
 
@@ -77,7 +82,8 @@ def when(v):
 
 def public(r):
     """الحقول اللي بتوصل للصفحة بس."""
-    return dict({k: r[k] for k in ("imp", "dir", "why_ar", "why_en", "basis", "at")}, about=r.get("about", "company"))
+    keys = ("imp", "dir", "why_ar", "why_en", "basis", "at") + (("more_ar", "more_en") if r.get("more_ar") else ())
+    return dict({k: r[k] for k in keys}, about=r.get("about", "company"))
 
 
 def load(path):
@@ -92,11 +98,11 @@ def load(path):
 
 def todo(news, rated):
     out = []
-    for t, rec in (news.get("tickers") or {}).items():
+    for t, rec in [*(news.get("market") or {}).items(), *(news.get("tickers") or {}).items()]:
         for x in rec.get("items") or []:
             i = news_id(t, x.get("headline"))
             if x.get("headline") and i not in rated and not x.get("ai"):
-                out.append({"id": i, "t": t, "name": rec.get("name") or "", "at": x.get("at"), "source": x.get("source"),
+                out.append({**({"brief": x["brief"]} if x.get("brief") else {}), "id": i, "t": t, "name": rec.get("name") or "", "at": x.get("at"), "source": x.get("source"),
                             "headline": x["headline"], "link": x.get("link")})
     return out
 
