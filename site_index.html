@@ -548,6 +548,10 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 .dayform button,.dayform .tvl{min-height:40px;border-radius:12px}
 .dayform button,.advbox>button:not(.btn){border-radius:12px;min-height:40px;border:1px solid var(--pl);background:var(--pill);color:var(--ink);padding:0 16px;font-weight:600;cursor:pointer}
 .dayform [data-paper],.dayform [data-daylog$=":paper"]{background:var(--hot);border-color:#ff7a2a;color:#fff}
+.nage{font-weight:700}.nage.new{background:#0d7426;color:#fff}.nage.old{background:var(--soft);color:var(--mute);font-weight:500}
+.nmore summary{cursor:pointer;color:light-dark(#b03600,#ff9a5c);font-weight:600;min-height:32px;display:flex;align-items:center}.nmore p{margin:0 0 6px}
+.nit{border:1px solid var(--line);border-radius:11px;margin:8px 0;padding:8px 12px}.nit.new{border-color:light-dark(#7cc792,#1c7d34)}.nit.old .nhd{color:var(--mute)}.nhd{font-weight:600;margin:4px 0 0}.nit .nsrc{color:var(--mute);font-size:12px}
+.qc .qage{display:block;margin:2px 0 0;font-size:9.5px;color:var(--mute);white-space:nowrap}.qc .qage.new{color:var(--up);font-weight:700}
 .mkt{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:0 0 4px;font-size:13.5px;line-height:1.7}
 .mkt h2{font-size:18px;margin:0}.mkt h3{font-size:14.5px;margin:12px 0 6px}.mkt h3 small{font-weight:500;color:var(--mute)}.mkt h4{font-size:13px;margin:10px 0 2px}.mkt p{margin:2px 0}.mkt ul{margin:0;padding:0;list-style:none}
 .mki li{padding:8px 0;border-bottom:1px solid var(--line)}.mki li:last-child{border:0}.mki div{display:flex;justify-content:space-between;gap:8px}.mki em{font-style:normal;font-weight:700}
@@ -1823,7 +1827,34 @@ async function analyzeLive(t) {
 function agoTxt(v) {
   const m = Math.round((Date.now() - Date.parse(v || "")) / 60e3);
   if (!(m >= 0)) return "";
-  return m < 60 ? L(`من ${m} دقيقة`, `${m} min ago`) : m < 1440 ? L(`من ${Math.round(m / 60)} ساعة`, `${Math.round(m / 60)} h ago`) : L(`من ${Math.round(m / 1440)} يوم`, `${Math.round(m / 1440)} d ago`);
+  const ar = (k, one, two, few) => "من " + (k <= 1 ? one : k === 2 ? two : k <= 10 ? `${k} ${few}` : `${k} ${one}`), h = Math.round(m / 60), d = Math.round(m / 1440);
+  return m < 60 ? L(ar(m, "دقيقة", "دقيقتين", "دقايق"), `${m} min ago`) : m < 1440 ? L(ar(h, "ساعة", "ساعتين", "ساعات"), `${h} h ago`) : L(ar(d, "يوم", "يومين", "أيام"), `${d} d ago`);
+}
+/* عمر الخبر: جديد = آخر 24 ساعة أو نزل بعد آخر إقفال، فالسوق لسه ما اتداولش عليه. قديم = أكتر من 3 أيام. من غير وقت = من غير علامة */
+function lastClose(mk, now) {
+  const c = BHSession.current(mk, now), d = c.phase === "open" ? BHSession.prevSession(mk, c.date) : c.date;
+  for (const z of [0, 2, 3, 4, 5]) { const t = Date.parse(d + "T00:00:00Z") + (BHSession.closeMin(mk, d) + z * 60) * 60e3, k = BHSession.clock(mk, t); if (k.date === d && k.min === BHSession.closeMin(mk, d)) return t; }
+  return null;
+}
+function newsAge(at, mk, now = Date.now()) {
+  const t = Date.parse(at || ""); if (isNaN(t)) return null;
+  const h = (now - t) / 36e5, cl = lastClose(mk || "US", now);
+  return h <= 24 || (cl != null && t >= cl) ? "new" : h <= 72 ? "mid" : "old";
+}
+function ageChip(at, mk) {
+  const k = newsAge(at, mk), ago = agoTxt(at); if (!k) return "";
+  return `<span class="chip nage ${k}">${k === "new" ? L("جديد", "New") + (ago ? " · " + ago : "") : k === "old" ? L("قديم", "Old") + " · " + ago : ago}</span>`;
+}
+/* وقت الخبر بتوقيت القاهرة. تاريخ من غير ساعة = اليوم بس */
+const newsWhen = at => /^\d{4}-\d\d-\d\d$/.test(at || "") ? dayTxt(at + "T12:00:00Z", false) : dayTxt(at);
+/* الشرح الأوفى من Claude، أو ملخص المصدر نفسه، أو زرار يفتح شرح الخبر ده في Claude */
+const explainText = (it, who) => L(`اشرحلي الخبر ده بالمصري البسيط: «${it.headline}»${it.source ? ` (${it.source})` : ""}${it.link ? `\n${it.link}` : ""}\nالخبر عن: ${who}. دوّر على الويب على تفاصيله، وقولي: إيه اللي حصل، معناه إيه، تأثيره المعتاد وليه، وإيه اللي لسه مش معروف. قول المصدر والتاريخ. شرح بس، من غير نصيحة شراء أو بيع.`,
+  `Explain this news in plain English: "${it.headline}"${it.source ? ` (${it.source})` : ""}${it.link ? `\n${it.link}` : ""}\nIt is about: ${who}. Search the web for the details and tell me what happened, what it means, its usual effect and why, and what is still unknown. Give the source and date. Explain only: no advice to buy or sell.`);
+function moreHTML(it, who) {
+  const more = it.ai && L(it.ai.more_ar, it.ai.more_en);
+  if (more) return `<details class="nmore" data-nmore="${esc(it.link || it.headline)}"><summary>${L("اشرحلي أكتر", "Explain more")}</summary><p>${esc(more)}</p></details>`;
+  return (it.brief && !it.ai ? `<div dir="auto"><b>${L("ملخص المصدر:", "Source summary:")}</b> ${esc(it.brief)}</div>` : "")
+    + `<div><a class="readchat" data-explain href="https://claude.ai/new?q=${encodeURIComponent(explainText(it, who))}" target="_blank" rel="noopener">${L("اشرحلي الخبر في Claude", "Explain this in Claude")}</a></div>`;
 }
 /* طرح الأسهم في التحليل اللحظي: نماذج SEC في آخر 30 يوم، وعناوين الأخبار، ولينك SEC نفسه للمراجعة */
 const OFFER_FORM = /^(424B\d|S-1|S-3|S-3ASR|F-1|F-3|F-3ASR)(\/A)?$/i;
@@ -2293,7 +2324,7 @@ function renderCard(s) {
 function cardNews(s) {
   const own = s.d && Array.isArray(s.d.news) ? s.d.news : [];
   if (own.length || mOf(s) !== "US") return own;
-  return ((newsOf(s.t) || {}).items || []).map(z => ({ title: z.headline, url: z.link, date: String(z.at || "").slice(0, 10) }));
+  return ((newsOf(s.t) || {}).items || []).map(z => ({ title: z.headline, url: z.link, at: z.at, date: newsWhen(z.at) }));
 }
 function lvls(a, cls) {
   const v = (Array.isArray(a) ? a : []).map(n).filter(x => x != null);
@@ -2434,7 +2465,7 @@ function cardHTML(s) {
       ${fil.length ? `<p class="small" dir="auto">${mOf(s) === "EGX" ? L("إفصاحات البورصة: ", "EGX disclosures: ") : L("مستندات SEC: ", "SEC filings: ")}${fil.map(z => `${safeUrl(z.url) ? `<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.form)}</a>` : esc(z.form)} <span class="num">${esc(z.date || "")}</span>${z.note ? " " + esc(z.note) : ""}`).join(" · ")}</p>` : ""}
 
       <h3>${L("الأخبار", "News")}</h3>
-      ${news.length ? `<ul class="news" dir="auto">${news.map(z => `<li><span class="dot ${esc(newsSgn(z))}"></span>${newsTag(z)}${safeUrl(z.url) ? `<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.title)}</a>` : esc(z.title)}${z.why ? ` <small>· ${esc(z.why)}</small>` : ""} <small>${n(z.hoursAgo) != null ? L(`من <span class="num">${Math.round(n(z.hoursAgo))}</span> ساعة`, `<span class="num">${Math.round(n(z.hoursAgo))}</span>h ago`) : esc(z.date || "")}</small></li>`).join("")}</ul>` : `<p class="note">${L("لا يوجد خبر حديث.", "No recent news.")}</p>`}
+      ${news.length ? `<ul class="news" dir="auto">${news.map(z => `<li><span class="dot ${esc(newsSgn(z))}"></span>${newsTag(z)}${safeUrl(z.url) ? `<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.title)}</a>` : esc(z.title)}${z.why ? ` <small>· ${esc(z.why)}</small>` : ""} <small>${n(z.hoursAgo) != null ? L(`من <span class="num">${Math.round(n(z.hoursAgo))}</span> ساعة`, `<span class="num">${Math.round(n(z.hoursAgo))}</span>h ago`) : esc(z.date || "")}</small>${z.at ? " " + ageChip(z.at) : ""}</li>`).join("")}</ul>` : `<p class="note">${L("لا يوجد خبر حديث.", "No recent news.")}</p>`}
       ${d.newsImpactFinancials ? `<div class="impact" dir="auto"><b>${L("الأثر على القوائم المالية", "Impact on financials")}</b>${esc(d.newsImpactFinancials)}</div>` : ""}
       ${d.newsImpactPrice ? `<div class="impact" dir="auto"><b>${L("الأثر على السعر", "Impact on price")}</b>${esc(d.newsImpactPrice)}</div>` : ""}
       ${srcs ? `<div class="src">${L("المصادر: ", "Sources: ")}${srcs}</div>` : ""}`;
@@ -3704,14 +3735,15 @@ function aiNewsHTML(t, gainer) {
   const it = aiPick(t);
   if (!it && readOf(t, "US")) return "";   /* القراية اللي وقت الطلب ظاهرة فوق */
   if (!it) return gainer && state.news ? `<p class="small" data-ainews="wait">${L("Claude لسه ما قراش أخبار السهم ده. اكتبه في «حلّل» وهيقراها دلوقتي.", "Claude hasn't read this stock's news yet. Type it in Analyze and it reads it now.")}</p>` : "";
-  return aiItemHTML(it);
+  return aiItemHTML(it, t);
 }
-function aiItemHTML(it) {
+function aiItemHTML(it, t) {
   const a = it.ai, link = /^https?:\/\//i.test(it.link || "") ? it.link : "";
   const head = esc(String(it.headline || "").slice(0, 150));
   return `<div class="small newsx" data-ainews="${esc(a.imp)}"><b>${L("Claude قرا الخبر", "Claude read the news")}</b> <span class="chip ${a.imp === "high" ? "warn" : ""}">${L(...AI_IMP[a.imp])}</span> <span class="chip">${L(...AI_DIR[a.dir])}</span>${a.about === "other" ? ` <span class="chip warn">${L("مش عن الشركة دي مباشرة", "Not directly about this company")}</span>` : ""}
-    <div dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${head}</a>` : head} <small>· ${esc(String(it.at || "").slice(0, 10))}</small></div>
-    <div><b>${L("ليه:", "Why:")}</b> ${esc(L(a.why_ar, a.why_en))}</div>
+    <div>${ageChip(it.at)} <small>${esc(newsWhen(it.at))}</small></div>
+    <div dir="auto">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${head}</a>` : head}</div>
+    <div><b>${L("ليه:", "Why:")}</b> ${esc(L(a.why_ar, a.why_en))}</div>${moreHTML(it, t || "")}
     <small>${a.basis === "article" ? L("من نص الخبر.", "From the full story.") : L("من عنوان الخبر بس.", "From the headline only.")} ${L("شرح للخبر، مش توقع للحركة ولا نصيحة شراء أو بيع.", "It explains the news. Not a forecast of the move, and not advice to buy or sell.")}</small></div>`;
 }
 const newsOf = t => ((state.news && state.news.tickers) ? state.news.tickers[String(t || "").toUpperCase()] : null) || null;
@@ -3721,8 +3753,7 @@ function newsLine(s) {
   const miss = n.failed ? L("مصدر الأخبار ما ردش في آخر تحديث، فممكن يكون فيه خبر أحدث.", "The news source didn't answer in the last update, so there may be newer news.") : "";
   const it = (n.items || [])[0];
   if (it) {
-    const d = String(it.at || "").slice(5, 16).replace("T", " ");
-    return `<p class="small"><b>${L("آخر خبر:", "Latest:")}</b> ${esc(d)} · <a href="${esc(it.link || "#")}" target="_blank" rel="noopener">${esc(String(it.headline || "").slice(0, 130))}</a>${it.source ? ` <span class="small">(${esc(it.source)})</span>` : ""}${miss ? ` <span class="small">${miss}</span>` : ""}</p>`;
+    return `<p class="small"><b>${L("آخر خبر:", "Latest:")}</b> ${ageChip(it.at)} <small>${esc(newsWhen(it.at))}</small> · <a href="${esc(it.link || "#")}" target="_blank" rel="noopener">${esc(String(it.headline || "").slice(0, 130))}</a>${it.source ? ` <span class="small">(${esc(it.source)})</span>` : ""}${miss ? ` <span class="small">${miss}</span>` : ""}</p>`;
   }
   if (miss) return `<p class="small">${L("ما قدرناش نراجع أخبار السهم ده: ", "We couldn't check this stock's news: ")}${miss}</p>`;
   return `<p class="small">${L(`مفيش خبر في آخر ${state.news?.days || 7} أيام (المصدر رجّع صفر — ده مش معناه إن مفيش حاجة حصلت).`, `No news in the last ${state.news?.days || 7} days (the source returned nothing — that is not proof nothing happened).`)}</p>`;
@@ -3734,7 +3765,10 @@ async function loadNews() {
     const got = await Promise.allSettled([dataURL("data/api/news.json"), "https://raw.githubusercontent.com/screenerlabs/screener/main/data/news.json"]
       .map(u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })));
     const j = got.filter(x => x.status === "fulfilled" && x.value && x.value.tickers).map(x => x.value).sort((a, b) => at(b) - at(a))[0];
-    if (j && j.tickers) { state.news = j; try { render(); } catch (e) {} }
+    if (j && j.tickers) {
+      /* أخبار السوق بتتحدث لوحدها كمان بره مواعيد الأسهم: ناخد أحدث نسخة منها من الملفين */
+      const mk = {}; for (const x of got) for (const [k, v] of Object.entries(x.value?.market || {})) if (v && Array.isArray(v.items) && (!mk[k] || String(v.checked || "") > String(mk[k].checked || ""))) mk[k] = v;
+      j.market = mk; state.news = j; try { render(); } catch (e) {} }
   } catch (e) {}
 }
 async function loadEvents() {
@@ -5953,6 +5987,8 @@ $("stratSel").addEventListener("change", () => {
 $("oneBtn").addEventListener("click", analyzeOne);
 $("readBox").addEventListener("click", e => {
   const b = e.target.closest("[data-readnews]"), p = e.target.closest("[data-readpass]"), c = e.target.closest("[data-readchat]");
+  const x = e.target.closest("[data-explain]");
+  if (x) { try { navigator.clipboard.writeText(new URL(x.href).searchParams.get("q")).catch(() => {}); } catch (er) {} return; }
   if (c) { try { navigator.clipboard.writeText(readChatText(c.dataset.readchat, cfg().mkt)).catch(() => {}); } catch (er) {} return; }   /* اللينك نفسه بيفتح عادي */
   if (p) { const v = $("readPass").value.trim(); if (!v) return; try { localStorage.setItem("bh.readpass", v); } catch (er) {} readNews(p.dataset.readpass, cfg().mkt); }
   else if (b && b.dataset.readnews) readNews(b.dataset.readnews, cfg().mkt, true);
@@ -6061,7 +6097,7 @@ const dayHead = r => r.g?.news?.main || r.cat?.heads?.[0] || null;
 function rowNews(t, own, url, main) {
   const items = (!isEG() && newsOf(t)?.items) || [], it = main ? items.find(x => askTidy(x.headline) === askTidy(main.title)) : items[0];
   const title = askTidy(main?.title || it?.headline || own); if (!title) return null;
-  return { title, it: it || null, url: safeUrl(main?.url || it?.link || (it ? "" : url) || ""), pub: main?.publisher || it?.source || "", at: String(main?.time || it?.at || "").slice(0, 10), tone: main?.tone };
+  return { title, it: it || null, url: safeUrl(main?.url || it?.link || (it ? "" : url) || ""), pub: main?.publisher || it?.source || "", at: String(main?.time || it?.at || ""), tone: main?.tone };
 }
 /* إيجابي أو سلبي أو محايد: من قراية Claude للخبر لو موجودة، ولو لأ من كلام العنوان بنفس قاعدة BHDay. عرض بس */
 const newsKind = w => (BHPlay.TYPES.find(z => z[1].test(w.title)) || ["other"])[0];
@@ -6074,15 +6110,15 @@ function newsTone(w) {
 }
 function rowNewsTag(w) {
   const k = newsTone(w), lab = L(...NEWS_TONE[k]);
-  return `<button type="button" class="qn ${k}" data-qnews aria-haspopup="dialog" aria-label="${L("خبر", "News:")} ${lab}. ${L("افتح الخبر", "Open the story")}"><i title="${esc(w.title.slice(0, 160))}">${lab}</i></button>`;
+  return `<button type="button" class="qn ${k}" data-qnews aria-haspopup="dialog" aria-label="${L("خبر", "News:")} ${lab}. ${L("افتح الخبر", "Open the story")}"><i title="${esc(w.title.slice(0, 160))}">${lab}</i>${newsAge(w.at) ? `<span class="qage ${newsAge(w.at)}">${newsAge(w.at) === "new" ? L("جديد", "New") : newsAge(w.at) === "old" ? L("قديم", "Old") : agoTxt(w.at)}</span>` : ""}</button>`;
 }
 /* الخبر وشرحه: قراية Claude لنفس الخبر لو موجودة، ولو لأ الشرح العام من العنوان. عرض بس */
 function newsSheet(d) {
   const w = d.nw, read = w.it?.ai && AI_IMP[w.it.ai.imp] && AI_DIR[w.it.ai.dir];
   let ex = "";
   if (!read) try { ex = newsExplainHTML({ news: BHPlay.newsRead({ news: [{ title: w.title, url: w.url || null, tone: "neutral" }] }), plan: d.plan ? { target: d.plan.t } : null }, { t: d.t, name: d.name, price: d.px, prevClose: d.prev }); } catch (e) { console.error(e); }
-  const head = read ? "" : `<p class="nwh" dir="auto"><b>${esc(w.title)}</b></p>${w.pub || w.at ? `<p class="small"><bdi>${esc([w.pub, w.at].filter(Boolean).join(" · "))}</bdi></p>` : ""}<p class="small"><span class="chip ${{ pos: "good", neg: "bad", neutral: "warn" }[newsTone(w)]}">${L(...NEWS_TONE[newsTone(w)])}</span> <span class="chip">${L(...NEWS_KIND[newsKind(w)])}</span> ${L("تقدير من عنوان الخبر بس.", "Judged from the headline only.")}</p>`;
-  sheet(L(`خبر ${d.t}`, `${d.t} news`), `${head}${read ? aiItemHTML(w.it) : ex}
+  const head = read ? "" : `<p class="nwh" dir="auto"><b>${esc(w.title)}</b></p>${w.pub || w.at ? `<p class="small"><bdi>${esc([w.pub, newsWhen(w.at)].filter(Boolean).join(" · "))}</bdi> ${ageChip(w.at)}</p>` : ""}<p class="small"><span class="chip ${{ pos: "good", neg: "bad", neutral: "warn" }[newsTone(w)]}">${L(...NEWS_TONE[newsTone(w)])}</span> <span class="chip">${L(...NEWS_KIND[newsKind(w)])}</span> ${L("تقدير من عنوان الخبر بس.", "Judged from the headline only.")}</p>`;
+  sheet(L(`خبر ${d.t}`, `${d.t} news`), `${head}${read ? aiItemHTML(w.it, d.t) : ex + (w.it ? moreHTML(w.it, d.t) : "")}
     ${w.url ? `<a class="srow" href="${esc(w.url)}" target="_blank" rel="noopener">${L("افتح الخبر الأصلي", "Open the original story")}</a>` : ""}
     ${read || !sample ? "" : `<button type="button" class="srow" data-nwread="${esc(d.t)}">${L("خلّي Claude يقرا آخر أخبار السهم ويشرحها", "Have Claude read and explain the latest news")}</button>`}`);
 }
@@ -6287,6 +6323,20 @@ function econItem(e, now) {
     <p>${T2(z.what)}</p><p><b>${L("تأثيره على السوق:", "Effect on the market:")}</b> ${T2(z.effect)}</p>
     <ul>${e.values.map(v => `<li>${T2(BHMarket.VALUE[v.m] || [v.m, v.m])}: ${out ? `<b>${econVal(v, "actual")}</b> · ` : ""}${L("السابق", "previous")} ${econVal(v, "last")}</li>`).join("")}</ul></details>`;
 }
+/* أخبار السوق كله: من news_feed.py (market)، الأحدث فوق. شرح بس، ومالهاش دخل في الخلاصة ولا الاختيار */
+function marketNewsHTML(mk) {
+  const rec = state.news?.market?.["MARKET-" + mk], items = rec?.items || [];
+  const head = `<h3>${L("أخبار السوق", "Market news")}${rec?.checked ? ` <small>${L("آخر مراجعة", "Checked")} ${esc(agoTxt(rec.checked))}</small>` : ""}</h3>`;
+  if (!items.length) return head + `<p class="small">${mk === "EGX" ? L("أخبار البورصة المصرية لسه مالهاش مصدر هنا.", "There is no news source for the Egyptian Exchange here yet.") : rec && !rec.failed ? L("المصدر ما رجّعش أخبار في آخر 4 أيام.", "The source returned no news in the last 4 days.") : L("أخبار السوق مش متاحة دلوقتي.", "Market news isn't available right now.")}</p>`;
+  const row = it => { const a = it.ai && AI_IMP[it.ai.imp] && AI_DIR[it.ai.dir] ? it.ai : null, u = safeUrl(it.link), h = esc(String(it.headline || "").slice(0, 200)), k = newsAge(it.at, mk);
+    return `<div class="nit ${k || ""}" data-mnews>${ageChip(it.at, mk)}${a ? ` <span class="chip ${a.imp === "high" ? "warn" : ""}">${L(...AI_IMP[a.imp])}</span> <span class="chip">${L(...AI_DIR[a.dir])}</span>` : ""}
+      <p class="nhd" dir="auto">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${h}</a>` : h}</p><p class="nsrc"><bdi>${esc(it.source || "")}</bdi> · ${esc(newsWhen(it.at))}</p>
+      ${a ? `<p>${esc(L(a.why_ar, a.why_en))}</p>` : ""}${moreHTML(a ? it : Object.assign({}, it, { ai: null }), mk === "EGX" ? L("البورصة المصرية", "the Egyptian Exchange") : L("السوق الأمريكي", "the US market"))}</div>`; };
+  const rest = items.slice(4);
+  return head + (rec.failed ? `<p class="small">${L("المصدر ما ردّش في آخر مراجعة، فممكن يكون فيه أخبار أحدث.", "The source didn't answer in the last check, so there may be newer news.")}</p>` : "") + items.slice(0, 4).map(row).join("")
+    + (rest.length ? `<details class="nmore" data-nmore="rest"><summary>${L(`باقي الأخبار (${rest.length})`, `More news (${rest.length})`)}</summary>${rest.map(row).join("")}</details>` : "")
+    + `<p class="small">${L("شرح للأخبار، مش توقع ولا نصيحة شراء أو بيع.", "It explains the news. Not a forecast, and not advice to buy or sell.")}</p>`;
+}
 function marketHTML() {
   const mk = cfg().mkt, eg = mk === "EGX", g = state.regime?.[mk], now = Date.now(), day = eg ? egDay() : usDay();
   const tiles = !g ? [] : g.tiles?.length ? g.tiles : g.level != null ? [{ name: g.index, close: g.level, chg: g.chg1, chg5: g.chg5, chg20: g.chg20, ma50: g.ma50, ma200: g.ma200, state: g.state }] : [];
@@ -6311,6 +6361,7 @@ function marketHTML() {
     <h3>${L("اتجاه المؤشرات", "Index trends")}</h3>${idx ? `<ul class="mki">${idx}</ul>` : `<p class="small">${L("أرقام المؤشرات لسه ما وصلتش.", "The index figures haven't arrived yet.")}</p>`}
     <h3>${L("بيانات النهارده", "Today's data")}${eg ? "" : ` <small>${L("بتوقيت القاهرة", "Cairo time")}</small>`}</h3>${econ}
     <div class="mks${s.tone ? " t" + s.tone : ""}"><h3>${L("الخلاصة", "Bottom line")}</h3><b>${T2(s.title)}</b><ul>${s.lines.map(l => `<li>${esc(T2(l))}</li>`).join("")}</ul><small>${L("وصف للأرقام المنشورة والتأثير المعتاد، مش توقع ولا نصيحة شراء أو بيع.", "It describes the published figures and the usual effect. Not a forecast, and not advice to buy or sell.")}</small></div>
+    ${marketNewsHTML(mk)}
     </section>`;
 }
 /* رقم الجرس = بيانات فاضل عليها ساعة أو أقل + تنبيهات قائمتي */
@@ -6332,8 +6383,9 @@ function econTick() {
   bellPut();
   const box = $("list").querySelector(".mkt");
   if (box && state.tab === "all") {   /* العداد والنتيجة يتحدثوا من غير ما القايمة كلها تترسم، واللي المستخدم فاتحه يفضل مفتوح */
-    const t = document.createElement("div"); t.innerHTML = marketHTML(); const nb = t.querySelector(".mkt"), was = [...box.querySelectorAll("details.ev")].map(d => d.open);
+    const t = document.createElement("div"); t.innerHTML = marketHTML(); const nb = t.querySelector(".mkt"), was = [...box.querySelectorAll("details.ev")].map(d => d.open), nOpen = new Set([...box.querySelectorAll("details.nmore[open]")].map(d => d.dataset.nmore));
     nb.querySelectorAll("details.ev").forEach((d, i) => { if (was[i] != null) d.open = was[i]; });
+    nb.querySelectorAll("details.nmore").forEach(d => { if (nOpen.has(d.dataset.nmore)) d.open = true; });
     if (nb.innerHTML !== box.innerHTML) box.innerHTML = nb.innerHTML;
   }
 }

@@ -167,9 +167,13 @@ def brief(text, headline=""):
     """ملخص المصدر نفسه من غير لينكات ولا HTML. قصير أو تكرار للعنوان = مفيش ملخص."""
     x = html.unescape(re.sub(r"<[^>]*>", " ", str(text or "")))
     x = " ".join(re.sub(r"https?://\S+|www\.\S+", " ", x).split())
-    if len(x) < 40 or x.lower().rstrip(".") == " ".join(str(headline).split()).lower().rstrip("."):
+    x = re.sub(r"\s*See more headlines & perspectives on Google News$", "", x)
+    h = re.sub(r"\W+", " ", str(headline).lower()).strip()
+    if len(x) < 40 or (h and len(re.sub(r"\W+", " ", x.lower()).strip().replace(h, "")) < 40):
         return ""
-    return x if len(x) <= BRIEF_MAX else x[:BRIEF_MAX].rsplit(" ", 1)[0] + "…"
+    if len(x) > BRIEF_MAX or not re.search(r"[.!?…)\"'”’]$", x):      # مقطوع عندنا أو من المصدر نفسه
+        return (x[:BRIEF_MAX].rsplit(" ", 1)[0] if " " in x else x) + "…"
+    return x
 
 
 def with_brief(item, text):
