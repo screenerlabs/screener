@@ -90,7 +90,6 @@ def accum_of(market, price):
     return {**out, "checked": len(rows_), "recent": [{"t": "OLDX", "session": s}]}
 
 
-us["accum"] = accum_of("US", 40.0)
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
 # باقي السوق المصري (egx_screener.off_board): سهم بره اللوحة لازم «حلّل» يفتحه

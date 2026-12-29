@@ -235,8 +235,11 @@ try {
   ok(pt && pt.fixed && pt.fixed.entry === pt.plan && pt.fixed.card && pt.fixed.shut, `the entry of an open paper trade can be corrected and keeps its card (${pt && JSON.stringify(pt.fixed)})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
-  // ---- مود «تجميع» في السوقين: الكارت بخطته ونتيجة الاختبار مكتوبة عليه، والصفقة الورقية بتتحسب على السعر المكتوب وبتبان في صفقات المود بس ----
-  for (const [mk, lost, sh] of [['US', true, 7], ['EGX', false, 2893]]) {
+  // ---- مود «تجميع» (المصري بس): الكارت بخطته ونتيجة الاختبار مكتوبة عليه، والصفقة الورقية بتتحسب على السعر المكتوب وبتبان في صفقات المود بس ----
+  const off = await safeEval(a.p, async () => { __set('mkt', 'US'); __set('stratSel', 'accum'); await new Promise(r => setTimeout(r, 600));
+    return { off: !!document.querySelector('#list [data-accoff]'), n: document.querySelectorAll('#list .acb').length }; });
+  ok(off && off.off && !off.n, 'the accumulation mode shows no US list and says it is Egypt only');
+  for (const [mk, lost, sh] of [['EGX', false, 2893]]) {
     const r = await safeEval(a.p, async mk => {
       const wait = ms => new Promise(r => setTimeout(r, ms)), $ = id => document.getElementById(id), list = $('list');
       __set('mkt', mk); __set('stratSel', 'accum'); await wait(1200);
@@ -256,7 +259,7 @@ try {
     }, mk);
     const z = r && r.z;
     ok(r && r.n === 1 && r.chart && !r.rows && r.text.includes('ACUM') && r.text.includes(String(sh)) && /OLDX/.test(r.old || '') && (/خسرت في اختبار/.test(r.text) === lost) && /2025–2026/.test(r.text), `the accumulation mode shows its ${mk} card with the plan and its test result (${r && r.text.replace(/\s+/g, ' ').slice(0, 260)})`);
-    ok(z && r.made === 1 && z.strat === 'accum' && z.m === mk && z.entry === r.e && z.stop < z.entry && z.target - z.entry >= 2 * (z.entry - z.stop) - 1e-6 && z.atr && z.card && r.mine === 1 && r.other === 0, `its ${mk} paper trade follows the typed entry and stays in its own trades (${JSON.stringify(z)}, ${r && [r.mine, r.other]})`);
+    ok(z && r.made === 1 && z.strat === 'accum' && z.m === mk && z.entry === r.e && z.stop < z.entry && Math.abs(z.target - z.entry - 1.5 * (z.entry - z.stop)) < 1e-6 && z.atr && z.card && r.mine === 1 && r.other === 0, `its ${mk} paper trade follows the typed entry and stays in its own trades (${JSON.stringify(z)}, ${r && [r.mine, r.other]})`);
   }
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);

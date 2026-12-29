@@ -5,8 +5,9 @@
 - الأمريكي: لازم السهم يبقى في أعلى 20% في القوة المالية، من غير طرح أسهم ولا طلعة جامدة قبلها.
 - المصري: لازم حجم يوم الكسر 3 أضعاف متوسط 50 جلسة.
 - طرق التجميع (tags) معلومة على الكارت بس: في الاختبار ما فرقتش في النتيجة، فمش شرط للظهور.
-- الخطة: ستوب 2 ATR بأرضية 2%، والهدف في plan() تحت. نفس الحساب في bh-accum.js، والاختبارات بتقارن الاتنين.
+- الخطة في plan() تحت: الأمريكي ستوب 2 ATR بأرضية 2%، والمصري ستوب 10% وهدف مرة ونص الخسارة لحد 40 جلسة. نفس الحساب في bh-accum.js، والاختبارات بتقارن الاتنين.
 - TEST = نتيجة نفس القواعد على 2021–2026، والكارت بيعرضها زي ما هي. أي تعديل في القواعد لازم يتبعه اختبار جديد.
+- LIVE = الأسواق اللي المود شغال فيها. الأمريكي واقف لحد ما خطته تكسب في الاختبار: كل المحاولات خسرت في 2025–2026.
 """
 import math
 
@@ -16,15 +17,17 @@ import pandas as pd
 BASE = 40            # طول النطاق بالجلسات
 MIN_BARS = 200       # أقل تاريخ: أعلى سنة وعصر الحركة محتاجينه
 AGAIN_DAYS = 14      # كسر تاني خلال 14 يوم = نفس الحركة، مش بداية جديدة
+LIVE = ("EGX",)
 MARKET = {
     "US": {"value": 5e6, "price": 3.0, "rv": 0.0, "fin": 0.80},
     "EGX": {"value": 1e6, "price": 0.5, "rv": 3.0, "fin": None},
 }
 RULES = {"size": 500.0, "maxLoss": 25.0, "minPos": 100.0, "hardLoss": 50.0, "hardSize": 1000.0, "gain": 50.0,
-         "egSize": 25000.0, "egLoss": 2500.0, "atr": 2.0, "floor": 0.02, "maxDays": 20}
+         "atr": 2.0, "floor": 0.02, "maxDays": 20,
+         "egSize": 25000.0, "egLoss": 2500.0, "egStop": 0.10, "egGain": 1.5, "egDays": 40}
 # متوسط الصفقة بعد التكلفة ونسبة الكسبانة. early = 2021–2024، late = 2025–2026
 TEST = {"US": {"early": {"avg": 0.51, "win": 43, "n": 4446}, "late": {"avg": -1.32, "win": 40, "n": 1990}},
-        "EGX": {"early": {"avg": 654, "win": 52, "n": 203}, "late": {"avg": 380, "win": 47, "n": 283}}}
+        "EGX": {"early": {"avg": 938, "win": 59, "n": 203}, "late": {"avg": 1018, "win": 61, "n": 283}}}
 
 
 def cut(bars, session):
@@ -88,16 +91,17 @@ def plan(market, entry, atr):
     """{stop, target, shares, ...} أو {why}: far = الستوب بعيد فالصفقة أصغر من 100$، big = سهم واحد بيعدي حد الخسارة أو الحجم.
 
     الأمريكي: خسارة 25$ وصفقة 500$ (متقربة لأعلى سهم)، ومكسب من 50$ لـ100$.
-    المصري: صفقة لحد 25,000 ج.م وخسارة لحد 2,500 (متقربة لأقل سهم)، والهدف ضعف الخسارة."""
+    المصري: صفقة لحد 25,000 ج.م وخسارة لحد 2,500 (متقربة لأقل سهم)، ستوب 10% والهدف 15%."""
     R = RULES
-    dist = max(R["atr"] * atr, R["floor"] * entry)
+    eg = market == "EGX"
+    dist = R["egStop"] * entry if eg else max(R["atr"] * atr, R["floor"] * entry)
     if not (entry > 0 and atr > 0 and dist < entry):
         return {"why": "far"}
-    if market == "EGX":
+    if eg:
         sh = math.floor(min(R["egSize"] / entry, R["egLoss"] / dist) + 1e-9)
         if sh < 1:
             return {"why": "big"}
-        gain = 2 * dist
+        gain = R["egGain"] * dist
     else:
         if R["maxLoss"] / dist * entry < R["minPos"]:
             return {"why": "far"}
@@ -106,7 +110,7 @@ def plan(market, entry, atr):
             return {"why": "big"}
         gain = max(R["gain"], 2 * sh * dist) / sh
     return {"entry": entry, "stop": entry - dist, "target": entry + gain, "shares": sh, "value": sh * entry,
-            "loss": sh * dist, "profit": sh * gain, "maxDays": R["maxDays"]}
+            "loss": sh * dist, "profit": sh * gain, "maxDays": R["egDays"] if eg else R["maxDays"]}
 
 
 def _round(p):

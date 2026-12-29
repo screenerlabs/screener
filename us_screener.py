@@ -3142,7 +3142,9 @@ def main():
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
         _scan["econ"] = econ_calendar.refresh(econ, log=log)
         try:
-            _scan["accum"] = accum_list(rows, cfg)
+            import accum
+            if "US" in accum.LIVE:
+                _scan["accum"] = accum_list(rows, cfg)
         except Exception as e:      # المود ده لوحده، واللوحة بتتنشر من غيره
             log("::warning::قايمة التجميع ما اتحسبتش: %s" % e)
         publish_board(args.site, _scan, rows)

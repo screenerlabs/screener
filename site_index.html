@@ -4928,6 +4928,7 @@ async function egOpenMoves(kind) {
 const ACUM = {};   /* US / EGX -> {at, session, stocks, recent, test, checked, total, px} أو {at, none} */
 const ACC_TAGS = { obv: ["شرا هادي", "Quiet buying"], dry: ["الحجم نشف", "Volume dried up"], wyckoff: ["وايكوف", "Wyckoff spring"], squeeze: ["انضغاط", "Squeeze"], lead: ["الحجم سابق السعر", "Volume leads price"], red: ["ثابت والسوق نازل", "Firm on red days"] };
 const accMk = () => isEG() ? "EGX" : "US";
+const ACC_LIVE = ["EGX"];   /* زي LIVE في accum.py */
 const accMoney = (v, m) => m === "EGX" ? qEgp(v) : "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const accBig = (v, m) => `${m === "EGX" ? "" : "$"}${(v / 1e6).toFixed(v < 1e7 ? 1 : 0)}M`;
 /* مبلغ بعلامته في وسط الكلام: من غير ما العلامة تتفصل عن الرقم */
@@ -4936,7 +4937,7 @@ const accPx = (m, t) => ACUM[m]?.px?.get(t) ?? n((state.boardMkt === m && (state
 const accumRows = () => ((ACUM[accMk()] || {}).stocks || []).filter(s => dayFilt({ price: s.close, rel: s.rv, dv20: s.value }));
 const accumRules = () => isEG()
   ? L("تجميع: السهم فضل 40 جلسة في نطاق ضيق، والجلسة دي أول إقفال فوق قمته بحجم 3 أضعاف متوسطه أو أكتر.", "Accumulation: the stock spent 40 sessions in a tight range, and this session is its first close above the top, on 3x its average volume or more.")
-  : L("تجميع: السهم فضل 40 جلسة في نطاق ضيق، والجلسة دي أول إقفال فوق قمته، وماليته في أعلى 20% من اللوحة.", "Accumulation: the stock spent 40 sessions in a tight range, this session is its first close above the top, and its financials are in the top 20% of the board.");
+  : L("تجميع: شغال على السوق المصري بس. نفس الفكرة خسرت في اختبار الأسهم الأمريكية.", "Accumulation: Egyptian market only. The same idea lost money in the US test.");
 /* نتيجة نفس القواعد في الاختبار: متوسط الصفقة بعد التكلفة ونسبة الكسبانة */
 function accumTest(m) {
   const t = (ACUM[m] || {}).test; if (!t) return "";
@@ -4947,6 +4948,7 @@ function accumTest(m) {
 }
 async function accumLoad(force) {
   const m = accMk(), old = ACUM[m];
+  if (!ACC_LIVE.includes(m)) { if (force) setStatus(accumRules()); return; }
   if (old && old.busy) return;
   ACUM[m] = Object.assign({}, old, { busy: true });
   let j = null;
@@ -4978,6 +4980,7 @@ function accumCard(s, m) {
 }
 function accumHTML() {
   const m = accMk(), a = ACUM[m];
+  if (!ACC_LIVE.includes(m)) return `<section class="hawk"><h2>${L("خلصوا تجميع وبدأوا يطلعوا", "Done basing, starting to rise")}</h2><div class="empty" data-accoff><b>${L("المود ده على السوق المصري بس", "This mode covers the Egyptian market only")}</b>${L("جربنا نفس الفكرة على الأسهم الأمريكية وخسرت في اختبار 2025–2026، فمش بنعرض قايمة لها. حوّل السوق لـ EG.Market عشان تشوف القايمة.", "The same idea lost money on US stocks in the 2025–2026 test, so no list is shown. Switch the market to EG.Market to see the list.")}</div></section>`;
   if (!a || (!a.busy && Date.now() - a.at > AUTO_MS)) accumLoad();   /* بترسم تاني لما الملف يوصل */
   const head = x => `<section class="hawk"><h2>${L("خلصوا تجميع وبدأوا يطلعوا", "Done basing, starting to rise")}<small>${x}</small></h2>`;
   if (!a || (!a.stocks && !a.none)) return head("") + `<div class="empty"><span class="spin"></span> ${L("بقرا القايمة…", "Reading the list…")}</div></section>`;

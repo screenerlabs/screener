@@ -103,13 +103,15 @@ class Plan(unittest.TestCase):
         self.assertEqual(e["shares"], 441)
         self.assertLessEqual(e["value"], 25000)
         self.assertLessEqual(e["loss"], 2500)
-        self.assertAlmostEqual(e["profit"], 2 * e["loss"])
+        self.assertAlmostEqual(e["stop"], 56.63 * 0.9)
+        self.assertAlmostEqual(e["target"], 56.63 * 1.15)
+        self.assertEqual((e["maxDays"], accum.plan("US", 47, 1)["maxDays"]), (40, 20))
         self.assertEqual(accum.plan("US", 5, 0.9)["why"], "far")
         self.assertEqual(accum.plan("US", 1500, 30)["why"], "big")
 
     def test_page_computes_the_same_plan(self):
         cases = [(m, e, a) for m in ("US", "EGX") for e in (0.8, 3.3, 47.05, 499, 501, 728.27, 1500, 30000) for a in (0.001, 0.0173, 0.04, 0.2, 0.6)]
-        args = [[m, e, max(2 * e * a, 0.02 * e)] for m, e, a in cases]
+        args = [[m, e, 0.1 * e if m == "EGX" else max(2 * e * a, 0.02 * e)] for m, e, a in cases]
         js = "const A=require('./bh-accum.js');console.log(JSON.stringify(%s.map(a=>A.planAt(...a))))" % json.dumps(args)
         got = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
         for (m, e, a), g in zip(cases, got):
