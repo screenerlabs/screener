@@ -352,6 +352,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 
 <style>
 .acc h2{font-size:20px;margin:6px 0 4px}
+.accsum{background:var(--soft);border-inline-start:4px solid var(--acc);border-radius:12px;padding:10px 14px;margin:6px 0 14px;font-size:15px;line-height:1.7}.accsum h2{margin:0}.accsum p{margin:2px 0}.accsum ul{margin:4px 0 0;padding-inline-start:18px}
 .acc .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 @media(min-width:560px){.acc .big{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .acc .big div{background:var(--soft);border-radius:12px;padding:10px}
@@ -2527,6 +2528,29 @@ function legAccHTML(g) {
     <ul class="facts">${line(L("متوسط بعد يوم", "Average after 1 day"), g.r1)}${line(L("متوسط بعد أسبوع", "Average after 1 week"), g.r5)}</ul>
     <details class="more"><summary>${L(`الأسهم بالاسم (${g.rows.length}) ▾`, `Stocks by name (${g.rows.length}) ▾`)}</summary><ul class="facts">${g.rows.map(r => `<li><span>${r.g ? `<span class="grade ${esc(r.g)}">${esc(r.g)}</span> ` : ""}<bdi>${esc(r.t)}</bdi> ${num(esc(r.s.slice(5)))}</span><span>${r.last == null ? L("مش محسوب", "not counted") : num(ret(r.last))}</span></li>`).join("")}</ul></details>`;
 }
+/* الخلاصة بكلام بسيط فوق الأرقام: كل جملة متحسوبة من نفس الملف، فبتتغير لوحدها مع كل إقفال.
+   القياس على يوم لحد ما 5 جلسات تكمّل أسبوع، وبعدها على أسبوع */
+function accSumHTML() {
+  const g = ACC.groups.AB, wk = ACC.sessions.filter(s => s.AB.r5.n).length >= 5, k = wk ? "r5" : "r1", r = g[k];
+  const box = li => `<div class="accsum"><h2>${L("الخلاصة", "Summary")}</h2>${li}</div>`;
+  if (!r.n) return box(`<p>${L("لسه مفيش توقع عدّى عليه جلسة كاملة، فمفيش نتيجة تتقال.", "No prediction has a full session behind it yet, so there is no result to report.")}</p>`);
+  const F = .0005, num = v => `<span class="num">${v}</span>`, usd = v => num("$" + (1000 * (1 + v)).toFixed(1)), P = (a, b) => wk ? b : a;
+  const own = r.avg > F ? L("كسبانة", "up") : r.avg < -F ? L("خسرانة", "down") : L("شبه ثابتة", "about flat");
+  const d = r.spy == null ? null : r.avg - r.spy;
+  const mk = d == null ? "" : d > F ? L("، وأحسن من السوق", " and ahead of the market") : d < -F ? L("، وأضعف من السوق", " and behind the market") : L("، وزي السوق تقريبًا", " and about level with the market");
+  const when = P(L("بعد يوم", "after 1 day"), L("بعد أسبوع", "after 1 week"));
+  const days = ACC.sessions.filter(s => s.AB[k].n), by = days.slice().sort((a, b) => b.AB[k].avg - a.AB[k].avg), best = by[0], low = by[by.length - 1];
+  const done = g.target + g.stop + g.time, all = done + g.open;
+  const li = [
+    L(`لو حطيت 1,000$ في كل توقع، المتوسط ${when} بقى ${usd(r.avg)}`, `$1,000 in each prediction became ${usd(r.avg)} on average ${when}`) + (r.spy == null ? "" : L(`، ونفس المبلغ في السوق (SPY) بقى ${usd(r.spy)}`, `; the same money in the market (SPY) became ${usd(r.spy)}`)) + L("، قبل العمولات.", ", before fees."),
+    L(`${num(Math.round(r.up * r.n))} توقع من ${num(r.n)} كانوا كسبانين ${when} (${num(pp(r.up))}).`, `${num(Math.round(r.up * r.n))} of ${num(r.n)} predictions were in profit ${when} (${num(pp(r.up))}).`),
+    !all ? "" : done ? L(`اتقفلت ${num(done)} خطة من ${num(all)}: ${num(g.target)} وصلت الهدف، و${num(g.stop)} ضربت الستوب${g.time ? `، و${num(g.time)} خلصت مدتها` : ""}.`, `${num(done)} of ${num(all)} plans have closed: ${num(g.target)} hit the target, ${num(g.stop)} hit the stop${g.time ? ` and ${num(g.time)} ran out of time` : ""}.`)
+      : L(`مفيش خطة وصلت الهدف أو ضربت الستوب لسه، و${num(g.open)} خطة شغالة.`, `No plan has hit its target or stop yet; ${num(g.open)} are still open.`),
+    days.length < 2 ? "" : L(`أحسن جلسة ${accDay(best.session)} (${num(pct(best.AB[k].avg * 100))})، وأضعف جلسة ${accDay(low.session)} (${num(pct(low.AB[k].avg * 100))}).`, `Best session: ${accDay(best.session)} (${num(pct(best.AB[k].avg * 100))}). Weakest: ${accDay(low.session)} (${num(pct(low.AB[k].avg * 100))}).`),
+    days.length < 20 ? L(`لسه بدري على الحكم: اتقاس ${num(days.length)} من 20 جلسة محتاجينها.`, `Too early to judge: ${num(days.length)} of the 20 sessions needed have been measured.`) : ""
+  ].filter(Boolean);
+  return box(`<p><b>${L(`توقعات A وB ${own} في المتوسط ${when}${mk}.`, `A and B predictions are ${own} on average ${when}${mk}.`)}</b></p><ul>${li.map(x => `<li>${x}</li>`).join("")}</ul>`);
+}
 function srvAccHTML() {
   if (cfg().mkt === "EGX") return `<p class="note">${L("تسجيل السيرفر شغال على السوق الأمريكي بس لحد دلوقتي. غيّر السوق من الفلاتر عشان تشوف دقته.", "The server only records the US market so far. Switch the market in the filters to see its accuracy.")}</p>`;
   if (!accSt) setTimeout(loadAcc, 0);
@@ -2536,7 +2560,7 @@ function srvAccHTML() {
   const done = g.target + g.stop + g.time, vs = r => r.spy == null ? "" : `SPY <bdi dir="ltr">${ret(r.spy)}</bdi> · `;
   const box = (t, v, sub) => `<div><small>${t}</small><span class="num">${v}</span><small>${sub}</small></div>`;
   const RES = { target: L("وصل الهدف", "hit target"), stop: L("ضرب الستوب", "hit stop"), time: L("خلص الـ20 جلسة", "20 sessions up"), open: L("لسه شغال", "still open") };
-  return `<h2>${L(`${g.n} توقع A وB من ${ACC.sessions.length} جلسات`, `${g.n} A and B predictions from ${ACC.sessions.length} sessions`)}</h2>
+  return accSumHTML() + `<h2>${L(`${g.n} توقع A وB من ${ACC.sessions.length} جلسات`, `${g.n} A and B predictions from ${ACC.sessions.length} sessions`)}</h2>
     <p class="small">${L(`السيرفر بيسجّل اللوحة مرة كل جلسة وبيقيّمها بعد كل إقفال. الحساب لحد إقفال ${accDay(ACC.through)}، والدخول على فتح الجلسة اللي بعد التسجيل.`, `The server records the board once per session and evaluates it after every close. Counted through the ${accDay(ACC.through)} close, entering at the open of the session after the recording.`)}</p>
     ${btn}
     <div class="big">

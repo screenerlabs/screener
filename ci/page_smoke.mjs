@@ -366,9 +366,10 @@ try {
     document.getElementById('menuBtn').click(); document.querySelector('[data-menu="acc"]').click(); await wait();
     const box = () => document.querySelector('#list .acc'), nums = box() ? box().querySelectorAll('.big .num').length : 0;
     const b = document.querySelector('[data-accsrv]'); if (b) { b.click(); await wait(); }
-    return { nums, msg: box() ? (box().querySelector('[role="status"]') || {}).innerText : null };
+    const sum = (document.querySelector('.acc .accsum') || {}).innerText || '';
+    return { nums, sum: sum.length > 40 && !/NaN|undefined|null/.test(sum), msg: box() ? (box().querySelector('[role="status"]') || {}).innerText : null };
   });
-  ok(acc && acc.nums === 4 && /\d/.test(acc.msg || ''), 'the accuracy tab shows the server result and the evaluate button answers: ' + JSON.stringify(acc));
+  ok(acc && acc.sum && acc.nums === 4 && /\d/.test(acc.msg || ''), 'the accuracy tab shows the server result and the evaluate button answers: ' + JSON.stringify(acc));
   await a.ctx.close();
 
   // ---- يوم إجازة البورصة: مكتوب فوق في كل مود إن السوق مقفول والأسعار من أنهي جلسة، ومفيش كلام «النهارده» عن السوق ----
