@@ -4,6 +4,9 @@ on:
   schedule:
     # كل 20 دقيقة من 12:00 لـ 22:00 UTC، أيام الأسبوع
     - cron: "5,25,45 12-21 * * 1-5"
+    # أخبار السوق بس: الصبح كل يوم، وباقي اليوم في الويك إند
+    - cron: "15 4,6,8,10 * * *"
+    - cron: "15 13,16,19,22 * * 0,6"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +34,9 @@ jobs:
             echo "::notice::no news ratings branch yet"
           fi
       - name: Fetch the newest item per pick
-        run: python news_feed.py
+        env:
+          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '5,25,45 12-21 * * 1-5' }}
+        run: if [ "$FULL" = true ]; then python news_feed.py; else python news_feed.py --market; fi
       - name: Commit
         run: |
           git config user.name screenerlabs

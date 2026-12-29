@@ -40,7 +40,10 @@ const ORIGIN = `http://127.0.0.1:${server.address().port}`;
 const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 
 /* خبر ثابت للسهم المرجعي، عشان دوسة علامة الخبر تتجرب من غير ما تعتمد على أخبار اليوم */
-const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, tickers: { [REF.ticker]: { items: [{ headline: 'Fixture wins supply contract', link: 'https://example.com/story', source: 'Test', at: '2026-01-02T10:00:00Z' }] } } });
+const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, tickers: { [REF.ticker]: { items: [{ headline: 'Fixture wins supply contract', link: 'https://example.com/story', source: 'Test', at: '2026-01-02T10:00:00Z' }] } },
+  market: { 'MARKET-US': { checked: new Date().toISOString(), items: [
+    { headline: 'Fixture stocks end lower', link: 'https://example.com/market', source: 'Test', at: new Date(Date.now() - 2 * 36e5).toISOString(), ai: { imp: 'high', dir: 'down', basis: 'headline', at: new Date().toISOString(), why_ar: 'سبب قصير', why_en: 'Short reason', more_ar: 'شرح أطول <b>للتجربة</b>', more_en: 'A longer one' } },
+    { headline: 'Fixture old story', link: 'javascript:alert(1)', source: 'Test', at: new Date(Date.now() - 10 * 864e5).toISOString(), brief: 'What the source itself says about it' }] } } });
 
 async function open(now) {
   const ctx = await browser.createBrowserContext();          // جهاز جديد: مفيش localStorage ولا نسخة محفوظة
@@ -221,6 +224,7 @@ try {
     return { news, paper, asked, blank, calc, done, left };
   }, REF.ticker);
   ok(act && act.news.open && act.news.kind === 'contract' && act.news.link && act.news.text.includes('Fixture wins supply contract') && !act.news.card, `the news tag opens the story, its link and its explanation, not the card (${act && act.news.kind})`);
+  ok(act && act.news.text.includes('قديم'), 'a story from days ago is marked as old');
   ok(act && act.news.tag === 'إيجابي', `the news tag says whether the story is positive, negative or neutral (${act && act.news.tag})`);
   const pt = act && act.paper;
   ok(pt && pt.open && pt.plan > 0 && pt.refused && /0\.5%/.test(pt.gap), `a paper trade asks for the entry price, refuses one under the stop and shows the gap to the current price (${pt && pt.gap})`);
@@ -251,6 +255,11 @@ try {
     return out;
   });
   ok(mkt && ['advanced', 'fade', 'simple'].every(m => mkt[m].mode === m && mkt[m].on === 'all' && mkt[m].brief), `the Market tab shows the brief and keeps the chosen mode (${mkt && JSON.stringify(mkt)})`);
+  // ---- أخبار السوق في تاب «السوق»: جديد وقديم، شرح بيتفتح، ونص المصدر ما بيتنفذش ----
+  const mn = await safeEval(a.p, () => { const e = [...document.querySelectorAll('#list .mkt [data-mnews]')], d = e[0]?.querySelector('details.nmore'); if (d) d.open = true;
+    return { n: e.length, cls: e.map(x => x.className).join('|'), age: e.map(x => x.querySelector('.nage')?.textContent), more: d?.innerText, html: !!d?.querySelector('p b'), brief: e[1]?.innerText, links: e.map(x => x.querySelector('.nhd a')?.href || ''), ask: e.map(x => !!x.querySelector('[data-explain]')).join() }; });
+  ok(mn && mn.n === 2 && mn.cls === 'nit new|nit old' && mn.age[0].startsWith('جديد') && mn.age[1].startsWith('قديم'), `the Market tab marks its news as new or old (${mn && mn.age})`);
+  ok(mn && mn.more.includes('شرح أطول') && !mn.html && mn.brief.includes('What the source itself says') && mn.ask === 'false,true' && mn.links.join() === 'https://example.com/market,', 'each market story has an explanation or a way to get one, and unsafe text and links stay inert');
   ok(mkt && mkt.box, 'the Analyze box opens from its button and closes when another tab is opened');
   ok(mkt && mkt.advanced.tabs === 'dlong,trades,wl,all' && mkt.fade.tabs === 'dfade,trades,wl,all' && !mkt.advanced.stocks && !mkt.fade.stocks && mkt.simple.stocks > 0 && [mkt.advanced.home, mkt.fade.home, mkt.simple.home].join() === 'dlong,dfade,hawk', 'each mode shows only its own tabs and stocks');
   const i = a.text.indexOf(REF.ticker);

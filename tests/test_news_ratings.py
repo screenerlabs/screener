@@ -46,6 +46,83 @@ class Validate(unittest.TestCase):
                 self.assertEqual(nr.load(p), {}, text)
 
 
+class Explain(unittest.TestCase):
+    def test_longer_explanation_is_optional_and_checked_like_the_reason(self):
+        more = {"more_ar": "شرح أطول للخبر.", "more_en": "A longer explanation."}
+        self.assertIsNone(nr.problem(rating(**more)))
+        self.assertEqual(nr.public(rating(**more))["more_ar"], more["more_ar"])
+        self.assertNotIn("more_ar", nr.public(rating()))
+        for kw in ({"more_ar": None}, {"more_ar": "English"}, {"more_en": "x" * 701}, {"more_en": "You should buy it"}, {"more_en": "see www.x.co"}):
+            self.assertIsNotNone(nr.problem(rating(**{**more, **kw})), kw)
+
+
+EGX_RSS = """<rss><channel>
+<item><title>تراجع مؤشرات البورصة المصرية بنهاية التعاملات</title><link>https://alborsaanews.com/a</link><pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+<description><![CDATA[<p>تراجعت مؤشرات البورصة المصرية بنهاية تعاملات اليوم وسط ضغوط بيع على الأسهم القيادية.</p><p>المقال تراجع ظهرت أولاً على <a href="x">جريدة البورصة</a>.</p>]]></description></item>
+<item><title>سعر الذهب اليوم بالبورصة المصرية</title><link>https://alborsaanews.com/b</link><pubDate>Tue, 22 Dec 2026 13:00:00 +0000</pubDate></item>
+<item><title>توسعات مصنع سيارات</title><link>https://alborsaanews.com/c</link><pubDate>Tue, 22 Dec 2026 11:00:00 +0000</pubDate></item>
+<item><title>البورصة المصرية بلا تاريخ</title><link>https://alborsaanews.com/d</link></item>
+</channel></rss>"""
+
+
+class Market(unittest.TestCase):
+    def row(self, title, hours, **kw):
+        return dict({"title": title, "published": (NOW - dt.timedelta(hours=hours)).isoformat(), "source": "Nasdaq", "link": "https://x.co/a", "summary": ""}, **kw)
+
+    def test_market_stories_come_first_then_newest_without_repeats(self):
+        rows = [self.row(f"Senator number{i} comments{i} politics{i}", 1 + i / 10) for i in range(12)]
+        rows += [self.row("Wall Street ends modestly lower today", 20), self.row("Wall Street ends modestly lower", 19),
+                 self.row("Stocks tumble long ago", 24 * 5), self.row("Stocks chatter", 1, source="Twitter/@x"), {"title": "Fed no date"}]
+        got = [x["headline"] for x in news_feed.pick_market(rows, NOW)]
+        self.assertEqual(len(got), news_feed.MARKET_MAX)
+        self.assertEqual(got[-1], "Wall Street ends modestly lower")
+        self.assertEqual(got[0], "Senator number0 comments0 politics0")
+        self.assertFalse({"Stocks tumble long ago", "Stocks chatter", "Wall Street ends modestly lower today"} & set(got))
+
+    def test_egypt_takes_the_market_section_and_only_market_stories_from_the_rest(self):
+        real = news_feed.get_text
+        try:
+            news_feed.get_text = lambda u: (EGX_RSS if u == news_feed.EGX_URLS[1] else "<rss><channel></channel></rss>").encode()
+            rest = news_feed.pick_market(news_feed.egx_rows(), NOW, news_feed.EGX_WORDS)
+            news_feed.get_text = lambda u: EGX_RSS.encode()
+            both = news_feed.pick_market(news_feed.egx_rows(), NOW, news_feed.EGX_WORDS)
+        finally:
+            news_feed.get_text = real
+        self.assertEqual([x["headline"] for x in rest], ["تراجع مؤشرات البورصة المصرية بنهاية التعاملات"])
+        self.assertEqual(rest[0]["brief"], "تراجعت مؤشرات البورصة المصرية بنهاية تعاملات اليوم وسط ضغوط بيع على الأسهم القيادية.")
+        self.assertEqual([x["headline"] for x in both], ["تراجع مؤشرات البورصة المصرية بنهاية التعاملات", "توسعات مصنع سيارات"])
+
+    def test_brief_drops_links_markup_and_repeats_of_the_headline(self):
+        self.assertEqual(news_feed.brief("https://x.com/a/status/1?s=20"), "")
+        self.assertEqual(news_feed.brief("<p>Shares fell after the regulator opened a formal &amp; wide inquiry.</p> https://x.co"), "Shares fell after the regulator opened a formal & wide inquiry.")
+        h = "A long enough headline that is repeated in the summary"
+        self.assertEqual(news_feed.brief(h + ".", h), "")
+        self.assertLessEqual(len(news_feed.brief("word " * 300)), news_feed.BRIEF_MAX + 1)
+
+    def test_market_news_is_listed_for_rating_and_keeps_its_rating(self):
+        m = {"MARKET-US": {"name": "US stock market as a whole", "items": [{"headline": "Stocks fall", "brief": "Why they fell"}]}}
+        todo = nr.todo({"market": m, "tickers": {}}, {})
+        self.assertEqual([(x["t"], x["brief"]) for x in todo], [("MARKET-US", "Why they fell")])
+        r = rating(id=todo[0]["id"])
+        self.assertEqual(news_feed.attach_ratings(m, {r["id"]: r}, {}), 1)
+        again = {"MARKET-US": {"items": [{"headline": "Stocks fall"}]}}
+        self.assertEqual(news_feed.attach_ratings(again, {}, {"market": m}), 1)
+
+    def test_a_dead_source_keeps_the_last_market_news_and_says_so(self):
+        real, now = news_feed.get_json, dt.datetime.now(dt.timezone.utc)
+        def down(*a, **k): raise OSError("down")
+        real_text, news_feed.get_text = news_feed.get_text, lambda *a, **k: EGX_RSS.encode()
+        news_feed.get_json = down
+        try:
+            old = {"market": {"MARKET-US": {"checked": "T", "items": [{"at": now.isoformat(), "headline": "Before"}, {"at": "2026-01-01T00:00:00+00:00", "headline": "Old"}]}}}
+            got = news_feed.market_news(old)
+            rec, eg = got["MARKET-US"], got["MARKET-EGX"]
+        finally:
+            news_feed.get_json, news_feed.get_text = real, real_text
+        self.assertNotIn("failed", eg)           # سوق واقع ما يوقّعش التاني
+        self.assertEqual((rec["failed"], rec["checked"], [x["headline"] for x in rec["items"]]), (True, "T", ["Before"]))
+
+
 class Merge(unittest.TestCase):
     def test_first_rating_stays_and_old_ones_expire(self):
         first, old = rating(), rating(id="a" * 16, at="2026-12-01T00:00:00+00:00")

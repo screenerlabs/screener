@@ -5,7 +5,8 @@
 المصدر الثاني: xoomar.com (إفصاحات 8-K بأرقام بنود وتسميات مقروءة، 10 طلبات/دقيقة بدون مفتاح).
 مفيش خبر ≠ مفيش أحداث: السجل بيسجّل «مفيش خبر في آخر 7 أيام» بدل ما يسيب خانة فاضية.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request
+import email.utils, html, json, os, re, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET_XML
 import datetime as dt
 from zoneinfo import ZoneInfo
 
@@ -24,6 +25,20 @@ GAINERS = {"minGap": 10.0, "minPrice": 1, "maxPrice": 20, "max": 25}   # نفس 
 UA = {"User-Agent": "BessHawk screener (news field)"}
 YUA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}      # نفس هيدر الـworker
 DAYS = 7
+# أخبار السوق كله لتاب «السوق»، مش مربوطة بسهم. المفتاح بيدخل في رقم الخبر زي التيكر
+MARKET_NAMES = {"MARKET-US": "US stock market as a whole", "MARKET-EGX": "Egyptian Exchange as a whole"}
+MARKET_DAYS, MARKET_MAX, BRIEF_MAX = 4, 10, 400
+MARKET_URL = "https://www.instnews.net/api/news?tickers=SPY&limit=60"
+# خبر بيتكلم عن السوق أو الاقتصاد نفسه بيتقدّم على التصريحات السياسية
+MARKET_WORDS = re.compile(
+    r"\b(stocks?|equit(y|ies)|futures|wall street|s&p|nasdaq|dow|fed|fomc|powell|rates?|inflation|cpi|pce|ppi|gdp|jobs|payrolls|jobless"
+    r"|unemployment|tariffs?|yields?|treasur(y|ies)|oil|crude|opec|recession|earnings|retail sales|consumer|ism|pmi|shutdown|dollar)\b", re.I)
+# المصري: خدمة RSS الرسمية لجريدة البورصة. قسم «البورصة والشركات» كله، ومن الباقي اللي عنوانه عن السوق بس.
+# (Google News شغال، بس شروطه بتمنع عرض نتايجه على موقع عام)
+EGX_SOURCE = "جريدة البورصة"
+EGX_URLS = ("https://alborsaanews.com/category/" + urllib.parse.quote("البورصة-والشركات") + "/feed", "https://alborsaanews.com/feed/")
+EGX_WORDS = re.compile(r"البورصة المصرية|بالبورصة|مؤشرات? البورصة|EGX|سعر الفائدة|أسعار الفائدة|التضخم|البنك المركزي|سعر الجنيه|الطروحات|السيولة الأجنبية", re.I)
+EGX_SKIP = re.compile(r"الذهب|عيار|لـ ?[\"«“”]البورصة")         # أسعار الدهب، وحوارات «جريدة البورصة»
 
 
 def log(m): print(m, flush=True)
@@ -132,7 +147,7 @@ def picks():
 def attach_ratings(tickers, rated, old):
     """يحط تقييم Claude على الخبر بتاعه. لو ملف التقييمات مش متاح، التقييم المنشور قبل كده بيفضل."""
     before = {}
-    for t, rec in ((old or {}).get("tickers") or {}).items():
+    for t, rec in [*((old or {}).get("tickers") or {}).items(), *((old or {}).get("market") or {}).items()]:
         for x in rec.get("items") or []:
             if x.get("ai"):
                 before[news_ratings.news_id(t, x.get("headline"))] = x["ai"]
@@ -155,6 +170,91 @@ def fresh(iso, days=DAYS):
     return (dt.datetime.now(dt.timezone.utc) - t).days <= days
 
 
+def brief(text, headline=""):
+    """ملخص المصدر نفسه من غير لينكات ولا HTML. قصير أو تكرار للعنوان = مفيش ملخص."""
+    x = html.unescape(re.sub(r"<[^>]*>", " ", str(text or "")))
+    x = " ".join(re.sub(r"https?://\S+|www\.\S+", " ", x).split())
+    x = re.sub(r"\s*See more headlines & perspectives on Google News$", "", x)
+    h = re.sub(r"\W+", " ", str(headline).lower()).strip()
+    if len(x) < 40 or (h and len(re.sub(r"\W+", " ", x.lower()).strip().replace(h, "")) < 40):
+        return ""
+    if len(x) > BRIEF_MAX or not re.search(r"[.!?…)\"'”’]$", x):      # مقطوع عندنا أو من المصدر نفسه
+        return (x[:BRIEF_MAX].rsplit(" ", 1)[0] if " " in x else x) + "…"
+    return x
+
+
+def with_brief(item, text):
+    b = brief(text, item["headline"])
+    return dict(item, brief=b) if b else item
+
+
+def words(title):
+    return {w for w in re.findall(r"\w+", title.lower()) if len(w) > 3}
+
+
+def pick_market(rows, now, match=MARKET_WORDS):
+    """أخبار السوق: من غير تويتر ولا تكرار، اللي عن السوق نفسه الأول، والناتج من الأحدث للأقدم."""
+    out, seen = [], []
+    good = []
+    for x in rows:
+        at, title = news_ratings.when(x.get("published")), " ".join(str(x.get("title") or "").split())
+        if not title or not at or str(x.get("source") or "").startswith("Twitter") or not -3600 <= (now - at).total_seconds() < MARKET_DAYS * 86400:
+            continue
+        good.append((at, title, x))
+    good.sort(key=lambda g: g[0], reverse=True)
+    for at, title, x in [g for g in good if match.search(g[1])] + [g for g in good if not match.search(g[1])]:
+        w = words(title)
+        if len(out) >= MARKET_MAX or any(w and len(w & s) / len(w | s) >= 0.5 for s in seen):
+            continue
+        seen.append(w)
+        out.append((at, with_brief({"at": at.isoformat(), "headline": title[:240], "source": x.get("source") or "", "link": x.get("link") or ""}, x.get("summary"))))
+    return [i for _, i in sorted(out, key=lambda o: o[0], reverse=True)]
+
+
+def rss_rows(raw, source):
+    """RSS بنفس شكل صفوف instnews. خبر من غير وقت أو لينك بيتساب."""
+    out = []
+    for x in ET_XML.fromstring(raw).iter("item"):
+        title, link = html.unescape((x.findtext("title") or "").replace("\u200b", "")).strip(), (x.findtext("link") or "").strip()
+        try:
+            at = email.utils.parsedate_to_datetime(x.findtext("pubDate") or "").isoformat()
+        except (TypeError, ValueError):
+            continue
+        text = re.sub(r"<p>\s*(المقال|The post)\s.*", "", x.findtext("description") or "", flags=re.S)
+        if title and link.startswith("https://") and not EGX_SKIP.search(title):
+            out.append({"title": title, "published": at, "source": source, "link": link, "summary": text})
+    return out
+
+
+def egx_rows():
+    board, rest = (rss_rows(get_text(u), EGX_SOURCE) for u in EGX_URLS)
+    have = {x["link"] for x in board}
+    return board + [x for x in rest if x["link"] not in have and EGX_WORDS.search(x["title"])]
+
+
+def get_text(url, timeout=20):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
+def market_news(old):
+    """{MARKET-US: سجل، MARKET-EGX: سجل}، كل سوق لوحده. المصدر وقع = آخر أخبار منشورة ومعاها failed، مش «مفيش أخبار»."""
+    now = dt.datetime.now(dt.timezone.utc)
+    get = {"MARKET-US": lambda: pick_market(get_json(MARKET_URL).get("items") or [], now),
+           "MARKET-EGX": lambda: pick_market(egx_rows(), now, EGX_WORDS)}
+    out = {}
+    for k, name in MARKET_NAMES.items():
+        rec = out[k] = {"items": [], "name": name, "checked": bh_session.iso(dt.datetime.now(ET))}
+        try:
+            rec["items"] = get[k]()
+        except Exception as e:
+            log(f"  {k} news failed: {str(e)[:60]}")
+            was = ((old or {}).get("market") or {}).get(k) or {}
+            rec.update(items=[x for x in was.get("items") or [] if fresh(x.get("at"), MARKET_DAYS)], failed=True, checked=was.get("checked"))
+        log(f"  {k} news: {len(rec['items'])}")
+    return out
+
+
 def one(t, delay):
     rec = {"items": [], "count": 0, "newest": None, "note": None}
     try:
@@ -165,8 +265,8 @@ def one(t, delay):
             pub = x.get("published") or x.get("fetched_at")
             if not fresh(pub):
                 continue
-            keep.append({"at": pub, "headline": (x.get("title") or (x.get("summary") or "")[:160]).strip(),
-                         "source": x.get("source") or "", "link": x.get("link") or ""})
+            keep.append(with_brief({"at": pub, "headline": (x.get("title") or (x.get("summary") or "")[:160]).strip(),
+                                    "source": x.get("source") or "", "link": x.get("link") or ""}, x.get("summary")))
         rec["items"] = keep[:3]
         rec["count"] = len(keep)
         rec["newest"] = keep[0]["at"] if keep else None
@@ -194,6 +294,38 @@ def recover(tickers, old, again, wait=30, most=20):
     return bad, [t for t in bad if tickers[t].get("failed")]
 
 
+def read_old():
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save(out):
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"  wrote {OUT}")
+    if os.path.isdir(SITE):
+        os.makedirs(os.path.dirname(PUB), exist_ok=True)
+        with open(PUB, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        log(f"  copied to {PUB}")
+
+
+def market_only():
+    """بره مواعيد الأسهم (الصبح والويك إند): أخبار السوق بس، وأخبار الأسهم ووقتها زي ما هم."""
+    out = read_old()
+    if not out.get("tickers"):
+        return 0
+    market = market_news(out)
+    attach_ratings(market, news_ratings.load(RATINGS), out)
+    out["market"] = market
+    save(out)
+    return 0
+
+
 def main():
     lim = int(os.environ.get("NEWS_LIMIT") or 0)
     ps = picks()
@@ -207,7 +339,7 @@ def main():
     delay = 2.1  # 30 طلب في الدقيقة
     out = {"generated_at": bh_session.iso(dt.datetime.now(ET)), "dataSession": bh_session.block("US", *bh_session.current("US")),
            "updated": dt.datetime.now(ET).isoformat(), "days": DAYS,
-           "sources": {"headlines": "instnews.net", "gainers": "Yahoo Finance", "filings": "xoomar.com (8-K)"},
+           "sources": {"headlines": "instnews.net", "gainers": "Yahoo Finance", "egxMarket": "alborsaanews.com", "filings": "xoomar.com (8-K)"},
            "note": ("newest item only, with its time and source. An empty entry means the source returned nothing in the window, "
                     "not that nothing happened."),
            "tickers": {}}
@@ -216,11 +348,7 @@ def main():
         out["tickers"][t] = dict(one(t, delay), name=p.get("name") or "")
         if i % 15 == 0:
             log(f"  {i}/{len(ps)}")
-    try:
-        with open(OUT, encoding="utf-8") as f:
-            old = json.load(f)
-    except (OSError, ValueError):
-        old = {}
+    old = read_old()
     bad, still = recover(out["tickers"], old, lambda t: one(t, delay * 2))
     if bad:
         log(f"  source failed for {len(bad)}, still failed after a retry: {', '.join(still) or 'none'}")
@@ -233,16 +361,10 @@ def main():
         out["tickers"][g["t"]] = rec
     got = sum(1 for v in out["tickers"].values() if v["count"])
     log(f"  tickers with news: {got} of {len(out['tickers'])}")
-    log(f"  items with a Claude rating: {attach_ratings(out['tickers'], news_ratings.load(RATINGS), old)}")
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    log(f"  wrote {OUT}")
-    if os.path.isdir(SITE):
-        os.makedirs(os.path.dirname(PUB), exist_ok=True)
-        with open(PUB, "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=1)
-        log(f"  copied to {PUB}")
+    out["market"] = market_news(old)
+    rated = news_ratings.load(RATINGS)
+    log(f"  items with a Claude rating: {attach_ratings(out['tickers'], rated, old) + attach_ratings(out['market'], rated, old)}")
+    save(out)
     return 0
 
 
@@ -254,4 +376,6 @@ def gainers_only(path):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--market"]:
+        sys.exit(market_only())
     sys.exit(gainers_only(sys.argv[2]) if sys.argv[1:2] == ["--gainers"] and len(sys.argv) == 3 else main())
