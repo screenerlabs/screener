@@ -1850,9 +1850,12 @@ const newsWhen = at => /^\d{4}-\d\d-\d\d$/.test(at || "") ? dayTxt(at + "T12:00:
 /* الشرح الأوفى من Claude، أو ملخص المصدر نفسه، أو زرار يفتح شرح الخبر ده في Claude */
 const explainText = (it, who) => L(`اشرحلي الخبر ده بالمصري البسيط: «${it.headline}»${it.source ? ` (${it.source})` : ""}${it.link ? `\n${it.link}` : ""}\nالخبر عن: ${who}. دوّر على الويب على تفاصيله، وقولي: إيه اللي حصل، معناه إيه، تأثيره المعتاد وليه، وإيه اللي لسه مش معروف. قول المصدر والتاريخ. شرح بس، من غير نصيحة شراء أو بيع.`,
   `Explain this news in plain English: "${it.headline}"${it.source ? ` (${it.source})` : ""}${it.link ? `\n${it.link}` : ""}\nIt is about: ${who}. Search the web for the details and tell me what happened, what it means, its usual effect and why, and what is still unknown. Give the source and date. Explain only: no advice to buy or sell.`);
+/* اللي القارئ فتحه يفضل مفتوح لما الصفحة تترسم تاني */
+const NOPEN = new Set(), nOpen = k => `data-nmore="${esc(k)}"${NOPEN.has(k) ? " open" : ""}`;
+document.addEventListener("toggle", e => { const k = e.target.dataset?.nmore; if (k) e.target.open ? NOPEN.add(k) : NOPEN.delete(k); }, true);
 function moreHTML(it, who) {
   const more = it.ai && L(it.ai.more_ar, it.ai.more_en);
-  if (more) return `<details class="nmore" data-nmore="${esc(it.link || it.headline)}"><summary>${L("اشرحلي أكتر", "Explain more")}</summary><p>${esc(more)}</p></details>`;
+  if (more) return `<details class="nmore" ${nOpen(it.link || it.headline)}><summary>${L("اشرحلي أكتر", "Explain more")}</summary><p>${esc(more)}</p></details>`;
   return (it.brief && !it.ai ? `<div dir="auto"><b>${L("ملخص المصدر:", "Source summary:")}</b> ${esc(it.brief)}</div>` : "")
     + `<div><a class="readchat" data-explain href="https://claude.ai/new?q=${encodeURIComponent(explainText(it, who))}" target="_blank" rel="noopener">${L("اشرحلي الخبر في Claude", "Explain this in Claude")}</a></div>`;
 }
@@ -1977,7 +1980,7 @@ function readHTML() {
     const sum = L(r.sum_ar, r.sum_en);
     body = (sum ? `<p class="small">${esc(sum)}</p>` : "") + (r.items.length ? "" : `<p class="small"><b>${L("ملقاش خبر عن السهم في آخر 7 أيام.", "It found no news on the stock in the last 7 days.")}</b></p>`)
       + r.items.map(x => `<div class="small newsx" data-read="${x.imp}"><span class="chip ${x.imp === "high" ? "warn" : ""}">${L(...AI_IMP[x.imp])}</span> <span class="chip">${L(...AI_DIR[x.dir])}</span>${x.about === "other" ? ` <span class="chip warn">${L("مش عن الشركة دي مباشرة", "Not directly about this company")}</span>` : ""}
-        <div dir="auto"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <small>${x.date ? `· <bdi>${x.date}</bdi>` : ""}${x.publisher ? ` · <bdi>${esc(x.publisher)}</bdi>` : ""}</small></div>
+        <div dir="auto"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> ${x.date ? ageChip(x.date, r.mk) : ""} <small>${x.date ? `· ${esc(newsWhen(x.date))}` : ""}${x.publisher ? ` · <bdi>${esc(x.publisher)}</bdi>` : ""}</small></div>
         <div><b>${L("ليه:", "Why:")}</b> ${esc(L(x.why_ar, x.why_en))}</div></div>`).join("")
       + `<p class="small">${L("اتقرا", "Read")} ${dayTxt(r.at)} ${L("بتوقيت القاهرة. شرح للخبر، وما بيغيّرش الخطة، ومش نصيحة شراء أو بيع.", "Cairo time. It explains the news, doesn't change the plan, and isn't advice to buy or sell.")}</p>`;
   }
@@ -6334,7 +6337,7 @@ function marketNewsHTML(mk) {
       ${a ? `<p>${esc(L(a.why_ar, a.why_en))}</p>` : ""}${moreHTML(a ? it : Object.assign({}, it, { ai: null }), mk === "EGX" ? L("البورصة المصرية", "the Egyptian Exchange") : L("السوق الأمريكي", "the US market"))}</div>`; };
   const rest = items.slice(4);
   return head + (rec.failed ? `<p class="small">${L("المصدر ما ردّش في آخر مراجعة، فممكن يكون فيه أخبار أحدث.", "The source didn't answer in the last check, so there may be newer news.")}</p>` : "") + items.slice(0, 4).map(row).join("")
-    + (rest.length ? `<details class="nmore" data-nmore="rest"><summary>${L(`باقي الأخبار (${rest.length})`, `More news (${rest.length})`)}</summary>${rest.map(row).join("")}</details>` : "")
+    + (rest.length ? `<details class="nmore" ${nOpen("rest")}><summary>${L(`باقي الأخبار (${rest.length})`, `More news (${rest.length})`)}</summary>${rest.map(row).join("")}</details>` : "")
     + `<p class="small">${L("شرح للأخبار، مش توقع ولا نصيحة شراء أو بيع.", "It explains the news. Not a forecast, and not advice to buy or sell.")}</p>`;
 }
 function marketHTML() {
@@ -6383,9 +6386,8 @@ function econTick() {
   bellPut();
   const box = $("list").querySelector(".mkt");
   if (box && state.tab === "all") {   /* العداد والنتيجة يتحدثوا من غير ما القايمة كلها تترسم، واللي المستخدم فاتحه يفضل مفتوح */
-    const t = document.createElement("div"); t.innerHTML = marketHTML(); const nb = t.querySelector(".mkt"), was = [...box.querySelectorAll("details.ev")].map(d => d.open), nOpen = new Set([...box.querySelectorAll("details.nmore[open]")].map(d => d.dataset.nmore));
+    const t = document.createElement("div"); t.innerHTML = marketHTML(); const nb = t.querySelector(".mkt"), was = [...box.querySelectorAll("details.ev")].map(d => d.open);
     nb.querySelectorAll("details.ev").forEach((d, i) => { if (was[i] != null) d.open = was[i]; });
-    nb.querySelectorAll("details.nmore").forEach(d => { if (nOpen.has(d.dataset.nmore)) d.open = true; });
     if (nb.innerHTML !== box.innerHTML) box.innerHTML = nb.innerHTML;
   }
 }
