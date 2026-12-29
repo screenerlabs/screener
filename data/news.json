@@ -1,17 +1,18 @@
 {
- "generated_at": "2026-12-28T22:05:18Z",
+ "generated_at": "2026-12-29T06:15:25Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-28T22:05:18Z"
+  "fetchedAt": "2026-12-29T06:15:25Z"
  },
- "updated": "2026-12-28T17:05:18.611151-05:00",
+ "updated": "2026-12-29T01:15:25.632697-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
   "gainers": "Yahoo Finance",
+  "egxMarket": "alborsaanews.com",
   "filings": "xoomar.com (8-K)"
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
@@ -23,6 +24,7 @@
      "headline": "Mizuho Maintains Outperform on Edwards Lifesciences, Raises Price Target to $125",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64381886/mizuho-maintains-outperform-edwards-lifesciences-raises-price-target-125",
+     "brief": "Mizuho analyst Anthony Petrone maintains Edwards Lifesciences (NYSE:EW) with a Outperform and raises the price target from $120 to $125.",
      "ai": {
       "imp": "low",
       "dir": "up",
@@ -46,26 +48,12 @@
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
   },
-  "CUBE": {
+  "CTRE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CubeSmart"
-  },
-  "ADC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Agree Realty Corporation"
-  },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
+   "name": "CareTrust REIT, Inc."
   },
   "CB": {
    "items": [
@@ -89,6 +77,7 @@
      "headline": "Chubb To Acquire ASSA Seguros For $1.2 Bln In Cash",
      "source": "Nasdaq",
      "link": "https://www.nasdaq.com/articles/chubb-acquire-assa-seguros-12-bln-cash",
+     "brief": "(RTTNews) - Tuesday, Chubb Limited (CB) announced an agreement to acquire ASSA Seguros, the insurance business arm of Grupo ASSA, S.A., for a purchase price of approximately $1.2 billion in cash.",
      "ai": {
       "imp": "medium",
       "dir": "unclear",
@@ -120,20 +109,6 @@
    "note": null,
    "name": "Chubb Limited"
   },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
-  },
   "ALL": {
    "items": [],
    "count": 0,
@@ -141,12 +116,12 @@
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
   },
-  "ELS": {
+  "ED": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
+   "name": "Consolidated Edison, Inc."
   },
   "RPRX": {
    "items": [],
@@ -154,13 +129,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Royalty Pharma plc"
-  },
-  "D": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
   },
   "BAM": {
    "items": [
@@ -238,40 +206,12 @@
    "note": null,
    "name": "Maplebear Inc."
   },
-  "REXR": {
+  "D": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Rexford Industrial Realty, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "ADT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ADT Inc."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
+   "name": "Dominion Energy, Inc."
   },
   "XEL": {
    "items": [],
@@ -280,12 +220,12 @@
    "note": "no news in the last 7 days",
    "name": "Xcel Energy Inc."
   },
-  "RDN": {
+  "ADT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
+   "name": "ADT Inc."
   },
   "VRTX": {
    "items": [
@@ -294,6 +234,7 @@
      "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
      "source": "Nasdaq",
      "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
+     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
      "ai": {
       "imp": "routine",
       "dir": "none",
@@ -309,6 +250,7 @@
      "headline": "38.6% Splicing Correction Puts Vertex Back in DM1 Conversation",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/markets/biotech/26/12/64369739/38-6-splicing-correction-puts-vertex-back-in-dm1-conversation",
+     "brief": "Vertex posts interim GALILEO data showing 38.6% mean splicing correction with VX-670 at 12 mg/kg in DM1, reporting a well-tolerated profile.",
      "ai": {
       "imp": "high",
       "dir": "unclear",
@@ -332,12 +274,96 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
   "REG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
+  },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
+  },
+  "PAYX": {
+   "items": [
+    {
+     "at": "2026-12-24T17:05:52+00:00",
+     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
+     "brief": "Key PointsManagement cut the management solutions segment growth guidance to 4% to 4.5%.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
+      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-24T14:00:13+00:00",
+     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
+     "brief": "Morgan Stanley analyst James Faucette maintains Paychex (NASDAQ:PAYX) with a Equal-Weight and raises the price target from $108 to $109.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
+      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-24T14:22:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T18:11:43+00:00",
+     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
+     "brief": "Paychex beats Q2 EPS estimates, raises adjusted EPS guidance, maintains revenue outlook; analysts adjust price targets.",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
+      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
+      "basis": "headline",
+      "at": "2026-12-23T21:11:09+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-24T17:05:52+00:00",
+   "note": null,
+   "name": "Paychex, Inc."
   },
   "LIND": {
    "items": [
@@ -387,68 +413,25 @@
      }
     }
    ],
-   "count": 4,
+   "count": 3,
    "newest": "2026-12-25T09:07:00+00:00",
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "SHC": {
+  "OKE": {
    "items": [
     {
-     "at": "2026-12-22T05:02:59+00:00",
-     "headline": "Sotera Health Company (SHC.O) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtbzNhUmctT0ZuTHlJZ0g0eEtkRFFkZ1htdVc2dmstY2dTU0RBUk1fMTRyVTZZR3V5ek54elRGT0xIa2hON0RmYzloYUFJRTJibDc3RmIzVTdfdkdRYzBQeE5hcWRPSDRaSHNzaQ?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي صفحة سعر وأخبار سهم سوتيرا هيلث على رويترز، مش خبر. العنوان مفيهوش أي حدث جديد.",
-      "why_en": "This is Reuters' stock price and news page for Sotera Health, not a news story. The headline reports no new event.",
-      "basis": "headline",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-28T21:46:12+00:00",
+     "headline": "ONEOK Takes Over #205 Spot From CRH",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
+     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…"
     }
    ],
    "count": 1,
-   "newest": "2026-12-22T05:02:59+00:00",
+   "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
-   "name": "Sotera Health Company"
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
+   "name": "ONEOK, Inc."
   },
   "HST": {
    "items": [],
@@ -457,26 +440,19 @@
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
   },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
-  },
-  "FR": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "First Industrial Realty Trust, Inc."
+   "name": "BILL Holdings, Inc."
+  },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "HON": {
    "items": [],
@@ -485,73 +461,6 @@
    "note": "no news in the last 7 days",
    "name": "Honeywell International Inc."
   },
-  "OKE": {
-   "items": [
-    {
-     "at": "2026-12-28T21:46:12+00:00",
-     "headline": "ONEOK Takes Over #205 Spot From CRH",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:46:12+00:00",
-   "note": null,
-   "name": "ONEOK, Inc."
-  },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-24T17:05:52+00:00",
-     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
-      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T17:05:52+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
-  },
   "LNT": {
    "items": [
     {
@@ -559,6 +468,7 @@
      "headline": "Barclays Maintains Equal-Weight on Alliant Energy, Raises Price Target to $69",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64369642/barclays-maintains-equal-weight-alliant-energy-raises-price-target-69",
+     "brief": "Barclays analyst Nicholas Campanella maintains Alliant Energy (NASDAQ:LNT) with a Equal-Weight and raises the price target from $68 to $69.",
      "ai": {
       "imp": "low",
       "dir": "up",
@@ -575,20 +485,6 @@
    "note": null,
    "name": "Alliant Energy Corporation"
   },
-  "LIN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Linde plc"
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
   "GILD": {
    "items": [
     {
@@ -596,6 +492,7 @@
      "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
      "source": "Nasdaq",
      "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
      "ai": {
       "imp": "routine",
       "dir": "none",
@@ -611,6 +508,7 @@
      "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
+     "brief": "Gilead Sciences shares edged lower overnight following FDA approval of its new cancer therapy, reversing some gains from the regular session.",
      "ai": {
       "imp": "low",
       "dir": "unclear",
@@ -642,100 +540,12 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "CHD": {
+  "LIN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "VNO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vornado Realty Trust"
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "HLT": {
-   "items": [
-    {
-     "at": "2026-12-22T14:03:00+00:00",
-     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر دعائي عن فندق واحد.",
-      "why_en": "A promotional item about one hotel.",
-      "basis": "headline",
-      "at": "2026-12-22T15:53:27+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:03:00+00:00",
-   "note": null,
-   "name": "Hilton Worldwide Holdings Inc."
-  },
-  "DUK": {
-   "items": [
-    {
-     "at": "2026-12-22T13:12:47+00:00",
-     "headline": "Barclays Maintains Overweight on Duke Energy, Raises Price Target to $126",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64370018/barclays-maintains-overweight-duke-energy-raises-price-target-126"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T13:12:47+00:00",
-   "note": null,
-   "name": "Duke Energy Corporation"
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "UNP": {
-   "items": [
-    {
-     "at": "2026-12-23T15:43:26+00:00",
-     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
-      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
-      "basis": "headline",
-      "at": "2026-12-24T17:12:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T15:43:26+00:00",
-   "note": null,
-   "name": "Union Pacific Corporation"
-  },
-  "NEE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NextEra Energy, Inc."
+   "name": "Linde plc"
   },
   "TOST": {
    "items": [],
@@ -744,117 +554,12 @@
    "note": "no news in the last 7 days",
    "name": "Toast, Inc."
   },
-  "HIG": {
-   "items": [
-    {
-     "at": "2026-12-22T14:10:21+00:00",
-     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد لأعلى درجة عندها وحطت سعر مستهدف 150 دولار. ده رأي محللين مش حدث من الشركة، والعنوان مش بيقول السبب.",
-      "why_en": "Raymond James raised its rating on The Hartford to its top grade with a $150 target. This is an analyst opinion, not a company event, and the headline gives no reason.",
-      "basis": "headline",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-22T11:41:01+00:00",
-     "headline": "Hartford Financial stock rating upgraded to Strong Buy by Raymond James on workers’ comp outlook",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/hartford-financial-stock-rating-upgraded-to-strong-buy-by-raymond-james-on-workers-comp-outlook-93CH-5099990",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد بسبب نظرتها لتأمين إصابات العمل. ده رأي محللين، والعنوان مش بيقول تفاصيل النظرة دي.",
-      "why_en": "Raymond James upgraded The Hartford because of its outlook for workers' compensation insurance. This is an analyst opinion, and the headline does not detail that outlook.",
-      "basis": "headline",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-22T14:10:21+00:00",
-   "note": null,
-   "name": "The Hartford Insurance Group, Inc."
-  },
-  "HALO": {
+  "CHD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "HSIC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Henry Schein, Inc."
-  },
-  "MDLZ": {
-   "items": [
-    {
-     "at": "2026-12-22T14:01:03+00:00",
-     "headline": "UBS Maintains Neutral on Mondelez International, Lowers Price Target to $70",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64371640/ubs-maintains-neutral-mondelez-international-lowers-price-target-70",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "يو بي إس خفضت السعر المستهدف لمونديليز لـ70 دولار وسابت التقييم محايد زي ما هو. العنوان مش بيقول السعر القديم ولا السبب.",
-      "why_en": "UBS cut its price target on Mondelez to $70 and kept its Neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T14:01:03+00:00",
-   "note": null,
-   "name": "Mondelez International, Inc."
-  },
-  "SO": {
-   "items": [
-    {
-     "at": "2026-12-22T17:27:34+00:00",
-     "headline": "Southern Co (SONN.N) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xLVl3WnFuSmtJSUlmaGwxaldxUjJ3c2ZMcHZwLTY3OENnQWVzS0tqTnRlclZDYVlWbUFkNmRRaXc1UUVscGp4cjhBZ3hrTGtGZThLbHltekhjMklyRlYxMEVqWkpxSW5DbUp6Qmt3?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي صفحة سعر وأخبار على رويترز باسم شركة ساذرن، مش خبر. العنوان مفيهوش أي حدث جديد.",
-      "why_en": "This is a Reuters stock price and news page under Southern Co's name, not a news story. The headline reports no new event.",
-      "basis": "headline",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-22T17:27:34+00:00",
-   "note": null,
-   "name": "The Southern Company"
-  },
-  "BNY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Bank of New York Mellon Corporation"
-  },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
+   "name": "Church & Dwight Co., Inc."
   },
   "INCY": {
    "items": [
@@ -878,6 +583,7 @@
      "headline": "Truist Securities Maintains Hold on Incyte, Raises Price Target to $122",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64372078/truist-securities-maintains-hold-incyte-raises-price-target-122",
+     "brief": "Truist Securities analyst Srikripa Devarakonda maintains Incyte (NASDAQ:INCY) with a Hold and raises the price target from $115 to $122.",
      "ai": {
       "imp": "low",
       "dir": "up",
@@ -909,59 +615,12 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "CRML": {
-   "items": [
-    {
-     "at": "2026-12-28T19:15:40+00:00",
-     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "خبر عن قطاع المعادن النادرة: الصين بتدرس حظر تصدير ممكن يفيد المنتجين برّاها. لسه تهديد مش قرار، والمقال بيفكّر إن موجات زي دي قبل كده انتهت وحش.",
-      "why_en": "Sector news: China is weighing a rare-earth export ban, which could help producers elsewhere. It is a threat, not a decision, and the article notes a past rush ended badly.",
-      "basis": "article",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-28T17:23:48+00:00",
-     "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر أساسًا عن شركة USA Rare Earth وصندوق للقطاع، مع كلام إن الصين بتدرس قيود تصدير لسه ماتقررتش. مفيش حدث جديد عند كريتيكال ميتالز نفسها.",
-      "why_en": "Mainly about USA Rare Earth and a sector fund, as China weighs export limits that are not decided. There is no new event at Critical Metals itself.",
-      "basis": "article",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-28T15:30:26+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153026811.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم تداولًا، مش خبر عن الشركة. ومش بتقول سبب الحركة.",
-      "why_en": "A list of the most active stocks, not news about the company. It doesn't say why the stock is moving.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 7,
-   "newest": "2026-12-28T19:15:40+00:00",
-   "note": null,
-   "name": "Critical Metals Corp.",
-   "gainer": true
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
   },
   "BDAI": {
    "items": [],
@@ -1138,14 +797,6 @@
    "name": "Rafael Holdings, Inc.",
    "gainer": true
   },
-  "TII": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Titan Mining Corporation",
-   "gainer": true
-  },
   "NFE": {
    "items": [
     {
@@ -1209,6 +860,60 @@
    "name": "Lixiang Education Holding Co., ",
    "gainer": true
   },
+  "CRML": {
+   "items": [
+    {
+     "at": "2026-12-28T19:15:40+00:00",
+     "headline": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-chinas-threat-of-an-export-ban-history-has-a-2027-warning-171144000.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "خبر عن قطاع المعادن النادرة: الصين بتدرس حظر تصدير ممكن يفيد المنتجين برّاها. لسه تهديد مش قرار، والمقال بيفكّر إن موجات زي دي قبل كده انتهت وحش.",
+      "why_en": "Sector news: China is weighing a rare-earth export ban, which could help producers elsewhere. It is a threat, not a decision, and the article notes a past rush ended badly.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-28T17:23:48+00:00",
+     "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر أساسًا عن شركة USA Rare Earth وصندوق للقطاع، مع كلام إن الصين بتدرس قيود تصدير لسه ماتقررتش. مفيش حدث جديد عند كريتيكال ميتالز نفسها.",
+      "why_en": "Mainly about USA Rare Earth and a sector fund, as China weighs export limits that are not decided. There is no new event at Critical Metals itself.",
+      "basis": "article",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-28T15:30:26+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153026811.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم تداولًا، مش خبر عن الشركة. ومش بتقول سبب الحركة.",
+      "why_en": "A list of the most active stocks, not news about the company. It doesn't say why the stock is moving.",
+      "basis": "headline",
+      "at": "2026-12-23T17:11:36+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 7,
+   "newest": "2026-12-28T19:15:40+00:00",
+   "note": null,
+   "name": "Critical Metals Corp.",
+   "gainer": true
+  },
   "UP": {
    "items": [],
    "count": 0,
@@ -1242,10 +947,23 @@
    "gainer": true
   },
   "NLST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-29T02:03:00+00:00",
+     "headline": "Little known AI memory stock with Micron in its corner surges 17%",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/technology/ai/articles/little-known-ai-memory-stock-020300429.html"
+    },
+    {
+     "at": "2026-12-29T00:11:03+00:00",
+     "headline": "Netlist (NLST) Stock Looks Fully Priced As Earnings Face A Durability Test",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/netlist-nlst-stock-looks-fully-001103748.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-29T02:03:00+00:00",
+   "note": null,
    "name": "Netlist, Inc.",
    "gainer": true
   },
@@ -1343,6 +1061,161 @@
    "note": "no news in the last 4 days",
    "name": "Velo3D, Inc.",
    "gainer": true
+  },
+  "BALY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Bally's Corporation",
+   "gainer": true
+  }
+ },
+ "market": {
+  "MARKET-US": {
+   "items": [
+    {
+     "at": "2026-12-28T21:06:58+00:00",
+     "headline": "Wall Street ends modestly lower as the U.S. strikes Cuba",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4687025-wall-street-ends-modestly-lower-as-the-us-strikes-cuba?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-28T16:42:33+00:00",
+     "headline": "Wells Fargo sets S&P 500 target at 8,200–8,400 for 2027",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4686966-wells-fargo-sets-sp-500-target-at-82008400-for-2027?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-28T15:37:59+00:00",
+     "headline": "Dallas Fed Mfg Business Index For December -1.9 Vs 6.8 Prior",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64453015/dallas-fed-mfg-business-index-december-1-9-vs-6-8-prior"
+    },
+    {
+     "at": "2026-12-28T14:44:06+00:00",
+     "headline": "U.S. equities slide into the red as the U.S. strikes Cuba",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4686887-us-equities-slide-into-the-red-as-the-us-strikes-cuba?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-28T13:58:49+00:00",
+     "headline": "U.S. Stocks May See Initial Weakness As Trump Launches Attack Against Cuba",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/us-stocks-may-see-initial-weakness-trump-launches-attack-against-cuba",
+     "brief": "(RTTNews) - With traders returning to their desks following the long Christmas weekend, stocks are likely to move to the downside in early trading on Monday. The major index futures are currently pointing to a lower open for the markets, with the S&P 500 futures down by 0.5…"
+    },
+    {
+     "at": "2026-12-28T13:23:42+00:00",
+     "headline": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Monday as Trump Announces US Strike on Cuba",
+     "source": "Yahoo_Finance",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-132342864.html?.tsrc=rss",
+     "brief": "The broad market exchange-traded fund SPDR S&P 500 ETF Trust (SPY) was down 0.7%, and the actively…"
+    },
+    {
+     "at": "2026-12-28T11:57:10+00:00",
+     "headline": "Stock Futures Fall Amid US Strike on Cuba, China Chip Export Concerns",
+     "source": "Yahoo_Finance",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-fall-amid-us-115710583.html?.tsrc=rss",
+     "brief": "US equity futures were tracking in the red on Monday as investors assessed the US military strike…"
+    },
+    {
+     "at": "2026-12-28T10:31:05+00:00",
+     "headline": "FOMC December minutes due Wednesday in holiday-shortened week, Deutche Bank comments",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/stock-market-news/fomc-december-minutes-due-wednesday-in-holidayshortened-week-deutche-bank-comments-93CH-5104325"
+    },
+    {
+     "at": "2026-12-28T10:28:00+00:00",
+     "headline": "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQaVh3QmlWc2Q0ckthdkdGTzlkUGhFOGd2RV9aQnlDYjZ3SGJUcEpfLXhtNkdWSWdlOGgzMWZxUGhtY3ZGUDZXS3ZSYnZ4NjlOQUdpU25TelliMkhEbEdzaVVETVpNUER2Qk0tdFhIVGZSOFJ5b1VHdVhuUFdpdDVHNlR2SERFd0U?oc=5"
+    },
+    {
+     "at": "2026-12-28T10:01:41+00:00",
+     "headline": "Goldman Sachs sees 2% US GDP growth in 2027, one more rate hike",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/stock-market-news/goldman-sachs-sees-2-us-gdp-growth-in-2027-one-more-rate-hike-93CH-5104306"
+    }
+   ],
+   "name": "US stock market as a whole",
+   "checked": "2026-12-29T06:16:45Z"
+  },
+  "MARKET-EGX": {
+   "items": [
+    {
+     "at": "2026-12-28T17:48:05+00:00",
+     "headline": "الحركة العرضية تسيطر على البورصة وسط ترقب عودة السيولة الأجنبية",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016658",
+     "brief": "سيطرت التحركات العرضية على أداء البورصة المصرية خلال تعاملات جلسة اليوم الاثنين، وسط تراجع نسبي في السيولة وهدوء نشاط المؤسسات، بالتزامن مع اتجاه المؤسسات المحلية والعربية والأجنبية للبيع، قابلته مشتريات انتقائية من جانب الأفراد. وتراجعت مؤشرات السوق بصورة جماعية، إذ هبط المؤشر الرئيسي EGX30 بنسبة 0.09% ليغلق عند مستوى 50,669 نقطة، وانخفض مؤشر EGX70 للشركات…"
+    },
+    {
+     "at": "2026-12-28T14:08:04+00:00",
+     "headline": "“البدر للاستثمار”: 25 يناير.. النطق بالحكم في دعوى ضد مجلس الإدارة السابق",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016615",
+     "brief": "كشفت شركة \"البدر للاستثمار والتنمية\"، تأجيل نظر دعوى المسؤولية المقامة ضد أعضاء مجلس الإدارة السابق والمنعزل إلى جلسة 25 يناير 2027، للنطق بالحكم."
+    },
+    {
+     "at": "2026-12-28T13:59:25+00:00",
+     "headline": "“الفنار للمقاولات” تتقدم بمستندات مضاعفة رأسمالها إلى 32 مليون جنيه",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016611",
+     "brief": "تقدمت شركة \"الفنار للمقاولات العمومية والإنشاءات والتجارة والاستيراد\"، بمستندات قيد مضاعفة زيادة رأس المال المصدر والمدفوع من 16 مليون جنيه إلى 32 مليون جنيه."
+    },
+    {
+     "at": "2026-12-28T13:55:58+00:00",
+     "headline": "“الأولى للاستثمار”: تأجيل الحكم في استئنافات قضية “العز تاورز” إلى 31 ديسمبر",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016609",
+     "brief": "كشفت شركة \"الأولى للاستثمار والتنمية العقارية\"، عن مد أجل الحكم في الاستئنافات المتعلقة بالقضية رقم 445 لسنة 2020 مدني كلي أسيوط، إلى جلسة 31 ديسمبر الجاري."
+    },
+    {
+     "at": "2026-12-28T13:49:57+00:00",
+     "headline": "عمومية “الإسكندرية للأدوية” تُقر توزيع 80 جنيهًا للسهم",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016606",
+     "brief": "أقرت الجمعية العامة العادية لشركة \"الإسكندرية للأدوية والصناعات الكيماوية\"، توزيعًا نقديًا على المساهمين بقيمة 80 جنيهًا للسهم."
+    },
+    {
+     "at": "2026-12-28T13:42:13+00:00",
+     "headline": "مساهم يرفع حصته في “الشرقية الوطنية” إلى 15.07%",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016602",
+     "brief": "رفع المساهم إحسان إبراهيم شرقي الجميلي، حصته في شركة \"الشرقية الوطنية للأمن الغذائي\"، من 14.99% لتصل 15.073%."
+    },
+    {
+     "at": "2026-12-28T10:24:49+00:00",
+     "headline": "20 يناير.. عمومية “العامة لاستصلاح الأراضي” تبحث استمرار الشركة",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016513",
+     "brief": "دعت الشركة العامة لاستصلاح الأراضي مساهميها لحضور العمومية العادية وغير العادية، يوم 20 يناير، للنظر في استمرار الشركة وآلية التعامل مع الخسائر المرحلة."
+    },
+    {
+     "at": "2026-12-28T10:24:25+00:00",
+     "headline": "البورصة: إعادة “تريبل إيه للسمسرة” إلى العمل بعد استيفاء المتطلبات",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016511",
+     "brief": "قررت لجنة العضوية بالبورصة، إعادة استفادة شركة \"تريبل إيه لتداول الأوراق المالية\" من نظم التداول والخدمات والتسهيلات التي تتيحها البورصة للشركات الأعضاء، اعتبارًا من جلسة اليوم 28 ديسمبر."
+    },
+    {
+     "at": "2026-12-28T08:43:35+00:00",
+     "headline": "عمومية “راميدا” تعتمد نقل تمثيل الشركة أمام القضاء إلى الرئيس التنفيذي",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/28/2016505",
+     "brief": "وافقت الجمعية العامة غير العادية لشركة العاشر من رمضان للصناعات الدوائية والمستحضرات التشخيصية \"راميدا\"، على تعديل المادة 32 من النظام الأساسي للشركة."
+    },
+    {
+     "at": "2026-12-27T20:28:33+00:00",
+     "headline": "هل ينجح “EGX30” فى اختراق 51 ألف نقطة قبل نهاية 2026؟",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/27/2016411",
+     "brief": "تترقب البورصة المصرية قدرة مؤشرها الرئيسي EGX30 على تجاوز مستوى 51 ألف نقطة خلال الجلسات الأربع المتبقية من العام الحالي، بعدما اقترب منه خلال تعاملات أمس الأحد، قبل أن يتراجع ويغلق عند 50,716 نقطة، وسط تراجع قيم التداول إلى 4.5 مليار جنيه، ومبيعات من المؤسسات المصرية حدّت من أثر المشتريات الأجنبية. ويرى متعاملون أن اختراق…"
+    }
+   ],
+   "name": "Egyptian Exchange as a whole",
+   "checked": "2026-12-29T06:16:45Z"
   }
  }
 }
