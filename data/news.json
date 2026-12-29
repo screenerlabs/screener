@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T06:15:25Z",
+ "generated_at": "2026-12-29T12:55:08Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
-  "phase": "closed",
+  "phase": "premarket",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T06:15:25Z"
+  "fetchedAt": "2026-12-29T12:55:08Z"
  },
- "updated": "2026-12-29T01:15:25.632697-05:00",
+ "updated": "2026-12-29T07:55:08.973571-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -48,12 +48,35 @@
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
   },
-  "CTRE": {
+  "CART": {
+   "items": [
+    {
+     "at": "2026-12-22T16:35:44+00:00",
+     "headline": "DOJ asks for more info on DoorDash/Instacart deal -- report",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4685835-doj-asks-for-more-info-on-doordashinstacart-deal---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "high",
+      "dir": "down",
+      "why_ar": "تقرير بيقول إن وزارة العدل الأمريكية طلبت معلومات زيادة عن صفقة DoorDash وInstacart. ده ممكن يأخر الصفقة، بس العنوان مش بيقول إنها اترفضت.",
+      "why_en": "A report says the US Justice Department asked for more information on the DoorDash/Instacart deal. That could slow the deal, but the headline does not say it was blocked.",
+      "basis": "headline",
+      "at": "2026-12-22T17:11:26+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T16:35:44+00:00",
+   "note": null,
+   "name": "Maplebear Inc."
+  },
+  "ADC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
+   "name": "Agree Realty Corporation"
   },
   "CB": {
    "items": [
@@ -130,6 +153,27 @@
    "note": "no news in the last 7 days",
    "name": "Royalty Pharma plc"
   },
+  "TTE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TotalEnergies SE"
+  },
+  "D": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Dominion Energy, Inc."
+  },
+  "XEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Xcel Energy Inc."
+  },
   "BAM": {
    "items": [
     {
@@ -183,49 +227,58 @@
    "note": null,
    "name": "Brookfield Asset Management Ltd."
   },
-  "CART": {
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "XOM": {
    "items": [
     {
-     "at": "2026-12-22T16:35:44+00:00",
-     "headline": "DOJ asks for more info on DoorDash/Instacart deal -- report",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685835-doj-asks-for-more-info-on-doordashinstacart-deal---report?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "at": "2026-12-29T10:20:45+00:00",
+     "headline": "ExxonMobil stock price target cut to $189 by TD Cowen on crack spreads",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/exxonmobil-stock-price-target-cut-to-189-by-td-cowen-on-crack-spreads-93CH-5105830"
+    },
+    {
+     "at": "2026-12-25T16:45:13+00:00",
+     "headline": "Rep. Kevin Hern Trims ExxonMobil Holdings Again, Selling Up To $50,000",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/politics/26/12/64440859/rep-kevin-hern-trims-exxonmobil-holdings-again-selling-up-to-50000",
+     "brief": "The partial sale was Hern's fourth ExxonMobil trade in two years, bringing his record to three sales and one purchase. The disclosure was filed with a five-day reporting lag.",
      "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "تقرير بيقول إن وزارة العدل الأمريكية طلبت معلومات زيادة عن صفقة DoorDash وInstacart. ده ممكن يأخر الصفقة، بس العنوان مش بيقول إنها اترفضت.",
-      "why_en": "A report says the US Justice Department asked for more information on the DoorDash/Instacart deal. That could slow the deal, but the headline does not say it was blocked.",
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "عضو في الكونجرس باع أسهم إكسون بمبلغ لحد 50 ألف دولار. مبلغ صغير جدًا ومالوش علاقة بشغل الشركة.",
+      "why_en": "A member of Congress sold up to $50,000 of Exxon shares. The amount is very small and says nothing about the business.",
       "basis": "headline",
-      "at": "2026-12-22T17:11:26+00:00",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-24T14:30:20+00:00",
+     "headline": "How Exxonmobil Hldg Stacks Up Against Chevron And Imperial Oil",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428822/how-exxonmobil-hldg-stacks-up-against-chevron-and-imperial-oil",
+     "brief": "Exxonmobil's net margin is 10.5%, below the industry median of 11.0%, while its ROE is 15.4%, equal to the industry median.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيقارن إكسون بشيفرون وإمبريال أويل. مفيش في العنوان حدث جديد يخص الشركة.",
+      "why_en": "An article comparing Exxon with Chevron and Imperial Oil. The headline reports no new event at the company.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-22T16:35:44+00:00",
+   "count": 3,
+   "newest": "2026-12-29T10:20:45+00:00",
    "note": null,
-   "name": "Maplebear Inc."
-  },
-  "D": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
-  },
-  "XEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Xcel Energy Inc."
-  },
-  "ADT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ADT Inc."
+   "name": "ExxonMobil Holdings Corporation"
   },
   "VRTX": {
    "items": [
@@ -274,6 +327,13 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
+  },
   "DXCM": {
    "items": [],
    "count": 0,
@@ -288,13 +348,6 @@
    "note": "no news in the last 7 days",
    "name": "Monster Beverage Corporation"
   },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
-  },
   "GMAB": {
    "items": [
     {
@@ -308,6 +361,13 @@
    "newest": "2026-12-28T12:38:00+00:00",
    "note": null,
    "name": "Genmab A/S"
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AvalonBay Communities, Inc."
   },
   "PAYX": {
    "items": [
@@ -365,6 +425,20 @@
    "note": null,
    "name": "Paychex, Inc."
   },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
   "LIND": {
    "items": [
     {
@@ -418,6 +492,20 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
+  },
+  "HON": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Honeywell International Inc."
+  },
   "OKE": {
    "items": [
     {
@@ -432,34 +520,6 @@
    "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
    "name": "ONEOK, Inc."
-  },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
-  "HON": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Honeywell International Inc."
   },
   "LNT": {
    "items": [
@@ -484,6 +544,20 @@
    "newest": "2026-12-22T13:03:58+00:00",
    "note": null,
    "name": "Alliant Energy Corporation"
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "CUBE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CubeSmart"
   },
   "GILD": {
    "items": [
@@ -547,6 +621,20 @@
    "note": "no news in the last 7 days",
    "name": "Linde plc"
   },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "ADT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ADT Inc."
+  },
   "TOST": {
    "items": [],
    "count": 0,
@@ -554,12 +642,143 @@
    "note": "no news in the last 7 days",
    "name": "Toast, Inc."
   },
-  "CHD": {
+  "HLT": {
+   "items": [
+    {
+     "at": "2026-12-22T14:03:00+00:00",
+     "headline": "Hampton Inn & Suites Wheat Ridge Denver West Gears Up for Sundance Film Festival - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdXprVUxWZkFlMGU2d2JCTnFfRGFuT3dBX0dmRHJDc1R6cjV2YlNodnRERnFsNi1iWGx0MElENWlvZGVQbS1lN1l0ZlAtSkVFdlgzWUxGYjFUWjMyZWo1NTJXNGtGM1kzOWhqRjQzUk5kb3RZSTI0SElNZHk3eUo2V3ZhMWdqdm1ZV0U2czlISXdKWnVCYjI0NldhRlk0M1BUbFNCQk1fdEV1Qi1yTS1CZVV1TnZyeS1jX2xITExmVmpEQ0xEa1RfMlZzd191ZEY1?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "خبر دعائي عن فندق واحد.",
+      "why_en": "A promotional item about one hotel.",
+      "basis": "headline",
+      "at": "2026-12-22T15:53:27+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T14:03:00+00:00",
+   "note": null,
+   "name": "Hilton Worldwide Holdings Inc."
+  },
+  "UNP": {
+   "items": [
+    {
+     "at": "2026-12-23T15:43:26+00:00",
+     "headline": "Evercore ISI Group Maintains Outperform on Union Pacific, Raises Price Target to $342",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64406519/evercore-isi-group-maintains-outperform-union-pacific-raises-price-target-342",
+     "brief": "Evercore ISI Group analyst Jonathan Chappell maintains Union Pacific (NYSE:UNP) with a Outperform and raises the price target from $329 to $342.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "نفس التقييم، والسعر المستهدف اترفع لـ342 دولار. رأي محلل واحد.",
+      "why_en": "The rating is unchanged and the price target rose to $342. One analyst's view.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-23T15:43:26+00:00",
+   "note": null,
+   "name": "Union Pacific Corporation"
+  },
+  "DUK": {
+   "items": [
+    {
+     "at": "2026-12-22T13:12:47+00:00",
+     "headline": "Barclays Maintains Overweight on Duke Energy, Raises Price Target to $126",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64370018/barclays-maintains-overweight-duke-energy-raises-price-target-126",
+     "brief": "Barclays analyst Nicholas Campanella maintains Duke Energy (NYSE:DUK) with a Overweight and raises the price target from $124 to $126."
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T13:12:47+00:00",
+   "note": null,
+   "name": "Duke Energy Corporation"
+  },
+  "HIG": {
+   "items": [
+    {
+     "at": "2026-12-22T14:10:21+00:00",
+     "headline": "Raymond James Upgrades The Hartford Insurance Gr to Strong Buy, Announces $150 Price Target",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64371951/raymond-james-upgrades-hartford-insurance-gr-strong-buy-announces-150-price-target",
+     "brief": "Raymond James analyst C. Gregory Peters upgrades The Hartford Insurance Gr (NYSE:HIG) from Outperform to Strong Buy and announces $150 price target.",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ريموند جيمس رفعت تقييم هارتفورد لأعلى درجة عندها وحطت سعر مستهدف 150 دولار. ده رأي محللين مش حدث من الشركة، والعنوان مش بيقول السبب.",
+      "why_en": "Raymond James raised its rating on The Hartford to its top grade with a $150 target. This is an analyst opinion, not a company event, and the headline gives no reason.",
+      "basis": "headline",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T14:10:21+00:00",
+   "note": null,
+   "name": "The Hartford Insurance Group, Inc."
+  },
+  "FTV": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
+   "name": "Fortive Corporation"
+  },
+  "CTRE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CareTrust REIT, Inc."
+  },
+  "NEE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NextEra Energy, Inc."
+  },
+  "MDLZ": {
+   "items": [
+    {
+     "at": "2026-12-22T14:01:03+00:00",
+     "headline": "UBS Maintains Neutral on Mondelez International, Lowers Price Target to $70",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64371640/ubs-maintains-neutral-mondelez-international-lowers-price-target-70",
+     "brief": "UBS analyst Peter Grom maintains Mondelez International (NASDAQ:MDLZ) with a Neutral and lowers the price target from $72 to $70.",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "يو بي إس خفضت السعر المستهدف لمونديليز لـ70 دولار وسابت التقييم محايد زي ما هو. العنوان مش بيقول السعر القديم ولا السبب.",
+      "why_en": "UBS cut its price target on Mondelez to $70 and kept its Neutral rating. The headline does not give the old target or the reason.",
+      "basis": "headline",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-22T14:01:03+00:00",
+   "note": null,
+   "name": "Mondelez International, Inc."
+  },
+  "VIK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viking Holdings Ltd"
   },
   "INCY": {
    "items": [
@@ -610,17 +829,24 @@
      }
     }
    ],
-   "count": 4,
+   "count": 3,
    "newest": "2026-12-24T05:21:01+00:00",
    "note": null,
    "name": "Incyte Corporation"
   },
-  "FTV": {
+  "HSIC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
+   "name": "Henry Schein, Inc."
+  },
+  "BNY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Bank of New York Mellon Corporation"
   },
   "BDAI": {
    "items": [],
@@ -713,6 +939,18 @@
   "XRX": {
    "items": [
     {
+     "at": "2026-12-29T11:53:14+00:00",
+     "headline": "Top Premarket Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115314447.html"
+    },
+    {
+     "at": "2026-12-29T11:39:49+00:00",
+     "headline": "Social Buzz: Wallstreetbets Stocks Mostly Down Pre-Bell; Nvidia to Fall, Xerox to Rise",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mostly-113949623.html"
+    },
+    {
      "at": "2026-12-28T15:30:26+00:00",
      "headline": "BC-Most Active Stocks",
      "source": "Associated Press",
@@ -728,8 +966,8 @@
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-28T15:30:26+00:00",
+   "count": 3,
+   "newest": "2026-12-29T11:53:14+00:00",
    "note": null,
    "name": "Xerox Holdings Corporation",
    "gainer": true
@@ -949,6 +1187,12 @@
   "NLST": {
    "items": [
     {
+     "at": "2026-12-29T06:17:06+00:00",
+     "headline": "This Memory Underdog Has Crushed MU, WDC, DRAM In 2026 — Wall Street Sees Another 140% Upside",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/memory-underdog-crushed-mu-wdc-061706670.html"
+    },
+    {
      "at": "2026-12-29T02:03:00+00:00",
      "headline": "Little known AI memory stock with Micron in its corner surges 17%",
      "source": "TheStreet",
@@ -961,8 +1205,8 @@
      "link": "https://finance.yahoo.com/markets/stocks/articles/netlist-nlst-stock-looks-fully-001103748.html"
     }
    ],
-   "count": 2,
-   "newest": "2026-12-29T02:03:00+00:00",
+   "count": 3,
+   "newest": "2026-12-29T06:17:06+00:00",
    "note": null,
    "name": "Netlist, Inc.",
    "gainer": true
@@ -1075,6 +1319,19 @@
   "MARKET-US": {
    "items": [
     {
+     "at": "2026-12-29T12:14:06+00:00",
+     "headline": "Seeking Alpha readers called the 2026 S&P 500 to the decimal",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4687141-seeking-alpha-readers-called-the-2026-s-and-p-500-to-the-decimal?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    },
+    {
+     "at": "2026-12-29T11:17:54+00:00",
+     "headline": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase",
+     "source": "Yahoo_Finance",
+     "link": "https://247wallst.com/investing/2026/12/29/morgan-stanley-sees-the-sp-500-hitting-8700-as-the-bull-market-enters-its-next-phase/?.tsrc=rss",
+     "brief": "Morgan Stanley's top equity strategist says the market just passed a key test, even after the Fed raised rates and volatility spiked. Which signals convinced him the worst is over, and where could his bullish call still break?"
+    },
+    {
      "at": "2026-12-28T21:06:58+00:00",
      "headline": "Wall Street ends modestly lower as the U.S. strikes Cuba",
      "source": "SeekingAlpha",
@@ -1124,25 +1381,34 @@
      "headline": "FOMC December minutes due Wednesday in holiday-shortened week, Deutche Bank comments",
      "source": "Investing_com",
      "link": "https://www.investing.com/news/stock-market-news/fomc-december-minutes-due-wednesday-in-holidayshortened-week-deutche-bank-comments-93CH-5104325"
-    },
-    {
-     "at": "2026-12-28T10:28:00+00:00",
-     "headline": "Stock Market Today: Stock Futures Drop After U.S. Strikes Cuba - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQaVh3QmlWc2Q0ckthdkdGTzlkUGhFOGd2RV9aQnlDYjZ3SGJUcEpfLXhtNkdWSWdlOGgzMWZxUGhtY3ZGUDZXS3ZSYnZ4NjlOQUdpU25TelliMkhEbEdzaVVETVpNUER2Qk0tdFhIVGZSOFJ5b1VHdVhuUFdpdDVHNlR2SERFd0U?oc=5"
-    },
-    {
-     "at": "2026-12-28T10:01:41+00:00",
-     "headline": "Goldman Sachs sees 2% US GDP growth in 2027, one more rate hike",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/stock-market-news/goldman-sachs-sees-2-us-gdp-growth-in-2027-one-more-rate-hike-93CH-5104306"
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-29T10:57:11Z"
+   "checked": "2026-12-29T12:57:18Z"
   },
   "MARKET-EGX": {
    "items": [
+    {
+     "at": "2026-12-29T11:12:02+00:00",
+     "headline": "عمومية “كوم أمبو” تُقر مضاعفة رأس المال المرخص إلى 150 مليون جنيه",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/29/2016836",
+     "brief": "أقرت الجمعية العامة غير العادية لشركة \"وادي كوم أمبو لاستصلاح الأراضي\"، مضاعفة رأس المال المرخص به من 50 مليون جنيه إلى 150 مليون جنيه."
+    },
+    {
+     "at": "2026-12-29T11:08:07+00:00",
+     "headline": "23 يناير.. عمومية “بولفارا” تبحث مد عمر الشركة 25 عامًا",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/29/2016830",
+     "brief": "دعت الشركة العربية وبولفارا للغزل والنسيج، مساهميها لحضور العمومية العادية وغير العادية يوم 23 يناير 2027."
+    },
+    {
+     "at": "2026-12-29T11:01:47+00:00",
+     "headline": "اليوم.. نهاية حق اكتتاب مضاعفة رأسمال “الكابلات الكهربائية” إلى 1.3 مليار جنيه",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/29/2016827",
+     "brief": "تنتهي اليوم الثلاثاء مهلة قدامى مساهمي شركة \"الكابلات الكهربائية المصرية\" في الاكتتاب بأسهم زيادة رأس المال المصدر والمدفوع بقيمة 650 مليون جنيه، مع تداول حق الاكتتاب منفصلًا عن السهم الأصلي."
+    },
     {
      "at": "2026-12-29T10:56:38+00:00",
      "headline": "“مطاحن مصر العليا” تقرر الحصول على تسهيل ائتماني بـ27 مليون جنيه",
@@ -1186,27 +1452,6 @@
      "brief": "ارتفعت مؤشرات البورصة المصرية بمستهل تعاملات جلسة اليوم الثلاثاء، وسط تداولات بلغت نحو 131 مليون جنيه، مع صعود جماعي طفيف للمؤشرات."
     },
     {
-     "at": "2026-12-29T08:51:50+00:00",
-     "headline": "عمومية “ايه كابيتال” تُقر عقود معاوضة مع “عامر جروب” وشركاتها التابعة",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/29/2016773",
-     "brief": "وافقت الجمعية العامة العادية لشركة \"ايه كابيتال القابضة\" على الترخيص بإبرام حزمة من عقود المعاوضة، شملت عقودًا فيما بين الشركة وشركاتها التابعة وبعضها البعض."
-    },
-    {
-     "at": "2026-12-29T08:45:47+00:00",
-     "headline": "عمومية “بلتون القابضة” تُقر عقود معاوضة مع “سوديك”",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/29/2016770",
-     "brief": "وافقت الجمعية العامة العادية لشركة بلتون القابضة، على الترخيص لمجلس إدارة شركتين تابعتين بإبرام عقود معاوضة مع شركة السادس من أكتوبر للتنمية والاستثمار \"سوديك\"."
-    },
-    {
-     "at": "2026-12-29T08:40:46+00:00",
-     "headline": "“بريميم هيلثكير” تتعاقد مع “يونسبكت” لتقييم أصولها ومعداتها الطبية",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/29/2016766",
-     "brief": "تعاقدت شركة \"بريميم هيلثكير جروب\" مع شركة الاتحاد للتفتيش وأعمال الخبرة \"يونسبكت\"، إحدى الشركات المعتمدة لدى البنك المركزي المصري والهيئة العامة للرقابة المالية، لتقديم خدمات المعاينة والتقييم للأصول الثابتة والمعدات الطبية المملوكة للشركة."
-    },
-    {
      "at": "2026-12-28T17:48:05+00:00",
      "headline": "الحركة العرضية تسيطر على البورصة وسط ترقب عودة السيولة الأجنبية",
      "source": "جريدة البورصة",
@@ -1215,7 +1460,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-29T10:57:12Z"
+   "checked": "2026-12-29T12:57:18Z"
   }
  }
 }
