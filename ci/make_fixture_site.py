@@ -72,11 +72,29 @@ json.dump({"generated_at": gen, "bars": bars(10.0, 40), "atr14": 0.3, "ma50": 9.
 # بيان اقتصادي بعد 45 دقيقة: رقم الجرس والتنبيه يتجربوا على الصفحة
 due = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=45)
 us["econ"] = {"at": due.isoformat(), "events": [{"at": due.isoformat(), "key": "cpi", "values": [{"m": "yy", "u": "%", "actual": None, "last": 3.1}]}]}
+# مود «تجميع»: نفس حساب السيرفر على شموع بتخرج من نطاقها في آخر جلسة (accum.py)
+import accum  # noqa: E402
+
+
+def breakout(px, end, off, n=250):
+    days = [d for d in (end - dt.timedelta(days=i) for i in range(n * 2, -1, -1)) if d.weekday() not in off][-n:]
+    c = [px * (1 + 0.03 * ((i * 7) % 11 - 5) / 5) for i in range(n - 1)] + [px * 1.08]
+    return [[d.isoformat(), v * 0.995, v * 1.012, v * 0.985, v, 4e6 if i < n - 1 else 16e6] for i, (d, v) in enumerate(zip(days, c))]
+
+
+def accum_of(market, price):
+    s, _ = accum.last_done(market)
+    rows_ = [{"t": "ACUM", "name": "Accum Fixture", "fin": 95, "bars": breakout(price, dt.date.fromisoformat(s), (4, 5) if market == "EGX" else (5, 6))}] \
+        + [{"t": "Q%d" % i, "fin": i} for i in range(20)]
+    out = accum.build(rows_, market, s)
+    return {**out, "checked": len(rows_), "recent": [{"t": "OLDX", "session": s}]}
+
+
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
 # باقي السوق المصري (egx_screener.off_board): سهم بره اللوحة لازم «حلّل» يفتحه
 off = {**stock(950, 1.66), "ticker": "OFFA", "grade": None, "off": {"rank": 50, "why": "rank"}}
-json.dump({**egx, "boardSize": 12, "stocks": [off]}, open(os.path.join(api, "egx", "others.json"), "w"))
+json.dump({**egx, "boardSize": 12, "accum": accum_of("EGX", 8.0), "stocks": [off]}, open(os.path.join(api, "egx", "others.json"), "w"))
 json.dump({"generated_at": gen, "updated_et": asof, "rows": [{"t": r["ticker"], "price": r["price"]} for r in rows]},
           open(os.path.join(site, "data", "quick.json"), "w"))
 print(json.dumps({"ticker": "REFA", **REF}))

@@ -1034,10 +1034,10 @@ def dilution_risk(news):
     return (len(hits) > 0), hits
 
 
-def check_picks(rows, cfg):
+def check_picks(rows, cfg, cand=None):
     """فحص الطرح (زيادة الأسهم) والخبر السلبي لكل سهم في قايمة A/B — مش للـ 12 العميقة بس.
     اللي مفيش له أخبار خالص بياخد newsChecked=False، ومش بنقول عليه نضيف."""
-    cand = [r for r in rows if r.get("grade") in ("A", "B")]
+    cand = [r for r in rows if r.get("grade") in ("A", "B")] if cand is None else cand
     if not cand:
         return 0
     def one(r):
@@ -2458,6 +2458,21 @@ def filings_start(site, rows):
         log("  تحذير: إفصاحات SEC ما اتقرتش: %s" % e)
 
 
+def accum_list(rows, cfg):
+    """قايمة مود «تجميع» (accum.py) من شموع الترتيب نفسها. السهم اللي عليه خبر طرح أسهم بيخرج زي قايمة A/B."""
+    import accum
+    session, _ = accum.last_done("US")
+    src = [{"t": r["t"], "name": r.get("name"), "bars": r.get("_year"), "fin": r.get("rulesFin"),
+            "dilution": r.get("dilution")} for r in rows]
+    out = accum.build(src, "US", session)
+    out["recent"] = accum.recent(src, "US", session)
+    by = {r["t"]: r for r in rows}
+    check_picks(rows, cfg, [by[s["t"]] for s in out["stocks"] if "newsChecked" not in by[s["t"]]])
+    out["stocks"] = [s for s in out["stocks"] if not by[s["t"]].get("dilution")]
+    log(f"  تجميع: {len(out['stocks'])} سهم بدأ يطلع في جلسة {session} (من {out['checked']} سهم ليه شموع)")
+    return out
+
+
 def publish_board(site, scan, rows):
     """ينشر اللوحة، وبعدها بس يسجّل الجلسة في سجل التجميد: قايمة اترفضت ما تتسجلش."""
     if not publish_json(os.path.join(site, "data", "api", "scan.json"), scan, rows=rows, min_ratio=0.5, board=True):
@@ -3126,6 +3141,12 @@ def main():
         results = [r for r in results if r["t"] in {x["t"] for x in rows}]
         _scan = api_scan(rows, spy20, universe_total, len(results), unranked, len(ranked), [r["t"] for r in results])
         _scan["econ"] = econ_calendar.refresh(econ, log=log)
+        try:
+            import accum
+            if "US" in accum.LIVE:
+                _scan["accum"] = accum_list(rows, cfg)
+        except Exception as e:      # المود ده لوحده، واللوحة بتتنشر من غيره
+            log("::warning::قايمة التجميع ما اتحسبتش: %s" % e)
         publish_board(args.site, _scan, rows)
         publish_ciks(args.site)
         # ملف ما قبل الفتح: من شموع ما قبل الفتح بتاعة النهارده، من نفس الدالة اللي الرن الخفيف بيستخدمها.

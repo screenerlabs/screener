@@ -178,7 +178,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
       <div class="icons"><button type="button" class="icb" id="searchBtn" aria-label="حلّل سهم" aria-expanded="false" aria-controls="oneBox"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M21.500 21.500l-5.500-5.500"/></svg></button><button type="button" class="icb" id="bellBtn" aria-label="تنبيهات قائمتي" aria-haspopup="dialog"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 10a6.500 6.500 0 0 1 13 0c0 5 2 6.500 2.500 8H3c.5-1.500 2.500-3 2.500-8zM12 3.500V2M10 21h4"/></svg></button></div>
     </div>
     <div class="ctlrow">
-        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Long</option><option value="advanced">Gainers</option><option value="fade">Most Active</option></select>
+        <select id="stratSel" class="sel" aria-label="Strategy"><option value="simple">Long</option><option value="advanced">Gainers</option><option value="fade">Most Active</option><option value="accum">تجميع</option></select>
         <select id="themeSel" class="sel" aria-label="Theme"><option value="dark">ليلي</option><option value="light">نهاري</option></select>
         <select id="langSel" class="sel" aria-label="Language"><option value="ar">عربي</option><option value="en">English</option></select>
         <select id="mkt" class="sel" aria-label="Market"><option value="US">US.Market</option><option value="EGX">EG.Market</option></select>
@@ -389,6 +389,7 @@ footer b{color:var(--ink)}
 .bktext{width:100%;min-height:120px;margin-top:8px;font:12px/1.4 monospace;direction:ltr}
 .strat{margin:4px 0 6px}
 .strat button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.acsv{display:block;width:100%;margin:8px 0 4px;direction:ltr}.actags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}.acb .keys span{overflow-wrap:anywhere}
 .pick .nm{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .stratnote{margin:0 0 10px;text-align:center}
 body.strat-adv #filt .grid>div:has(#cnt,#longT,#shortT,#sort,#capital,#riskPct,#hideNA),body.no-grade #filt .grid>div:has(#minGrade),body:not(.strat-adv) #filtRules,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-adv #alerts,body.strat-adv #report{display:none!important}
@@ -612,6 +613,7 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 
 <script src="bh-backup.js?v=__BUILD__" data-inline></script>
 <script src="bh-ma.js?v=__BUILD__" data-inline></script>
+<script src="bh-accum.js?v=__BUILD__" data-inline></script>
 <script src="bh-session.js?v=__BUILD__" data-inline></script>
 <script src="bh-rules.js?v=__BUILD__" data-inline></script>
 <script src="bh-adv.js?v=__BUILD__" data-inline></script>
@@ -732,17 +734,18 @@ const isEG = () => cfg().mkt === "EGX";
 const stk = t => state.off1 && isEG() && state.off1.t === t ? state.off1 : state.stocks.find(x => x.t === t && mOf(x) === cfg().mkt);
 /* نطاق السعر الافتراضي لكل وضع. اللونج زي ما هو: من 2 دولار من غير سقف، واختياراته ما تتخبيش.
    النطاق الرخيص (1–20) للـGainers بس. اللي بيكتبه بإيده يسبق الافتراضي. */
-const BAND = { US: { long: [2, null], gain: [1, 20], fade: [2, null] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50] } };   /* fade = Most Active: من 2$ من غير سقف زي قواعده */
+const BAND = { US: { long: [2, null], gain: [1, 20], fade: [2, null], accum: [2, null] }, EGX: { long: [1, 50], gain: [1, 50], fade: [1, 50], accum: [0.5, null] } };   /* fade = Most Active: من 2$ من غير سقف زي قواعده */
 let pTouched = false, filtKey = "";
 /* الفلتر محفوظ لكل وضع وسوق لوحده: فلتر Gainers ما يخبيش أسهم Long. المحفوظ بالشكل القديم كان من Long */
 const FILT_IDS = ["minP", "maxP", "minRel", "minDV", "minGrade"], FILT_DEF = { minRel: "0", minDV: "5", minGrade: "C" };
 const filtAll = () => { try { const o = JSON.parse(localStorage.getItem("bh.filt") || "null") || {}; return FILT_IDS.some(id => o[id] != null) ? { "US.simple": o } : o; } catch (e) { return {}; } };
 const filtPut = o => FILT_IDS.forEach(id => { if ($(id) && o[id] != null) $(id).value = o[id]; });
-const bandFor = () => { const b = BAND[cfg().mkt] || BAND.US; return (STRAT === "advanced" ? b.gain : STRAT === "fade" ? b.fade : b.long).slice(); };
+const bandFor = () => { const b = BAND[cfg().mkt] || BAND.US; return (STRAT === "advanced" ? b.gain : STRAT === "fade" ? b.fade : STRAT === "accum" ? b.accum : b.long).slice(); };
 const setBand = b => { if ($("minP")) $("minP").value = String(b[0]); if ($("maxP")) $("maxP").value = b[1] == null ? "" : String(b[1]); };
 function bandDefault() {
   const k = `${cfg().mkt}.${STRAT}`;
-  if (k !== filtKey) { const saved = filtAll()[k]; filtKey = k; setBand(bandFor()); filtPut(FILT_DEF); const gn = k === "US.advanced"; if (gn) $("minDV").value = String(GAIN_DV / 1e6); if (saved) filtPut(gn && !saved.v && saved.minDV === FILT_DEF.minDV ? Object.assign({}, saved, { minDV: String(GAIN_DV / 1e6) }) : saved);   /* محفوظ قبل حد الـ10 مليون وفيه الـ5 القديمة = ياخد الجديد. اللي المستخدم غيّره بيفضل */ pTouched = !!saved; return true; }
+  if (k !== filtKey) { const saved = filtAll()[k]; filtKey = k; setBand(bandFor()); filtPut(FILT_DEF); const gn = k === "US.advanced"; if (gn) $("minDV").value = String(GAIN_DV / 1e6); else if (STRAT === "accum") $("minDV").value = "0";   /* شرط السيولة بتاع المود متطبق في السيرفر، وبالجنيه في المصري */
+    if (saved) filtPut(gn && !saved.v && saved.minDV === FILT_DEF.minDV ? Object.assign({}, saved, { minDV: String(GAIN_DV / 1e6) }) : saved);   /* محفوظ قبل حد الـ10 مليون وفيه الـ5 القديمة = ياخد الجديد. اللي المستخدم غيّره بيفضل */ pTouched = !!saved; return true; }
   if (pTouched) return false; const b = bandFor(); if (String($("minP").value) !== String(b[0]) || String($("maxP").value) !== (b[1] == null ? "" : String(b[1]))) { setBand(b); return true; } return false; }
 const inBand = s => { const p = n(s && s.price); if (p == null) return true; const c = cfg(); return p >= c.min && p <= c.max; };
 function bandLine() {
@@ -2007,7 +2010,7 @@ async function openEgx(t, j) {
   const i = state.stocks.findIndex(x => x.t === t && mOf(x) === "EGX");
   if (i >= 0 && s.off) state.stocks[i] = s;   /* في قائمتي: نفس السعر الجديد */
   state.off1 = s; state.focus = t; QO = null;
-  state.tab = STRAT === "advanced" ? "dlong" : STRAT === "fade" ? "dfade" : "hawk";
+  state.tab = homeTab();
   save(); render(); return true;
 }
 const egxMiss = (t, r) => r === null ? L("ملف باقي أسهم السوق ما اتقراش. جرّب تاني بعد شوية.", "The file with the rest of the market could not be read. Try again shortly.")
@@ -2019,6 +2022,7 @@ async function analyzeOne() {
   if (!t) return;
   if (busy) { setStatus("<b>" + L("فيه شغل شغال دلوقتي، استنى ثانية.", "Something is running, give it a second.") + "</b>"); return; }
   const mk = cfg().mkt;
+  if (STRAT === "accum") { stratSet("simple"); applyStrat(); bandDefault(); }   /* تحليل السهم كارته في وضع Long */
   readNews(t, mk);   /* من غير await: السعر والكارت ما بيستنوش القراية */
   if (mk !== "EGX" && (STRAT === "advanced" || STRAT === "fade")) return analyzeLive(t);
   busy = true; lock();
@@ -2085,7 +2089,7 @@ async function analyzeOne() {
 function lock() {
   const off = busy;
   $("scan").disabled = off; $("oneBtn").disabled = off;
-  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "fade" ? (isEG() ? L("افحص النازلة من الافتتاح", "Scan the losers from the open") : L("افحص الأكثر نشاطاً", "Scan Most Active")) : STRAT === "advanced" ? (dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الجاينرز", "Scan the gainers")) : L("ابدأ الفحص", "Start scan");
+  $("scan").textContent = busy ? L("جاري الفحص…", "Scanning…") : STRAT === "accum" ? L("حدّث القايمة", "Refresh the list") : STRAT === "fade" ? (isEG() ? L("افحص النازلة من الافتتاح", "Scan the losers from the open") : L("افحص الأكثر نشاطاً", "Scan Most Active")) : STRAT === "advanced" ? (dayPreTime() ? L("جهّز قايمة ما قبل الفتح", "Prepare the pre-market watchlist") : L("افحص الجاينرز", "Scan the gainers")) : L("ابدأ الفحص", "Start scan");
   $("scan").classList.toggle("long", $("scan").textContent.length > 24);
   document.querySelectorAll("[data-accbtn]").forEach(b => b.disabled = busy || !sample || !db);
   document.querySelectorAll("[data-ext]").forEach(b => { b.disabled = busy || !sample; b.textContent = busy ? L("جاري الفحص…", "Scanning…") : extBtnLabel(); });
@@ -2225,7 +2229,7 @@ const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + 
 
 function renderTabs() {
   if (STRAT === "advanced") { tabsPut([["dlong", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok && dayFilt(r)).length : k === "wl" ? wlCount() : TR.filter(z => z.status === "open" && z.m === "US").length}</span></button>`).join("")); return; }
-  tabsPut(((STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : k === "wl" ? `<span class="num">${wlCount()}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
+  tabsPut(((STRAT === "accum" ? [["daccum", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : k === "daccum" ? `<span class="num">${accumRows().length}</span>` : k === "wl" ? `<span class="num">${wlCount()}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
 }
 
 /* كارت «حلّل» مفتوح فوق قايمة الصاعدة أو النازلة المصرية */
@@ -2239,13 +2243,15 @@ function render() {
   try { bandDefault(); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "dlong";
   if (STRAT === "fade" && !["dfade", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "dfade";   /* من غيرها أول فتح للأكثر نشاطاً كان بيعرض كروت Long */
-  if (STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) state.tab = "hawk";
+  if (STRAT === "accum" && !["daccum", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "daccum";
+  if ((STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) || (STRAT !== "accum" && state.tab === "daccum")) state.tab = "hawk";
   syncStratSel();
   renderTabs(); renderRegime(); renderAlerts(); renderReport(); autoRender(); renderRead();
   if (oneOpen()) { $("meta").textContent = ""; $("list").innerHTML = hawkHTML(); lock(); return; }
   if (isEG() && ((STRAT === "advanced" && state.tab === "dlong") || (STRAT === "fade" && state.tab === "dfade"))) { $("meta").textContent = ""; egOpenMoves(STRAT === "fade" ? "fade" : "gainers"); lock(); return; }
   if (STRAT === "advanced" && state.tab === "dlong") { $("meta").textContent = ""; $("list").innerHTML = liveOneHTML() + dayLongHTML(); lock(); return; }
   if (STRAT === "fade" && state.tab === "dfade") { $("meta").textContent = ""; $("list").innerHTML = liveOneHTML() + punchHTML(); lock(); return; }
+  if (state.tab === "daccum") { $("meta").textContent = ""; $("list").innerHTML = accumHTML(); lock(); return; }
   if (state.tab === "acc") { $("meta").textContent = ""; $("list").innerHTML = accHTML(); lock(); return; }
   if (state.tab === "trades") { $("meta").textContent = ""; $("list").innerHTML = tradesHTML(); lock(); return; }
   if (false) { if (isEG()) state.tab = "hawk"; else { $("meta").textContent = ""; $("list").innerHTML = calNote("US") + extHTML(); lock(); return; } }
@@ -2688,7 +2694,7 @@ $("report").addEventListener("click", e => { if (e.target.closest("[data-rep]"))
 
 /* ---------- صفقاتي: تجريبية وحقيقية، والملخص الأسبوعي ---------- */
 let TR = [], trLoaded = false;
-const REASONS = { dayOrb15: ["لونج كسر أعلى أول 15 دقيقة", "Long, first 15-min high break"], dayOrb: ["لونج كسر قمة أول 5 دقايق", "Long, first 5-min high break"], dayVwap: ["لونج رجوع للـ VWAP", "Long, VWAP pullback"], dayZone: ["لونج عند الدعم المشترك", "Long at the shared support"], dayLong: ["لونج (سهم طاير)", "Long (flying stock)"], dayShort: ["شورت فجوة الافتتاح (قبل 20 ديسمبر)", "Gap short (before Dec 20)"], dayBounce: ["Punch: ارتداد لونج (قبل 21 ديسمبر)", "Punch: bounce long (before Dec 21)"], maActive: ["الأكثر نشاطاً", "Most Active"],  advEarn: ["Advanced: بعد الأرباح", "Advanced: after earnings"], advInsider: ["Advanced: المطّلعين بيشتروا", "Advanced: insider buying"], gradeB: ["تقدير B", "Grade B"], short: ["بيع على المكشوف", "Short sell"], bounce: ["ارتداد من دعم", "Bounce from support"], news: ["خبر", "News"], breakout: ["اختراق مقاومة", "Breakout"], gradeA: ["تقدير A", "Grade A"], season: ["موسمي", "Seasonal"], lag: ["لحاق بسهم شبهه", "Peer catch-up"], other: ["سبب تاني", "Other"] };
+const REASONS = { accumBreak: ["كسر قمة التجميع", "Break out of the base"], dayOrb15: ["لونج كسر أعلى أول 15 دقيقة", "Long, first 15-min high break"], dayOrb: ["لونج كسر قمة أول 5 دقايق", "Long, first 5-min high break"], dayVwap: ["لونج رجوع للـ VWAP", "Long, VWAP pullback"], dayZone: ["لونج عند الدعم المشترك", "Long at the shared support"], dayLong: ["لونج (سهم طاير)", "Long (flying stock)"], dayShort: ["شورت فجوة الافتتاح (قبل 20 ديسمبر)", "Gap short (before Dec 20)"], dayBounce: ["Punch: ارتداد لونج (قبل 21 ديسمبر)", "Punch: bounce long (before Dec 21)"], maActive: ["الأكثر نشاطاً", "Most Active"],  advEarn: ["Advanced: بعد الأرباح", "Advanced: after earnings"], advInsider: ["Advanced: المطّلعين بيشتروا", "Advanced: insider buying"], gradeB: ["تقدير B", "Grade B"], short: ["بيع على المكشوف", "Short sell"], bounce: ["ارتداد من دعم", "Bounce from support"], news: ["خبر", "News"], breakout: ["اختراق مقاومة", "Breakout"], gradeA: ["تقدير A", "Grade A"], season: ["موسمي", "Seasonal"], lag: ["لحاق بسهم شبهه", "Peer catch-up"], other: ["سبب تاني", "Other"] };
 const rsn = k => L(...(REASONS[k] || REASONS.other));
 async function loadTR() {
   try { const snap = await db.collection("trades").get(); TR = snap.docs.map(d => d.data()).filter(z => z && z.id && z.t); trLoaded = true; if (state.tab === "trades") render(); else renderTabs(); }
@@ -2855,7 +2861,8 @@ const snapRow = d => d && Object.fromEntries(["px", "pxT", "chg", "tag", "name",
 function snapLive(z) {
   const at = a => (a || []).findIndex(x => (x.t || x.ticker) === z.t), ma = z.m === "US" ? at(state.dayma?.rows) : -1, g = z.m === "US" ? at(state.daylong?.rows) : -1;
   const q = (state.stocks || []).find(x => x.t === z.t && mOf(x) === z.m && x.x);
-  const h = z.strat === "fade" && ma >= 0 ? maCard(state.dayma.rows[ma], ma) : z.strat === "advanced" && g >= 0 ? dayLongCard(state.daylong.rows[g], g, "long") : q ? pickAsDay(q, 0) : "";
+  const acr = z.strat === "accum" && ACUM[z.m] && (ACUM[z.m].stocks || []).find(x => x.t === z.t);
+  const h = acr ? accumCard(acr, z.m) : z.strat === "fade" && ma >= 0 ? maCard(state.dayma.rows[ma], ma) : z.strat === "advanced" && g >= 0 ? dayLongCard(state.daylong.rows[g], g, "long") : q ? pickAsDay(q, 0) : "";
   const e = document.createElement("div"); e.innerHTML = h; return e.querySelector(".pick");
 }
 async function snapBars(z) {
@@ -3092,7 +3099,8 @@ function tradesHTML() {
     <div class="full"><label for="tfN">${L("ملاحظات", "Notes")}</label><textarea id="tfN" placeholder="${L("ليه دخلت؟ وإيه اللي هيخليك تخرج؟", "Why did you enter? What would make you exit?")}"></textarea></div>
     <div class="full"><button type="submit">${L("احفظ الصفقة", "Save trade")}</button></div></form>` : "";
   return `<section class="acc"><div class="seg" role="group" aria-label="${L("نوع الصفقات", "Trade type")}"><button type="button" data-tmode="paper" aria-pressed="${mode === "paper"}">${L("تجريبية", "Paper")}</button><button type="button" data-tmode="real" aria-pressed="${mode === "real"}">${L("حقيقية", "Real")}</button></div>
-    ${_hidden ? `<p class="softnote">${L(`فيه ${_hidden} صفقة على نفس السوق من وضع تاني (Long / Gainers / Most Active) مش ظاهرة في القايمة دي — العداد فوق بيحسبها. حوّل الوضع عشان تشوفها.`, `${_hidden} trade(s) on this market were opened under another mode (Long / Gainers / Most Active) and are not listed here — the badge counts them. Switch mode to see them.`)}</p>` : ""}
+    ${_hidden ? `<p class="softnote">${L(`فيه ${_hidden} صفقة على نفس السوق من وضع تاني (Long / Gainers / Most Active / تجميع) مش ظاهرة في القايمة دي — العداد فوق بيحسبها. حوّل الوضع عشان تشوفها.`, `${_hidden} trade(s) on this market were opened under another mode (Long / Gainers / Most Active / Accumulation) and are not listed here — the badge counts them. Switch mode to see them.`)}</p>` : ""}
+    ${STRAT === "accum" ? `<p class="softnote">${L("دي صفقات «تجميع» بس. ", "These are Accumulation trades only. ")}${accumTest(mk)}</p>` : ""}
     ${STRAT === "fade" ? `<p class="softnote">${L("دي صفقات الأكثر نشاطاً بس، منفصلة تماماً عن صفقات Long و Gainers. مفيش باك تست لسه للوضع ده، فمفيش رقم مقارنة.", "These are Most Active trades only, fully separate from Long and Gainers. There is no backtest for this mode yet, so there is no comparison number.")}</p>` : ""}
     ${STRAT === "advanced" ? `<p class="softnote">${L("دي صفقات Gainers (مضاربة يومية) بس، ومنفصلة عن صفقات Long. اقفل كل صفقة قبل إقفال السوق. الربح والخسارة هنا صافيين بعد العمولات وتكلفة الشورت.", "Advanced (day trading) trades only, kept apart from Simple. Close every trade before the market closes. P&L here is net of commissions and the short cost.")}</p>${dayJournalHTML(list)}` : ""}<p class="small">${mode === "paper" ? L("صفقات وهمية من غير فلوس. افتحها من زرار «صفقة تجريبية» في أي سهم واكتب سعر دخولك، ودوس «حدّث الأسعار» عشان تتقفل لوحدها لو وصلت الهدف أو ضربت الإلغاء.", "Pretend trades with no money. Open them with “Paper trade” on any stock, type your entry price, and tap “Refresh prices” so they close on their own at the target or stop.") : L("دفتر صفقاتك الحقيقية. سجّل كل صفقة وسببها، وبعد كام صفقة هتعرف أنهي نوع بيكسّبك.", "Your real trading journal. Log each trade and its reason, and after a few you'll see which kind pays.")}</p>
     <div class="accbtns"><button type="button" class="pri" data-trefresh="1">${L("حدّث الأسعار", "Refresh prices")}</button><button type="button" data-weekly="1">${L("ملخص الأسبوع", "Weekly summary")}</button></div>
@@ -4348,28 +4356,34 @@ $("filtClose").addEventListener("click", () => { $("filt").open = false; $("filt
 
 
 /* ---------- Advanced mode: أسهم 1–20$ بعد نتايج أرباح قوية أو شراء المطّلعين (bh-adv.js) ---------- */
-let STRAT = "simple"; try { const _st = localStorage.getItem("bh.strat"); STRAT = _st === "advanced" ? "advanced" : _st === "fade" ? "fade" : "simple"; } catch (e) {}
-const stratKey = z => z && z.strat === "advanced" ? "advanced" : z && z.strat === "fade" ? "fade" : "simple";
-const inStrat = z => stratKey(z) === (STRAT === "advanced" ? "advanced" : STRAT === "fade" ? "fade" : "simple");
+const STRATS = ["simple", "advanced", "fade", "accum"], stratOf = v => STRATS.includes(v) ? v : "simple";
+let STRAT = "simple"; try { STRAT = stratOf(localStorage.getItem("bh.strat")); } catch (e) {}
+const inStrat = z => stratOf(z && z.strat) === STRAT;
+/* التاب الأساسي لكل وضع */
+const homeTab = () => ({ advanced: "dlong", fade: "dfade", accum: "daccum" })[STRAT] || "hawk";
+function stratSet(v) {
+  STRAT = stratOf(v);
+  try { localStorage.setItem("bh.strat", STRAT); } catch (e) {}
+}
 function syncControls() {
   try {
     const t = $("themeSel"); if (t) { t.options[0].text = L("ليلي", "Night"); t.options[1].text = L("نهاري", "Day"); t.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
     const l = $("langSel"); if (l) { l.options[0].text = "عربي"; l.options[1].text = "English"; l.value = LANG === "en" ? "en" : "ar"; }
     const mk = $("mkt"); if (mk) { mk.options[0].text = "US.Market"; mk.options[1].text = "EG.Market"; }
-    const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; st.value = STRAT; }
+    const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = L("تجميع", "Accumulation"); st.value = STRAT; }
   } catch (e) {}
 }
 function syncStratSel() {
   /* المود في الأعلى يمشي مع التاب: Gainers = تاب لونج، Losers = تاب لوزرز */
   const st = $("stratSel"); if (!st) return;
-  st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active";
+  st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = L("تجميع", "Accumulation");
   st.value = STRAT;
 }
 function applyStrat() {
-  document.body.classList.toggle("strat-adv", STRAT === "advanced" || STRAT === "fade");
-  document.body.classList.toggle("no-grade", STRAT === "advanced" || (STRAT === "fade" && isEG()));   /* القوايم دي صفوفها من غير تقدير */
+  document.body.classList.toggle("strat-adv", STRAT !== "simple");
+  document.body.classList.toggle("no-grade", STRAT === "advanced" || STRAT === "accum" || (STRAT === "fade" && isEG()));   /* القوايم دي صفوفها من غير تقدير */
   syncStratSel();
-  $("stratNote").textContent = (STRAT === "advanced" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "fade"
+  $("stratNote").textContent = (STRAT === "advanced" && isEG() ? EGX_DAY_NOTE() + " " : "") + (STRAT === "accum" ? accumRules() : STRAT === "fade"
     ? (isEG() ? L("على المصري الوضع ده بيعرض النازلة من افتتاح الجلسة (5–20 ج.م، نازلة 10%+) — مفيش pre-market ولا بيع مكشوف. العينة مش مثبتة.", "On EGX this mode lists names down 10%+ from the session open (5–20 EGP) — there is no pre-market and no short selling. The sample is not proven.")
       : L(`الأكثر نشاطاً: أعلى قيمة تداول مع حركة حقيقية — سعر ${MA.minPrice}$ أو أكتر، قيمة تداول ${MA.minDollar20 / 1e6} مليون$ أو أكتر (النهارده أو متوسط 20 جلسة)، حجم النهارده ${MA.minRel}× متوسطه أو أكتر، وحركة ${MA.minAbsChg}%+ فوق أو تحت. أعلى ${MA.topN} بالمتوسط وأعلى ${MA.topN} بقيمة النهارده في قايمة واحدة، وعلامة على كل سهم بتقول جه من أنهي.`, `Most Active: the highest traded value with a real move — price $${MA.minPrice}+, $${MA.minDollar20 / 1e6}M or more traded (today or the 20-session average), today\u2019s volume at ${MA.minRel}x its average or more, and a ${MA.minAbsChg}%+ move either way. The top ${MA.topN} by average and the top ${MA.topN} by today\u2019s value in one list, each stock tagged with where it came from.`))
     : STRAT === "advanced" ? L("Gainers: مضاربة يومية (دخول وخروج في نفس اليوم). لونج: الأسهم الطايرة 1–20$. كسر أعلى أول 15 دقيقة، ستوب أقل أول 15 دقيقة، هدف مكسب من 50$ لـ100$. السوق الأمريكي بس.", "Gainers: day trading (in and out the same day). Long: flying $1–20 stocks. Break of the first 15-minute high, stop at the 15-minute low, target a $50 to $100 gain. US market only.")
@@ -4908,6 +4922,90 @@ async function egOpenMoves(kind) {
     return;
   }
   box.innerHTML = head + hidNote(every.length - list.length) + list.map(openMoveCard).join("");
+}
+/* ---------- مود «تجميع»: أسهم خرجت من نطاق 40 جلسة، والجلسة المعروضة هي أول إقفال فوق قمته ----------
+   القايمة والخطة والعلامات من السيرفر (accum.py)، ونتيجة الاختبار (test) منشورة معاهم وبتتكتب زي ما هي */
+const ACUM = {};   /* US / EGX -> {at, session, stocks, recent, test, checked, total, px} أو {at, none} */
+const ACC_TAGS = { obv: ["شرا هادي", "Quiet buying"], dry: ["الحجم نشف", "Volume dried up"], wyckoff: ["وايكوف", "Wyckoff spring"], squeeze: ["انضغاط", "Squeeze"], lead: ["الحجم سابق السعر", "Volume leads price"], red: ["ثابت والسوق نازل", "Firm on red days"] };
+const accMk = () => isEG() ? "EGX" : "US";
+const ACC_LIVE = ["EGX"];   /* زي LIVE في accum.py */
+const accMoney = (v, m) => m === "EGX" ? qEgp(v) : "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const accBig = (v, m) => `${m === "EGX" ? "" : "$"}${(v / 1e6).toFixed(v < 1e7 ? 1 : 0)}M`;
+/* مبلغ بعلامته في وسط الكلام: من غير ما العلامة تتفصل عن الرقم */
+const accSum = (v, m, sg = "") => `<span style="white-space:nowrap"><bdi dir="ltr">${sg}${m === "EGX" ? qEgp(v).replace(" ج.م", "") : accMoney(v, m)}</bdi>${m === "EGX" && LANG !== "en" ? " ج.م" : ""}</span>`;
+const accPx = (m, t) => ACUM[m]?.px?.get(t) ?? n((state.boardMkt === m && (state.boardStocks || []).find(x => x.ticker === t) || {}).price);   /* سهم اللوحة المصرية سعره في ملف اللوحة، مش في ملف باقي السوق */
+const accumRows = () => ((ACUM[accMk()] || {}).stocks || []).filter(s => dayFilt({ price: s.close, rel: s.rv, dv20: s.value }));
+const accumRules = () => isEG()
+  ? L("تجميع: السهم فضل 40 جلسة في نطاق ضيق، والجلسة دي أول إقفال فوق قمته بحجم 3 أضعاف متوسطه أو أكتر.", "Accumulation: the stock spent 40 sessions in a tight range, and this session is its first close above the top, on 3x its average volume or more.")
+  : L("تجميع: شغال على السوق المصري بس. نفس الفكرة خسرت في اختبار الأسهم الأمريكية.", "Accumulation: Egyptian market only. The same idea lost money in the US test.");
+/* نتيجة نفس القواعد في الاختبار: متوسط الصفقة بعد التكلفة ونسبة الكسبانة */
+function accumTest(m) {
+  const t = (ACUM[m] || {}).test; if (!t) return "";
+  const a = v => accSum(Math.abs(v), m, v < 0 ? "−" : "+");
+  return t.late.avg < 0
+    ? L(`<b>الخطة دي خسرت في اختبار 2025–2026:</b> متوسط ${a(t.late.avg)} للصفقة، و${t.late.win}% بس كسبت (2021–2024: ${a(t.early.avg)}).`, `<b>This plan lost money in the 2025–2026 test:</b> ${a(t.late.avg)} a trade on average, and only ${t.late.win}% won (2021–2024: ${a(t.early.avg)}).`)
+    : L(`<b>في اختبار 2025–2026:</b> متوسط ${a(t.late.avg)} للصفقة، و${t.late.win}% منها كسبت (2021–2024: ${a(t.early.avg)}). ده متوسط ${t.late.n} صفقة، مش ضمان.`, `<b>In the 2025–2026 test:</b> ${a(t.late.avg)} a trade on average, and ${t.late.win}% won (2021–2024: ${a(t.early.avg)}). That is an average of ${t.late.n} trades, not a guarantee.`);
+}
+async function accumLoad(force) {
+  const m = accMk(), old = ACUM[m];
+  if (!ACC_LIVE.includes(m)) { if (force) setStatus(accumRules()); return; }
+  if (old && old.busy) return;
+  ACUM[m] = Object.assign({}, old, { busy: true });
+  let j = null;
+  try { j = await fetch(dataURL(m === "EGX" ? "data/api/egx/others.json" : "data/api/scan.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null); } catch (e) {}
+  const a = j && j.accum;
+  ACUM[m] = a && Array.isArray(a.stocks) ? Object.assign({ at: Date.now(), px: new Map((j.stocks || []).map(x => [x.ticker, n(x.price)])) }, a)
+    : Object.assign({}, old, { busy: false, at: Date.now(), none: !(old && old.stocks), miss: j ? "wait" : "net" });
+  if (force) setStatus(j ? L("القايمة اتحدّثت ✓", "The list is up to date ✓") : `<b>${L("الملف ما اتقراش. جرّب تاني بعد شوية.", "The file could not be read. Try again shortly.")}</b>`);
+  if (STRAT === "accum" && accMk() === m) render();
+}
+function accumChart(s) {
+  const c = s.closes || [], W = 330, H = 92, k = c.length, base = 40; if (k < base + 1) return "";
+  const lo = Math.min(s.bot, ...c), hi = Math.max(s.top, ...c), X = i => 4 + i * (W - 8) / (k - 1), Y = v => 6 + (hi - v) * (H - 12) / ((hi - lo) || 1), x0 = X(k - base - 1);
+  const f = v => v.toFixed(1), line = (v, col) => `<line x1="${f(x0)}" x2="${W - 4}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("إقفالات السهم ونطاق التجميع", "Closes and the accumulation range")}" class="acsv"><rect x="${f(x0)}" y="${f(Y(s.top))}" width="${f(X(k - 2) - x0)}" height="${f(Y(s.bot) - Y(s.top))}" fill="var(--acc)" opacity=".12"/>${line(s.top, "var(--acc)")}${line(s.bot, "var(--mute)")}<polyline points="${c.map((v, i) => f(X(i)) + "," + f(Y(v))).join(" ")}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="${f(X(k - 1))}" cy="${f(Y(c[k - 1]))}" r="4" fill="var(--acc)"/></svg>`;
+}
+const accWhy = w => w === "big" ? L("مفيش خطة: سعر السهم غالي على حجم الصفقة في الخطة دي.", "No plan: the share price is too high for this plan's trade size.") : L("مفيش خطة: الستوب بعيد، فالصفقة هتبقى أصغر من 100$.", "No plan: the stop is too far, so the trade would be under $100.");
+function accumCard(s, m) {
+  const cur = CUR(m), p = s.plan || {}, cell = (k, v, c = "") => `<div><small>${k}</small><span class="num ${c}" dir="ltr">${v}</span></div>`, now = accPx(m, s.t);
+  return `<article class="pick acb"><div class="top"><div><div class="tk"><i></i><span class="tk">${esc(s.t)}</span></div><div class="nm" dir="auto">${esc(s.name || "")}</div></div>
+      <div class="px"><div class="num">${cur}${f2(s.close)}</div><div class="chg num ${s.chg >= 0 ? "up" : "down"}" dir="ltr">${pct2(s.chg)}</div></div></div>
+    ${accumChart(s)}
+    <div class="keys">${cell(L("قمة النطاق", "Range top"), f2(s.top))}${cell(L("قاع النطاق", "Range low"), f2(s.bot))}${cell(L("حجم الجلسة", "Volume"), (+s.rv).toFixed(1) + "×")}${cell(L("السيولة", "Traded"), accBig(s.value, m))}</div>
+    ${(s.tags || []).length ? `<p class="actags">${s.tags.filter(k => ACC_TAGS[k]).map(k => `<span class="chip">✓ ${L(...ACC_TAGS[k])}</span>`).join("")}</p>` : ""}
+    ${p.why ? `<p class="small"><b class="down">${accWhy(p.why)}</b></p>` : `<div class="keys">${cell(L("الدخول", "Entry"), f2(p.entry))}${cell(L("الهدف", "Target"), f2(p.target), "up")}${cell(L("الستوب", "Stop"), f2(p.stop), "down")}${cell(L("عدد الأسهم", "Shares"), shN(p.shares))}</div>
+    <p class="small">${L(`قيمة الصفقة ${accSum(p.value, m)}. لو وصل الهدف <b class="up">${accSum(p.profit, m, "+")}</b>، ولو ضرب الستوب <b class="down">${accSum(p.loss, m, "−")}</b>. أقصى مدة ${p.maxDays} جلسة.`, `Trade value ${accSum(p.value, m)}. At the target <b class="up">${accSum(p.profit, m, "+")}</b>, at the stop <b class="down">${accSum(p.loss, m, "−")}</b>. ${p.maxDays} sessions at most.`)}${now > 0 && Math.abs(now / s.close - 1) >= .001 ? ` ${L("آخر سعر", "Last price")} <b class="num" dir="ltr">${cur}${f2(now)}</b>.` : ""}</p>`}
+    <p class="small">${accumTest(m)}</p>
+    <div class="dayform">${p.why ? "" : `<button type="button" data-accpaper="${esc(s.t)}">${L("صفقة ورقية", "Paper trade")}</button>`}<a class="tvl" href="${tvLink(s.t, m, "D")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></article>`;
+}
+function accumHTML() {
+  const m = accMk(), a = ACUM[m];
+  if (!ACC_LIVE.includes(m)) return `<section class="hawk"><h2>${L("خلصوا تجميع وبدأوا يطلعوا", "Done basing, starting to rise")}</h2><div class="empty" data-accoff><b>${L("المود ده على السوق المصري بس", "This mode covers the Egyptian market only")}</b>${L("جربنا نفس الفكرة على الأسهم الأمريكية وخسرت في اختبار 2025–2026، فمش بنعرض قايمة لها. حوّل السوق لـ EG.Market عشان تشوف القايمة.", "The same idea lost money on US stocks in the 2025–2026 test, so no list is shown. Switch the market to EG.Market to see the list.")}</div></section>`;
+  if (!a || (!a.busy && Date.now() - a.at > AUTO_MS)) accumLoad();   /* بترسم تاني لما الملف يوصل */
+  const head = x => `<section class="hawk"><h2>${L("خلصوا تجميع وبدأوا يطلعوا", "Done basing, starting to rise")}<small>${x}</small></h2>`;
+  if (!a || (!a.stocks && !a.none)) return head("") + `<div class="empty"><span class="spin"></span> ${L("بقرا القايمة…", "Reading the list…")}</div></section>`;
+  if (!a.stocks) return head("") + `<div class="empty"><b>${a.miss === "net" ? L("الملف ما اتقراش", "The file could not be read") : L("القايمة لسه ما اتحسبتش", "The list has not been computed yet")}</b>${a.miss === "net" ? L("دوس «حدّث القايمة» بعد شوية.", "Tap “Refresh the list” shortly.") : L("بتظهر بعد أول فحص كامل للسوق.", "It appears after the next full market scan.")}</div></section>`;
+  const rows = accumRows(), ses = sesName(a.session), old = (a.recent || []).slice(0, 8);
+  const note = `<p class="softnote">${L("الأرقام للدراسة: أداة فحص وتصفية فقط، وليست توصية بالشراء أو البيع.", "For study only: this is a screening and filtering tool, not a recommendation to buy or sell.")}</p>`;
+  const thin = a.checked < a.total * .4 ? `<p class="small down"><b>${L(`بيانات الجلسة دي وصلت لـ ${a.checked} سهم من ${a.total} بس، فالقايمة ممكن تكون ناقصة.`, `This session's data reached only ${a.checked} of ${a.total} stocks, so the list may be incomplete.`)}</b></p>` : "";
+  const last = old.length ? `<p class="small" data-accold>${L("ظهروا في الجلسات اللي قبلها:", "Appeared in earlier sessions:")} ${old.map(x => `<bdi>${esc(x.t)}</bdi> (${esc(x.session.slice(8, 10) + "/" + x.session.slice(5, 7))})`).join(L("، ", ", "))}</p>` : "";
+  return head(`${L(rows.length === 1 ? "سهم واحد" : rows.length > 2 && rows.length < 11 ? `${rows.length} أسهم` : `${rows.length} سهم`, `${rows.length} ${rows.length === 1 ? "stock" : "stocks"}`)} · ${ses}`) + note + thin + hidNote(a.stocks.length - rows.length)
+    + (rows.length ? rows.map(s => accumCard(s, m)).join("") + `<p class="small">${L("الخطة محسوبة على إقفال الجلسة. لو دخلت بسعر تاني، اكتبه في الصفقة الورقية والمستويات هتتحسب عليه.", "The plan is set on the session close. If you enter at another price, type it in the paper trade and the levels follow it.")}</p>`
+      : `<div class="empty"><b>${L("مفيش سهم بدأ يطلع من تجميع في ", "No stock broke out of a base in the ")}${ses}</b>${L("الشروط صعبة، فطبيعي القايمة تفضى في جلسات كتير. القايمة بتتحسب بعد إقفال كل جلسة.", "The rules are strict, so many sessions have none. The list is computed after each session closes.")}</div>`) + last + "</section>";
+}
+function accumPaper(t, btn) {
+  const m = accMk(), s = accumRows().find(x => x.t === t), p = s && s.plan; if (!p || p.why) return;
+  if (!db) { setStatus("<b>" + L("الصفقات محتاجة تفتح الصفحة من جوه Claude وانت مسجل دخول.", "Trades need this page opened inside Claude while signed in.") + "</b>"); const old = btn.textContent; btn.textContent = L("محتاجة تسجيل دخول من جوه Claude", "Needs a sign-in inside Claude"); setTimeout(() => { if (btn.isConnected) btn.textContent = old; }, 2500); return; }
+  const now = accPx(m, t) || s.close;
+  paperAsk({ el: btn, t, m, entry: now, px: now, at: e => { const q = BHAccum.planAt(m, e, p.entry - p.stop); return q.why ? { why: accWhy(q.why) } : q; }, save: (q, c) => accumSave(s, m, q, now, c) });
+}
+async function accumSave(s, m, p, px, card) {
+  const z = { id: "p_" + Date.now().toString(36), type: "paper", strat: "accum", t: s.t, m, name: s.name || "", opened: today(), entry: p.entry, shares: p.shares, stop: p.stop, target: p.target, atr: s.atr, maxDays: p.maxDays, signalDate: today(), reason: "accumBreak", grade: null, status: "open", last: px, note: "" };
+  const ok = await logTrade(z, { t: s.t, m, price: px }, card);
+  setStatus(ok ? L(`فتحت صفقة ورقية على ${esc(s.t)}: ${shN(z.shares)} سهم بسعر ${f2(z.entry)} ✓`, `Opened a paper trade on ${esc(s.t)}: ${shN(z.shares)} sh at ${f2(z.entry)} ✓`) + tvCopiedMsg() : "<b>" + L("تعذر حفظ الصفقة.", "Could not save the trade.") + "</b>");
+  if (ok) { try { render(); } catch (e) {} }
+  renderTabs();
+  return ok;
 }
 function openMoveCard(r) {
   const cur = CUR("EGX");
@@ -5962,7 +6060,7 @@ $("scan").addEventListener("click", () => {
   scanTap = Date.now();
   if (!busy) closeOne();
   /* أي خطأ في الفحص لازم يبان في سطر الحالة، مش يخلي الزرار يعمل «ولا حاجة» */
-  const run = STRAT === "advanced" ? dayScan(dayPreTime() ? "pre" : "long")
+  const run = STRAT === "accum" ? accumLoad(true) : STRAT === "advanced" ? dayScan(dayPreTime() ? "pre" : "long")
     : STRAT === "fade" ? (isEG() ? fadeScan() : dayScan("short")) : scan();
   try { Promise.resolve(run).catch(scanCrashed); } catch (e) { scanCrashed(e); }
 });
@@ -5980,11 +6078,9 @@ window.addEventListener("unhandledrejection", ev => {
   if (/scan|analy|hydrate|applyPicks|picks/i.test(msg) || !document.querySelector("#list .pick, #list .card")) scanCrashed(e);
 });
 $("stratSel").addEventListener("change", () => {
-  const _v = $("stratSel").value;
-  STRAT = _v === "advanced" ? "advanced" : _v === "fade" ? "fade" : "simple";
-  try { localStorage.setItem("bh.strat", STRAT); } catch (e) {}
+  stratSet($("stratSel").value);
   oneClose();
-  if (ANY_TAB.includes(state.tab)) state.tab = STRAT === "advanced" ? "dlong" : STRAT === "fade" ? "dfade" : "hawk";   /* وضع جديد = تابه الأساسي */
+  if (ANY_TAB.includes(state.tab)) state.tab = homeTab();   /* وضع جديد = تابه الأساسي */
   applyStrat(); save(); render(); lock(); dayFreshen();
 });
 $("oneBtn").addEventListener("click", analyzeOne);
@@ -6227,7 +6323,7 @@ window.addEventListener("input", e => {
   if (e.target.validity.badInput || (e.target.value !== "" && !ok)) q.querySelector("[data-qout]").innerHTML = `<p>${L("اكتب رقم أكبر من صفر.", "Enter a number above zero.")}</p>`;
 }, true);
 function rowData(el) {
-  const t = askTicker(el); if (!t) return null;
+  const t = askTicker(el); if (!t || el.matches(".acb")) return null;   /* كارت التجميع بيفضل كامل بالشارت، مش صف */
   const btn = el.querySelector('[data-paper],[data-daylog$=":paper"]'), at = el.querySelector("[data-dayentry]")?.dataset.dayentry;
   const paper = !btn ? "" : btn.dataset.paper ? `data-paper="${esc(btn.dataset.paper)}"` : `data-daylog="${esc(btn.dataset.daylog)}"`;
   const plan = p => p && n(p.stop) > 0 && n(p.target) > 0 && n(p.entry) > 0 ? { e: n(p.entry), s: n(p.stop), t: n(p.target), loss: n(p.loss), gain: n(p.profit) } : null;   /* المبالغ هي نفس اللي الكارت بيعرضها */
@@ -6520,6 +6616,8 @@ $("list").addEventListener("click", async e => {
     else { const old = pb.textContent; pb.textContent = L("مش لاقي السهم ده في الصفحة", "ticker not found on this page"); setTimeout(() => { pb.textContent = old; }, 2500); }
     return;
   }
+  const acp = e.target.closest("[data-accpaper]");
+  if (acp) { accumPaper(acp.dataset.accpaper, acp); return; }
   const psb = e.target.closest("[data-papersh]");
   if (psb) { const s = stk(psb.dataset.papersh); if (s) await paperShort(s, psb); return; }
   const exb = e.target.closest("[data-ext]");
