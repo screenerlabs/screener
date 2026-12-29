@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T17:46:01Z",
+ "generated_at": "2026-12-29T18:52:01Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-29",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T17:46:01Z"
+  "fetchedAt": "2026-12-29T18:52:01Z"
  },
- "updated": "2026-12-29T12:46:01.501272-05:00",
+ "updated": "2026-12-29T13:52:01.821345-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -38,12 +38,12 @@
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
   },
-  "CART": {
+  "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
+   "name": "Payoneer Global Inc."
   },
   "ADC": {
    "items": [],
@@ -51,6 +51,79 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
+  },
+  "CUBE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CubeSmart"
+  },
+  "OHI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Omega Healthcare Investors, Inc."
+  },
+  "YUM": {
+   "items": [
+    {
+     "at": "2026-12-24T13:04:33+00:00",
+     "headline": "Yum! Brands refinances $484M loan, expands revolver to $2B",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/company-news/yum-brands-refinances-484m-loan-expands-revolver-to-2b-93CH-5103831"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T13:04:33+00:00",
+   "note": null,
+   "name": "Yum! Brands, Inc."
+  },
+  "WTRG": {
+   "items": [
+    {
+     "at": "2026-12-25T01:19:54+00:00",
+     "headline": "Essential Utilities Inc (A2A.F) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXeXRibjJxb0RubzVXOEpPTGljT2hMRTJucDlMRFZHQ1JLaUs2aHhHbU5ZbmNhdEdndFBmbUN4d3ZQdk81MHMtSDhPYVlSajlQU2tKeVVpWTk4WFBDbkZjdWhYMlNyTFFsdlE?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده مش خبر، دي صفحة سعر السهم وآخر الأخبار على موقع رويترز. مفيهاش أي معلومة جديدة عن الشركة.",
+      "why_en": "This is not a story. It is the Reuters page for the share price and latest news, with no new information about the company.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-23T12:00:00+00:00",
+     "headline": "Essential Utilities Marks the Holiday Season by Announcing More than $1 Million in Donations Through Two Major Campaigns - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOaUJzdnJGR2ZnMGg1OGZvc0lCcjhaZ3IxVHJad1FLV1BVdGZEODNuVFJqRnB4NXZEZVYzQnVHbV9Bd2Fsc05RYW1yMVN0bVotS2pUX1RKM1hhcjRlN3R4b2d6dGxYT2Fvd3Z2ejJFNzhXOWZUbGM3R0RKZ29jQk94elRfSllJUU42WlAxVDRHeHpySEo0bHVHN3AtRHpPZkJKRTRPam5MSVVyUEZDRl9zVFUtVmZuOXpTUGl2cW44OEtKMWZXQXd5TmVCOUxLel9vbHAydFBDVVlzUm52aGhXeFotVEtSU2ZXWTdTMWRGS2FHX282eV9zeTIzZV9aZmNXUGdnMERBUVM4R3M?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تبرعات خيرية بأكتر من مليون دولار في موسم الأعياد، ومالهاش علاقة بنتايج الشركة.",
+      "why_en": "Holiday charity donations of over $1 million. This is not about the company's results.",
+      "basis": "headline",
+      "at": "2026-12-24T17:12:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-25T01:19:54+00:00",
+   "note": null,
+   "name": "Essential Utilities, Inc."
+  },
+  "CURB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Curbline Properties Corp."
   },
   "AAPL": {
    "items": [
@@ -87,13 +160,6 @@
    "note": "no news in the last 7 days",
    "name": "Chubb Limited"
   },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
   "RPRX": {
    "items": [],
    "count": 0,
@@ -101,26 +167,19 @@
    "note": "no news in the last 7 days",
    "name": "Royalty Pharma plc"
   },
-  "TTE": {
+  "ELS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "TotalEnergies SE"
+   "name": "Equity LifeStyle Properties, Inc."
   },
-  "D": {
+  "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
-  },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
+   "name": "Brixmor Property Group Inc."
   },
   "BAM": {
    "items": [
@@ -175,36 +234,61 @@
    "note": null,
    "name": "Brookfield Asset Management Ltd."
   },
-  "VRTX": {
-   "items": [
-    {
-     "at": "2026-12-27T22:36:02+00:00",
-     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
-     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
-      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-27T22:36:02+00:00",
-   "note": null,
-   "name": "Vertex Pharmaceuticals Incorporated"
-  },
-  "OGE": {
+  "D": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
+   "name": "Dominion Energy, Inc."
+  },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
+  },
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Maplebear Inc."
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
+  },
+  "REXR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Rexford Industrial Realty, Inc."
+  },
+  "CUZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cousins Properties Incorporated"
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
   },
   "XOM": {
    "items": [
@@ -265,12 +349,29 @@
    "note": null,
    "name": "ExxonMobil Holdings Corporation"
   },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+  "VRTX": {
+   "items": [
+    {
+     "at": "2026-12-27T22:36:02+00:00",
+     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
+     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
+      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T22:36:02+00:00",
+   "note": null,
+   "name": "Vertex Pharmaceuticals Incorporated"
   },
   "ZBH": {
    "items": [
@@ -298,134 +399,12 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
-      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
-  },
-  "AMH": {
+  "REG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
-  },
-  "GILD": {
-   "items": [
-    {
-     "at": "2026-12-25T11:20:03+00:00",
-     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
-     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
-      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T03:37:54+00:00",
-     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
-     "brief": "Gilead Sciences shares edged lower overnight following FDA approval of its new cancer therapy, reversing some gains from the regular session.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
-      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-25T11:20:03+00:00",
-   "note": null,
-   "name": "Gilead Sciences, Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
-  },
-  "VMRK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
-  },
-  "OKE": {
-   "items": [
-    {
-     "at": "2026-12-28T21:46:12+00:00",
-     "headline": "ONEOK Takes Over #205 Spot From CRH",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
-     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
-      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:46:12+00:00",
-   "note": null,
-   "name": "ONEOK, Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
+   "name": "Regency Centers Corporation"
   },
   "LIND": {
    "items": [
@@ -480,33 +459,115 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AvalonBay Communities, Inc."
+  },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
+      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
+  "OKE": {
+   "items": [
+    {
+     "at": "2026-12-28T21:46:12+00:00",
+     "headline": "ONEOK Takes Over #205 Spot From CRH",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
+     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
+      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:46:12+00:00",
+   "note": null,
+   "name": "ONEOK, Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
   "HON": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Honeywell International Inc."
-  },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
   },
   "PEG": {
    "items": [],
@@ -515,26 +576,19 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
-  "CHD": {
+  "HST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
+   "name": "Host Hotels & Resorts, Inc."
   },
-  "HALO": {
+  "SHC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "CUBE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CubeSmart"
+   "name": "Sotera Health Company"
   },
   "PAYX": {
    "items": [
@@ -592,12 +646,66 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "SARO": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
+   "name": "BioMarin Pharmaceutical Inc."
+  },
+  "GILD": {
+   "items": [
+    {
+     "at": "2026-12-25T11:20:03+00:00",
+     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T03:37:54+00:00",
+     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
+     "brief": "Gilead Sciences shares edged lower overnight following FDA approval of its new cancer therapy, reversing some gains from the regular session.",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
+      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-25T11:20:03+00:00",
+   "note": null,
+   "name": "Gilead Sciences, Inc."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
   },
   "HLT": {
    "items": [],
@@ -605,6 +713,27 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
+  },
+  "DUK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Duke Energy Corporation"
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "VNO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vornado Realty Trust"
   },
   "NEE": {
    "items": [],
@@ -620,26 +749,26 @@
    "note": "no news in the last 7 days",
    "name": "Mondelez International, Inc."
   },
-  "DUK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
-  },
-  "TOST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
-  },
   "HIG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Hartford Insurance Group, Inc."
+  },
+  "SARO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "StandardAero, Inc."
+  },
+  "BNY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Bank of New York Mellon Corporation"
   },
   "INCY": {
    "items": [
@@ -664,19 +793,40 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "BNY": {
+  "DOC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Bank of New York Mellon Corporation"
+   "name": "Healthpeak Properties, Inc."
   },
-  "OHI": {
+  "TOST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Omega Healthcare Investors, Inc."
+   "name": "Toast, Inc."
+  },
+  "LNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Alliant Energy Corporation"
+  },
+  "ALH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Alliance Laundry Holdings Inc."
+  },
+  "AEP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Electric Power Company, Inc."
   },
   "VIK": {
    "items": [],
@@ -760,14 +910,6 @@
    "name": "One and One Green Technologies.",
    "gainer": true
   },
-  "SNTI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Senti Biosciences Holdings, Inc",
-   "gainer": true
-  },
   "WTF": {
    "items": [],
    "count": 0,
@@ -776,12 +918,20 @@
    "name": "Waton Financial Limited",
    "gainer": true
   },
-  "VAI": {
+  "SNTI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Valor Energy Incorporated",
+   "name": "Senti Biosciences Holdings, Inc",
+   "gainer": true
+  },
+  "CSAI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Cloudastructure, Inc.",
    "gainer": true
   },
   "RFL": {
@@ -808,38 +958,20 @@
    "name": "Rafael Holdings, Inc.",
    "gainer": true
   },
-  "CSAI": {
+  "VAI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Cloudastructure, Inc.",
+   "name": "Valor Energy Incorporated",
    "gainer": true
   },
-  "SAGT": {
-   "items": [
-    {
-     "at": "2026-12-29T13:00:00+00:00",
-     "headline": "Sagtec Global Limited CEO and Founder Commits US$5.775 Million Investment at US$1.50 Per Share, Above Prevailing Market Price",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/articles/sagtec-global-limited-ceo-founder-130000471.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مؤسس ساجتك ورئيسها التنفيذي اتفق يشتري 3.85 مليون سهم جديد بـ1.50 دولار، يعني 5.775 مليون دولار وبسعر أعلى من السوق. الصفقة لسه محتاجة موافقات.",
-      "why_en": "Sagtec's founder and CEO agreed to buy 3.85 million new shares at $1.50, or $5.775 million, above the market price. The deal still needs approvals.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "المؤسس نج تشين لوك هيدخل فلوس جديدة في ساجتك عن طريق شراء أسهم بتصدرها الشركة مخصوص ليه. لما مدير يدفع سعر أعلى من السوق، ده غالبًا بيتشاف كعلامة ثقة، والشركة بتاخد سيولة للتوسع والتكنولوجيا والتشغيل. في المقابل، الأسهم الجديدة بتقلل نسبة ملكية المساهمين التانيين وبتزود نصيب المؤسس. الصفقة لسه ما خلصتش ومحتاجة موافقات من الشركة والجهات الرقابية. البيان ما ذكرش سعر السوق وقت الاتفاق ولا معاد الإتمام.",
-      "more_en": "Founder Ng Chen Lok will put new money into Sagtec by buying shares issued directly to him. When an executive pays more than the market price, it is often seen as a sign of confidence, and the company gets cash for expansion, technology and daily operations. On the other side, new shares reduce other holders' percentage and raise the founder's. The deal is not complete and needs corporate and regulatory approvals. The release does not state the market price at signing or give a closing date.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T13:00:00+00:00",
-   "note": null,
-   "name": "SAGTEC GLOBAL LIMITED",
+  "POAS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Phaos Technology Holdings (Caym",
    "gainer": true
   },
   "NFE": {
@@ -879,6 +1011,40 @@
    "newest": "2026-12-28T15:20:38+00:00",
    "note": null,
    "name": "New Fortress Energy Inc.",
+   "gainer": true
+  },
+  "SAGT": {
+   "items": [
+    {
+     "at": "2026-12-29T13:00:00+00:00",
+     "headline": "Sagtec Global Limited CEO and Founder Commits US$5.775 Million Investment at US$1.50 Per Share, Above Prevailing Market Price",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/articles/sagtec-global-limited-ceo-founder-130000471.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مؤسس ساجتك ورئيسها التنفيذي اتفق يشتري 3.85 مليون سهم جديد بـ1.50 دولار، يعني 5.775 مليون دولار وبسعر أعلى من السوق. الصفقة لسه محتاجة موافقات.",
+      "why_en": "Sagtec's founder and CEO agreed to buy 3.85 million new shares at $1.50, or $5.775 million, above the market price. The deal still needs approvals.",
+      "basis": "article",
+      "at": "2026-12-29T17:12:07+00:00",
+      "more_ar": "المؤسس نج تشين لوك هيدخل فلوس جديدة في ساجتك عن طريق شراء أسهم بتصدرها الشركة مخصوص ليه. لما مدير يدفع سعر أعلى من السوق، ده غالبًا بيتشاف كعلامة ثقة، والشركة بتاخد سيولة للتوسع والتكنولوجيا والتشغيل. في المقابل، الأسهم الجديدة بتقلل نسبة ملكية المساهمين التانيين وبتزود نصيب المؤسس. الصفقة لسه ما خلصتش ومحتاجة موافقات من الشركة والجهات الرقابية. البيان ما ذكرش سعر السوق وقت الاتفاق ولا معاد الإتمام.",
+      "more_en": "Founder Ng Chen Lok will put new money into Sagtec by buying shares issued directly to him. When an executive pays more than the market price, it is often seen as a sign of confidence, and the company gets cash for expansion, technology and daily operations. On the other side, new shares reduce other holders' percentage and raise the founder's. The deal is not complete and needs corporate and regulatory approvals. The release does not state the market price at signing or give a closing date.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T13:00:00+00:00",
+   "note": null,
+   "name": "SAGTEC GLOBAL LIMITED",
+   "gainer": true
+  },
+  "UP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Wheels Up Experience Inc.",
    "gainer": true
   },
   "CRML": {
@@ -928,22 +1094,6 @@
    "name": "Critical Metals Corp.",
    "gainer": true
   },
-  "JUNS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Jupiter Neurosciences, Inc.",
-   "gainer": true
-  },
-  "UP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
-   "gainer": true
-  },
   "MOBX": {
    "items": [
     {
@@ -987,12 +1137,27 @@
    "name": "Mobix Labs, Inc.",
    "gainer": true
   },
-  "QSPC": {
+  "RC": {
+   "items": [
+    {
+     "at": "2026-12-27T09:08:55+00:00",
+     "headline": "Ready Capital (RC) Stock Sees Fair Value Cut As Analysts Weigh Recovery And Credit Risk",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ready-capital-rc-stock-sees-090855685.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T09:08:55+00:00",
+   "note": null,
+   "name": "Ready Capital Corporation",
+   "gainer": true
+  },
+  "JUNS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Quantum Space, Inc.",
+   "name": "Jupiter Neurosciences, Inc.",
    "gainer": true
   },
   "SKIL": {
@@ -1001,6 +1166,61 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Skillsoft Corp.",
+   "gainer": true
+  },
+  "YSG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Yatsen Holding Limited",
+   "gainer": true
+  },
+  "BDAI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Biddance AI Systems, Inc.",
+   "gainer": true
+  },
+  "GRML": {
+   "items": [
+    {
+     "at": "2026-12-28T20:00:00+00:00",
+     "headline": "Greenland Mines (GRML) Urges Semiconductor Industry to Diversify Rare Earth Supply Chains",
+     "source": "NewMediaWire",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/greenland-mines-grml-urges-semiconductor-200000379.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "بيان ترويجي: جرينلاند ماينز بتدعو شركات الرقائق تدعم مصادر معادن نادرة بره الصين، وبتعرض مشروعها سارفارتوك. مفيش عقد ولا تمويل جديد.",
+      "why_en": "A promotional release: Greenland Mines urges chipmakers to back rare earth sources outside China and presents its Sarfartoq project. There is no new contract or funding.",
+      "basis": "article",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-28T14:00:00+00:00",
+     "headline": "Greenland Mines Calls on Chipmakers to Back New Rare Earth Supply Amid China Export Concerns",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/energy/articles/greenland-mines-calls-chipmakers-back-140000635.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "جرينلاند ماينز بتطلب من شركات الرقائق تلتزم بشراء معادن نادرة من مشاريع جديدة بره الصين. دي دعوة من الشركة، ومفيش مشتري أعلن التزامه.",
+      "why_en": "Greenland Mines asks chipmakers to commit to buying rare earths from new projects outside China. It is an appeal by the company, and no buyer has announced a commitment.",
+      "basis": "article",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T20:00:00+00:00",
+   "note": null,
+   "name": "Greenland Mines Ltd",
    "gainer": true
   },
   "GEMI": {
@@ -1061,83 +1281,12 @@
    "name": "Gemini Space Station, Inc.",
    "gainer": true
   },
-  "YSG": {
+  "IQMXW": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Yatsen Holding Limited",
-   "gainer": true
-  },
-  "BDAI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Biddance AI Systems, Inc.",
-   "gainer": true
-  },
-  "VELO": {
-   "items": [
-    {
-     "at": "2026-12-29T14:00:00+00:00",
-     "headline": "Velo3D Appoints Shai Shahar as Chief Financial Officer",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/velo3d-appoints-shai-shahar-chief-140000741.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "فيلو ثري دي عينت شاي شاهار مدير مالي من 18 يناير 2027، بدل المدير المالي المؤقت. تعيين إداري عادي.",
-      "why_en": "Velo3D named Shai Shahar as chief financial officer from January 18, 2027, replacing an interim finance chief. It is an ordinary management appointment.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T14:00:00+00:00",
-   "note": null,
-   "name": "Velo3D, Inc.",
-   "gainer": true
-  },
-  "GRML": {
-   "items": [
-    {
-     "at": "2026-12-28T20:00:00+00:00",
-     "headline": "Greenland Mines (GRML) Urges Semiconductor Industry to Diversify Rare Earth Supply Chains",
-     "source": "NewMediaWire",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/greenland-mines-grml-urges-semiconductor-200000379.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "بيان ترويجي: جرينلاند ماينز بتدعو شركات الرقائق تدعم مصادر معادن نادرة بره الصين، وبتعرض مشروعها سارفارتوك. مفيش عقد ولا تمويل جديد.",
-      "why_en": "A promotional release: Greenland Mines urges chipmakers to back rare earth sources outside China and presents its Sarfartoq project. There is no new contract or funding.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T14:00:00+00:00",
-     "headline": "Greenland Mines Calls on Chipmakers to Back New Rare Earth Supply Amid China Export Concerns",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/energy/articles/greenland-mines-calls-chipmakers-back-140000635.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "جرينلاند ماينز بتطلب من شركات الرقائق تلتزم بشراء معادن نادرة من مشاريع جديدة بره الصين. دي دعوة من الشركة، ومفيش مشتري أعلن التزامه.",
-      "why_en": "Greenland Mines asks chipmakers to commit to buying rare earths from new projects outside China. It is an appeal by the company, and no buyer has announced a commitment.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-28T20:00:00+00:00",
-   "note": null,
-   "name": "Greenland Mines Ltd",
+   "name": "IQM Quantum Computers Oyj Warrants to purchase American Depositary Shares",
    "gainer": true
   },
   "COOT": {
@@ -1325,7 +1474,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-29T17:48:08Z"
+   "checked": "2026-12-29T18:55:04Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1484,7 +1633,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-29T17:48:09Z"
+   "checked": "2026-12-29T18:55:04Z"
   }
  }
 }
