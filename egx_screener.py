@@ -21,6 +21,7 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+import accum
 import bh_regime
 import bh_session
 from us_screener import (CONFIG, clean, forecast_ranges, log, monte_carlo_touch, num,
@@ -246,6 +247,13 @@ def metrics(tv, tech, idx_chg1m):
     return m
 
 
+def year_bars(year):
+    """شموع السنة لمود «تجميع»: [تاريخ، فتح، أعلى، أقل، إقفال، حجم]. مش بتتنشر."""
+    if year is None or year.empty:
+        return []
+    return [[str(d)[:10], *(num(v) for v in row)] for d, row in zip(year.index, year[["Open", "High", "Low", "Close", "Volume"]].values)]
+
+
 def egx_row(tv, cfg, idx):
     sym = tv["sym"]
     price = num(tv.get("close"))
@@ -313,6 +321,7 @@ def egx_row(tv, cfg, idx):
         "finFetch": "ok" if any(v is not None for v in (m or {}).values()) else "ok-null",
         "barsFetch": "ok" if (hist is not None and len(hist)) else ("empty" if hist is not None else "error"),
         "m": m, "news": [], "levels": levels, "bars40": _bars(hist, 40), "supportHistory": sup_hist,
+        "_year": year_bars(year),
         "sectorEtf20d": None, "rebound": (rebound or {}).get("score"), "reboundDetail": rebound,
         "forecast": forecast, "mc": mc, "tech": tech, "filings": [], "offeringForms": [],
         "earnings": {}, "reverseSplit": None, "halt": None, "dual": None,
@@ -570,6 +579,31 @@ def api_scan(rows, idx, now, moves=None, all_idx=None, prev=None):
     }
 
 
+def accum_list(raw, rows, path):
+    """قايمة مود «تجميع» لكل السوق. شمعة آخر جلسة من TradingView لأن Yahoo بيتأخر يوم في المصري،
+    ولو الجلسة دي اتحسبت قبل كده على أسهم أكتر بنسيب القديمة (accum.keep)."""
+    session, _ = accum.last_done("EGX")
+    tv = {x["sym"]: x for x in raw}
+    src = []
+    for r in rows:
+        x, bars_ = tv.get(r["t"]) or {}, r.get("_year") or []
+        if bh_session.local_date("EGX", num(x.get("time"))) == session:
+            bars_ = [b for b in bars_ if b[0] < session] + [[session, *(num(x.get(k)) for k in ("open", "high", "low", "close", "volume"))]]
+        src.append({"t": r["t"], "name": r.get("name"), "bars": bars_})
+    out = accum.build(src, "EGX", session)
+    out["recent"] = accum.recent(src, "EGX", session)
+    log(f"  تجميع: {len(out['stocks'])} سهم بدأ يطلع في جلسة {session} (من {out['checked']} سهم ليه شمعة الجلسة)")
+    return accum.keep(out, prev_accum(path))
+
+
+def prev_accum(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f).get("accum")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def off_board(raw, board, args, cfg, idx, budget=420):
     """باقي أسهم السوق اللي مش على اللوحة: نفس الحساب بالظبط، عشان «حلّل» يرد على أي سهم مصري.
     من غير تقدير A/B/C: التقدير ترتيب بين أسهم اللوحة. السهم اللي وقته خلص أو فشل مش بيدخل الملف."""
@@ -705,7 +739,7 @@ def main():
     log(f"  من الافتتاح: {len(_moves['gainers'])} صاعدة، {len(_moves['losers'])} هابطة — {_moves['note']}")
     publish_json(os.path.join(base, "scan.json"), {**api_scan(out_rows, idx, now, _moves, all_idx, prev_tiles(os.path.join(base, "scan.json"))), "stamp": stamp()}, rows=out_rows)
     write_json(os.path.join(base, "full.json"), {**stamp(), "asOf": now.strftime("%Y-%m-%d %H:%M"),
-                                                 "index": idx, "rows": out_rows})
+                                                 "index": idx, "rows": [{k: v for k, v in r.items() if k != "_year"} for r in out_rows]})
     # بعد نشر ملف اللوحة: أي مشكلة هنا ما تأثرش عليها. الملف بيتكتب دايماً لأن الصفحة بتقراه
     try:
         rest = off_board(raw, out_rows, args, cfg, idx)
@@ -714,10 +748,15 @@ def main():
         rest = []
     for r in rest:
         write_json(os.path.join(base, "tech", f"{r['t']}.json"), api_tech(r, idx))
-    api = api_scan(rest, idx, now, None, all_idx)
-    write_json(os.path.join(base, "others.json"),
+    api, others = api_scan(rest, idx, now, None, all_idx), os.path.join(base, "others.json")
+    try:
+        acc = accum_list(raw, out_rows + rest, others)
+    except Exception as e:
+        log(f"::warning::قايمة التجميع ما اتحسبتش: {e}")
+        acc = prev_accum(others)
+    write_json(others,
                {**{k: api[k] for k in ("generated_at", "dataSession", "rulesVersion", "levelsRule", "asOf", "session")},
-                "boardSize": len(out_rows), "stocks": [{**s, "off": r["off"]} for s, r in zip(api["stocks"], rest)]})
+                "boardSize": len(out_rows), "accum": acc, "stocks": [{**s, "off": r["off"]} for s, r in zip(api["stocks"], rest)]})
     log(f"تم: {len(out_rows)} سهم محلَّل، القائمة {len(out_rows)}، EGX30 {idx.get('close')} ({idx.get('chg')}%)")
 
 
