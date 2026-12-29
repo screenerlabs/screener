@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T20:44:51Z",
+ "generated_at": "2026-12-29T21:26:02Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-29",
-  "phase": "open",
+  "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T20:44:51Z"
+  "fetchedAt": "2026-12-29T21:26:02Z"
  },
- "updated": "2026-12-29T15:44:51.460943-05:00",
+ "updated": "2026-12-29T16:26:02.596416-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -31,21 +31,6 @@
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
   },
-  "RPRX": {
-   "items": [
-    {
-     "at": "2026-12-29T20:05:02+00:00",
-     "headline": "The Quarter Behind the Numbers: 3 Key Takeaways on Royalty Pharma",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/quarter-behind-numbers-3-key-takeaways-royalty-pharma",
-     "brief": "Key PointsRoyalty Receipts grew 12% during the first nine months of 2026."
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T20:05:02+00:00",
-   "note": null,
-   "name": "Royalty Pharma plc"
-  },
   "ADC": {
    "items": [],
    "count": 0,
@@ -60,20 +45,49 @@
      "headline": "What's Going On With Apple Stock?",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64490181/whats-going-on-with-apple-stock",
-     "brief": "Apple shares edge lower Tuesday ahead of a Wednesday deadline to submit internal documents for a judge's review in its Epic Games dispute."
+     "brief": "Apple shares edge lower Tuesday ahead of a Wednesday deadline to submit internal documents for a judge's review in its Epic Games dispute.",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "أبل قدامها مهلة لحد الأربع تسلّم مستندات داخلية لقاضي في نزاعها مع إيبك جيمز. دي خطوة إجرائية مش حكم.",
+      "why_en": "Apple faces a Wednesday deadline to hand internal documents to a judge in its Epic Games dispute. This is a procedural step, not a ruling.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "أبل لازم تقدم مستندات داخلية لقاضي عشان يراجعها في نزاعها مع شركة الألعاب إيبك جيمز. تسليم المستندات خطوة عادية في القضايا، ومش معناه إن حد كسب أو خسر. القضايا دي بتهم المستثمرين لأن الحكم النهائي ممكن يأثر على شغل الشركة. الملخص مش بيقول المستندات فيها إيه ولا القاضي هيقرر إمتى.",
+      "more_en": "Apple must submit internal documents for a judge to review in its dispute with the game maker Epic Games. Handing over documents is a normal step in a case and does not mean either side has won or lost. Investors follow such cases because a final ruling can affect how a company does business. The brief does not say what the documents contain or when the judge will decide.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T16:45:19+00:00",
      "headline": "Rep. Lucy McBath Adds To Apple Position Again, Buying Up To $50,000",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/politics/26/12/64482499/rep-lucy-mcbath-adds-to-apple-position-again-buying-up-to-50000",
-     "brief": "The purchase was made on Feb. 23, 2023, and disclosed Dec. 22, 1,398 days later, past the 45-day deadline."
+     "brief": "The purchase was made on Feb. 23, 2023, and disclosed Dec. 22, 1,398 days later, past the 45-day deadline.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "عضوة في الكونجرس أفصحت متأخر عن شراء أسهم أبل بحد أقصى 50 ألف دولار تم في فبراير 2023. المبلغ صغير جداً والصفقة قديمة.",
+      "why_en": "A member of Congress disclosed late a purchase of up to $50,000 in Apple shares made in February 2023. The amount is tiny for Apple and the trade is old.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T11:53:26+00:00",
      "headline": "'Apple and Epic Have Until Tomorrow to Submit 50 Documents to Judge' - MacRumors",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64472210/apple-and-epic-have-until-tomorrow-submit-50-documents-judge-macrumors"
+     "link": "https://www.benzinga.com/news/26/12/64472210/apple-and-epic-have-until-tomorrow-submit-50-documents-judge-macrumors",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "موعد إجرائي: أبل وإيبك قدامهم لحد بكرة يسلّموا 50 مستند للقاضي. مفيش حكم ولا قرار جديد.",
+      "why_en": "A procedural date: Apple and Epic have until the next day to give a judge 50 documents. There is no ruling or new decision.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -87,7 +101,16 @@
      "at": "2026-12-29T19:36:23+00:00",
      "headline": "Chubb names new VP for AI liability and cyber insurance",
      "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417"
+     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
+      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
@@ -102,12 +125,29 @@
    "note": "no news in the last 7 days",
    "name": "Consolidated Edison, Inc."
   },
-  "TTE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TotalEnergies SE"
+  "RPRX": {
+   "items": [
+    {
+     "at": "2026-12-29T20:05:02+00:00",
+     "headline": "The Quarter Behind the Numbers: 3 Key Takeaways on Royalty Pharma",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/quarter-behind-numbers-3-key-takeaways-royalty-pharma",
+     "brief": "Key PointsRoyalty Receipts grew 12% during the first nine months of 2026.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال تحليلي بيراجع أرقام معلنة قبل كده لشركة رويالتي فارما: متحصلاتها زادت 12% في أول 9 شهور من 2026. مش إعلان نتايج جديدة.",
+      "why_en": "An analysis piece reviewing Royalty Pharma figures for a past period: Royalty Receipts grew 12% in the first nine months of 2026. It does not appear to be a new results release.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T20:05:02+00:00",
+   "note": null,
+   "name": "Royalty Pharma plc"
   },
   "KIM": {
    "items": [],
@@ -115,6 +155,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
+  },
+  "TTE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TotalEnergies SE"
   },
   "D": {
    "items": [],
@@ -154,41 +201,12 @@
       "at": "2026-12-28T15:26:36+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-22T21:15:05+00:00",
-     "headline": "Brookfield Asset Management Selling Bulk Of Its Stake In Google-Anchored Pennsylvania Hydropower Facilities For About $3B: Bloomberg",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/m/26/12/64393068/brookfield-asset-management-selling-bulk-its-stake-google-anchored-pennsylvania-hydropower-facilitie",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "تقرير من بلومبرج إن بروكفيلد بتبيع معظم حصتها في محطات كهرباء مائية في بنسلفانيا بحوالي 3 مليار دولار. المكسب من البيع مش مذكور.",
-      "why_en": "Bloomberg reports Brookfield is selling most of its stake in Pennsylvania hydropower facilities for about $3B. The gain on the sale is not stated.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 4,
+   "count": 2,
    "newest": "2026-12-23T01:07:28+00:00",
    "note": null,
    "name": "Brookfield Asset Management Ltd."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
   },
   "VRTX": {
    "items": [
@@ -213,13 +231,6 @@
    "newest": "2026-12-27T22:36:02+00:00",
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
   },
   "ZBH": {
    "items": [
@@ -247,6 +258,13 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
   "FTV": {
    "items": [],
    "count": 0,
@@ -254,45 +272,19 @@
    "note": "no news in the last 7 days",
    "name": "Fortive Corporation"
   },
-  "GILD": {
-   "items": [
-    {
-     "at": "2026-12-25T11:20:03+00:00",
-     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
-     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
-      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-23T03:37:54+00:00",
-     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
-     "brief": "Gilead Sciences shares edged lower overnight following FDA approval of its new cancer therapy, reversing some gains from the regular session.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
-      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-25T11:20:03+00:00",
-   "note": null,
-   "name": "Gilead Sciences, Inc."
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
   },
   "PLD": {
    "items": [],
@@ -301,6 +293,20 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
   "AMH": {
    "items": [],
    "count": 0,
@@ -308,12 +314,36 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "MNST": {
+  "OKE": {
+   "items": [
+    {
+     "at": "2026-12-28T21:46:12+00:00",
+     "headline": "ONEOK Takes Over #205 Spot From CRH",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
+     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
+      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:46:12+00:00",
+   "note": null,
+   "name": "ONEOK, Inc."
+  },
+  "QGEN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
+   "name": "Qiagen N.V."
   },
   "LIND": {
    "items": [
@@ -373,31 +403,7 @@
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
-  },
-  "OKE": {
-   "items": [
-    {
-     "at": "2026-12-28T21:46:12+00:00",
-     "headline": "ONEOK Takes Over #205 Spot From CRH",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
-     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
-      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:46:12+00:00",
-   "note": null,
-   "name": "ONEOK, Inc."
+   "name": "AvalonBay Communities, Inc."
   },
   "PAYX": {
    "items": [
@@ -455,12 +461,12 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "QGEN": {
+  "HST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
+   "name": "Host Hotels & Resorts, Inc."
   },
   "HON": {
    "items": [],
@@ -469,13 +475,6 @@
    "note": "no news in the last 7 days",
    "name": "Honeywell International Inc."
   },
-  "PEG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
-  },
   "HALO": {
    "items": [],
    "count": 0,
@@ -483,12 +482,45 @@
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
   },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+  "GILD": {
+   "items": [
+    {
+     "at": "2026-12-25T11:20:03+00:00",
+     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-23T03:37:54+00:00",
+     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
+     "brief": "Gilead Sciences shares edged lower overnight following FDA approval of its new cancer therapy, reversing some gains from the regular session.",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
+      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-25T11:20:03+00:00",
+   "note": null,
+   "name": "Gilead Sciences, Inc."
   },
   "CUBE": {
    "items": [],
@@ -532,12 +564,28 @@
    "note": "no news in the last 7 days",
    "name": "Mondelez International, Inc."
   },
-  "HIG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Hartford Insurance Group, Inc."
+  "INCY": {
+   "items": [
+    {
+     "at": "2026-12-24T05:21:01+00:00",
+     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T05:21:01+00:00",
+   "note": null,
+   "name": "Incyte Corporation"
   },
   "BNY": {
    "items": [],
@@ -560,20 +608,22 @@
    "note": "no news in the last 7 days",
    "name": "Omega Healthcare Investors, Inc."
   },
-  "SARO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
-  },
   "SEED": {
    "items": [
     {
      "at": "2026-12-29T19:23:33+00:00",
      "headline": "Top Midday Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-192333701.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-192333701.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي قايمة بأكتر الأسهم طلوعاً في نص اليوم، مش خبر عن أوريجين أجريتك نفسها. العنوان مش بيذكر أي سبب يخص الشركة.",
+      "why_en": "This is a list of midday gainers, not a story about Origin Agritech itself. The headline gives no company-specific reason.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-29T15:30:17+00:00",
@@ -631,37 +681,11 @@
    "gainer": true
   },
   "YDDL": {
-   "items": [
-    {
-     "at": "2026-12-29T13:00:00+00:00",
-     "headline": "One and One Green Technologies Expects 2026 Revenue of $73 Million to $74 Million; Metals Recovery Line Start-Up Moves to First Quarter of 2027",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/one-one-green-technologies-expects-130000429.html",
-     "ai": {
-      "imp": "high",
-      "dir": "unclear",
-      "why_ar": "الشركة متوقعة إيرادات 2026 بين 73 و74 مليون دولار، بزيادة حوالي 12%، وربح أعلى من السنة اللي فاتت. في المقابل، خط استخلاص المعادن الجديد اتأجل للربع الأول من 2027.",
-      "why_en": "The company expects 2026 revenue of $73 million to $74 million, up about 12%, and higher profit than last year. But its new metals recovery line has slipped to the first quarter of 2027.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "وان آند وان بتعيد تدوير الخردة المعدنية في الفلبين. متوقعة إيرادات أعلى بحوالي 12%، وصافي ربح فوق 11.8 مليون دولار بتوع 2025. معظم الزيادة جت من ارتفاع أسعار النحاس، أما الكميات المباعة ففضلت شبه ثابتة، يعني النمو مرتبط بسعر النحاس. خط الإنتاج الجديد كان المفروض يبدأ قبل آخر 2026 واتأجل للربع الأول من 2027، والمعدات موجودة والتركيب شغال. الأرقام مبدئية ولسه ما اتراجعتش من مراجع الحسابات، والنتايج الكاملة متوقعة قبل آخر أبريل 2027.",
-      "more_en": "One and One recycles scrap metal in the Philippines. It expects revenue to rise about 12% and net income to beat the $11.8 million of 2025. Most of the increase came from higher copper prices, while volumes sold stayed broadly stable, so the growth depends on the copper price. The new production line was due to start before the end of 2026 and is now expected in the first quarter of 2027; equipment is on site and being installed. The figures are preliminary and unaudited, and full results are expected by the end of April 2027.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T13:00:00+00:00",
-   "note": null,
-   "name": "One and One Green Technologies.",
-   "gainer": true
-  },
-  "SNTI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Senti Biosciences Holdings, Inc",
+   "name": "One and One Green Technologies.",
    "gainer": true
   },
   "CSAI": {
@@ -672,28 +696,12 @@
    "name": "Cloudastructure, Inc.",
    "gainer": true
   },
-  "VAI": {
+  "SNTI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Valor Energy Incorporated",
-   "gainer": true
-  },
-  "UP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
-   "gainer": true
-  },
-  "POAS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Phaos Technology Holdings (Caym",
+   "name": "Senti Biosciences Holdings, Inc",
    "gainer": true
   },
   "RFL": {
@@ -720,157 +728,12 @@
    "name": "Rafael Holdings, Inc.",
    "gainer": true
   },
-  "RC": {
-   "items": [
-    {
-     "at": "2026-12-27T09:08:55+00:00",
-     "headline": "Ready Capital (RC) Stock Sees Fair Value Cut As Analysts Weigh Recovery And Credit Risk",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ready-capital-rc-stock-sees-090855685.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-27T09:08:55+00:00",
-   "note": null,
-   "name": "Ready Capital Corporation",
-   "gainer": true
-  },
-  "CRML": {
-   "items": [
-    {
-     "at": "2026-12-29T19:57:25+00:00",
-     "headline": "Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-jumps-17-trump-195725996.html"
-    },
-    {
-     "at": "2026-12-29T17:03:47+00:00",
-     "headline": "Why Critical Metals Stock Popped on Tuesday",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-critical-metals-stock-popped-170347733.html"
-    },
-    {
-     "at": "2026-12-29T15:30:17+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017818.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم تداولًا، مش خبر عن الشركة. ومش بتقول سبب الحركة.",
-      "why_en": "A list of the most active stocks, not news about the company. It doesn't say why the stock is moving.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-29T19:57:25+00:00",
-   "note": null,
-   "name": "Critical Metals Corp.",
-   "gainer": true
-  },
-  "NFE": {
-   "items": [
-    {
-     "at": "2026-12-28T15:20:38+00:00",
-     "headline": "New Fortress Energy stock jumps as FLNG 1 resumes LNG output",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/fortress-energy-stock-jumps-flng-152038765.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "وحدة الغاز المسال FLNG 1 في المكسيك رجعت تنتج يوم 24 ديسمبر بعد تغيير توربينة عطلت في سبتمبر. لسه في مرحلة التشغيل التجريبي، والخبر مش بيقول حجم الإنتاج.",
-      "why_en": "The FLNG 1 gas unit off Mexico restarted on December 24 after a turbine that failed in September was replaced. It is still being commissioned, and no output figure is given.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T14:20:00+00:00",
-     "headline": "New Fortress Energy's FLNG 1 Is Back Online and Producing LNG Offshore Altamira",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/energy/articles/fortress-energys-flng-1-back-142000641.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "وحدة تسييل الغاز FLNG 1 رجعت تنتج يوم 24 ديسمبر بعد تغيير توربينة عطلت في سبتمبر. لسه في مرحلة تجارب التشغيل، وحجم الإنتاج مش مذكور.",
-      "why_en": "The FLNG 1 gas unit resumed production on Dec 24 after a turbine that failed in September was replaced. It is still being commissioned; output is not stated.",
-      "basis": "article",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-28T15:20:38+00:00",
-   "note": null,
-   "name": "New Fortress Energy Inc.",
-   "gainer": true
-  },
-  "SAGT": {
+  "UP": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "SAGTEC GLOBAL LIMITED",
-   "gainer": true
-  },
-  "SKIL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Skillsoft Corp.",
-   "gainer": true
-  },
-  "GEMI": {
-   "items": [
-    {
-     "at": "2026-12-29T19:09:00+00:00",
-     "headline": "Zcash Will Be \"Fully\" Post-Quantum by End of January, Cameron Winklevoss Says",
-     "source": "CryptoProwl",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/zcash-fully-post-quantum-end-190900265.html"
-    },
-    {
-     "at": "2026-12-29T16:11:15+00:00",
-     "headline": "Nasdaq sold Gemini shares to the Winklevoss fund at $1.25, a 95% loss on its 2025 price",
-     "source": "Coinspeaker",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-sold-gemini-shares-winklevoss-161115693.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "ناسداك باعت 1.18 مليون سهم في جيميناي لصندوق الأخوين وينكلفوس بـ1.25 دولار، بخسارة 95% عن سعر شرائها. الصندوق زود حصته، بس مساهم كبير قلل حصته.",
-      "why_en": "Nasdaq sold 1.18 million Gemini shares to the Winklevoss twins' fund at $1.25, a 95% loss on what it paid. The fund raised its stake, but a well-known holder cut its own.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "ناسداك كانت اشترت أسهم في جيميناي بـ26.25 دولار وقت طرحها في البورصة في 2025. دلوقتي باعت جزء منهم بـ1.25 دولار لصندوق تايلر وكاميرون وينكلفوس، مديري الشركة. الصفقة حوالي 1.48 مليون دولار، واتعملت باتفاق خاص مش من السوق المفتوح، ومفيش فلوس منها داخلة للشركة. شراء المديرين غالبًا علامة ثقة، لكن بيع مستثمر كبير بخسارة علامة عكسية. الاتفاق ما ذكرش سبب البيع، ومش معروف ناسداك لسه معاها باقي أسهمها ولا لأ.",
-      "more_en": "Nasdaq bought Gemini shares at $26.25 when the company listed in 2025. It has now sold part of them at $1.25 to the fund of Tyler and Cameron Winklevoss, who run Gemini. The deal is worth about $1.48 million and was privately negotiated, not done on the open market, and none of the money goes to the company. Buying by insiders is often read as confidence, but a big investor selling at a loss points the other way. The agreement gives no reason for the sale, and it is not known if Nasdaq still holds its remaining shares.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T11:53:14+00:00",
-     "headline": "Top Premarket Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115314447.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم ارتفاعًا قبل فتح السوق، ومش خبر عن جيميناي نفسها.",
-      "why_en": "This is a list of the top gainers before the market opened, not a story about Gemini itself.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 7,
-   "newest": "2026-12-29T19:09:00+00:00",
-   "note": null,
-   "name": "Gemini Space Station, Inc.",
+   "name": "Wheels Up Experience Inc.",
    "gainer": true
   },
   "MOBX": {
@@ -916,20 +779,77 @@
    "name": "Mobix Labs, Inc.",
    "gainer": true
   },
-  "JUNS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Jupiter Neurosciences, Inc.",
+  "NFE": {
+   "items": [
+    {
+     "at": "2026-12-28T15:20:38+00:00",
+     "headline": "New Fortress Energy stock jumps as FLNG 1 resumes LNG output",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/fortress-energy-stock-jumps-flng-152038765.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "وحدة الغاز المسال FLNG 1 في المكسيك رجعت تنتج يوم 24 ديسمبر بعد تغيير توربينة عطلت في سبتمبر. لسه في مرحلة التشغيل التجريبي، والخبر مش بيقول حجم الإنتاج.",
+      "why_en": "The FLNG 1 gas unit off Mexico restarted on December 24 after a turbine that failed in September was replaced. It is still being commissioned, and no output figure is given.",
+      "basis": "article",
+      "at": "2026-12-28T17:11:36+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-28T14:20:00+00:00",
+     "headline": "New Fortress Energy's FLNG 1 Is Back Online and Producing LNG Offshore Altamira",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/energy/articles/fortress-energys-flng-1-back-142000641.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "وحدة تسييل الغاز FLNG 1 رجعت تنتج يوم 24 ديسمبر بعد تغيير توربينة عطلت في سبتمبر. لسه في مرحلة تجارب التشغيل، وحجم الإنتاج مش مذكور.",
+      "why_en": "The FLNG 1 gas unit resumed production on Dec 24 after a turbine that failed in September was replaced. It is still being commissioned; output is not stated.",
+      "basis": "article",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T15:20:38+00:00",
+   "note": null,
+   "name": "New Fortress Energy Inc.",
    "gainer": true
   },
-  "YSG": {
+  "SKIL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Yatsen Holding Limited",
+   "name": "Skillsoft Corp.",
+   "gainer": true
+  },
+  "RC": {
+   "items": [
+    {
+     "at": "2026-12-27T09:08:55+00:00",
+     "headline": "Ready Capital (RC) Stock Sees Fair Value Cut As Analysts Weigh Recovery And Credit Risk",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ready-capital-rc-stock-sees-090855685.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "تقدير القيمة العادلة لريدي كابيتال نزل من 11.17 لـ8.83 دولار، بس محلل تاني رفع سعره المستهدف. الآراء متضاربة ومفيش حدث جديد من الشركة.",
+      "why_en": "A fair value estimate for Ready Capital fell from $11.17 to $8.83, while one broker raised its price target. Views are mixed and there is no new company event.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "المقال بيقول إن تقدير القيمة العادلة نزل حوالي 21%، والقيمة العادلة هي تقدير لسعر السهم المنطقي حسب الأرباح المتوقعة. في نفس الوقت كيف برويت رفعت سعرها المستهدف من 1.10 لـ4 دولار، بس سابت تقييمها السلبي. وبايبر ساندلر شايفة إن ظروف القروض صعبة وإن الرجوع للربح محتاج شغل كتير. دي آراء محللين مش نتايج جديدة. الفرق الكبير بين الأرقام معناه إن فيه عدم يقين عالي.",
+      "more_en": "The article says a fair value estimate fell about 21%. Fair value is an estimate of what a share is worth based on expected profits. Meanwhile Keefe Bruyette raised its price target from $1.10 to $4 but kept its negative rating. Piper Sandler points to difficult credit conditions and a lot of work needed to return to profit. These are analyst opinions, not new results. The wide gap between the numbers shows how uncertain the outlook is.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T09:08:55+00:00",
+   "note": null,
+   "name": "Ready Capital Corporation",
    "gainer": true
   },
   "QSPC": {
@@ -940,25 +860,196 @@
    "name": "Quantum Space, Inc.",
    "gainer": true
   },
+  "CRML": {
+   "items": [
+    {
+     "at": "2026-12-29T19:57:25+00:00",
+     "headline": "Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-jumps-17-trump-195725996.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الخوف من إن الصين تقيّد تصدير المعادن النادرة زوّد الاهتمام بمشروع الشركة في جرينلاند. بس الشركة لسه من غير إيرادات وفيه شك في قدرتها على الاستمرار.",
+      "why_en": "Fear that China may restrict rare-earth exports raised interest in the company's Greenland project. But it has no revenue and there is doubt about its ability to keep operating.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "قانون أمريكي جديد بيقيّد وصول الصين لشرايح الذكاء الاصطناعي، والصين هددت بالرد. فيه خوف إنها تقيّد تصدير المعادن النادرة، وهي بتنتج 91% من المكرر منها في العالم. ده بيزود الاهتمام بأي مصدر بديل، وكريتيكال ميتالز بتطور مشروع في جرينلاند. لكن الشركة لسه مش بتنتج ومالهاش إيرادات، والمحللين مش متوقعين إيرادات قبل 2029. ولسه مش معروف الصين هتنفذ القيود ولا لأ.",
+      "more_en": "A new US law limits China's access to AI chips, and China has threatened to respond. The fear is that it will restrict exports of rare earths, metals of which it refines 91% of world supply. That raises interest in any alternative source, and Critical Metals is developing a project in Greenland. But the company mines nothing yet and has no revenue, and analysts expect none before 2029. It is still unknown whether China will impose the limits.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T17:03:47+00:00",
+     "headline": "Why Critical Metals Stock Popped on Tuesday",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-critical-metals-stock-popped-170347733.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "السبب المذكور هو تهديد الصين بالرد على قانون الشرايح الأمريكي، وده ممكن يشمل المعادن النادرة. مفيش إعلان جديد من الشركة نفسها.",
+      "why_en": "The reason given is China's threat to answer a US chip law, possibly by limiting rare earths. There is no new announcement from the company itself.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "قانون أمريكي جديد بيقيّد وصول الصين لشرايح الذكاء الاصطناعي، والصين هددت بالرد. فيه خوف إنها تقيّد تصدير المعادن النادرة، وهي بتنتج 91% من المكرر منها في العالم. ده بيزود الاهتمام بأي مصدر بديل، وكريتيكال ميتالز بتطور مشروع في جرينلاند. لكن الشركة لسه مش بتنتج ومالهاش إيرادات، والمحللين مش متوقعين إيرادات قبل 2029. ولسه مش معروف الصين هتنفذ القيود ولا لأ.",
+      "more_en": "A new US law limits China's access to AI chips, and China has threatened to respond. The fear is that it will restrict exports of rare earths, metals of which it refines 91% of world supply. That raises interest in any alternative source, and Critical Metals is developing a project in Greenland. But the company mines nothing yet and has no revenue, and analysts expect none before 2029. It is still unknown whether China will impose the limits.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T15:30:17+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017818.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم تداولًا، مش خبر عن الشركة. ومش بتقول سبب الحركة.",
+      "why_en": "A list of the most active stocks, not news about the company. It doesn't say why the stock is moving.",
+      "basis": "headline",
+      "at": "2026-12-23T17:11:36+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 8,
+   "newest": "2026-12-29T19:57:25+00:00",
+   "note": null,
+   "name": "Critical Metals Corp.",
+   "gainer": true
+  },
+  "SAGT": {
+   "items": [
+    {
+     "at": "2026-12-29T13:00:00+00:00",
+     "headline": "Sagtec Global Limited CEO and Founder Commits US$5.775 Million Investment at US$1.50 Per Share, Above Prevailing Market Price",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/articles/sagtec-global-limited-ceo-founder-130000471.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "مؤسس ساجتك ورئيسها التنفيذي اتفق يشتري 3.85 مليون سهم جديد بـ1.50 دولار، يعني 5.775 مليون دولار وبسعر أعلى من السوق. الصفقة لسه محتاجة موافقات.",
+      "why_en": "Sagtec's founder and CEO agreed to buy 3.85 million new shares at $1.50, or $5.775 million, above the market price. The deal still needs approvals.",
+      "basis": "article",
+      "at": "2026-12-29T17:12:07+00:00",
+      "more_ar": "المؤسس نج تشين لوك هيدخل فلوس جديدة في ساجتك عن طريق شراء أسهم بتصدرها الشركة مخصوص ليه. لما مدير يدفع سعر أعلى من السوق، ده غالبًا بيتشاف كعلامة ثقة، والشركة بتاخد سيولة للتوسع والتكنولوجيا والتشغيل. في المقابل، الأسهم الجديدة بتقلل نسبة ملكية المساهمين التانيين وبتزود نصيب المؤسس. الصفقة لسه ما خلصتش ومحتاجة موافقات من الشركة والجهات الرقابية. البيان ما ذكرش سعر السوق وقت الاتفاق ولا معاد الإتمام.",
+      "more_en": "Founder Ng Chen Lok will put new money into Sagtec by buying shares issued directly to him. When an executive pays more than the market price, it is often seen as a sign of confidence, and the company gets cash for expansion, technology and daily operations. On the other side, new shares reduce other holders' percentage and raise the founder's. The deal is not complete and needs corporate and regulatory approvals. The release does not state the market price at signing or give a closing date.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T13:00:00+00:00",
+   "note": null,
+   "name": "SAGTEC GLOBAL LIMITED",
+   "gainer": true
+  },
+  "GEMI": {
+   "items": [
+    {
+     "at": "2026-12-29T19:09:00+00:00",
+     "headline": "Zcash Will Be \"Fully\" Post-Quantum by End of January, Cameron Winklevoss Says",
+     "source": "CryptoProwl",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/zcash-fully-post-quantum-end-190900265.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الخبر عن تحديث أمان لعملة زي كاش الرقمية، مش عن شركة جيميناي. العلاقة إن واحد من مؤسسي جيميناي علّق عليه.",
+      "why_en": "The story is about a security upgrade for the Zcash cryptocurrency, not Gemini the company. The link is that a Gemini co-founder commented on it.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-29T16:11:15+00:00",
+     "headline": "Nasdaq sold Gemini shares to the Winklevoss fund at $1.25, a 95% loss on its 2025 price",
+     "source": "Coinspeaker",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-sold-gemini-shares-winklevoss-161115693.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "ناسداك باعت 1.18 مليون سهم في جيميناي لصندوق الأخوين وينكلفوس بـ1.25 دولار، بخسارة 95% عن سعر شرائها. الصندوق زود حصته، بس مساهم كبير قلل حصته.",
+      "why_en": "Nasdaq sold 1.18 million Gemini shares to the Winklevoss twins' fund at $1.25, a 95% loss on what it paid. The fund raised its stake, but a well-known holder cut its own.",
+      "basis": "article",
+      "at": "2026-12-29T17:12:07+00:00",
+      "more_ar": "ناسداك كانت اشترت أسهم في جيميناي بـ26.25 دولار وقت طرحها في البورصة في 2025. دلوقتي باعت جزء منهم بـ1.25 دولار لصندوق تايلر وكاميرون وينكلفوس، مديري الشركة. الصفقة حوالي 1.48 مليون دولار، واتعملت باتفاق خاص مش من السوق المفتوح، ومفيش فلوس منها داخلة للشركة. شراء المديرين غالبًا علامة ثقة، لكن بيع مستثمر كبير بخسارة علامة عكسية. الاتفاق ما ذكرش سبب البيع، ومش معروف ناسداك لسه معاها باقي أسهمها ولا لأ.",
+      "more_en": "Nasdaq bought Gemini shares at $26.25 when the company listed in 2025. It has now sold part of them at $1.25 to the fund of Tyler and Cameron Winklevoss, who run Gemini. The deal is worth about $1.48 million and was privately negotiated, not done on the open market, and none of the money goes to the company. Buying by insiders is often read as confidence, but a big investor selling at a loss points the other way. The agreement gives no reason for the sale, and it is not known if Nasdaq still holds its remaining shares.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T11:53:14+00:00",
+     "headline": "Top Premarket Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115314447.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي قايمة بأكتر الأسهم ارتفاعًا قبل فتح السوق، ومش خبر عن جيميناي نفسها.",
+      "why_en": "This is a list of the top gainers before the market opened, not a story about Gemini itself.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 7,
+   "newest": "2026-12-29T19:09:00+00:00",
+   "note": null,
+   "name": "Gemini Space Station, Inc.",
+   "gainer": true
+  },
   "SES": {
    "items": [
     {
      "at": "2026-12-29T17:00:19+00:00",
      "headline": "SES AI stock jumps 10% on drone battery supply deal",
      "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ses-ai-stock-jumps-10-170019518.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ses-ai-stock-jumps-10-170019518.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "SES وقّعت اتفاق مبدئي لتوريد لحد 250 ألف خلية بطارية للدرونز. المؤكد 20 ألف بس، والباقي مش ملزم.",
+      "why_en": "SES signed a preliminary deal to supply up to 250,000 drone battery cells. Only 20,000 are confirmed, and the rest is not binding.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "SES وقّعت خطاب نوايا، وده اتفاق مبدئي مش ملزم، لتوريد لحد 250 ألف خلية بطارية لمصنّع أمريكي بيجمّع بطاريات درونز. المؤكد منه 20 ألف خلية بس، والتسليم مخطط له في الربع الأول من 2027. الباقي محتاج أوامر شراء أو عقود نهائية. الكمية الكلية بتساوي حوالي ربع طاقة مصنعها الحالية في كوريا، وهي مليون خلية في السنة. قيمة الصفقة بالدولار واسم العميل مش معلنين.",
+      "more_en": "SES signed a letter of intent, a preliminary non-binding agreement, to supply up to 250,000 battery cells to a US maker of drone battery packs. Only 20,000 cells are confirmed, with delivery planned for the first quarter of 2027. The rest needs purchase orders or final contracts. The full amount equals about a quarter of its Korean plant's current capacity of one million cells a year. The dollar value and the customer's name are not given.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T13:15:00+00:00",
      "headline": "SES Signs Letter of Intent for the Supply of up to 250,000 NDAA-compliant Drone Battery Cells with a Leading U.S. Pack Manufacturer",
      "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/ses-signs-letter-intent-supply-131500086.html"
+     "link": "https://finance.yahoo.com/technology/articles/ses-signs-letter-intent-supply-131500086.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "ده بيان الشركة نفسها عن اتفاق مبدئي لتوريد خلايا بطاريات درونز. فيه طلب مؤكد بـ20 ألف خلية، وقيمة الصفقة مش مذكورة.",
+      "why_en": "This is the company's own release on a preliminary drone battery supply deal. It has a confirmed order for 20,000 cells, and no dollar value is given.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "SES وقّعت خطاب نوايا، وده اتفاق مبدئي مش ملزم، لتوريد لحد 250 ألف خلية بطارية لمصنّع أمريكي بيجمّع بطاريات درونز. المؤكد منه 20 ألف خلية بس، والتسليم مخطط له في الربع الأول من 2027. الباقي محتاج أوامر شراء أو عقود نهائية. الكمية الكلية بتساوي حوالي ربع طاقة مصنعها الحالية في كوريا، وهي مليون خلية في السنة. قيمة الصفقة بالدولار واسم العميل مش معلنين.",
+      "more_en": "SES signed a letter of intent, a preliminary non-binding agreement, to supply up to 250,000 battery cells to a US maker of drone battery packs. Only 20,000 cells are confirmed, with delivery planned for the first quarter of 2027. The rest needs purchase orders or final contracts. The full amount equals about a quarter of its Korean plant's current capacity of one million cells a year. The dollar value and the customer's name are not given.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T11:39:00+00:00",
      "headline": "3 Beaten-Down Penny Auto Stocks of 2026 to Buy for 2027",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/3-beaten-down-penny-auto-113900085.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/3-beaten-down-penny-auto-113900085.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن تلات أسهم سيارات رخيصة نزلت جامد في 2026، وSES واحدة منهم. مفيش فيه إعلان جديد من الشركة.",
+      "why_en": "An opinion piece on three low-priced auto stocks that fell sharply in 2026, with SES as one of them. It is not a new company announcement.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 3,
@@ -967,36 +1058,74 @@
    "name": "SES AI Corporation",
    "gainer": true
   },
+  "YSG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Yatsen Holding Limited",
+   "gainer": true
+  },
+  "NGL": {
+   "items": [
+    {
+     "at": "2026-12-29T21:01:30+00:00",
+     "headline": "Sector Update: Energy Stocks Gain Late Afternoon",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-gain-afternoon-210130758.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده ملخص لحركة قطاع الطاقة كله خلال اليوم، مش خبر عن NGL نفسها. العنوان مش بيذكر أي حدث يخص الشركة.",
+      "why_en": "This is a roundup of the whole energy sector during the day, not news about NGL itself. The headline mentions no company event.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-29T18:51:43+00:00",
+     "headline": "Sector Update: Energy Stocks Rise Tuesday Afternoon",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-tuesday-185143561.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده ملخص لحركة قطاع الطاقة كله خلال اليوم، مش خبر عن NGL نفسها. العنوان مش بيذكر أي حدث يخص الشركة.",
+      "why_en": "This is a roundup of the whole energy sector during the day, not news about NGL itself. The headline mentions no company event.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-29T18:17:08+00:00",
+     "headline": "Sector Update: Energy",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/energy/articles/sector-energy-181708222.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده ملخص لحركة قطاع الطاقة كله خلال اليوم، مش خبر عن NGL نفسها. العنوان مش بيذكر أي حدث يخص الشركة.",
+      "why_en": "This is a roundup of the whole energy sector during the day, not news about NGL itself. The headline mentions no company event.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-29T21:01:30+00:00",
+   "note": null,
+   "name": "NGL ENERGY PARTNERS LP",
+   "gainer": true
+  },
   "BDAI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Biddance AI Systems, Inc.",
-   "gainer": true
-  },
-  "VELO": {
-   "items": [
-    {
-     "at": "2026-12-29T14:00:00+00:00",
-     "headline": "Velo3D Appoints Shai Shahar as Chief Financial Officer",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/velo3d-appoints-shai-shahar-chief-140000741.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "فيلو ثري دي عينت شاي شاهار مدير مالي من 18 يناير 2027، بدل المدير المالي المؤقت. تعيين إداري عادي.",
-      "why_en": "Velo3D named Shai Shahar as chief financial officer from January 18, 2027, replacing an interim finance chief. It is an ordinary management appointment.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T14:00:00+00:00",
-   "note": null,
-   "name": "Velo3D, Inc.",
    "gainer": true
   },
   "TSQ": {
@@ -1045,6 +1174,46 @@
    "note": null,
    "name": "Greenland Mines Ltd",
    "gainer": true
+  },
+  "KREF": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "KKR Real Estate Finance Trust I",
+   "gainer": true
+  },
+  "VELO": {
+   "items": [
+    {
+     "at": "2026-12-29T14:00:00+00:00",
+     "headline": "Velo3D Appoints Shai Shahar as Chief Financial Officer",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/velo3d-appoints-shai-shahar-chief-140000741.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "فيلو ثري دي عينت شاي شاهار مدير مالي من 18 يناير 2027، بدل المدير المالي المؤقت. تعيين إداري عادي.",
+      "why_en": "Velo3D named Shai Shahar as chief financial officer from January 18, 2027, replacing an interim finance chief. It is an ordinary management appointment.",
+      "basis": "article",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T14:00:00+00:00",
+   "note": null,
+   "name": "Velo3D, Inc.",
+   "gainer": true
+  },
+  "KLC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "KinderCare Learning Companies, ",
+   "gainer": true
   }
  },
  "market": {
@@ -1055,7 +1224,18 @@
      "headline": "Wells Fargo revamps S&P 500 price target for 2027",
      "source": "Yahoo_Finance",
      "link": "https://www.thestreet.com/investing/stocks/wells-fargo-revamps-sp-500-price-target-2027?.tsrc=rss",
-     "brief": "One stubborn headwind could limit easy stock gains."
+     "brief": "One stubborn headwind could limit easy stock gains.",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "بنك ويلز فارجو عدّل توقعه لمؤشر S&P 500 لسنة 2027. العنوان مش بيقول رفعه ولا خفضه، والملخص بيحذر من عامل ممكن يحد من المكاسب.",
+      "why_en": "Wells Fargo changed its 2027 target for the S&P 500. The headline does not say if it went up or down, and the brief warns of a headwind that could limit gains.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "بنك ويلز فارجو عدّل الرقم اللي متوقع يوصله مؤشر S&P 500 في 2027. المؤشر ده بيقيس أداء حوالي 500 شركة أمريكية كبيرة. البنوك بتراجع التوقعات دي كل فترة، وهي رأي مش حدث حصل في السوق. الملخص بيقول إن فيه عامل ضغط مستمر ممكن يحد من المكاسب السهلة، من غير ما يسميه. الرقم الجديد واتجاه التعديل مش مذكورين.",
+      "more_en": "Wells Fargo changed the level it expects the S&P 500 to reach in 2027. That index tracks about 500 large US companies. Banks revise these targets regularly, and they are opinions, not market events. The brief says one stubborn headwind could limit easy gains, but does not name it. The new number and the direction of the change are not given.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T15:30:26+00:00",
@@ -1213,7 +1393,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-29T20:47:31Z"
+   "checked": "2026-12-29T21:27:49Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1222,21 +1402,50 @@
      "headline": "“بحوث نعيم”: تعافٍ اقتصادى مرتقب يُعيد رسم خريطة البورصة فى 2027",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/29/2016877",
-     "brief": "500 نقطة أساس خفضًا مرتقبًا فى أسعار الفائدة بدءًا من الربع الثانى تستقبل البورصة المصرية عام 2027 بمزيج من التحسن التدريجى فى مؤشرات الاقتصاد الكلى، واستمرار تحديات التضخم وارتفاع تكلفة التمويل، وهو ما يوجّه خريطة الاستثمار نحو الشركات الأقدر على الحفاظ على هوامش ربحيتها وتوليد تدفقات نقدية مستقرة، مع انتقاء فرص النمو المرتبطة بتعافي الطلب…"
+     "brief": "500 نقطة أساس خفضًا مرتقبًا فى أسعار الفائدة بدءًا من الربع الثانى تستقبل البورصة المصرية عام 2027 بمزيج من التحسن التدريجى فى مؤشرات الاقتصاد الكلى، واستمرار تحديات التضخم وارتفاع تكلفة التمويل، وهو ما يوجّه خريطة الاستثمار نحو الشركات الأقدر على الحفاظ على هوامش ربحيتها وتوليد تدفقات نقدية مستقرة، مع انتقاء فرص النمو المرتبطة بتعافي الطلب…",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "توقعات من بحوث نعيم لسنة 2027: تضخم أقل وخفض للفايدة من الربع التاني. ده رأي شركة أبحاث، مش قرار من البنك المركزي.",
+      "why_en": "Naeem Research expects lower inflation in 2027 and rate cuts from the second quarter. This is a research firm's forecast, not a central bank decision.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "بحوث نعيم متوقعة إن التضخم ينزل لـ9 إلى 11% في آخر 2027، وإن فايدة الإيداع تنزل بين 3.5 و5 نقط مئوية على مدار السنة. البنك المركزي كان رفع الفايدة 1% في أكتوبر 2026 لـ20%، وثبتها في ديسمبر. الفايدة الأقل عادة بتقلل تكلفة القروض على الشركات وبتخلي الأسهم أجذب قدام الودايع. التقرير بيقول كمان إن التضخم وتكلفة التمويل لسه تحدي. كل ده توقعات مرتبطة بالتضخم وسعر الصرف، وممكن ما تتحققش.",
+      "more_en": "Naeem Research expects inflation to fall to 9-11% in late 2027 and the deposit rate to drop by 3.5 to 5 percentage points over the year. The central bank raised rates by 1 point to 20% in October 2026, then held them in December. Lower rates usually cut borrowing costs for companies and make shares more appealing than deposits. The report also says inflation and funding costs remain a challenge. These are forecasts that depend on inflation and the exchange rate, and may not come true.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T18:58:32+00:00",
      "headline": "اختراق 51 ألف نقطة يفتح الطريق أمام EGX30 لاستهداف مستويات جديدة",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/29/2016920",
-     "brief": "أبوالنصر: أسهم الأغذية والأدوية مرشحة لفرص جيدة خلال الفترة المقبلة اقترب المؤشر الرئيسي للبورصة المصرية من اختبار مستوى 51 ألف نقطة، بعد ارتداد إيجابي عزز تماسكه أعلى منطقة الدعم 50,500 نقطة، وسط تحسن نسبي في أداء عدد من الأسهم القيادية، بالتزامن مع استمرار التحركات الإيجابية لأسهم الشركات الصغيرة والمتوسطة. ورجح محللون فنيون استمرار التحركات الصاعدة…"
+     "brief": "أبوالنصر: أسهم الأغذية والأدوية مرشحة لفرص جيدة خلال الفترة المقبلة اقترب المؤشر الرئيسي للبورصة المصرية من اختبار مستوى 51 ألف نقطة، بعد ارتداد إيجابي عزز تماسكه أعلى منطقة الدعم 50,500 نقطة، وسط تحسن نسبي في أداء عدد من الأسهم القيادية، بالتزامن مع استمرار التحركات الإيجابية لأسهم الشركات الصغيرة والمتوسطة. ورجح محللون فنيون استمرار التحركات الصاعدة…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي: EGX30 طلع 0.29% لحد 50,818 نقطة والسيولة لسه ضعيفة. الكلام عن اختراق 51 ألف رأي محللين فنيين، ولسه ما حصلش.",
+      "why_en": "A daily summary: EGX30 rose 0.29% to 50,818 and trading stayed thin. The talk of passing 51,000 is technical analysts' opinion and has not happened yet.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T16:38:54+00:00",
      "headline": "التضخم يدفع أصحاب امتيازات المطاعم فى أمريكا إلى الإفلاس",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/29/2016938",
-     "brief": "تزايدت حالات إفلاس أصحاب امتيازات المطاعم في الولايات المتحدة خلال 2026، مع تعرض مشغلين لسلاسل مثل “وينديز” و”صب واي” لضغوط من ارتفاع تكاليف الغذاء والعمالة والإيجارات، وزيادة أعباء الديون، إلى جانب العروض الترويجية التي قلصت هوامش الأرباح. وتقدم ما لا يقل عن 60 صاحب امتياز بطلبات إفلاس خلال العام الجاري، متجاوزين عدد المشغلين الذين لجأوا…"
+     "brief": "تزايدت حالات إفلاس أصحاب امتيازات المطاعم في الولايات المتحدة خلال 2026، مع تعرض مشغلين لسلاسل مثل “وينديز” و”صب واي” لضغوط من ارتفاع تكاليف الغذاء والعمالة والإيجارات، وزيادة أعباء الديون، إلى جانب العروض الترويجية التي قلصت هوامش الأرباح. وتقدم ما لا يقل عن 60 صاحب امتياز بطلبات إفلاس خلال العام الجاري، متجاوزين عدد المشغلين الذين لجأوا…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الخبر عن إفلاس 60 صاحب امتياز مطاعم على الأقل في أمريكا خلال 2026. مفيش فيه حاجة عن البورصة المصرية.",
+      "why_en": "The story is about at least 60 restaurant franchise owners filing for bankruptcy in the US in 2026. It says nothing about the Egyptian Exchange.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T11:12:02+00:00",
@@ -1354,7 +1563,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-29T20:47:31Z"
+   "checked": "2026-12-29T21:27:49Z"
   }
  }
 }
