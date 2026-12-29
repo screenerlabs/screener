@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T13:51:12Z",
+ "generated_at": "2026-12-29T13:58:54Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-28",
   "phase": "premarket",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T13:51:12Z"
+  "fetchedAt": "2026-12-29T13:58:54Z"
  },
- "updated": "2026-12-29T08:51:12.590232-05:00",
+ "updated": "2026-12-29T08:58:54.427692-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -1358,6 +1358,12 @@
   "MARKET-US": {
    "items": [
     {
+     "at": "2026-12-29T14:00:16+00:00",
+     "headline": "S&P Case-Shiller HPI Composite YoY 2.4% vs 2.4% Est.",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64474466/s-p-case-shiller-hpi-composite-yoy-2-4-vs-2-4-est"
+    },
+    {
      "at": "2026-12-29T12:14:06+00:00",
      "headline": "Seeking Alpha readers called the 2026 S&P 500 to the decimal",
      "source": "SeekingAlpha",
@@ -1511,25 +1517,10 @@
       "more_en": "Futures, which hint at how the market may open, were lower. The headline gives two reasons: the US military strike on Cuba and concerns about chip exports and China. Military tension makes the whole market more cautious. Export limits can reduce sales for chip companies, which carry a lot of weight in the main indexes. The rest is behind a paywall, so it is not known whether there is a new chip decision or who is affected.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-28T10:31:05+00:00",
-     "headline": "FOMC December minutes due Wednesday in holiday-shortened week, Deutche Bank comments",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/stock-market-news/fomc-december-minutes-due-wednesday-in-holidayshortened-week-deutche-bank-comments-93CH-5104325",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تذكير بميعاد: محضر اجتماع البنك المركزي الأمريكي لديسمبر هينزل الأربع. المحضر نفسه لسه مانزلش.",
-      "why_en": "A calendar note: minutes of the Fed's December meeting are due on Wednesday. The minutes themselves are not out yet.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-29T13:53:08Z"
+   "checked": "2026-12-29T14:00:56Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1697,7 +1688,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-29T13:53:08Z"
+   "checked": "2026-12-29T14:00:57Z"
   }
  }
 }
