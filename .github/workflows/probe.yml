@@ -62,4 +62,4 @@ jobs:
       - name: Delisting news for both markets
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
-        run: python3 ci/check_delist.py 180 --dump
+        run: python3 ci/check_delist.py 180

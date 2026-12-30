@@ -131,7 +131,7 @@ def decided(body):
     said = sentences(body)
     if any(RELIEF.search(x) and not SOFT.search(x) for x in said):
         return False
-    return any(DECIDED.search(x) and (APPEAL.search(x) or not SOFT.search(x)) for x in said)
+    return any(DECIDED.search(x) and (APPEAL.search(x) or not SOFT.search(x)) and not re.search(r"\bnot (?:itself |immediately |have |currently )*(?:suspend|result in|commence|affect|an? immediate)|\bTSX|\bASX\b|\bAIM\b|Toronto|London Stock", x) for x in said)
 
 
 BROKEN = (r"not (?:currently |yet |presently )?in compliance|no longer (?:in compliance|satisf|met\b|meets?|compl)|(?:did|does|do) not (?:currently )?(?:comply|meet|satisfy)|ha[sd] not (?:complied|met|satisfied|demonstrated compliance|filed)|(?:additional|further) (?:exception|extension|\d+ calendar|180)|non-?complian|below (?:the )?(?:\$1|minimum|compliance|required)|"
@@ -159,8 +159,8 @@ def classify(text, form="8-K"):
     broken = has(BROKEN)
     if has(r"\b(?:units|warrants|rights|notes)\b", body[:900]) and has(r"(?:voluntar\w+|solely)[^.]{0,120}\b(?:units|warrants|rights|notes)\b") and has(r"(?:ordinary shares|common stock|shares)[^.]{0,120}(?:will )?(?:continue|remain)"):
         return None, [], None               # الـunits أو الـwarrants بس، والسهم نفسه مكمّل
-    deal = has(r"\bmergers?\b|\bbusiness combination\b|\btender offer\b|scheme of arrangement|plan of arrangement|\bacquisition of the Company\b")
-    if k8 and deal and not broken and has(r"effective time|consummat|completion of the|closing (?:date|of the)") and has(r"Form 25|suspend(?:ed)? trading|cease[sd]? (?:trading|to be (?:listed|traded))|delist|removal from listing|halt trading"):
+    deal = has(r"\bmergers?\b|\bbusiness combination\b|\btender offer\b|scheme of arrangement|plan of arrangement|\bacquisition of the Company\b|\b(?:consummation of|in connection with) the (?:Transactions?|Closing)\b|\bnotified [^.]{0,80} of the Closing\b")
+    if k8 and deal and not broken and has(r"effective time|consummat|completion of the|of the closing|closing (?:date|of the)") and has(r"Form 25|suspend(?:ed)? trading|cease[sd]? (?:trading|to be (?:listed|traded))|delist|removal from listing|halt trading"):
         on = has(r"(?:approved for listing|commence[sd]? trading|begin trading|began trading|begun trading|(?:is|are|will be) (?:now )?(?:listed|trading|traded))[^.]{0,120}(?:nasdaq|nyse|new york stock exchange)")
         return ("transfer" if on else "merger"), [], None
     if has(r"voluntar\w+ (?:withdraw|transfer|de-?list)|transfer (?:the|its) (?:stock exchange )?listing|(?:intention|decision|intends) to (?:voluntarily )?(?:withdraw|transfer|de-?list)|dual[- ]list"):
