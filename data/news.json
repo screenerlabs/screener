@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T19:24:58Z",
+ "generated_at": "2026-12-30T20:13:40Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-30",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T19:24:58Z"
+  "fetchedAt": "2026-12-30T20:13:40Z"
  },
- "updated": "2026-12-30T14:24:58.385440-05:00",
+ "updated": "2026-12-30T15:13:40.560550-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -45,6 +45,29 @@
    "note": "no news in the last 7 days",
    "name": "Tradeweb Markets Inc."
   },
+  "WTRG": {
+   "items": [
+    {
+     "at": "2026-12-25T01:19:54+00:00",
+     "headline": "Essential Utilities Inc (A2A.F) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXeXRibjJxb0RubzVXOEpPTGljT2hMRTJucDlMRFZHQ1JLaUs2aHhHbU5ZbmNhdEdndFBmbUN4d3ZQdk81MHMtSDhPYVlSajlQU2tKeVVpWTk4WFBDbkZjdWhYMlNyTFFsdlE?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده مش خبر، دي صفحة سعر السهم وآخر الأخبار على موقع رويترز. مفيهاش أي معلومة جديدة عن الشركة.",
+      "why_en": "This is not a story. It is the Reuters page for the share price and latest news, with no new information about the company.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T01:19:54+00:00",
+   "note": null,
+   "name": "Essential Utilities, Inc."
+  },
   "OHI": {
    "items": [],
    "count": 0,
@@ -81,29 +104,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "WEC Energy Group, Inc."
-  },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2026-12-25T01:19:54+00:00",
-     "headline": "Essential Utilities Inc (A2A.F) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXeXRibjJxb0RubzVXOEpPTGljT2hMRTJucDlMRFZHQ1JLaUs2aHhHbU5ZbmNhdEdndFBmbUN4d3ZQdk81MHMtSDhPYVlSajlQU2tKeVVpWTk4WFBDbkZjdWhYMlNyTFFsdlE?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مش خبر، دي صفحة سعر السهم وآخر الأخبار على موقع رويترز. مفيهاش أي معلومة جديدة عن الشركة.",
-      "why_en": "This is not a story. It is the Reuters page for the share price and latest news, with no new information about the company.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T01:19:54+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
   },
   "KIM": {
    "items": [],
@@ -171,6 +171,13 @@
    "note": "no news in the last 7 days",
    "name": "Brookfield Asset Management Ltd."
   },
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Maplebear Inc."
+  },
   "FAST": {
    "items": [],
    "count": 0,
@@ -198,13 +205,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Qiagen N.V."
-  },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
   },
   "PFGC": {
    "items": [],
@@ -270,6 +270,13 @@
    "note": null,
    "name": "Johnson & Johnson"
   },
+  "SPGI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "S&P Global Inc."
+  },
   "VRTX": {
    "items": [
     {
@@ -293,6 +300,13 @@
    "newest": "2026-12-27T22:36:02+00:00",
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
+  },
+  "VTR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ventas, Inc."
   },
   "ZBH": {
    "items": [
@@ -334,12 +348,26 @@
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
   },
+  "MFC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Manulife Financial Corporation"
+  },
   "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
+  },
+  "BBVA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
   },
   "DXCM": {
    "items": [],
@@ -354,29 +382,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "AMETEK, Inc."
-  },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
-      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
   },
   "OKE": {
    "items": [
@@ -408,6 +413,29 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
+  },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
+      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
   },
   "BMRN": {
    "items": [],
@@ -505,12 +533,26 @@
    "note": "no news in the last 7 days",
    "name": "Broadstone Net Lease, Inc."
   },
-  "SHC": {
+  "HLT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
+   "name": "Hilton Worldwide Holdings Inc."
+  },
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
   },
   "WPC": {
    "items": [],
@@ -532,6 +574,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sotera Health Company"
   },
   "GILD": {
    "items": [
@@ -557,13 +606,6 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "HLT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Hilton Worldwide Holdings Inc."
-  },
   "CHD": {
    "items": [],
    "count": 0,
@@ -571,45 +613,12 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
   "ARMK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Aramark"
-  },
-  "EMR": {
-   "items": [
-    {
-     "at": "2026-12-29T17:50:02+00:00",
-     "headline": "What to Expect From Emerson After It's Latest Earnings Call",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/what-expect-emerson-after-its-latest-earnings-call",
-     "brief": "Key PointsEmerson completed $100 million of AspenTech integration synergies early.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "إيمرسون خلصت بدري توفير 100 مليون دولار من دمج شركة أسبن تك. باقي المقال مراجعة لمكالمة النتايج الأخيرة، مش نتايج جديدة.",
-      "why_en": "Emerson reached $100 million of savings and benefits from integrating AspenTech ahead of schedule. The rest looks back at the last earnings call, not new results.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "more_ar": "لما شركة تدمج شركة تانية، بتحاول توفر مصاريف مكررة أو تبيع أكتر مع بعض، وده اسمه مكاسب الاندماج. الملخص بيقول إن إيمرسون وصلت لـ100 مليون دولار من المكاسب دي مع أسبن تك قبل الميعاد. ده عادة بيبين إن الدمج ماشي كويس وممكن يساعد الأرباح. المقال ما فتحش معانا، والملخص مش بيقول الميعاد الأصلي ولا توقعات الشركة الجاية.",
-      "more_en": "When one company absorbs another, it tries to cut duplicate costs or sell more together. These gains are called synergies. The brief says Emerson reached $100 million of them with AspenTech early. That usually suggests the integration is going well and can help profit. We could not open the article, and the brief does not give the original deadline or the company's outlook.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T17:50:02+00:00",
-   "note": null,
-   "name": "Emerson Electric Co."
   },
   "BNY": {
    "items": [],
@@ -624,6 +633,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "StandardAero, Inc."
+  },
+  "PM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Philip Morris International Inc."
   },
   "CZR": {
    "items": [
@@ -715,6 +731,13 @@
    "note": null,
    "name": "Graco Inc."
   },
+  "DUK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Duke Energy Corporation"
+  },
   "SN": {
    "items": [
     {
@@ -783,6 +806,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Alliance Laundry Holdings Inc."
+  },
+  "AMX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "América Móvil, S.A.B. de C.V."
   },
   "JUNS": {
    "items": [],
@@ -954,22 +984,6 @@
    "name": "newcleo plc",
    "gainer": true
   },
-  "CHSN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Chanson International Holding",
-   "gainer": true
-  },
-  "RGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Regencell Bioscience Holdings L",
-   "gainer": true
-  },
   "GCTS": {
    "items": [
     {
@@ -994,6 +1008,54 @@
    "newest": "2026-12-29T11:55:00+00:00",
    "note": null,
    "name": "GCT Semiconductor Holding, Inc.",
+   "gainer": true
+  },
+  "VIOT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Viomi Technology Co., Ltd",
+   "gainer": true
+  },
+  "RGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Regencell Bioscience Holdings L",
+   "gainer": true
+  },
+  "NDLS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Noodles & Company",
+   "gainer": true
+  },
+  "FOIL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Londian Wason New Energy Tech I",
+   "gainer": true
+  },
+  "CHSN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Chanson International Holding",
+   "gainer": true
+  },
+  "LEE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lee Enterprises, Incorporated",
    "gainer": true
   },
   "BB": {
@@ -1030,22 +1092,6 @@
    "newest": "2026-12-30T18:07:44+00:00",
    "note": null,
    "name": "BlackBerry Limited",
-   "gainer": true
-  },
-  "FOIL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Londian Wason New Energy Tech I",
-   "gainer": true
-  },
-  "LEE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Lee Enterprises, Incorporated",
    "gainer": true
   }
  },
@@ -1148,7 +1194,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-30T19:28:32Z"
+   "checked": "2026-12-30T20:17:28Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1309,7 +1355,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-30T19:28:33Z"
+   "checked": "2026-12-30T20:17:28Z"
   }
  }
 }
