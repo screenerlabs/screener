@@ -268,6 +268,9 @@ def page_path_fails(site, market):
         if rel.endswith("scan_preopen.json"):
             checks.append((rel, "SKIP", "اختياري: من غيره الصفحة بتقول «مفيش بيانات ما قبل الافتتاح»"))
             continue
+        if rel.endswith("takeovers.json") and not os.path.exists(os.path.join(site, rel)):
+            checks.append((rel, "SKIP", "لسه ما اتولدش: أول فحص كامل بيكتبه (takeovers.py)، والصفحة بتشتغل من غير العلامة"))
+            continue
         paths.append(rel)
     # قاعدة التوارث: تشغيل الأمريكي مابيمسحش ملفات المصري — ولو لوحة مصر موجودة في الموقع،
     # شموعها لازم تكون منشورة كمان (كل workflow بيستبدل اللي هو مسؤول عنه بس)
