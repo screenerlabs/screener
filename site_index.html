@@ -2066,7 +2066,7 @@ async function analyzeOne() {
         const n = stocks.length;
         state.off1 = state.focus = null; state.tab = "all"; render();   /* render بيمسح القايمة، فالرسالة بتتكتب بعده */
         $("list").innerHTML = mk === "EGX" ? `<div class="empty"><b>${esc(t)}</b>${egxMiss(t, r)}</div>`
-          : `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}</div>`;
+          : `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}${delistOf(t, mk) ? dlBox(delistOf(t, mk)) : ""}</div>`;
         setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}`);
       }
       busy = false; lock(); $("one").value = "";
@@ -6235,7 +6235,7 @@ async function loadDelist() {
   /* كل سوق لوحده: ناخد أحدث قراية ناجحة ليه من النسختين */
   const at = (x, k) => Date.parse(x.checked?.[k] || "") || 0, out = { checked: {} };
   for (const x of [state.delist, ...got.map(g => g.value)]) for (const k of ["us", "egx"])
-    if (x && x[k] && x.checked && at(x, k) > at(out, k)) { out[k] = x[k]; out.checked[k] = x.checked[k]; }
+    if (x && x[k] && x.checked && (!out[k] || at(x, k) > at(out, k))) { out[k] = x[k]; out.checked[k] = x.checked[k]; }
   state.delist = out;
   document.querySelectorAll("#list .dls,#list .dlbox").forEach(e => e.remove()); delistMount();
 }
