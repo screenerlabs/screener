@@ -1,7 +1,7 @@
 {
 "checked": {
-"egx": "2026-12-30T21:07:59Z",
-"us": "2026-12-30T21:07:59Z"
+"egx": "2026-12-30T22:06:42Z",
+"us": "2026-12-30T22:06:42Z"
 },
 "days": 180,
 "egx": {
@@ -1220,6 +1220,17 @@
 "value"
 ]
 },
+"BRGGF": {
+"date": "2026-12-18",
+"ex": "Nasdaq",
+"kind": "voluntary",
+"level": "final",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1867834/000110465926139207/tm2632381d1_ex99-1.htm",
+"why": [
+"bid"
+]
+},
 "BRLS": {
 "date": "2026-12-08",
 "ex": "Nasdaq",
@@ -1978,6 +1989,14 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1430162/000095010326013642/dp252967_25.htm"
 },
 "CSTE": {
+"date": "2026-12-17",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1504379/000117891326005774/zk2636664.htm"
+},
+"CSTEQ": {
 "date": "2026-12-17",
 "ex": "Nasdaq",
 "kind": "delist",
@@ -4096,6 +4115,14 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000148/lvwr-20261210.htm"
 },
+"LVWRQ": {
+"date": "2026-12-16",
+"ex": "NYSE",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1898795/000189879526000148/lvwr-20261210.htm"
+},
 "LVWWQ": {
 "date": "2026-12-16",
 "ex": "NYSE",
@@ -5242,15 +5269,15 @@
 ]
 },
 "PTN": {
-"by": "2027-01-08",
-"date": "2026-11-25",
+"date": "2026-12-30",
 "ex": "Nasdaq",
 "kind": "notice",
 "level": "risk",
 "src": "SEC 8-K",
-"url": "https://www.sec.gov/Archives/edgar/data/911216/000149315226054237/form8-k.htm",
+"url": "https://www.sec.gov/Archives/edgar/data/911216/000149315226058843/form8-k.htm",
 "why": [
-"equity"
+"equity",
+"value"
 ]
 },
 "PULM": {
@@ -6007,18 +6034,6 @@
 "equity"
 ]
 },
-"SLND-WT": {
-"by": "2028-03-23",
-"date": "2026-12-28",
-"ex": "NYSE American",
-"kind": "notice",
-"level": "risk",
-"src": "SEC 8-K",
-"url": "https://www.sec.gov/Archives/edgar/data/1883814/000182912626013861/southland_8k.htm",
-"why": [
-"equity"
-]
-},
 "SLNH": {
 "by": "2027-05-18",
 "date": "2026-11-25",
@@ -6734,12 +6749,12 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1863006/000121390026081357/ea0299180-6k_valens.htm"
 },
 "VRNS": {
-"date": "2026-12-28",
+"date": "2026-12-30",
 "ex": "Nasdaq",
-"kind": "form25",
-"level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001222/primary_doc.xml"
+"kind": "merger",
+"level": "merger",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026134057/ea0316634-8k_varonis.htm"
 },
 "VSEE": {
 "date": "2026-08-04",
