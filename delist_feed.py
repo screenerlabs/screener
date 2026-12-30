@@ -71,6 +71,7 @@ class Pace:
 
 
 PACE = Pace()
+DUMP = None                     # ci/check_delist.py بيجمع فيه النصوص
 
 
 def sec_get(url, tries=3):
@@ -109,6 +110,21 @@ def reasons(text):
     return [k for k, rx in REASONS if re.search(rx, text, re.I)]
 
 
+SOFT = re.compile(r"\b(?:if|would|may|might|could|in the event|should the|no assurance|at that time|until such time|as a result of such)\b", re.I)
+APPEAL = re.compile(r"unless [^.]{0,80}(?:request|appeal)", re.I)
+DECIDED = re.compile(
+    r"determin\w+ (?:letter |notice )?(?:to |that [^.]{0,60}should be )(?:delist|commence|remove|suspend)|(?:decided|decision|elected|elects?) to (?:delist|commence proceedings|remove|suspend)|commenc\w+ (?:of )?(?:proceedings to delist|delisting proceedings)"
+    r"|(?:will be|was|were|has been|have been|is|are) (?:suspended|delisted|removed from listing)|scheduled (?:for|to be) delist|(?:will file|has filed|filed|intends to file|to file) (?:a |with [^.]{0,60})?(?:notification [^.]{0,60})?Form 25"
+    r"|(?:received|issued|receipt of) [^.]{0,120}(?:delist\w* determination|staff determination|determination (?:letter|to delist))|(?:is|are|now) subject to delisting", re.I)
+RELIEF = re.compile(r"(?:panel|staff|nasdaq|nyse|exchange)[^.]{0,120}(?:grant\w*|accept\w*|approv\w*)[^.]{0,160}(?:exception|extension|continued listing|plan|additional)", re.I)
+
+
+def decided(body):
+    """قرار شطب فعلي. «لو ما اتصلحتش ممكن يتشطب» كلام ثابت في كل إنذار، مش قرار."""
+    said = [x for x in re.split(r"(?<=[a-z0-9)\"])\. +(?=[A-Z(\"])", body) if DECIDED.search(x) and (APPEAL.search(x) or not SOFT.search(x))]
+    return bool(said)
+
+
 def classify(text, form="8-K"):
     """(النوع، الأسباب، آخر مهلة). None = مش خبر شطب."""
     body = item301(text) if form.startswith("8-K") else text[:12000]
@@ -139,8 +155,7 @@ def classify(text, form="8-K"):
             return "voluntary", why, None
     if has(r"(?<!not )(?<!if it )(?:has|have|had) (?:now |since )?regained compliance|(?:matter|matters) (?:is|are) now closed") and not has(r"is not in compliance|no longer (?:in compliance|satisf|meet)|still not|remains? (?:out of|not in)"):
         return "regained", why, None
-    if has(r"determin\w+ to (?:delist|commence proceedings to delist|remove)|commence(?:d)? proceedings to delist|delisting determination|staff determination|determination (?:letter|to delist)|"
-           r"will be (?:suspended|delisted)|trading (?:in|of) [^.]{0,80}(?:will be|was|has been) suspended|(?:file|filed|filing) a Form 25|scheduled for delisting"):
+    if decided(body) and not RELIEF.search(body):
         return "delist", why, by
     if has(r"not in compliance|no longer (?:in compliance|satisf|meet|compl)|(?:did|does|do) not (?:comply|meet|satisfy)|non-?compliance|noncompliance|below (?:the )?(?:minimum|compliance)|failed to (?:comply|maintain|regain|satisfy)|deficien|fallen below|below criteria"):
         if form.startswith("8-K") or has(r"received (?:a |an |the )?(?:\w+ ){0,6}(?:notice|notification|letter|determination)"):
@@ -199,6 +214,8 @@ def read_filing(r):
             ev.update(kind="form25", ex=exchange(plain(doc)))
     else:
         t = plain(doc)
+        if DUMP is not None:
+            DUMP[r["id"]] = [r["form"], r["date"], r["ciks"], ("Item 3.01 " + item301(t) if item301(t) else t)[:5000]]
         kind, why, by = classify(t, r["form"])
         ev.update(kind=kind, why=why, by=by, ex=exchange(item301(t) or t[:12000]))
     return {k: v for k, v in ev.items() if v or k == "kind"}
@@ -301,7 +318,7 @@ ALIAS = {
     "SINA": ["سيناء للمنجنيز"], "SNFI": ["سوهاج الوطنية للصناعات الغذائية"], "SMPP": ["الشروق الحديثة", "الشروق الحديثة للطباعة والتغليف"], "WATP": ["الحديثة للمواد العازلة"],
     "SUCE": ["السويس للأسمنت"], "TORA": ["أسمنت طرة", "طرة للأسمنت"], "PACH": ["البويات والصناعات الكيماوية", "باكين"], "NBKE": ["بنك الكويت الوطني"], "TANM": ["تنمية للاستثمار العقاري"],
 }
-EGX_NOT = re.compile(r"شطب (?:و\w+ )?(?:أسهم خزينة|أسهم الخزينة|السجل|قروض|ديون|مديوني|مخالف|سندات|صكوك|شهادات|تراخيص|ترخيص|القضي|الدعو|شركات? (?:وساطة|سمسرة))")
+EGX_NOT = re.compile(r"شطب (?:و\w+ )?(?:أسهم خزينة|أسهم الخزينة|السجل|قروض|ديون|مديوني|مخالف|مراقب|سندات|صكوك|شهادات|تراخيص|ترخيص|القضي|الدعو|شركات? (?:وساطة|سمسرة))")
 
 
 def norm(s):
@@ -344,7 +361,7 @@ def egx_kind(title):
         return "cancelled"
     if has(r"[إا]جباري"):
         return "mandatory" if not has(r"تجنب|مهلة|تهدد|مهدد|تحذر|إنذار") else "threat"
-    if has(r"تدرس|تناقش|تبحث|تقترح|دراسة|دعوة|مهلة|تهدد|مهدد|تحذر|إنذار|تجنب|تنفي"):
+    if has(r"تدرس|ترجئ|تؤجل|تأجيل|تتلقى|عرض استحواذ|تناقش|تبحث|تقترح|دراسة|دعوة|مهلة|تهدد|مهدد|تحذر|إنذار|تجنب|تنفي"):
         return "cancelled" if has(r"تنفي") else "threat" if has(r"مهلة|تهدد|مهدد|تحذر|إنذار|تجنب") else "study"
     if has(r"اختياري"):
         return "voluntary"
@@ -362,12 +379,12 @@ def egx_page(page):
             time.sleep(2)
 
 
-def egx_events(old, today, full=False):
-    """(الأحداث، اتقرا كله ولا لأ). full = أول مرة: لحد 6 شهور ورا. بعدها أول صفحتين بس."""
+def egx_events(old, today, back=1):
+    """(الأحداث، آخر صفحة قديمة اتقرت). الموقع بيرفض الطلبات الكتير ورا بعض: الصفحة الأولى كل مرة، وصفحتين لورا لحد 6 شهور. back = 0: خلصنا."""
     floor = (today - dt.timedelta(days=DAYS)).isoformat()
     seen = {e["id"]: e for e in old if e["id"].startswith("egx:") and e["date"] >= floor}
-    names, lost, done = egx_names(), [], False
-    for page in range(1, 13 if full else 3):
+    names, lost = egx_names(), []
+    for page in [1] + ([back + 1, back + 2] if back else []):
         try:
             rows = egx_page(page)
         except Exception as e:
@@ -384,14 +401,14 @@ def egx_events(old, today, full=False):
                 lost.append(x["title"])
                 continue
             seen["egx:" + x["link"]] = {"id": "egx:" + x["link"], "t": t, "date": date, "kind": kind, "url": x["link"], "title": x["title"], "src": x["source"]}
-        if not rows or rows[-1]["published"][:10] < floor:
-            done = True
-            break
-    else:
-        done = True
+        if page > 1:
+            back = 0 if not rows or rows[-1]["published"][:10] < floor or page >= 14 else page
+            if not back:
+                break
+        time.sleep(3)
     for x in dict.fromkeys(lost):
         log(f"::notice::خبر شطب مصري ما اتعرفش تكر شركته: {x}")
-    return list(seen.values()), done
+    return list(seen.values()), back
 
 
 def egx_current(events):
@@ -429,21 +446,20 @@ def main():
         for v in json.loads(sec_get("https://www.sec.gov/files/company_tickers.json")).values():
             tickers.setdefault(int(v["cik_str"]), []).append(str(v["ticker"]).upper())
         ev_us, ok = us_events(old, today, state.get("usThrough"))
-        us = us_current(ev_us, tickers)
+        if ok or ev_us:             # البحث وقع ومفيش سجل محفوظ: المنشور يفضل زي ما هو
+            us = us_current(ev_us, tickers)
         if ok:
             checked["us"], state["usThrough"] = stamp, today.isoformat()
     except Exception as e:
         log(f"::warning::أخبار الشطب الأمريكي ما اتقرتش: {str(e)[:100]}")
     try:
-        ev_eg, done = egx_events(old, today, not state.get("egxChecked"))
+        ev_eg, state["egxBack"] = egx_events(old, today, state.get("egxBack", 1))
         eg = egx_current(ev_eg)
         checked["egx"] = stamp
-        if done:
-            state["egxChecked"] = stamp
     except Exception as e:
         log(f"::warning::أخبار الشطب المصري ما اتقرتش: {str(e)[:100]}")
     save(OUT, {"checked": checked, "days": DAYS, "us": us, "egx": eg})
-    save(LOG, {"usThrough": state.get("usThrough"), "egxChecked": state.get("egxChecked"), "events": sorted(ev_us + ev_eg, key=lambda e: (e["date"], e["id"]))})
+    save(LOG, {"usThrough": state.get("usThrough"), "egxBack": state.get("egxBack", 1), "events": sorted(ev_us + ev_eg, key=lambda e: (e["date"], e["id"]))})
     n = {}
     for v in us.values():
         n[v["kind"]] = n.get(v["kind"], 0) + 1

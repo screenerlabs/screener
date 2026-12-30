@@ -46,6 +46,7 @@ mkdir -p "$SITE/data/api"
 cp data/premarket_log.json "$SITE/data/api/premarket_log.json" || echo "::notice::مفيش premarket_log.json في التشغيل ده"
 cp data/events.json "$SITE/data/api/events.json" || echo "::notice::مفيش events.json في التشغيل ده"
 cp data/news.json "$SITE/data/api/news.json" || echo "::notice::مفيش news.json في التشغيل ده"
+cp data/delist.json "$SITE/data/api/delist.json" || echo "::notice::مفيش delist.json في التشغيل ده"
 cp data/accuracy.json "$SITE/data/api/accuracy.json"      # plan_accuracy.py — تبويب «دقة السكرينر»
 # سجل التجميد المحفوظ في الريبو: بيتنشر مع كل بناء، والملف اللي الرن ده كتبه ما بيتلمسش
 mkdir -p "$SITE/data/freeze"
