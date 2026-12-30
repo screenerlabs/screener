@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T12:54:19Z",
+ "generated_at": "2026-12-30T13:59:08Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-29",
   "phase": "premarket",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T12:54:19Z"
+  "fetchedAt": "2026-12-30T13:59:08Z"
  },
- "updated": "2026-12-30T07:54:19.644908-05:00",
+ "updated": "2026-12-30T08:59:08.319066-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -245,24 +245,9 @@
       "at": "2026-12-24T13:12:05+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-23T13:21:46+00:00",
-     "headline": "Lindblad Expeditions To Add Two Expedition Ships Under 15-Year Charter Agreements, Boosting Cruise Capacity By More Than 25% Starting 2029",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64400309/lindblad-expeditions-add-two-expedition-ships-under-15-year-charter-agreements-boosting-cruise-capac",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الشركة هتضيف سفينتين بعقود إيجار 15 سنة، وده يزوّد السعة أكتر من 25%. بس الزيادة تبدأ في 2029، والعنوان مش بيقول تكلفة الإيجار.",
-      "why_en": "Two ships on 15-year charters will lift capacity by more than 25%. That only starts in 2029, and the headline does not give the charter cost.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-25T09:07:00+00:00",
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
@@ -549,7 +534,18 @@
      "at": "2026-12-30T12:00:00+00:00",
      "headline": "Rafael Holdings Announces Intention to Conduct Rights Offering of up to $12.0 Million of Units Consisting of Class B Common Stock and Warrants",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rafael-holdings-announces-intention-conduct-120000381.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rafael-holdings-announces-intention-conduct-120000381.html",
+     "ai": {
+      "imp": "high",
+      "dir": "down",
+      "why_ar": "الشركة ناوية تجمع لحد 12 مليون دولار ببيع أسهم جديدة وحقوق شراء للمساهمين. اللي مش هيشارك نسبته في الشركة هتقل.",
+      "why_en": "The company plans to raise up to $12 million by selling new shares and warrants to its shareholders. Holders who do not take part will own a smaller share.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "رافاييل هتدي كل مساهم حق يشتري وحدات بسعر متوقع 0.96 دولار. الوحدة فيها سهم جديد وحق شراء 0.75 سهم بعدين بسعر 1.06 دولار للسهم. الأسهم الجديدة بتقلل نصيب اللي ما يشاركش، وده اسمه تخفيف. الشركة كمان بتذكر شك كبير في قدرتها على الاستمرار وخطر شطب السهم من البورصة، فالفلوس مهمة ليها. مفيش حد أدنى للمبلغ ولا جهة ضامنة، والشروط محتاجة موافقة المجلس ومواعيد لسه ما اتحددتش.",
+      "more_en": "Rafael will give each holder a right to buy units at an expected $0.96. A unit is one new share plus a warrant, a right to buy 0.75 of a share later at $1.06 per share. New shares shrink the stake of holders who do not join in, which is called dilution. The company also cites substantial doubt about staying in business and a delisting risk, so the cash matters. There is no minimum amount and no backer, the board must still ratify the terms, and dates are not set.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-28T12:00:00+00:00",
@@ -711,7 +707,18 @@
      "at": "2026-12-30T07:03:03+00:00",
      "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
      "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html"
+     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "المقال عن أربع شركات معادن نادرة وأخبار تايلاند والصين، مش عن كريتيكال ميتالز لوحدها. تقييد الصين للتصدير لسه احتمال مش قرار.",
+      "why_en": "The story covers four rare earth companies and news from Thailand and China, not Critical Metals alone. Chinese export limits are still a possibility, not a decision.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "تايلاند طلبت من ميانمار توقف مناجم مشتبه إنها بتلوث الأنهار، والصين يُقال إنها بتدرس قيود أوسع على تصدير المعادن النادرة، وهي معادن بتدخل في المغناطيسات والإلكترونيات. نقص المعروض عادة بيزود الاهتمام بالمصادر البديلة. لكن مفيش قفل مناجم ولا قيود جديدة اتعلنت. عن كريتيكال ميتالز، المقال بيقول إنها مستهدفة أول تسليمات من مصنعها التجريبي في الربع الأول من 2027، ولسه محتاجة موافقة جرينلاند.",
+      "more_en": "Thailand asked Myanmar to halt mines suspected of polluting rivers, and China is reportedly weighing wider export limits on rare earths, metals used in magnets and electronics. Tighter supply usually raises interest in other sources. But no mine closures or new limits have been announced. On Critical Metals, the story says it targets first deliveries from its pilot plant in the first quarter of 2027, which still needs Greenland's approval.",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-29T19:57:25+00:00",
@@ -908,7 +915,18 @@
      "at": "2026-12-29T10:19:00+00:00",
      "headline": "iHuman Inc. Announces Third Quarter 2026 Unaudited Financial Results",
      "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ihuman-inc-announces-third-quarter-101900178.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ihuman-inc-announces-third-quarter-101900178.html",
+     "ai": {
+      "imp": "high",
+      "dir": "down",
+      "why_ar": "الشركة اتحولت لخسارة 17.8 مليون يوان بعد ربح 19.6 مليون من سنة. الإيرادات نزلت حوالي 12% والمستخدمين حوالي 18%.",
+      "why_en": "The company swung to a loss of RMB 17.8 million from a profit of RMB 19.6 million a year ago. Revenue fell about 12% and users about 18%.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "آي هيومان أعلنت نتايج الربع التالت من 2026. الإيرادات كانت 192.3 مليون يوان مقابل 218.4 مليون من سنة، وهامش الربح الإجمالي، يعني اللي بيفضل بعد التكلفة المباشرة، نزل من 67% لـ61.8%. نزول المستخدمين والإيرادات مع بعض بيبين ضعف في النشاط الأساسي. الإدارة بتقول إن الصرف على التطوير والذكاء الاصطناعي والتوسع برة ضغط على النتايج. الشركة معاها 971.2 مليون يوان سيولة، وما ادتش توقعات بالأرقام.",
+      "more_en": "iHuman reported results for the third quarter of 2026. Revenue was RMB 192.3 million, against 218.4 million a year ago, and gross margin, what is left after direct costs, fell from 67% to 61.8%. Users and revenue falling together point to weakness in the core business. Management says spending on development, AI and expansion abroad weighed on results. The company holds RMB 971.2 million in cash and short-term investments, and gave no numeric forecast.",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
@@ -923,13 +941,35 @@
      "at": "2026-12-30T07:51:00+00:00",
      "headline": "NGL Energy Partners (NGL) Soars 12.4%: Is Further Upside Left in the Stock?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ngl-energy-partners-ngl-soars-075100804.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ngl-energy-partners-ngl-soars-075100804.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "إن جي إل بتبيع نشاط نقل الخام بحوالي 500 مليون دولار عشان تقلل ديونها وتركز على خدمات المياه. وثبتت توقعات أرباحها التشغيلية.",
+      "why_en": "NGL is selling its crude oil transport business for about $500 million to cut debt and focus on water services. It kept its core profit forecast unchanged.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "الشركة أعلنت أربع صفقات، أهمها بيع خط أنابيب جراند ميسا، وبكده تخرج تقريبًا من نشاط نقل الخام. الفلوس هتروح لتقليل الديون وشراء حوالي 60% من وحدات ممتازة من الفئة D، ودي أوراق بتاخد توزيعات قبل الوحدات العادية. تقليل الالتزامات دي عادة بيخفف العبء على الشركة. الإدارة سابت توقع الأرباح قبل الفوايد والضرايب والإهلاك عند 735 إلى 745 مليون دولار. لكن المقال بيقول كمان إن المحللين خفضوا توقعاتهم لربح الوحدة آخر 30 يوم.",
+      "more_en": "The company announced four deals, mainly the sale of its Grand Mesa Pipeline, which takes it almost fully out of crude oil transport. The cash will cut debt and buy back about 60% of its Class D preferred units, which are paid before ordinary units. Shrinking such obligations usually eases the burden on a company. Management kept its forecast for profit before interest, tax and depreciation at $735-745 million. But the article also says analysts cut their earnings estimates over the last 30 days.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T23:31:17+00:00",
      "headline": "Why NGL Energy Partners Stock Soared 12% Higher Today",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-ngl-energy-partners-stock-233117733.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-ngl-energy-partners-stock-233117733.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الخبر عن بيع حصة في خط أنابيب جراند ميسا وأصول تابعة بحوالي 500 مليون دولار. الشركة هتسدد ديون وتركز على خدمات المياه.",
+      "why_en": "The story is about the sale of a stake in the Grand Mesa Pipeline and related assets for about $500 million. NGL will pay down debt and focus on water services.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "حسب المقال، إن جي إل باعت 34% من خط جراند ميسا ومعاه 3 محطات تخزين وعقود ومعدات، وبكده تخرج من نشاط نقل الخام. الفلوس هتستخدم في سداد ديون وشراء حوالي 60% من وحداتها الممتازة من الفئة D، وهي أوراق ليها أولوية في التوزيعات. ده ممكن يقوي المركز المالي، بس الشركة بتخسر كمان دخل النشاط اللي اتباع. اسم المشتري مش مذكور، والمقال وصفه بمشتري استراتيجي بس.",
+      "more_en": "According to the article, NGL sold 34% of the Grand Mesa Pipeline along with three storage terminals, contracts and equipment, which takes it out of crude oil transport. The money will repay debt and buy back about 60% of its Class D preferred units, which have priority for payouts. That can strengthen its finances, but it also gives up the income of the business sold. The buyer is not named, and is only described as a strategic buyer.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T21:01:30+00:00",
@@ -1017,33 +1057,86 @@
      "headline": "Wall Street looks for clues on next rate hike",
      "source": "CNBC_World",
      "link": "https://www.cnbc.com/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
-     "brief": "Stock futures are hovering above the flatline as the Santa rally loses steam and traders brace for the release of the Federal Reserve minutes."
+     "brief": "Stock futures are hovering above the flatline as the Santa rally loses steam and traders brace for the release of the Federal Reserve minutes.",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "السوق مستني محضر آخر اجتماع للفيدرالي عشان يفهم رفع الفايدة الجاي ممكن يكون إمتى. المحضر لسه ما طلعش وقت الخبر.",
+      "why_en": "Traders are waiting for the Federal Reserve's meeting minutes for hints on the next rate hike. The minutes were not out yet when this was written.",
+      "basis": "headline",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "محضر الفيدرالي هو ملخص مكتوب لمناقشات البنك المركزي الأمريكي في آخر اجتماع. المستثمرين بيقروه عشان يعرفوا الأعضاء شايفين الفايدة رايحة فين. الفايدة الأعلى عادة بتغلي القروض على الشركات وبتضغط على الأسهم. الملخص بيقول إن العقود الآجلة، يعني اتفاقات بتبين اتجاه السوق قبل الافتتاح، طالعة حاجة بسيطة، وإن موجة صعود آخر السنة بتهدى. محتوى المحضر لسه مش معروف.",
+      "more_en": "Fed minutes are a written summary of what US central bank officials discussed at their last meeting. Investors read them to learn where officials think interest rates are heading. Higher rates usually make borrowing dearer for companies and weigh on shares. The brief says futures, contracts that hint at the market's direction before it opens, are slightly up and the year-end rally is fading. What the minutes say is still unknown.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T11:15:43+00:00",
      "headline": "Wall St futures subdued as AI jitters persist; Fed minutes on tap - Reuters",
      "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العقود الآجلة الأمريكية هادية بسبب قلق من أسهم الذكاء الاصطناعي وانتظار محضر الفيدرالي. العنوان مش بيذكر أرقام ولا سبب القلق.",
+      "why_en": "US futures are subdued because of worries around AI and the wait for the Fed minutes. The headline gives no figures and does not explain the worries.",
+      "basis": "headline",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "العقود الآجلة بتدي فكرة عن مزاج السوق قبل الافتتاح، والعنوان بيوصفها بإنها هادية. فيه سببين مذكورين: قلق مستمر حوالين الذكاء الاصطناعي، وانتظار محضر الفيدرالي، وهو ملخص مناقشات البنك المركزي عن الفايدة. القلق من قطاع كبير زي ده ممكن يأثر على السوق كله لأن شركاته وزنها كبير في المؤشرات. العنوان مش بيقول إيه اللي سبب القلق ولا حجم الحركة.",
+      "more_en": "Futures give an idea of the market's mood before it opens, and the headline calls them subdued. It names two reasons: continuing worries about AI, and the wait for the Fed minutes, a summary of the central bank's talks on interest rates. Worries about AI can affect the whole market because the companies involved carry a large weight in the main indexes. The headline does not say what caused the worries or how big the move is.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T11:07:14+00:00",
      "headline": "Fed minutes to detail debate over inflation, longer-term economic changes",
      "source": "Investing_com",
-     "link": "https://www.investing.com/news/economy-news/fed-minutes-to-detail-debate-over-inflation-longerterm-economic-changes-5107207"
+     "link": "https://www.investing.com/news/economy-news/fed-minutes-to-detail-debate-over-inflation-longerterm-economic-changes-5107207",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "محضر الفيدرالي هيوضح خلاف الأعضاء حوالين التضخم وتغيرات الاقتصاد على المدى الطويل. ده تمهيد للمحضر مش المحضر نفسه.",
+      "why_en": "The Fed minutes are due to show officials' debate over inflation and longer-term economic changes. This is a preview, not the minutes themselves.",
+      "basis": "headline",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "الفيدرالي هو البنك المركزي الأمريكي، ومحضره بيلخص اللي اتقال في آخر اجتماع. العنوان بيقول إنه هيعرض النقاش عن التضخم، يعني سرعة ارتفاع الأسعار، وعن تغيرات أطول مدى في الاقتصاد. النقاش ده مهم لأن التضخم العالي عادة بيخلي البنك المركزي يرفع الفايدة أو يسيبها عالية، وده بيأثر على الأسهم كلها. العنوان مش بيقول أنهي رأي هو الأقوى.",
+      "more_en": "The Federal Reserve is the US central bank, and its minutes summarise what was said at the last meeting. The headline says they will show the debate on inflation, meaning how fast prices rise, and on longer-term changes in the economy. This matters because high inflation usually leads a central bank to raise rates or keep them high, which affects all shares. The headline does not say which view is stronger.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T01:20:02+00:00",
      "headline": "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
      "source": "Nasdaq",
      "link": "https://www.nasdaq.com/articles/wednesdays-fed-minutes-could-set-tone-stock-market-heading-2027",
-     "brief": "Key PointsThe Fed's minutes could show how many officials want faster hikes after December's unanimous quarter-point increase."
+     "brief": "Key PointsThe Fed's minutes could show how many officials want faster hikes after December's unanimous quarter-point increase.",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "الفيدرالي رفع الفايدة ربع نقطة بالإجماع في ديسمبر، والمحضر ممكن يبين كام عضو عايز رفع أسرع. النتيجة لسه مش معروفة.",
+      "why_en": "The Fed raised rates by a quarter point unanimously in December, and the minutes could show how many officials want faster hikes. The answer is not known yet.",
+      "basis": "headline",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "في ديسمبر أعضاء الفيدرالي وافقوا كلهم على رفع الفايدة ربع نقطة مئوية. المحضر، وهو ملخص مناقشات الاجتماع، ممكن يوضح كام واحد منهم عايز يرفع أسرع. لو العدد كبير، ده عادة بيتقري كإشارة لفايدة أعلى، وده بيزود تكلفة القروض وبيضغط على تقييم الأسهم. ولو العدد قليل فالقلق ممكن يقل. الكلام عن إن المحضر هيحدد مزاج السوق في 2027 رأي الكاتب.",
+      "more_en": "In December all Fed officials voting backed a quarter-point rate rise. The minutes, a summary of the meeting's discussion, could show how many of them want to move faster. A large number is usually read as a sign of higher rates, which raise borrowing costs and weigh on share valuations. A small number could ease that worry. The idea that the minutes will set the market's tone for 2027 is the writer's opinion.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T21:52:00+00:00",
      "headline": "A 65-Year-Old Invested $200 a Month in the S&P 500 for 40 Years, Starting in 1987. Dave Ramsey’s Math Says $2.5 Million. The Market Averaged 12% and He Still Came Up $1.1 Million Short",
      "source": "Yahoo_Finance",
      "link": "https://247wallst.com/investing/2026/12/29/a-65-year-old-invested-200-a-month-in-the-sp-500-for-40-years-starting-in-1987-dave-ramseys-math-says-2-5-million-the-market-averaged-12-and-he-still-came-up-1-1-million-short/?.tsrc=rss",
-     "brief": "Dave Ramsey says $200 a month from 25 to 65 makes about $2.5 million. A saver who did it in the S&P 500 from January 1987 has about $1.4 million, in 40 years when the market averaged 12%."
+     "brief": "Dave Ramsey says $200 a month from 25 to 65 makes about $2.5 million. A saver who did it in the S&P 500 from January 1987 has about $1.4 million, in 40 years when the market averaged 12%.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن الادخار الشهري في مؤشر S&P 500 على 40 سنة، ومقارنة بين رقم متوقع ورقم فعلي. مفيش حدث جديد يخص السوق.",
+      "why_en": "An opinion piece about saving monthly in the S&P 500 for 40 years, comparing a promised total with the real one. It holds no new market event.",
+      "basis": "headline",
+      "at": "2026-12-30T13:12:28+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T19:17:00+00:00",
@@ -1132,58 +1225,114 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-30T12:55:53Z"
+   "checked": "2026-12-30T14:00:44Z"
   },
   "MARKET-EGX": {
    "items": [
+    {
+     "at": "2026-12-30T13:41:48+00:00",
+     "headline": "نيجيريا تخطط لإنفاق 50 مليار دولار في 2027 وسط تحديات الديون والتضخم",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/30/2017107",
+     "brief": "أعلن الرئيس النيجيري بولا تينوبو، أن بلاده تعتزم إنفاق 69.4 تريليون نايرا، ما يعادل 50.1 مليار دولارٍ، خلال عام 2027، وفقًا لمشروع الموازنة الذي عرضه أمام الجمعية الوطنية، استنادًا إلى متوسط سعرٍ للنفط يبلغ 74 دولارًا للبرميل، وإنتاجٍ يوميٍ قدره 1.9 مليون برميلٍ. وتتوقع الموازنة تسجيل عجزٍ ماليٍ يعادل 4.95% من الناتج المحلي الإجمالي، مع…"
+    },
     {
      "at": "2026-12-30T09:42:26+00:00",
      "headline": "“أموك” تستهدف ربح 2.55 مليار جنيه بموازنة 2027",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/30/2017035",
-     "brief": "وافق مجلس إدارة شركة الإسكندرية للزيوت المعدنية \"أموك\"، على الموازنة التخطيطية لعام 2027، بمستهدف ربح 2.554 مليار جنيه، بزيادة 22% مقارنةً بمستهدف العام المالي الجاري 2026 البالغ 2.099 مليار جنيه."
+     "brief": "وافق مجلس إدارة شركة الإسكندرية للزيوت المعدنية \"أموك\"، على الموازنة التخطيطية لعام 2027، بمستهدف ربح 2.554 مليار جنيه، بزيادة 22% مقارنةً بمستهدف العام المالي الجاري 2026 البالغ 2.099 مليار جنيه.",
+     "ai": {
+      "imp": "low",
+      "dir": "none",
+      "why_ar": "أموك مستهدفة ربح 2.55 مليار جنيه في موازنة 2027، أعلى 22% من مستهدف 2026. ده هدف مش نتيجة، ويخص شركة واحدة مش السوق كله.",
+      "why_en": "AMOC targets a 2027 profit of EGP 2.55 billion, 22% above its 2026 target. This is a goal, not a result, and concerns one company rather than the whole market.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "مجلس إدارة أموك، شركة الزيوت المعدنية، وافق على موازنة 2027، وهي خطة الشركة للسنة. الخطة فيها مبيعات 50.8 مليار جنيه مقابل 44.89 مليار مستهدفة في 2026، واستثمارات بحوالي 788 مليون جنيه أغلبها آلات ومعدات. المقارنة هنا بين هدف وهدف، مش بأرباح اتحققت فعلاً. الموازنات بتبين توقعات الإدارة، والنتيجة ممكن تطلع أعلى أو أقل. وتأثير الخبر على البورصة ككل محدود.",
+      "more_en": "The board of AMOC, a mineral oils company, approved its 2027 budget, which is its plan for the year. It includes sales of EGP 50.8 billion, against a 2026 target of 44.89 billion, and about EGP 788 million of investment, mostly machinery. The comparison is between two targets, not with profits already earned. Budgets show what management expects, and actual results can come in higher or lower. The effect on the exchange as a whole is limited.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T09:33:21+00:00",
      "headline": "3 يناير.. نهاية تلقي أوامر بيع أسهم “مصر لتأمينات الحياة” لصندوق استقرار السهم",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/30/2017033",
-     "brief": "كشفت إدارة البورصة، أن يوم الأحد الموافق 3 يناير 2027 سيكون آخر موعد لتلقي أوامر البائعين الراغبين في عرض أسهمهم لصالح حساب استقرار سعر سهم شركة \"مصر لتأمينات الحياة\"."
+     "brief": "كشفت إدارة البورصة، أن يوم الأحد الموافق 3 يناير 2027 سيكون آخر موعد لتلقي أوامر البائعين الراغبين في عرض أسهمهم لصالح حساب استقرار سعر سهم شركة \"مصر لتأمينات الحياة\".",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ميعاد إداري: 3 يناير آخر يوم لتلقي أوامر البيع لحساب استقرار سهم مصر لتأمينات الحياة، بعد 30 يوم من بداية تداوله.",
+      "why_en": "An administrative date: 3 January is the last day for sell orders to the Misr Life Insurance price stabilisation account, 30 days after trading began.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T09:25:42+00:00",
      "headline": "“تعليم” تشتري 115 ألف سهم خزينة",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/30/2017029",
-     "brief": "اشترت شركة تعليم لخدمات الإدارة، 115 ألف سهم خزينة خلال جلسة أمس الثلاثاء."
+     "brief": "اشترت شركة تعليم لخدمات الإدارة، 115 ألف سهم خزينة خلال جلسة أمس الثلاثاء.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تعليم اشترت 115 ألف سهم من أسهمها، وده رقم صغير قدام خطتها المعلنة لحد 22.02 مليون سهم. إشعار يخص شركة واحدة.",
+      "why_en": "Taaleem bought 115,000 of its own shares, a small number next to its stated plan of up to 22.02 million. It is a notice about one company.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T09:13:27+00:00",
      "headline": "“العربية للأصول” تبيع 47.33 مليون سهم خزينة",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/30/2017017",
-     "brief": "كشفت الشركة العربية لإدارة وتطوير الأصول، عن بيع 47.33 مليون سهم خزينة بجلسة أمس الثلاثاء."
+     "brief": "كشفت الشركة العربية لإدارة وتطوير الأصول، عن بيع 47.33 مليون سهم خزينة بجلسة أمس الثلاثاء.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "العربية لإدارة وتطوير الأصول باعت 47.33 مليون سهم خزينة، يعني أسهم كانت الشركة نفسها مالكاها. إشعار يخص شركة واحدة مش السوق.",
+      "why_en": "Arab Company for Asset Management and Development sold 47.33 million treasury shares, meaning its own shares that it held. It concerns one company, not the market.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T08:58:25+00:00",
      "headline": "17 يناير.. نهاية حق توزيع الأسهم المجانية لـ”النعيم العقارية”",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/30/2017014",
-     "brief": "قررت مجموعة النعيم العقارية القابضة، أن ينتهي الحق في توزيع الأسهم المجانية الناتجة عن زيادة رأس مال الشركة بإغلاق جلسة 17 يناير 2027."
+     "brief": "قررت مجموعة النعيم العقارية القابضة، أن ينتهي الحق في توزيع الأسهم المجانية الناتجة عن زيادة رأس مال الشركة بإغلاق جلسة 17 يناير 2027.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ميعاد توزيع أسهم مجانية للنعيم العقارية: آخر يوم للحق 17 يناير، بواقع 0.081 سهم لكل سهم. إشعار إداري لشركة واحدة.",
+      "why_en": "A date for Naeem Real Estate's free shares: the right ends on 17 January, at 0.081 of a share for each share held. It is one company's administrative notice.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T08:51:24+00:00",
      "headline": "11 يناير.. نهاية حق توزيع 5 جنيهات لسهم “العامة للصوامع”",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/30/2017010",
-     "brief": "قررت الشركة العامة للصوامع والتخزين، أن ينتهي الحق في التوزيع النقدي بقيمة 5 جنيهات لسهم الشركة بإغلاق جلسة 11 يناير 2027."
-    },
-    {
-     "at": "2026-12-30T08:42:17+00:00",
-     "headline": "“المهندس للتأمين” تستهدف ربح 394.2 مليون جنيه بموازنة 2027",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/30/2017007",
-     "brief": "اعتمد مجلس إدارة شركة المهندس للتأمين الموازنة التقديرية للعام 2027، بمستهدف ربح 394.2 مليون جنيه."
+     "brief": "قررت الشركة العامة للصوامع والتخزين، أن ينتهي الحق في التوزيع النقدي بقيمة 5 جنيهات لسهم الشركة بإغلاق جلسة 11 يناير 2027.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ميعاد توزيع نقدي للعامة للصوامع: آخر يوم للحق 11 يناير، والـ5 جنيه هتتصرف على قسطين في 14 يناير و14 فبراير.",
+      "why_en": "A cash dividend date for General Silos: the right ends on 11 January, and the EGP 5 will be paid in two parts on 14 January and 14 February.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T18:58:32+00:00",
@@ -1237,7 +1386,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-30T12:55:53Z"
+   "checked": "2026-12-30T14:00:44Z"
   }
  }
 }
