@@ -509,6 +509,7 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 .qgo{border:0;background:none;color:var(--ink);padding:0;width:24px;height:44px;display:grid;place-items:center;cursor:pointer}
 .qw{margin:6px 0 0 4px;padding:3px 10px;border:1px solid light-dark(#e8a06c,#a5501a);border-radius:8px;background:light-dark(#fff0e4,#3a1d08);color:light-dark(#a33200,#ffa56b);font-size:12px;font-weight:600;line-height:1.5;text-align:center}
 .qw.d{border-color:light-dark(#e59a9e,#8e2830);background:light-dark(#fde8e9,#3a0f14);color:light-dark(#b3161f,#ffb3b3)}.qw.u{border-color:light-dark(#7cc792,#1c7d34);background:light-dark(#e3f6e8,#0b3315);color:var(--up)}
+.tko{display:block;margin:6px 0 0 4px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--warn) 60%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--ink);font-size:12px;line-height:1.6;text-decoration:none;overflow-wrap:anywhere}.tko b{font-weight:600}.tko bdi{font-variant-numeric:tabular-nums}.tko small{display:block;font-size:11px;color:var(--mute)}.tko u{text-underline-offset:3px}.qo>.tko{margin:0 0 10px;padding:9px 12px;font-size:13.5px}.qo>.tko small{font-size:12px}
 .qs{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;margin:6px 0 6px 4px;padding:4px 10px;border:1px solid var(--pl);border-radius:8px;background:var(--soft);font-size:12px;line-height:1.5}.qs b{font-size:14px;font-variant-numeric:tabular-nums}.qs em{font-style:normal;font-size:11px;color:var(--mute)}
 .qs .qcb{flex:none;height:26px;border:1px solid color-mix(in srgb,#ff6a13 55%,var(--pl));border-radius:8px;background:var(--card);color:light-dark(#b03600,#ff9a5c);font:600 11px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:0 9px;cursor:pointer;position:relative}.qs .qcb::after{content:"";position:absolute;inset:-9px 0}
 .qs.me{border-color:#ff6a13;background:color-mix(in srgb,#ff6a13 9%,var(--card))}
@@ -1490,7 +1491,7 @@ async function wakeUp() {
   _hiddenAt = 0;
   await pollBoard();                          /* لو فيه نسخة أحدث من الصفحة نفسها بيتنقل عليها */
   if (!busy) hydratePicks();
-  loadNews(); loadEvents();
+  loadNews(); loadEvents(); loadTakeovers();
   render(); dayFreshen();                     /* الصفحة ممكن تكون نايمة من امبارح: قايمة الجاينرز القديمة تتشال وتتفحص تاني */
   if (away > 600000) requestRefresh(false);   /* غاب أكتر من 10 دقايق = فتحة جديدة: نطلب فحص زي أول فتح */
 }
@@ -3811,6 +3812,30 @@ async function loadEvents() {
     const j = await fetch(dataURL("data/api/events.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.json());
     if (j && j.stocks) { state.events = j; try { render(); } catch (e) {} }
   } catch (e) {}
+}
+
+/* صفقات الاستحواذ المعلنة (takeovers.py من إفصاحات SEC): علامة تحذير بس، مش بتغيّر درجة ولا خطة */
+async function loadTakeovers() {
+  try {
+    const j = await fetch(dataURL("data/api/takeovers.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    if (j && j.stocks) { state.takeovers = j; try { render(); } catch (e) {} }
+  } catch (e) {}
+}
+/* d = rowData: السعر وهدف الخطة. full = الكارت المفتوح */
+function takeoverHTML(d, full) {
+  const j = isEG() ? null : state.takeovers, v = j && j.stocks[d.t];
+  if (!v) return full && j && j.unread && j.unread[d.t] ? `<div class="tko">${L("فيه إفصاح عند SEC ممكن يكون عن صفقة استحواذ، ولسه ما اتقراش: غير متاح.", "An SEC filing that may be about a takeover has not been read yet: unavailable.")}</div>` : "";
+  const p = n(v.price), usd = v.currency === "USD", px = n(d.px), cvr = v.plus ? L(" + مبلغ مشروط", " + a contingent payment") : "";
+  const at = p == null ? "" : `<bdi dir="ltr">${usd ? "$" + p.toFixed(2) : esc(v.currency) + " " + p.toFixed(2)}</bdi>${cvr}`;
+  const head = p != null ? L(`عليه عرض استحواذ بـ ${at} للسهم`, `Takeover offer at ${at} a share`)
+    : v.target ? L("عليه عرض استحواذ. سعر العرض: غير متاح", "Takeover offer. Offer price: unavailable")
+    : L("الشركة طرف في صفقة اندماج أو استحواذ. سعر العرض: غير متاح", "The company is part of a merger or takeover. Offer price: unavailable");
+  const gap = p != null && usd && px > 0 ? (p / px - 1) * 100 : null, more = [];
+  if (gap != null) more.push(L(`العرض ${gap >= 0 ? "أعلى" : "أقل"} من السعر الحالي بـ <bdi dir="ltr">${Math.abs(gap).toFixed(1)}%</bdi>`, `The offer is <bdi>${Math.abs(gap).toFixed(1)}%</bdi> ${gap >= 0 ? "above" : "below"} the current price`));
+  if (gap != null && d.plan && d.plan.t > p) more.push(`<b>${L("هدف الخطة أعلى من سعر العرض", "The plan target is above the offer price")}</b>`);
+  if (full) more.push(L(`المصدر: إفصاح ${esc(v.form)} عند SEC بتاريخ <bdi>${esc(v.filed)}</bdi>`, `Source: SEC filing ${esc(v.form)} of <bdi>${esc(v.filed)}</bdi>`));
+  const body = `<b>⚠ ${head}</b>${more.length ? `<small>${more.join(" · ")}</small>` : ""}`, u = safeUrl(v.url);
+  return full && u ? `<a class="tko" href="${esc(u)}" target="_blank" rel="noopener">${body}<u>${L("افتح الإفصاح", "Open the filing")}</u></a>` : `<div class="tko">${body}</div>`;
 }
 
 /* طلب واحد في نفس الوقت: كذا مكان بينادي في أول ثواني، واللوحة الأمريكي 270 كيلو. ولو السوق اتبدّل، تحميل السوق اللي فات بيتلغي */
@@ -6383,7 +6408,7 @@ function rowHTML(d) {
     ${p ? cell(d.draft ? L("دخول مبدئي", "Draft entry") : L("الدخول", "Entry"), `<b>${num(p.e)}</b>`) + cell(L("الهدف", "Target"), `<b class="up">${num(p.t)}</b>`) + cell(L("الوقف", "Stop"), `<b class="down">${num(p.s)}</b>`)
       : `<div class="qno" dir="${LANG === "en" ? "ltr" : "rtl"}"><b>${d.off ? L("الصفقة اتلغت", "Trade cancelled") : L("مفيش خطة", "No plan")}</b><span>${esc(d.why || "")}</span></div>`}
     <button type="button" class="qgo" data-qopen aria-label="${L("تفاصيل", "Details for")} ${esc(d.t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l9 9-9 9"/></svg></button></div>
-    ${d.brk || ""}${d.mv || ""}${d.calc ? qCalcHTML(d) : ""}<div class="q2${p ? "" : " two"}"><a href="${tvLink(d.t, cfg().mkt, d.iv)}" target="_blank" rel="noopener">${TV_MARK}<span>TradingView</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h16v-6M14 3h7v7M21 3l-10 10"/></svg></a>
+    ${takeoverHTML(d)}${d.brk || ""}${d.mv || ""}${d.calc ? qCalcHTML(d) : ""}<div class="q2${p ? "" : " two"}"><a href="${tvLink(d.t, cfg().mkt, d.iv)}" target="_blank" rel="noopener">${TV_MARK}<span>TradingView</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h16v-6M14 3h7v7M21 3l-10 10"/></svg></a>
     ${p && d.paper ? `<button type="button" class="qp" ${d.paper}>${L("صفقة تجريبية", "Paper trade")}</button>` : `<button type="button" data-qopen>${L("كل التفاصيل", "All details")}</button>`}
     ${p ? `<span class="qg">${L("المكسب", "Gain")} <b dir="ltr">${cash(p.gain, "+", p.t)}</b></span><span class="ql">${L("الخسارة", "Loss")} <b dir="ltr">${cash(p.loss, "-", p.s)}</b></span>` : ""}</div>`;
 }
@@ -6392,12 +6417,17 @@ function rowMount() {
   if (QO && QO.key !== qKey()) QO = null;
   const open = QO && state.tab !== "trades" ? picks.find(e => askTicker(e) === QO.t) : null;
   for (const el of picks) {
-    if (el === open) { el.classList.remove("qd"); el.classList.add("qo"); el.querySelector(":scope>.q")?.remove(); continue; }
+    if (el === open) {
+      el.classList.remove("qd"); el.classList.add("qo"); el.querySelector(":scope>.q")?.remove(); el.querySelector(":scope>.tko")?.remove();
+      let d = null; try { d = rowData(el); } catch (e) { console.error(e); }
+      if (d) el.insertAdjacentHTML("afterbegin", takeoverHTML(d, true));
+      continue;
+    }
     if (el.querySelector(":scope>.q")) continue;
     let d = null; try { d = rowData(el); } catch (e) { console.error(e); }
     if (!d) continue;   /* صف مش معروف: الكارت الكامل بيفضل ظاهر زي ما هو */
     const q = document.createElement("div"); q.className = "q"; q.innerHTML = rowHTML(d);
-    el.classList.remove("qo"); el.classList.add("qd"); el.prepend(q);
+    el.querySelector(":scope>.tko")?.remove(); el.classList.remove("qo"); el.classList.add("qd"); el.prepend(q);
   }
   list.querySelectorAll(".qh").forEach(e => { if (!open) e.classList.remove("qh"); });
   const back = list.querySelector("[data-qback]");   /* زرار «قائمتي» ليه رسمه الخاص */
@@ -6751,7 +6781,7 @@ applyStatic();
 
 try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
-try { setTimeout(function () { loadEvents(); }, 1200); } catch (e) {}
+try { setTimeout(function () { loadEvents(); loadTakeovers(); }, 1200); } catch (e) {}
 try { setTimeout(function () { loadNews(); }, 1600); } catch (e) {}
 try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); setTimeout(loadNews, 900); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);

@@ -65,3 +65,7 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python3 ci/check_takeovers.py
+      - name: False marks across the published board
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python3 ci/check_takeovers.py --board
