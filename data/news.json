@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T15:50:03Z",
+ "generated_at": "2026-12-30T16:47:44Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-30",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T15:50:03Z"
+  "fetchedAt": "2026-12-30T16:47:44Z"
  },
- "updated": "2026-12-30T10:50:03.247768-05:00",
+ "updated": "2026-12-30T11:47:44.358682-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -24,12 +24,12 @@
    "note": "no news in the last 7 days",
    "name": "Edwards Lifesciences Corporation"
   },
-  "KIM": {
+  "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
+   "name": "Payoneer Global Inc."
   },
   "TW": {
    "items": [],
@@ -44,6 +44,36 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
+  },
+  "CB": {
+   "items": [
+    {
+     "at": "2026-12-29T19:36:23+00:00",
+     "headline": "Chubb names new VP for AI liability and cyber insurance",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
+      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T19:36:23+00:00",
+   "note": null,
+   "name": "Chubb Limited"
+  },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
   },
   "WTRG": {
    "items": [
@@ -75,35 +105,12 @@
    "note": "no news in the last 7 days",
    "name": "Omega Healthcare Investors, Inc."
   },
-  "CB": {
-   "items": [
-    {
-     "at": "2026-12-29T19:36:23+00:00",
-     "headline": "Chubb names new VP for AI liability and cyber insurance",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
-      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T19:36:23+00:00",
-   "note": null,
-   "name": "Chubb Limited"
-  },
-  "CURB": {
+  "KIM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
+   "name": "Kimco Realty Corporation"
   },
   "ADC": {
    "items": [],
@@ -112,12 +119,12 @@
    "note": "no news in the last 7 days",
    "name": "Agree Realty Corporation"
   },
-  "UDR": {
+  "CURB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
+   "name": "Curbline Properties Corp."
   },
   "RPRX": {
    "items": [
@@ -143,6 +150,13 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
+  "UDR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "UDR, Inc."
+  },
   "CTRE": {
    "items": [],
    "count": 0,
@@ -157,19 +171,19 @@
    "note": "no news in the last 7 days",
    "name": "Brookfield Asset Management Ltd."
   },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
   "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
+  },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
   },
   "QGEN": {
    "items": [],
@@ -205,6 +219,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Cousins Properties Incorporated"
+  },
+  "TRV": {
+   "items": [
+    {
+     "at": "2026-12-25T07:06:12+00:00",
+     "headline": "The Travelers Companies, Inc. (0R03.L) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9qM0dZSTdiNEtnRUU0eXZBR1M3MGFxNkM4RWRlZE9PRXlpM3RvbGRQZ0JLQUM1cG00RkVyU2lPb2tUTHgyTTV0bC1FOUJsMlBEWTRDc09jMTBtSFJJN3REWDFMM2oxRG1FUUdKTURn?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T07:06:12+00:00",
+   "note": null,
+   "name": "The Travelers Companies, Inc."
   },
   "AMH": {
    "items": [],
@@ -246,6 +274,13 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
   "REG": {
    "items": [],
    "count": 0,
@@ -253,12 +288,28 @@
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
   },
-  "NNN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NNN REIT, Inc."
+  "LIND": {
+   "items": [
+    {
+     "at": "2026-12-25T09:07:00+00:00",
+     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
+      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T09:07:00+00:00",
+   "note": null,
+   "name": "Lindblad Expeditions Holdings, Inc."
   },
   "VRTX": {
    "items": [
@@ -284,65 +335,6 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "LIND": {
-   "items": [
-    {
-     "at": "2026-12-25T09:07:00+00:00",
-     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
-      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T16:01:25+00:00",
-     "headline": "Lindblad sets plans to expand its fleet with the buyout looming",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686126-lindblad-sets-plans-to-expand-its-fleet-with-the-buyout-looming?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "الشركة عندها خطط تكبّر أسطولها في وقت فيه صفقة استحواذ قريبة. العنوان مش بيقول تكلفة التوسع ولا شروط الصفقة.",
-      "why_en": "The company plans to expand its fleet while a buyout is approaching. The headline gives neither the cost of the expansion nor the buyout terms.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-25T09:07:00+00:00",
-   "note": null,
-   "name": "Lindblad Expeditions Holdings, Inc."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
   "DXCM": {
    "items": [],
    "count": 0,
@@ -357,12 +349,12 @@
    "note": "no news in the last 7 days",
    "name": "Dominion Energy, Inc."
   },
-  "VMRK": {
+  "AME": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "AvalonBay Communities, Inc."
+   "name": "AMETEK, Inc."
   },
   "HST": {
    "items": [],
@@ -371,42 +363,19 @@
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
   },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
-      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
-  },
-  "BMRN": {
+  "AM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
+   "name": "Antero Midstream Corporation"
   },
-  "HON": {
+  "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Honeywell International Inc."
+   "name": "ZTO Express (Cayman) Inc."
   },
   "OKE": {
    "items": [
@@ -432,26 +401,12 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
-  "OGE": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "BNL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Broadstone Net Lease, Inc."
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "PAYX": {
    "items": [
@@ -516,12 +471,91 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
+      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "BNL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Broadstone Net Lease, Inc."
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sotera Health Company"
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
   "NBIX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Neurocrine Biosciences, Inc."
+  },
+  "WPC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "W. P. Carey Inc."
+  },
+  "NNN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NNN REIT, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [
@@ -547,12 +581,12 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "CHD": {
+  "HLT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
+   "name": "Hilton Worldwide Holdings Inc."
   },
   "HALO": {
    "items": [],
@@ -561,19 +595,12 @@
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
   },
-  "OPCH": {
+  "DUK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "HLT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Hilton Worldwide Holdings Inc."
+   "name": "Duke Energy Corporation"
   },
   "EMR": {
    "items": [
@@ -597,19 +624,26 @@
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
   },
-  "DUK": {
+  "MFC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
+   "name": "Manulife Financial Corporation"
   },
-  "HIG": {
+  "BBVA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Hartford Insurance Group, Inc."
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
+  },
+  "AQN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Algonquin Power & Utilities Corp."
   },
   "SARO": {
    "items": [],
@@ -641,12 +675,105 @@
    "note": null,
    "name": "Incyte Corporation"
   },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "GGG": {
+   "items": [
+    {
+     "at": "2026-12-29T22:15:00+00:00",
+     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T22:15:00+00:00",
+   "note": null,
+   "name": "Graco Inc."
+  },
+  "CZR": {
+   "items": [
+    {
+     "at": "2026-12-24T17:39:00+00:00",
+     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
+      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
+      "basis": "headline",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T17:39:00+00:00",
+   "note": null,
+   "name": "Caesars Entertainment, Inc."
+  },
+  "HOMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Home BancShares, Inc."
+  },
+  "SN": {
+   "items": [
+    {
+     "at": "2026-12-23T22:52:23+00:00",
+     "headline": "Why Did SharkNinja Stock Fall?",
+     "source": "Yahoo_Finance",
+     "link": "https://www.trefis.com/stock/sn/articles/638073/why-did-sharkninja-stock-fall/2026-12-23?.tsrc=rss",
+     "brief": "SharkNinja stock fell 6.9% on Tuesday, December 22, while the S&P 500 slipped 0.4%. On the same day, the Food and Drug Administration said it was evaluating two of the company's LED face masks over safety concerns. What matters for an owner is whether the drop was SharkNinja's alone."
+    },
+    {
+     "at": "2026-12-23T21:38:00+00:00",
+     "headline": "SharkNinja, Inc. Investigation Notice: Levi & Korsinsky Notifies Investors of Pending Investigation Into SharkNinja, Inc. (SN) - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQSDdRN0RTcHpta0UyUHRjSHBWbFlBZndGTERqMm14QlZxVWt6YnJEb0IxcDlZc3E4T3hzSHZhUFJCM3BIaVlyMFo1VDh3aUJKUXhXM2pOX2hXbkRZVUJZbjByd2ZTX3YtUFZrc2NNcnN5UzFMWl9wNkpxTGVCZXdJRWFGSl9BX1ZsbW9MR1BITmEyem0yN1lSUHRQTHhST3pqQTRUZUJ2eHRCME1ad24ydWpmUTdBVDNrWFJ5a05RblF4enAtY3N0NEFwdjFOMmo1bjN4LV9sZGdBbkZlSEZna3VrTHdyem41YVozZzhaYjBKcFpZUWZXQWdBQ1NrUFNIcnNSRA?oc=5"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-23T22:52:23+00:00",
+   "note": null,
+   "name": "SharkNinja, Inc."
+  },
   "DOC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
+  },
+  "AMX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "América Móvil, S.A.B. de C.V."
+  },
+  "AEP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Electric Power Company, Inc."
+  },
+  "LNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Alliant Energy Corporation"
   },
   "ALH": {
    "items": [],
@@ -663,8 +790,29 @@
    "name": "Jupiter Neurosciences, Inc.",
    "gainer": true
   },
+  "DFLI": {
+   "items": [
+    {
+     "at": "2026-12-30T12:30:00+00:00",
+     "headline": "Dragonfly Energy Prevails in Key Court Ruling as Will Prowse's Anti-SLAPP Motion Is Denied",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/articles/dragonfly-energy-prevails-key-court-123000245.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-30T12:30:00+00:00",
+   "note": null,
+   "name": "Dragonfly Energy Holdings Corp",
+   "gainer": true
+  },
   "CYCU": {
    "items": [
+    {
+     "at": "2026-12-30T15:30:16+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016547.html"
+    },
     {
      "at": "2026-12-30T13:47:10+00:00",
      "headline": "Cycurion Secures Three-Year Medicaid Support Subcontract Expected to Generate $7.8 Million",
@@ -678,39 +826,18 @@
      "link": "https://finance.yahoo.com/healthcare/articles/cycurion-secures-three-medicaid-technology-132000489.html"
     }
    ],
-   "count": 2,
-   "newest": "2026-12-30T13:47:10+00:00",
+   "count": 3,
+   "newest": "2026-12-30T15:30:16+00:00",
    "note": null,
    "name": "Cycurion, Inc.",
    "gainer": true
   },
-  "AUC": {
+  "NWGL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "ATIF Holdings Limited",
-   "gainer": true
-  },
-  "AKAN": {
-   "items": [
-    {
-     "at": "2026-12-30T15:30:16+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016547.html"
-    },
-    {
-     "at": "2026-12-30T11:50:30+00:00",
-     "headline": "Top Premarket Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115030150.html"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-30T15:30:16+00:00",
-   "note": null,
-   "name": "Akanda Corp.",
+   "name": "CL Workshop Group Limited",
    "gainer": true
   },
   "APWC": {
@@ -728,41 +855,20 @@
    "name": "Asia Pacific Wire & Cable Corpo",
    "gainer": true
   },
+  "AUC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "ATIF Holdings Limited",
+   "gainer": true
+  },
   "NWCL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "newcleo plc",
-   "gainer": true
-  },
-  "LANV": {
-   "items": [
-    {
-     "at": "2026-12-28T21:39:41+00:00",
-     "headline": "Lanvin Group to Implement 1-For-20 Reverse Stock Split",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lanvin-group-implement-1-20-213941829.html"
-    },
-    {
-     "at": "2026-12-28T21:00:00+00:00",
-     "headline": "Lanvin Group Announces 1-for-20 Share Consolidation",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lanvin-group-announces-1-20-210000161.html"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-28T21:39:41+00:00",
-   "note": null,
-   "name": "Lanvin Group Holdings Limited",
-   "gainer": true
-  },
-  "CHSN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Chanson International Holding",
    "gainer": true
   },
   "GCTS": {
@@ -788,6 +894,14 @@
    "name": "Waton Financial Limited",
    "gainer": true
   },
+  "LEE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lee Enterprises, Incorporated",
+   "gainer": true
+  },
   "FOIL": {
    "items": [],
    "count": 0,
@@ -796,12 +910,12 @@
    "name": "Londian Wason New Energy Tech I",
    "gainer": true
   },
-  "CNF": {
+  "SKIL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "CNFinance Holdings Limited",
+   "name": "Skillsoft Corp.",
    "gainer": true
   },
   "BB": {
@@ -829,6 +943,27 @@
    "newest": "2026-12-30T15:30:34+00:00",
    "note": null,
    "name": "BlackBerry Limited",
+   "gainer": true
+  },
+  "EBON": {
+   "items": [
+    {
+     "at": "2026-12-29T20:53:36+00:00",
+     "headline": "Erste Upgrades Broadcom Stock to Buy as Contracted Revenue Reaches $186 Billion",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/erste-upgrades-broadcom-stock-buy-205336179.html"
+    },
+    {
+     "at": "2026-12-29T18:22:55+00:00",
+     "headline": "Broadcom Stock Scored an Upgrade From Erste Group as AI Sales Explode",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-stock-scored-upgrade-erste-182255470.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-29T20:53:36+00:00",
+   "note": null,
+   "name": "Ebang International Holdings In",
    "gainer": true
   },
   "ALLT": {
@@ -985,7 +1120,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-30T15:52:27Z"
+   "checked": "2026-12-30T16:51:19Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1128,7 +1263,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-30T15:52:27Z"
+   "checked": "2026-12-30T16:51:19Z"
   }
  }
 }
