@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T18:23:45Z",
+ "generated_at": "2026-12-30T19:24:58Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-30",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T18:23:45Z"
+  "fetchedAt": "2026-12-30T19:24:58Z"
  },
- "updated": "2026-12-30T13:23:45.971798-05:00",
+ "updated": "2026-12-30T14:24:58.385440-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -17,13 +17,6 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "EW": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Edwards Lifesciences Corporation"
-  },
   "VLTO": {
    "items": [],
    "count": 0,
@@ -31,12 +24,63 @@
    "note": "no news in the last 7 days",
    "name": "Veralto Corporation"
   },
+  "EW": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Edwards Lifesciences Corporation"
+  },
   "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Payoneer Global Inc."
+  },
+  "TW": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Tradeweb Markets Inc."
+  },
+  "OHI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Omega Healthcare Investors, Inc."
+  },
+  "CB": {
+   "items": [
+    {
+     "at": "2026-12-29T19:36:23+00:00",
+     "headline": "Chubb names new VP for AI liability and cyber insurance",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
+      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T19:36:23+00:00",
+   "note": null,
+   "name": "Chubb Limited"
+  },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
   },
   "WTRG": {
    "items": [
@@ -61,20 +105,6 @@
    "note": null,
    "name": "Essential Utilities, Inc."
   },
-  "OHI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Omega Healthcare Investors, Inc."
-  },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
   "KIM": {
    "items": [],
    "count": 0,
@@ -82,12 +112,19 @@
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
   },
-  "UDR": {
+  "ADC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
+   "name": "Agree Realty Corporation"
+  },
+  "CURB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Curbline Properties Corp."
   },
   "CUBE": {
    "items": [],
@@ -120,19 +157,19 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
+  "UDR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "UDR, Inc."
+  },
   "BAM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Brookfield Asset Management Ltd."
-  },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
   },
   "FAST": {
    "items": [],
@@ -162,12 +199,49 @@
    "note": "no news in the last 7 days",
    "name": "Qiagen N.V."
   },
-  "REXR": {
+  "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Rexford Industrial Realty, Inc."
+   "name": "Maplebear Inc."
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
+  "LIND": {
+   "items": [
+    {
+     "at": "2026-12-25T09:07:00+00:00",
+     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
+      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T09:07:00+00:00",
+   "note": null,
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
   },
   "JNJ": {
    "items": [
@@ -196,6 +270,30 @@
    "note": null,
    "name": "Johnson & Johnson"
   },
+  "VRTX": {
+   "items": [
+    {
+     "at": "2026-12-27T22:36:02+00:00",
+     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
+     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
+      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T22:36:02+00:00",
+   "note": null,
+   "name": "Vertex Pharmaceuticals Incorporated"
+  },
   "ZBH": {
    "items": [
     {
@@ -222,12 +320,26 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "AMH": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
+   "name": "BILL Holdings, Inc."
+  },
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
+  },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
   },
   "DXCM": {
    "items": [],
@@ -235,6 +347,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
+  },
+  "AME": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AMETEK, Inc."
   },
   "GMAB": {
    "items": [
@@ -258,48 +377,6 @@
    "newest": "2026-12-28T12:38:00+00:00",
    "note": null,
    "name": "Genmab A/S"
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
-  },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "MOD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Modexus Solutions, Inc."
-  },
-  "D": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
   },
   "OKE": {
    "items": [
@@ -339,12 +416,26 @@
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
   },
+  "REXR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Rexford Industrial Realty, Inc."
+  },
   "AM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
+  },
+  "RDN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Radian Group Inc."
   },
   "PAYX": {
    "items": [
@@ -386,6 +477,27 @@
    "note": null,
    "name": "Paychex, Inc."
   },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
+  },
+  "PEG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Public Service Enterprise Group Incorporated"
+  },
+  "CUZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cousins Properties Incorporated"
+  },
   "BNL": {
    "items": [],
    "count": 0,
@@ -399,6 +511,27 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sotera Health Company"
+  },
+  "WPC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "W. P. Carey Inc."
+  },
+  "NNN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NNN REIT, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [
@@ -424,54 +557,33 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
-  },
-  "PEG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
-  },
-  "WPC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "W. P. Carey Inc."
-  },
-  "NNN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NNN REIT, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "BMBL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Bumble Inc."
-  },
   "HLT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
+  },
+  "ARMK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Aramark"
   },
   "EMR": {
    "items": [
@@ -499,20 +611,6 @@
    "note": null,
    "name": "Emerson Electric Co."
   },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "ARMK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Aramark"
-  },
   "BNY": {
    "items": [],
    "count": 0,
@@ -526,6 +624,73 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "StandardAero, Inc."
+  },
+  "CZR": {
+   "items": [
+    {
+     "at": "2026-12-24T17:39:00+00:00",
+     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
+      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
+      "basis": "headline",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T17:39:00+00:00",
+   "note": null,
+   "name": "Caesars Entertainment, Inc."
+  },
+  "HOMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Home BancShares, Inc."
+  },
+  "AQN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Algonquin Power & Utilities Corp."
+  },
+  "INCY": {
+   "items": [
+    {
+     "at": "2026-12-24T05:21:01+00:00",
+     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
+      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
+      "basis": "headline",
+      "at": "2026-12-24T13:12:05+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T05:21:01+00:00",
+   "note": null,
+   "name": "Incyte Corporation"
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
   },
   "GGG": {
    "items": [
@@ -549,13 +714,6 @@
    "newest": "2026-12-29T22:15:00+00:00",
    "note": null,
    "name": "Graco Inc."
-  },
-  "AQN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Algonquin Power & Utilities Corp."
   },
   "SN": {
    "items": [
@@ -598,70 +756,12 @@
    "note": null,
    "name": "SharkNinja, Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
   "DOC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
-  },
-  "COLB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
-  },
-  "CZR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:39:00+00:00",
-     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
-      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
-      "basis": "headline",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T17:39:00+00:00",
-   "note": null,
-   "name": "Caesars Entertainment, Inc."
-  },
-  "CCEP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Coca-Cola Europacific Partners PLC"
-  },
-  "DUK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
-  },
-  "AEP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Electric Power Company, Inc."
   },
   "VIK": {
    "items": [],
@@ -670,20 +770,6 @@
    "note": "no news in the last 7 days",
    "name": "Viking Holdings Ltd"
   },
-  "AWK": {
-   "items": [
-    {
-     "at": "2026-12-28T21:55:00+00:00",
-     "headline": "American Water Charitable Foundation Announces Final Wave of 2026 State Strategic Impact Grants in Virginia Totaling $28,000 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPT0ZnWHFGMEdRazRKSFZMemtSQUxjMktia01XeEhHYWY5cEstZkh2cV9KclZtSlNNNTk5Y0JIeHFvTzltaXZQX2g3MXJwOTlZQjVEdmRZN2hITUtWQTd2LTFhWkRnSjVybVZiU3dPbVphLTdsVVRkNUNoem5GQ191ZWtqM2NfY01rQlc4OW5xelNScTRpVkkta0ZiYzlFMUVkMlE3bWNiTWZPdHB6LXZySkFmeHlJV3NnLTdyRVRwZ2J1VWx5WkhkYzloZ09CZlg4YkQwVkx4ckcyamRLN3JwWjdQTlFLOXJqSXFCY1M3TE9rM2tmR2pWS0RfcENfSE9RM1VVWnVEZmFLeklw?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:55:00+00:00",
-   "note": null,
-   "name": "American Water Works Company, Inc."
-  },
   "LNT": {
    "items": [],
    "count": 0,
@@ -691,60 +777,12 @@
    "note": "no news in the last 7 days",
    "name": "Alliant Energy Corporation"
   },
-  "KRG": {
+  "ALH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Kite Realty Group Trust"
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "AVAH": {
-   "items": [
-    {
-     "at": "2026-12-29T10:48:03+00:00",
-     "headline": "Aveanna Healthcare Holdings shares are trading higher after the company announced its inclusion in the S&P SmallCap 600 Index from January 5, 2027.",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/quote/AVAH"
-    },
-    {
-     "at": "2026-12-28T22:24:49+00:00",
-     "headline": "Aveanna Healthcare Will Replace Centerspace In The S&P SmallCap 600 Effective Prior To The Opening Of Trading On Tuesday, January 5",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64468697/aveanna-healthcare-will-replace-centerspace-s-p-smallcap-600-effective-prior-opening-trading-tuesday"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-29T10:48:03+00:00",
-   "note": null,
-   "name": "Aveanna Healthcare Holdings Inc."
-  },
-  "ISRG": {
-   "items": [
-    {
-     "at": "2026-12-24T05:33:28+00:00",
-     "headline": "Apollo Hospitals in Bengaluru completes over 100 robotic-assisted surgeries using da Vinci 5 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOVGFicmtlY0tKUW9GczZiZlVIR1ZvNE10SGUzV3oxMUNGcWEyYlh4S2tCR1E5UEtyME9mcTJVd3phZkFlV05VRjVTeHp5WVF2YUpnQ1hhemMtUVNzd3A3NGlnTU9yMm4wYVdmM1h5bmhCbTJqMlRiOUVtMzJTZTV0WnFQMVByT0lEVDZNQ2cycGVQdXB6SWNDYkdvVl81bW43X3hROGU5eXNQcFd0VGdHd3dDblI2MW5NX2FLVkpmNTNaalJyS0RzaDh5U2RDWHpHYmp5VGN1d2tqTGNXTS1KQXpuNU1fZw?oc=5"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T05:33:28+00:00",
-   "note": null,
-   "name": "Intuitive Surgical, Inc."
-  },
-  "MET": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MetLife, Inc."
+   "name": "Alliance Laundry Holdings Inc."
   },
   "JUNS": {
    "items": [],
@@ -756,6 +794,12 @@
   },
   "DFLI": {
    "items": [
+    {
+     "at": "2026-12-30T19:12:37+00:00",
+     "headline": "Top Midday Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-191237918.html"
+    },
     {
      "at": "2026-12-30T12:30:00+00:00",
      "headline": "Dragonfly Energy Prevails in Key Court Ruling as Will Prowse's Anti-SLAPP Motion Is Denied",
@@ -774,18 +818,10 @@
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-30T12:30:00+00:00",
+   "count": 2,
+   "newest": "2026-12-30T19:12:37+00:00",
    "note": null,
    "name": "Dragonfly Energy Holdings Corp",
-   "gainer": true
-  },
-  "NWGL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "CL Workshop Group Limited",
    "gainer": true
   },
   "CYCU": {
@@ -846,6 +882,14 @@
    "name": "Cycurion, Inc.",
    "gainer": true
   },
+  "NWGL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "CL Workshop Group Limited",
+   "gainer": true
+  },
   "APWC": {
    "items": [
     {
@@ -870,14 +914,6 @@
    "name": "Asia Pacific Wire & Cable Corpo",
    "gainer": true
   },
-  "AUC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "ATIF Holdings Limited",
-   "gainer": true
-  },
   "HSCS": {
    "items": [],
    "count": 0,
@@ -886,20 +922,12 @@
    "name": "HeartSciences Inc.",
    "gainer": true
   },
-  "NWCL": {
+  "AUC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "newcleo plc",
-   "gainer": true
-  },
-  "INLF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "INLIF LIMITED",
+   "name": "ATIF Holdings Limited",
    "gainer": true
   },
   "WTF": {
@@ -916,6 +944,30 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Skillsoft Corp.",
+   "gainer": true
+  },
+  "NWCL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "newcleo plc",
+   "gainer": true
+  },
+  "CHSN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Chanson International Holding",
+   "gainer": true
+  },
+  "RGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Regencell Bioscience Holdings L",
    "gainer": true
   },
   "GCTS": {
@@ -942,22 +994,6 @@
    "newest": "2026-12-29T11:55:00+00:00",
    "note": null,
    "name": "GCT Semiconductor Holding, Inc.",
-   "gainer": true
-  },
-  "CNF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "CNFinance Holdings Limited",
-   "gainer": true
-  },
-  "CHSN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Chanson International Holding",
    "gainer": true
   },
   "BB": {
@@ -1011,19 +1047,53 @@
    "note": "no news in the last 4 days",
    "name": "Lee Enterprises, Incorporated",
    "gainer": true
-  },
-  "POAS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Phaos Technology Holdings (Caym",
-   "gainer": true
   }
  },
  "market": {
   "MARKET-US": {
    "items": [
+    {
+     "at": "2026-12-30T19:13:50+00:00",
+     "headline": "Fed Minutes: A Couple Of Officials Saw Merit In Half-Point Hike",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/government/26/12/64515319/fed-minutes-couple-officials-saw-merit-half-point-hike"
+    },
+    {
+     "at": "2026-12-30T19:13:22+00:00",
+     "headline": "Fed Minutes: Most Officials Said Progress On Lowering Inflation Had Stalled",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/government/26/12/64515299/fed-minutes-most-officials-said-progress-lowering-inflation-had-stalled"
+    },
+    {
+     "at": "2026-12-30T19:12:54+00:00",
+     "headline": "Fed Minutes: Almost All Officials Said Further Rate Hikes Likely Appropriate",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/government/26/12/64515280/fed-minutes-almost-all-officials-said-further-rate-hikes-likely-appropriate"
+    },
+    {
+     "at": "2026-12-30T19:05:56+00:00",
+     "headline": "Almost all Fed monetary policy committee participants see more rate hikes likely",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/economy-news/almost-all-fed-monetary-policy-committee-participants-see-more-rate-hikes-likely-5107723"
+    },
+    {
+     "at": "2026-12-30T19:01:43+00:00",
+     "headline": "FOMC Minutes: Officials Don't See Financial Conditions As Restrictive Overall",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64514929/fomc-minutes-officials-don-t-see-financial-conditions-restrictive-overall"
+    },
+    {
+     "at": "2026-12-30T19:01:25+00:00",
+     "headline": "FOMC Minutes: Many Officials Worried Elevated Inflation Could Become Entrenched",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64514910/fomc-minutes-many-officials-worried-elevated-inflation-could-become-entrenched"
+    },
+    {
+     "at": "2026-12-30T19:01:03+00:00",
+     "headline": "Fed Minutes: Officials Said Labor Market Close To Maximum Employment",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64514881/fed-minutes-officials-said-labor-market-close-maximum-employment"
+    },
     {
      "at": "2026-12-30T15:26:54+00:00",
      "headline": "Santa Rally Meets S&P 500 Death Cross for the First Time Ever: Here's What Could Happen Next",
@@ -1075,131 +1145,10 @@
       "more_en": "The Chicago PMI is a monthly survey asking firms in the area about orders, output and hiring. Above 50 means activity is growing, below 50 means it is shrinking. A reading of 53.9 shows growth, but weaker than expected. The market effect is not settled: slower growth can raise worries about company profits, but it can also ease pressure for higher interest rates. The headline does not give last month's figure or the reason for the miss.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T11:43:20+00:00",
-     "headline": "Wall Street looks for clues on next rate hike",
-     "source": "CNBC_World",
-     "link": "https://www.cnbc.com/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
-     "brief": "Stock futures are hovering above the flatline as the Santa rally loses steam and traders brace for the release of the Federal Reserve minutes.",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "السوق مستني محضر آخر اجتماع للفيدرالي عشان يفهم رفع الفايدة الجاي ممكن يكون إمتى. المحضر لسه ما طلعش وقت الخبر.",
-      "why_en": "Traders are waiting for the Federal Reserve's meeting minutes for hints on the next rate hike. The minutes were not out yet when this was written.",
-      "basis": "headline",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "محضر الفيدرالي هو ملخص مكتوب لمناقشات البنك المركزي الأمريكي في آخر اجتماع. المستثمرين بيقروه عشان يعرفوا الأعضاء شايفين الفايدة رايحة فين. الفايدة الأعلى عادة بتغلي القروض على الشركات وبتضغط على الأسهم. الملخص بيقول إن العقود الآجلة، يعني اتفاقات بتبين اتجاه السوق قبل الافتتاح، طالعة حاجة بسيطة، وإن موجة صعود آخر السنة بتهدى. محتوى المحضر لسه مش معروف.",
-      "more_en": "Fed minutes are a written summary of what US central bank officials discussed at their last meeting. Investors read them to learn where officials think interest rates are heading. Higher rates usually make borrowing dearer for companies and weigh on shares. The brief says futures, contracts that hint at the market's direction before it opens, are slightly up and the year-end rally is fading. What the minutes say is still unknown.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T11:15:43+00:00",
-     "headline": "Wall St futures subdued as AI jitters persist; Fed minutes on tap - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "العقود الآجلة الأمريكية هادية بسبب قلق من أسهم الذكاء الاصطناعي وانتظار محضر الفيدرالي. العنوان مش بيذكر أرقام ولا سبب القلق.",
-      "why_en": "US futures are subdued because of worries around AI and the wait for the Fed minutes. The headline gives no figures and does not explain the worries.",
-      "basis": "headline",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "العقود الآجلة بتدي فكرة عن مزاج السوق قبل الافتتاح، والعنوان بيوصفها بإنها هادية. فيه سببين مذكورين: قلق مستمر حوالين الذكاء الاصطناعي، وانتظار محضر الفيدرالي، وهو ملخص مناقشات البنك المركزي عن الفايدة. القلق من قطاع كبير زي ده ممكن يأثر على السوق كله لأن شركاته وزنها كبير في المؤشرات. العنوان مش بيقول إيه اللي سبب القلق ولا حجم الحركة.",
-      "more_en": "Futures give an idea of the market's mood before it opens, and the headline calls them subdued. It names two reasons: continuing worries about AI, and the wait for the Fed minutes, a summary of the central bank's talks on interest rates. Worries about AI can affect the whole market because the companies involved carry a large weight in the main indexes. The headline does not say what caused the worries or how big the move is.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T11:07:14+00:00",
-     "headline": "Fed minutes to detail debate over inflation, longer-term economic changes",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/economy-news/fed-minutes-to-detail-debate-over-inflation-longerterm-economic-changes-5107207",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "محضر الفيدرالي هيوضح خلاف الأعضاء حوالين التضخم وتغيرات الاقتصاد على المدى الطويل. ده تمهيد للمحضر مش المحضر نفسه.",
-      "why_en": "The Fed minutes are due to show officials' debate over inflation and longer-term economic changes. This is a preview, not the minutes themselves.",
-      "basis": "headline",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "الفيدرالي هو البنك المركزي الأمريكي، ومحضره بيلخص اللي اتقال في آخر اجتماع. العنوان بيقول إنه هيعرض النقاش عن التضخم، يعني سرعة ارتفاع الأسعار، وعن تغيرات أطول مدى في الاقتصاد. النقاش ده مهم لأن التضخم العالي عادة بيخلي البنك المركزي يرفع الفايدة أو يسيبها عالية، وده بيأثر على الأسهم كلها. العنوان مش بيقول أنهي رأي هو الأقوى.",
-      "more_en": "The Federal Reserve is the US central bank, and its minutes summarise what was said at the last meeting. The headline says they will show the debate on inflation, meaning how fast prices rise, and on longer-term changes in the economy. This matters because high inflation usually leads a central bank to raise rates or keep them high, which affects all shares. The headline does not say which view is stronger.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T01:20:02+00:00",
-     "headline": "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/wednesdays-fed-minutes-could-set-tone-stock-market-heading-2027",
-     "brief": "Key PointsThe Fed's minutes could show how many officials want faster hikes after December's unanimous quarter-point increase.",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "الفيدرالي رفع الفايدة ربع نقطة بالإجماع في ديسمبر، والمحضر ممكن يبين كام عضو عايز رفع أسرع. النتيجة لسه مش معروفة.",
-      "why_en": "The Fed raised rates by a quarter point unanimously in December, and the minutes could show how many officials want faster hikes. The answer is not known yet.",
-      "basis": "headline",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "في ديسمبر أعضاء الفيدرالي وافقوا كلهم على رفع الفايدة ربع نقطة مئوية. المحضر، وهو ملخص مناقشات الاجتماع، ممكن يوضح كام واحد منهم عايز يرفع أسرع. لو العدد كبير، ده عادة بيتقري كإشارة لفايدة أعلى، وده بيزود تكلفة القروض وبيضغط على تقييم الأسهم. ولو العدد قليل فالقلق ممكن يقل. الكلام عن إن المحضر هيحدد مزاج السوق في 2027 رأي الكاتب.",
-      "more_en": "In December all Fed officials voting backed a quarter-point rate rise. The minutes, a summary of the meeting's discussion, could show how many of them want to move faster. A large number is usually read as a sign of higher rates, which raise borrowing costs and weigh on share valuations. A small number could ease that worry. The idea that the minutes will set the market's tone for 2027 is the writer's opinion.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T21:52:00+00:00",
-     "headline": "A 65-Year-Old Invested $200 a Month in the S&P 500 for 40 Years, Starting in 1987. Dave Ramsey’s Math Says $2.5 Million. The Market Averaged 12% and He Still Came Up $1.1 Million Short",
-     "source": "Yahoo_Finance",
-     "link": "https://247wallst.com/investing/2026/12/29/a-65-year-old-invested-200-a-month-in-the-sp-500-for-40-years-starting-in-1987-dave-ramseys-math-says-2-5-million-the-market-averaged-12-and-he-still-came-up-1-1-million-short/?.tsrc=rss",
-     "brief": "Dave Ramsey says $200 a month from 25 to 65 makes about $2.5 million. A saver who did it in the S&P 500 from January 1987 has about $1.4 million, in 40 years when the market averaged 12%.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن الادخار الشهري في مؤشر S&P 500 على 40 سنة، ومقارنة بين رقم متوقع ورقم فعلي. مفيش حدث جديد يخص السوق.",
-      "why_en": "An opinion piece about saving monthly in the S&P 500 for 40 years, comparing a promised total with the real one. It holds no new market event.",
-      "basis": "headline",
-      "at": "2026-12-30T13:12:28+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T19:17:00+00:00",
-     "headline": "Wells Fargo revamps S&P 500 price target for 2027",
-     "source": "Yahoo_Finance",
-     "link": "https://www.thestreet.com/investing/stocks/wells-fargo-revamps-sp-500-price-target-2027?.tsrc=rss",
-     "brief": "One stubborn headwind could limit easy stock gains.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "بنك ويلز فارجو عدّل توقعه لمؤشر S&P 500 لسنة 2027. العنوان مش بيقول رفعه ولا خفضه، والملخص بيحذر من عامل ممكن يحد من المكاسب.",
-      "why_en": "Wells Fargo changed its 2027 target for the S&P 500. The headline does not say if it went up or down, and the brief warns of a headwind that could limit gains.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "more_ar": "بنك ويلز فارجو عدّل الرقم اللي متوقع يوصله مؤشر S&P 500 في 2027. المؤشر ده بيقيس أداء حوالي 500 شركة أمريكية كبيرة. البنوك بتراجع التوقعات دي كل فترة، وهي رأي مش حدث حصل في السوق. الملخص بيقول إن فيه عامل ضغط مستمر ممكن يحد من المكاسب السهلة، من غير ما يسميه. الرقم الجديد واتجاه التعديل مش مذكورين.",
-      "more_en": "Wells Fargo changed the level it expects the S&P 500 to reach in 2027. That index tracks about 500 large US companies. Banks revise these targets regularly, and they are opinions, not market events. The brief says one stubborn headwind could limit easy gains, but does not name it. The new number and the direction of the change are not given.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T15:30:26+00:00",
-     "headline": "Dallas Fed Services Revenues For December 3.0 Vs 4.5 Prior",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64478688/dallas-fed-services-revenues-december-3-0-vs-4-5-prior",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "مؤشر إيرادات شركات الخدمات في مسح فرع البنك المركزي الأمريكي في دالاس نزل لـ3.0 في ديسمبر من 4.5. النمو أبطأ، بس ده رقم منطقة واحدة.",
-      "why_en": "The Dallas Fed's services revenue index slipped to 3.0 in December from 4.5. That points to slower growth, but it covers only one region.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "فرع البنك المركزي الأمريكي في دالاس بيسأل الشركات كل شهر عن شغلها. مؤشر إيرادات شركات الخدمات نزل لـ3.0 في ديسمبر بعد 4.5. في المسوح دي الرقم فوق الصفر معناه غالبًا إن الشركات اللي إيراداتها زادت أكتر من اللي قلت، يعني لسه فيه نمو بس أبطأ. تأثيره على السوق مش واضح، لأن التباطؤ ممكن يقلل ضغط الأسعار وممكن يقلل أرباح الشركات. الخبر ما قالش المتوقع كان كام ولا سبب النزول.",
-      "more_en": "The Dallas branch of the US central bank surveys companies every month. Its services revenue index fell to 3.0 in December from 4.5. In surveys like this, a number above zero usually means more firms saw revenue rise than fall, so there is still growth, only slower. The effect on the market is unclear: slower growth can ease price pressure, but it can also hurt profits. The headline does not give the expected number or the reason for the drop.",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-30T18:26:25Z"
+   "checked": "2026-12-30T19:28:32Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1360,7 +1309,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-30T18:26:25Z"
+   "checked": "2026-12-30T19:28:33Z"
   }
  }
 }
