@@ -21,6 +21,7 @@ import re
 FILE = os.path.join("data", "api", "takeovers.json")
 RULE = 1                 # بيزيد لما قراية النص تتغير، فالإفصاحات المحفوظة تتقري من جديد
 LOOKBACK = 365
+TENDER_DAYS = 120        # عرض SC 14D9 بيبقى مفتوح أسابيع وكل مد ليه بيتقدم بتعديل. ساكت أكتر من كده = خلص
 KEEP_HOURS = 96          # زي filings.json: قراية أقدم من كده بتتشال
 MAX_DOCS = 60            # إفصاحات جديدة في الرن الواحد. الباقي في الرن اللي بعده
 MAX_FAILS = 4
@@ -29,12 +30,14 @@ DEAL = re.compile(r"^(PREM14[AC]|DEFM14[AC]|SC ?14D9C?|SC ?13E3|SCHEDULE 14D9C?|
 TENDER = re.compile(r"14D9")
 ANNOUNCE_DAYS = 2        # DEFA14A بيتقدم مع الـ8-K أو بعده بيوم
 
-MONEY = r"(US\$|\$|€|EUR|USD|Euro)\s?(\d{1,4}(?:,\d{3})?(?:\.\d{1,2})?)(?![\d,]*\d|\s?(?:million|billion|thousand|[mb]n\b))"
+MONEY = r"(US\$|\$|€|EUR|USD|Euro)\s?(\d{1,4}(?:,\d{3})?(?:\.\d{1,2})?)(?![\d,]*\d|\.\d|\s?(?:million|billion|thousand|[mb]n\b))"
 PRICE = re.compile(MONEY, re.I)
+# الصيغة النهائية للي المساهم هياخده. خلفية الصفقة بتحكي عروض قديمة أكتر من السعر النهائي (CCC: 7.55 قبل 7.75)
+FINAL = re.compile(r"(?:right|entitled) to receive\b[^$€]{0,140}$|(?:will|would) (?:each )?receive\b[^$€]{0,60}$", re.I)
 GETS = re.compile(r"(right|entitled) to receive|will receive|would receive|to receive|converted into|offer price|merger consideration|acquire[ds]?|purchase price of|tender offer", re.I)
 PER = re.compile(r"per\s+(?:[\w.&'’-]+\s+){0,5}?shares?\b|for each (?:[\w.&'’-]+\s+){0,6}?shares?\b|each (?:[\w.&'’-]+\s+){0,6}?shares?\b|per-share|a share\b", re.I)
 RAISED = re.compile(r"from\s+" + MONEY + r"[^.$€]{0,60}?\bto\s+" + MONEY, re.I)
-MIXED = re.compile(r"^[^.;]{0,90}?\b(?:and|plus)\b[^.;]{0,60}?(?:\d*\.\d{3,}|exchange ratio|fraction of|shares? of)", re.I)
+MIXED = re.compile(r"^[^.;]{0,60}?(?:\b(?:and|plus)|\+)\s+(?!less\b)(?:[\w()]+\s+){0,4}?(?:\d*\.\d{3,}|exchange ratio|fraction of|(?:validly issued|newly issued|number of) )", re.I)
 CVR = re.compile(r"contingent value right|\bCVRs?\b", re.I)
 NOT_OFFER = re.compile(r"par value|closing (?:sale |stock |share )?price|traded|trading price|termination fee|exercise price|volume.weighted|dividend|52.week|range of|implied", re.I)
 MERGER = re.compile(r"agreement and plan of merger|merger agreement|business combination agreement|transaction agreement|take.?over|tender offer", re.I)
@@ -72,6 +75,8 @@ def filings_of(rec, today):
     adds = [_day(r["filed"]) for r in rows if r["form"] == "DEFA14A"]
     out = []
     for r in rows:
+        if re.search(r"14D9(/A)?$", r["form"]) and r["filed"] < (today - dt.timedelta(days=TENDER_DAYS)).isoformat():
+            continue
         if DEAL.match(r["form"]):
             out.append(dict(r, why="deal"))
         elif r["form"].startswith("8-K") and re.search(r"\b1\.01\b", r["items"]):
@@ -95,41 +100,40 @@ def _num(s):
 
 
 def offer(text):
-    """(السعر، العملة، فيه CVR، سبب عدم السعر). السعر بيرجع بس لو نقدي ومكتوب صراحة إنه لكل سهم."""
-    votes, plus, mixed = collections.Counter(), collections.Counter(), collections.Counter()
-    first = {}
+    """(السعر، العملة، فيه CVR، سبب عدم السعر). السعر بيرجع بس لو نقدي ومكتوب صراحة إنه لكل سهم.
+
+    الجمل النهائية (FINAL) ليها الأولوية، والباقي بيتقري بس لو مفيش ولا واحدة منها. لازم أول رقم في الإفصاح
+    (خطاب المساهمين) يكون هو نفسه الأكتر تكراراً. لو اختلفوا مفيش سعر: رقم غلط أسوأ من «غير متاح»."""
+    hits = {True: [], False: []}
     for m in PRICE.finditer(text):
-        a, b = max(0, m.start() - 260), m.end() + 160
-        before, after = text[a:m.start()], text[m.end():b]
+        before, after = text[max(0, m.start() - 260):m.start()], text[m.end():m.end() + 160]
         near = before[-60:] + " " + after[:40]
         if not re.search(r"\bcash\b", after[:70] + " " + before[-60:], re.I):
             continue
-        if not GETS.search(before) or not (PER.search(before) or PER.search(after[:90])) or NOT_OFFER.search(near):
+        if not GETS.search(before) or not (PER.search(before) or PER.search(after)) or NOT_OFFER.search(near):
             continue
         k = (_num(m.group(2)), _cur(m.group(1)))
-        if k[0] <= 0:
-            continue
-        votes[k] += 1
-        first.setdefault(k, m.start())
-        mixed[k] += bool(MIXED.search(after) and not CVR.search(after))
-        plus[k] += bool(CVR.search(after))
-    if not votes:
+        if k[0] > 0:
+            hits[bool(FINAL.search(before))].append((k, bool(MIXED.search(after) and not CVR.search(after)), bool(CVR.search(after))))
+    use = hits[True] or hits[False]
+    if not use:
         return None, None, False, "none"
-    # عرض اتزوّد: «from $27.00 to $30.00» يبقى الجديد هو العرض
+    votes = collections.Counter(k for k, _, _ in use)
+    k, top = use[0][0], max(votes.values())
+    # عرض اتزوّد: «increases ... from $27.00 to $30.00» يبقى الجديد هو العرض
+    raised = None
     for m in RAISED.finditer(text):
         old, new = (_num(m.group(2)), _cur(m.group(1))), (_num(m.group(4)), _cur(m.group(3)))
-        if old in votes and re.search(r"\b(increas|rais|amend)", text[max(0, m.start() - 250):m.start()], re.I):
-            votes[new] = max(votes.values()) + 1
-            mixed[new], plus[new] = mixed[new] or mixed[old], plus[new] or plus[old]
-            first.setdefault(new, m.start())
-    top = votes.most_common()
-    best = sorted((k for k, c in top if c == top[0][1]), key=lambda k: first[k])
-    if len(best) > 1:
+        if old in votes and new[0] > old[0] and re.search(r"\b(increas|rais|amend)", text[max(0, m.start() - 250):m.start()], re.I):
+            raised = (old, new)
+    if raised and set(votes) <= set(raised):
+        k = raised[1]
+    elif votes[k] < top or list(votes.values()).count(top) > 1:
         return None, None, False, "unclear"
-    k = best[0]
-    if mixed[k] * 2 >= votes[k]:
+    mine = [x for x in use if x[0] == k or (raised and x[0] in raised)]
+    if sum(x[1] for x in mine) * 2 >= len(mine):
         return None, None, False, "mixed"
-    return k[0], k[1], plus[k] * 2 >= votes[k], ""
+    return k[0], k[1], sum(x[2] for x in mine) * 2 >= len(mine), ""
 
 
 def read_filing(r, raw_texts):
@@ -192,6 +196,8 @@ class Takeovers:
                 done = True
                 continue
             d = self._doc(cik, r, get_text, get_json)
+            if r["why"] == "end" and not d["ok"] and re.search(r"\b2\.01\b", r["items"]):
+                done = True
             if not d["ok"]:
                 continue
             if r["why"] == "end":
@@ -236,7 +242,8 @@ class Takeovers:
             price, cur, px = d.get("price"), d.get("currency"), prices.get(t)
             if price is not None and cur == "USD" and px and not 0.5 <= price / px <= 2:
                 log("  استحواذ: %s سعر العرض المقري %s بعيد عن السوق %s، مش هيتنشر" % (t, price, px))
-                price = cur = None
+                price = cur = None       # غالباً سعر شركة تانية في الصفقة، فمش بنقول إن السهم ده هو المستهدف
+                d = dict(d, target=bool(TENDER.search(r["form"])))
             self.stocks[t] = {"form": r["form"], "filed": r["filed"], "price": price, "currency": cur,
                               "plus": bool(price is not None and d.get("plus")), "target": bool(d.get("target")), "at": at,
                               "url": "https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (cik, r["acc"].replace("-", ""), r["doc"])}

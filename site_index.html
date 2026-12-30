@@ -3829,10 +3829,11 @@ function takeoverHTML(d, full) {
   const at = p == null ? "" : `<bdi dir="ltr">${usd ? "$" + p.toFixed(2) : esc(v.currency) + " " + p.toFixed(2)}</bdi>${cvr}`;
   const head = p != null ? L(`عليه عرض استحواذ بـ ${at} للسهم`, `Takeover offer at ${at} a share`)
     : v.target ? L("عليه عرض استحواذ. سعر العرض: غير متاح", "Takeover offer. Offer price: unavailable")
-    : L("الشركة طرف في صفقة اندماج أو استحواذ. سعر العرض: غير متاح", "The company is part of a merger or takeover. Offer price: unavailable");
+    : L("الشركة قدّمت إفصاح صفقة اندماج أو استحواذ. سعر العرض: غير متاح", "The company filed a merger or takeover document. Offer price: unavailable");
   const gap = p != null && usd && px > 0 ? (p / px - 1) * 100 : null, more = [];
   if (gap != null) more.push(L(`العرض ${gap >= 0 ? "أعلى" : "أقل"} من السعر الحالي بـ <bdi dir="ltr">${Math.abs(gap).toFixed(1)}%</bdi>`, `The offer is <bdi>${Math.abs(gap).toFixed(1)}%</bdi> ${gap >= 0 ? "above" : "below"} the current price`));
   if (gap != null && d.plan && d.plan.t > p) more.push(`<b>${L("هدف الخطة أعلى من سعر العرض", "The plan target is above the offer price")}</b>`);
+  if (p == null && !v.target) more.push(L("ممكن تكون هي المشتري أو طرف في اندماج", "It may be the buyer or a merger partner"));
   if (full) more.push(L(`المصدر: إفصاح ${esc(v.form)} عند SEC بتاريخ <bdi>${esc(v.filed)}</bdi>`, `Source: SEC filing ${esc(v.form)} of <bdi>${esc(v.filed)}</bdi>`));
   const body = `<b>⚠ ${head}</b>${more.length ? `<small>${more.join(" · ")}</small>` : ""}`, u = safeUrl(v.url);
   return full && u ? `<a class="tko" href="${esc(u)}" target="_blank" rel="noopener">${body}<u>${L("افتح الإفصاح", "Open the filing")}</u></a>` : `<div class="tko">${body}</div>`;
@@ -6418,9 +6419,11 @@ function rowMount() {
   const open = QO && state.tab !== "trades" ? picks.find(e => askTicker(e) === QO.t) : null;
   for (const el of picks) {
     if (el === open) {
-      el.classList.remove("qd"); el.classList.add("qo"); el.querySelector(":scope>.q")?.remove(); el.querySelector(":scope>.tko")?.remove();
-      let d = null; try { d = rowData(el); } catch (e) { console.error(e); }
-      if (d) el.insertAdjacentHTML("afterbegin", takeoverHTML(d, true));
+      el.classList.remove("qd"); el.classList.add("qo"); el.querySelector(":scope>.q")?.remove();
+      let h = ""; try { const d = rowData(el); if (d) h = takeoverHTML(d, true); } catch (e) { console.error(e); }
+      /* rowMount بيشتغل مع كل تغيير في القايمة: العلامة بتتكتب بس لو اتغيّرت، وإلا بيلف على نفسه */
+      const was = el.querySelector(":scope>.tko");
+      if ((was ? was._h : "") !== h) { was?.remove(); if (h) { el.insertAdjacentHTML("afterbegin", h); el.firstElementChild._h = h; } }
       continue;
     }
     if (el.querySelector(":scope>.q")) continue;

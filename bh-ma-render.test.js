@@ -52,7 +52,7 @@ for (const f of ["bh-session.js", "bh-rules.js", "bh-adv.js", "bh-day.js", "bh-p
 }
 /* نسخة اختبار: نفس السكربت + سطر واحد في آخره بيفتح state وloadEvents للتيست (الصفحة نفسها ما اتلمستش) */
 const k = main.lastIndexOf("}");
-const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.dayRowOld = dayRowOld; globalThis.egMovesOld = egMovesOld; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.paperOpen = async s => { let q = null; paperAsk = o => { q = { o, done: null }; const p = o.at(globalThis.__bhAsk ?? o.entry); q.why = p.why; if (!p.why) q.done = o.save(p); }; await paperOpen(s); if (q) await q.done; return q; }; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.dayDollar = dayDollar; globalThis.gainersPaper = gainersPaper; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
+const mainTest = main.slice(0, k) + "\n;globalThis.__bhState = state; globalThis.__bhLoadEvents = loadEvents; globalThis.__bhTrades = v => { TR = v; trLoaded = true; db = { doc: () => ({ set: async () => {} }) }; }; globalThis.__bhTR = () => TR; globalThis.trSave = trSave; globalThis.dayRowOld = dayRowOld; globalThis.egMovesOld = egMovesOld; globalThis.qCalc = qCalc; globalThis.qCalcHTML = qCalcHTML; globalThis.takeoverHTML = takeoverHTML; globalThis.paperOpen = async s => { let q = null; paperAsk = o => { q = { o, done: null }; const p = o.at(globalThis.__bhAsk ?? o.entry); q.why = p.why; if (!p.why) q.done = o.save(p); }; await paperOpen(s); if (q) await q.done; return q; }; globalThis.__bhShares = (k, r, v) => { if (v) DAY_SH.set(entKey(k, r), v); else DAY_SH.delete(entKey(k, r)); }; globalThis.__bhLog = logTrade; globalThis.__bhType = (k, r, v) => { v == null ? DAY_ENT.delete(entKey(k, r)) : DAY_ENT.set(entKey(k, r), v); }; globalThis.dayDollar = dayDollar; globalThis.gainersPaper = gainersPaper; globalThis.__bhLayout = v => { TV_LAYOUT = v; };\n" + main.slice(k);
 try { vm.runInContext(mainTest, ctx, { filename: "site_index.html" }); } catch (e) { if (process.env.BH_DEBUG) console.log("init threw:", String(e && e.message).slice(0,160)); }
 
 /* ---------- صف البايلود المنشور لنفس السهم (OHI) ---------- */
@@ -611,6 +611,21 @@ await t("شارت اللوحة بيتثبت على مستويات الصفقة",
   const moved = Object.assign({}, s, { x: { atr: .2, levelsSrc: { dS: [9.9], dR: [10.3], wS: [], wR: [] } } });
   assert.strictEqual(J(ctx.chartZones(moved).map(q => q.lo)), J(z.zones.map(q => q.lo)));
   ctx.__bhTrades([]); assert.notStrictEqual(J(ctx.chartZones(moved).map(q => q.lo)), J(z.zones.map(q => q.lo)));
+});
+await t("علامة الاستحواذ: السعر والمصدر على الكارت، ومن غير تخمين", async () => {
+  const S = ctx.__bhState, u = "https://www.sec.gov/Archives/edgar/data/1/2/a.htm", v = (o = {}) => Object.assign({ form: "DEFM14A", filed: "2026-12-29", price: 63.25, currency: "USD", plus: false, target: true, url: u }, o);
+  const put = (stocks, unread = {}) => { S.takeovers = { stocks, unread }; }, d = { t: "BILL", px: 61.69, plan: { t: 66.58 } };
+  put({ BILL: v() });
+  let h = ctx.takeoverHTML(d); assert.ok(h.includes("$63.25") && h.includes("2.5%") && h.includes("هدف الخطة أعلى من سعر العرض") && !h.includes("<a"));
+  h = ctx.takeoverHTML(d, true); assert.ok(h.includes(`href="${u}"`) && h.includes("DEFM14A") && h.includes("2026-12-29"));
+  assert.ok(!ctx.takeoverHTML(Object.assign({}, d, { plan: { t: 63 } })).includes("هدف الخطة أعلى"));
+  put({ BILL: v({ price: 46.5, currency: "EUR" }) }); h = ctx.takeoverHTML(d);   /* اليورو ما بيتقارنش بسعر بالدولار */
+  assert.ok(h.includes("EUR 46.50") && !h.includes("%") && !h.includes("هدف الخطة"));
+  put({ BILL: v({ price: null, currency: null }) }); assert.ok(ctx.takeoverHTML(d).includes("سعر العرض: غير متاح"));
+  put({ BILL: v({ price: null, target: false }) }); assert.ok(ctx.takeoverHTML(d).includes("ممكن تكون هي المشتري"));
+  put({ BILL: v({ url: "javascript:1", form: "<b>" }) }); h = ctx.takeoverHTML(d, true); assert.ok(!h.includes("href") && !h.includes("<b>\u0020") && h.includes("&lt;b&gt;"));
+  put({}, { BILL: "x" }); assert.strictEqual(ctx.takeoverHTML(d), ""); assert.ok(ctx.takeoverHTML(d, true).includes("ما اتقراش"));
+  S.takeovers = null; assert.strictEqual(ctx.takeoverHTML(d, true), "");
 });
 
 console.log(n + " tests passed");
