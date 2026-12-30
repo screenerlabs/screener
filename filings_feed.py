@@ -3,7 +3,8 @@
 خانة «حلّل» بتسأل SEC لحظياً عن طريق الـWorker. لما SEC ترفض الـWorker، بتقرا الملف ده بدلها وبتكتب وقت القراية.
 
 كل فحص كامل:
-  1) أسهم الحركة (gainers / small caps / most active / losers): كل مرة، لأنها اللي بتتكتب في الخانة.
+  1) أسهم الحركة (gainers / small caps / most active / losers) وأسهم A/B: كل مرة، لأنها اللي بتتكتب في الخانة
+     واللي عليها خطة (علامة الاستحواذ في takeovers.py بتتقري من نفس الرد).
   2) باقي أسهم اللوحة بالدور، الأقدم قراية الأول، لحد BUDGET طلب.
   3) أسهم Advanced بتتسجل من نفس الرد اللي adv_scan جابه (note)، من غير طلب زيادة.
   4) نماذج الطرح لكل شركات أمريكا (market): فهرس SEC اليومي لآخر 30 يوم، وقايمة النهارده اللحظية.
@@ -89,7 +90,8 @@ def parse_current(xml):
 
 
 class Feed:
-    def __init__(self, site, now=None):
+    def __init__(self, site, now=None, deals=None):
+        self.deals = deals       # takeovers.Takeovers: بياخد من نفس الرد إفصاحات صفقات الاستحواذ
         self.path = os.path.join(site, FILE)
         self.now = now or _now()
         self.stocks = {}
@@ -109,8 +111,10 @@ class Feed:
             if at and at >= floor:
                 self.stocks[t] = v
 
-    def note(self, t, rec):
+    def note(self, t, rec, cik=None):
         self.stocks[t] = {"at": _iso(_now()), "rows": rows_of(rec, self.now)}
+        if self.deals is not None and cik:
+            self.deals.note(t, rec, cik)
 
     def refresh(self, movers, board, skip, cik_of, get, log=print):
         """movers كل مرة، وبعدهم board بالدور. skip: أسهم هتتقري بعدين في نفس الرن."""
@@ -125,14 +129,14 @@ class Feed:
                 continue
             try:
                 sub = get("https://data.sec.gov/submissions/CIK%010d.json" % int(cik))
-                self.note(t, (sub.get("filings") or {}).get("recent") or {})
+                self.note(t, (sub.get("filings") or {}).get("recent") or {}, cik)
                 done, fails = done + 1, 0
             except Exception as e:
                 fails += 1
                 if fails >= MAX_FAILS:
                     log(f"  إفصاحات SEC: وقفنا بعد {fails} رفض ورا بعض ({str(e)[:80]})")
                     break
-        log(f"  إفصاحات SEC: اتقرا {done} سهم (منهم {len(movers)} في قوايم الحركة)")
+        log(f"  إفصاحات SEC: اتقرا {done} سهم (الأولوية لـ{len(movers)} سهم من قوايم الحركة وA/B)")
         return done
 
     def _add(self, rows):
