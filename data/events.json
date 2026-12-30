@@ -1,9 +1,19 @@
 {
- "updated": "2026-12-29T17:59:10.708790-05:00",
- "boardAsOf": "2026-12-29 16:00 ET — آخر جلسة: الثلاثاء 29 ديسمبر",
+ "updated": "2026-12-30T18:01:19.977754-05:00",
+ "boardAsOf": "2026-12-30 16:00 ET — آخر جلسة: الأربعاء 30 ديسمبر",
  "note": "calendar and measurement only: a scheduled event and how much this name moved around that kind of event in the past. Not a forecast of the outcome.",
  "method": "the move is the absolute change of the first session on or after each past report date, from daily closes; the sample is the number of past reports inside our two years of price data",
  "stocks": {
+  "VLTO": {
+   "earningsNext": "2027-02-02",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.8,
+    "medianAbsPct": 1.38
+   }
+  },
   "EW": {
    "earningsNext": "2027-02-09",
    "earningsSource": "Yahoo earnings calendar",
@@ -14,64 +24,24 @@
     "medianAbsPct": 0.8
    }
   },
-  "KIM": {
-   "earningsNext": "2027-02-11",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 2.17,
-    "medianAbsPct": 1.75
-   }
-  },
-  "ADC": {
-   "earningsNext": "2027-02-09",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.29,
-    "medianAbsPct": 1.31
-   }
-  },
-  "CUBE": {
-   "earningsNext": "2027-02-25",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.9,
-    "medianAbsPct": 1.31
-   }
-  },
-  "BRX": {
-   "earningsNext": "2027-02-03",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 0.58,
-    "medianAbsPct": 0.42
-   }
-  },
-  "OHI": {
+  "TW": {
    "earningsNext": "2027-02-04",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 0.94,
-    "medianAbsPct": 0.99
+    "avgAbsPct": 4.14,
+    "medianAbsPct": 3.27
    }
   },
-  "CURB": {
-   "earningsNext": "2027-02-08",
+  "WTRG": {
+   "earningsNext": "2027-02-25",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 2.25,
-    "medianAbsPct": 1.62
+    "avgAbsPct": 1.24,
+    "medianAbsPct": 0.87
    }
   },
   "CB": {
@@ -84,14 +54,44 @@
     "medianAbsPct": 0.66
    }
   },
-  "ED": {
+  "WEC": {
+   "earningsNext": "2027-02-02",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.53,
+    "medianAbsPct": 1.23
+   }
+  },
+  "KIM": {
+   "earningsNext": "2027-02-11",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 2.17,
+    "medianAbsPct": 1.75
+   }
+  },
+  "CTRE": {
    "earningsNext": "2027-02-18",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 0.59,
-    "medianAbsPct": 0.55
+    "avgAbsPct": 0.94,
+    "medianAbsPct": 0.67
+   }
+  },
+  "CUBE": {
+   "earningsNext": "2027-02-25",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.9,
+    "medianAbsPct": 1.31
    }
   },
   "RPRX": {
@@ -104,14 +104,14 @@
     "medianAbsPct": 1.37
    }
   },
-  "ELS": {
-   "earningsNext": "2027-01-27",
+  "UDR": {
+   "earningsNext": "2027-02-10",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 1.34,
-    "medianAbsPct": 1.44
+    "avgAbsPct": 1.45,
+    "medianAbsPct": 1.17
    }
   },
   "BAM": {
@@ -124,16 +124,6 @@
     "medianAbsPct": 1.66
    }
   },
-  "D": {
-   "earningsNext": "2027-02-22",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.57,
-    "medianAbsPct": 1.13
-   }
-  },
   "CART": {
    "earningsNext": "2027-02-04",
    "earningsSource": "Yahoo earnings calendar",
@@ -142,6 +132,16 @@
     "n": 8,
     "avgAbsPct": 1.43,
     "medianAbsPct": 1.11
+   }
+  },
+  "ED": {
+   "earningsNext": "2027-02-18",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 0.59,
+    "medianAbsPct": 0.55
    }
   },
   "QGEN": {
@@ -154,34 +154,24 @@
     "medianAbsPct": 0.47
    }
   },
-  "REXR": {
+  "PFGC": {
    "earningsNext": "2027-02-03",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 1.2,
-    "medianAbsPct": 0.92
+    "avgAbsPct": 5.3,
+    "medianAbsPct": 4.35
    }
   },
-  "OGE": {
-   "earningsNext": "2027-02-17",
+  "VTR": {
+   "earningsNext": "2027-02-03",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 0.98,
-    "medianAbsPct": 0.62
-   }
-  },
-  "CUZ": {
-   "earningsNext": "2027-02-04",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.21,
-    "medianAbsPct": 1.2
+    "avgAbsPct": 1.5,
+    "medianAbsPct": 0.96
    }
   },
   "AMH": {
@@ -204,14 +194,14 @@
     "medianAbsPct": 0.92
    }
   },
-  "ZBH": {
-   "earningsNext": "2027-02-10",
+  "DXCM": {
+   "earningsNext": "2027-02-11",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 8.53,
-    "medianAbsPct": 9.28
+    "avgAbsPct": 1.58,
+    "medianAbsPct": 1.18
    }
   },
   "REG": {
@@ -234,25 +224,14 @@
     "medianAbsPct": 7.03
    }
   },
-  "DXCM": {
-   "earningsNext": "2027-02-11",
+  "AME": {
+   "earningsNext": "2027-02-02",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 1.58,
-    "medianAbsPct": 1.18
-   }
-  },
-  "VMRK": {
-   "earningsNext": "2027-02-11",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 1,
-    "avgAbsPct": null,
-    "medianAbsPct": null,
-    "note": "too few past reports in our price data"
+    "avgAbsPct": 3.3,
+    "medianAbsPct": 3.05
    }
   },
   "GMAB": {
@@ -275,34 +254,14 @@
     "medianAbsPct": 2.46
    }
   },
-  "MFC": {
-   "earningsNext": "2027-02-17",
+  "BMRN": {
+   "earningsNext": "2027-02-22",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 1.24,
-    "medianAbsPct": 0.87
-   }
-  },
-  "ZTO": {
-   "earningsNext": "2027-03-16",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.85,
-    "medianAbsPct": 0.61
-   }
-  },
-  "MNST": {
-   "earningsNext": "2027-02-25",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.37,
-    "medianAbsPct": 1.53
+    "avgAbsPct": 2.32,
+    "medianAbsPct": 2.21
    }
   },
   "OKE": {
@@ -315,46 +274,6 @@
     "medianAbsPct": 0.32
    }
   },
-  "HST": {
-   "earningsNext": "2027-02-10",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 0.87,
-    "medianAbsPct": 0.78
-   }
-  },
-  "AM": {
-   "earningsNext": "2027-02-10",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.34,
-    "medianAbsPct": 1.34
-   }
-  },
-  "BBVA": {
-   "earningsNext": "2027-02-04",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 3.86,
-    "medianAbsPct": 2.77
-   }
-  },
-  "HON": {
-   "earningsNext": "2027-01-28",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 4.85,
-    "medianAbsPct": 5.52
-   }
-  },
   "PAYX": {
    "earningsNext": "2027-03-24",
    "earningsSource": "Yahoo earnings calendar",
@@ -365,94 +284,14 @@
     "medianAbsPct": 2.47
    }
   },
-  "SHC": {
-   "earningsNext": "2027-02-23",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 7.55,
-    "medianAbsPct": 5.19
-   }
-  },
-  "BMRN": {
-   "earningsNext": "2027-02-22",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 2.32,
-    "medianAbsPct": 2.21
-   }
-  },
-  "GILD": {
-   "earningsNext": "2027-02-09",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.59,
-    "medianAbsPct": 1.17
-   }
-  },
-  "CHD": {
-   "earningsNext": "2027-01-29",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 3.0,
-    "medianAbsPct": 1.33
-   }
-  },
-  "FTV": {
-   "earningsNext": "2027-02-03",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 4.37,
-    "medianAbsPct": 3.61
-   }
-  },
-  "OPCH": {
-   "earningsNext": "2027-02-23",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 7.03,
-    "medianAbsPct": 6.37
-   }
-  },
-  "HLT": {
+  "HST": {
    "earningsNext": "2027-02-10",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 2.6,
-    "medianAbsPct": 2.55
-   }
-  },
-  "NEE": {
-   "earningsNext": "2027-01-27",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 3.35,
-    "medianAbsPct": 2.94
-   }
-  },
-  "DUK": {
-   "earningsNext": "2027-02-09",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 0.8,
-    "medianAbsPct": 0.33
+    "avgAbsPct": 0.87,
+    "medianAbsPct": 0.78
    }
   },
   "HALO": {
@@ -465,34 +304,104 @@
     "medianAbsPct": 1.8
    }
   },
-  "VNO": {
-   "earningsNext": "2027-02-08",
+  "REXR": {
+   "earningsNext": "2027-02-03",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 1.31,
-    "medianAbsPct": 1.29
+    "avgAbsPct": 1.2,
+    "medianAbsPct": 0.92
    }
   },
-  "MDLZ": {
+  "PEG": {
+   "earningsNext": "2027-02-25",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.02,
+    "medianAbsPct": 0.94
+   }
+  },
+  "NBIX": {
+   "earningsNext": "2027-02-11",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 0.94,
+    "medianAbsPct": 0.63
+   }
+  },
+  "WPC": {
+   "earningsNext": "2027-02-09",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 0.94,
+    "medianAbsPct": 0.92
+   }
+  },
+  "NNN": {
+   "earningsNext": "2027-02-11",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.6,
+    "medianAbsPct": 0.58
+   }
+  },
+  "GILD": {
+   "earningsNext": "2027-02-09",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.59,
+    "medianAbsPct": 1.17
+   }
+  },
+  "HLT": {
+   "earningsNext": "2027-02-10",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 2.6,
+    "medianAbsPct": 2.55
+   }
+  },
+  "EPD": {
    "earningsNext": "2027-02-02",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 1.62,
-    "medianAbsPct": 1.64
+    "avgAbsPct": 1.79,
+    "medianAbsPct": 1.45
    }
   },
-  "HIG": {
-   "earningsNext": "2027-01-28",
+  "OPCH": {
+   "earningsNext": "2027-02-23",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 0.82,
-    "medianAbsPct": 0.81
+    "avgAbsPct": 7.03,
+    "medianAbsPct": 6.37
+   }
+  },
+  "CHD": {
+   "earningsNext": "2027-01-29",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 3.0,
+    "medianAbsPct": 1.33
    }
   },
   "SARO": {
@@ -505,14 +414,14 @@
     "medianAbsPct": 2.33
    }
   },
-  "BNY": {
-   "earningsNext": "2027-01-15",
+  "EMR": {
+   "earningsNext": "2027-02-02",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 2.99,
-    "medianAbsPct": 2.11
+    "avgAbsPct": 2.85,
+    "medianAbsPct": 2.42
    }
   },
   "INCY": {
@@ -525,64 +434,14 @@
     "medianAbsPct": 4.99
    }
   },
-  "DOC": {
-   "earningsNext": "2027-02-01",
+  "SN": {
+   "earningsNext": "2027-02-10",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 1.06,
-    "medianAbsPct": 1.15
-   }
-  },
-  "SO": {
-   "earningsNext": "2027-02-25",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.75,
-    "medianAbsPct": 1.61
-   }
-  },
-  "TOST": {
-   "earningsNext": "2027-02-11",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 3.13,
-    "medianAbsPct": 3.17
-   }
-  },
-  "LNT": {
-   "earningsNext": "2027-02-18",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 0.99,
-    "medianAbsPct": 0.9
-   }
-  },
-  "VIK": {
-   "earningsNext": "2027-03-02",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 4.82,
-    "medianAbsPct": 5.02
-   }
-  },
-  "HDB": {
-   "earningsNext": "2027-01-16",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 3.51,
-    "medianAbsPct": 3.14
+    "avgAbsPct": 5.4,
+    "medianAbsPct": 4.87
    }
   }
  },
@@ -647,12 +506,12 @@
   "egx": "no free source for Egyptian earnings or AGM dates, so EGX carries no event dates",
   "agm": "US annual-meeting dates live inside the DEF 14A proxy as prose and are not parsed, so none are shown"
  },
- "generated_at": "2026-12-29T22:59:10Z",
+ "generated_at": "2026-12-30T23:01:19Z",
  "dataSession": {
   "market": "US",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T22:59:10Z"
+  "fetchedAt": "2026-12-30T23:01:19Z"
  }
 }
