@@ -64,6 +64,11 @@ class Offer(unittest.TestCase):
         self.assertIsNone(T.offer("each share will be converted into the right to receive $20.00 in cash and 0.4521 shares of Parent stock")[0])
         self.assertIsNone(T.offer("holders will receive $20.00 per share in cash. " + "x " * 200 + "holders will receive $24.00 per share in cash.")[0])
 
+    def test_the_contingent_amount_is_not_the_offer(self):
+        t = MA + "holders have the right to receive (i) $128.00 in cash per share and (ii) one contingent value right per Share, " \
+            "representing the right to receive a contingent payment in cash equal to $14.00 per share."
+        self.assertEqual(T.offer(t)[::2], (128.0, True))
+
     def test_old_proposals_in_the_background_do_not_win(self):
         old = "Party B submitted a proposal to acquire all shares at a purchase price of $7.55 per share in cash. " + "x " * 200
         final = MA + "each share of Company Common Stock will be converted into the right to receive $7.75 per share in cash. " + "x " * 200
@@ -90,6 +95,11 @@ class Deals(unittest.TestCase):
         buyer = LIND.replace("into the Company", "into Target")
         self.assertEqual(run(rows, {"k-1": buyer})[0]["stocks"], {})
         self.assertEqual(run(rows[1:], {})[0]["stocks"], {})          # 8-K من غير DEFA14A: مش بيتقرا أصلاً
+
+    def test_announced_cash_and_stock_deal_is_marked_without_a_price(self):
+        t = MA + "Merger Sub will merge with and into the Company. Each share will be converted into the right to receive $17.25 in cash and 0.0856 of a share of Parent."
+        s = run([("DEFA14A", "2026-12-01", "", "p-1"), ("8-K", "2026-12-01", "1.01", "k-1")], {"k-1": t})[0]["stocks"]["X"]
+        self.assertEqual((s["price"], s["target"]), (None, True))
 
     def test_price_in_the_exhibit(self):
         out, asked, _ = run([("SC14D9C", "2026-10-22", "", "c-1")], {"c-1": "cover page", "x_ex9902": QGEN}, index=["c-1.htm", "x_ex9902.htm", "logo.jpg"])

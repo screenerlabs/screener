@@ -39,7 +39,7 @@ PER = re.compile(r"per\s+(?:[\w.&'’-]+\s+){0,5}?shares?\b|for each (?:[\w.&'�
 RAISED = re.compile(r"from\s+" + MONEY + r"[^.$€]{0,60}?\bto\s+" + MONEY, re.I)
 MIXED = re.compile(r"^[^.;]{0,60}?(?:\b(?:and|plus)|\+)\s+(?!less\b)(?:[\w()]+\s+){0,4}?(?:\d*\.\d{3,}|exchange ratio|fraction of|(?:validly issued|newly issued|number of) )", re.I)
 CVR = re.compile(r"contingent value right|\bCVRs?\b", re.I)
-NOT_OFFER = re.compile(r"par value|closing (?:sale |stock |share )?price|traded|trading price|termination fee|exercise price|volume.weighted|dividend|52.week|range of|implied", re.I)
+NOT_OFFER = re.compile(r"par value|closing (?:sale |stock |share )?price|traded|trading price|termination fee|exercise price|volume.weighted|dividend|52.week|range of|implied|contingent payment|milestone", re.I)
 MERGER = re.compile(r"agreement and plan of merger|merger agreement|business combination agreement|transaction agreement|take.?over|tender offer", re.I)
 # شركة بتطلب من مساهميها يوافقوا على إصدار أسهم = هي المشتري أو طرف في اندماج، والسعر المكتوب بتاع شركة تانية
 ISSUER = re.compile(r"(?:share|stock) issuance proposal|proposal to approve the issuance|approve the issuance of (?:[\w.&'’-]+\s+){0,8}?(?:shares|common stock)", re.I)
@@ -149,8 +149,10 @@ def read_filing(r, raw_texts):
         return {"ok": False}
     if ISSUER.search(text):
         return {"ok": r["why"] == "deal", "target": False, "price": None}
-    price, cur, plus, _ = offer(text)
-    return {"ok": r["why"] == "deal" or price is not None, "target": price is not None or bool(TENDER.search(r["form"])),
+    price, cur, plus, why = offer(text)
+    # يوم الإعلان: السعر مكتوب بس مش محسوم (كاش وأسهم مثلاً). العلامة بتبان من غير سعر
+    told = r["why"] == "8k" and why in ("unclear", "mixed")
+    return {"ok": r["why"] == "deal" or price is not None or told, "target": price is not None or told or bool(TENDER.search(r["form"])),
             "price": price, "currency": cur, "plus": plus}
 
 

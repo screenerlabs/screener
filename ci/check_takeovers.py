@@ -14,8 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import takeovers  # noqa: E402
 import us_screener as U  # noqa: E402
 
-SAMPLE = "BILL LIND QGEN CCC ADT OPCH BWIN INSM PTC PAYO BRZE CZR BNY HON AAPL".split()
-KNOWN = {"BILL": 63.25, "LIND": 41.0, "QGEN": 46.5, "CCC": 7.75}      # اتراجعوا من الإفصاح نفسه
+SAMPLE = "BILL LIND QGEN CCC ADT OPCH BWIN INSM PTC PAYO BRZE CZR RYTM RXO BNY HON AAPL".split()
+KNOWN = {"BILL": 63.25, "LIND": 41.0, "QGEN": 46.5, "CCC": 7.75, "RYTM": 128.0, "RXO": None}      # اتراجعوا من الإفصاح نفسه
 NONE = ("BNY", "HON", "AAPL")
 LIVE = "https://screenerlabs.github.io/screener/data/api/scan.json"
 args = [a for a in sys.argv[1:] if a != "--board"]
