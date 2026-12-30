@@ -2449,13 +2449,28 @@ def filings_start(site, rows):
     global _FILINGS
     try:
         import filings_feed
-        _FILINGS = filings_feed.Feed(site)
+        import takeovers
+        _FILINGS = filings_feed.Feed(site, deals=takeovers.Takeovers(site))
         _FILINGS.read_market(_sec_get, lambda u: _sec_get(u, as_json=False), log=log)
         sec_cik("AAPL")          # بينزّل قايمة الـCIK لو لسه
-        _FILINGS.refresh(movers_now(), [r["t"] for r in rows], {r["t"] for r in adv_pool(rows)},
+        _FILINGS.refresh(movers_now() + [r["t"] for r in rows if r.get("grade") in ("A", "B")], [r["t"] for r in rows], {r["t"] for r in adv_pool(rows)},
                          lambda t: SEC_TICKERS.get(t) or SEC_TICKERS.get(t.replace(".", "-")), _sec_get, log=log)
     except Exception as e:
         log("  تحذير: إفصاحات SEC ما اتقرتش: %s" % e)
+
+
+def takeovers_finish(rows):
+    """علامة الاستحواذ (takeovers.py): بعد adv_scan، لما كل ردود SEC بتاعة الرن تكون اتسجلت. عطل هنا ما يوقفش النشر."""
+    deals = _FILINGS.deals
+    if deals is None:
+        return
+    try:
+        deals.resolve(lambda u: _sec_get(u, as_json=False), _sec_get, log=log,
+                      first=[r["t"] for r in rows if r.get("grade") in ("A", "B")],
+                      prices={r["t"]: num(r.get("price")) for r in rows})
+        deals.save(write_json)
+    except Exception as e:
+        log("::warning::علامات الاستحواذ ما اتحدثتش: %s" % e)
 
 
 def accum_list(rows, cfg):
@@ -2717,7 +2732,7 @@ def _adv_one(t, cik):
         return None
     rec = sub.get("filings", {}).get("recent", {}) or {}
     if _FILINGS is not None:
-        _FILINGS.note(t, rec)
+        _FILINGS.note(t, rec, cik)
     forms = rec.get("form", []) or []
     dates = rec.get("filingDate", []) or []
     accs = rec.get("accessionNumber", []) or []
@@ -3162,6 +3177,7 @@ def main():
         adv_scan(args.site, rows, cfg)
         if _FILINGS is not None:
             _FILINGS.save(write_json)
+            takeovers_finish(rows)
         _tech_done = set()
         # شموع الترتيب متخزنة على صف اللوحة، مش على صف التحليل العميق: من غيرها أعلى أسهم اللوحة كانت بتتنشر من غير شارت
         _ranked_bars = {r["t"]: r.get("_hist40") or [] for r in rows}
