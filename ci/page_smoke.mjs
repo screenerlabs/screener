@@ -45,12 +45,15 @@ const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, t
     { headline: 'Fixture stocks end lower', link: 'https://example.com/market', source: 'Test', at: new Date(Date.now() - 2 * 36e5).toISOString(), ai: { imp: 'high', dir: 'down', basis: 'headline', at: new Date().toISOString(), why_ar: 'سبب قصير', why_en: 'Short reason', more_ar: 'شرح أطول <b>للتجربة</b>', more_en: 'A longer one' } },
     { headline: 'Fixture old story', link: 'javascript:alert(1)', source: 'Test', at: new Date(Date.now() - 10 * 864e5).toISOString(), brief: 'What the source itself says about it' }] } } });
 
+/* خبر شطب ثابت للسهم المرجعي: التحذير لازم يبان على الصف المقفول وعلى الكارت المفتوح */
+const DELIST = JSON.stringify({ checked: { us: new Date().toISOString() }, us: { [REF.ticker]: { level: 'risk', kind: 'notice', ex: 'Nasdaq', why: ['bid'], date: '2026-01-02', url: 'javascript:alert(1)', src: 'SEC 8-K' } }, egx: {} });
+
 async function open(now) {
   const ctx = await browser.createBrowserContext();          // جهاز جديد: مفيش localStorage ولا نسخة محفوظة
   const p = await ctx.newPage();
   if (now) await p.evaluateOnNewDocument(t => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }, Date.parse(now));
   await p.setRequestInterception(true);
-  p.on('request', r => r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
+  p.on('request', r => r.url().includes('/data/api/delist.json') ? r.respond({ contentType: 'application/json', body: DELIST }) : r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
   const errs = [], navs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('framenavigated', f => { if (f === p.mainFrame()) navs.push(f.url()); });
@@ -65,6 +68,9 @@ try {
   const a = await open();
   ok(a.errs.length === 0, 'no JavaScript error on load' + (a.errs.length ? ': ' + a.errs.slice(0, 3).join(' | ') : ''));
   ok(a.navs.length === 1, `no reload loop on a fresh device (${a.navs.length} navigation(s) in 6s)`);
+  const dl = await safeEval(a.p, t => [...document.querySelectorAll('#list .dls')].map(e => ({ t: e.closest('.pick,details.card').innerText.includes(t), txt: e.innerText, on: e.getBoundingClientRect().height > 0, box: e.closest('.pick,details.card').querySelector('.dlbox')?.innerHTML || '' })), REF.ticker);
+  ok(dl && dl.length > 0 && dl.every(x => x.t && x.on && /شطب من Nasdaq/.test(x.txt)), `delisting warning visible on ${REF.ticker} and on no other stock (${dl && dl.length})`);
+  ok(dl && dl.every(x => x.box && !/javascript:/.test(x.box)), 'delisting box on the full card, unsafe link dropped');
   // ---- 4أ: وضع standalone (زي ما الصفحة بتتفتح من الأيقونة على الشاشة الرئيسية) ----
   const cdp = await a.p.createCDPSession();
   for (const w of [360, 390]) {

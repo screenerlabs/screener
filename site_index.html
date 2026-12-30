@@ -298,6 +298,10 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .chip.short,.chip.bad{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down);font-weight:700}
 .chip.watch,.chip.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-weight:700}
 .chip.news{background:var(--ink);color:var(--bg)}
+.dls{display:block;margin:6px 0 0 4px;padding:5px 9px;border-radius:8px;background:#b3161d;color:#fff;font-size:12.5px;line-height:1.5;font-weight:600}.dls.risk{background:#ffc53d;color:#2b1c00}
+.dls b{font-weight:800}summary .dls{flex-basis:100%;margin:6px 0 0}
+.dlbox{border:2px solid #d8262e;border-radius:12px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,#d8262e 10%,var(--card))}.dlbox.risk{border-color:#e0a100;background:color-mix(in srgb,#ffc53d 14%,var(--card))}
+.dlbox p{margin:0 0 4px}.dlbox p:last-child{margin:0}.dlbox .dlh{font-size:16px;font-weight:800;line-height:1.5}
 .mv{--mvd:light-dark(#c2370f,#ff8a66);--mva:light-dark(#1d5fb8,#7db4ff);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr) auto;align-items:center;gap:0 8px;margin:7px 4px;font-size:14px}
 .mvt{justify-self:start;font-weight:700;font-size:11.5px;line-height:1.35;text-align:center;border-radius:14px;padding:3px 9px;border:1.5px solid var(--mva);color:var(--mva)}
 .mvt.today{border-color:var(--mvd);color:var(--mvd)}.mvt.both{border-color:var(--mvd) var(--mva);color:var(--ink)}
@@ -1490,7 +1494,7 @@ async function wakeUp() {
   _hiddenAt = 0;
   await pollBoard();                          /* لو فيه نسخة أحدث من الصفحة نفسها بيتنقل عليها */
   if (!busy) hydratePicks();
-  loadNews(); loadEvents();
+  loadNews(); loadEvents(); loadDelist();
   render(); dayFreshen();                     /* الصفحة ممكن تكون نايمة من امبارح: قايمة الجاينرز القديمة تتشال وتتفحص تاني */
   if (away > 600000) requestRefresh(false);   /* غاب أكتر من 10 دقايق = فتحة جديدة: نطلب فحص زي أول فتح */
 }
@@ -2063,7 +2067,7 @@ async function analyzeOne() {
         state.off1 = state.focus = null; state.tab = "all"; render();   /* render بيمسح القايمة، فالرسالة بتتكتب بعده */
         $("list").innerHTML = mk === "EGX" ? `<div class="empty"><b>${esc(t)}</b>${egxMiss(t, r)}</div>`
           : `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}</div>`;
-        setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}`);
+        setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}${delistOf(t, mk) ? dlStrip(delistOf(t, mk)) : ""}`);
       }
       busy = false; lock(); $("one").value = "";
       return;
@@ -2873,7 +2877,7 @@ function snapClean(html) {
   const t = document.createElement("template"); t.innerHTML = html;
   t.content.querySelectorAll(".keys input").forEach(i => { const b = document.createElement("span"); b.className = "num"; b.textContent = i.getAttribute("value") || "—"; i.replaceWith(b); });
   t.content.querySelectorAll("details.chw").forEach(d => { d.open = true; });
-  t.content.querySelectorAll(".q,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
+  t.content.querySelectorAll(".q,.dlbox,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
   for (const e of t.content.querySelectorAll("*")) for (const a of [...e.attributes])
     if (/^(on|data-)/i.test(a.name) || (a.name === "id" && !e.closest("svg")) || (/^(href|src|xlink:href|action)$/i.test(a.name) && !/^(https?:|#)/i.test(a.value.trim()))) e.removeAttribute(a.name);
   return t.innerHTML;
@@ -6208,6 +6212,71 @@ function askMount() {
     if (i && !i.hidden) { i.focus({ preventScroll: true }); try { i.setSelectionRange(at, at); } catch (e) {} }
   }
 }
+/* ---------- أخبار الشطب: تحذير على السهم في كل المودات والسوقين ----------
+   المصدر data/delist.json (delist_feed.py): إفصاحات SEC للأمريكي، وجريدة البورصة للمصري. عرض بس: ما بيغيّرش الاختيار ولا الخطة.
+   بيتضاف بعد أي رسمة زي askMount، فأي مود جديد بيرسم .pick بياخده من غير كود زيادة. */
+const DL_KIND = {
+  delist: ["قرار شطب", "Delisting decision", "البورصة قررت تشطب السهم. ممكن الشركة تتظلم، ولو اتنفذ السهم بيخرج من البورصة وبيعه بيبقى أصعب بكتير.", "The exchange decided to delist the stock. The company may appeal; if it goes ahead the stock leaves the exchange and gets much harder to sell."],
+  form25: ["طلب إلغاء القيد اتقدّم", "Removal from listing filed", "اتقدّم لـ SEC نموذج 25، وده الإجراء الرسمي لإلغاء قيد السهم من البورصة. بيحصل بعد استحواذ أو قرار شطب، وساعات مع نقل القيد لبورصة تانية.", "Form 25 was filed with the SEC, the formal step that removes the stock from the exchange. It follows a buyout or a delisting decision, and sometimes a move to another exchange."],
+  voluntary: ["شطب اختياري من البورصة", "Voluntary delisting", "الشركة نفسها ماشية في شطب أسهمها من البورصة. راجع الخبر عشان تعرف هيشتروا الأسهم من المساهمين ولا لأ، وبكام.", "The company itself is delisting its shares. Read the story to see whether shareholders are being bought out, and at what price."],
+  mandatory: ["شطب إجباري من البورصة", "Compulsory delisting", "البورصة قررت تشطب السهم إجباري.", "The exchange decided on a compulsory delisting."],
+  merger: ["هيتشطب بسبب استحواذ أو اندماج", "Leaving the exchange after a deal", "السهم بيخرج من البورصة لأن الشركة اتباعت أو اندمجت، مش بسبب مخالفة. راجع شروط الصفقة.", "The stock is leaving because the company was bought or merged, not for a violation. Check the deal terms."],
+  notice: ["إنذار شطب", "Delisting warning", "الشركة استلمت إنذار إنها مخالفة شروط القيد. السهم لسه بيتداول، والشطب بيحصل لو المخالفة ما اتصلحتش في المهلة.", "The company was told it breaks a listing rule. The stock still trades; delisting follows if it isn't fixed in time."],
+  study: ["شطب اختياري تحت الدراسة", "Voluntary delisting under study", "الشركة بتدرس شطب أسهمها أو جالها عرض فيه شطب. لسه مفيش قرار نهائي.", "The company is studying a delisting or got an offer that includes one. Nothing final yet."],
+  threat: ["خبر عن خطر شطب", "Delisting risk in the news", "فيه خبر بيتكلم عن احتمال شطب السهم.", "A story talks about a possible delisting."],
+  filing: ["إفصاح شطب جديد", "New delisting filing", "الشركة قدّمت لـ SEC إفصاح عن الشطب أو مخالفة شروط القيد (8-K بند 3.01)، ونصه لسه ما اتقراش هنا.", "The company filed an SEC notice about delisting or a listing rule (8-K item 3.01). Its text hasn't been read here yet."],
+  news: ["خبر عن شطب", "Delisting in the news", "عنوان خبر عن السهم بيتكلم عن شطب أو إنذار من البورصة. افتح الخبر واتأكد.", "A headline about this stock mentions delisting or an exchange notice. Open it to check."] };
+const DL_WHY = { bid: ["سعر السهم تحت الحد الأدنى (دولار)", "share price under the $1 minimum"], late: ["تأخير في تقديم القوايم المالية", "late financial reports"], equity: ["حقوق المساهمين أقل من المطلوب", "shareholders' equity too low"], value: ["القيمة السوقية أقل من المطلوب", "market value too low"], board: ["نقص في مجلس الإدارة أو لجنة المراجعة", "board or audit committee gap"], meeting: ["ما عملتش الجمعية السنوية في معادها", "no annual meeting in time"] };
+const DL_HEAD = /\bdelist|\bde-list|\b(nasdaq|nyse)\b.{0,60}\b(notice|notification|deficien\w*|non-?complian\w*|determination)\b|\b(notice|notification|deficien\w*|determination)\b.{0,60}\b(nasdaq|nyse)\b|minimum bid price/i;
+const DL_OK = /\bregain|\bcompliance (restored|achieved)|back in compliance|\btransfer|\bavoid|\bextension\b.{0,40}\bgranted/i;
+async function loadDelist() {
+  const got = await Promise.allSettled([dataURL("data/api/delist.json"), "https://raw.githubusercontent.com/screenerlabs/screener/main/data/delist.json"]
+    .map(u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })));
+  /* كل سوق لوحده: ناخد أحدث قراية ناجحة ليه من النسختين */
+  const at = (x, k) => Date.parse(x.checked?.[k] || "") || 0, out = { checked: {} };
+  for (const x of [state.delist, ...got.map(g => g.value)]) for (const k of ["us", "egx"])
+    if (x && x[k] && x.checked && (!out[k] || at(x, k) > at(out, k))) { out[k] = x[k]; out.checked[k] = x.checked[k]; }
+  state.delist = out;
+  document.querySelectorAll("#list .dls,#list .dlbox").forEach(e => e.remove()); delistMount();
+}
+/* التحذير الساري للسهم: من الملف، وإلا إفصاح أو عنوان خبر أحدث منه وصل مع الكارت نفسه */
+function delistOf(t, mk) {
+  t = String(t || "").toUpperCase(); if (!t) return null;
+  const D = state.delist || {}, e = mk === "EGX" ? D.egx?.[t] : D.us?.[t] || D.us?.[t.replace(".", "-")];
+  if (e && DL_KIND[e.kind]) return e;
+  if (mk === "EGX") return null;
+  const since = String(D.checked?.us || "").slice(0, 10), a1 = state.dayone, live = a1 && a1.rows?.[0]?.t === t ? a1 : null;
+  const rows = [a1, state.daylong, state.daypre, state.dayma, state.dayfade, state.daypunch].flatMap(a => a?.rows || []).filter(r => r && (r.t || r.ticker) === t);
+  const f = [...(live?.filings || []), ...rows.flatMap(r => r.cat?.filings || [])].find(x => /^8-K/i.test(x?.form || "") && /\b3\.01\b/.test(x.items || "") && String(x.filed) >= since);
+  if (f) return { kind: "filing", level: "risk", date: f.filed, url: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(t)}&type=8-K&count=20`, src: "SEC 8-K" };
+  const nm = newsOf(t)?.name || rows[0]?.name || stk(t)?.name || "", w1 = askTidy(nm).split(/[\s,.]+/).find(w => w.length > 2 && !/^the$/i.test(w));
+  const about = h => new RegExp(`(^|[^A-Za-z0-9])(${[t, w1].filter(Boolean).map(x => x.replace(/[^A-Za-z0-9]/g, "\\$&")).join("|")})([^A-Za-z0-9]|$)`, "i").test(h);
+  const heads = [...(newsOf(t)?.items || []).filter(x => x.ai?.about !== "other").map(x => ({ h: x.headline, u: x.link, at: x.at, p: x.source })), ...(live?.news || []).map(x => ({ h: x.title, u: x.url, at: x.time, p: x.publisher })), ...rows.flatMap(r => r.cat?.heads || []).map(x => ({ h: x.title, u: x.url, at: x.time, p: x.publisher }))];
+  const x = heads.find(x => DL_HEAD.test(x.h || "") && !DL_OK.test(x.h) && about(x.h));
+  return x ? { kind: "news", level: "risk", date: String(x.at || "").slice(0, 10), url: x.u, src: x.p || "", title: x.h } : null;
+}
+const dlDay = d => /^\d{4}-\d\d-\d\d$/.test(d || "") ? new Date(d + "T12:00:00Z").toLocaleDateString(LANG === "en" ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }) : "";
+const dlHead = e => L(DL_KIND[e.kind][0], DL_KIND[e.kind][1]) + (!["notice", "delist"].includes(e.kind) ? "" : e.ex ? L(` من ${e.ex}`, ` from ${e.ex}`) : L(" من البورصة", " from the exchange"));
+const dlWhy = e => (e.why || []).filter(k => DL_WHY[k]).map(k => L(...DL_WHY[k])).join(L("، ", ", "));
+const dlCls = e => e.level === "risk" ? "risk" : "final";
+const dlStrip = e => `<span class="dls ${dlCls(e)}" data-delist="${esc(e.kind)}" dir="${LANG === "en" ? "ltr" : "rtl"}">⚠ <b>${esc(dlHead(e))}</b>${dlWhy(e) ? `: ${esc(dlWhy(e))}` : ""}${dlDay(e.date) ? ` · <bdi style="white-space:nowrap">${esc(dlDay(e.date))}</bdi>` : ""}</span>`;
+function dlBox(e) {
+  const u = safeUrl(e.url), k = DL_KIND[e.kind];
+  return `<div class="dlbox ${dlCls(e)}" role="note" dir="${LANG === "en" ? "ltr" : "rtl"}"><p class="dlh">⚠ ${esc(dlHead(e))}</p>
+    <p>${esc(L(k[2], k[3]))}</p>${dlWhy(e) ? `<p><b>${L("السبب:", "Reason:")}</b> ${esc(dlWhy(e))}</p>` : ""}${e.by ? `<p><b>${L("المهلة لحد:", "Deadline:")}</b> ${esc(dlDay(e.by))}</p>` : ""}${e.title ? `<p dir="auto">«${esc(String(e.title).slice(0, 200))}»</p>` : ""}
+    <p class="small">${dlDay(e.date) ? `${L("بتاريخ", "Dated")} ${esc(dlDay(e.date))} · ` : ""}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${L("افتح المصدر", "Open the source")}${e.src ? ` (<bdi>${esc(e.src.trim())}</bdi>)` : ""}</a>` : esc(e.src || "")}</p></div>`;
+}
+function delistMount() {
+  const list = $("list"); if (!list || state.tab === "acc") return;
+  for (const el of list.querySelectorAll(".pick, details.card")) {
+    const card = el.matches("details.card"), q = el.querySelector(":scope>.q"), row = card ? el.querySelector(":scope>summary") : q, body = card ? el.querySelector(":scope>.body") : el;
+    if ((!row || row.querySelector(".dls")) && (!body || body.querySelector(":scope>.dlbox"))) continue;
+    const sn = el.closest("[data-snap]"), z = sn && TR.find(y => y.id === sn.dataset.snap), e = z ? delistOf(z.t, z.m) : sn ? null : delistOf(askTicker(el), cfg().mkt);
+    if (!e) continue;
+    if (row && !row.querySelector(".dls")) { const a = card ? null : row.querySelector(":scope>.q1"); if (a) a.insertAdjacentHTML("afterend", dlStrip(e)); else row.insertAdjacentHTML("beforeend", dlStrip(e)); }
+    if (body && !body.querySelector(":scope>.dlbox")) { const a = card ? null : body.querySelector(":scope>.top"); if (a) a.insertAdjacentHTML("afterend", dlBox(e)); else if (q) q.insertAdjacentHTML("afterend", dlBox(e)); else body.insertAdjacentHTML("afterbegin", dlBox(e)); }
+  }
+}
 /* ---------- الشكل الجديد: صف مدمج لكل سهم، والدوسة عليه بتفتح كارته الكامل زي ما هو ----------
    عرض بس: الأرقام من نفس الصف والخطة اللي الكارت بيرسم بيهم، والزراير بنفس الـdata- بتاعة زراير الكارت. */
 let QO = null, QY = 0, tabsAt = "";   /* السهم المفتوح دلوقتي، ومكان اللستة قبل ما يتفتح */
@@ -6574,7 +6643,7 @@ $("sheet").addEventListener("click", e => {
 });
 $("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); else if (e.target.id === "paPx") paperCalc(); });
 $("sheet").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-tcloseok]"); if (b) closeOk(b.dataset.tcloseok); else if (e.target.querySelector("[data-paperok]")) paperOk(); });
-if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); }).observe($("list"), { childList: true, subtree: true });
+if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); }).observe($("list"), { childList: true, subtree: true });
 $("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
 const askMark = e => { const i = e.target.closest?.("[data-askin],[data-askpeer]"); askFocus = i ? { el: i, t: i.closest(".askhawk").dataset.ask, sel: i.matches("[data-askin]") ? "[data-askin]" : "[data-askpeer]", at: i.selectionStart ?? i.value.length } : null; };
 document.addEventListener("focusin", askMark);
@@ -6753,6 +6822,7 @@ try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
 try { setTimeout(function () { loadEvents(); }, 1200); } catch (e) {}
 try { setTimeout(function () { loadNews(); }, 1600); } catch (e) {}
+try { setTimeout(function () { loadDelist(); }, 900); } catch (e) {}
 try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); setTimeout(loadNews, 900); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
 
