@@ -235,7 +235,7 @@ def read_filing(r):
         if DUMP is not None:
             DUMP[r["id"]] = [r["form"], r["date"], r["ciks"], ("Item 3.01 " + item301(t) if item301(t) else t)[:6000]]
         kind, why, by = classify(t, r["form"])
-        ev.update(kind=kind, why=why, by=by, ex=exchange(item301(t) or t[:12000]))
+        ev.update(kind=kind, why=why, by=by if by and by > r["date"] else None, ex=exchange(item301(t) or t[:12000]))
     return {k: v for k, v in ev.items() if v or k == "kind"}
 
 

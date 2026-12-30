@@ -1,6 +1,7 @@
 {
 "checked": {
-"egx": "2026-12-30T16:37:52Z"
+"egx": "2026-12-30T16:43:14Z",
+"us": "2026-12-30T16:43:14Z"
 },
 "days": 180,
 "egx": {
@@ -11,6 +12,14 @@
 "src": "جريدة البورصة",
 "title": "البورصة تعتمد الشطب الإجباري لأسهم “ديجيتايز” لعدم تصحيح المخالفات",
 "url": "https://alborsaanews.com/2026/12/08/2012191"
+},
+"EGS659O1C015": {
+"date": "2026-08-12",
+"kind": "mandatory",
+"level": "final",
+"src": "جريدة البورصة",
+"title": "البورصة تقرر الشطب الإجباري لأسهم “المصرية الكويتية”",
+"url": "https://alborsaanews.com/2026/08/12/1985860"
 },
 "ELNA": {
 "date": "2026-12-08",
@@ -112,6 +121,18 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226048690/form8-k.htm",
 "why": [
 "bid",
+"value"
+]
+},
+"ADGM": {
+"date": "2026-08-14",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2006986/000110465926097242/tm2623192d2_8k.htm",
+"why": [
+"equity",
 "value"
 ]
 },
@@ -223,8 +244,20 @@
 "bid"
 ]
 },
+"AIXI": {
+"by": "2027-02-01",
+"date": "2026-08-07",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1935172/000121390026086721/ea0301084-6k_xiao1.htm",
+"why": [
+"equity",
+"value"
+]
+},
 "AKAN": {
-"by": "2026-12-13",
 "date": "2026-12-22",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -234,6 +267,30 @@
 "why": [
 "equity"
 ]
+},
+"ALCUF": {
+"date": "2026-07-10",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000663/primary_doc.xml"
+},
+"ALCWF": {
+"date": "2026-07-10",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000663/primary_doc.xml"
+},
+"ALCYF": {
+"date": "2026-07-10",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000663/primary_doc.xml"
 },
 "ALDFF": {
 "date": "2026-10-29",
@@ -319,6 +376,17 @@
 "bid"
 ]
 },
+"ALZN": {
+"date": "2026-08-03",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1677077/000121465926009469/az7312618k.htm",
+"why": [
+"board"
+]
+},
 "AMSS": {
 "by": "2027-01-19",
 "date": "2026-10-14",
@@ -387,7 +455,6 @@
 ]
 },
 "APCRF": {
-"by": "2026-11-12",
 "date": "2026-12-04",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -399,7 +466,6 @@
 ]
 },
 "APCUF": {
-"by": "2026-11-12",
 "date": "2026-12-04",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -408,6 +474,29 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1890361/000121390026126874/ea0314485-8k_aspac3.htm",
 "why": [
 "equity"
+]
+},
+"APRE": {
+"by": "2027-01-19",
+"date": "2026-07-23",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1781983/000110465926086254/tm2621205d1_8k.htm",
+"why": [
+"bid"
+]
+},
+"ARAY": {
+"date": "2026-08-06",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1138723/000143774926026250/aray20260805_8k.htm",
+"why": [
+"bid"
 ]
 },
 "ARBE": {
@@ -424,7 +513,6 @@
 ]
 },
 "ARCL": {
-"by": "2026-10-12",
 "date": "2026-10-22",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -433,7 +521,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2073515/000149315226048108/form8-k.htm"
 },
 "ARCLR": {
-"by": "2026-10-12",
 "date": "2026-10-22",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -442,7 +529,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2073515/000149315226048108/form8-k.htm"
 },
 "ARCLU": {
-"by": "2026-10-12",
 "date": "2026-10-22",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -451,7 +537,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2073515/000149315226048108/form8-k.htm"
 },
 "ARCLW": {
-"by": "2026-10-12",
 "date": "2026-10-22",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -459,8 +544,31 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/2073515/000149315226048108/form8-k.htm"
 },
+"AREB": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000686/primary_doc.xml"
+},
+"AREBW": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000686/primary_doc.xml"
+},
+"ASNS": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000684/primary_doc.xml"
+},
 "ASPCF": {
-"by": "2026-11-12",
 "date": "2026-12-04",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -499,6 +607,31 @@
 "meeting"
 ]
 },
+"ATNM": {
+"date": "2026-08-14",
+"ex": "NYSE American",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1388320/000121390026090232/ea0301890-8k_actinium.htm",
+"why": [
+"equity"
+]
+},
+"AUID": {
+"by": "2027-02-23",
+"date": "2026-09-01",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026096295/ea0304306-8k_authid.htm",
+"why": [
+"bid",
+"equity",
+"value"
+]
+},
 "AVD": {
 "date": "2026-12-11",
 "ex": "NYSE",
@@ -522,6 +655,22 @@
 "equity"
 ]
 },
+"AXIAY": {
+"date": "2026-07-27",
+"ex": "NYSE",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25",
+"url": "https://www.sec.gov/Archives/edgar/data/1439124/000129281426003918/axia20260727_form25.htm"
+},
+"AXICY": {
+"date": "2026-07-27",
+"ex": "NYSE",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25",
+"url": "https://www.sec.gov/Archives/edgar/data/1439124/000129281426003918/axia20260727_form25.htm"
+},
 "AZIO": {
 "by": "2027-06-01",
 "date": "2026-12-07",
@@ -532,6 +681,19 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1563568/000143774926038976/adom20261204_8k.htm",
 "why": [
 "bid",
+"value"
+]
+},
+"AZR": {
+"by": "2026-10-02",
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1513525/000121390026092690/ea0302970-8k_adial.htm",
+"why": [
+"equity",
 "value"
 ]
 },
@@ -546,6 +708,14 @@
 "why": [
 "equity"
 ]
+},
+"AZUXY": {
+"date": "2026-07-16",
+"ex": "NYSE American",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25",
+"url": "https://www.sec.gov/Archives/edgar/data/1432364/000129281426003772/azul20260615_25.htm"
 },
 "BAMGF": {
 "date": "2026-12-03",
@@ -610,12 +780,17 @@
 ]
 },
 "BCAB": {
-"date": "2026-12-07",
+"date": "2026-08-28",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001138/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1826892/000153949726002373/n5620_x8-8k.htm",
+"why": [
+"bid",
+"equity",
+"value"
+]
 },
 "BCDA": {
 "by": "2027-06-01",
@@ -749,6 +924,40 @@
 "value"
 ]
 },
+"BGICF": {
+"date": "2026-08-17",
+"ex": "NYSE American",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25",
+"url": "https://www.sec.gov/Archives/edgar/data/1179821/000119312526353495/d142836d25.htm"
+},
+"BGL": {
+"by": "2027-01-20",
+"date": "2026-07-28",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2019435/000121390026082382/ea0299507-6k_bluegold.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"BGLWW": {
+"by": "2027-01-20",
+"date": "2026-07-28",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2019435/000121390026082382/ea0299507-6k_bluegold.htm",
+"why": [
+"equity",
+"value"
+]
+},
 "BGSF": {
 "date": "2026-11-23",
 "ex": "NYSE",
@@ -760,6 +969,14 @@
 "equity",
 "value"
 ]
+},
+"BHATF": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000685/primary_doc.xml"
 },
 "BIOT": {
 "by": "2027-03-08",
@@ -790,7 +1007,6 @@
 ]
 },
 "BIOX": {
-"by": "2026-09-14",
 "date": "2026-09-16",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -830,6 +1046,14 @@
 "src": "SEC 25-NSE",
 "url": "https://www.sec.gov/Archives/edgar/data/876661/000087666126000986/primary_doc.xml"
 },
+"BKSY": {
+"date": "2026-08-13",
+"ex": "NYSE",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000128/bksy-20260807.htm"
+},
 "BLIN": {
 "by": "2027-04-12",
 "date": "2026-10-16",
@@ -866,6 +1090,19 @@
 "bid"
 ]
 },
+"BLNK": {
+"date": "2026-07-28",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315226034964/form8-k.htm",
+"why": [
+"bid",
+"late",
+"value"
+]
+},
 "BMEA": {
 "by": "2027-06-01",
 "date": "2026-12-03",
@@ -877,6 +1114,17 @@
 "why": [
 "bid",
 "value"
+]
+},
+"BNBX": {
+"date": "2026-07-13",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/744452/000110465926082893/tm2620287d1_8k.htm",
+"why": [
+"bid"
 ]
 },
 "BNED": {
@@ -1020,13 +1268,52 @@
 "late"
 ]
 },
-"BTAIQ": {
-"date": "2026-12-10",
+"BSAA": {
+"by": "2027-02-15",
+"date": "2026-08-25",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2051587/000121390026093238/ea0303116-8k_bestspac1.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"BSAAR": {
+"by": "2027-02-15",
+"date": "2026-08-25",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2051587/000121390026093238/ea0303116-8k_bestspac1.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"BSAAU": {
+"by": "2027-02-15",
+"date": "2026-08-25",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2051587/000121390026093238/ea0303116-8k_bestspac1.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"BTAIQ": {
+"date": "2026-09-01",
+"ex": "Nasdaq",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001170/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1720893/000110465926104106/tm2624539d1_8k.htm"
 },
 "BTBT": {
 "by": "2027-06-01",
@@ -1203,6 +1490,14 @@
 "value"
 ]
 },
+"CASIF": {
+"date": "2026-08-14",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1962738/000110465926096404/tm2622837d2_ex99-1.htm"
+},
 "CAST": {
 "date": "2026-11-12",
 "ex": "Nasdaq",
@@ -1266,6 +1561,22 @@
 "why": [
 "bid"
 ]
+},
+"CERO": {
+"date": "2026-07-13",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000670/primary_doc.xml"
+},
+"CEROW": {
+"date": "2026-07-13",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000670/primary_doc.xml"
 },
 "CETY": {
 "by": "2027-05-24",
@@ -1350,6 +1661,17 @@
 "board"
 ]
 },
+"CHGG": {
+"date": "2026-07-24",
+"ex": "NYSE",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1364954/000136495426000082/chgg-20260724.htm",
+"why": [
+"bid"
+]
+},
 "CHMI": {
 "date": "2026-12-21",
 "ex": "NYSE",
@@ -1395,6 +1717,18 @@
 "src": "SEC 25-NSE",
 "url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000885/primary_doc.xml"
 },
+"CIRC": {
+"by": "2027-02-09",
+"date": "2026-08-19",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K/A",
+"url": "https://www.sec.gov/Archives/edgar/data/1605888/000121390026091409/ea0302567-8ka1_circle8.htm",
+"why": [
+"bid"
+]
+},
 "CJMB": {
 "by": "2027-06-02",
 "date": "2026-12-09",
@@ -1433,12 +1767,15 @@
 ]
 },
 "CMBMF": {
-"date": "2026-12-09",
+"date": "2026-08-31",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001162/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1738177/000119312526376720/cmbmf-20260825.htm",
+"why": [
+"late"
+]
 },
 "CMPX": {
 "by": "2027-05-18",
@@ -1448,6 +1785,19 @@
 "level": "risk",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1738021/000117184326007621/f8k_111926.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"CNEY": {
+"by": "2027-01-12",
+"date": "2026-07-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1780785/000147793226004420/cney_6k.htm",
 "why": [
 "bid",
 "value"
@@ -1478,6 +1828,19 @@
 "bid"
 ]
 },
+"CNTX": {
+"by": "2027-01-25",
+"date": "2026-07-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1842952/000162828026051399/cntx-20260729.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "CNTY": {
 "date": "2026-12-04",
 "ex": "Nasdaq",
@@ -1487,6 +1850,30 @@
 "url": "https://www.sec.gov/Archives/edgar/data/911147/000091114726000061/cnty-20261130x8k.htm",
 "why": [
 "late"
+]
+},
+"COOT": {
+"by": "2027-01-04",
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1959994/000121390026077966/ea0297931-6k_australian.htm",
+"why": [
+"bid"
+]
+},
+"COOTW": {
+"by": "2027-01-04",
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1959994/000121390026077966/ea0297931-6k_australian.htm",
+"why": [
+"bid"
 ]
 },
 "CRBU": {
@@ -1515,12 +1902,15 @@
 ]
 },
 "CREG": {
-"date": "2026-10-08",
+"date": "2026-07-20",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000967/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/721693/000121390026079598/ea0298568-8k_smart.htm",
+"why": [
+"bid"
+]
 },
 "CRGO": {
 "by": "2027-05-10",
@@ -1595,6 +1985,18 @@
 "src": "SEC 6-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1504379/000117891326005774/zk2636664.htm"
 },
+"CTXR": {
+"by": "2027-02-08",
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1506251/000121390026092604/ea0302856-8k_citius.htm",
+"why": [
+"bid"
+]
+},
 "CYAB": {
 "date": "2026-12-11",
 "ex": "Nasdaq",
@@ -1665,8 +2067,19 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1679688/000110465926112148/tm2626145d9_8k.htm"
 },
+"DCGO": {
+"by": "2027-01-25",
+"date": "2026-07-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1822359/000162828026051396/dcgo-20260728.htm",
+"why": [
+"bid"
+]
+},
 "DFLI": {
-"by": "2026-10-22",
 "date": "2026-10-23",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -1679,7 +2092,6 @@
 ]
 },
 "DFLIW": {
-"by": "2026-10-22",
 "date": "2026-10-23",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -1750,6 +2162,33 @@
 "equity"
 ]
 },
+"DRDB": {
+"by": "2026-10-05",
+"date": "2026-08-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2032528/000110465926099769/tm2623701d1_8k.htm"
+},
+"DRDBU": {
+"by": "2026-10-05",
+"date": "2026-08-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2032528/000110465926099769/tm2623701d1_8k.htm"
+},
+"DRDBW": {
+"by": "2026-10-05",
+"date": "2026-08-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2032528/000110465926099769/tm2623701d1_8k.htm"
+},
 "DRMAQ": {
 "date": "2026-12-09",
 "ex": "Nasdaq",
@@ -1766,11 +2205,46 @@
 "ex": "Nasdaq",
 "kind": "form25",
 "level": "final",
-"src": "SEC 25-NSE/A",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000946/primary_doc.xml"
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000945/primary_doc.xml"
+},
+"DTSQ": {
+"date": "2026-07-20",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2017950/000149315226033932/form8-k.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"DTSQR": {
+"date": "2026-07-20",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2017950/000149315226033932/form8-k.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"DTSQU": {
+"date": "2026-07-20",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2017950/000149315226033932/form8-k.htm",
+"why": [
+"equity",
+"value"
+]
 },
 "DTSS": {
-"by": "2026-09-23",
 "date": "2026-09-28",
 "ex": "Nasdaq",
 "kind": "delist",
@@ -1790,6 +2264,17 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1682149/000110465926134830/tm2631320d1_8k.htm",
 "why": [
 "late"
+]
+},
+"DXLG": {
+"date": "2026-08-05",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/813298/000119312526335458/dxlg-20260804.htm",
+"why": [
+"bid"
 ]
 },
 "DYAI": {
@@ -1817,6 +2302,18 @@
 "bid"
 ]
 },
+"EDVA": {
+"by": "2027-01-29",
+"date": "2026-07-09",
+"ex": "NYSE American",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226000927/e7768_8-k.htm",
+"why": [
+"equity"
+]
+},
 "EFTY": {
 "date": "2026-12-04",
 "ex": "Nasdaq",
@@ -1835,6 +2332,19 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1333493/000133349326000040/ehth-20261014.htm",
 "why": [
 "bid"
+]
+},
+"ELUT": {
+"by": "2027-02-02",
+"date": "2026-08-07",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1708527/000110465926092718/tm2622521d1_8k.htm",
+"why": [
+"bid",
+"value"
 ]
 },
 "ELWT": {
@@ -1898,7 +2408,6 @@
 ]
 },
 "EURK": {
-"by": "2026-10-12",
 "date": "2026-10-28",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -1907,7 +2416,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2000410/000121390026113340/ea0309883-8k425_eureka.htm"
 },
 "EURKR": {
-"by": "2026-10-12",
 "date": "2026-10-28",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -1916,7 +2424,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2000410/000121390026113340/ea0309883-8k425_eureka.htm"
 },
 "EURKU": {
-"by": "2026-10-12",
 "date": "2026-10-28",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -1941,7 +2448,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1823652/000155485526002191/evex-20261021.htm"
 },
 "EVGN": {
-"by": "2026-09-28",
 "date": "2026-09-30",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -2018,6 +2524,19 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/2028935/000121390026126467/ea0314213-8k_fact2acq.htm"
 },
+"FAMI": {
+"by": "2027-02-08",
+"date": "2026-08-12",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1701261/000147793226004920/fami_6k.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "FBDT": {
 "by": "2027-05-18",
 "date": "2026-11-25",
@@ -2043,6 +2562,19 @@
 "equity"
 ]
 },
+"FEBO": {
+"by": "2027-01-25",
+"date": "2026-07-30",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1957001/000149315226035454/form6-k.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "FEED": {
 "date": "2026-12-15",
 "ex": "Nasdaq",
@@ -2052,7 +2584,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001194/primary_doc.xml"
 },
 "FERA": {
-"by": "2026-10-29",
 "date": "2026-11-06",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -2061,7 +2592,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2025401/000121390026116880/ea0311296-8k_fifth1.htm"
 },
 "FERAR": {
-"by": "2026-10-29",
 "date": "2026-11-06",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -2070,7 +2600,6 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2025401/000121390026116880/ea0311296-8k_fifth1.htm"
 },
 "FERAU": {
-"by": "2026-10-29",
 "date": "2026-11-06",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -2134,6 +2663,32 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/2094712/000149315226048253/form8-k.htm"
 },
+"FLD": {
+"by": "2027-01-11",
+"date": "2026-07-17",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1889123/000119312526307957/fld-20260714.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"FLDDW": {
+"by": "2027-01-11",
+"date": "2026-07-17",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1889123/000119312526307957/fld-20260714.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "FLL": {
 "by": "2027-06-01",
 "date": "2026-12-04",
@@ -2171,6 +2726,26 @@
 "why": [
 "equity"
 ]
+},
+"FLYE": {
+"by": "2027-01-11",
+"date": "2026-07-23",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1975940/000121390026080994/ea0299026-8k_flye.htm",
+"why": [
+"late"
+]
+},
+"FLZH": {
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1706524/000121390026092714/ea0303082-8k_flash.htm"
 },
 "FMAC": {
 "by": "2026-11-23",
@@ -2217,6 +2792,32 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2024656/000121390026116113/ea0311045-6k_kandal.htm",
 "why": [
 "bid"
+]
+},
+"FOXX": {
+"by": "2027-01-19",
+"date": "2026-07-29",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2013807/000121390026082785/ea0299661-8k_foxx.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"FOXXW": {
+"by": "2027-01-19",
+"date": "2026-07-29",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2013807/000121390026082785/ea0299661-8k_foxx.htm",
+"why": [
+"equity",
+"value"
 ]
 },
 "FTCI": {
@@ -2364,6 +2965,19 @@
 "level": "final",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1898496/000121390026105790/ea0307245-8k_getty.htm"
+},
+"GIFT": {
+"date": "2026-08-07",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1760233/000149315226036559/form8-k.htm",
+"why": [
+"bid",
+"equity",
+"value"
+]
 },
 "GIPR": {
 "by": "2027-06-09",
@@ -2598,7 +3212,6 @@
 ]
 },
 "HAIN": {
-"by": "2026-09-21",
 "date": "2026-09-28",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -2676,6 +3289,14 @@
 "src": "SEC 25-NSE",
 "url": "https://www.sec.gov/Archives/edgar/data/1143313/000114331326000061/primary_doc.xml"
 },
+"HLXC": {
+"date": "2026-08-17",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2099656/000121390026090826/ea0302451-8k_helix3.htm"
+},
 "HODO": {
 "date": "2026-12-17",
 "ex": "Nasdaq",
@@ -2685,6 +3306,32 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1903595/000121390026130370/ea0315683-8k_house.htm",
 "why": [
 "late"
+]
+},
+"HSCS": {
+"by": "2026-09-18",
+"date": "2026-08-07",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1468492/000121390026086773/ea0301173-8k_heart.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"HSCSW": {
+"by": "2026-09-18",
+"date": "2026-08-07",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1468492/000121390026086773/ea0301173-8k_heart.htm",
+"why": [
+"equity",
+"value"
 ]
 },
 "HUBC": {
@@ -2748,6 +3395,31 @@
 "why": [
 "bid",
 "value"
+]
+},
+"HUMA": {
+"by": "2027-01-27",
+"date": "2026-07-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1818382/000110465926089281/tm2621850d1_8k.htm",
+"why": [
+"bid"
+]
+},
+"HXHX": {
+"by": "2026-12-14",
+"date": "2026-07-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1936817/000121390026081268/ea0299208-6k_haoxin.htm",
+"why": [
+"bid",
+"board"
 ]
 },
 "HYPR": {
@@ -2835,6 +3507,32 @@
 "url": "https://www.sec.gov/Archives/edgar/data/82473/000149315226042648/form8-k.htm",
 "why": [
 "equity"
+]
+},
+"ILLR": {
+"date": "2026-09-02",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1769624/000121390026096777/ea0304387-8k_triller.htm",
+"why": [
+"bid",
+"equity",
+"value"
+]
+},
+"ILLRW": {
+"date": "2026-09-02",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1769624/000121390026096777/ea0304387-8k_triller.htm",
+"why": [
+"bid",
+"equity",
+"value"
 ]
 },
 "IMNN": {
@@ -2941,7 +3639,6 @@
 ]
 },
 "IVDA": {
-"by": "2026-09-02",
 "date": "2026-09-09",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -2954,13 +3651,25 @@
 ]
 },
 "IVDAW": {
-"by": "2026-09-02",
 "date": "2026-09-09",
 "ex": "Nasdaq",
 "kind": "notice",
 "level": "risk",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1397183/000149315226041878/form8-k.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"IVVD": {
+"by": "2027-01-19",
+"date": "2026-07-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1832038/000119312526316066/ivvd-20260723.htm",
 "why": [
 "bid",
 "value"
@@ -3023,6 +3732,28 @@
 "bid"
 ]
 },
+"JUNS": {
+"date": "2026-08-28",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1679628/000149315226040577/form8-k.htm",
+"why": [
+"equity"
+]
+},
+"KALA": {
+"date": "2026-08-28",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1479419/000182912626009454/kalabio_8k.htm",
+"why": [
+"bid"
+]
+},
 "KAPA": {
 "by": "2027-01-08",
 "date": "2026-12-23",
@@ -3043,6 +3774,30 @@
 "src": "SEC 25-NSE",
 "url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000939/primary_doc.xml"
 },
+"KFII": {
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2029976/000121390026092693/ea0303007-8k_kfgrow2.htm"
+},
+"KFIIR": {
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2029976/000121390026092693/ea0303007-8k_kfgrow2.htm"
+},
+"KFIIU": {
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2029976/000121390026092693/ea0303007-8k_kfgrow2.htm"
+},
 "KNRXF": {
 "date": "2026-11-13",
 "ex": "NYSE American",
@@ -3054,34 +3809,54 @@
 "KPTIQ": {
 "date": "2026-11-05",
 "ex": "Nasdaq",
-"kind": "merger",
-"level": "merger",
+"kind": "delist",
+"level": "final",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1503802/000119312526448516/d122780d8k.htm"
 },
-"KVACF": {
-"date": "2026-09-30",
+"KTTA": {
+"date": "2026-08-21",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390026092672/ea0302993-8k_pasithea.htm",
+"why": [
+"bid"
+]
+},
+"KVACF": {
+"date": "2026-07-30",
+"ex": "Nasdaq",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000927/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1889983/000121390026083400/ea0299681-8k_keen.htm",
+"why": [
+"equity"
+]
 },
 "KVAUF": {
-"date": "2026-09-30",
+"date": "2026-07-30",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000927/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1889983/000121390026083400/ea0299681-8k_keen.htm",
+"why": [
+"equity"
+]
 },
 "KVAWF": {
-"date": "2026-09-30",
+"date": "2026-07-30",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000927/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1889983/000121390026083400/ea0299681-8k_keen.htm",
+"why": [
+"equity"
+]
 },
 "KYNB": {
 "date": "2026-10-06",
@@ -3162,6 +3937,31 @@
 "level": "risk",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/2017758/000121390026130120/ea0315756-8k_linkhome.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"LHSW": {
+"by": "2026-07-21",
+"date": "2026-07-08",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2004024/000121390026076354/ea0297332-6k_lianhe.htm",
+"why": [
+"bid"
+]
+},
+"LIQT": {
+"by": "2027-01-19",
+"date": "2026-07-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1307579/000143774926024425/liqt20260724_8k.htm",
 "why": [
 "bid",
 "value"
@@ -3341,7 +4141,6 @@
 ]
 },
 "MDCX": {
-"by": "2026-11-16",
 "date": "2026-11-19",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -3354,7 +4153,6 @@
 ]
 },
 "MDCXW": {
-"by": "2026-11-16",
 "date": "2026-11-19",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -3405,6 +4203,14 @@
 "value"
 ]
 },
+"MEHA": {
+"date": "2026-07-13",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000673/primary_doc.xml"
+},
 "MERCQ": {
 "date": "2026-11-17",
 "ex": "Nasdaq",
@@ -3449,6 +4255,19 @@
 "src": "SEC 25-NSE",
 "url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001140/primary_doc.xml"
 },
+"MIRA": {
+"by": "2027-01-25",
+"date": "2026-07-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1904286/000149315226035665/form8-k.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "MIST": {
 "by": "2027-04-21",
 "date": "2026-10-28",
@@ -3485,6 +4304,43 @@
 "level": "final",
 "src": "SEC 25",
 "url": "https://www.sec.gov/Archives/edgar/data/1840199/000134100426000046/form25.htm"
+},
+"MNY": {
+"by": "2027-02-03",
+"date": "2026-08-13",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1974044/000121390026089159/ea030173801ex99-1.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"MNYWW": {
+"by": "2027-02-03",
+"date": "2026-08-13",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1974044/000121390026089159/ea030173801ex99-1.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"MREO": {
+"date": "2026-08-19",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1719714/000119312526356168/mreo-20260217.htm",
+"why": [
+"bid"
+]
 },
 "MRNO": {
 "by": "2027-04-05",
@@ -3571,6 +4427,17 @@
 "value"
 ]
 },
+"MVST": {
+"date": "2026-08-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1760689/000094787126000854/ss6762896_8k.htm",
+"why": [
+"bid"
+]
+},
 "MYSZ": {
 "date": "2026-12-11",
 "ex": "Nasdaq",
@@ -3602,6 +4469,19 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1414767/000149315226058176/form8-k.htm",
 "why": [
 "late"
+]
+},
+"NEON": {
+"by": "2027-02-02",
+"date": "2026-08-07",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/87050/000143774926026593/neon20260804_8k.htm",
+"why": [
+"bid",
+"value"
 ]
 },
 "NHTC": {
@@ -3687,6 +4567,19 @@
 "bid"
 ]
 },
+"NSPR": {
+"by": "2027-01-13",
+"date": "2026-07-23",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1433607/000149315226034430/form8-k.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "NTWO": {
 "by": "2027-06-16",
 "date": "2026-12-28",
@@ -3737,6 +4630,17 @@
 "value"
 ]
 },
+"NVACW": {
+"date": "2026-08-31",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1859807/000121390026095405/ea0303945-8k_profusa.htm",
+"why": [
+"value"
+]
+},
 "NVNIF": {
 "date": "2026-10-09",
 "ex": "Nasdaq",
@@ -3759,6 +4663,17 @@
 "equity"
 ]
 },
+"NVNXF": {
+"date": "2026-08-12",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1859795/000119312526345642/nvx-ex99_1.htm",
+"why": [
+"bid"
+]
+},
 "NVVE": {
 "date": "2026-10-09",
 "ex": "Nasdaq",
@@ -3766,6 +4681,17 @@
 "level": "final",
 "src": "SEC 25-NSE",
 "url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000971/primary_doc.xml"
+},
+"NVX": {
+"date": "2026-08-12",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1859795/000119312526345642/nvx-ex99_1.htm",
+"why": [
+"bid"
+]
 },
 "NXAT": {
 "date": "2026-11-17",
@@ -3856,6 +4782,19 @@
 "bid"
 ]
 },
+"ONCY": {
+"by": "2027-01-19",
+"date": "2026-07-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1129928/000112992826000047/oncy-20260720.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "OPNW": {
 "date": "2026-10-30",
 "ex": "Nasdaq",
@@ -3878,6 +4817,17 @@
 "late"
 ]
 },
+"OPTU": {
+"date": "2026-08-14",
+"ex": "NYSE",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000052/optu-20260813.htm",
+"why": [
+"bid"
+]
+},
 "ORBS": {
 "by": "2027-05-19",
 "date": "2026-11-27",
@@ -3889,6 +4839,39 @@
 "why": [
 "bid",
 "value"
+]
+},
+"ORIQ": {
+"date": "2026-07-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2044523/000149315226034076/form8-k.htm",
+"why": [
+"board"
+]
+},
+"ORIQU": {
+"date": "2026-07-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2044523/000149315226034076/form8-k.htm",
+"why": [
+"board"
+]
+},
+"ORIQW": {
+"date": "2026-07-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2044523/000149315226034076/form8-k.htm",
+"why": [
+"board"
 ]
 },
 "ORISF": {
@@ -4004,7 +4987,6 @@
 ]
 },
 "PARA": {
-"by": "2026-10-27",
 "date": "2026-10-30",
 "ex": "Nasdaq",
 "kind": "delist",
@@ -4016,7 +4998,6 @@
 ]
 },
 "PARAW": {
-"by": "2026-10-27",
 "date": "2026-10-30",
 "ex": "Nasdaq",
 "kind": "delist",
@@ -4050,6 +5031,17 @@
 "level": "final",
 "src": "SEC 25-NSE",
 "url": "https://www.sec.gov/Archives/edgar/data/876661/000087666126000856/primary_doc.xml"
+},
+"PFSA": {
+"date": "2026-08-31",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1859807/000121390026095405/ea0303945-8k_profusa.htm",
+"why": [
+"value"
+]
 },
 "PGAC": {
 "date": "2026-09-04",
@@ -4131,6 +5123,43 @@
 "value"
 ]
 },
+"PLUR": {
+"by": "2027-01-04",
+"date": "2026-07-13",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026077548/ea0297769-8k_pluri.htm",
+"why": [
+"equity",
+"value"
+]
+},
+"PMEC": {
+"by": "2027-02-22",
+"date": "2026-08-26",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1891944/000121390026093729/ea0303437-6k_primech.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"PMI": {
+"date": "2026-07-27",
+"ex": "NYSE American",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2030617/000143774926024465/pmi20260722_8k.htm",
+"why": [
+"equity"
+]
+},
 "POLA": {
 "by": "2027-06-02",
 "date": "2026-12-09",
@@ -4164,6 +5193,32 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1801834/000117891326005196/zk2636384.htm",
 "why": [
 "bid"
+]
+},
+"PROP": {
+"by": "2026-12-29",
+"date": "2026-07-09",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1162896/000114036126028124/prop-20260702.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"PRSO": {
+"by": "2027-01-19",
+"date": "2026-07-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/890394/000121390026081466/ea0298795-8k_peraso.htm",
+"why": [
+"bid",
+"value"
 ]
 },
 "PSQH": {
@@ -4272,41 +5327,41 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1978528/000149315226046638/form8-k.htm"
 },
-"QSEA": {
-"by": "2027-01-28",
-"date": "2026-12-17",
+"QNME": {
+"date": "2026-07-10",
 "ex": "Nasdaq",
 "kind": "notice",
 "level": "risk",
 "src": "SEC 8-K",
-"url": "https://www.sec.gov/Archives/edgar/data/2047455/000182912626013564/quartzsea_8k.htm",
+"url": "https://www.sec.gov/Archives/edgar/data/1996192/000121390026077147/ea0297623-8k_lakeside.htm",
 "why": [
-"meeting"
+"bid",
+"value"
 ]
+},
+"QSEA": {
+"date": "2026-08-25",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2047455/000182912626009312/quartzsea_8k.htm"
 },
 "QSEAR": {
-"by": "2027-01-28",
-"date": "2026-12-17",
+"date": "2026-08-25",
 "ex": "Nasdaq",
-"kind": "notice",
-"level": "risk",
+"kind": "delist",
+"level": "final",
 "src": "SEC 8-K",
-"url": "https://www.sec.gov/Archives/edgar/data/2047455/000182912626013564/quartzsea_8k.htm",
-"why": [
-"meeting"
-]
+"url": "https://www.sec.gov/Archives/edgar/data/2047455/000182912626009312/quartzsea_8k.htm"
 },
 "QSEAU": {
-"by": "2027-01-28",
-"date": "2026-12-17",
+"date": "2026-08-25",
 "ex": "Nasdaq",
-"kind": "notice",
-"level": "risk",
+"kind": "delist",
+"level": "final",
 "src": "SEC 8-K",
-"url": "https://www.sec.gov/Archives/edgar/data/2047455/000182912626013564/quartzsea_8k.htm",
-"why": [
-"meeting"
-]
+"url": "https://www.sec.gov/Archives/edgar/data/2047455/000182912626009312/quartzsea_8k.htm"
 },
 "QSPC": {
 "date": "2026-11-30",
@@ -4419,8 +5474,20 @@
 "late"
 ]
 },
+"REED": {
+"by": "2027-11-29",
+"date": "2026-08-14",
+"ex": "NYSE American",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1140215/000149315226038386/form8-k.htm",
+"why": [
+"equity",
+"value"
+]
+},
 "REFR": {
-"by": "2026-11-30",
 "date": "2026-12-07",
 "ex": "Nasdaq",
 "kind": "delist",
@@ -4510,7 +5577,6 @@
 ]
 },
 "RIME": {
-"by": "2026-12-14",
 "date": "2026-12-23",
 "ex": "Nasdaq",
 "kind": "delist",
@@ -4531,6 +5597,18 @@
 "why": [
 "equity",
 "value"
+]
+},
+"RKTO": {
+"by": "2027-02-02",
+"date": "2026-08-11",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1711786/000121390026087771/ea0301581-8k_rocket.htm",
+"why": [
+"bid"
 ]
 },
 "RMCF": {
@@ -4568,6 +5646,19 @@
 "equity"
 ]
 },
+"RNTX": {
+"by": "2027-02-17",
+"date": "2026-08-27",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1420565/000119312526371260/d154403d8k.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "RR": {
 "by": "2027-06-14",
 "date": "2026-12-16",
@@ -4580,6 +5671,14 @@
 "bid",
 "value"
 ]
+},
+"RVPH": {
+"date": "2026-07-10",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000658/primary_doc.xml"
 },
 "SAEN": {
 "by": "2027-04-14",
@@ -4604,6 +5703,35 @@
 "why": [
 "bid"
 ]
+},
+"SBC": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1930313/000149315226033195/form8-k.htm",
+"why": [
+"board"
+]
+},
+"SBCWW": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1930313/000149315226033195/form8-k.htm",
+"why": [
+"board"
+]
+},
+"SBDS": {
+"date": "2026-07-08",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/876661/000087666126000606/primary_doc.xml"
 },
 "SBXDF": {
 "date": "2026-09-25",
@@ -4636,6 +5764,34 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2015947/000110465926111044/tm2626181d1_8k.htm",
 "why": [
 "value"
+]
+},
+"SCAG": {
+"date": "2026-09-02",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2000366/000121390026096699/ea030441301ex99-1.htm",
+"why": [
+"bid",
+"equity",
+"value",
+"board"
+]
+},
+"SCAGW": {
+"date": "2026-09-02",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2000366/000121390026096699/ea030441301ex99-1.htm",
+"why": [
+"bid",
+"equity",
+"value",
+"board"
 ]
 },
 "SCKT": {
@@ -4726,13 +5882,33 @@
 "value"
 ]
 },
-"SGRP": {
-"date": "2026-10-01",
-"ex": "Nasdaq",
-"kind": "form25",
+"SES": {
+"date": "2026-08-14",
+"ex": "NYSE",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000934/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1819142/000181914226000047/ses-20260813x8k.htm"
+},
+"SESCW": {
+"date": "2026-08-14",
+"ex": "NYSE",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1819142/000181914226000047/ses-20260813x8k.htm"
+},
+"SGRP": {
+"date": "2026-07-15",
+"ex": "Nasdaq",
+"kind": "delist",
+"level": "final",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1004989/000143774926023636/sgrp20260702_8k.htm",
+"why": [
+"bid",
+"equity"
+]
 },
 "SHFS": {
 "date": "2026-12-22",
@@ -4770,6 +5946,18 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/894315/000119312526424065/sitc-20261015.htm"
 },
+"SKYE": {
+"by": "2026-10-02",
+"date": "2026-08-19",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1516551/000162828026057804/skye-20260818.htm",
+"why": [
+"equity"
+]
+},
 "SKYX": {
 "by": "2027-06-01",
 "date": "2026-12-04",
@@ -4780,6 +5968,17 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1598981/000149315226055451/form8-k.htm",
 "why": [
 "bid",
+"value"
+]
+},
+"SLAIY": {
+"date": "2026-07-21",
+"ex": "NYSE",
+"kind": "delist",
+"level": "final",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1517496/000110465926085225/tm2620962d1_ex99-1.htm",
+"why": [
 "value"
 ]
 },
@@ -4876,6 +6075,20 @@
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/714256/000149315226058495/form8-k.htm"
 },
+"SMXT": {
+"by": "2026-12-21",
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1519472/000164033426001407/solarmax_8k.htm",
+"why": [
+"bid",
+"late",
+"value"
+]
+},
 "SNES": {
 "by": "2027-04-19",
 "date": "2026-10-22",
@@ -4886,6 +6099,20 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1680378/000162828026066829/snes-20261020.htm",
 "why": [
 "bid",
+"value"
+]
+},
+"SNTI": {
+"by": "2027-02-23",
+"date": "2026-09-02",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1854270/000162828026060124/snti-20260827.htm",
+"why": [
+"bid",
+"equity",
 "value"
 ]
 },
@@ -5008,6 +6235,36 @@
 "bid"
 ]
 },
+"SRFM": {
+"date": "2026-07-24",
+"ex": "NYSE",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1936224/000119312526316275/srfm-20260724.htm",
+"why": [
+"bid"
+]
+},
+"SRL": {
+"date": "2026-07-08",
+"ex": "NYSE",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K/A",
+"url": "https://www.sec.gov/Archives/edgar/data/16859/000110465926081769/tm2620069d1_ex99-1.htm"
+},
+"SRXH": {
+"date": "2026-07-16",
+"ex": "NYSE American",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1471727/000149315226033473/form8-k.htm",
+"why": [
+"equity"
+]
+},
 "SSM": {
 "by": "2027-06-15",
 "date": "2026-12-18",
@@ -5058,6 +6315,14 @@
 "bid",
 "value"
 ]
+},
+"STRS": {
+"date": "2026-07-31",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25",
+"url": "https://www.sec.gov/Archives/edgar/data/885508/000088550826000037/strs-form25.htm"
 },
 "SUIG": {
 "by": "2027-06-21",
@@ -5151,6 +6416,19 @@
 "src": "SEC 6-K",
 "url": "https://www.sec.gov/Archives/edgar/data/2047190/000149315226041750/ex99-1.htm"
 },
+"TCRX": {
+"by": "2027-02-23",
+"date": "2026-09-02",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1783328/000119312526379343/d309786d8k.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "TDOG": {
 "date": "2026-12-29",
 "ex": "Nasdaq",
@@ -5241,7 +6519,6 @@
 ]
 },
 "TPST": {
-"by": "2026-11-16",
 "date": "2026-11-20",
 "ex": "Nasdaq",
 "kind": "notice",
@@ -5251,6 +6528,41 @@
 "why": [
 "late",
 "equity"
+]
+},
+"TRIB": {
+"date": "2026-08-28",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/888721/000155485526001933/ex991_1.htm",
+"why": [
+"value"
+]
+},
+"TRIBY": {
+"date": "2026-08-28",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/888721/000155485526001933/ex991_1.htm",
+"why": [
+"value"
+]
+},
+"TRLN": {
+"by": "2027-01-19",
+"date": "2026-07-24",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1162194/000119312526316183/lab-20260722.htm",
+"why": [
+"bid",
+"value"
 ]
 },
 "TRNR": {
@@ -5288,6 +6600,14 @@
 "bid"
 ]
 },
+"TWOD": {
+"date": "2026-08-25",
+"ex": "NYSE",
+"kind": "merger",
+"level": "merger",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1465740/000110465926100622/tm2621794d1_8k.htm"
+},
 "TYGO": {
 "by": "2027-06-07",
 "date": "2026-12-10",
@@ -5316,6 +6636,18 @@
 "level": "final",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1901203/000121390026119736/ea0312033-8k_cnhealthy.htm"
+},
+"UCL": {
+"by": "2027-02-08",
+"date": "2026-08-11",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1775898/000121390026087470/ea030150601ex99-1.htm",
+"why": [
+"bid"
+]
 },
 "UOKAF": {
 "date": "2026-10-01",
@@ -5392,6 +6724,28 @@
 "value"
 ]
 },
+"VIVS": {
+"by": "2027-02-16",
+"date": "2026-08-21",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1497253/000119312526361085/vivs-20260817.htm",
+"why": [
+"bid",
+"equity",
+"value"
+]
+},
+"VLN": {
+"date": "2026-07-24",
+"ex": "NYSE",
+"kind": "delist",
+"level": "final",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1863006/000121390026081357/ea0299180-6k_valens.htm"
+},
 "VRNS": {
 "date": "2026-12-28",
 "ex": "Nasdaq",
@@ -5401,20 +6755,26 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001222/primary_doc.xml"
 },
 "VSEE": {
-"date": "2026-12-07",
+"date": "2026-08-04",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001145/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518526003262/vsee8k080426.htm",
+"why": [
+"bid"
+]
 },
 "VSEEW": {
-"date": "2026-12-07",
+"date": "2026-08-04",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25-NSE",
-"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726001145/primary_doc.xml"
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1864531/000118518526003262/vsee8k080426.htm",
+"why": [
+"bid"
+]
 },
 "VTIX": {
 "by": "2027-03-29",
@@ -5456,6 +6816,14 @@
 "value"
 ]
 },
+"WILCF": {
+"date": "2026-08-17",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25",
+"url": "https://www.sec.gov/Archives/edgar/data/1030997/000117891326004162/zk2635975.htm"
+},
 "WIMI": {
 "by": "2027-04-28",
 "date": "2026-11-02",
@@ -5476,6 +6844,17 @@
 "level": "risk",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926038945/wksp20261204_8k.htm"
+},
+"WORX": {
+"date": "2026-07-29",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1674227/000121390026082399/ea0299484-8k_scworx.htm",
+"why": [
+"value"
+]
 },
 "XELB": {
 "by": "2027-03-29",
@@ -5504,6 +6883,34 @@
 "level": "final",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/2092592/000119312526419146/d24481d8k.htm"
+},
+"XTIA": {
+"by": "2026-10-26",
+"date": "2026-09-01",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1529113/000121390026095910/ea0304083-8k_xtiaero.htm",
+"why": [
+"late"
+]
+},
+"XTKGD": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000683/primary_doc.xml"
+},
+"XTKGF": {
+"date": "2026-07-14",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25-NSE",
+"url": "https://www.sec.gov/Archives/edgar/data/1354457/000135445726000683/primary_doc.xml"
 },
 "XWEL": {
 "by": "2027-04-05",
@@ -5556,6 +6963,44 @@
 "src": "SEC 6-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1875016/000149315226057107/form6-k.htm"
 },
+"YOUL": {
+"by": "2027-01-25",
+"date": "2026-07-29",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/2028177/000121390026082916/ea029947101ex99-1.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"YYAI": {
+"by": "2027-01-25",
+"date": "2026-08-28",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1674440/000149315226040647/form8-k.htm",
+"why": [
+"late"
+]
+},
+"ZBAO": {
+"by": "2027-01-06",
+"date": "2026-07-15",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1966750/000121390026078368/ea0297781-6k_zhibao.htm",
+"why": [
+"bid",
+"value"
+]
+},
 "ZENA": {
 "by": "2027-06-01",
 "date": "2026-12-04",
@@ -5602,12 +7047,15 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1637147/000110465926110659/tm2626026d1_25.htm"
 },
 "ZTEKF": {
-"date": "2026-11-19",
+"date": "2026-08-28",
 "ex": "Nasdaq",
-"kind": "form25",
+"kind": "delist",
 "level": "final",
-"src": "SEC 25",
-"url": "https://www.sec.gov/Archives/edgar/data/1904501/000143774926037608/ztek20261118_25.htm"
+"src": "SEC 6-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1904501/000106299326004710/exhibit99-1.htm",
+"why": [
+"bid"
+]
 },
 "ZTG": {
 "by": "2027-05-10",

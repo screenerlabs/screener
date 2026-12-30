@@ -2066,8 +2066,8 @@ async function analyzeOne() {
         const n = stocks.length;
         state.off1 = state.focus = null; state.tab = "all"; render();   /* render بيمسح القايمة، فالرسالة بتتكتب بعده */
         $("list").innerHTML = mk === "EGX" ? `<div class="empty"><b>${esc(t)}</b>${egxMiss(t, r)}</div>`
-          : `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}${delistOf(t, mk) ? dlBox(delistOf(t, mk)) : ""}</div>`;
-        setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}`);
+          : `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}</div>`;
+        setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}${delistOf(t, mk) ? dlStrip(delistOf(t, mk)) : ""}`);
       }
       busy = false; lock(); $("one").value = "";
       return;
