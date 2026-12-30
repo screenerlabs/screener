@@ -29,6 +29,10 @@ class Kinds(unittest.TestCase):
     def test_other_items_do_not_leak_in(self):
         self.assertIsNone(D.classify("Item 8.01 Other. We could be delisted by Nasdaq if we fail to maintain compliance.", "8-K")[0])
 
+    def test_a_mention_of_another_item_does_not_cut_the_text(self):
+        self.assertEqual(K("As described in Item 5.02 below, a director resigned. As a result the Company is not in compliance with the Nasdaq audit committee rule.")[:2], ("notice", ["board"]))
+        self.assertIsNone(D.classify(HEAD + "The information in Item 2.01 is incorporated by reference.", "8-K")[0])
+
     def test_form25_is_for_the_stock_itself(self):
         x = "<descriptionClassSecurity>%s</descriptionClassSecurity>"
         self.assertTrue(D.common_class(x % "Common Stock, par value $0.01"))
@@ -45,6 +49,13 @@ class Current(unittest.TestCase):
     def test_a_move_to_another_exchange_is_not_a_delisting(self):
         self.assertIsNone(D.resolve([ev("transfer", "2026-10-01"), ev("form25", "2026-10-12")]))
         self.assertEqual(D.resolve([ev("notice", "2026-09-01"), ev("form25", "2026-10-12")])["level"], "final")
+
+    def test_an_old_form25_on_a_stock_that_still_trades_is_dropped(self):
+        day = dt.date(2026, 12, 30)
+        cur = lambda date, exch: D.us_current([ev("form25", date)], {7: [("AAA", exch)]}, day)
+        self.assertEqual(cur("2026-09-08", "NYSE"), {})
+        self.assertIn("AAA", cur("2026-12-28", "NYSE"))
+        self.assertIn("AAA", cur("2026-09-08", "OTC"))
 
     def test_a_new_notice_after_regaining_is_shown(self):
         self.assertEqual(D.resolve([ev("regained", "2026-08-01"), ev("notice", "2026-11-01")])["date"], "2026-11-01")

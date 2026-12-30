@@ -95,8 +95,11 @@ def plain(doc):
 
 def item301(text):
     """نص بند 3.01 لوحده، عشان كلام بند تاني (صفقة أو طرح) ما يغيرش النوع."""
-    m = re.search(r"Item\s*3\.01\.?(.*?)(?=Item\s*\d\.\d\d|SIGNATURES?\b|$)", text, re.I | re.S)
-    return m.group(1).strip() if m else ""
+    m = re.search(r"(?<![a-z,;] )(?:Item|ITEM)\s*3\.01\.?(.*?)(?=(?<![a-z,;] )(?<![a-z,;])I(?:tem|TEM)\s*\d\.\d\d|SIGNATURES?\b|$)", text, re.S)
+    if not m:
+        return ""
+    # عنوان البند نفسه فيه «Delisting» و«Failure to Satisfy»: لو اتساب، كل إفصاح هيبان مخالفة
+    return re.sub(r"^\W*Notice of Delisting or Failure to Satisfy a Continued Listing (?:Rule|Standard)s?(?: or (?:Standard|Rule)s?)?\W*(?:Transfer of Listing)?\W*", "", m.group(1).strip(), flags=re.I) or " "
 
 
 def exchange(text):
@@ -119,47 +122,60 @@ DECIDED = re.compile(
 RELIEF = re.compile(r"(?:panel|staff|nasdaq|nyse|exchange)[^.]{0,120}(?:grant\w*|accept\w*|approv\w*)[^.]{0,160}(?:exception|extension|continued listing|plan|additional)", re.I)
 
 
+def sentences(body):
+    return re.split(r"(?<=[a-z0-9)\"])\. +(?=[A-Z(\"●])", body)
+
+
 def decided(body):
     """قرار شطب فعلي. «لو ما اتصلحتش ممكن يتشطب» كلام ثابت في كل إنذار، مش قرار."""
-    said = [x for x in re.split(r"(?<=[a-z0-9)\"])\. +(?=[A-Z(\"])", body) if DECIDED.search(x) and (APPEAL.search(x) or not SOFT.search(x))]
-    return bool(said)
+    said = sentences(body)
+    if any(RELIEF.search(x) and not SOFT.search(x) for x in said):
+        return False
+    return any(DECIDED.search(x) and (APPEAL.search(x) or not SOFT.search(x)) for x in said)
+
+
+BROKEN = (r"not (?:currently |yet |presently )?in compliance|no longer (?:in compliance|satisf|met\b|meets?|compl)|(?:did|does|do) not (?:currently )?(?:comply|meet|satisfy)|ha[sd] not (?:complied|met|satisfied|demonstrated compliance|filed)|(?:additional|further) (?:exception|extension|\d+ calendar|180)|non-?complian|below (?:the )?(?:\$1|minimum|compliance|required)|"
+          r"closed (?:at )?below|(?:not|failed to|failure to|failure of[^.]{0,60} to) (?:timely )?(?:file|comply|complete|maintain|regain|satisfy|hold|meet)|deficien|fallen below|below criteria")
 
 
 def classify(text, form="8-K"):
     """(النوع، الأسباب، آخر مهلة). None = مش خبر شطب."""
-    body = item301(text) if form.startswith("8-K") else text[:12000]
-    if form.startswith("8-K") and not body:
+    k8 = form.startswith("8-K")
+    body = item301(text) if k8 else text[:6000]        # 6-K الطويل تقرير مالي، والشطب فيه سطر جانبي
+    has = lambda rx, s=None: re.search(rx, body if s is None else s, re.I)
+    if k8 and not body:
         body = text[:12000]
-        if not re.search(r"(?<!not )(?:has|have|had) (?:now |since )?regained compliance", body, re.I):
+        if not has(r"(?<!not )(?:has|have|had) (?:now |since )?regained compliance"):
             return None, [], None
-    if not exchange(body):
+    if not exchange(body) or (not k8 and not has(r"delist|listing rule|continued listing|bid price|regained compliance|(?:notice|notification|letter)[^.]{0,80}(?:nasdaq|nyse)")):
         return None, [], None
-    has = lambda rx: re.search(rx, body, re.I)
-    why = reasons(body)
+    why, by = reasons(body), None
     m = has(r"until (" + MONTH + r" \d{1,2}, \d{4}),?[^.]{0,60}\b(?:regain|to (?:cure|comply|submit))") or has(r"(?:regain compliance|cure period)[^.]{0,80}\b(?:by|until|on) (" + MONTH + r" \d{1,2}, \d{4})")
-    by = None
     if m:
         try:
             by = dt.datetime.strptime(m.group(1), "%B %d, %Y").date().isoformat()
         except ValueError:
             pass
-    deal = has(r"\bmerger\b|\bbusiness combination\b|\btender offer\b|scheme of arrangement|plan of arrangement|\bacquisition of the Company\b")
-    if deal and has(r"effective time|consummat|completion of the|closing of the") and has(r"Form 25|suspend(?:ed)? trading|cease(?:d)? (?:trading|to be (?:listed|traded))|delist|removal from listing|halt trading"):
-        if not has(r"not in compliance|no longer (?:in compliance|satisf|meet)|failed to (?:comply|regain|maintain)"):
-            return "merger", [], None
-    if has(r"voluntar\w+ (?:withdraw|transfer|delist)|transfer (?:the|its) (?:stock exchange )?listing|intention to (?:voluntarily )?(?:withdraw|transfer|delist)"):
+    broken = has(BROKEN)
+    if has(r"\b(?:units|warrants|rights|notes)\b", body[:900]) and has(r"(?:voluntar\w+|solely)[^.]{0,120}\b(?:units|warrants|rights|notes)\b") and has(r"(?:ordinary shares|common stock|shares)[^.]{0,120}(?:will )?(?:continue|remain)"):
+        return None, [], None               # الـunits أو الـwarrants بس، والسهم نفسه مكمّل
+    deal = has(r"\bmergers?\b|\bbusiness combination\b|\btender offer\b|scheme of arrangement|plan of arrangement|\bacquisition of the Company\b")
+    if k8 and deal and not broken and has(r"effective time|consummat|completion of the|closing (?:date|of the)") and has(r"Form 25|suspend(?:ed)? trading|cease[sd]? (?:trading|to be (?:listed|traded))|delist|removal from listing|halt trading"):
+        on = has(r"(?:approved for listing|commence[sd]? trading|begin trading|began trading|begun trading|(?:is|are|will be) (?:now )?(?:listed|trading|traded))[^.]{0,120}(?:nasdaq|nyse|new york stock exchange)")
+        return ("transfer" if on else "merger"), [], None
+    if has(r"voluntar\w+ (?:withdraw|transfer|de-?list)|transfer (?:the|its) (?:stock exchange )?listing|(?:intention|decision|intends) to (?:voluntarily )?(?:withdraw|transfer|de-?list)|dual[- ]list"):
         moved = has(r"(?:transfer|commence|begin|approved|list)[^.]{0,200}\b(?:listing|trading|listed|traded)[^.]{0,120}\b(?:on|to) (?:the )?(?:Nasdaq|New York Stock Exchange|NYSE|Cboe|Texas Stock Exchange)")
-        if moved and not has(r"not in compliance|(?:delisting|staff) determination|voluntar\w+ delist"):
+        if moved and not decided(body) and (not broken or has(r"voluntar\w+ transfer")):
             return "transfer", [], None
-        if has(r"voluntar\w+ (?:delist|withdraw)|(?:delist|withdraw)\w* voluntar"):
+        near = [x for x in sentences(body) if re.search(r"voluntar\w+[^.]{0,40}(?:de-?list|withdraw)|(?:de-?list|withdraw)\w*[^.]{0,20}voluntar", x, re.I) and re.search(r"nasdaq|nyse|new york stock", x, re.I)]
+        if near and (k8 or body.find(near[0][:60]) < 3500):
             return "voluntary", why, None
     if has(r"(?<!not )(?<!if it )(?:has|have|had) (?:now |since )?regained compliance|(?:matter|matters) (?:is|are) now closed") and not has(r"is not in compliance|no longer (?:in compliance|satisf|meet)|still not|remains? (?:out of|not in)"):
         return "regained", why, None
-    if decided(body) and not RELIEF.search(body):
+    if decided(body):
         return "delist", why, by
-    if has(r"not in compliance|no longer (?:in compliance|satisf|meet|compl)|(?:did|does|do) not (?:comply|meet|satisfy)|non-?compliance|noncompliance|below (?:the )?(?:minimum|compliance)|failed to (?:comply|maintain|regain|satisfy)|deficien|fallen below|below criteria"):
-        if form.startswith("8-K") or has(r"received (?:a |an |the )?(?:\w+ ){0,6}(?:notice|notification|letter|determination)"):
-            return "notice", why, by
+    if broken and (k8 or has(r"received (?:a |an |the )?(?:\w+ ){0,6}(?:notice|notification|letter|determination)")):
+        return "notice", why, by
     return None, [], None
 
 
@@ -210,12 +226,14 @@ def read_filing(r):
     doc = sec_get(url)
     ev = {"id": r["id"], "ciks": r["ciks"], "date": r["date"], "form": r["form"], "url": url, "kind": None}
     if r["form"].startswith("25"):
+        if DUMP is not None:
+            DUMP[r["id"]] = [r["form"], r["date"], r["ciks"], plain(doc)[:3000] + " || " + " ".join(re.findall(r"<descriptionClassSecurity>.*?</descriptionClassSecurity>", doc, re.S))]
         if common_class(doc):
             ev.update(kind="form25", ex=exchange(plain(doc)))
     else:
         t = plain(doc)
         if DUMP is not None:
-            DUMP[r["id"]] = [r["form"], r["date"], r["ciks"], ("Item 3.01 " + item301(t) if item301(t) else t)[:5000]]
+            DUMP[r["id"]] = [r["form"], r["date"], r["ciks"], ("Item 3.01 " + item301(t) if item301(t) else t)[:6000]]
         kind, why, by = classify(t, r["form"])
         ev.update(kind=kind, why=why, by=by, ex=exchange(item301(t) or t[:12000]))
     return {k: v for k, v in ev.items() if v or k == "kind"}
@@ -263,8 +281,13 @@ def us_events(old, today, done_through=None):
     return list(seen.values()), ok
 
 
-def us_current(events, tickers):
-    """أحداث الشركة بالترتيب -> التحذير الساري دلوقتي لكل تكر."""
+def done_deal(e, exch, today):
+    """نموذج 25 بيتنفذ في 10 أيام. السهم لسه مقيد بعدها = النموذج كان لسندات، أو القيد اتنقل، أو التكر بقى لشركة تانية."""
+    return e["kind"] in ("form25", "merger") and exch in ("Nasdaq", "NYSE", "CBOE") and (today - dt.date.fromisoformat(e["date"])).days > 15
+
+
+def us_current(events, tickers, today):
+    """أحداث الشركة بالترتيب -> التحذير الساري دلوقتي لكل تكر. tickers: {cik: [(تكر، بورصة)]}"""
     by = {}
     for e in events:
         if e.get("kind"):
@@ -272,9 +295,10 @@ def us_current(events, tickers):
                 by.setdefault(int(c), []).append(e)
     out = {}
     for cik, evs in by.items():
-        cur = resolve(evs)
-        for t in tickers.get(cik, []) if cur else []:
-            out[t] = cur
+        for t, exch in tickers.get(cik, []):
+            cur = resolve([e for e in evs if not done_deal(e, exch, today)])
+            if cur:
+                out[t] = cur
     return out
 
 
@@ -443,11 +467,13 @@ def main():
     ev_eg = [e for e in old if e["id"].startswith("egx:")]
     try:
         tickers = {}
-        for v in json.loads(sec_get("https://www.sec.gov/files/company_tickers.json")).values():
-            tickers.setdefault(int(v["cik_str"]), []).append(str(v["ticker"]).upper())
+        co = json.loads(sec_get("https://www.sec.gov/files/company_tickers_exchange.json"))
+        at = [co["fields"].index(k) for k in ("cik", "ticker", "exchange")]
+        for v in co["data"]:
+            tickers.setdefault(int(v[at[0]]), []).append((str(v[at[1]]).upper(), v[at[2]]))
         ev_us, ok = us_events(old, today, state.get("usThrough"))
         if ok or ev_us:             # البحث وقع ومفيش سجل محفوظ: المنشور يفضل زي ما هو
-            us = us_current(ev_us, tickers)
+            us = us_current(ev_us, tickers, today)
         if ok:
             checked["us"], state["usThrough"] = stamp, today.isoformat()
     except Exception as e:
