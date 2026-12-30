@@ -41,7 +41,13 @@ def run(rows, texts, d=None, prices=None, index=()):
     k.note("X", rec(*rows), 7)
     k.resolve(text, lambda u: {"directory": {"item": [{"name": n} for n in index]}}, prices=prices, log=quiet)
     out = {}
-    k.save(lambda p, j: (out.update(json.loads(json.dumps(j))), os.makedirs(os.path.dirname(p), exist_ok=True), json.dump(j, open(p, "w"))))
+
+    def write(p, j):
+        out.update(json.loads(json.dumps(j)))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w") as f:
+            json.dump(j, f)
+    k.save(write)
     return out, asked, d
 
 
