@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-29T22:16:08Z",
+ "generated_at": "2026-12-30T12:54:19Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-29",
-  "phase": "closed",
+  "phase": "premarket",
   "priceTime": null,
-  "fetchedAt": "2026-12-29T22:16:08Z"
+  "fetchedAt": "2026-12-30T12:54:19Z"
  },
- "updated": "2026-12-29T17:16:08.761955-05:00",
+ "updated": "2026-12-30T07:54:19.644908-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -24,47 +24,12 @@
    "note": "no news in the last 7 days",
    "name": "Edwards Lifesciences Corporation"
   },
-  "KIM": {
+  "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
-  },
-  "ADC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Agree Realty Corporation"
-  },
-  "CUBE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CubeSmart"
-  },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
-  "OHI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Omega Healthcare Investors, Inc."
-  },
-  "CURB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
+   "name": "Maplebear Inc."
   },
   "CB": {
    "items": [
@@ -89,94 +54,64 @@
    "note": null,
    "name": "Chubb Limited"
   },
-  "ED": {
+  "ADC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
+   "name": "Agree Realty Corporation"
   },
-  "RPRX": {
+  "HIG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Hartford Insurance Group, Inc."
+  },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
+  },
+  "TTE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TotalEnergies SE"
+  },
+  "AIG": {
    "items": [
     {
-     "at": "2026-12-29T20:05:02+00:00",
-     "headline": "The Quarter Behind the Numbers: 3 Key Takeaways on Royalty Pharma",
+     "at": "2026-12-23T23:20:02+00:00",
+     "headline": "AIG's Earnings Call: The Good, the Bad, and the Unknown",
      "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/quarter-behind-numbers-3-key-takeaways-royalty-pharma",
-     "brief": "Key PointsRoyalty Receipts grew 12% during the first nine months of 2026.",
+     "link": "https://www.nasdaq.com/articles/aigs-earnings-call-good-bad-and-unknown",
+     "brief": "Key PointsAIG stepped back from its full-year net premiums written growth target.",
      "ai": {
       "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال تحليلي بيراجع أرقام معلنة قبل كده لشركة رويالتي فارما: متحصلاتها زادت 12% في أول 9 شهور من 2026. مش إعلان نتايج جديدة.",
-      "why_en": "An analysis piece reviewing Royalty Pharma figures for a past period: Royalty Receipts grew 12% in the first nine months of 2026. It does not appear to be a new results release.",
+      "dir": "unclear",
+      "why_ar": "مقال بيعلق على مكالمة نتايج AIG وفيه الحلو والوحش واللي لسه مش معروف. العنوان مفيهوش أي أرقام ولا نتايج جديدة.",
+      "why_en": "A commentary on AIG's earnings call that covers good, bad and unknown points. The headline gives no figures and no new results.",
       "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
+      "at": "2026-12-28T17:11:36+00:00",
       "about": "company"
      }
     }
    ],
    "count": 1,
-   "newest": "2026-12-29T20:05:02+00:00",
+   "newest": "2026-12-23T23:20:02+00:00",
    "note": null,
-   "name": "Royalty Pharma plc"
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
+   "name": "American International Group, Inc."
   },
   "BAM": {
-   "items": [
-    {
-     "at": "2026-12-23T01:07:28+00:00",
-     "headline": "Brookfield sells 65% stake in hydropower portfolio valued at $3.4B",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4685985-brookfield-sells-65-percent-stake-in-hydropower-portfolio-valued-at-3_4b?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "بروكفيلد باعت 65% من محفظة محطات كهرباء مائية قيمتها 3.4 مليار دولار. العنوان مش بيقول المكسب من البيع ولا نصيب شركة إدارة الأصول منه.",
-      "why_en": "Brookfield sold 65% of a hydropower portfolio valued at $3.4B. The headline does not give the gain or the asset manager's share of it.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T01:07:28+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
    "name": "Brookfield Asset Management Ltd."
-  },
-  "D": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
-  },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
-  },
-  "REXR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Rexford Industrial Realty, Inc."
   },
   "OGE": {
    "items": [],
@@ -184,20 +119,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
-  },
-  "AMH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
   },
   "VRTX": {
    "items": [
@@ -223,38 +144,75 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "ZBH": {
-   "items": [
-    {
-     "at": "2026-12-28T19:05:01+00:00",
-     "headline": "3 Takeaways on Zimmer Biomet's Costs, Margins, and Outlook",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/3-takeaways-zimmer-biomets-costs-margins-and-outlook",
-     "brief": "Key PointsZimmer Biomet raised full-year organic sales growth guidance to 3% to 3.5%.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي عن زيمر بايومت بيقول إن الشركة رفعت توقعها لنمو المبيعات في السنة كلها لـ3% إلى 3.5%. ده إيجابي، بس المقال تلخيص ومش إعلان جديد من الشركة.",
-      "why_en": "An analysis piece says Zimmer Biomet raised its full-year organic sales growth guidance to 3% to 3.5%. That is positive, but the piece is a recap, not a new company announcement.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "المقال بيراجع تكاليف زيمر بايومت وهوامش ربحها وتوقعاتها. أهم نقطة في الملخص إن الشركة رفعت توقعها للنمو العضوي للمبيعات في السنة كلها لـ3% إلى 3.5%. النمو العضوي يعني نمو الشغل نفسه من غير تأثير شراء شركات تانية. رفع التوقعات غالبًا علامة إن الشغل ماشي أحسن من اللي الإدارة كانت شايفاه. الملخص ما قالش التوقع القديم كان كام، ولا الرفع حصل إمتى، ولا تفاصيل التكاليف.",
-      "more_en": "The article reviews Zimmer Biomet's costs, margins and outlook. The main point in the brief is that the company raised its full-year organic sales growth guidance to 3% to 3.5%. Organic growth means growth of the business itself, without the effect of buying other companies. Raising guidance usually signals that business is going better than management had expected. The brief does not give the old guidance, say when it was raised, or give details on costs.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T19:05:01+00:00",
-   "note": null,
-   "name": "Zimmer Biomet Holdings, Inc."
-  },
-  "REG": {
+  "DXCM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
+   "name": "DexCom, Inc."
+  },
+  "BNY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Bank of New York Mellon Corporation"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
+  },
+  "MNST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Monster Beverage Corporation"
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "AZN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AstraZeneca PLC"
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vivmark Residential"
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
   },
   "LIND": {
    "items": [
@@ -309,70 +267,26 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
-  "DXCM": {
+  "HON": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+   "name": "Honeywell International Inc."
   },
-  "VMRK": {
+  "BDX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Vivmark Residential"
+   "name": "Becton, Dickinson and Company"
   },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
-      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
-  },
-  "BILL": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "MFC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Manulife Financial Corporation"
-  },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "MNST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Monster Beverage Corporation"
+   "name": "Halozyme Therapeutics, Inc."
   },
   "OKE": {
    "items": [
@@ -398,103 +312,12 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
-  "HST": {
+  "CUBE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "BBVA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
-  },
-  "HON": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Honeywell International Inc."
-  },
-  "PAYX": {
-   "items": [
-    {
-     "at": "2026-12-24T17:05:52+00:00",
-     "headline": "Is Paychex's Profit Beat a Read on Main Street's Health? 3 Takeaways From Its Report.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/paychexs-profit-beat-read-main-streets-health-3-takeaways-its-report",
-     "brief": "Key PointsManagement cut the management solutions segment growth guidance to 4% to 4.5%.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي بعد نتائج Paychex، والعنوان بيقول إن الربح طلع أعلى من المتوقع. مش بيذكر الأرقام ولا توقعات الشركة للفترة الجاية.",
-      "why_en": "An analysis piece after Paychex's results. The headline says profit beat expectations but gives no figures and no company outlook.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "brief": "Morgan Stanley analyst James Faucette maintains Paychex (NASDAQ:PAYX) with a Equal-Weight and raises the price target from $108 to $109.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "brief": "Paychex beats Q2 EPS estimates, raises adjusted EPS guidance, maintains revenue outlook; analysts adjust price targets.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-24T17:05:52+00:00",
-   "note": null,
-   "name": "Paychex, Inc."
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
+   "name": "CubeSmart"
   },
   "GILD": {
    "items": [
@@ -513,25 +336,9 @@
       "at": "2026-12-25T13:11:33+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-23T03:37:54+00:00",
-     "headline": "Gilead Sciences (GILD) Stock Dips Overnight: Here's Why",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64395882/gilead-sciences-shares-overnight-fda-cancer-therapy-approval",
-     "brief": "Gilead Sciences shares edged lower overnight following FDA approval of its new cancer therapy, reversing some gains from the regular session.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "العنوان بيتكلم عن حركة السهم بالليل بس، ومش بيقول السبب. مفيش فيه معلومة جديدة عن الشركة نفسها.",
-      "why_en": "The headline only describes an overnight share move and does not state the reason. It gives no new information about the business itself.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 2,
+   "count": 1,
    "newest": "2026-12-25T11:20:03+00:00",
    "note": null,
    "name": "Gilead Sciences, Inc."
@@ -543,26 +350,19 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
   "HLT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
+  },
+  "GEHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "GE HealthCare Technologies Inc."
   },
   "NEE": {
    "items": [],
@@ -571,27 +371,6 @@
    "note": "no news in the last 7 days",
    "name": "NextEra Energy, Inc."
   },
-  "DUK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "VNO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vornado Realty Trust"
-  },
   "MDLZ": {
    "items": [],
    "count": 0,
@@ -599,91 +378,48 @@
    "note": "no news in the last 7 days",
    "name": "Mondelez International, Inc."
   },
-  "HIG": {
+  "DUK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Hartford Insurance Group, Inc."
+   "name": "Duke Energy Corporation"
   },
-  "SARO": {
+  "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
+   "name": "Brixmor Property Group Inc."
   },
-  "BNY": {
+  "OHI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Bank of New York Mellon Corporation"
+   "name": "Omega Healthcare Investors, Inc."
   },
-  "INCY": {
-   "items": [
-    {
-     "at": "2026-12-24T05:21:01+00:00",
-     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
-      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T05:21:01+00:00",
-   "note": null,
-   "name": "Incyte Corporation"
-  },
-  "DOC": {
+  "ED": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
+   "name": "Consolidated Edison, Inc."
   },
-  "SO": {
+  "LNC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Southern Company"
+   "name": "Lincoln National Corporation"
   },
-  "TOST": {
+  "JUNS": {
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
-  },
-  "LNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Alliant Energy Corporation"
-  },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
-  },
-  "HDB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "HDFC Bank Limited"
+   "note": "no news in the last 4 days",
+   "name": "Jupiter Neurosciences, Inc.",
+   "gainer": true
   },
   "SEED": {
    "items": [
@@ -799,8 +535,22 @@
    "name": "Senti Biosciences Holdings, Inc",
    "gainer": true
   },
+  "VAI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Valor Energy Incorporated",
+   "gainer": true
+  },
   "RFL": {
    "items": [
+    {
+     "at": "2026-12-30T12:00:00+00:00",
+     "headline": "Rafael Holdings Announces Intention to Conduct Rights Offering of up to $12.0 Million of Units Consisting of Class B Common Stock and Warrants",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rafael-holdings-announces-intention-conduct-120000381.html"
+    },
     {
      "at": "2026-12-28T12:00:00+00:00",
      "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
@@ -817,8 +567,8 @@
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-28T12:00:00+00:00",
+   "count": 2,
+   "newest": "2026-12-30T12:00:00+00:00",
    "note": null,
    "name": "Rafael Holdings, Inc.",
    "gainer": true
@@ -958,6 +708,12 @@
   "CRML": {
    "items": [
     {
+     "at": "2026-12-30T07:03:03+00:00",
+     "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html"
+    },
+    {
      "at": "2026-12-29T19:57:25+00:00",
      "headline": "Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year",
      "source": "24/7 Wall St.",
@@ -990,25 +746,10 @@
       "more_en": "A new US law limits China's access to AI chips, and China has threatened to respond. The fear is that it will restrict exports of rare earths, metals of which it refines 91% of world supply. That raises interest in any alternative source, and Critical Metals is developing a project in Greenland. But the company mines nothing yet and has no revenue, and analysts expect none before 2029. It is still unknown whether China will impose the limits.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-29T15:30:17+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017818.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم تداولًا، مش خبر عن الشركة. ومش بتقول سبب الحركة.",
-      "why_en": "A list of the most active stocks, not news about the company. It doesn't say why the stock is moving.",
-      "basis": "headline",
-      "at": "2026-12-23T17:11:36+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 8,
-   "newest": "2026-12-29T19:57:25+00:00",
+   "newest": "2026-12-30T07:03:03+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "gainer": true
@@ -1179,6 +920,18 @@
   "NGL": {
    "items": [
     {
+     "at": "2026-12-30T07:51:00+00:00",
+     "headline": "NGL Energy Partners (NGL) Soars 12.4%: Is Further Upside Left in the Stock?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ngl-energy-partners-ngl-soars-075100804.html"
+    },
+    {
+     "at": "2026-12-29T23:31:17+00:00",
+     "headline": "Why NGL Energy Partners Stock Soared 12% Higher Today",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-ngl-energy-partners-stock-233117733.html"
+    },
+    {
      "at": "2026-12-29T21:01:30+00:00",
      "headline": "Sector Update: Energy Stocks Gain Late Afternoon",
      "source": "MT Newswires",
@@ -1192,40 +945,10 @@
       "at": "2026-12-29T21:11:46+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-29T18:51:43+00:00",
-     "headline": "Sector Update: Energy Stocks Rise Tuesday Afternoon",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-tuesday-185143561.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده ملخص لحركة قطاع الطاقة كله خلال اليوم، مش خبر عن NGL نفسها. العنوان مش بيذكر أي حدث يخص الشركة.",
-      "why_en": "This is a roundup of the whole energy sector during the day, not news about NGL itself. The headline mentions no company event.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-29T18:17:08+00:00",
-     "headline": "Sector Update: Energy",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/sector-energy-181708222.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده ملخص لحركة قطاع الطاقة كله خلال اليوم، مش خبر عن NGL نفسها. العنوان مش بيذكر أي حدث يخص الشركة.",
-      "why_en": "This is a roundup of the whole energy sector during the day, not news about NGL itself. The headline mentions no company event.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "other"
-     }
     }
    ],
-   "count": 5,
-   "newest": "2026-12-29T21:01:30+00:00",
+   "count": 7,
+   "newest": "2026-12-30T07:51:00+00:00",
    "note": null,
    "name": "NGL ENERGY PARTNERS LP",
    "gainer": true
@@ -1284,43 +1007,30 @@
    "note": null,
    "name": "Greenland Mines Ltd",
    "gainer": true
-  },
-  "KREF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "KKR Real Estate Finance Trust I",
-   "gainer": true
-  },
-  "VELO": {
-   "items": [
-    {
-     "at": "2026-12-29T14:00:00+00:00",
-     "headline": "Velo3D Appoints Shai Shahar as Chief Financial Officer",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/velo3d-appoints-shai-shahar-chief-140000741.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "فيلو ثري دي عينت شاي شاهار مدير مالي من 18 يناير 2027، بدل المدير المالي المؤقت. تعيين إداري عادي.",
-      "why_en": "Velo3D named Shai Shahar as chief financial officer from January 18, 2027, replacing an interim finance chief. It is an ordinary management appointment.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T14:00:00+00:00",
-   "note": null,
-   "name": "Velo3D, Inc.",
-   "gainer": true
   }
  },
  "market": {
   "MARKET-US": {
    "items": [
+    {
+     "at": "2026-12-30T11:43:20+00:00",
+     "headline": "Wall Street looks for clues on next rate hike",
+     "source": "CNBC_World",
+     "link": "https://www.cnbc.com/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
+     "brief": "Stock futures are hovering above the flatline as the Santa rally loses steam and traders brace for the release of the Federal Reserve minutes."
+    },
+    {
+     "at": "2026-12-30T11:15:43+00:00",
+     "headline": "Wall St futures subdued as AI jitters persist; Fed minutes on tap - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
+    },
+    {
+     "at": "2026-12-30T11:07:14+00:00",
+     "headline": "Fed minutes to detail debate over inflation, longer-term economic changes",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/economy-news/fed-minutes-to-detail-debate-over-inflation-longerterm-economic-changes-5107207"
+    },
     {
      "at": "2026-12-30T01:20:02+00:00",
      "headline": "Wednesday’s Fed Minutes Could Set the Tone for the Stock Market Heading Into 2027",
@@ -1419,61 +1129,10 @@
       "more_en": "Morgan Stanley's top equity strategist is positive on US stocks and names 8,700 for the S&P 500, an index of 500 large companies. The summary says the market passed a key test even though the Fed raised rates and prices swung more. Views from big banks can affect mood, but they change often and can be wrong. The summary does not say which signals the view rests on or when the level is expected.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-28T21:06:58+00:00",
-     "headline": "Wall Street ends modestly lower as the U.S. strikes Cuba",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4687025-wall-street-ends-modestly-lower-as-the-us-strikes-cuba?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "البورصة الأمريكية قفلت على نزول بسيط يوم الضربة الأمريكية لكوبا. الحدث السياسي كبير، بس العنوان بيقول إن النزول كان محدود.",
-      "why_en": "US stocks closed modestly lower on the day the US struck Cuba. The political event is large, but the headline describes the drop as limited.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "أمريكا وجهت ضربة عسكرية لكوبا، والأسهم الأمريكية قفلت اليوم على نزول بسيط. الأحداث العسكرية بتقلق المستثمرين لأنها بتزود عدم اليقين، يعني صعوبة معرفة اللي جاي. ساعتها ناس كتير بتقلل المخاطرة. كلمة بسيط في العنوان معناها إن رد الفعل كان محدود لحد الإقفال. العنوان مش بيقول نسبة النزول ولا أنهي قطاعات اتأثرت، ولسه مش معروف هل الأمور هتتصاعد.",
-      "more_en": "The US carried out a strike on Cuba, and US stocks ended the day slightly lower. Military events worry investors because they add uncertainty, meaning it is harder to know what comes next, so many people cut risk. The word modestly suggests the reaction was contained by the close. The headline gives no size for the drop and does not name the sectors affected. Whether the conflict will grow is still unknown.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T15:37:59+00:00",
-     "headline": "Dallas Fed Mfg Business Index For December -1.9 Vs 6.8 Prior",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64453015/dallas-fed-mfg-business-index-december-1-9-vs-6-8-prior",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "مؤشر التصنيع لبنك دالاس الفيدرالي نزل في ديسمبر لسالب 1.9 بعد ما كان 6.8. ده معناه ضعف في مصانع منطقة تكساس، مش أمريكا كلها.",
-      "why_en": "The Dallas Fed manufacturing index fell to -1.9 in December from 6.8. That points to weaker factory conditions in the Texas area, not the whole country.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "بنك دالاس الفيدرالي بيسأل المصانع في منطقة تكساس كل شهر عن أحوال الشغل. القراءة نزلت لسالب 1.9 في ديسمبر من 6.8 قبلها. الرقم فوق الصفر معناه إن الأحوال بتتحسن، وتحت الصفر معناه إنها بتسوء. الضعف ممكن يقلق السوق على النمو، بس ساعات كمان بيقلل ضغط رفع الفايدة. ده استطلاع لمنطقة واحدة وشهر واحد، والعنوان مش بيقول المتوقع كان كام ولا سبب النزول.",
-      "more_en": "Each month the Dallas Fed asks factories in the Texas area about business conditions. The reading fell to -1.9 in December from 6.8. Above zero means conditions are improving, and below zero means they are getting worse. Weakness can raise worries about growth, though it can also ease pressure for higher interest rates. This is one region and one month, and the headline gives neither the expected figure nor the cause.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T14:44:06+00:00",
-     "headline": "U.S. equities slide into the red as the U.S. strikes Cuba",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4686887-us-equities-slide-into-the-red-as-the-us-strikes-cuba?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "الأسهم الأمريكية نزلت في بداية التداول مع الضربة الأمريكية لكوبا. العنوان مش بيقول نسبة النزول.",
-      "why_en": "US stocks fell into the red in early trading as the US struck Cuba. The headline does not say how large the drop was.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "أمريكا وجهت ضربة عسكرية لكوبا، والأسهم نزلت للمنطقة الحمرا، يعني تحت إقفال اليوم اللي قبله. الأخبار العسكرية بتزود الخوف من المجهول، فبعض المستثمرين بيبعدوا عن الأسهم مؤقتاً. التأثير بعد كده بيعتمد غالباً على مدة الأحداث وهل بتضر التجارة أو أسعار الطاقة. العنوان مش بيقول حجم النزول ولا القطاعات المتأثرة، ولسه مش واضح الخطوة الجاية.",
-      "more_en": "The US struck Cuba and stocks moved into the red, meaning below the previous close. Military news raises fear of the unknown, so some investors step back from shares for a while. The later effect often depends on how long events last and whether they hurt trade or energy prices. The headline does not give the size of the fall or the sectors hit, and the next steps are not clear.",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-30T10:52:13Z"
+   "checked": "2026-12-30T12:55:53Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1578,7 +1237,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-30T10:52:13Z"
+   "checked": "2026-12-30T12:55:53Z"
   }
  }
 }
