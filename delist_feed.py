@@ -160,7 +160,7 @@ def classify(text, form="8-K"):
     if has(r"\b(?:units|warrants|rights|notes)\b", body[:900]) and has(r"(?:voluntar\w+|solely)[^.]{0,120}\b(?:units|warrants|rights|notes)\b") and has(r"(?:ordinary shares|common stock|shares)[^.]{0,120}(?:will )?(?:continue|remain)"):
         return None, [], None               # الـunits أو الـwarrants بس، والسهم نفسه مكمّل
     deal = has(r"\bmergers?\b|\bbusiness combination\b|\btender offer\b|scheme of arrangement|plan of arrangement|\bacquisition of the Company\b|\b(?:consummation of|in connection with) the (?:Transactions?|Closing)\b|\bnotified [^.]{0,80} of the Closing\b")
-    if k8 and deal and not broken and has(r"effective time|consummat|completion of the|of the closing|closing (?:date|of the)") and has(r"Form 25|suspend(?:ed)? trading|cease[sd]? (?:trading|to be (?:listed|traded))|delist|removal from listing|halt trading"):
+    if k8 and deal and not broken and not has(r"determin\w+ to de-?list|\bchapter 11\b|\bbankruptcy\b") and has(r"effective time|consummat|completion of the|of the closing|closing (?:date|of the)") and has(r"Form 25|suspend(?:ed)? trading|cease[sd]? (?:trading|to be (?:listed|traded))|delist|removal from listing|halt trading"):
         on = has(r"(?:approved for listing|commence[sd]? trading|begin trading|began trading|begun trading|(?:is|are|will be) (?:now )?(?:listed|trading|traded))[^.]{0,120}(?:nasdaq|nyse|new york stock exchange)")
         return ("transfer" if on else "merger"), [], None
     if has(r"voluntar\w+ (?:withdraw|transfer|de-?list)|transfer (?:the|its) (?:stock exchange )?listing|(?:intention|decision|intends) to (?:voluntarily )?(?:withdraw|transfer|de-?list)|dual[- ]list"):
