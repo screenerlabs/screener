@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T13:59:08Z",
+ "generated_at": "2026-12-30T14:53:24Z",
  "dataSession": {
   "market": "US",
-  "date": "2026-12-29",
-  "phase": "premarket",
+  "date": "2026-12-30",
+  "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T13:59:08Z"
+  "fetchedAt": "2026-12-30T14:53:24Z"
  },
- "updated": "2026-12-30T08:59:08.319066-05:00",
+ "updated": "2026-12-30T09:53:24.990479-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -406,652 +406,96 @@
    "name": "Jupiter Neurosciences, Inc.",
    "gainer": true
   },
-  "SEED": {
+  "DFLI": {
    "items": [
     {
-     "at": "2026-12-29T19:23:33+00:00",
-     "headline": "Top Midday Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-192333701.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم طلوعاً في نص اليوم، مش خبر عن أوريجين أجريتك نفسها. العنوان مش بيذكر أي سبب يخص الشركة.",
-      "why_en": "This is a list of midday gainers, not a story about Origin Agritech itself. The headline gives no company-specific reason.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-29T15:30:17+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017818.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم تداولًا في السوق، ومش خبر عن أوريجين أجريتك نفسها.",
-      "why_en": "This is a list of the market's most actively traded stocks, not a story about Origin Agritech itself.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-29T13:30:00+00:00",
-     "headline": "Origin Agritech Announces US$2.94 Million Private Placement at US$1.40 Per Share, a 245% Premium to the Current Market Price",
+     "at": "2026-12-30T12:30:00+00:00",
+     "headline": "Dragonfly Energy Prevails in Key Court Ruling as Will Prowse's Anti-SLAPP Motion Is Denied",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/origin-agritech-announces-us-2-133000494.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "أوريجين اتفقت تبيع 2.1 مليون سهم جديد لمستثمر من هونج كونج بـ1.40 دولار للسهم، مقابل إقفال 0.41 دولار تقريبًا. تمويل بسعر أعلى من السوق، بس الفلوس هتيجي على 3 دفعات.",
-      "why_en": "Origin agreed to sell 2.1 million new shares to a Hong Kong investor at $1.40 each, against a close of about $0.41. The funding is priced well above market, but comes in three installments.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "أوريجين هتجمع 2.94 مليون دولار من طرح خاص، يعني بيع أسهم جديدة لمستثمر محدد مش للجمهور. إصدار أسهم جديدة بيقلل نصيب المساهمين الحاليين، بس السعر العالي معناه إن الشركة أصدرت أسهم أقل بكتير: 2.1 مليون بدل حوالي 7.2 مليون بسعر السوق. الشركة بتقول إن المشتري مش تابع لها ولا لإدارتها، ومفيش حقوق شراء إضافية مع الأسهم. الفلوس هتروح لتشغيل الشركة وسداد ديون. لسه مش معروف الدفعات التلاتة هتتدفع فعلًا ولا لأ، واسم المستثمر مش مذكور في البيان.",
-      "more_en": "Origin will raise $2.94 million in a private placement, which means selling new shares to a chosen investor and not to the public. New shares reduce existing holders' stake, but the high price means far fewer were needed: 2.1 million, against about 7.2 million at the market price. The company says the buyer is not affiliated with it or its management, and the deal includes no warrants (rights to buy more shares). The money is for working capital and debt repayment. It is not yet known whether all three installments will be paid, and the release does not name the investor.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-29T19:23:33+00:00",
-   "note": null,
-   "name": "Origin Agritech Limited",
-   "gainer": true
-  },
-  "WTF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Waton Financial Limited",
-   "gainer": true
-  },
-  "AUC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "ATIF Holdings Limited",
-   "gainer": true
-  },
-  "YDDL": {
-   "items": [
-    {
-     "at": "2026-12-29T13:00:00+00:00",
-     "headline": "One and One Green Technologies Expects 2026 Revenue of $73 Million to $74 Million; Metals Recovery Line Start-Up Moves to First Quarter of 2027",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/one-one-green-technologies-expects-130000429.html",
-     "ai": {
-      "imp": "high",
-      "dir": "unclear",
-      "why_ar": "الشركة متوقعة إيرادات 2026 بين 73 و74 مليون دولار، بزيادة حوالي 12%، وربح أعلى من السنة اللي فاتت. في المقابل، خط استخلاص المعادن الجديد اتأجل للربع الأول من 2027.",
-      "why_en": "The company expects 2026 revenue of $73 million to $74 million, up about 12%, and higher profit than last year. But its new metals recovery line has slipped to the first quarter of 2027.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "وان آند وان بتعيد تدوير الخردة المعدنية في الفلبين. متوقعة إيرادات أعلى بحوالي 12%، وصافي ربح فوق 11.8 مليون دولار بتوع 2025. معظم الزيادة جت من ارتفاع أسعار النحاس، أما الكميات المباعة ففضلت شبه ثابتة، يعني النمو مرتبط بسعر النحاس. خط الإنتاج الجديد كان المفروض يبدأ قبل آخر 2026 واتأجل للربع الأول من 2027، والمعدات موجودة والتركيب شغال. الأرقام مبدئية ولسه ما اتراجعتش من مراجع الحسابات، والنتايج الكاملة متوقعة قبل آخر أبريل 2027.",
-      "more_en": "One and One recycles scrap metal in the Philippines. It expects revenue to rise about 12% and net income to beat the $11.8 million of 2025. Most of the increase came from higher copper prices, while volumes sold stayed broadly stable, so the growth depends on the copper price. The new production line was due to start before the end of 2026 and is now expected in the first quarter of 2027; equipment is on site and being installed. The figures are preliminary and unaudited, and full results are expected by the end of April 2027.",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/technology/articles/dragonfly-energy-prevails-key-court-123000245.html"
     }
    ],
    "count": 1,
-   "newest": "2026-12-29T13:00:00+00:00",
+   "newest": "2026-12-30T12:30:00+00:00",
    "note": null,
-   "name": "One and One Green Technologies.",
+   "name": "Dragonfly Energy Holdings Corp",
    "gainer": true
   },
-  "CSAI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Cloudastructure, Inc.",
-   "gainer": true
-  },
-  "SNTI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Senti Biosciences Holdings, Inc",
-   "gainer": true
-  },
-  "VAI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Valor Energy Incorporated",
-   "gainer": true
-  },
-  "RFL": {
+  "AKAN": {
    "items": [
     {
-     "at": "2026-12-30T12:00:00+00:00",
-     "headline": "Rafael Holdings Announces Intention to Conduct Rights Offering of up to $12.0 Million of Units Consisting of Class B Common Stock and Warrants",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rafael-holdings-announces-intention-conduct-120000381.html",
-     "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "الشركة ناوية تجمع لحد 12 مليون دولار ببيع أسهم جديدة وحقوق شراء للمساهمين. اللي مش هيشارك نسبته في الشركة هتقل.",
-      "why_en": "The company plans to raise up to $12 million by selling new shares and warrants to its shareholders. Holders who do not take part will own a smaller share.",
-      "basis": "article",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "رافاييل هتدي كل مساهم حق يشتري وحدات بسعر متوقع 0.96 دولار. الوحدة فيها سهم جديد وحق شراء 0.75 سهم بعدين بسعر 1.06 دولار للسهم. الأسهم الجديدة بتقلل نصيب اللي ما يشاركش، وده اسمه تخفيف. الشركة كمان بتذكر شك كبير في قدرتها على الاستمرار وخطر شطب السهم من البورصة، فالفلوس مهمة ليها. مفيش حد أدنى للمبلغ ولا جهة ضامنة، والشروط محتاجة موافقة المجلس ومواعيد لسه ما اتحددتش.",
-      "more_en": "Rafael will give each holder a right to buy units at an expected $0.96. A unit is one new share plus a warrant, a right to buy 0.75 of a share later at $1.06 per share. New shares shrink the stake of holders who do not join in, which is called dilution. The company also cites substantial doubt about staying in business and a delisting risk, so the cash matters. There is no minimum amount and no backer, the board must still ratify the terms, and dates are not set.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T12:00:00+00:00",
-     "headline": "Rafael Holdings Announces FDA Acceptance for Filing and Granted Priority Review of New Drug Application for Remibetadex for the Treatment of Niemann-Pick Disease Type C",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/rafael-holdings-announces-fda-acceptance-120000367.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "هيئة الدوا الأمريكية قبلت تراجع دوا رافاييل لمرض نيمان-بيك بأولوية، والقرار معاده 28 يونيو 2027. ده مش موافقة، والتجربة الأساسية محققتش هدفها الرئيسي إحصائيًا.",
-      "why_en": "The FDA accepted Rafael's Niemann-Pick drug for priority review, with a decision due June 28, 2027. This is not approval, and the Phase 3 trial missed its main goal statistically.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-30T12:00:00+00:00",
-   "note": null,
-   "name": "Rafael Holdings, Inc.",
-   "gainer": true
-  },
-  "UP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Wheels Up Experience Inc.",
-   "gainer": true
-  },
-  "MOBX": {
-   "items": [
-    {
-     "at": "2026-12-29T14:40:00+00:00",
-     "headline": "Mobix Labs Sees Growth in Defense, Wireless Sensing",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/mobix-labs-sees-growth-defense-144000920.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "موبكس لابس كررت توقعها اللي أعلنته قبل كده: إيرادات الربع أعلى 10% إلى 12% من الربع السابق. مفيش رقم جديد في البيان ده.",
-      "why_en": "Mobix Labs repeated guidance it had already announced: quarterly revenue 10% to 12% above the prior quarter. This release adds no new figure.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "البيان ده بيعيد تسليط الضوء على توقعات الشركة أعلنتها قبل كده، ومفيهوش رقم جديد. موبكس لابس متوقعة إيرادات الربع تزيد 10% إلى 12% عن حوالي 1.81 مليون دولار في الربع السابق. الشركة بتقول إن النمو جاي من الدفاع والاستشعار اللاسلكي مع بعض. التوقع نفسه إيجابي، بس التكرار ما بيضيفش معلومة. النتايج لسه مش نهائية، والبيان ما ذكرش الربح أو الخسارة.",
-      "more_en": "This release highlights guidance the company had already announced and contains no new figure. Mobix Labs expects quarterly revenue to rise 10% to 12% from about $1.81 million in the prior quarter. It says the growth comes from both defense and wireless sensing. The guidance itself is positive, but repeating it adds no information. Results are not final yet, and the release does not mention profit or loss.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T12:00:00+00:00",
-     "headline": "Mobix Labs Sees Second Consecutive Quarter of Growth, Up 10%-12%, on Defense and Wireless Sensing",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/mobix-labs-sees-second-consecutive-120000570.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "موبكس لابس متوقعة إيرادات الربع الحالي أعلى 10% إلى 12% من الربع اللي قبله، اللي كان حوالي 1.81 مليون دولار. نمو للربع التاني على التوالي، بس الأرقام صغيرة ومبدئية.",
-      "why_en": "Mobix Labs expects this quarter's revenue to be 10% to 12% above the prior quarter's roughly $1.81 million. It would be a second straight rise, but the figures are small and preliminary.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "موبكس لابس بتورد مكونات إلكترونية لبرامج دفاع أمريكية وأنظمة استشعار لاسلكي. الشركة متوقعة إن إيرادات أكتوبر لديسمبر تزيد 10% إلى 12% عن الربع اللي قبله، وتكون أعلى بحوالي 6% إلى 8% من نفس الربع السنة اللي فاتت. توقعات الإيرادات مهمة لأنها بتدي فكرة بدري عن حالة الشغل قبل النتايج الرسمية. بس الإيرادات لسه صغيرة، حوالي 2 مليون دولار في الربع. الأرقام مبدئية لأن الربع بيخلص 31 ديسمبر، والتوقع عن الإيرادات بس ومش بيوضح الربح أو الخسارة.",
-      "more_en": "Mobix Labs supplies electronic parts for US defense programs and wireless sensing systems. It expects October to December revenue to rise 10% to 12% from the prior quarter, which would be about 6% to 8% above the same quarter a year ago. Revenue guidance matters because it gives an early look at business before official results. But revenue is still small, at about $2 million a quarter. The numbers are preliminary because the quarter ends on December 31, and the guidance covers revenue only, not profit or loss.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-29T14:40:00+00:00",
-   "note": null,
-   "name": "Mobix Labs, Inc.",
-   "gainer": true
-  },
-  "NFE": {
-   "items": [
-    {
-     "at": "2026-12-28T15:20:38+00:00",
-     "headline": "New Fortress Energy stock jumps as FLNG 1 resumes LNG output",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/fortress-energy-stock-jumps-flng-152038765.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "وحدة الغاز المسال FLNG 1 في المكسيك رجعت تنتج يوم 24 ديسمبر بعد تغيير توربينة عطلت في سبتمبر. لسه في مرحلة التشغيل التجريبي، والخبر مش بيقول حجم الإنتاج.",
-      "why_en": "The FLNG 1 gas unit off Mexico restarted on December 24 after a turbine that failed in September was replaced. It is still being commissioned, and no output figure is given.",
-      "basis": "article",
-      "at": "2026-12-28T17:11:36+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T14:20:00+00:00",
-     "headline": "New Fortress Energy's FLNG 1 Is Back Online and Producing LNG Offshore Altamira",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/energy/articles/fortress-energys-flng-1-back-142000641.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "وحدة تسييل الغاز FLNG 1 رجعت تنتج يوم 24 ديسمبر بعد تغيير توربينة عطلت في سبتمبر. لسه في مرحلة تجارب التشغيل، وحجم الإنتاج مش مذكور.",
-      "why_en": "The FLNG 1 gas unit resumed production on Dec 24 after a turbine that failed in September was replaced. It is still being commissioned; output is not stated.",
-      "basis": "article",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-28T15:20:38+00:00",
-   "note": null,
-   "name": "New Fortress Energy Inc.",
-   "gainer": true
-  },
-  "SKIL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Skillsoft Corp.",
-   "gainer": true
-  },
-  "RC": {
-   "items": [
-    {
-     "at": "2026-12-27T09:08:55+00:00",
-     "headline": "Ready Capital (RC) Stock Sees Fair Value Cut As Analysts Weigh Recovery And Credit Risk",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ready-capital-rc-stock-sees-090855685.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "تقدير القيمة العادلة لريدي كابيتال نزل من 11.17 لـ8.83 دولار، بس محلل تاني رفع سعره المستهدف. الآراء متضاربة ومفيش حدث جديد من الشركة.",
-      "why_en": "A fair value estimate for Ready Capital fell from $11.17 to $8.83, while one broker raised its price target. Views are mixed and there is no new company event.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "more_ar": "المقال بيقول إن تقدير القيمة العادلة نزل حوالي 21%، والقيمة العادلة هي تقدير لسعر السهم المنطقي حسب الأرباح المتوقعة. في نفس الوقت كيف برويت رفعت سعرها المستهدف من 1.10 لـ4 دولار، بس سابت تقييمها السلبي. وبايبر ساندلر شايفة إن ظروف القروض صعبة وإن الرجوع للربح محتاج شغل كتير. دي آراء محللين مش نتايج جديدة. الفرق الكبير بين الأرقام معناه إن فيه عدم يقين عالي.",
-      "more_en": "The article says a fair value estimate fell about 21%. Fair value is an estimate of what a share is worth based on expected profits. Meanwhile Keefe Bruyette raised its price target from $1.10 to $4 but kept its negative rating. Piper Sandler points to difficult credit conditions and a lot of work needed to return to profit. These are analyst opinions, not new results. The wide gap between the numbers shows how uncertain the outlook is.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-27T09:08:55+00:00",
-   "note": null,
-   "name": "Ready Capital Corporation",
-   "gainer": true
-  },
-  "QSPC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Quantum Space, Inc.",
-   "gainer": true
-  },
-  "CRML": {
-   "items": [
-    {
-     "at": "2026-12-30T07:03:03+00:00",
-     "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "المقال عن أربع شركات معادن نادرة وأخبار تايلاند والصين، مش عن كريتيكال ميتالز لوحدها. تقييد الصين للتصدير لسه احتمال مش قرار.",
-      "why_en": "The story covers four rare earth companies and news from Thailand and China, not Critical Metals alone. Chinese export limits are still a possibility, not a decision.",
-      "basis": "article",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "تايلاند طلبت من ميانمار توقف مناجم مشتبه إنها بتلوث الأنهار، والصين يُقال إنها بتدرس قيود أوسع على تصدير المعادن النادرة، وهي معادن بتدخل في المغناطيسات والإلكترونيات. نقص المعروض عادة بيزود الاهتمام بالمصادر البديلة. لكن مفيش قفل مناجم ولا قيود جديدة اتعلنت. عن كريتيكال ميتالز، المقال بيقول إنها مستهدفة أول تسليمات من مصنعها التجريبي في الربع الأول من 2027، ولسه محتاجة موافقة جرينلاند.",
-      "more_en": "Thailand asked Myanmar to halt mines suspected of polluting rivers, and China is reportedly weighing wider export limits on rare earths, metals used in magnets and electronics. Tighter supply usually raises interest in other sources. But no mine closures or new limits have been announced. On Critical Metals, the story says it targets first deliveries from its pilot plant in the first quarter of 2027, which still needs Greenland's approval.",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-29T19:57:25+00:00",
-     "headline": "Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-jumps-17-trump-195725996.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الخوف من إن الصين تقيّد تصدير المعادن النادرة زوّد الاهتمام بمشروع الشركة في جرينلاند. بس الشركة لسه من غير إيرادات وفيه شك في قدرتها على الاستمرار.",
-      "why_en": "Fear that China may restrict rare-earth exports raised interest in the company's Greenland project. But it has no revenue and there is doubt about its ability to keep operating.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "more_ar": "قانون أمريكي جديد بيقيّد وصول الصين لشرايح الذكاء الاصطناعي، والصين هددت بالرد. فيه خوف إنها تقيّد تصدير المعادن النادرة، وهي بتنتج 91% من المكرر منها في العالم. ده بيزود الاهتمام بأي مصدر بديل، وكريتيكال ميتالز بتطور مشروع في جرينلاند. لكن الشركة لسه مش بتنتج ومالهاش إيرادات، والمحللين مش متوقعين إيرادات قبل 2029. ولسه مش معروف الصين هتنفذ القيود ولا لأ.",
-      "more_en": "A new US law limits China's access to AI chips, and China has threatened to respond. The fear is that it will restrict exports of rare earths, metals of which it refines 91% of world supply. That raises interest in any alternative source, and Critical Metals is developing a project in Greenland. But the company mines nothing yet and has no revenue, and analysts expect none before 2029. It is still unknown whether China will impose the limits.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T17:03:47+00:00",
-     "headline": "Why Critical Metals Stock Popped on Tuesday",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-critical-metals-stock-popped-170347733.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "السبب المذكور هو تهديد الصين بالرد على قانون الشرايح الأمريكي، وده ممكن يشمل المعادن النادرة. مفيش إعلان جديد من الشركة نفسها.",
-      "why_en": "The reason given is China's threat to answer a US chip law, possibly by limiting rare earths. There is no new announcement from the company itself.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "more_ar": "قانون أمريكي جديد بيقيّد وصول الصين لشرايح الذكاء الاصطناعي، والصين هددت بالرد. فيه خوف إنها تقيّد تصدير المعادن النادرة، وهي بتنتج 91% من المكرر منها في العالم. ده بيزود الاهتمام بأي مصدر بديل، وكريتيكال ميتالز بتطور مشروع في جرينلاند. لكن الشركة لسه مش بتنتج ومالهاش إيرادات، والمحللين مش متوقعين إيرادات قبل 2029. ولسه مش معروف الصين هتنفذ القيود ولا لأ.",
-      "more_en": "A new US law limits China's access to AI chips, and China has threatened to respond. The fear is that it will restrict exports of rare earths, metals of which it refines 91% of world supply. That raises interest in any alternative source, and Critical Metals is developing a project in Greenland. But the company mines nothing yet and has no revenue, and analysts expect none before 2029. It is still unknown whether China will impose the limits.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-30T07:03:03+00:00",
-   "note": null,
-   "name": "Critical Metals Corp.",
-   "gainer": true
-  },
-  "SAGT": {
-   "items": [
-    {
-     "at": "2026-12-29T13:00:00+00:00",
-     "headline": "Sagtec Global Limited CEO and Founder Commits US$5.775 Million Investment at US$1.50 Per Share, Above Prevailing Market Price",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/articles/sagtec-global-limited-ceo-founder-130000471.html",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "مؤسس ساجتك ورئيسها التنفيذي اتفق يشتري 3.85 مليون سهم جديد بـ1.50 دولار، يعني 5.775 مليون دولار وبسعر أعلى من السوق. الصفقة لسه محتاجة موافقات.",
-      "why_en": "Sagtec's founder and CEO agreed to buy 3.85 million new shares at $1.50, or $5.775 million, above the market price. The deal still needs approvals.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "المؤسس نج تشين لوك هيدخل فلوس جديدة في ساجتك عن طريق شراء أسهم بتصدرها الشركة مخصوص ليه. لما مدير يدفع سعر أعلى من السوق، ده غالبًا بيتشاف كعلامة ثقة، والشركة بتاخد سيولة للتوسع والتكنولوجيا والتشغيل. في المقابل، الأسهم الجديدة بتقلل نسبة ملكية المساهمين التانيين وبتزود نصيب المؤسس. الصفقة لسه ما خلصتش ومحتاجة موافقات من الشركة والجهات الرقابية. البيان ما ذكرش سعر السوق وقت الاتفاق ولا معاد الإتمام.",
-      "more_en": "Founder Ng Chen Lok will put new money into Sagtec by buying shares issued directly to him. When an executive pays more than the market price, it is often seen as a sign of confidence, and the company gets cash for expansion, technology and daily operations. On the other side, new shares reduce other holders' percentage and raise the founder's. The deal is not complete and needs corporate and regulatory approvals. The release does not state the market price at signing or give a closing date.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T13:00:00+00:00",
-   "note": null,
-   "name": "SAGTEC GLOBAL LIMITED",
-   "gainer": true
-  },
-  "GEMI": {
-   "items": [
-    {
-     "at": "2026-12-29T19:09:00+00:00",
-     "headline": "Zcash Will Be \"Fully\" Post-Quantum by End of January, Cameron Winklevoss Says",
-     "source": "CryptoProwl",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/zcash-fully-post-quantum-end-190900265.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الخبر عن تحديث أمان لعملة زي كاش الرقمية، مش عن شركة جيميناي. العلاقة إن واحد من مؤسسي جيميناي علّق عليه.",
-      "why_en": "The story is about a security upgrade for the Zcash cryptocurrency, not Gemini the company. The link is that a Gemini co-founder commented on it.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-29T16:11:15+00:00",
-     "headline": "Nasdaq sold Gemini shares to the Winklevoss fund at $1.25, a 95% loss on its 2025 price",
-     "source": "Coinspeaker",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-sold-gemini-shares-winklevoss-161115693.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "ناسداك باعت 1.18 مليون سهم في جيميناي لصندوق الأخوين وينكلفوس بـ1.25 دولار، بخسارة 95% عن سعر شرائها. الصندوق زود حصته، بس مساهم كبير قلل حصته.",
-      "why_en": "Nasdaq sold 1.18 million Gemini shares to the Winklevoss twins' fund at $1.25, a 95% loss on what it paid. The fund raised its stake, but a well-known holder cut its own.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "ناسداك كانت اشترت أسهم في جيميناي بـ26.25 دولار وقت طرحها في البورصة في 2025. دلوقتي باعت جزء منهم بـ1.25 دولار لصندوق تايلر وكاميرون وينكلفوس، مديري الشركة. الصفقة حوالي 1.48 مليون دولار، واتعملت باتفاق خاص مش من السوق المفتوح، ومفيش فلوس منها داخلة للشركة. شراء المديرين غالبًا علامة ثقة، لكن بيع مستثمر كبير بخسارة علامة عكسية. الاتفاق ما ذكرش سبب البيع، ومش معروف ناسداك لسه معاها باقي أسهمها ولا لأ.",
-      "more_en": "Nasdaq bought Gemini shares at $26.25 when the company listed in 2025. It has now sold part of them at $1.25 to the fund of Tyler and Cameron Winklevoss, who run Gemini. The deal is worth about $1.48 million and was privately negotiated, not done on the open market, and none of the money goes to the company. Buying by insiders is often read as confidence, but a big investor selling at a loss points the other way. The agreement gives no reason for the sale, and it is not known if Nasdaq still holds its remaining shares.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T11:53:14+00:00",
+     "at": "2026-12-30T11:50:30+00:00",
      "headline": "Top Premarket Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115314447.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم ارتفاعًا قبل فتح السوق، ومش خبر عن جيميناي نفسها.",
-      "why_en": "This is a list of the top gainers before the market opened, not a story about Gemini itself.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 7,
-   "newest": "2026-12-29T19:09:00+00:00",
-   "note": null,
-   "name": "Gemini Space Station, Inc.",
-   "gainer": true
-  },
-  "SES": {
-   "items": [
-    {
-     "at": "2026-12-29T17:00:19+00:00",
-     "headline": "SES AI stock jumps 10% on drone battery supply deal",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ses-ai-stock-jumps-10-170019518.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "SES وقّعت اتفاق مبدئي لتوريد لحد 250 ألف خلية بطارية للدرونز. المؤكد 20 ألف بس، والباقي مش ملزم.",
-      "why_en": "SES signed a preliminary deal to supply up to 250,000 drone battery cells. Only 20,000 are confirmed, and the rest is not binding.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "more_ar": "SES وقّعت خطاب نوايا، وده اتفاق مبدئي مش ملزم، لتوريد لحد 250 ألف خلية بطارية لمصنّع أمريكي بيجمّع بطاريات درونز. المؤكد منه 20 ألف خلية بس، والتسليم مخطط له في الربع الأول من 2027. الباقي محتاج أوامر شراء أو عقود نهائية. الكمية الكلية بتساوي حوالي ربع طاقة مصنعها الحالية في كوريا، وهي مليون خلية في السنة. قيمة الصفقة بالدولار واسم العميل مش معلنين.",
-      "more_en": "SES signed a letter of intent, a preliminary non-binding agreement, to supply up to 250,000 battery cells to a US maker of drone battery packs. Only 20,000 cells are confirmed, with delivery planned for the first quarter of 2027. The rest needs purchase orders or final contracts. The full amount equals about a quarter of its Korean plant's current capacity of one million cells a year. The dollar value and the customer's name are not given.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T13:15:00+00:00",
-     "headline": "SES Signs Letter of Intent for the Supply of up to 250,000 NDAA-compliant Drone Battery Cells with a Leading U.S. Pack Manufacturer",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/ses-signs-letter-intent-supply-131500086.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "ده بيان الشركة نفسها عن اتفاق مبدئي لتوريد خلايا بطاريات درونز. فيه طلب مؤكد بـ20 ألف خلية، وقيمة الصفقة مش مذكورة.",
-      "why_en": "This is the company's own release on a preliminary drone battery supply deal. It has a confirmed order for 20,000 cells, and no dollar value is given.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "more_ar": "SES وقّعت خطاب نوايا، وده اتفاق مبدئي مش ملزم، لتوريد لحد 250 ألف خلية بطارية لمصنّع أمريكي بيجمّع بطاريات درونز. المؤكد منه 20 ألف خلية بس، والتسليم مخطط له في الربع الأول من 2027. الباقي محتاج أوامر شراء أو عقود نهائية. الكمية الكلية بتساوي حوالي ربع طاقة مصنعها الحالية في كوريا، وهي مليون خلية في السنة. قيمة الصفقة بالدولار واسم العميل مش معلنين.",
-      "more_en": "SES signed a letter of intent, a preliminary non-binding agreement, to supply up to 250,000 battery cells to a US maker of drone battery packs. Only 20,000 cells are confirmed, with delivery planned for the first quarter of 2027. The rest needs purchase orders or final contracts. The full amount equals about a quarter of its Korean plant's current capacity of one million cells a year. The dollar value and the customer's name are not given.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T11:39:00+00:00",
-     "headline": "3 Beaten-Down Penny Auto Stocks of 2026 to Buy for 2027",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/3-beaten-down-penny-auto-113900085.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن تلات أسهم سيارات رخيصة نزلت جامد في 2026، وSES واحدة منهم. مفيش فيه إعلان جديد من الشركة.",
-      "why_en": "An opinion piece on three low-priced auto stocks that fell sharply in 2026, with SES as one of them. It is not a new company announcement.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-29T17:00:19+00:00",
-   "note": null,
-   "name": "SES AI Corporation",
-   "gainer": true
-  },
-  "YSG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Yatsen Holding Limited",
-   "gainer": true
-  },
-  "IH": {
-   "items": [
-    {
-     "at": "2026-12-29T10:19:00+00:00",
-     "headline": "iHuman Inc. Announces Third Quarter 2026 Unaudited Financial Results",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ihuman-inc-announces-third-quarter-101900178.html",
-     "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "الشركة اتحولت لخسارة 17.8 مليون يوان بعد ربح 19.6 مليون من سنة. الإيرادات نزلت حوالي 12% والمستخدمين حوالي 18%.",
-      "why_en": "The company swung to a loss of RMB 17.8 million from a profit of RMB 19.6 million a year ago. Revenue fell about 12% and users about 18%.",
-      "basis": "article",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "آي هيومان أعلنت نتايج الربع التالت من 2026. الإيرادات كانت 192.3 مليون يوان مقابل 218.4 مليون من سنة، وهامش الربح الإجمالي، يعني اللي بيفضل بعد التكلفة المباشرة، نزل من 67% لـ61.8%. نزول المستخدمين والإيرادات مع بعض بيبين ضعف في النشاط الأساسي. الإدارة بتقول إن الصرف على التطوير والذكاء الاصطناعي والتوسع برة ضغط على النتايج. الشركة معاها 971.2 مليون يوان سيولة، وما ادتش توقعات بالأرقام.",
-      "more_en": "iHuman reported results for the third quarter of 2026. Revenue was RMB 192.3 million, against 218.4 million a year ago, and gross margin, what is left after direct costs, fell from 67% to 61.8%. Users and revenue falling together point to weakness in the core business. Management says spending on development, AI and expansion abroad weighed on results. The company holds RMB 971.2 million in cash and short-term investments, and gave no numeric forecast.",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115030150.html"
     }
    ],
    "count": 1,
-   "newest": "2026-12-29T10:19:00+00:00",
+   "newest": "2026-12-30T11:50:30+00:00",
    "note": null,
-   "name": "iHuman Inc.",
+   "name": "Akanda Corp.",
    "gainer": true
   },
-  "NGL": {
+  "WNW": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Meiwu Technology Company Limite",
+   "gainer": true
+  },
+  "APWC": {
    "items": [
     {
-     "at": "2026-12-30T07:51:00+00:00",
-     "headline": "NGL Energy Partners (NGL) Soars 12.4%: Is Further Upside Left in the Stock?",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ngl-energy-partners-ngl-soars-075100804.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "إن جي إل بتبيع نشاط نقل الخام بحوالي 500 مليون دولار عشان تقلل ديونها وتركز على خدمات المياه. وثبتت توقعات أرباحها التشغيلية.",
-      "why_en": "NGL is selling its crude oil transport business for about $500 million to cut debt and focus on water services. It kept its core profit forecast unchanged.",
-      "basis": "article",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "الشركة أعلنت أربع صفقات، أهمها بيع خط أنابيب جراند ميسا، وبكده تخرج تقريبًا من نشاط نقل الخام. الفلوس هتروح لتقليل الديون وشراء حوالي 60% من وحدات ممتازة من الفئة D، ودي أوراق بتاخد توزيعات قبل الوحدات العادية. تقليل الالتزامات دي عادة بيخفف العبء على الشركة. الإدارة سابت توقع الأرباح قبل الفوايد والضرايب والإهلاك عند 735 إلى 745 مليون دولار. لكن المقال بيقول كمان إن المحللين خفضوا توقعاتهم لربح الوحدة آخر 30 يوم.",
-      "more_en": "The company announced four deals, mainly the sale of its Grand Mesa Pipeline, which takes it almost fully out of crude oil transport. The cash will cut debt and buy back about 60% of its Class D preferred units, which are paid before ordinary units. Shrinking such obligations usually eases the burden on a company. Management kept its forecast for profit before interest, tax and depreciation at $735-745 million. But the article also says analysts cut their earnings estimates over the last 30 days.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T23:31:17+00:00",
-     "headline": "Why NGL Energy Partners Stock Soared 12% Higher Today",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-ngl-energy-partners-stock-233117733.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الخبر عن بيع حصة في خط أنابيب جراند ميسا وأصول تابعة بحوالي 500 مليون دولار. الشركة هتسدد ديون وتركز على خدمات المياه.",
-      "why_en": "The story is about the sale of a stake in the Grand Mesa Pipeline and related assets for about $500 million. NGL will pay down debt and focus on water services.",
-      "basis": "article",
-      "at": "2026-12-30T13:12:28+00:00",
-      "more_ar": "حسب المقال، إن جي إل باعت 34% من خط جراند ميسا ومعاه 3 محطات تخزين وعقود ومعدات، وبكده تخرج من نشاط نقل الخام. الفلوس هتستخدم في سداد ديون وشراء حوالي 60% من وحداتها الممتازة من الفئة D، وهي أوراق ليها أولوية في التوزيعات. ده ممكن يقوي المركز المالي، بس الشركة بتخسر كمان دخل النشاط اللي اتباع. اسم المشتري مش مذكور، والمقال وصفه بمشتري استراتيجي بس.",
-      "more_en": "According to the article, NGL sold 34% of the Grand Mesa Pipeline along with three storage terminals, contracts and equipment, which takes it out of crude oil transport. The money will repay debt and buy back about 60% of its Class D preferred units, which have priority for payouts. That can strengthen its finances, but it also gives up the income of the business sold. The buyer is not named, and is only described as a strategic buyer.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T21:01:30+00:00",
-     "headline": "Sector Update: Energy Stocks Gain Late Afternoon",
+     "at": "2026-12-30T11:50:30+00:00",
+     "headline": "Top Premarket Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-gain-afternoon-210130758.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده ملخص لحركة قطاع الطاقة كله خلال اليوم، مش خبر عن NGL نفسها. العنوان مش بيذكر أي حدث يخص الشركة.",
-      "why_en": "This is a roundup of the whole energy sector during the day, not news about NGL itself. The headline mentions no company event.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "other"
-     }
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115030150.html"
     }
    ],
-   "count": 7,
-   "newest": "2026-12-30T07:51:00+00:00",
+   "count": 1,
+   "newest": "2026-12-30T11:50:30+00:00",
    "note": null,
-   "name": "NGL ENERGY PARTNERS LP",
+   "name": "Asia Pacific Wire & Cable Corpo",
    "gainer": true
   },
-  "BDAI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Biddance AI Systems, Inc.",
-   "gainer": true
-  },
-  "TSQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Townsquare Media, Inc.",
-   "gainer": true
-  },
-  "GRML": {
+  "CCM": {
    "items": [
     {
-     "at": "2026-12-28T20:00:00+00:00",
-     "headline": "Greenland Mines (GRML) Urges Semiconductor Industry to Diversify Rare Earth Supply Chains",
-     "source": "NewMediaWire",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/greenland-mines-grml-urges-semiconductor-200000379.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "بيان ترويجي: جرينلاند ماينز بتدعو شركات الرقائق تدعم مصادر معادن نادرة بره الصين، وبتعرض مشروعها سارفارتوك. مفيش عقد ولا تمويل جديد.",
-      "why_en": "A promotional release: Greenland Mines urges chipmakers to back rare earth sources outside China and presents its Sarfartoq project. There is no new contract or funding.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-29T21:15:00+00:00",
+     "headline": "Concord Medical Reports Financial Results for the First Half of 2026",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/concord-medical-reports-financial-results-211500790.html"
     },
     {
-     "at": "2026-12-28T14:00:00+00:00",
-     "headline": "Greenland Mines Calls on Chipmakers to Back New Rare Earth Supply Amid China Export Concerns",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/energy/articles/greenland-mines-calls-chipmakers-back-140000635.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "جرينلاند ماينز بتطلب من شركات الرقائق تلتزم بشراء معادن نادرة من مشاريع جديدة بره الصين. دي دعوة من الشركة، ومفيش مشتري أعلن التزامه.",
-      "why_en": "Greenland Mines asks chipmakers to commit to buying rare earths from new projects outside China. It is an appeal by the company, and no buyer has announced a commitment.",
-      "basis": "article",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-29T21:15:00+00:00",
+     "headline": "Concord Medical Announces Entry into Share Purchase Agreement for the Sale of Ascendium Group Limited",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/concord-medical-announces-entry-share-211500823.html"
+    },
+    {
+     "at": "2026-12-29T11:30:00+00:00",
+     "headline": "Concord Medical Announces Appointment of Two Senior Vice Presidents",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/concord-medical-announces-appointment-two-113000754.html"
     }
    ],
-   "count": 2,
-   "newest": "2026-12-28T20:00:00+00:00",
+   "count": 3,
+   "newest": "2026-12-29T21:15:00+00:00",
    "note": null,
-   "name": "Greenland Mines Ltd",
+   "name": "Concord Medical Services Holdin",
    "gainer": true
   }
  },
  "market": {
   "MARKET-US": {
    "items": [
+    {
+     "at": "2026-12-30T14:45:09+00:00",
+     "headline": "Chicago PMI For December 53.9 Vs 56.2 Est.",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64502426/chicago-pmi-december-53-9-vs-56-2-est"
+    },
     {
      "at": "2026-12-30T11:43:20+00:00",
      "headline": "Wall Street looks for clues on next rate hike",
@@ -1204,31 +648,27 @@
       "at": "2026-12-29T13:12:13+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-29T11:17:54+00:00",
-     "headline": "Morgan Stanley Sees the S&P 500 Hitting 8,700 as the Bull Market Enters Its Next Phase",
-     "source": "Yahoo_Finance",
-     "link": "https://247wallst.com/investing/2026/12/29/morgan-stanley-sees-the-sp-500-hitting-8700-as-the-bull-market-enters-its-next-phase/?.tsrc=rss",
-     "brief": "Morgan Stanley's top equity strategist says the market just passed a key test, even after the Fed raised rates and volatility spiked. Which signals convinced him the worst is over, and where could his bullish call still break?",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مورجان ستانلي شايف إن مؤشر S&P 500 ممكن يوصل 8,700، وإن السوق عدّى اختبار مهم بعد رفع الفايدة. ده رأي بنك مش حدث.",
-      "why_en": "Morgan Stanley sees the S&P 500 reaching 8,700 and says the market passed a key test after the Fed raised rates. This is a bank's opinion, not an event.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "كبير محللي الأسهم في مورجان ستانلي متفائل بالسوق الأمريكي وحاطط مستوى 8,700 لمؤشر S&P 500، اللي بيقيس أداء 500 شركة كبيرة. الملخص بيقول إن السوق عدّى اختبار مهم رغم إن البنك المركزي رفع الفايدة والتذبذب زاد. آراء البنوك الكبيرة ممكن تأثر على المزاج العام، لكنها بتتغير وساعات بتطلع غلط. الملخص مش بيقول إيه الإشارات اللي اعتمد عليها، ولا إمتى متوقع المستوى ده.",
-      "more_en": "Morgan Stanley's top equity strategist is positive on US stocks and names 8,700 for the S&P 500, an index of 500 large companies. The summary says the market passed a key test even though the Fed raised rates and prices swung more. Views from big banks can affect mood, but they change often and can be wrong. The summary does not say which signals the view rests on or when the level is expected.",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-30T14:00:44Z"
+   "checked": "2026-12-30T14:54:50Z"
   },
   "MARKET-EGX": {
    "items": [
+    {
+     "at": "2026-12-30T14:26:31+00:00",
+     "headline": "مساهم يرفع حصته في “الغربية الإسلامية” إلى 5.02%",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/30/2017115",
+     "brief": "رفع المساهم “محمود إبراهيم”، حصته في شركة الغربية الإسلامية للتنمية العمرانية، من 3.72% إلى 5.02%. واشترة المساهم 73.6 ألف سهم، بمتوسط سعر شراء للسهم الواحد 53.84 جنيه، بقيمة إجمالية للصفقة 3.96 مليون جنيه. وحققت الشركة صافي ربح 15.4 مليون جنيه خلال التسعة أشهر الاولى من العام الجاري، مقابل أرباح بقيمة 6.7 مليون جنيه عن الفترة…"
+    },
+    {
+     "at": "2026-12-30T14:12:05+00:00",
+     "headline": "الرقابة المالية تُقر زيادة رأسمال “المنصورة للدواجن” إلى 395 مليون جنيه",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/30/2017111",
+     "brief": "وافقت الهيئة العامة للرقابة المالية، على قيام شركة المنصورة للدواحن، بنشر دعوة قدامى المساهمين للاكتتاب في أسهم زيادة رأسمال الشركة المصدر والبالغ عددها 975 مليون سهم، بالقيمة الاسمية 20 قرشاً للسهم، بقيمة إجمالية 195 مليون جنيه."
+    },
     {
      "at": "2026-12-30T13:41:48+00:00",
      "headline": "نيجيريا تخطط لإنفاق 50 مليار دولار في 2027 وسط تحديات الديون والتضخم",
@@ -1319,22 +759,6 @@
      }
     },
     {
-     "at": "2026-12-30T08:51:24+00:00",
-     "headline": "11 يناير.. نهاية حق توزيع 5 جنيهات لسهم “العامة للصوامع”",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/30/2017010",
-     "brief": "قررت الشركة العامة للصوامع والتخزين، أن ينتهي الحق في التوزيع النقدي بقيمة 5 جنيهات لسهم الشركة بإغلاق جلسة 11 يناير 2027.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ميعاد توزيع نقدي للعامة للصوامع: آخر يوم للحق 11 يناير، والـ5 جنيه هتتصرف على قسطين في 14 يناير و14 فبراير.",
-      "why_en": "A cash dividend date for General Silos: the right ends on 11 January, and the EGP 5 will be paid in two parts on 14 January and 14 February.",
-      "basis": "article",
-      "at": "2026-12-30T13:12:28+00:00",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-29T18:58:32+00:00",
      "headline": "اختراق 51 ألف نقطة يفتح الطريق أمام EGX30 لاستهداف مستويات جديدة",
      "source": "جريدة البورصة",
@@ -1367,26 +791,10 @@
       "more_en": "The regulator says carbon certificate trading will begin within days. Each certificate stands for one tonne of emissions cut or removed, and companies and individuals can trade them. It has registered 34 projects that issued over 170,000 certificates and licensed 23 brokers. A new product can widen the market and draw investors, but its effect on shares is usually small at first. No exact start day is given, and trading volume is unknown.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-29T08:53:40+00:00",
-     "headline": "مؤشرات البورصة ترتفع في المستهل بتداولات 130 مليون جنيه",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/29/2016774",
-     "brief": "ارتفعت مؤشرات البورصة المصرية بمستهل تعاملات جلسة اليوم الثلاثاء، وسط تداولات بلغت نحو 131 مليون جنيه، مع صعود جماعي طفيف للمؤشرات.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المؤشر الرئيسي بدأ الجلسة بارتفاع بسيط 0.11% عند 50,728 نقطة، وبتداول حوالي 131 مليون جنيه. دي أرقام أول الجلسة بس.",
-      "why_en": "The main EGX30 index opened slightly higher, up 0.11% at 50,728, with about EGP 131 million traded. These are early-session figures only.",
-      "basis": "article",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-30T14:00:44Z"
+   "checked": "2026-12-30T14:54:50Z"
   }
  }
 }
