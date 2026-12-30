@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T17:44:18Z",
+ "generated_at": "2026-12-30T18:23:45Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-30",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T17:44:18Z"
+  "fetchedAt": "2026-12-30T18:23:45Z"
  },
- "updated": "2026-12-30T12:44:18.846400-05:00",
+ "updated": "2026-12-30T13:23:45.971798-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -38,43 +38,6 @@
    "note": "no news in the last 7 days",
    "name": "Payoneer Global Inc."
   },
-  "TW": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Tradeweb Markets Inc."
-  },
-  "OHI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Omega Healthcare Investors, Inc."
-  },
-  "CB": {
-   "items": [
-    {
-     "at": "2026-12-29T19:36:23+00:00",
-     "headline": "Chubb names new VP for AI liability and cyber insurance",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
-      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T19:36:23+00:00",
-   "note": null,
-   "name": "Chubb Limited"
-  },
   "WTRG": {
    "items": [
     {
@@ -98,6 +61,13 @@
    "note": null,
    "name": "Essential Utilities, Inc."
   },
+  "OHI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Omega Healthcare Investors, Inc."
+  },
   "WEC": {
    "items": [],
    "count": 0,
@@ -112,19 +82,12 @@
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
   },
-  "ADC": {
+  "UDR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Agree Realty Corporation"
-  },
-  "CURB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
+   "name": "UDR, Inc."
   },
   "CUBE": {
    "items": [],
@@ -132,13 +95,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "CubeSmart"
-  },
-  "UDR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
   },
   "RPRX": {
    "items": [
@@ -206,26 +162,12 @@
    "note": "no news in the last 7 days",
    "name": "Qiagen N.V."
   },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
   "REXR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
   },
   "JNJ": {
    "items": [
@@ -280,66 +222,12 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "REG": {
+  "AMH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
-  },
-  "LIND": {
-   "items": [
-    {
-     "at": "2026-12-25T09:07:00+00:00",
-     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
-      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T09:07:00+00:00",
-   "note": null,
-   "name": "Lindblad Expeditions Holdings, Inc."
-  },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "VRTX": {
-   "items": [
-    {
-     "at": "2026-12-27T22:36:02+00:00",
-     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
-     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
-      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-27T22:36:02+00:00",
-   "note": null,
-   "name": "Vertex Pharmaceuticals Incorporated"
+   "name": "American Homes 4 Rent"
   },
   "DXCM": {
    "items": [],
@@ -347,34 +235,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
-  },
-  "D": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Dominion Energy, Inc."
-  },
-  "AME": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AMETEK, Inc."
-  },
-  "HST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Host Hotels & Resorts, Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
   },
   "GMAB": {
    "items": [
@@ -399,6 +259,79 @@
    "note": null,
    "name": "Genmab A/S"
   },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
+  },
+  "MFC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Manulife Financial Corporation"
+  },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
+  },
+  "MOD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Modexus Solutions, Inc."
+  },
+  "D": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Dominion Energy, Inc."
+  },
+  "OKE": {
+   "items": [
+    {
+     "at": "2026-12-28T21:46:12+00:00",
+     "headline": "ONEOK Takes Over #205 Spot From CRH",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
+     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
+      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:46:12+00:00",
+   "note": null,
+   "name": "ONEOK, Inc."
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
   "BMRN": {
    "items": [],
    "count": 0,
@@ -412,13 +345,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
-  },
-  "RDN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
   },
   "PAYX": {
    "items": [
@@ -453,59 +379,12 @@
       "at": "2026-12-24T14:22:08+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-23T18:11:43+00:00",
-     "headline": "These Analysts Revise Their Forecasts On Paychex Following Q2 Results",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64414089/these-analysts-revise-their-forecasts-on-paychex-following-q2-results",
-     "brief": "Paychex beats Q2 EPS estimates, raises adjusted EPS guidance, maintains revenue outlook; analysts adjust price targets.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "محللين عدّلوا توقعاتهم للشركة بعد نتائج الربع التاني. العنوان مش بيقول رفعوها ولا خفضوها، ولا بيذكر النتائج نفسها.",
-      "why_en": "Analysts changed their forecasts after the second-quarter results. The headline does not say whether they went up or down, or what the results were.",
-      "basis": "headline",
-      "at": "2026-12-23T21:11:09+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 3,
+   "count": 2,
    "newest": "2026-12-24T17:05:52+00:00",
    "note": null,
    "name": "Paychex, Inc."
-  },
-  "OKE": {
-   "items": [
-    {
-     "at": "2026-12-28T21:46:12+00:00",
-     "headline": "ONEOK Takes Over #205 Spot From CRH",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
-     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
-      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:46:12+00:00",
-   "note": null,
-   "name": "ONEOK, Inc."
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
   },
   "BNL": {
    "items": [],
@@ -520,6 +399,37 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sotera Health Company"
+  },
+  "GILD": {
+   "items": [
+    {
+     "at": "2026-12-25T11:20:03+00:00",
+     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T11:20:03+00:00",
+   "note": null,
+   "name": "Gilead Sciences, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
   },
   "PEG": {
    "items": [],
@@ -549,29 +459,12 @@
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
   },
-  "GILD": {
-   "items": [
-    {
-     "at": "2026-12-25T11:20:03+00:00",
-     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
-     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
-      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
-      "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T11:20:03+00:00",
-   "note": null,
-   "name": "Gilead Sciences, Inc."
+  "BMBL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Bumble Inc."
   },
   "HLT": {
    "items": [],
@@ -579,20 +472,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "ARMK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Aramark"
   },
   "EMR": {
    "items": [
@@ -620,6 +499,20 @@
    "note": null,
    "name": "Emerson Electric Co."
   },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "ARMK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Aramark"
+  },
   "BNY": {
    "items": [],
    "count": 0,
@@ -633,73 +526,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "StandardAero, Inc."
-  },
-  "AQN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Algonquin Power & Utilities Corp."
-  },
-  "CZR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:39:00+00:00",
-     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
-      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
-      "basis": "headline",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T17:39:00+00:00",
-   "note": null,
-   "name": "Caesars Entertainment, Inc."
-  },
-  "HOMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
-  },
-  "INCY": {
-   "items": [
-    {
-     "at": "2026-12-24T05:21:01+00:00",
-     "headline": "Japan Approves Incyte's Niktimvo For Post-Transplant Chronic GVHD Patients With Inadequate Corticosteroid Response, Backed By 73.8% ORR In AGAVE-201, 71.4% In Study 358",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64425259/japan-approves-incyte-s-niktimvo-post-transplant-chronic-gvhd-patients-inadequate-corticosteroid-res",
-     "ai": {
-      "imp": "high",
-      "dir": "up",
-      "why_ar": "اليابان وافقت على دواء Niktimvo لمرضى رفض الطُعم المزمن بعد زرع الخلايا، وده سوق جديد للدواء. العنوان مش بيقول حجم المبيعات المتوقع.",
-      "why_en": "Japan approved Niktimvo for chronic graft-versus-host disease after a transplant, opening a new market for the drug. The headline gives no sales estimate.",
-      "basis": "headline",
-      "at": "2026-12-24T13:12:05+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T05:21:01+00:00",
-   "note": null,
-   "name": "Incyte Corporation"
-  },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
   },
   "GGG": {
    "items": [
@@ -723,6 +549,13 @@
    "newest": "2026-12-29T22:15:00+00:00",
    "note": null,
    "name": "Graco Inc."
+  },
+  "AQN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Algonquin Power & Utilities Corp."
   },
   "SN": {
    "items": [
@@ -765,19 +598,70 @@
    "note": null,
    "name": "SharkNinja, Inc."
   },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "COLB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Columbia Banking System, Inc."
+  },
+  "CZR": {
+   "items": [
+    {
+     "at": "2026-12-24T17:39:00+00:00",
+     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
+      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
+      "basis": "headline",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T17:39:00+00:00",
+   "note": null,
+   "name": "Caesars Entertainment, Inc."
+  },
+  "CCEP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Coca-Cola Europacific Partners PLC"
+  },
+  "DUK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Duke Energy Corporation"
+  },
   "AEP": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "American Electric Power Company, Inc."
-  },
-  "LNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Alliant Energy Corporation"
   },
   "VIK": {
    "items": [],
@@ -786,12 +670,81 @@
    "note": "no news in the last 7 days",
    "name": "Viking Holdings Ltd"
   },
-  "ALH": {
+  "AWK": {
+   "items": [
+    {
+     "at": "2026-12-28T21:55:00+00:00",
+     "headline": "American Water Charitable Foundation Announces Final Wave of 2026 State Strategic Impact Grants in Virginia Totaling $28,000 - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPT0ZnWHFGMEdRazRKSFZMemtSQUxjMktia01XeEhHYWY5cEstZkh2cV9KclZtSlNNNTk5Y0JIeHFvTzltaXZQX2g3MXJwOTlZQjVEdmRZN2hITUtWQTd2LTFhWkRnSjVybVZiU3dPbVphLTdsVVRkNUNoem5GQ191ZWtqM2NfY01rQlc4OW5xelNScTRpVkkta0ZiYzlFMUVkMlE3bWNiTWZPdHB6LXZySkFmeHlJV3NnLTdyRVRwZ2J1VWx5WkhkYzloZ09CZlg4YkQwVkx4ckcyamRLN3JwWjdQTlFLOXJqSXFCY1M3TE9rM2tmR2pWS0RfcENfSE9RM1VVWnVEZmFLeklw?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:55:00+00:00",
+   "note": null,
+   "name": "American Water Works Company, Inc."
+  },
+  "LNT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Alliance Laundry Holdings Inc."
+   "name": "Alliant Energy Corporation"
+  },
+  "KRG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kite Realty Group Trust"
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "AVAH": {
+   "items": [
+    {
+     "at": "2026-12-29T10:48:03+00:00",
+     "headline": "Aveanna Healthcare Holdings shares are trading higher after the company announced its inclusion in the S&P SmallCap 600 Index from January 5, 2027.",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/quote/AVAH"
+    },
+    {
+     "at": "2026-12-28T22:24:49+00:00",
+     "headline": "Aveanna Healthcare Will Replace Centerspace In The S&P SmallCap 600 Effective Prior To The Opening Of Trading On Tuesday, January 5",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64468697/aveanna-healthcare-will-replace-centerspace-s-p-smallcap-600-effective-prior-opening-trading-tuesday"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-29T10:48:03+00:00",
+   "note": null,
+   "name": "Aveanna Healthcare Holdings Inc."
+  },
+  "ISRG": {
+   "items": [
+    {
+     "at": "2026-12-24T05:33:28+00:00",
+     "headline": "Apollo Hospitals in Bengaluru completes over 100 robotic-assisted surgeries using da Vinci 5 - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOVGFicmtlY0tKUW9GczZiZlVIR1ZvNE10SGUzV3oxMUNGcWEyYlh4S2tCR1E5UEtyME9mcTJVd3phZkFlV05VRjVTeHp5WVF2YUpnQ1hhemMtUVNzd3A3NGlnTU9yMm4wYVdmM1h5bmhCbTJqMlRiOUVtMzJTZTV0WnFQMVByT0lEVDZNQ2cycGVQdXB6SWNDYkdvVl81bW43X3hROGU5eXNQcFd0VGdHd3dDblI2MW5NX2FLVkpmNTNaalJyS0RzaDh5U2RDWHpHYmp5VGN1d2tqTGNXTS1KQXpuNU1fZw?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T05:33:28+00:00",
+   "note": null,
+   "name": "Intuitive Surgical, Inc."
+  },
+  "MET": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MetLife, Inc."
   },
   "JUNS": {
    "items": [],
@@ -917,6 +870,14 @@
    "name": "Asia Pacific Wire & Cable Corpo",
    "gainer": true
   },
+  "AUC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "ATIF Holdings Limited",
+   "gainer": true
+  },
   "HSCS": {
    "items": [],
    "count": 0,
@@ -933,12 +894,20 @@
    "name": "newcleo plc",
    "gainer": true
   },
-  "AUC": {
+  "INLF": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "ATIF Holdings Limited",
+   "name": "INLIF LIMITED",
+   "gainer": true
+  },
+  "WTF": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Waton Financial Limited",
    "gainer": true
   },
   "SKIL": {
@@ -975,30 +944,6 @@
    "name": "GCT Semiconductor Holding, Inc.",
    "gainer": true
   },
-  "CHSN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Chanson International Holding",
-   "gainer": true
-  },
-  "WTF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Waton Financial Limited",
-   "gainer": true
-  },
-  "RGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Regencell Bioscience Holdings L",
-   "gainer": true
-  },
   "CNF": {
    "items": [],
    "count": 0,
@@ -1007,8 +952,28 @@
    "name": "CNFinance Holdings Limited",
    "gainer": true
   },
+  "CHSN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Chanson International Holding",
+   "gainer": true
+  },
   "BB": {
    "items": [
+    {
+     "at": "2026-12-30T18:07:44+00:00",
+     "headline": "Cybersecurity Stocks Gaining Attention As Quantum Risk Pulls Security Spending Forward",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/articles/cybersecurity-stocks-gaining-attention-quantum-180744918.html"
+    },
+    {
+     "at": "2026-12-30T17:47:30+00:00",
+     "headline": "BlackBerry Soars 12% as Google’s Gemini Code Theft Lifts Cyber Stocks: Google Urges “Collective Defense”",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-soars-12-google-gemini-174730107.html"
+    },
     {
      "at": "2026-12-30T15:30:34+00:00",
      "headline": "S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb",
@@ -1023,42 +988,20 @@
       "at": "2026-12-30T17:12:18+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-30T06:06:07+00:00",
-     "headline": "BlackBerry Eyes Canada’s Stock Market Crown After 2026 Wall Street Rally — Retail Bets On Nvidia-Powered AI At CES",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيلخص سنة بلاك بيري وآراء المتداولين قبل معرض CES. أرقام النتايج اللي فيه معلنة قبل كده، ومفيش إعلان جديد كبير.",
-      "why_en": "An article recapping BlackBerry's year and traders' views ahead of the CES tech show. The results it cites were already reported, with no major new announcement.",
-      "basis": "article",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T10:01:11+00:00",
-     "headline": "BlackBerry, Nokia, Rumble– How Three Forgotten Stocks Won Back Retail In 2026",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-nokia-rumble-three-forgotten-100111212.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن 3 أسهم مع بعض: بلاك بيري ونوكيا ورامبل، وإزاي رجعوا لاهتمام الأفراد في 2026. مراجعة للي حصل، مش خبر جديد.",
-      "why_en": "An article about three stocks together, BlackBerry, Nokia and Rumble, and how they regained retail interest in 2026. It is a look back, not fresh news.",
-      "basis": "article",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "other"
-     }
     }
    ],
-   "count": 6,
-   "newest": "2026-12-30T15:30:34+00:00",
+   "count": 8,
+   "newest": "2026-12-30T18:07:44+00:00",
    "note": null,
    "name": "BlackBerry Limited",
+   "gainer": true
+  },
+  "FOIL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Londian Wason New Energy Tech I",
    "gainer": true
   },
   "LEE": {
@@ -1069,12 +1012,12 @@
    "name": "Lee Enterprises, Incorporated",
    "gainer": true
   },
-  "FOIL": {
+  "POAS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Londian Wason New Energy Tech I",
+   "name": "Phaos Technology Holdings (Caym",
    "gainer": true
   }
  },
@@ -1256,10 +1199,17 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-30T17:47:02Z"
+   "checked": "2026-12-30T18:26:25Z"
   },
   "MARKET-EGX": {
    "items": [
+    {
+     "at": "2026-12-30T18:22:27+00:00",
+     "headline": "الأسهم القيادية تقود البورصة لاختراق 51 ألف نقطة",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2026/12/30/2017162",
+     "brief": "دفعت عودة القوى الشرائية إلى عدد من الأسهم القيادية المؤشر الرئيسى للبورصة المصرية EGX30 لتجاوز مستوى 51 ألف نقطة خلال تعاملات اليوم الأربعاء، بالتزامن مع ارتفاع جماعي لمؤشرات السوق. وجاء ذلك رغم استمرار ضعف قيم التداولات، ما يجعل تحسن السيولة وعودة نشاط المؤسسات عاملين حاسمين فى تحديد قدرة السوق على مواصلة الصعود خلال الفترة المقبلة.…"
+    },
     {
      "at": "2026-12-30T14:26:31+00:00",
      "headline": "مساهم يرفع حصته في “الغربية الإسلامية” إلى 5.02%",
@@ -1407,28 +1357,10 @@
       "at": "2026-12-29T21:11:46+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-29T09:45:27+00:00",
-     "headline": "الرقابة المالية تطرح شهادات الكربون للتداول بالبورصة خلال أيام",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/29/2016799",
-     "brief": "تستعد الهيئة العامة للرقابة المالية لإطلاق منظومة تداول شهادات خفض الانبعاثات الكربونية بالبورصة المصرية خلال أيام، بما يتيح بيع وشراء الشهادات باعتبارها أدوات مالية.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "الرقابة المالية بتجهز لبدء تداول شهادات الكربون في البورصة خلال أيام. ده منتج جديد للسوق، بس حجم الطلب عليه لسه مش معروف.",
-      "why_en": "Egypt's regulator is preparing to start carbon certificate trading on the exchange within days. It is a new product for the market, but demand is still unknown.",
-      "basis": "article",
-      "at": "2026-12-29T13:12:13+00:00",
-      "more_ar": "هيئة الرقابة المالية بتقول إن تداول شهادات الكربون هيبدأ خلال أيام. الشهادة بتمثل طن واحد من الانبعاثات اللي اتخفضت أو اتشالت، والشركات والأفراد يقدروا يتداولوها. الهيئة سجلت 34 مشروع أصدروا أكتر من 170 ألف شهادة، ورخصت لـ23 شركة سمسرة. منتج جديد ممكن يوسع السوق ويجذب مستثمرين، لكن تأثيره على الأسهم نفسها غالباً محدود في الأول. لسه مفيش يوم محدد للبداية، ولا معروف حجم التداول.",
-      "more_en": "The regulator says carbon certificate trading will begin within days. Each certificate stands for one tonne of emissions cut or removed, and companies and individuals can trade them. It has registered 34 projects that issued over 170,000 certificates and licensed 23 brokers. A new product can widen the market and draw investors, but its effect on shares is usually small at first. No exact start day is given, and trading volume is unknown.",
-      "about": "company"
-     }
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-30T17:47:03Z"
+   "checked": "2026-12-30T18:26:25Z"
   }
  }
 }
