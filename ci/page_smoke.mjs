@@ -201,7 +201,7 @@ try {
     const again = [...list.querySelectorAll('.dropbox')].find(e => e.getClientRects().length); out.kept = !!again?.querySelector('.dpm[open]'); out.more = again?.innerText || '';
     list.querySelector('.qback').click(); await wait(200); return out;
   }, REF.ticker);
-  ok(drop && drop.n === 1 && drop.open && /بيع أسهم جديدة/.test(drop.text) && /يوم من غير سبب معلن/.test(drop.text), `the open card says why the stock fell, and says when no reason was found (${drop && drop.text.slice(0, 260)})`);
+  ok(drop && drop.n === 1 && drop.open && /طرح أسهم جديدة/.test(drop.text) && /يوم من غير سبب معلن/.test(drop.text), `the open card says why the stock fell, and says when no reason was found (${drop && drop.text.slice(0, 260)})`);
   ok(drop && drop.kept && /ملقيناش سبب|S&P 500/.test(drop.more) && drop.html.includes('https://example.com/8k') && !/javascript:/.test(drop.html), 'the list of days survives a redraw, links to the filing and drops an unsafe link');
   // ---- علامة الخبر بتفتح الخبر وشرحه من غير ما تفتح الكارت، وقفل الصفقة بيسأل على السعر ----
   const act = await safeEval(a.p, async t => {

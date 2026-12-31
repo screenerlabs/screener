@@ -19,3 +19,5 @@ for mk in ("us", "egx"):
         print(f"{s['t']} {s['pct']}% from {s['peak']['p']} on {s['peak']['d']} | market {s.get('mkt')} peers {s.get('peers')} offers {s.get('offers')} sum {s.get('sum')}")
         for x in s["days"]:
             print(f"   {x['d']} {x['c']}% m={x.get('m')} p={x.get('p')} " + " | ".join(f"{w['k']}: {w.get('t', '')[:130]} [{w.get('s')}]" for w in x["w"]))
+        if pick:
+            print("JSON " + mk + "/" + s["t"] + " " + json.dumps(s, ensure_ascii=False))

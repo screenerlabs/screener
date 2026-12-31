@@ -79,9 +79,6 @@ jobs:
         run: python3 drop_reasons.py "$RUNNER_TEMP/drop" --us --egx
       - name: Sample of the result
         if: always()
-        run: python3 ci/check_drops.py "$RUNNER_TEMP/drop"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: drops
-          path: ${{ runner.temp }}/drop
+        run: |
+          python3 ci/check_drops.py "$RUNNER_TEMP/drop"
+          python3 ci/check_drops.py "$RUNNER_TEMP/drop" WULF,EW,PANW,AIV,CHTR,ADEA,AUR,COUR,MRNA,ALB,TMGH,KORA

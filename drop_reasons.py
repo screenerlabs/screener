@@ -33,7 +33,7 @@ WP = "https://alborsaanews.com/wp-json/wp/v2/posts?categories=10&per_page=100&_f
 MK = {"us": {"tz": ZoneInfo("America/New_York"), "close": 16 * 60, "day": -4.0, "mkt": -1.5},
       "egx": {"tz": ZoneInfo("Africa/Cairo"), "close": 14 * 60 + 30, "day": -3.0, "mkt": -1.2}}
 PEER_DROP, PEER_MIN = -3.0, 5
-MAX_DAYS, MAX_WHY, NEAR = 5, 3, -5.0
+MAX_DAYS, MAX_WHY, NEAR, RECENT = 5, 3, -5.0, 5
 MAX_DOCS, DOC_SECONDS, DOC_BYTES = 6000, 900, 600_000
 KEEP_NEWS = 370
 CACHE_V = 1
@@ -125,8 +125,10 @@ def moves(bars):
 def big_days(bars, i, limit):
     """أكبر أيام نزول من يوم القمة لآخر إقفال، بترتيب الزمن."""
     mv = moves(bars)
-    days = sorted((mv[b[0]], b[0]) for b in bars[max(i, 1):] if mv[b[0]] <= limit)[:MAX_DAYS]
-    return [(d, c) for c, d in sorted(days, key=lambda x: x[1])]
+    days = sorted((mv[b[0]], b[0]) for b in bars[max(i, 1):] if mv[b[0]] <= limit)
+    top = days[:MAX_DAYS]
+    new = [x for x in days[MAX_DAYS:] if x[1] >= bars[-min(RECENT, len(bars))][0]]      # نزول قريب مش من أكبر 5: لازم يبان برضه
+    return [(d, c) for c, d in sorted(top + sorted(new, key=lambda x: x[1])[-1:], key=lambda x: x[1])], {d for _, d in top}
 
 
 def since(bars, day):
@@ -163,7 +165,7 @@ def rows_of(rec, floor):
         if (g("filingDate", i) or "") < floor:
             continue
         f = str(form).upper()
-        if f in ("8-K", "6-K", "10-Q", "10-K", "20-F", "NT 10-K", "NT 10-Q") or re.fullmatch(r"424B[1345]", f):
+        if f in ("8-K", "6-K", "10-Q", "10-K", "20-F", "NT 10-K", "NT 10-Q") or re.fullmatch(r"424B[13457]", f):
             out.append({"f": f, "d": g("filingDate", i), "at": g("acceptanceDateTime", i), "on": g("reportDate", i), "it": g("items", i) or "", "acc": g("accessionNumber", i)})
     return out
 
@@ -197,7 +199,7 @@ def headline(raw):
     for m in re.finditer(r"(?is)<TYPE>EX-99[^\n<]*(.*?)(?=<TYPE>|\Z)", raw):
         got = lines_of(re.sub(r"(?is)^.*?<TEXT>", "", m.group(1), count=1))[:45]
         for i, x in enumerate(got):
-            if re.search(r"^(exhibit|press release|for immediate|contact|source)\b|forward-looking|@|https?:|www\.", x, re.I) or not 25 <= len(x) <= 260 or not HEAD.search(x):
+            if re.search(r"^(exhibit|press release|for immediate|contact|source)\b|forward-looking|auditor|@|https?:|www\.", x, re.I) or not 25 <= len(x) <= 260 or not HEAD.search(x):
                 continue
             if re.search(r"\((nasdaq|nyse|nyse american|otc\w*)\b|/\s*(PRNewswire|GLOBE NEWSWIRE|Business Wire)|–{1,2} .*\bannounced\b|\b(today|we|our)\b", x, re.I):
                 break                      # وصلنا لنص البيان نفسه: مفيش عنوان قبله
@@ -303,6 +305,7 @@ def week_news(store, tickers):
 def eg_archive(posts, today):
     """عناوين قسم «البورصة والشركات» لسنة. أول مرة حوالي 40 صفحة، وبعدها الجديد بس. النقص بيتعوض الرن الجاي."""
     floor = (today - dt.timedelta(days=KEEP_NEWS)).isoformat()
+    done = False
     keep = {p[1]: p for p in posts.get("rows") or [] if p[0][:10] >= floor}
     after = posts.get("through") or floor + "T00:00:00"
     try:
@@ -317,16 +320,17 @@ def eg_archive(posts, today):
                         break
                     if k == 2:
                         raise
-                    time.sleep(6 * (k + 1))
+                    time.sleep((60 if "429" in str(e) else 6) * (k + 1))
             for r in rows:
                 keep[r["link"]] = [r["date"], r["link"], html.unescape(re.sub(r"<[^>]+>", "", r["title"]["rendered"]))]
             if len(rows) < 100:
+                done = True
                 break
-            time.sleep(2.5)
+            time.sleep(5)
     except Exception as e:
         log(f"::warning::أرشيف جريدة البورصة ما كملش: {str(e)[:80]}")
     rows = sorted(keep.values())
-    return {"rows": rows, "through": rows[-1][0] if rows else None}
+    return {"rows": rows, "through": rows[-1][0] if rows else None, "done": done}      # done: الأرشيف واصل لحد النهارده
 
 
 # ---------- التجميع ----------
@@ -344,6 +348,9 @@ def build(t, bars, div, hi52, mk, ctx):
     if hi52 and abs(peak[1] / hi52 - 1) > .03:      # مصدرين مختلفين على القمة: ما نشرحش نزول مش متأكدين منه
         out["bad"] = round(hi52, 4)
         return out
+    paid = sum(v for d, v in div.items() if d > peak[0])
+    if paid >= .03 * peak[1]:                       # توزيعات كبيرة: السعر بينزل بقيمتها والمساهم بياخدها كاش
+        out["divs"] = round(paid, 4)
     p = ctx["peers"](t, peak[0])
     if p:
         out["peers"] = p
@@ -354,8 +361,11 @@ def build(t, bars, div, hi52, mk, ctx):
     if pct > NEAR:
         return out
     mv = moves(bars)
-    for d, c in big_days(bars, i, MK[mk]["day"]):
+    days, top = big_days(bars, i, MK[mk]["day"])
+    for d, c in days:
         day = {"d": d, "c": r1(c), "w": []}
+        if d not in top:
+            day["new"] = 1
         m, q = ctx["mday"](d), ctx["pday"](t, d)
         if m is not None and m <= MK[mk]["mkt"]:
             day["m"] = r1(m)
@@ -374,8 +384,8 @@ def build(t, bars, div, hi52, mk, ctx):
         out["days"].append(day)
     if out["days"]:
         left = 1.0
-        for d in out["days"]:
-            left *= 1 + mv[d["d"]] / 100
+        for d in top:
+            left *= 1 + mv[d] / 100
         out["sum"] = r1((left - 1) * 100)
     return out
 
@@ -438,7 +448,7 @@ def run_us(out, now, only=None, movers=False):
     sessions, mday = [b[0] for b in spy], moves(spy)
     log(f"  us: bars for {len(bars)}/{len(want)}")
     ciks = {v["ticker"].upper(): v["cik_str"] for v in json.loads(D.sec_get("https://www.sec.gov/files/company_tickers.json")).values()}
-    fall = {t: big_days(b, peak_at(b), MK["us"]["day"]) if b[-1][2] / b[peak_at(b)][1] - 1 <= NEAR / 100 else [] for t, b in bars.items()}
+    fall = {t: big_days(b, peak_at(b), MK["us"]["day"])[0] if b[-1][2] / b[peak_at(b)][1] - 1 <= NEAR / 100 else [] for t, b in bars.items()}
 
     def filings(t):
         cik = ciks.get(t) or ciks.get(t.replace(".", "-"))
@@ -475,7 +485,7 @@ def run_us(out, now, only=None, movers=False):
         for r in (subs[t][1] if subs[t] else []):
             doc, kind = docs.get(r["acc"]) or {}, item_kind(r["f"], r["it"])
             if kind == "offering" and r["f"].startswith("424B"):
-                if doc.get("o") not in ("equity", "holders"):
+                if doc.get("o") not in (("equity", "holders") if re.search(r"[145]$", r["f"]) else ("holders",)):      # B3 وB7 ممكن يبقوا أسهم اندماج
                     continue
                 kind = "offering" if doc["o"] == "equity" else "holders"
                 if kind == "offering":
@@ -569,7 +579,7 @@ def run_egx(out, now, only=None):
         for d, m in market.items():
             if d and (mday.get(d) or 0) <= MK["egx"]["mkt"]:
                 mine.setdefault(d, []).append(m)
-        doc = build(t, b, got[t][1], rows[t].get("week52High"), "egx", {"at": at, "read": t in names and bool(posts["rows"]), "median": median, "peers": period, "mday": mday.get, "pday": pday, "why": mine})
+        doc = build(t, b, got[t][1], rows[t].get("week52High"), "egx", {"at": at, "read": t in names and posts["done"], "median": median, "peers": period, "mday": mday.get, "pday": pday, "why": mine})
         doc["cap"] = capital_since(why.get(t) or {}, doc["peak"]["d"])
         save(os.path.join(out, "egx", t + ".json"), doc)
         n += 1
@@ -580,7 +590,7 @@ def run_egx(out, now, only=None):
         d = dt.datetime.fromtimestamp(x[3], MK["egx"]["tz"]).date().isoformat()
         mine = sorted((w for k, v in (why.get(t) or {}).items() if k and k > d for w in v), key=lambda w: w["at"], reverse=True)[:3]
         save(os.path.join(out, "egx", t + ".json"), {"t": t, "at": at, "nobars": True, "peak": {"d": d, "p": round(x[2], 4)}, "last": {"d": s.get("priceDate"), "p": px}, "pct": r1((px / x[2] - 1) * 100),
-             "mkt": r1(median(d, t)), "read": t in names, "cap": capital_since(why.get(t) or {}, d), "days": [], "posts": [{k: v for k, v in w.items() if k != "o"} for w in mine]})
+             "mkt": r1(median(d, t)), "read": t in names and posts["done"], "cap": capital_since(why.get(t) or {}, d), "days": [], "posts": [{k: v for k, v in w.items() if k != "o"} for w in mine]})
         n += 1
     docs = [load(os.path.join(out, "egx", t + ".json")) for t in bars if not only or t in only]
     log(f"  egx: wrote {n}/{len(rows)} · archive {len(posts['rows'])} titles · peak mismatch {[d['t'] for d in docs if d.get('bad')]} · big drop days {sum(len(d['days']) for d in docs)}, with something found {sum(bool(x['w'] or x.get('m') or x.get('p')) for d in docs for x in d['days'])}")

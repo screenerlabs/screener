@@ -6286,7 +6286,7 @@ function delistMount() {
 const DROPS = new Map(), DROP_SHUT = new Set(), DROP_MORE = new Set();   /* «السوق:السهم» -> {st, d}، واللي المستخدم قفله أو فتحه */
 const DROP_NEAR = -5, DROP_DAY = { US: -4, EGX: -3 };
 const DROP_KIND = { bankruptcy: ["إفلاس", "bankruptcy"], delist: ["إنذار أو قرار شطب", "a delisting notice"], restate: ["قوايم مالية قديمة ما ينفعش يتعتمد عليها", "past financials that can't be relied on"],
-  earnings: ["نتايج أعمال", "results"], offering: ["بيع أسهم جديدة", "a sale of new shares"], holders: ["بيع أسهم من مساهمين كبار", "a share sale by large holders"], impair: ["خسارة في قيمة الأصول", "an asset write-down"],
+  earnings: ["نتايج أعمال", "results"], offering: ["طرح أسهم جديدة للبيع", "new shares offered for sale"], holders: ["بيع أسهم من مساهمين كبار", "a share sale by large holders"], impair: ["خسارة في قيمة الأصول", "an asset write-down"],
   restruct: ["إعادة هيكلة", "restructuring"], deal: ["استحواذ أو بيع أصول", "a completed deal"], mgmt: ["تغيير في الإدارة", "a management change"], debt: ["دين جديد", "new debt"], ended: ["عقد مهم انتهى", "a key contract ended"],
   agreement: ["اتفاق جديد", "a new agreement"], late: ["تأخير القوايم المالية", "a late financial report"], report: ["تقرير مالي دوري", "a periodic financial report"], filing: ["إفصاح من الشركة", "a company filing"],
   dividend: ["توزيع أرباح", "a dividend"], capital: ["زيادة رأس مال أو أسهم مجانية", "a capital change"], insider: ["بيع من الإدارة", "an insider sale"], news: ["خبر عن الشركة", "company news"], market: ["السوق كله نازل", "the whole market fell"], peers: ["أسهم نفس النشاط نازلة", "similar stocks fell"] };
@@ -6346,13 +6346,16 @@ function dropBody(key, now) {
     return h + ((d.posts || []).length ? `<p><b>${L("آخر أخبار الشركة من بعد القمة:", "Latest company news since the high:")}</b></p><ul>${d.posts.filter(w => w.u !== d.cap?.u).map(w => `<li>${dropWhy(w)}</li>`).join("")}</ul>` : "") + dropFoot(d, eg);
   }
   const days = d.days || [], lim = DROP_DAY[mk], tally = new Map(); let none = 0;
-  days.forEach(x => { const k = dropMain(x); k ? tally.set(k, (tally.get(k) || 0) + 1) : none++; });
+  const top5 = days.filter(x => !x.new), late = days.find(x => x.new);
+  top5.forEach(x => { const k = dropMain(x); k ? tally.set(k, (tally.get(k) || 0) + 1) : none++; });
   const today = now && now.chg != null && now.chg <= lim && now.day > d.last.d;
   if (!days.length && !today) h += `<p>${L(`نزول بالتدريج: مفيش يوم واحد نزل ${-lim}% أو أكتر، فمفيش حدث واحد يتقال عليه السبب.`, `A gradual fall: no single day lost ${-lim}% or more, so no one event explains it.`)}</p>`;
   if (days.length) {
     const say = [...tally].sort((a, b) => b[1] - a[1]).map(([k, v]) => `<b>${esc(L(...k))}</b> (${dropDays(v)})`);
-    h += `<p>${days.length === 1 ? L("في أكبر يوم نزول", "On the biggest down day") : L(`في أكبر ${dropDays(days.length)} نزول`, `On the ${days.length} biggest down days`)}${d.sum != null ? ` (${L("مجموعهم", "together")} ${dropPct(d.sum)})` : ""}: ${say.length ? L("لقينا ", "we found ") + say.join(L("، و", ", ")) : ""}${none ? (say.length ? L("، و", ", and ") : "") + (d.read ? L(`${dropDays(none)} من غير سبب معلن في مصادرنا`, `${dropDays(none)} with no reason in our sources`) : L(`${dropDays(none)} السبب فيهم مش معروف`, `${dropDays(none)} with an unknown reason`)) : ""}.</p>`;
+    h += `<p>${top5.length === 1 ? L("في أكبر يوم نزول", "On the biggest down day") : L(`في أكبر ${dropDays(top5.length)} نزول`, `On the ${top5.length} biggest down days`)}${d.sum != null ? ` (${L("مجموعهم", "together")} ${dropPct(d.sum)})` : ""}: ${say.length ? L("لقينا ", "we found ") + say.join(L("، و", ", ")) : ""}${none ? (say.length ? L("، و", ", and ") : "") + (d.read ? L(`${dropDays(none)} من غير سبب معلن في مصادرنا`, `${dropDays(none)} with no reason in our sources`) : L(`${dropDays(none)} السبب فيهم مش معروف`, `${dropDays(none)} with an unknown reason`)) : ""}.</p>`;
+    if (late) { const k = dropMain(late); h += `<p>${L("آخر نزول كبير:", "Latest big drop:")} <bdi>${esc(dlDay(late.d))}</bdi> ${dropPct(late.c)}${L("، والسبب:", ", reason:")} ${k ? `<b>${esc(L(...k))}</b>` : L("ملقيناهوش في مصادرنا", "not found in our sources")}.</p>`; }
   }
+  if (d.divs) h += `<p>${L(`الشركة وزّعت كاش على المساهمين من بعد القمة حوالي`, "Since the high the company paid shareholders about")} ${px(d.divs)} ${L("للسهم، والسعر بينزل بقيمة التوزيع، فالجزء ده من النزول مش خسارة.", "a share in cash. The price drops by the payout, so that part isn't a loss.")}</p>`;
   if (d.offers) { const u = safeUrl(d.offers.u); h += `<p>${L(`من بعد القمة الشركة قدّمت ${d.offers.n === 1 ? "نشرة بيع أسهم" : d.offers.n === 2 ? "نشرتين بيع أسهم" : d.offers.n + " نشرات بيع أسهم"} عند SEC`, `Since the high the company filed ${d.offers.n} share-sale prospectus${d.offers.n > 1 ? "es" : ""} with the SEC`)} (${L("آخرها", "latest")} ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><bdi>${esc(dlDay(d.offers.d))}</bdi></a>` : `<bdi>${esc(dlDay(d.offers.d))}</bdi>`}). ${L("الأسهم الجديدة بتقلل نصيب كل سهم قديم.", "New shares shrink what each existing share owns.")}</p>`; }
   if (days.length || today) h += `<details class="dpm" data-dropmore="${esc(key)}"${DROP_MORE.has(key) ? " open" : ""}><summary>${L("كل يوم وسببه ومصدره", "Each day, its reason and source")}</summary><ul>${days.map(x => `<li><b><bdi>${esc(dlDay(x.d))}</bdi></b> ${dropPct(x.c)}${dropDay(x, d, eg)}</li>`).join("")}${today ? `<li><b>${L("آخر جلسة", "Latest session")}</b> ${dropPct(now.chg)}<div>${now.nw && newsAge(now.nw.at, mk) === "new" ? `${L("آخر خبر:", "Latest news:")} ${dropWhy({ k: "news", t: now.nw.title, u: now.nw.url, s: now.nw.pub })}` : L("الجلسة دي لسه ما اتراجعتش هنا.", "This session hasn't been checked here yet.")}</div></li>` : ""}</ul></details>`;
   return h + dropFoot(d, eg);
@@ -6365,6 +6368,7 @@ function dropDay(x, d, eg) {
   const a = (x.w || []).map(w => `<div>${dropWhy(w)}</div>`);
   if (x.m != null) a.push(`<div>${eg ? L("السهم المتوسط في البورصة نزل", "The median Egyptian stock fell") : L("السوق كله (S&amp;P 500) نزل", "The whole market (S&amp;P 500) fell")} ${dropAbs(x.m)}</div>`);
   if (x.p != null) a.push(`<div>${L("متوسط أسهم نفس النشاط نزل", "The median similar stock fell")} ${dropAbs(x.p)}</div>`);
+  if (a.length && !dropMain(x)) a.push(`<div>${L("ده بيفسّر جزء من النزول بس، والباقي ملقيناش سببه في مصادرنا.", "That explains only part of the drop; we found no reason for the rest.")}</div>`);
   return a.join("") || `<div>${d.read ? L("ملقيناش سبب في مصادرنا. ده مش معناه إن مفيش سبب.", "No reason in our sources. That doesn't mean there wasn't one.") : L("مصادر الشركة دي ما اتقرتش، فالسبب مش معروف.", "This company's sources weren't read, so the reason is unknown.")}</div>`;
 }
 function dropFoot(d, eg) {

@@ -24,6 +24,19 @@ class DropReasons(unittest.TestCase):
         self.assertEqual([x["d"] for x in d["days"]], ["2026-01-06", "2026-01-08"])      # 1.3% مش يوم نزول كبير
         self.assertEqual(d["sum"], round((15 / 19 * 12 / 14.8 - 1) * 100, 1))
 
+    def test_a_recent_drop_shows_even_when_it_is_not_a_top_one(self):
+        days = [f"2026-02-{i:02d}" for i in range(1, 20)]
+        px, bars = 100.0, [(days[0], 100, 100)]
+        for i, d in enumerate(days[1:], 1):
+            px *= .88 if i <= 5 else .95 if i == 17 else 1.0
+            bars.append((d, px, px))
+        got = R.build("T", bars, {}, 100, "us", ctx(market=bars))["days"]
+        self.assertEqual([(x["d"], x.get("new")) for x in got][-1], ("2026-02-18", 1))
+        self.assertEqual(len(got), 6)
+
+    def test_cash_paid_out_is_not_a_loss(self):
+        self.assertEqual(R.build("T", BARS, {"2026-01-06": 2.5, "2026-01-02": 9}, 20, "us", ctx())["divs"], 2.5)
+
     def test_no_source_means_no_reason(self):
         self.assertEqual([x["w"] for x in R.build("T", BARS, {}, 20, "us", ctx())["days"]], [[], []])
 
