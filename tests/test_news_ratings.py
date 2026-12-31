@@ -177,6 +177,8 @@ class Feed(unittest.TestCase):
         rows = [s("NEAR", 10, -2.5, 1.2, 9e8), s("WULF", 9.79, -7.73, 1.12, 452e6, 52880767), s("TODAY", 10, 5, 3, 1e6, 6e7),
                 s("QUIET", 50, 0.4, 1.5, 9e9), s("THIN", 10, 9, 5, 1e6, 1000), s("PENNY", 1.5, 9, 5, 9e9), s("NONE", 10, None, None, None, None)]
         self.assertEqual([p["t"] for p in news_feed.actives(rows)], ["TODAY", "WULF", "NEAR"])
+        early = [s("EARLY", 10, 4, 0.1, 9e8), s("IN", 10, 4, 1.1, 2e8)]      # أول الجلسة: الحجم النسبي لسه صغير
+        self.assertEqual([p["t"] for p in news_feed.actives(early)], ["IN", "EARLY"])
 
     def test_most_active_news_puts_the_company_first_without_repeats(self):
         def x(at, h):

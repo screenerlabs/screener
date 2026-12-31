@@ -111,15 +111,16 @@ def gainers():
 
 
 def actives(stocks):
-    """أسهم Most Active من اللوحة المنشورة: اللي في الشروط الأول، وبعده القريب منها، والأعلى قيمة تداول الأول."""
+    """أسهم Most Active من اللوحة المنشورة: اللي في الشروط الأول، وبعده القريب منها، والأعلى قيمة تداول الأول.
+    الحجم النسبي بيرتّب بس وما بيستبعدش: بيتقاس على يوم كامل، فأول الجلسة كله تحت 1 والأسهم بتدخل القايمة واحد واحد. كده خبرها بيبقى جاهز قبلها."""
     num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
     out = []
     for s in stocks or []:
         px = num(s.get("price"))
         dollar = max(num(s.get("dollar20")), px * num(s.get("volume")))
-        near = min(dollar / ACTIVE["minDollar"], num(s.get("relVolume")) / ACTIVE["minRel"], abs(num(s.get("changePct"))) / ACTIVE["minAbsChg"])
+        near = min(dollar / ACTIVE["minDollar"], abs(num(s.get("changePct"))) / ACTIVE["minAbsChg"])
         if s.get("ticker") and px >= ACTIVE["minPrice"] and near >= ACTIVE["slack"]:
-            out.append((near < 1, -dollar, {"t": str(s["ticker"]).upper(), "name": s.get("name") or ""}))
+            out.append((near < 1 or num(s.get("relVolume")) < ACTIVE["minRel"], -dollar, {"t": str(s["ticker"]).upper(), "name": s.get("name") or ""}))
     return [p for *_, p in sorted(out, key=lambda x: x[:2])][:ACTIVE["max"]]
 
 
