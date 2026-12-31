@@ -246,13 +246,13 @@ def one_active(p, delay):
     return rec
 
 
-def yahoo_items(t, rows, now):
+def yahoo_items(t, rows, now, days=4):
     """نفس فلتر أخبار كارت Gainers (dayNews في الـworker): مربوط بالسهم وعمره أقل من 4 أيام."""
     out = []
     for x in rows:
         at = x.get("providerPublishTime") or 0
         rel = x.get("relatedTickers")
-        if x.get("title") and (not rel or t in rel) and now - at < 4 * 86400:
+        if x.get("title") and (not rel or t in rel) and now - at < days * 86400:
             out.append({"at": dt.datetime.fromtimestamp(at, dt.timezone.utc).isoformat(), "headline": x["title"].strip(),
                         "source": x.get("publisher") or "", "link": x.get("link") or ""})
     return out
@@ -275,7 +275,7 @@ def one_gainer(p, keep=3):
         rows = yahoo_search(p["t"])
         if not rows and keep > 3:       # Most Active: أسهم كبيرة، فالفاضي معناه إن المصدر ما ردش
             raise ValueError("empty answer")
-        items = yahoo_items(p["t"], rows, time.time())
+        items = yahoo_items(p["t"], rows, time.time(), DAYS if keep > 3 else 4)      # كارت Most Active بيقول «آخر 7 أيام»
         rec.update(items=items[:keep], count=len(items), newest=items[0]["at"] if items else None)
         if not items:
             rec["note"] = "no news in the last 4 days"

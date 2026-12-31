@@ -253,6 +253,7 @@ class Feed(unittest.TestCase):
                 {"title": "Theirs", "providerPublishTime": now - 60, "relatedTickers": ["MP"]},
                 {"title": "Old", "providerPublishTime": now - 5 * 86400, "relatedTickers": ["UAMY"]}]
         self.assertEqual([x["headline"] for x in news_feed.yahoo_items("UAMY", rows, now)], ["Mine"])
+        self.assertEqual([x["headline"] for x in news_feed.yahoo_items("UAMY", rows, now, 7)], ["Mine", "Old"])
 
     def test_news_about_another_company_is_labelled(self):
         self.assertIsNone(nr.problem(rating(about="other")))
