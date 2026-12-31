@@ -4805,7 +4805,7 @@ function maItems(s) {
 const SEC_8K = { "1.01": ["اتفاق كبير جديد", "major new agreement"], "1.02": ["إلغاء اتفاق كبير", "major agreement ended"], "1.03": ["إفلاس", "bankruptcy"], "1.05": ["اختراق أمني", "cybersecurity incident"], "2.01": ["إتمام شراء أو بيع أصول", "completed purchase or sale of assets"], "2.02": ["نتايج أعمال", "results"], "2.03": ["دين جديد", "new debt"], "2.04": ["استحقاق دين قبل ميعاده", "debt due early"], "2.05": ["تكاليف إعادة هيكلة", "restructuring costs"], "2.06": ["خسارة في قيمة الأصول", "asset write-down"], "3.01": ["إنذار من البورصة أو نقل القيد", "listing notice or transfer"], "3.02": ["بيع أسهم من غير طرح عام", "unregistered share sale"], "4.01": ["تغيير مراجع الحسابات", "auditor change"], "4.02": ["القوائم المالية القديمة ما يتعتمدش عليها", "past financials can't be relied on"], "5.01": ["تغيير السيطرة على الشركة", "change of control"], "5.02": ["تغيير في الإدارة أو مجلس الإدارة", "executive or board change"], "8.01": ["حدث تاني أعلنته الشركة", "other event"] };
 function secTxt(x) {
   const f = String(x.form || "").replace("/A", "");
-  if (f === "4") { const who = x.who ? `<bdi>${esc(x.who)}</bdi>` : "", amt = `<bdi>$${big(x.usd)}</bdi>`;
+  if (f === "4") { const who = x.who ? `<bdi>${esc(x.who)}</bdi>` : "", amt = `<bdi style="white-space:nowrap">$${big(x.usd)}</bdi>`;
     return x.side === "sell" ? L(`بيع أسهم من الإدارة أو كبار الملاك بحوالي ${amt}${who ? ` (${who})` : ""}`, `insider sold about ${amt} of shares${who ? ` (${who})` : ""}`) : L(`شراء أسهم من الإدارة أو كبار الملاك بحوالي ${amt}${who ? ` (${who})` : ""}`, `insider bought about ${amt} of shares${who ? ` (${who})` : ""}`); }
   if (f === "144") return L("إخطار بنية بيع أسهم من الإدارة أو كبار الملاك", "notice that an insider plans to sell shares");
   if (f === "8-K") return (x.items || []).map(i => SEC_8K[i] ? esc(L(...SEC_8K[i])) : "").filter(Boolean).join(L("، ", ", "));
@@ -4818,7 +4818,7 @@ function secNewsHTML(rec) {
   if (!rec) return "";
   if (rec.secFailed) return `<p class="small" data-secnews="failed">${L("إفصاحات SEC ما اتقرتش في آخر تحديث، فممكن يكون فيه إفصاح مش ظاهر هنا.", "SEC filings weren't read in the last update, so there may be a filing that isn't shown here.")}</p>`;
   const rows = (rec.sec || []).map(x => [x, secTxt(x)]).filter(r => r[1]);
-  return !rows.length ? "" : `<div class="small" data-secnews="${rows.length}"><b>${L("إفصاحات SEC في آخر 7 أيام", "SEC filings in the last 7 days")}</b><ul class="facts small">${rows.map(([x, t]) => { const u = safeUrl(x.url), f = `<bdi>${esc(x.form)}</bdi>`; return `<li>${t} <small>· ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${f}</a>` : f} · ${esc(newsWhen(x.at || x.filed))}</small></li>`; }).join("")}</ul></div>`;
+  return !rows.length ? "" : `<div class="small" data-secnews="${rows.length}"><b>${L("إفصاحات SEC في آخر 7 أيام", "SEC filings in the last 7 days")}</b><ul class="facts small">${rows.map(([x, t]) => { const u = safeUrl(x.url), f = `<bdi>${esc(x.form)}</bdi>`; return `<li><span>${t}</span> <small>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${f}</a>` : f} · ${esc(newsWhen(x.at || x.filed))}</small></li>`; }).join("")}</ul></div>`;
 }
 function maNews(s) { return maNewsMain(s) + secNewsHTML(newsOf(s.ticker)); }
 function maNewsMain(s) {
