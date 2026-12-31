@@ -167,7 +167,7 @@ await t("WULF 30 ديسمبر: خبر بيع المدير التنفيذي بي�
   assert.ok(!html.includes("مفيش خبر") && !html.includes("طرح أسهم"), "سندات الديون مش طرح أسهم");
   assert.ok(card({ days: 7, tickers: { WULF: { items: [it("TeraWulf prices public offering of common stock")] } } }).includes("طرح أسهم"), "طرح الأسهم الحقيقي لازم يفضل ظاهر");
   const sec = card({ days: 7, tickers: { WULF: { items: [], sec: [{ form: "4", filed: "2026-12-29", at: "2026-12-30T01:15:56Z", url: "https://www.sec.gov/x", side: "sell", usd: 5004250, who: "CEO <b>" }, { form: "8-K", filed: "2026-12-28", items: ["1.01", "2.03"], url: "javascript:alert(1)" }] } } });
-  assert.ok(sec.includes('data-secnews="2"') && sec.includes("$5.0M") && sec.includes("CEO &lt;b&gt;") && sec.includes("اتفاق كبير جديد، دين جديد") && !sec.includes("javascript:"), "إفصاحات SEC");
+  assert.ok(sec.includes('data-secnews="2"') && sec.includes("$5.0M") && /<li><span>بيع أسهم[^]*?<\/span> <small>/.test(sec) && sec.includes("CEO &lt;b&gt;") && sec.includes("اتفاق كبير جديد، دين جديد") && !sec.includes("javascript:"), "إفصاحات SEC");
   assert.ok(card({ days: 7, tickers: { WULF: { items: [], secFailed: true } } }).includes("إفصاحات SEC ما اتقرتش"), "SEC وقعت");
   for (const [k, news] of [["الملف ما وصلش", null], ["السهم مش في الملف", { days: 7, tickers: {} }], ["المصدر وقع", { days: 7, tickers: { WULF: { items: [], failed: true } } }]])
     assert.ok(!card(news).includes("مفيش خبر"), k);
