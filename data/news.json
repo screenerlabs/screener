@@ -1,49 +1,29 @@
 {
- "generated_at": "2026-12-30T22:04:07Z",
+ "generated_at": "2026-12-31T05:08:20Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-30",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T22:04:07Z"
+  "fetchedAt": "2026-12-31T05:08:20Z"
  },
- "updated": "2026-12-30T17:04:07.066589-05:00",
+ "updated": "2026-12-31T00:08:20.546852-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
   "gainers": "Yahoo Finance",
+  "mostActive": "instnews.net + Yahoo Finance",
   "egxMarket": "alborsaanews.com",
   "filings": "xoomar.com (8-K)"
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "VLTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Veralto Corporation"
-  },
   "EW": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Edwards Lifesciences Corporation"
-  },
-  "TW": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Tradeweb Markets Inc."
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
   },
   "CB": {
    "items": [
@@ -68,49 +48,12 @@
    "note": null,
    "name": "Chubb Limited"
   },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2026-12-25T01:19:54+00:00",
-     "headline": "Essential Utilities Inc (A2A.F) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXeXRibjJxb0RubzVXOEpPTGljT2hMRTJucDlMRFZHQ1JLaUs2aHhHbU5ZbmNhdEdndFBmbUN4d3ZQdk81MHMtSDhPYVlSajlQU2tKeVVpWTk4WFBDbkZjdWhYMlNyTFFsdlE?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مش خبر، دي صفحة سعر السهم وآخر الأخبار على موقع رويترز. مفيهاش أي معلومة جديدة عن الشركة.",
-      "why_en": "This is not a story. It is the Reuters page for the share price and latest news, with no new information about the company.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T01:19:54+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
-  },
   "KIM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
-  },
-  "CUBE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CubeSmart"
   },
   "RPRX": {
    "items": [
@@ -136,84 +79,12 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
-  "CTRE": {
+  "ADC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
-  },
-  "UDR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
-  },
-  "CURB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
-  },
-  "BAM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brookfield Asset Management Ltd."
-  },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
-  },
-  "ED": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Consolidated Edison, Inc."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "LIND": {
-   "items": [
-    {
-     "at": "2026-12-25T09:07:00+00:00",
-     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
-      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T09:07:00+00:00",
-   "note": null,
-   "name": "Lindblad Expeditions Holdings, Inc."
+   "name": "Agree Realty Corporation"
   },
   "AMH": {
    "items": [],
@@ -222,26 +93,26 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "DXCM": {
+  "CUBE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+   "name": "CubeSmart"
   },
-  "VTR": {
+  "CURB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ventas, Inc."
+   "name": "Curbline Properties Corp."
   },
-  "BILL": {
+  "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "Brixmor Property Group Inc."
   },
   "REG": {
    "items": [],
@@ -250,6 +121,41 @@
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
   },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
+  },
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Maplebear Inc."
+  },
+  "VMRK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vivmark Residential"
+  },
+  "ED": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Consolidated Edison, Inc."
+  },
+  "BAM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brookfield Asset Management Ltd."
+  },
   "MFC": {
    "items": [],
    "count": 0,
@@ -257,19 +163,32 @@
    "note": "no news in the last 7 days",
    "name": "Manulife Financial Corporation"
   },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
-  "BBVA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
+  "JNJ": {
+   "items": [
+    {
+     "at": "2026-12-30T15:15:41+00:00",
+     "headline": "What's Going on With Johnson & Johnson Stock Wednesday?",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/health-care/26/12/64504414/whats-going-on-with-johnson-johnson-stock-wednesday",
+     "brief": "J&J advances $5.5B talc lawsuit settlement, plans $3B payment in 2027, and completes $2.2B Ollin Biosciences acquisition."
+    },
+    {
+     "at": "2026-12-29T20:36:32+00:00",
+     "headline": "Reported Earlier, Johnson & Johnson Moves Ahead With $5.5B Talc Ovarian Cancer Settlement; Initial $3B Payment Due In Q1 2027",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64492634/reported-earlier-johnson-johnson-moves-ahead-5-5b-talc-ovarian-cancer-settlement-initial-3b-payment-"
+    },
+    {
+     "at": "2026-12-29T16:51:44+00:00",
+     "headline": "Johnson & Johnson says it is moving forward with $5.5B talc settlement",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4687288-johnson-johnson-says-moving-forward-with-55b-talc-settlement?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T15:15:41+00:00",
+   "note": null,
+   "name": "Johnson & Johnson"
   },
   "VRTX": {
    "items": [
@@ -295,12 +214,40 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "AME": {
+  "ELS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "AMETEK, Inc."
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "ZTO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "ZTO Express (Cayman) Inc."
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
+  "BNY": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Bank of New York Mellon Corporation"
+  },
+  "HIG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Hartford Insurance Group, Inc."
   },
   "HST": {
    "items": [],
@@ -308,30 +255,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
-  },
-  "OKE": {
-   "items": [
-    {
-     "at": "2026-12-28T21:46:12+00:00",
-     "headline": "ONEOK Takes Over #205 Spot From CRH",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
-     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
-      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:46:12+00:00",
-   "note": null,
-   "name": "ONEOK, Inc."
   },
   "GMAB": {
    "items": [
@@ -356,13 +279,6 @@
    "note": null,
    "name": "Genmab A/S"
   },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
   "AM": {
    "items": [],
    "count": 0,
@@ -370,12 +286,87 @@
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
   },
-  "RDN": {
+  "REXR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
+   "name": "Rexford Industrial Realty, Inc."
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "CUZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cousins Properties Incorporated"
+  },
+  "LIND": {
+   "items": [
+    {
+     "at": "2026-12-25T09:07:00+00:00",
+     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
+      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T09:07:00+00:00",
+   "note": null,
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "GILD": {
+   "items": [
+    {
+     "at": "2026-12-25T11:20:03+00:00",
+     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
+     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
+      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "basis": "headline",
+      "at": "2026-12-25T13:11:33+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T11:20:03+00:00",
+   "note": null,
+   "name": "Gilead Sciences, Inc."
+  },
+  "HLT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Hilton Worldwide Holdings Inc."
   },
   "PAYX": {
    "items": [
@@ -417,68 +408,26 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "REXR": {
+  "CHD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Rexford Industrial Realty, Inc."
+   "name": "Church & Dwight Co., Inc."
   },
-  "CUZ": {
+  "LNT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
+   "name": "Alliant Energy Corporation"
   },
-  "BNL": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Broadstone Net Lease, Inc."
-  },
-  "HLT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Hilton Worldwide Holdings Inc."
-  },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
-  },
-  "PEG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "WPC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "W. P. Carey Inc."
-  },
-  "NNN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NNN REIT, Inc."
+   "name": "BILL Holdings, Inc."
   },
   "OPCH": {
    "items": [],
@@ -487,127 +436,50 @@
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
   },
-  "SHC": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
+   "name": "BioMarin Pharmaceutical Inc."
   },
-  "GILD": {
+  "NEE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NextEra Energy, Inc."
+  },
+  "HON": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Honeywell International Inc."
+  },
+  "OKE": {
    "items": [
     {
-     "at": "2026-12-25T11:20:03+00:00",
-     "headline": "Meet the Dividend Stock Delivering Its Best Growth in More Than a Decade",
+     "at": "2026-12-28T21:46:12+00:00",
+     "headline": "ONEOK Takes Over #205 Spot From CRH",
      "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/meet-dividend-stock-delivering-its-best-growth-more-decade",
-     "brief": "Key PointsDuring Q3 2026, Gilead Sciences’ product sales grew 13% year over year.",
+     "link": "https://www.nasdaq.com/articles/oneok-takes-over-205-spot-crh",
+     "brief": "In the latest look at the underlying components of the S&P 500 ordered by largest market capitalization, ONEOK Inc (Symbol: OKE) has taken over the #205 spot from CRH plc (Symbol: CRH), according to The Online Investor. Market capitalization is an important data point…",
      "ai": {
       "imp": "routine",
       "dir": "none",
-      "why_ar": "مقال عن سهم توزيعات بيحقق أحسن نمو من أكتر من عشر سنين. العنوان مش بيذكر اسم الشركة، فمش مؤكد إنه عن Gilead.",
-      "why_en": "An article about a dividend stock with its best growth in over a decade. The headline does not name the company, so it may not be Gilead.",
+      "why_ar": "ONEOK بقت في المركز 205 في مؤشر S&P 500 حسب القيمة السوقية بدل CRH. ده ترتيب بيتغير مع الأسعار، مش خبر عن شغل الشركة.",
+      "why_en": "ONEOK moved to number 205 in the S&P 500 by market value, passing CRH. The ranking shifts with share prices and says nothing new about the business.",
       "basis": "headline",
-      "at": "2026-12-25T13:11:33+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T11:20:03+00:00",
-   "note": null,
-   "name": "Gilead Sciences, Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
-  "EMR": {
-   "items": [
-    {
-     "at": "2026-12-29T17:50:02+00:00",
-     "headline": "What to Expect From Emerson After It's Latest Earnings Call",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/what-expect-emerson-after-its-latest-earnings-call",
-     "brief": "Key PointsEmerson completed $100 million of AspenTech integration synergies early.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "إيمرسون خلصت بدري توفير 100 مليون دولار من دمج شركة أسبن تك. باقي المقال مراجعة لمكالمة النتايج الأخيرة، مش نتايج جديدة.",
-      "why_en": "Emerson reached $100 million of savings and benefits from integrating AspenTech ahead of schedule. The rest looks back at the last earnings call, not new results.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "more_ar": "لما شركة تدمج شركة تانية، بتحاول توفر مصاريف مكررة أو تبيع أكتر مع بعض، وده اسمه مكاسب الاندماج. الملخص بيقول إن إيمرسون وصلت لـ100 مليون دولار من المكاسب دي مع أسبن تك قبل الميعاد. ده عادة بيبين إن الدمج ماشي كويس وممكن يساعد الأرباح. المقال ما فتحش معانا، والملخص مش بيقول الميعاد الأصلي ولا توقعات الشركة الجاية.",
-      "more_en": "When one company absorbs another, it tries to cut duplicate costs or sell more together. These gains are called synergies. The brief says Emerson reached $100 million of them with AspenTech early. That usually suggests the integration is going well and can help profit. We could not open the article, and the brief does not give the original deadline or the company's outlook.",
+      "at": "2026-12-29T13:12:13+00:00",
       "about": "company"
      }
     }
    ],
    "count": 1,
-   "newest": "2026-12-29T17:50:02+00:00",
+   "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
-   "name": "Emerson Electric Co."
-  },
-  "BNY": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Bank of New York Mellon Corporation"
-  },
-  "SARO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
-  },
-  "PM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Philip Morris International Inc."
-  },
-  "CZR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:39:00+00:00",
-     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
-      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
-      "basis": "headline",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T17:39:00+00:00",
-   "note": null,
-   "name": "Caesars Entertainment, Inc."
-  },
-  "HOMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
+   "name": "ONEOK, Inc."
   },
   "INCY": {
    "items": [
@@ -632,35 +504,26 @@
    "note": null,
    "name": "Incyte Corporation"
   },
-  "CVE": {
+  "SHC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
+   "name": "Sotera Health Company"
   },
-  "GGG": {
-   "items": [
-    {
-     "at": "2026-12-29T22:15:00+00:00",
-     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "جراكو أعلنت عن مكالمة نتايج الربع الرابع من 2026. ده إعلان ميعاد بس، ومفيهوش أرقام.",
-      "why_en": "Graco announced its conference call for fourth-quarter 2026 results. This is only a scheduling notice, with no figures.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T22:15:00+00:00",
-   "note": null,
-   "name": "Graco Inc."
+  "MDLZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Mondelez International, Inc."
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
   },
   "DUK": {
    "items": [],
@@ -669,31 +532,33 @@
    "note": "no news in the last 7 days",
    "name": "Duke Energy Corporation"
   },
-  "SN": {
-   "items": [
-    {
-     "at": "2026-12-23T22:52:23+00:00",
-     "headline": "Why Did SharkNinja Stock Fall?",
-     "source": "Yahoo_Finance",
-     "link": "https://www.trefis.com/stock/sn/articles/638073/why-did-sharkninja-stock-fall/2026-12-23?.tsrc=rss",
-     "brief": "SharkNinja stock fell 6.9% on Tuesday, December 22, while the S&P 500 slipped 0.4%. On the same day, the Food and Drug Administration said it was evaluating two of the company's LED face masks over safety concerns. What matters for an owner is whether the drop was SharkNinja's alone.",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "هيئة الغذاء والدواء الأمريكية بتقيّم ماسكين LED للوش من شارك نينجا بسبب مخاوف سلامة. لسه تقييم، ومفيش قرار مذكور.",
-      "why_en": "The US FDA said it is evaluating two SharkNinja LED face masks over safety concerns. It is still an evaluation, and no decision is mentioned.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "more_ar": "هيئة الغذاء والدواء هي الجهة الأمريكية اللي بتراقب سلامة الأجهزة الطبية ومنتجات تانية. الملخص بيقول إنها بتراجع ماسكين للوش بإضاءة LED من الشركة. مراجعات زي دي ممكن تخلص من غير إجراء، وممكن توصل لتحذير أو سحب المنتج، وده بيكلف فلوس وبيضر السمعة. الملخص مش بيقول إيه المشكلة بالظبط، ولا الماسكات دي بتمثل قد إيه من المبيعات، والمقال ما فتحش معانا.",
-      "more_en": "The FDA is the US agency that oversees the safety of medical devices and other products. The brief says it is reviewing two of the company's LED face masks. Reviews like this can end with no action, or lead to a warning or a recall, which costs money and hurts reputation. The brief does not say what the exact concern is or how much of sales the masks make up, and we could not open the article.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-23T22:52:23+00:00",
-   "note": null,
-   "name": "SharkNinja, Inc."
+  "SARO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "StandardAero, Inc."
+  },
+  "VNO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vornado Realty Trust"
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "AQN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Algonquin Power & Utilities Corp."
   },
   "DOC": {
    "items": [],
@@ -702,67 +567,1641 @@
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
   },
-  "MAR": {
+  "PANW": {
    "items": [
     {
-     "at": "2026-12-29T12:23:45+00:00",
-     "headline": "Introducing the New Family Zone at Le Méridien Khao Lak Resort & Spa: A World of Fun for Everyone! - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQTk1wNWE0Nkc5WThMSW80dTUzX1Q1ZXZNWW9PVWRHX3VCOU9nSFI4bUw0MlNISklWX1diNlNNbk0yNE5ZNnRqY2VvNXdxUWVObEdHNE5nLVlVZnNNenVOWlVYeG1qTmJUdXRmVnJBa2g3Z09pdkR3Y2NnVjIyRXhzenlxR1dqdmFwY2RXZWtfTUpGeW8wQUhFMVhYdUV3ZHdoSFJJY1NQVzRWSnJ0X1ZrMUl5cUdwRC11WDc5aFE4UGR0WDZFcjJ0V0dzNjlTQjZHdHBmaG9ocXNRaTEzd3FzdTh3X0xVbXBHVDM4Vw?oc=5"
+     "at": "2026-12-30T22:55:56+00:00",
+     "headline": "Palo Alto Networks Stock Climbs to Record High Despite Rare StoneX Downgrade",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-stock-climbs-225556264.html"
     },
     {
-     "at": "2026-12-29T02:17:41+00:00",
-     "headline": "THE ST. REGIS BALI RESORT CHAMPIONS WELLNESS AND SUSTAINABLE LUXURY THROUGH ITS CHEF'S GARDEN - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPTW0td0w3U0R5ZkNtYzFhMlRRYXBDcUpRUk1vN25vQ0d4VEFpOFRELXA0aWFTRFBsY1QzWWRsQ193dE4tT29YQWpPRDE3V1ZMaHdlYWUwMERhNDMxMllodkhnTU5ZRzFHU2J4NGJmZ2lSNnE5Vjc5YVpSWFF5NkF2Z3d4emltakk5S0ZWUHVEQlVHWThtaF9nMXdPNE5nZUdEY1BCZExYNTlFeEhSdTFWZGVubVc1by1DQ0JYQUtwWjJtRWs3a1FiSE8tWjU4TWp0R041N3RLVGx4bkhwVzRwRWVYYnB1YjA?oc=5"
+     "at": "2026-12-30T22:15:24+00:00",
+     "headline": "StoneX Downgrades Palo Alto Networks Stock and Drops Its $400 Target",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/stonex-downgrades-palo-alto-networks-221524542.html"
     },
     {
-     "at": "2026-12-27T16:42:05+00:00",
-     "headline": "Is This The Worst Bonvoy Redemption Ever? $99 Marriott Costs 108K Points - One Mile at a Time",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9HMDV4NF9qRF9tVDdWQW5iSEJqQlRlbGR5T3k5eVpoMktZbkUwT0RtMjU4aUVMc0pzOVpKUTV5N2VBSWVqV2Y2MHhOaXBrejJCTkVIQ3p0Sk1oVFBfUlR6RFprSHFOQUMyYVhITzNROEV4S2k2ZmZtSmh1ZTQ?oc=5"
+     "at": "2026-12-30T16:55:12+00:00",
+     "headline": "This Palo Alto Analyst Is No Longer Bullish; Here Are Top Downgrades For Wednesday",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/downgrades/26/12/64509923/this-palo-alto-analyst-is-no-longer-bullish-here-are-top-downgrades-for-wednesday",
+     "brief": "Analysts downgraded Palo Alto Networks (PANW) and MIRA Pharmaceuticals from Buy to Hold; shares closed at $507.71 and $2.79."
+    },
+    {
+     "at": "2026-12-30T23:22:50+00:00",
+     "headline": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html"
+    },
+    {
+     "at": "2026-12-30T21:04:18+00:00",
+     "headline": "Why Cybersecurity Stocks Okta, CrowdStrike and Palo Alto Are Climbing Wednesday, and What Wall Street Sees Next",
+     "source": "TipRanks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-cybersecurity-stocks-okta-crowdstrike-210418879.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T23:22:50+00:00",
+   "note": null,
+   "name": "Palo Alto Networks, Inc.",
+   "sec": [
+    {
+     "form": "4",
+     "filed": "2026-12-29",
+     "at": "2026-12-29T21:30:23.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226058600/xslF345X06/ownership.xml",
+     "side": "sell",
+     "usd": 3721804,
+     "who": "EVP, Chief Financial Officer"
+    }
+   ]
+  },
+  "CRWD": {
+   "items": [
+    {
+     "at": "2026-12-31T01:55:15+00:00",
+     "headline": "Zscaler CEO Says ‘AI Attacks’ Were The ‘Catalyst’ For CrowdStrike Deal — ‘Hackers Have No Inertia’",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/technology/ai/articles/zscaler-ceo-says-ai-attacks-015515508.html"
+    },
+    {
+     "at": "2026-12-30T23:22:50+00:00",
+     "headline": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html"
+    },
+    {
+     "at": "2026-12-30T22:14:11+00:00",
+     "headline": "CrowdStrike Already Guards 127 Wyoming Agencies. Attacks Are Lifting the Stock",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-already-guards-127-wyoming-221411105.html"
+    },
+    {
+     "at": "2026-12-30T21:50:15+00:00",
+     "headline": "Why Zscaler Stock Now Moves Almost in Step With CrowdStrike",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-zscaler-stock-now-moves-215015648.html"
+    },
+    {
+     "at": "2026-12-30T21:04:18+00:00",
+     "headline": "Why Cybersecurity Stocks Okta, CrowdStrike and Palo Alto Are Climbing Wednesday, and What Wall Street Sees Next",
+     "source": "TipRanks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-cybersecurity-stocks-okta-crowdstrike-210418879.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T01:55:15+00:00",
+   "note": null,
+   "name": "CrowdStrike Holdings, Inc.",
+   "sec": [
+    {
+     "form": "4",
+     "filed": "2026-12-30",
+     "at": "2026-12-31T00:00:07.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000243/xslF345X06/form4-12302026_071202.xml",
+     "side": "sell",
+     "usd": 5203854,
+     "who": "PRESIDENT AND CEO"
+    },
+    {
+     "form": "4",
+     "filed": "2026-12-28",
+     "at": "2026-12-29T01:00:08.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000241/xslF345X06/form4-12282026_081204.xml",
+     "side": "sell",
+     "usd": 5160105,
+     "who": "PRESIDENT AND CEO"
+    },
+    {
+     "form": "4",
+     "filed": "2026-12-28",
+     "at": "2026-12-29T01:00:05.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000192160226000016/xslF345X06/form4-12282026_081201.xml",
+     "side": "sell",
+     "usd": 1544257,
+     "who": "CHIEF ACCOUNTING OFFICER"
+    }
+   ]
+  },
+  "IONQ": {
+   "items": [
+    {
+     "at": "2026-12-30T13:35:50+00:00",
+     "headline": "What IonQ to Joinning the S&P MidCap 400 Means for the Stock",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-joinning-p-midcap-400-133550581.html"
+    },
+    {
+     "at": "2026-12-30T01:07:38+00:00",
+     "headline": "IonQ Stock Is Up 8.4% What's Changed After S&P MidCap 400 Addition",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-stock-8-4-whats-010738104.html"
+    },
+    {
+     "at": "2026-12-29T23:12:13+00:00",
+     "headline": "Stock Market Today, Dec. 29: IonQ Jumps on S&P MidCap 400 Inclusion",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-231213956.html"
+    },
+    {
+     "at": "2026-12-30T22:12:14+00:00",
+     "headline": "Stock Market Today, Dec. 30: IonQ Rises, Defying the Broader Market's Decline",
+     "source": "Yahoo_Finance",
+     "link": "https://www.fool.com/coverage/stock-market-today/2026/12/30/stock-market-today-dec-30-ionq-rises-defying-the-broader-market-s-decline/?.tsrc=rss",
+     "brief": "Trading volume ran far above its three-month average as the new year ushers in IonQ's inclusion in a key index, today, Dec. 30, 2026."
+    },
+    {
+     "at": "2026-12-30T21:24:34+00:00",
+     "headline": "IonQ Owners' Bigger Cost Is New Shares",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-owners-bigger-cost-shares-212434605.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T22:12:14+00:00",
+   "note": null,
+   "name": "IonQ, Inc.",
+   "sec": []
+  },
+  "OKTA": {
+   "items": [
+    {
+     "at": "2026-12-30T21:52:29+00:00",
+     "headline": "Okta Stock Rises 8.5% as Google Breach Puts Employee Logins in Focus",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-rises-8-5-215229417.html"
+    },
+    {
+     "at": "2026-12-30T23:22:50+00:00",
+     "headline": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html"
+    },
+    {
+     "at": "2026-12-30T23:14:40+00:00",
+     "headline": "Okta Stock And 2 Identity Plays In The Digital Safety Compliance Shift",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-2-identity-plays-231440037.html"
+    },
+    {
+     "at": "2026-12-30T21:04:18+00:00",
+     "headline": "Why Cybersecurity Stocks Okta, CrowdStrike and Palo Alto Are Climbing Wednesday, and What Wall Street Sees Next",
+     "source": "TipRanks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-cybersecurity-stocks-okta-crowdstrike-210418879.html"
+    },
+    {
+     "at": "2026-12-30T19:51:49+00:00",
+     "headline": "Why Okta Stock Rallied on Wednesday",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-okta-stock-rallied-wednesday-195149946.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T23:22:50+00:00",
+   "note": null,
+   "name": "Okta, Inc.",
+   "sec": []
+  },
+  "S": {
+   "items": [
+    {
+     "at": "2026-12-31T03:55:51+00:00",
+     "headline": "SentinelOne (S) Smashes Record Ahead of 2027",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-smashes-record-ahead-2027-035551782.html"
+    },
+    {
+     "at": "2026-12-31T02:17:00+00:00",
+     "headline": "Bank of America sees $412 billion cybersecurity market as SentinelOne rallies",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/technology/ai/articles/bank-america-sees-412-billion-021700128.html"
+    },
+    {
+     "at": "2026-12-30T21:54:09+00:00",
+     "headline": "SentinelOne Stock Jumps 11.7% to a One-Year High as Its Losses Shrink",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-stock-jumps-11-7-215409041.html"
+    },
+    {
+     "at": "2026-12-28T15:53:27+00:00",
+     "headline": "SentinelOne Is Up 130% in 2026 and Still Below Its 2021 IPO Price",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-130-2026-still-below-155327509.html"
+    },
+    {
+     "at": "2026-12-24T12:46:53+00:00",
+     "headline": "SentinelOne’s Improving Financials Tell a Different Story From Jim Cramer’s",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-improving-financials-tell-different-124653464.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T03:55:51+00:00",
+   "note": null,
+   "name": "SentinelOne, Inc.",
+   "sec": []
+  },
+  "RBRK": {
+   "items": [
+    {
+     "at": "2026-12-31T00:37:05+00:00",
+     "headline": "Why Rubrik Stock Crushed the Market on Wednesday",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-rubrik-stock-crushed-market-003705415.html"
+    },
+    {
+     "at": "2026-12-30T23:33:00+00:00",
+     "headline": "Rubrik stock hits record high, leaving bullish Wall Street analysts behind",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rubrik-stock-hits-record-high-233300865.html"
+    },
+    {
+     "at": "2026-12-30T21:56:18+00:00",
+     "headline": "Rubrik CEO Calls for \"AI Speed Recovery\" as the Stock Jumps 10.9%",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/technology/ai/articles/rubrik-ceo-calls-ai-speed-215618250.html"
+    },
+    {
+     "at": "2026-12-30T16:03:26+00:00",
+     "headline": "Rubrik CEO warns companies could perish as AI cyberattacks trigger a 2027 reckoning",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rubrik-ceo-warns-companies-could-perish-as-ai-cyberattacks-trigger-a-2027-reckoning-160326588.html"
+    },
+    {
+     "at": "2026-12-30T02:05:21+00:00",
+     "headline": "CRWD, PANW, RBRK Stocks Could Ride This AI-Driven Cybersecurity Wave In 2027 — What Wedbush Sees Coming",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/technology/ai/articles/crwd-panw-rbrk-stocks-could-020521496.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T00:37:05+00:00",
+   "note": null,
+   "name": "Rubrik, Inc.",
+   "sec": []
+  },
+  "ABT": {
+   "items": [
+    {
+     "at": "2026-12-30T18:16:31+00:00",
+     "headline": "Abbott shares rise 4% after CMS hikes Cologuard Plus reimbursement by 26%",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/healthcare/articles/abbott-shares-rise-4-cms-181631262.html"
+    },
+    {
+     "at": "2026-12-30T17:40:14+00:00",
+     "headline": "Abbott’s Medicare Reimbursement Hike Surpasses Evercore’s Bull Case – ABT Stock Tracks Best Day In Nearly 2 Months",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/healthcare/articles/abbott-medicare-reimbursement-hike-surpasses-174014200.html"
+    },
+    {
+     "at": "2026-12-28T13:55:07+00:00",
+     "headline": "Abbott Stock: Deal Costs, Not A Broken Business",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/abbott-stock-deal-costs-not-135507643.html"
+    },
+    {
+     "at": "2026-12-30T18:18:38+00:00",
+     "headline": "Abbott Stock Jumps After 2027 Cologuard Reimbursement Boost",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64513373/abbott-stock-jumps-after-2027-cologuard-reimbursement-boost",
+     "brief": "Abbott Laboratories shares are rising Wednesday after CMS raised 2027 reimbursement for its Cologuard Plus colorectal cancer screening test."
+    },
+    {
+     "at": "2026-12-30T15:27:02+00:00",
+     "headline": "Abbott Rises 4% as Reckitt’s $425 Million Baby Formula Settlement Eases Litigation Fears",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/abbott-rises-4-reckitt-425-152702335.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T18:18:38+00:00",
+   "note": null,
+   "name": "Abbott Laboratories",
+   "sec": []
+  },
+  "BB": {
+   "items": [
+    {
+     "at": "2026-12-31T03:48:32+00:00",
+     "headline": "Why BlackBerry (BB) Just Hit a New High Ahead of 2027",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-blackberry-bb-just-hit-034832598.html"
+    },
+    {
+     "at": "2026-12-30T22:35:28+00:00",
+     "headline": "Stock Market Today, Dec. 30: Markets Slide, but Cybersecurity Stocks Gain",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-30-223528878.html"
+    },
+    {
+     "at": "2026-12-30T22:18:06+00:00",
+     "headline": "BlackBerry Stock Hits New High With One Big Warning",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-stock-hits-high-one-221806787.html"
+    },
+    {
+     "at": "2026-12-30T17:47:30+00:00",
+     "headline": "BlackBerry Soars 12% as Google’s Gemini Code Theft Lifts Cyber Stocks: Google Urges “Collective Defense”",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-soars-12-google-gemini-174730107.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر أصله إن جوجل قالت إن هاكر سرق كود من موديلين جيميناي، فاتحرك قطاع الأمن السيبراني كله. مفيش خبر جديد من بلاك بيري نفسها.",
+      "why_en": "The story is really about Google saying a hacker stole code from two Gemini models, which moved cybersecurity stocks. BlackBerry itself announced nothing new.",
+      "basis": "article",
+      "at": "2026-12-30T21:11:51+00:00",
+      "more_ar": "جوجل قالت إن هاكر سرق كود من اتنين من موديلات الذكاء الاصطناعي بتاعتها. الأخبار دي عادة بتزود الاهتمام بشركات الحماية من الاختراق. لكن المقال بيقول إن نمو بلاك بيري جاي من QNX، وده برنامج للعربيات والروبوتات، وإيراده زاد 35% في آخر ربع سنة. أما باقي الشركة، ومنه الاتصالات المؤمنة، فإيراده أقل شوية من السنة اللي فاتت. المقال مش بيذكر أي عقد جديد لبلاك بيري بسبب الاختراق.",
+      "more_en": "Google said a hacker stole code from two of its AI models. News like this usually raises interest in companies that sell protection against hacking. But the article says BlackBerry's growth comes from QNX, its car and robotics software, where revenue rose 35% last quarter. The rest of the company, including secure communications, brought in slightly less than a year earlier. The article mentions no new BlackBerry contract resulting from the hack.",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-30T06:06:07+00:00",
+     "headline": "BlackBerry Eyes Canada’s Stock Market Crown After 2026 Wall Street Rally — Retail Bets On Nvidia-Powered AI At CES",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيلخص سنة بلاك بيري وآراء المتداولين قبل معرض CES. أرقام النتايج اللي فيه معلنة قبل كده، ومفيش إعلان جديد كبير.",
+      "why_en": "An article recapping BlackBerry's year and traders' views ahead of the CES tech show. The results it cites were already reported, with no major new announcement.",
+      "basis": "article",
+      "at": "2026-12-30T17:12:18+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T10:01:11+00:00",
+     "headline": "BlackBerry, Nokia, Rumble– How Three Forgotten Stocks Won Back Retail In 2026",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-nokia-rumble-three-forgotten-100111212.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن 3 أسهم مع بعض: بلاك بيري ونوكيا ورامبل، وإزاي رجعوا لاهتمام الأفراد في 2026. مراجعة للي حصل، مش خبر جديد.",
+      "why_en": "An article about three stocks together, BlackBerry, Nokia and Rumble, and how they regained retail interest in 2026. It is a look back, not fresh news.",
+      "basis": "article",
+      "at": "2026-12-30T17:12:18+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 6,
+   "newest": "2026-12-31T03:48:32+00:00",
+   "note": null,
+   "name": "BlackBerry Limited",
+   "gainer": true,
+   "sec": [
+    {
+     "form": "144",
+     "filed": "2026-12-30",
+     "at": "2026-12-30T21:29:28.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1070235/000195004726012750/xsl144X01/primary_doc.xml"
+    },
+    {
+     "form": "144",
+     "filed": "2026-12-29",
+     "at": "2026-12-29T21:09:39.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1070235/000195004726012703/xsl144X01/primary_doc.xml"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-12-28",
+     "at": "2026-12-28T21:12:13.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000179/bbry-20261222.htm",
+     "items": [
+      "5.02"
+     ]
+    }
+   ]
+  },
+  "NTSK": {
+   "items": [
+    {
+     "at": "2026-12-30T19:03:19+00:00",
+     "headline": "Netskope Analyst Raises Fiscal 2028 Estimates After Record ARR Growth",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/markets/large-cap/26/12/64514983/netskope-analyst-raises-fiscal-2028-estimates-after-record-arr-growth",
+     "brief": "Netskope stock rises as Rosenblatt raises its price target to $48, citing stronger ARR growth, improving customer commitments and AI security opportunities."
+    },
+    {
+     "at": "2026-12-30T13:01:08+00:00",
+     "headline": "Rosenblatt Adjusts Price Target on Netskope to $48 From $38, Maintains Buy Rating",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rosenblatt-adjusts-price-target-netskope-130108936.html"
+    },
+    {
+     "at": "2026-12-31T03:53:34+00:00",
+     "headline": "Wall Street Is Betting Big on Netskope (NTSK). Here’s Why",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-betting-big-netskope-035334848.html"
+    },
+    {
+     "at": "2026-12-30T16:50:43+00:00",
+     "headline": "Netskope To Rally Over 15%? Here Are Top Analyst Forecasts For Wednesday",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/analyst-stock-ratings/price-target/26/12/64509708/netskope-to-rally-over-15-here-are-top-analyst-forecasts-for-wednesday",
+     "brief": "Analysts raised targets for Netskope, Healthcare Realty Trust and Everest Group, while cutting Biostem Technologies’ target; ratings were unchanged."
+    },
+    {
+     "at": "2026-12-30T15:32:32+00:00",
+     "headline": "Cisco Stock Leads a Surprising Wall Street Shift for 2027",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-leads-surprising-wall-153232546.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T03:53:34+00:00",
+   "note": null,
+   "name": "Netskope, Inc.",
+   "sec": []
+  },
+  "WULF": {
+   "items": [
+    {
+     "at": "2026-12-30T22:06:56+00:00",
+     "headline": "WULF Stock Drops On CEO Share Sale: But Prager Says ‘I Have Considerable Skin In The Game’",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/wulf-stock-drops-ceo-share-220656597.html"
+    },
+    {
+     "at": "2026-12-30T17:10:59+00:00",
+     "headline": "TeraWulf Shares Drop After CEO Stock Sale",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64510699/terawulf-shares-drop-after-ceo-stock-sale",
+     "brief": "TeraWulf shares fell Wednesday after a Form 4 filing disclosed CEO Paul Prager's sale of 500,000 shares for about $5 million."
+    },
+    {
+     "at": "2026-12-30T09:59:37+00:00",
+     "headline": "Terawulf Insider Sold Shares Worth $5,004,250, According to a Recent SEC Filing",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/terawulf-insider-sold-shares-worth-095937476.html"
+    },
+    {
+     "at": "2026-12-30T20:49:51+00:00",
+     "headline": "TeraWulf Sinks 8% as AI Infrastructure and Bitcoin Miners Slide With the Market",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/terawulf-sinks-8-ai-infrastructure-204951648.html"
+    },
+    {
+     "at": "2026-12-29T13:03:46+00:00",
+     "headline": "TeraWulf Is Worth $5.4 Billion and Just Borrowed $5.25 Billion to Build for Anthropic",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/terawulf-worth-5-4-billion-130346207.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T22:06:56+00:00",
+   "note": null,
+   "name": "TeraWulf Inc.",
+   "sec": [
+    {
+     "form": "4",
+     "filed": "2026-12-29",
+     "at": "2026-12-30T01:15:56.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081454/xslF345X06/wk-form4_1798593353.xml",
+     "side": "sell",
+     "usd": 5004250,
+     "who": "Chief Executive Officer"
+    },
+    {
+     "form": "144",
+     "filed": "2026-12-29",
+     "at": "2026-12-29T23:21:09.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000095014226003382/xsl144X01/primary_doc.xml"
+    },
+    {
+     "form": "8-K",
+     "filed": "2026-12-28",
+     "at": "2026-12-28T21:49:19.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm",
+     "items": [
+      "1.01",
+      "2.03"
+     ]
+    }
+   ]
+  },
+  "USAR": {
+   "items": [
+    {
+     "at": "2026-12-30T13:10:35+00:00",
+     "headline": "USA Rare Earth Stock Hinges On Cash Holding Out",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-hinges-131035562.html"
+    },
+    {
+     "at": "2026-12-30T07:03:03+00:00",
+     "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html"
+    },
+    {
+     "at": "2026-12-29T21:33:00+00:00",
+     "headline": "USA Rare Earth stock rallies despite steep Wall Street target cuts",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-rallies-213300013.html"
+    },
+    {
+     "at": "2026-12-29T20:36:01+00:00",
+     "headline": "Why USA Rare Earth Stock Is Gaining Today",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-usa-rare-earth-stock-203601347.html"
+    },
+    {
+     "at": "2026-12-28T17:23:48+00:00",
+     "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T13:10:35+00:00",
+   "note": null,
+   "name": "USA Rare Earth, Inc.",
+   "sec": []
+  },
+  "GEN": {
+   "items": [
+    {
+     "at": "2026-12-31T04:06:44+00:00",
+     "headline": "Gen Digital (GEN) Breaks New Ground With Shares at an All-Time High",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/gen-digital-gen-breaks-ground-040644184.html"
+    },
+    {
+     "at": "2026-12-30T18:07:44+00:00",
+     "headline": "Cybersecurity Stocks Gaining Attention As Quantum Risk Pulls Security Spending Forward",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/articles/cybersecurity-stocks-gaining-attention-quantum-180744918.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-31T04:06:44+00:00",
+   "note": null,
+   "name": "Gen Digital Inc.",
+   "sec": [
+    {
+     "form": "144",
+     "filed": "2026-12-30",
+     "at": "2026-12-30T21:16:09.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/849399/000195004726012737/xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "CRML": {
+   "items": [
+    {
+     "at": "2026-12-30T07:03:03+00:00",
+     "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "المقال عن أربع شركات معادن نادرة وأخبار تايلاند والصين، مش عن كريتيكال ميتالز لوحدها. تقييد الصين للتصدير لسه احتمال مش قرار.",
+      "why_en": "The story covers four rare earth companies and news from Thailand and China, not Critical Metals alone. Chinese export limits are still a possibility, not a decision.",
+      "basis": "article",
+      "at": "2026-12-30T13:12:28+00:00",
+      "more_ar": "تايلاند طلبت من ميانمار توقف مناجم مشتبه إنها بتلوث الأنهار، والصين يُقال إنها بتدرس قيود أوسع على تصدير المعادن النادرة، وهي معادن بتدخل في المغناطيسات والإلكترونيات. نقص المعروض عادة بيزود الاهتمام بالمصادر البديلة. لكن مفيش قفل مناجم ولا قيود جديدة اتعلنت. عن كريتيكال ميتالز، المقال بيقول إنها مستهدفة أول تسليمات من مصنعها التجريبي في الربع الأول من 2027، ولسه محتاجة موافقة جرينلاند.",
+      "more_en": "Thailand asked Myanmar to halt mines suspected of polluting rivers, and China is reportedly weighing wider export limits on rare earths, metals used in magnets and electronics. Tighter supply usually raises interest in other sources. But no mine closures or new limits have been announced. On Critical Metals, the story says it targets first deliveries from its pilot plant in the first quarter of 2027, which still needs Greenland's approval.",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-29T19:57:25+00:00",
+     "headline": "Critical Metals Jumps 17% as Trump Lets a China Chip Ban Become Law and Rare-Earth Fears Rise. The Stock Is Still Down 41% This Year",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-jumps-17-trump-195725996.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الخوف من إن الصين تقيّد تصدير المعادن النادرة زوّد الاهتمام بمشروع الشركة في جرينلاند. بس الشركة لسه من غير إيرادات وفيه شك في قدرتها على الاستمرار.",
+      "why_en": "Fear that China may restrict rare-earth exports raised interest in the company's Greenland project. But it has no revenue and there is doubt about its ability to keep operating.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "قانون أمريكي جديد بيقيّد وصول الصين لشرايح الذكاء الاصطناعي، والصين هددت بالرد. فيه خوف إنها تقيّد تصدير المعادن النادرة، وهي بتنتج 91% من المكرر منها في العالم. ده بيزود الاهتمام بأي مصدر بديل، وكريتيكال ميتالز بتطور مشروع في جرينلاند. لكن الشركة لسه مش بتنتج ومالهاش إيرادات، والمحللين مش متوقعين إيرادات قبل 2029. ولسه مش معروف الصين هتنفذ القيود ولا لأ.",
+      "more_en": "A new US law limits China's access to AI chips, and China has threatened to respond. The fear is that it will restrict exports of rare earths, metals of which it refines 91% of world supply. That raises interest in any alternative source, and Critical Metals is developing a project in Greenland. But the company mines nothing yet and has no revenue, and analysts expect none before 2029. It is still unknown whether China will impose the limits.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T17:03:47+00:00",
+     "headline": "Why Critical Metals Stock Popped on Tuesday",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-critical-metals-stock-popped-170347733.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "السبب المذكور هو تهديد الصين بالرد على قانون الشرايح الأمريكي، وده ممكن يشمل المعادن النادرة. مفيش إعلان جديد من الشركة نفسها.",
+      "why_en": "The reason given is China's threat to answer a US chip law, possibly by limiting rare earths. There is no new announcement from the company itself.",
+      "basis": "article",
+      "at": "2026-12-29T21:11:46+00:00",
+      "more_ar": "قانون أمريكي جديد بيقيّد وصول الصين لشرايح الذكاء الاصطناعي، والصين هددت بالرد. فيه خوف إنها تقيّد تصدير المعادن النادرة، وهي بتنتج 91% من المكرر منها في العالم. ده بيزود الاهتمام بأي مصدر بديل، وكريتيكال ميتالز بتطور مشروع في جرينلاند. لكن الشركة لسه مش بتنتج ومالهاش إيرادات، والمحللين مش متوقعين إيرادات قبل 2029. ولسه مش معروف الصين هتنفذ القيود ولا لأ.",
+      "more_en": "A new US law limits China's access to AI chips, and China has threatened to respond. The fear is that it will restrict exports of rare earths, metals of which it refines 91% of world supply. That raises interest in any alternative source, and Critical Metals is developing a project in Greenland. But the company mines nothing yet and has no revenue, and analysts expect none before 2029. It is still unknown whether China will impose the limits.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T13:27:07+00:00",
+     "headline": "Critical Metals Plummeted 50% in 2026: Multiple Analysts Expect It To Double, With One Predicting It Triples in Price",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/critical-metals-plummeted-50-2026-132707194.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي بيجمع توقعات محللين لكريتيكال ميتالز وبيراجع سنتها الصعبة: إصدار أسهم كتير، وتأجيل دراسة الجدوى لآخر 2027. مفيش إعلان جديد من الشركة.",
+      "why_en": "An opinion piece gathering analysts' targets for Critical Metals and reviewing its hard year: heavy share issuance and a feasibility study delayed to late 2027. There is no new company announcement.",
+      "basis": "article",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-24T14:10:49+00:00",
+     "headline": "‘A Truce Only Buys Time,’ Says Critical Metals CEO Tony Sage. CRML Just Retreated 7% and MP Fell 5% After Washington Extended Its Trade Pause With Beijing",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/truce-only-buys-time-says-141049257.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T07:03:03+00:00",
+   "note": null,
+   "name": "Critical Metals Corp.",
+   "sec": [
+    {
+     "form": "6-K",
+     "filed": "2026-12-30",
+     "at": "2026-12-30T16:35:00.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1951089/000121390026133912/ea0316973-6k_critical.htm"
+    }
+   ]
+  },
+  "SAIL": {
+   "items": [
+    {
+     "at": "2026-12-30T18:56:14+00:00",
+     "headline": "SailPoint Stock Surges Amid Bill Ackman's Stark Cybersecurity Warning",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64514695/sailpoint-stock-surges-amid-bill-ackmans-stark-cybersecurity-warning",
+     "brief": "SailPoint Inc. (NASDAQ: SAIL) shares are climbing Wednesday as cybersecurity-related names extend this week's rally."
+    },
+    {
+     "at": "2026-12-27T17:00:00+00:00",
+     "headline": "2 Lesser-Known Cybersecurity Stocks Are Outpacing Tech Heading Into 2027",
+     "source": "MarketBeat",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/2-lesser-known-cybersecurity-stocks-170000159.html"
+    },
+    {
+     "at": "2026-12-25T16:10:00+00:00",
+     "headline": "3 Overlooked Stocks to Buy and Hold in 2027 and Beyond",
+     "source": "MarketBeat",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/3-overlooked-stocks-buy-hold-161000040.html"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-30T18:56:14+00:00",
+   "note": null,
+   "name": "SailPoint, Inc.",
+   "sec": [
+    {
+     "form": "144",
+     "filed": "2026-12-30",
+     "at": "2026-12-30T21:15:55.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/2030781/000195004726012736/xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "TENB": {
+   "items": [
+    {
+     "at": "2026-12-30T13:15:01+00:00",
+     "headline": "Tenable Holdings, Inc. (TENB) Hit a 52 Week High, Can the Run Continue?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/tenable-holdings-inc-tenb-hit-131501969.html"
+    },
+    {
+     "at": "2026-12-30T14:10:33+00:00",
+     "headline": "3 Cybersecurity Stocks To Watch After AI Attacks Exposed Critical Infrastructure Risks",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/ai/articles/3-cybersecurity-stocks-watch-ai-141033929.html"
+    },
+    {
+     "at": "2026-12-27T17:00:00+00:00",
+     "headline": "2 Lesser-Known Cybersecurity Stocks Are Outpacing Tech Heading Into 2027",
+     "source": "MarketBeat",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/2-lesser-known-cybersecurity-stocks-170000159.html"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-30T14:10:33+00:00",
+   "note": null,
+   "name": "Tenable Holdings, Inc.",
+   "sec": []
+  },
+  "SKYD": {
+   "items": [
+    {
+     "at": "2026-12-29T15:45:04+00:00",
+     "headline": "Skydance Stock At $9 Is No Bargain Yet",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/skydance-stock-9-no-bargain-154504725.html"
+    },
+    {
+     "at": "2026-12-28T21:05:32+00:00",
+     "headline": "Skydance's 'Harry Potter' Series Reportedly Hits 46.8 Million Global Viewers Since Debut",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/media-advertising/articles/skydance-apos-apos-harry-potter-210532279.html"
+    },
+    {
+     "at": "2026-12-24T15:45:04+00:00",
+     "headline": "Skydance overpaid NYC employees who took buyouts — then gave them 30 days to return money",
+     "source": "NY Post",
+     "link": "https://finance.yahoo.com/media-advertising/articles/skydance-overpaid-nyc-employees-took-154504519.html"
+    },
+    {
+     "at": "2026-12-29T13:16:22+00:00",
+     "headline": "HBO's Harry Potter Success Reveals a Bigger Streaming Bet",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/media-advertising/articles/hbos-harry-potter-success-reveals-131622538.html"
     }
    ],
    "count": 4,
-   "newest": "2026-12-29T12:23:45+00:00",
+   "newest": "2026-12-29T15:45:04+00:00",
    "note": null,
-   "name": "Marriott International, Inc."
+   "name": "Skydance Corporation",
+   "sec": []
   },
-  "VIK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viking Holdings Ltd"
+  "QXO": {
+   "items": [
+    {
+     "at": "2026-12-30T19:50:47+00:00",
+     "headline": "5 Best Industrial Distribution Stocks to Invest In According to Hedge Funds",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/5-best-industrial-distribution-stocks-195047456.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-30T19:50:47+00:00",
+   "note": null,
+   "name": "QXO, Inc.",
+   "sec": []
   },
-  "LNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Alliant Energy Corporation"
+  "FLUT": {
+   "items": [
+    {
+     "at": "2026-12-29T16:39:18+00:00",
+     "headline": "Inside Flutter's Slide: Resilient Cash Flow, Rising Debt, And No Payouts",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/inside-flutters-slide-resilient-cash-163918547.html"
+    },
+    {
+     "at": "2026-12-29T05:03:32+00:00",
+     "headline": "DIS, IMAX, DKNG, HOOD And FLUT In Play For Super Bowl 2027 — Here Are 2 January Catalysts To Watch Before Kickoff",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/media-advertising/articles/dis-imax-dkng-hood-flut-050332140.html"
+    },
+    {
+     "at": "2026-12-26T00:26:02+00:00",
+     "headline": "Britain to ban unlicensed gambling sponsorships from August 2027",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/economy-news/britain-to-ban-unlicensed-gambling-sponsorships-from-august-2027-5104125"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-29T16:39:18+00:00",
+   "note": null,
+   "name": "Flutter Entertainment plc",
+   "sec": []
   },
-  "ALH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Alliance Laundry Holdings Inc."
+  "AA": {
+   "items": [
+    {
+     "at": "2026-12-29T13:13:00+00:00",
+     "headline": "Alcoa's Alumina Segment Gains Momentum: Will It Sustain?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/alcoas-alumina-segment-gains-momentum-131300115.html"
+    },
+    {
+     "at": "2026-12-30T14:24:00+00:00",
+     "headline": "Will Strength in A&T Segment Continue to Drive Constellium's Growth?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/strength-t-segment-continue-drive-142400181.html"
+    },
+    {
+     "at": "2026-12-24T12:37:30+00:00",
+     "headline": "David Einhorn and Another Big Fund Bought Century Aluminum Last Quarter. It’s Down 23% Since. Time to Buy?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/david-einhorn-another-big-fund-123730227.html"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-30T14:24:00+00:00",
+   "note": null,
+   "name": "Alcoa Corporation",
+   "sec": []
   },
-  "AMX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "América Móvil, S.A.B. de C.V."
+  "FIGS": {
+   "items": [
+    {
+     "at": "2026-12-30T20:19:37+00:00",
+     "headline": "Noteworthy Wednesday Option Activity: FIGS, RBRK, MITK",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/noteworthy-wednesday-option-activity-figs-rbrk-mitk",
+     "brief": "Among the underlying components of the Russell 3000 index, we saw noteworthy options trading volume today in FIGS Inc (Symbol: FIGS), where a total of 23,600 contracts have traded so far, representing approximately 2.4 million underlying shares. That amounts to about 81.1% of…"
+    },
+    {
+     "at": "2026-12-24T13:40:00+00:00",
+     "headline": "FIGS Stock Soars 70% in Three Months: Should You Stay Invested?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/figs-stock-soars-70-three-134000707.html"
+    },
+    {
+     "at": "2026-12-30T14:39:00+00:00",
+     "headline": "Abercrombie Trades Near 52-Week High: Is Now the Right Time to Buy?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/abercrombie-trades-near-52-week-143900073.html"
+    },
+    {
+     "at": "2026-12-29T14:03:00+00:00",
+     "headline": "Can Chewy's Veterinary Technology Push Improve Order Values?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/healthcare/articles/chewys-veterinary-technology-push-improve-140300675.html"
+    },
+    {
+     "at": "2026-12-29T14:00:00+00:00",
+     "headline": "Can Deckers' Digital Marketing Push Improve Customer Reach?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/media-advertising/articles/deckers-digital-marketing-push-improve-140000178.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T20:19:37+00:00",
+   "note": null,
+   "name": "FIGS, Inc.",
+   "sec": []
   },
-  "JUNS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Jupiter Neurosciences, Inc.",
-   "gainer": true
+  "AVPT": {
+   "items": [
+    {
+     "at": "2026-12-28T21:24:05+00:00",
+     "headline": "Avepoint Insider Sold Shares Worth $666,400, According to a Recent SEC Filing",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/avepoint-insider-sold-shares-worth-212405408.html"
+    },
+    {
+     "at": "2026-12-31T03:46:29+00:00",
+     "headline": "AvePoint (AVPT) Just Surged to All-Time High Ahead of 2027. Here’s Why",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/avepoint-avpt-just-surged-time-034629095.html"
+    },
+    {
+     "at": "2026-12-30T17:53:48+00:00",
+     "headline": "AvePoint Stock Hits All-Time High As Cybersecurity Rally Gains Momentum: What's Going On?",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64512347/avepoint-stock-hits-all-time-high-as-cybersecurity-rally-gains-momentum-whats-going-on",
+     "brief": "AvePoint Inc. (NASDAQ: AVPT) shares surged to a new all-time high Wednesday as AI security concerns fueled a broader cybersecurity rally."
+    },
+    {
+     "at": "2026-12-30T17:47:30+00:00",
+     "headline": "BlackBerry Soars 12% as Google’s Gemini Code Theft Lifts Cyber Stocks: Google Urges “Collective Defense”",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-soars-12-google-gemini-174730107.html"
+    },
+    {
+     "at": "2026-12-29T19:20:12+00:00",
+     "headline": "3 Software Stocks Riding Rising Demand For AI Compliance Tools",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/ai/articles/3-software-stocks-riding-rising-192012097.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T03:46:29+00:00",
+   "note": null,
+   "name": "AvePoint, Inc.",
+   "sec": [
+    {
+     "form": "4",
+     "filed": "2026-12-28",
+     "at": "2026-12-28T21:17:38.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1777921/000143774926040767/xslF345X06/rdgdoc.xml",
+     "side": "sell",
+     "usd": 666400,
+     "who": "Chief Legal Officer"
+    }
+   ]
+  },
+  "KMX": {
+   "items": [
+    {
+     "at": "2026-12-24T16:27:14+00:00",
+     "headline": "CarMax Stock Is Beating Carvana for the First Time Since 2022",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/carmax-stock-beating-carvana-first-162714309.html"
+    },
+    {
+     "at": "2026-12-28T14:50:05+00:00",
+     "headline": "Computers Cost 10% More. Why Is Goods Inflation Low?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/economy/articles/computers-cost-10-more-why-145005138.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-28T14:50:05+00:00",
+   "note": null,
+   "name": "CarMax, Inc.",
+   "sec": []
+  },
+  "JBS": {
+   "items": [
+    {
+     "at": "2026-12-31T04:08:52+00:00",
+     "headline": "JBS NV (JBS) Climbs as Investment Bank Turns Bullish",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/jbs-nv-jbs-climbs-investment-040852524.html"
+    },
+    {
+     "at": "2026-12-31T02:51:53+00:00",
+     "headline": "JBS's U.S. Beef Swings to Positive Adjusted EBITDA",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/jbss-us-beef-swings-positive-adjusted-ebitda",
+     "brief": "Key PointsU.S. beef returned to positive adjusted EBITDA after two challenging years."
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-31T04:08:52+00:00",
+   "note": null,
+   "name": "JBS N.V.",
+   "sec": []
+  },
+  "SPCX": {
+   "items": [
+    {
+     "at": "2026-12-30T23:51:20+00:00",
+     "headline": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation —  ANT, UBER, INTC, NVDA, SPCX In Focus",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/p-500-nasdaq-drop-third-235120943.html"
+    },
+    {
+     "at": "2026-12-31T04:17:04+00:00",
+     "headline": "SPCX, ANT Stocks In Spotlight: Futurum CEO Says ‘Anthropic Needs SpaceX Right Now’ — ‘This Is Like China, US, Rare Earths And Chips’",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/technology/ai/articles/spcx-ant-stocks-spotlight-futurum-041704369.html"
+    },
+    {
+     "at": "2026-12-30T21:53:22+00:00",
+     "headline": "SPCX Stock Alert: Why Anthropic Just Blocked SpaceX from Using Its AI Models",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/technology/ai/articles/spcx-stock-alert-why-anthropic-215322157.html"
+    },
+    {
+     "at": "2026-12-30T14:45:22+00:00",
+     "headline": "Why Elon Musk’s SpaceX Gift to Kids Is a Win for SPCX Stock",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64502450/spacex-stock-giveaway-spcx",
+     "brief": "Elon Musk's SpaceX stock giveaway could add millions of long-term shareholders while keeping dilution relatively small for SPCX investors."
+    },
+    {
+     "at": "2026-12-31T01:21:03+00:00",
+     "headline": "Is SpaceX the Best Space Stock for 2027? Not So Fast.",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/spacex-best-space-stock-2027-012103062.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T04:17:04+00:00",
+   "note": null,
+   "name": "Space Exploration Technologies Corp.",
+   "sec": []
+  },
+  "NET": {
+   "items": [
+    {
+     "at": "2026-12-31T01:10:33+00:00",
+     "headline": "How AI Contract Wins At Cloudflare (NET) Has Changed Its Investment Story",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/ai/articles/ai-contract-wins-cloudflare-net-011033032.html"
+    },
+    {
+     "at": "2026-12-30T21:51:12+00:00",
+     "headline": "Cloudflare Stock Rises 7.7%. A $7.9 Billion AI Contract Matters More",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-stock-rises-7-7-215112321.html"
+    },
+    {
+     "at": "2026-12-30T18:08:00+00:00",
+     "headline": "Cloudflare Doubled in 2026. Now Comes a $2.3 Billion Bill for Its Biggest AI Deal",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/technology/ai/articles/cloudflare-doubled-2026-now-comes-180800143.html"
+    },
+    {
+     "at": "2026-12-29T13:00:03+00:00",
+     "headline": "Cloudflare, Inc. (NET) is Attracting Investor Attention: Here is What You Should Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-inc-net-attracting-investor-130003041.html"
+    },
+    {
+     "at": "2026-12-29T11:00:21+00:00",
+     "headline": "Cloudflare's Speedup Is Real, The Price Is The Risk",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cloudflares-speedup-real-price-risk-110021644.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T01:10:33+00:00",
+   "note": null,
+   "name": "Cloudflare, Inc.",
+   "sec": [
+    {
+     "form": "144",
+     "filed": "2026-12-30",
+     "at": "2026-12-30T21:00:02.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1477333/000197248126000332/xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "LRCX": {
+   "items": [
+    {
+     "at": "2026-12-30T21:50:04+00:00",
+     "headline": "Lam Research (LRCX) Falls More Steeply Than Broader Market: What Investors Need to Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lam-research-lrcx-falls-more-215004601.html"
+    },
+    {
+     "at": "2026-12-30T19:40:51+00:00",
+     "headline": "How Lam Research (LRCX) Made Hedge Funds’ Top 30 Despite Losing 17 Holders in Q3",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lam-research-lrcx-made-hedge-194051867.html"
+    },
+    {
+     "at": "2026-12-30T15:35:52+00:00",
+     "headline": "Dear Lam Research Stock Fans, Mark Your Calendars for January 1",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/dear-lam-research-stock-fans-153552075.html"
+    },
+    {
+     "at": "2026-12-30T12:55:12+00:00",
+     "headline": "Lam Stock Is Down $16 Since The China Chip Vote. New Tariffs Could Hurt It More",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lam-stock-down-16-since-125512062.html"
+    },
+    {
+     "at": "2026-12-30T10:48:42+00:00",
+     "headline": "After Mizuho's Cut, Lam Research Stock Has a $1 Billion Gap to Fill",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/mizuhos-cut-lam-research-stock-104842860.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T21:50:04+00:00",
+   "note": null,
+   "name": "Lam Research Corporation",
+   "sec": []
+  },
+  "FTNT": {
+   "items": [
+    {
+     "at": "2026-12-31T00:09:56+00:00",
+     "headline": "How Wyoming Cyberattack Attention And AI Launch Have Changed The Case For Fortinet Stock",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/ai/articles/wyoming-cyberattack-attention-ai-launch-000956771.html"
+    },
+    {
+     "at": "2026-12-30T23:22:50+00:00",
+     "headline": "Gemini Code Theft Triggers Cybersecurity Stock Rally: CRWD, OKTA, FTNT, PANW Longs Up Nearly $1B, Says S3 Partners",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/gemini-code-theft-triggers-cybersecurity-232250783.html"
+    },
+    {
+     "at": "2026-12-30T23:12:32+00:00",
+     "headline": "Fortinet (FTNT) Unveiled FortiAgent For AI Driven Security Operations",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/ai/articles/fortinet-ftnt-unveiled-fortiagent-ai-231232024.html"
+    },
+    {
+     "at": "2026-12-30T19:20:36+00:00",
+     "headline": "Why Fortinet Stock Rallied on Wednesday",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-fortinet-stock-rallied-wednesday-192036153.html"
+    },
+    {
+     "at": "2026-12-30T17:35:03+00:00",
+     "headline": "Your Fortinet Gains Now Rest On Its Price Increases",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/fortinet-gains-now-rest-price-173503366.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T00:09:56+00:00",
+   "note": null,
+   "name": "Fortinet, Inc.",
+   "sec": [
+    {
+     "form": "144",
+     "filed": "2026-12-30",
+     "at": "2026-12-30T21:17:09.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1262039/000195004726012742/xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "DDOG": {
+   "items": [
+    {
+     "at": "2026-12-30T19:28:40+00:00",
+     "headline": "CrowdStrike and Datadog surge as SaaSpocalypse 2.0 leaves Salesforce and ServiceNow in the dust: Chart of the Day",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/crowdstrike-and-datadog-surge-as-saaspocalypse-20-leaves-salesforce-and-servicenow-in-the-dust-chart-of-the-day-160133356.html"
+    },
+    {
+     "at": "2026-12-30T13:55:01+00:00",
+     "headline": "Wall Street Analysts Predict a 41.56% Upside in Datadog (DDOG): Here's  What You Should Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predict-41-135501110.html"
+    },
+    {
+     "at": "2026-12-30T13:20:56+00:00",
+     "headline": "ServiceNow, Salesforce, and Datadog: three SaaS stocks to watch in 2027",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/servicenow-salesforce-datadog-three-saas-132056673.html"
+    },
+    {
+     "at": "2026-12-30T12:55:12+00:00",
+     "headline": "Datadog Stock's Slowdown Is Smaller Than It Looks",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/datadog-stocks-slowdown-smaller-looks-125512525.html"
+    },
+    {
+     "at": "2026-12-30T07:52:29+00:00",
+     "headline": "DDOG Stock Has Rallied 43% — Analyst Says Datadog’s AI Opportunity Faces A New Challenge Heading Into 2027",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ddog-stock-rallied-43-analyst-075229502.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T19:28:40+00:00",
+   "note": null,
+   "name": "Datadog, Inc.",
+   "sec": [
+    {
+     "form": "4",
+     "filed": "2026-12-29",
+     "at": "2026-12-29T21:41:24.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000178398426000004/xslF345X06/wk-form4_1798580481.xml",
+     "side": "sell",
+     "usd": 9691138,
+     "who": "Chief Technology Officer"
+    },
+    {
+     "form": "144",
+     "filed": "2026-12-28",
+     "at": "2026-12-28T21:28:31.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1561550/000195004726012677/xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "IREN": {
+   "items": [
+    {
+     "at": "2026-12-30T21:26:40+00:00",
+     "headline": "What to Know About the M&A Rumors Impacting IREN Stock Today",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/know-m-rumors-impacting-iren-212640832.html"
+    },
+    {
+     "at": "2026-12-29T17:07:51+00:00",
+     "headline": "Why Is IREN (IREN) Building A 1.2 GW AI Campus In Texas?",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/ai/articles/why-iren-iren-building-1-170751234.html"
+    },
+    {
+     "at": "2026-12-29T14:12:38+00:00",
+     "headline": "‘At Least Four Neocloud Acquisitions Next Year,’ Says SemiAnalysis’ Abhilash Jain. IREN Has Plunged 63% This Year. Is It a Target or a Buyer?",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/least-four-neocloud-acquisitions-next-141238603.html"
+    },
+    {
+     "at": "2026-12-29T02:50:02+00:00",
+     "headline": "Will Iren Ever Return to Its All-Time High?",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/iren-ever-return-time-high-025002940.html"
+    },
+    {
+     "at": "2026-12-28T14:58:06+00:00",
+     "headline": "IREN Option Alert: Jan 15 $18.5 Calls At The Ask: 1906 @ $0.2 Vs 63 OI; Earnings 2/4 After Close [Est] Ref=$13.57",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64450370/iren-option-alert-jan-15-18-5-calls-ask-1906-0-2-vs-63-oi-earnings-2-4-after-close-est-ref-13-57"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T21:26:40+00:00",
+   "note": null,
+   "name": "IREN Limited",
+   "sec": []
+  },
+  "AKAM": {
+   "items": [
+    {
+     "at": "2026-12-31T01:46:28+00:00",
+     "headline": "Why Akamai Technologies Stock Was a Winner on Wednesday",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-akamai-technologies-stock-winner-014628825.html"
+    },
+    {
+     "at": "2026-12-30T17:45:04+00:00",
+     "headline": "Akamai's $14 Billion In AI Deals Hinges On Timing",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/technology/ai/articles/akamais-14-billion-ai-deals-174504654.html"
+    },
+    {
+     "at": "2026-12-24T13:39:08+00:00",
+     "headline": "DA Davidson Maintains Buy on Akamai Technologies, Raises Price Target to $150",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64428282/da-davidson-maintains-buy-akamai-technologies-raises-price-target-150",
+     "brief": "DA Davidson analyst Rudy Kessinger maintains Akamai Technologies (NASDAQ:AKAM) with a Buy and raises the price target from $125 to $150."
+    },
+    {
+     "at": "2026-12-25T15:40:03+00:00",
+     "headline": "LYFT vs. AKAM: Which Stock Is the Better Value Option?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lyft-vs-akam-stock-better-154003578.html"
+    },
+    {
+     "at": "2026-12-30T18:08:00+00:00",
+     "headline": "Cloudflare Doubled in 2026. Now Comes a $2.3 Billion Bill for Its Biggest AI Deal",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/technology/ai/articles/cloudflare-doubled-2026-now-comes-180800143.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T01:46:28+00:00",
+   "note": null,
+   "name": "Akamai Technologies, Inc.",
+   "sec": []
+  },
+  "CDNS": {
+   "items": [
+    {
+     "at": "2026-12-27T02:06:53+00:00",
+     "headline": "Cadence Design Systems (CDNS) Raised Revenue Guidance As Physical AI Gains Traction",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/technology/ai/articles/cadence-design-systems-cdns-raised-020653297.html"
+    },
+    {
+     "at": "2026-12-30T22:00:04+00:00",
+     "headline": "Cadence Design Systems (CDNS) Falls More Steeply Than Broader Market: What Investors Need to Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cadence-design-systems-cdns-falls-220004975.html"
+    },
+    {
+     "at": "2026-12-29T13:00:03+00:00",
+     "headline": "Cadence Design Systems, Inc. (CDNS) Is a Trending Stock: Facts to Know Before Betting on It",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cadence-design-systems-inc-cdns-130003914.html"
+    },
+    {
+     "at": "2026-12-24T16:45:11+00:00",
+     "headline": "Rep. Hern Sells Cadence Design Systems Stake Again, Selling Up To $50,000",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/politics/26/12/64435494/rep-hern-sells-cadence-design-systems-stake-again-selling-up-to-50000",
+     "brief": "The Oklahoma Republican’s third Cadence trade in two years was another sale. The disclosure was filed Tuesday, 25 days after the Nov. 27 transaction."
+    },
+    {
+     "at": "2026-12-30T13:30:03+00:00",
+     "headline": "Wall Street Bulls Look Optimistic About Cadence (CDNS): Should You Buy?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-bulls-look-optimistic-133003207.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T22:00:04+00:00",
+   "note": null,
+   "name": "Cadence Design Systems, Inc.",
+   "sec": []
+  },
+  "EBAY": {
+   "items": [
+    {
+     "at": "2026-12-28T10:10:02+00:00",
+     "headline": "eBay stock rating downgraded by Erste Group on restructuring and GameStop risks",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/ebay-stock-rating-downgraded-by-erste-group-on-restructuring-and-gamestop-risks-93CH-5104316"
+    },
+    {
+     "at": "2026-12-30T13:15:06+00:00",
+     "headline": "eBay Owners Should Watch Profit, Not Sales",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ebay-owners-watch-profit-not-131506587.html"
+    },
+    {
+     "at": "2026-12-30T13:01:55+00:00",
+     "headline": "Rosenblatt Adjusts Price Target on eBay to $125 From $137, Maintains Buy Rating",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rosenblatt-adjusts-price-target-ebay-130155615.html"
+    },
+    {
+     "at": "2026-12-24T13:52:49+00:00",
+     "headline": "GameStop’s $4.4 Billion eBay Bet Is Underwater as eBay Stock Hits an 8-Month Low",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/gamestop-4-4-billion-ebay-135249536.html"
+    },
+    {
+     "at": "2026-12-24T08:10:28+00:00",
+     "headline": "How Investors Are Reacting To eBay (EBAY) Live Selling Push",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-ebay-ebay-live-081028406.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T13:15:06+00:00",
+   "note": null,
+   "name": "eBay Inc.",
+   "sec": []
+  },
+  "ASTS": {
+   "items": [
+    {
+     "at": "2026-12-29T11:50:38+00:00",
+     "headline": "AST SpaceMobile Holders Could Lose More In A Sell-Off",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-holders-could-lose-115038729.html"
+    },
+    {
+     "at": "2026-12-28T16:35:05+00:00",
+     "headline": "AST SpaceMobile Has The Carriers, Not Yet The Satellites",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-carriers-not-yet-163505078.html"
+    },
+    {
+     "at": "2026-12-28T15:53:57+00:00",
+     "headline": "AST SpaceMobile Slides 5% Despite an FCC Plan That Could Open Up to 482 MHz More Spectrum for Satellite-to-Phone Service",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-slides-5-despite-155357076.html"
+    },
+    {
+     "at": "2026-12-28T08:39:16+00:00",
+     "headline": "Trump’s FCC Proposes Up to 482 MHz More Spectrum for Satellite-to-Phone. That’s Great News for Starlink and AST SpaceMobile",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/technology/articles/trump-fcc-proposes-482-mhz-083916307.html"
+    },
+    {
+     "at": "2026-12-30T16:54:22+00:00",
+     "headline": "AST SpaceMobile Is Down 7% Today and 66% This Year as Its Carrier-Deal Rally Fades. What Will It Take to Get ASTS Stock Back to $30?",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-down-7-today-165422906.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T16:54:22+00:00",
+   "note": null,
+   "name": "AST SpaceMobile, Inc.",
+   "sec": []
+  },
+  "HL": {
+   "items": [
+    {
+     "at": "2026-12-31T02:35:02+00:00",
+     "headline": "Hecla Mining's Latest Earnings Report in 3 Points",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/hecla-minings-latest-earnings-report-3-points",
+     "brief": "Key PointsHecla Mining generated $151 million in quarterly free cash flow."
+    },
+    {
+     "at": "2026-12-29T04:20:45+00:00",
+     "headline": "Why Hecla Mining (HL) Is Getting Fresh Attention Today",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-hecla-mining-hl-getting-042045896.html"
+    },
+    {
+     "at": "2026-12-30T04:05:02+00:00",
+     "headline": "Hecla, Pan American, or First Majestic: Which Silver Miner Has the Lowest Costs Heading Into 2027?",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/hecla-pan-american-first-majestic-040502185.html"
+    },
+    {
+     "at": "2026-12-29T12:45:17+00:00",
+     "headline": "Hecla Stock Fell With Silver. Will Its Cash Follow?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/hecla-stock-fell-silver-cash-124517980.html"
+    },
+    {
+     "at": "2026-12-29T05:09:01+00:00",
+     "headline": "Hecla Mining (HL) Stock Still Looks Undervalued On Its 143% Three Year Run",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/hecla-mining-hl-stock-still-050901409.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T02:35:02+00:00",
+   "note": null,
+   "name": "Hecla Mining Company",
+   "sec": []
+  },
+  "CDE": {
+   "items": [
+    {
+     "at": "2026-12-30T02:41:34+00:00",
+     "headline": "Why Coeur Mining (CDE) Just Lost Its Shine Ahead of 2027",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-coeur-mining-cde-just-024134131.html"
+    },
+    {
+     "at": "2026-12-29T13:09:12+00:00",
+     "headline": "4 unfairly beaten-down stocks that could rebound in 2027",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/4-unfairly-beaten-down-stocks-130912361.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-30T02:41:34+00:00",
+   "note": null,
+   "name": "Coeur Mining, Inc.",
+   "sec": []
+  },
+  "LEN": {
+   "items": [
+    {
+     "at": "2026-12-30T19:33:43+00:00",
+     "headline": "Lennar (LEN) Spent Nearly Twice as Much on Buybacks as on Dividends in Fiscal 2026",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lennar-len-spent-nearly-twice-193343222.html"
+    },
+    {
+     "at": "2026-12-27T23:21:00+00:00",
+     "headline": "LEN DEADLINE: ROSEN, A TRUSTED AND LEADING LAW FIRM, - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxPMDg2cGZGUHNJRXRBN2pKaHZSM0dtUVBzOU1ybjg5b0VKZ1lCUGJfWXVfWkRjMzcxeFVYWERhZE5FOUtTMk9aZTMzUjZPTnZ2dVc1NU4xVm9KbGQ0RjR3eUN1WlNwTkkxMS1WUGF4TE1mVnFlQnAtXzhkQ3pYVDZiaUpMakpsdTZaMlhaeTJqNkljZlBkYTdwYnh6WUtTZDFZVXpzQy1raVg1NkFHalRieG4yTmdhYmpHWjduYnphSGJraXRqTThIQ3p6U1JDSEtiallJZHJ4aFIzcjZlZ241bC1XSDlrQ3FJUmVPNXJaVzlXYXZERU5ueDVUNXNYUEpJcDdNZjJfVVRwdjdDN2YtSTVZOHRpdWJ5V0tYLWtncU5jbFhLNzFpVFJ5MjNucWsyalRydUJnb0ZrTWpuazNQMGpIQXhMazBFaXhfQXBSVUEyUjZpMFB6UHJoZmlVRDlvaktGZzRIc2xfQVR3cGNB?oc=5"
+    },
+    {
+     "at": "2026-12-25T13:03:39+00:00",
+     "headline": "Michael Burry Found a Homebuilder at 0.6 Times Book. It’s Not Lennar",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/real-estate/articles/michael-burry-found-homebuilder-0-130339267.html"
+    },
+    {
+     "at": "2026-12-25T00:55:00+00:00",
+     "headline": "LEN DEADLINE: ROSEN, HIGHLY REGARDED INVESTOR RIGHTS - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi5gJBVV95cUxQRjV5MC1YVklUV2xuNDVrTG93ZnJXTlFfeGIyWVA2ZHdKdndHZV9sUGlfWFpJRnRPSkVqemNmRWhJeW1WQ3JiWjRzOGVDOEtiWENXWkUtT3JtaG14WGJKRkdja1RBalZpMzJnSk8zNHp3bEk4SnNvMjREckpBdGR3eXZOUnBoZ09nc2Z4aGhTTUZEd0RyWkFwaUdkUWVkdjloTEl3bl9IOVFlNXFKTUVWMk1kWjIyQS1PZXZmNXJHeGhPbXk5WDJFdHRvUHA0Mnd4anZCZGpPNGl6WFE5dkZJd1Y0SzVpWnVpMkEzOGtfRi1GODJqWVZqb00wbTJYc2p3Mk1OYXZxbzdJelZ5b1Y2S3hwX3A5RWlvNjlKel9FQnFPeU1UdW1LSG91by1jSmotSTQzbnE3UUQzdVBqVVlITTVmSjVsLWJ1dFI0V1pzTU4zRlZVMVYyM2ROandrMGZpeU9mLVhn?oc=5"
+    },
+    {
+     "at": "2026-12-28T13:29:00+00:00",
+     "headline": "Will Lennar's 2027 Delivery Target Hold Up Amid Housing Headwinds?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/real-estate/articles/lennars-2027-delivery-target-hold-132900024.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T19:33:43+00:00",
+   "note": null,
+   "name": "Lennar Corporation",
+   "sec": []
+  },
+  "GIS": {
+   "items": [
+    {
+     "at": "2026-12-31T02:47:00+00:00",
+     "headline": "General Mills’ CEO Hands Over the Job This Week After Saying the Company Returned $17 Billion to Shareholders. A 67-Year-Old Who Bought 1,000 Shares on His First Day Has Collected Every Dividend and Still Has Less Than He Paid",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/general-mills-ceo-hands-over-024700518.html"
+    },
+    {
+     "at": "2026-12-29T01:06:54+00:00",
+     "headline": "General Mills (GIS) Appoints Dana McNabb As CEO As Dividend Questions Grow",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/general-mills-gis-appoints-dana-010654037.html"
+    },
+    {
+     "at": "2026-12-28T23:11:41+00:00",
+     "headline": "General Mills (GIS) Stock May Be Reasonable After CMO Appointment",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/general-mills-gis-stock-may-231141520.html"
+    },
+    {
+     "at": "2026-12-28T13:45:00+00:00",
+     "headline": "Hormel and General Mills Serve Up Hefty Dividends at Bargain-Bin Prices",
+     "source": "MarketBeat",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/hormel-general-mills-serve-hefty-134500341.html"
+    },
+    {
+     "at": "2026-12-26T19:50:14+00:00",
+     "headline": "General Mills Gets a New CEO Jan. 1. Conagra’s New CEO Halved the Dividend in 6 Weeks",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/general-mills-gets-ceo-jan-195014509.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T02:47:00+00:00",
+   "note": null,
+   "name": "General Mills, Inc.",
+   "sec": []
+  },
+  "STZ": {
+   "items": [
+    {
+     "at": "2026-12-30T23:07:22+00:00",
+     "headline": "Constellation Brands or Aflac: Only One Gets My Dividend Dollars for the Next 10 Years",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/constellation-brands-aflac-only-one-230722135.html"
+    },
+    {
+     "at": "2026-12-29T13:04:00+00:00",
+     "headline": "Zacks Industry Outlook Highlights Anheuser-Busch InBev, Diageo, Constellation Brands, Brown-Forman and The Boston Beer Company",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-industry-outlook-highlights-anheuser-130400519.html"
+    },
+    {
+     "at": "2026-12-29T13:01:52+00:00",
+     "headline": "How To Earn $500 A Month From Constellation Brands Stock Ahead Of Q3 Earnings",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/dividends/26/12/64473326/how-to-earn-500-a-month-from-constellation-brands-stock-ahead-of-q3-earnings-3",
+     "brief": "Constellation Brands reports Q3 earnings Jan. 6; its 3.15% dividend requires about $190,620 invested for $500 monthly income."
+    },
+    {
+     "at": "2026-12-28T12:22:55+00:00",
+     "headline": "Constellation Brands’ Quarterly Earnings Preview: What You Need to Know",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/constellation-brands-quarterly-earnings-preview-122255988.html"
+    },
+    {
+     "at": "2026-12-26T12:37:29+00:00",
+     "headline": "Better Dividend Stock for Retirees: PepsiCo vs. Constellation Brands",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/better-dividend-stock-retirees-pepsico-123729620.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T23:07:22+00:00",
+   "note": null,
+   "name": "Constellation Brands, Inc.",
+   "sec": []
+  },
+  "TWST": {
+   "items": [
+    {
+     "at": "2026-12-24T16:23:32+00:00",
+     "headline": "Market Recognizes Twist Bioscience’s (TWST) Key Role in AI Drug and Protein Discovery",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/healthcare/articles/market-recognizes-twist-bioscience-twst-162332078.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T16:23:32+00:00",
+   "note": null,
+   "name": "Twist Bioscience Corporation",
+   "sec": []
+  },
+  "CIFR": {
+   "items": [
+    {
+     "at": "2026-12-30T09:27:40+00:00",
+     "headline": "CIFR Stock’s Anthropic Rally Fades As Insider Sales, Rising Data Center Costs Weigh On Investors",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cifr-stock-anthropic-rally-fades-092740060.html"
+    },
+    {
+     "at": "2026-12-31T01:04:46+00:00",
+     "headline": "Cipher Digital Is No Longer Just A Bitcoin Miner",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-no-longer-just-010446815.html"
+    },
+    {
+     "at": "2026-12-30T23:05:10+00:00",
+     "headline": "Cipher Digital Has $16.6 Billion Of Rent Already Signed",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-16-6-billion-230510847.html"
+    },
+    {
+     "at": "2026-12-30T22:15:03+00:00",
+     "headline": "Cipher Digital Inc. (CIFR) Declines More Than Market: Some Information for Investors",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-inc-cifr-declines-221503420.html"
+    },
+    {
+     "at": "2026-12-30T16:52:15+00:00",
+     "headline": "Cipher Digital COO Patrick Kelly Sold About $750,000 of Stock Last Week. Today Cipher Is Falling 5% as Its Anthropic Rally Fades",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-coo-patrick-kelly-165215344.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T01:04:46+00:00",
+   "note": null,
+   "name": "Cipher Digital Inc.",
+   "sec": [
+    {
+     "form": "4",
+     "filed": "2026-12-28",
+     "at": "2026-12-28T23:02:37.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819989/000129958126000009/xslF345X06/wk-form4_1798498955.xml",
+     "side": "sell",
+     "usd": 149075,
+     "who": "Director"
+    }
+   ]
   },
   "DFLI": {
    "items": [
@@ -996,10 +2435,17 @@
    "gainer": true
   },
   "RGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-31T03:12:30+00:00",
+     "headline": "Regencell Bioscience Holdings (RGC) Stock Could Be Overvalued As Book Value Lags",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/regencell-bioscience-holdings-rgc-stock-031230555.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T03:12:30+00:00",
+   "note": null,
    "name": "Regencell Bioscience Holdings L",
    "gainer": true
   },
@@ -1033,62 +2479,6 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "1-800-FLOWERS.COM, Inc.",
-   "gainer": true
-  },
-  "BB": {
-   "items": [
-    {
-     "at": "2026-12-30T18:07:44+00:00",
-     "headline": "Cybersecurity Stocks Gaining Attention As Quantum Risk Pulls Security Spending Forward",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/technology/articles/cybersecurity-stocks-gaining-attention-quantum-180744918.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عن قطاع الأمن السيبراني وخطر الكمبيوتر الكمي، وبيعرض 3 أسهم منها بلاك بيري. مفيهوش خبر جديد عن الشركة.",
-      "why_en": "An article on the cybersecurity sector and quantum computing risk that profiles three stocks, including BlackBerry. It has no fresh company news.",
-      "basis": "article",
-      "at": "2026-12-30T21:11:51+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-30T17:47:30+00:00",
-     "headline": "BlackBerry Soars 12% as Google’s Gemini Code Theft Lifts Cyber Stocks: Google Urges “Collective Defense”",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-soars-12-google-gemini-174730107.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر أصله إن جوجل قالت إن هاكر سرق كود من موديلين جيميناي، فاتحرك قطاع الأمن السيبراني كله. مفيش خبر جديد من بلاك بيري نفسها.",
-      "why_en": "The story is really about Google saying a hacker stole code from two Gemini models, which moved cybersecurity stocks. BlackBerry itself announced nothing new.",
-      "basis": "article",
-      "at": "2026-12-30T21:11:51+00:00",
-      "more_ar": "جوجل قالت إن هاكر سرق كود من اتنين من موديلات الذكاء الاصطناعي بتاعتها. الأخبار دي عادة بتزود الاهتمام بشركات الحماية من الاختراق. لكن المقال بيقول إن نمو بلاك بيري جاي من QNX، وده برنامج للعربيات والروبوتات، وإيراده زاد 35% في آخر ربع سنة. أما باقي الشركة، ومنه الاتصالات المؤمنة، فإيراده أقل شوية من السنة اللي فاتت. المقال مش بيذكر أي عقد جديد لبلاك بيري بسبب الاختراق.",
-      "more_en": "Google said a hacker stole code from two of its AI models. News like this usually raises interest in companies that sell protection against hacking. But the article says BlackBerry's growth comes from QNX, its car and robotics software, where revenue rose 35% last quarter. The rest of the company, including secure communications, brought in slightly less than a year earlier. The article mentions no new BlackBerry contract resulting from the hack.",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-30T15:30:34+00:00",
-     "headline": "S&P/TSX Composite Index Higher in Mid-Morning Trade as Information Technology Shares Climb",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-153034445.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الخبر عن حركة مؤشر بورصة تورنتو وأسهم التكنولوجيا فيه، مش عن بلاك بيري نفسها.",
-      "why_en": "This is about the Toronto stock index and its technology shares, not about BlackBerry itself.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 8,
-   "newest": "2026-12-30T18:07:44+00:00",
-   "note": null,
-   "name": "BlackBerry Limited",
    "gainer": true
   },
   "LEE": {
@@ -1256,7 +2646,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T05:00:22Z"
+   "checked": "2026-12-31T05:12:50Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1428,7 +2818,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T05:00:23Z"
+   "checked": "2026-12-31T05:12:51Z"
   }
  }
 }
