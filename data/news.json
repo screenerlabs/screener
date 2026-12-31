@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T22:13:51Z",
+ "generated_at": "2026-12-31T22:32:59Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T22:13:51Z"
+  "fetchedAt": "2026-12-31T22:32:59Z"
  },
- "updated": "2026-12-31T17:13:51.515718-05:00",
+ "updated": "2026-12-31T17:32:59.971404-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -18,6 +18,13 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Maplebear Inc."
+  },
   "CB": {
    "items": [
     {
@@ -41,49 +48,12 @@
    "note": null,
    "name": "Chubb Limited"
   },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2026-12-25T01:19:54+00:00",
-     "headline": "Essential Utilities Inc (A2A.F) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXeXRibjJxb0RubzVXOEpPTGljT2hMRTJucDlMRFZHQ1JLaUs2aHhHbU5ZbmNhdEdndFBmbUN4d3ZQdk81MHMtSDhPYVlSajlQU2tKeVVpWTk4WFBDbkZjdWhYMlNyTFFsdlE?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مش خبر، دي صفحة سعر السهم وآخر الأخبار على موقع رويترز. مفيهاش أي معلومة جديدة عن الشركة.",
-      "why_en": "This is not a story. It is the Reuters page for the share price and latest news, with no new information about the company.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T01:19:54+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
-  },
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
   "YUM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
-  },
-  "SBRA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sabra Health Care REIT, Inc."
   },
   "KIM": {
    "items": [],
@@ -122,20 +92,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "UDR, Inc."
-  },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
   },
   "FAST": {
    "items": [],
@@ -209,12 +165,12 @@
    "note": "no news in the last 7 days",
    "name": "WEC Energy Group, Inc."
   },
-  "ZTO": {
+  "BUD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Anheuser-Busch InBev SA/NV"
   },
   "VRTX": {
    "items": [
@@ -247,12 +203,26 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
-  "BRX": {
+  "SAP": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
+   "name": "SAP SE"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
   },
   "PAYX": {
    "items": [],
@@ -284,33 +254,59 @@
    "note": null,
    "name": "Genmab A/S"
   },
-  "BILL": {
+  "QGEN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "Qiagen N.V."
   },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
+  "NWSA": {
+   "items": [
+    {
+     "at": "2026-12-31T11:16:50+00:00",
+     "headline": "News Corp updates on $1 billion stock repurchase program disclosure",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-stock-repurchase-program-disclosure-93CH-5108628",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "تحديث إفصاح عن برنامج نيوز كورب لشراء أسهمها بمليار دولار. العنوان بيتكلم عن برنامج قائم، مش عن برنامج جديد.",
+      "why_en": "An updated disclosure on News Corp's $1 billion share buyback. The headline refers to an existing program, not a new one.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "إعادة شراء الأسهم يعني الشركة تشتري أسهمها من السوق، فعدد الأسهم يقل ونصيب كل سهم في الأرباح يزيد. الشركات بتنشر تحديثات دورية عن اللي اشترته. العنوان مش بيقول اشترت كام لحد دلوقتي ولا فاضل كام من البرنامج، فصعب نقيس الأثر.",
+      "more_en": "A buyback means the company buys its own shares in the market, so there are fewer shares and each one has a larger part of profits. Companies publish regular updates on what they have bought. The headline does not say how much has been bought so far or how much is left, so the effect is hard to measure.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T11:10:19+00:00",
+     "headline": "News Corp confirms ongoing $1 billion stock repurchase program",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-confirms-ongoing-1-billion-stock-repurchase-program-93CH-5107210",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "نيوز كورب بتأكد إن برنامج شراء أسهمها بمليار دولار لسه مستمر. العنوان بيقول إنه برنامج قايم، مش مبلغ جديد.",
+      "why_en": "News Corp confirms that its $1 billion share repurchase program is ongoing. The headline describes an existing program, not new money.",
+      "basis": "headline",
+      "at": "2026-12-30T21:11:51+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-31T11:16:50+00:00",
+   "note": null,
+   "name": "News Corporation"
   },
-  "PFGC": {
+  "MPLX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
+   "name": "MPLX LP"
   },
   "LIND": {
    "items": [
@@ -335,6 +331,27 @@
    "note": null,
    "name": "Lindblad Expeditions Holdings, Inc."
   },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
+  },
+  "COLB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Columbia Banking System, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
+  },
   "NBIX": {
    "items": [],
    "count": 0,
@@ -349,12 +366,12 @@
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
   },
-  "AM": {
+  "EPD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
+   "name": "Enterprise Products Partners L.P."
   },
   "OKE": {
    "items": [
@@ -406,6 +423,13 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
+  "VNOM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viper Energy, Inc."
+  },
   "OPCH": {
    "items": [],
    "count": 0,
@@ -444,19 +468,19 @@
    "note": "no news in the last 7 days",
    "name": "The Williams Companies, Inc."
   },
-  "OGE": {
+  "CVE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
+   "name": "Cenovus Energy Inc."
   },
-  "CUZ": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
+   "name": "Performance Food Group Company"
   },
   "ECL": {
    "items": [],
@@ -486,26 +510,12 @@
    "note": "no news in the last 7 days",
    "name": "Aramark"
   },
-  "BALL": {
+  "HLT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ball Corporation"
-  },
-  "NNN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NNN REIT, Inc."
-  },
-  "AXTA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Axalta Coating Systems Ltd."
+   "name": "Hilton Worldwide Holdings Inc."
   },
   "PLD": {
    "items": [],
@@ -528,50 +538,6 @@
    "note": "no news in the last 7 days",
    "name": "Invitation Homes Inc."
   },
-  "GGG": {
-   "items": [
-    {
-     "at": "2026-12-29T22:15:00+00:00",
-     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "جراكو أعلنت عن مكالمة نتايج الربع الرابع من 2026. ده إعلان ميعاد بس، ومفيهوش أرقام.",
-      "why_en": "Graco announced its conference call for fourth-quarter 2026 results. This is only a scheduling notice, with no figures.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T22:15:00+00:00",
-   "note": null,
-   "name": "Graco Inc."
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "COLB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
-  },
-  "HLT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Hilton Worldwide Holdings Inc."
-  },
   "PEG": {
    "items": [],
    "count": 0,
@@ -579,19 +545,12 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
-  "CZR": {
+  "BALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Caesars Entertainment, Inc."
-  },
-  "VNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vontier Corporation"
+   "name": "Ball Corporation"
   },
   "SN": {
    "items": [],
@@ -1576,7 +1535,7 @@
    "count": 5,
    "newest": "2026-12-31T20:12:28+00:00",
    "note": null,
-   "name": "Anthropic, PBC",
+   "name": "Anthropic, PBC Class A Common Stock",
    "sec": []
   },
   "MSTR": {
@@ -3118,6 +3077,94 @@
    "name": "Carnival Corporation Ltd.",
    "sec": []
   },
+  "PYPL": {
+   "items": [
+    {
+     "at": "2026-12-30T12:10:11+00:00",
+     "headline": "YieldMax PYPL Option Income Strategy ETF declares $0.1156 dividend",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4687483-yieldmax-pypl-option-income-strategy-etf-declares-0_1156-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "صندوق YieldMax اللي بيبيع عقود خيارات على باي بال أعلن توزيع. ده توزيع الصندوق، مش شركة باي بال.",
+      "why_en": "A YieldMax fund that sells options on PayPal declared a payout. It is the fund's payout, not PayPal's.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-31T17:15:02+00:00",
+     "headline": "PayPal Holdings (PYPL): Mayar Capital Admits a 40% Loss After Its Turnaround Thesis Failed",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-holdings-pypl-mayar-capital-171502616.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "صندوق مايار اعترف بخسارة 40% في باي بال بعد ما رهانه على التحسن ما نجحش. رأي مستثمر واحد في خطاب الربع التالت.",
+      "why_en": "The Mayar fund admitted a 40% loss on PayPal after its turnaround bet failed. It is one investor's view in a third-quarter letter.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "الصندوق كان متوقع إن الشركة تتعافى وده ما حصلش بالشكل اللي كان مستنيه. خروج أو خسارة صندوق مش بيغير شغل باي بال، لكنه بيوضح إن التعافي أبطأ من توقعات ناس. الخطاب عن فترة خلصت في سبتمبر. مش حدث جديد من الشركة نفسها.",
+      "more_en": "The fund had expected the company to recover, and that did not happen as it had hoped. One fund's loss does not change PayPal's business, but it shows the recovery is slower than some expected. The letter covers a period that ended in September. It is not a new event from the company itself.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T21:45:05+00:00",
+     "headline": "Paypal (PYPL) Registers a Bigger Fall Than the Market: Important Facts to Note",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-pypl-registers-bigger-fall-214505221.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص تلقائي لحركة سهم باي بال في 30 ديسمبر. مفيش خبر جديد.",
+      "why_en": "An automated recap of PayPal's move on December 30. It has no new event.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-28T16:30:04+00:00",
+     "headline": "PayPal Stock Looks Cheap, But Its Checkout Is Stuck",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-stock-looks-cheap-checkout-163004816.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "تحليل: الدفع بزرار باي بال نما 1% لـ2% بس لأربع أرباع ورا بعض. ده الجزء الأساسي من الشركة، والأرقام معروفة.",
+      "why_en": "An analysis: payments through the PayPal button grew only 1% to 2% for four quarters in a row. This is the core business, and the figures are known.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "الزرار اللي بيظهر وقت الدفع أونلاين هو الشغل اللي الشركة اتبنت عليه. إيراد الشركة كله زاد 2% بس في ربع سبتمبر. جزء من السبب في أوروبا، بعد انتهاء إعفاء ضريبي أثر على تجار. في أمريكا النمو اتحسن للربع التالت على التوالي. الشركة متوقعة نفس البطء لحد آخر 2026، واللي بعد كده مش واضح.",
+      "more_en": "The button shown when paying online is the business PayPal was built on. Total revenue rose only 2% in the September quarter. Part of the cause is Europe, where the end of a tax exemption hurt some merchants. In the US, growth improved for a third quarter in a row. The company expects the same slow pace to the end of 2026, and what follows is unclear.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T11:22:02+00:00",
+     "headline": "PayPal vs. S&P Global: Which Stock Is a Better Buy for 2027?",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-vs-p-global-stock-112202114.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقارنة بين باي بال وS&P Global من غير حدث جديد.",
+      "why_en": "A comparison of PayPal and S&P Global, with no new event.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T17:15:02+00:00",
+   "note": null,
+   "name": "PayPal Holdings, Inc.",
+   "sec": []
+  },
   "HON": {
    "items": [
     {
@@ -3451,94 +3498,6 @@
    "newest": "2026-12-30T11:36:00+00:00",
    "note": null,
    "name": "Medline Inc.",
-   "sec": []
-  },
-  "PYPL": {
-   "items": [
-    {
-     "at": "2026-12-30T12:10:11+00:00",
-     "headline": "YieldMax PYPL Option Income Strategy ETF declares $0.1156 dividend",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4687483-yieldmax-pypl-option-income-strategy-etf-declares-0_1156-dividend?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "صندوق YieldMax اللي بيبيع عقود خيارات على باي بال أعلن توزيع. ده توزيع الصندوق، مش شركة باي بال.",
-      "why_en": "A YieldMax fund that sells options on PayPal declared a payout. It is the fund's payout, not PayPal's.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-31T17:15:02+00:00",
-     "headline": "PayPal Holdings (PYPL): Mayar Capital Admits a 40% Loss After Its Turnaround Thesis Failed",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-holdings-pypl-mayar-capital-171502616.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "صندوق مايار اعترف بخسارة 40% في باي بال بعد ما رهانه على التحسن ما نجحش. رأي مستثمر واحد في خطاب الربع التالت.",
-      "why_en": "The Mayar fund admitted a 40% loss on PayPal after its turnaround bet failed. It is one investor's view in a third-quarter letter.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الصندوق كان متوقع إن الشركة تتعافى وده ما حصلش بالشكل اللي كان مستنيه. خروج أو خسارة صندوق مش بيغير شغل باي بال، لكنه بيوضح إن التعافي أبطأ من توقعات ناس. الخطاب عن فترة خلصت في سبتمبر. مش حدث جديد من الشركة نفسها.",
-      "more_en": "The fund had expected the company to recover, and that did not happen as it had hoped. One fund's loss does not change PayPal's business, but it shows the recovery is slower than some expected. The letter covers a period that ended in September. It is not a new event from the company itself.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T21:45:05+00:00",
-     "headline": "Paypal (PYPL) Registers a Bigger Fall Than the Market: Important Facts to Note",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-pypl-registers-bigger-fall-214505221.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص تلقائي لحركة سهم باي بال في 30 ديسمبر. مفيش خبر جديد.",
-      "why_en": "An automated recap of PayPal's move on December 30. It has no new event.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-28T16:30:04+00:00",
-     "headline": "PayPal Stock Looks Cheap, But Its Checkout Is Stuck",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-stock-looks-cheap-checkout-163004816.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "تحليل: الدفع بزرار باي بال نما 1% لـ2% بس لأربع أرباع ورا بعض. ده الجزء الأساسي من الشركة، والأرقام معروفة.",
-      "why_en": "An analysis: payments through the PayPal button grew only 1% to 2% for four quarters in a row. This is the core business, and the figures are known.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الزرار اللي بيظهر وقت الدفع أونلاين هو الشغل اللي الشركة اتبنت عليه. إيراد الشركة كله زاد 2% بس في ربع سبتمبر. جزء من السبب في أوروبا، بعد انتهاء إعفاء ضريبي أثر على تجار. في أمريكا النمو اتحسن للربع التالت على التوالي. الشركة متوقعة نفس البطء لحد آخر 2026، واللي بعد كده مش واضح.",
-      "more_en": "The button shown when paying online is the business PayPal was built on. Total revenue rose only 2% in the September quarter. Part of the cause is Europe, where the end of a tax exemption hurt some merchants. In the US, growth improved for a third quarter in a row. The company expects the same slow pace to the end of 2026, and what follows is unclear.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T11:22:02+00:00",
-     "headline": "PayPal vs. S&P Global: Which Stock Is a Better Buy for 2027?",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-vs-p-global-stock-112202114.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقارنة بين باي بال وS&P Global من غير حدث جديد.",
-      "why_en": "A comparison of PayPal and S&P Global, with no new event.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-31T17:15:02+00:00",
-   "note": null,
-   "name": "PayPal Holdings, Inc.",
    "sec": []
   },
   "WULF": {
@@ -4094,10 +4053,10 @@
      "brief": "(Updates with market moves and other changes, if any.) US stocks fell Thursday, capping a…"
     },
     {
-     "at": "2026-12-31T21:42:53+00:00",
+     "at": "2026-12-31T21:45:25+00:00",
      "headline": "Stocks Slide as Oil Surges on Fresh War Worries",
-     "source": "Bloomberg_Markets",
-     "link": "https://www.bloomberg.com/news/videos/2026-12-31/stocks-slide-as-oil-surges-on-fresh-war-worries-video",
+     "source": "Yahoo_Finance",
+     "link": "https://finance.yahoo.com/video/stocks-slide-oil-surges-fresh-214525292.html?.tsrc=rss",
      "brief": "US stocks and Treasuries tumbled as crude oil climbed on the last day of the year, with tensions in the Middle East, doubts over the technology sector and potential Federal Reserve interest-rate hikes clouding the outlook for 2027. The S&P 500 Index fell 0.9% to notch a four-month losing streak, though the benchmark gained 6.1% for the year. The Nasdaq 100 was down 1.1% on the session. The yield…"
     },
     {
@@ -4231,7 +4190,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T22:18:16Z"
+   "checked": "2026-12-31T22:36:59Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4407,7 +4366,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T22:18:16Z"
+   "checked": "2026-12-31T22:36:59Z"
   }
  }
 }
