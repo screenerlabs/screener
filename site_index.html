@@ -6294,6 +6294,7 @@ const DROP_REFINE = { bankruptcy: "bankruptcy", offering: "offering", legal: ["�
 /* نوع السبب: من بند الإفصاح نفسه، ولو البند عام من عنوان البيان */
 function dropLab(w) {
   if (["news", "filing", "agreement"].includes(w.k) && w.t) {
+    if (w.k === "news" && /\b(ceo|cfo|chairman|president|insiders?|directors?)\b.{0,50}\b(sells?|sold|sales?)\b/i.test(w.t)) return DROP_KIND.insider;
     const k = DROP_REFINE[newsKind({ title: w.t })];
     if (Array.isArray(k)) return k;
     if (k && !(k === "offering" && BHPlay.isDebt?.(w.t))) return DROP_KIND[k];
