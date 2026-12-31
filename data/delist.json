@@ -1,7 +1,7 @@
 {
 "checked": {
-"egx": "2026-12-31T20:55:02Z",
-"us": "2026-12-31T20:55:02Z"
+"egx": "2026-12-31T21:10:20Z",
+"us": "2026-12-31T21:10:20Z"
 },
 "days": 180,
 "egx": {
@@ -1993,6 +1993,14 @@
 "level": "final",
 "src": "SEC 8-K/A",
 "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184326007728/f8ka_112426.htm"
+},
+"CRTO": {
+"date": "2026-12-31",
+"ex": "Nasdaq",
+"kind": "form25",
+"level": "final",
+"src": "SEC 25",
+"url": "https://www.sec.gov/Archives/edgar/data/1576427/000162828026081567/criteo-form25.htm"
 },
 "CSAI": {
 "by": "2027-01-04",
@@ -4889,6 +4897,18 @@
 "level": "risk",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1892492/000149315226054465/form8-k.htm",
+"why": [
+"bid",
+"value"
+]
+},
+"ORGO": {
+"date": "2026-12-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1661181/000119312526516352/d826936d8k.htm",
 "why": [
 "bid",
 "value"
