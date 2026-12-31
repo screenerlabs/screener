@@ -2238,7 +2238,7 @@ const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + 
 
 function renderTabs() {
   if (STRAT === "advanced") { tabsPut([["dlong", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok && dayFilt(r)).length : k === "wl" ? wlCount() : TR.filter(z => z.status === "open" && z.m === "US").length}</span></button>`).join("")); return; }
-  tabsPut(((STRAT === "pre" ? [["dpre", L("الكل", "All")], ["wl", L("قائمتي", "My list")]] : STRAT === "accum" ? [["daccum", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : k === "daccum" ? `<span class="num">${accumRows().length}</span>` : k === "wl" ? `<span class="num">${wlCount()}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
+  tabsPut(((STRAT === "pre" ? [["dpre", L("الكل", "All")], ["wl", L("قائمتي", "My list")]] : STRAT === "accum" ? [["daccum", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : k === "daccum" ? `<span class="num">${accumRows().length}</span>` : k === "dpre" ? `<span class="num">${isEG() ? 0 : preRows().length}</span>` : k === "wl" ? `<span class="num">${wlCount()}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
 }
 
 /* كارت «حلّل» مفتوح فوق قايمة الصاعدة أو النازلة المصرية */
@@ -5106,6 +5106,7 @@ async function preLoad(force) {
 /* 9:30 نيويورك لليوم ده: آخر وقت ممكن لسعر ما قبل الفتح */
 const preEnd = d => { for (const z of [4, 5]) { const t = Date.parse(d + "T00:00:00Z") + (570 + z * 60) * 60e3; if (BHSession.clock("US", t).min === 570) return t; } return Date.now(); };
 setInterval(() => { if (STRAT === "pre" && !isEG() && preOpen() && document.visibilityState === "visible" && Date.now() - (PRE.at || 0) >= AUTO_MS) preLoad(); }, 30e3);
+const preRows = () => (PRE.stocks || []).filter(s => dayFilt({ price: s.price, valueTraded: s.dollar, grade: s.grade }));
 function preNews(s) {
   const its = s.items || [], main = its.slice(0, s.fresh || 0), rest = its.slice(s.fresh || 0), p = (t, k = "") => `<p class="small prn"${k ? ` data-prenote="${k}"` : ""}>${t}</p>`;
   const item = x => { const u = safeUrl(x.link), h = esc(String(x.headline).slice(0, 170)), k = newsKind({ title: String(x.headline) });
@@ -5119,7 +5120,7 @@ function preNews(s) {
 }
 function preCard(s) {
   const hot = (s.rel || 0) >= (PRE.file?.rules?.hotRel || .05), cell = (k, v) => `<div><small>${k}</small><span class="num" dir="ltr">${v}</span></div>`;
-  return `<article class="pick prb" data-pre="${esc(s.grade || "?")}"><div class="top"><div><div class="tk"><span class="grade ${s.grade || "C"}">${s.grade || "؟"}</span><span class="tk">${esc(s.t)}</span></div><div class="nm" dir="auto">${esc(s.name)}</div></div>
+  return `<article class="pick prb" data-pre="${esc(s.grade || "?")}"><div class="top"><div><div class="tk"><span class="grade ${s.grade || "C"}">${s.grade || L("؟", "?")}</span><span class="tk">${esc(s.t)}</span></div><div class="nm" dir="auto">${esc(s.name)}</div></div>
       <div class="px"><div class="num">$${f2(s.price)}</div><div class="chg num ${s.chg >= 0 ? "up" : "down"}" dir="ltr">${pct2(s.chg)}</div></div></div>
     <div class="keys">${cell(L("قيمة التداول", "Traded value"), "$" + big(s.dollar))}${cell(L("عدد الأسهم", "Shares traded"), big(s.vol))}${cell(L("من حجم يوم عادي", "Of a normal day"), s.rel == null ? "—" : s.rel >= 2 ? (s.rel >= 100 ? Math.round(s.rel) : s.rel.toFixed(1)) + "×" : (s.rel * 100).toFixed(s.rel < .1 ? 1 : 0) + "%")}${cell(L("إقفال أمس", "Last close"), f2(s.close))}</div>
     ${hot ? `<p class="actags"><span class="chip good">${L("سيولة أعلى من العادي", "Unusual volume")}</span></p>` : ""}${preNews(s)}
@@ -5130,12 +5131,13 @@ function preHTML() {
   if (isEG()) return head("") + `<div data-preoff>${box(L("المود ده على السوق الأمريكي بس", "This mode covers the US market only"), L("البورصة المصرية مفيهاش تداول قبل الفتح. حوّل السوق لـ US.Market.", "The Egyptian exchange has no pre-market trading. Switch to US.Market.")).replace("</section>", "")}</div></section>`;
   if (!PRE.busy && (!PRE.at || Date.now() - PRE.at > AUTO_MS)) preLoad();   /* بترسم تاني لما القايمة توصل */
   if (!PRE.stocks) return head("") + (PRE.at ? box(L("القايمة لسه مش متاحة", "The list is not available yet"), L("بتظهر بعد أول فحص قبل الفتح، من 4 الصبح بتوقيت نيويورك. دوس «حدّث القايمة» بعد شوية.", "It appears after the first pre-market scan, from 4:00 New York. Tap “Refresh the list” shortly.")) : `<div class="empty"><span class="spin"></span> ${L("بقرا القايمة…", "Reading the list…")}</div></section>`);
-  const day = BHSession.clock("US").date, rows = PRE.stocks.filter(s => dayFilt({ price: s.price, valueTraded: s.dollar, grade: s.grade })), sameDay = PRE.file?.dataSession?.date === PRE.date;
+  const day = BHSession.clock("US").date, rows = preRows(), sameDay = PRE.file?.dataSession?.date === PRE.date;
   const old = PRE.date !== day ? `<p class="small down"><b>${L(`دي قايمة ما قبل فتح ${sesName(PRE.date)}، مش النهارده.`, `This is the pre-market list of the ${sesName(PRE.date)}, not today.`)}</b></p>` : !preOpen() ? `<p class="small">${L("تداول ما قبل الفتح خلص. دي أرقامه، والسعر آخر سعر قبل الفتح مش سعر دلوقتي.", "Pre-market trading is over. These are its figures; the price is the last one before the open, not the current price.")}</p>` : "";
   const when = `<p class="small">${L("الأسعار والسيولة لحد", "Prices and volume up to")} <b>${dayTxt(PRE.priceAt)}</b> ${L("بتوقيت القاهرة (المصدر متأخر 15 دقيقة).", "Cairo time (the source is 15 minutes late).")} ${sameDay && PRE.file.newsAt ? `${L("الأخبار اتراجعت", "News checked")} <b>${dayTxt(PRE.file.newsAt)}</b>.` : ""}</p>`;
-  const part = (g, t) => { const x = rows.filter(s => (s.grade || null) === g); return x.length ? `<h3 class="prh"><span class="grade ${g || "C"}">${g || "؟"}</span> ${t} <small>(${x.length})</small></h3>${x.map(preCard).join("")}` : ""; };
+  const part = (g, t) => { const x = rows.filter(s => (s.grade || null) === g); return x.length ? `<h3 class="prh"><span class="grade ${g || "C"}">${g || L("؟", "?")}</span> ${t} <small>(${x.length})</small></h3>${x.map(preCard).join("")}` : ""; };
+  /* الوقت جوه div: .hawk>.small بتنزل لآخر اللستة، وده لازم يبان فوق */
   return head(L(`${rows.filter(s => s.grade === "A").length} عليه خبر · ${rows.filter(s => s.grade === "B").length} من غير خبر`, `${rows.filter(s => s.grade === "A").length} with news · ${rows.filter(s => s.grade === "B").length} without`))
-    + `<p class="softnote">${L("A معناها إن فيه خبر، والخبر ممكن يكون سلبي. للدراسة بس، ومش توصية بالشراء أو البيع.", "A means there is news, and the news can be negative. For study only, not a recommendation to buy or sell.")}</p>` + old + when + hidNote(PRE.stocks.length - rows.length)
+    + `<p class="softnote">${L("A معناها إن فيه خبر، والخبر ممكن يكون سلبي. للدراسة بس، ومش توصية بالشراء أو البيع.", "A means there is news, and the news can be negative. For study only, not a recommendation to buy or sell.")}</p>` + `<div>${old}${when}</div>` + hidNote(PRE.stocks.length - rows.length)
     + (rows.length ? part("A", L("عليه خبر", "Has news")) + part(null, L("أخباره لسه مش مؤكدة", "News not confirmed yet")) + part("B", L("من غير خبر", "No news")) : box(L("مفيش سهم عدّى الفلتر", "No stock passes the filter"), "").replace("</section>", "")) + "</section>";
 }
 function openMoveCard(r) {
@@ -6519,7 +6521,7 @@ window.addEventListener("input", e => {
   if (e.target.validity.badInput || (e.target.value !== "" && !ok)) q.querySelector("[data-qout]").innerHTML = `<p>${L("اكتب رقم أكبر من صفر.", "Enter a number above zero.")}</p>`;
 }, true);
 function rowData(el) {
-  const t = askTicker(el); if (!t || el.matches(".acb")) return null;   /* كارت التجميع بيفضل كامل بالشارت، مش صف */
+  const t = askTicker(el); if (!t || el.matches(".acb,.prb")) return null;   /* كارت التجميع بيفضل كامل بالشارت، وكارت Pre Market بالخبر، مش صف */
   const btn = el.querySelector('[data-paper],[data-daylog$=":paper"]'), at = el.querySelector("[data-dayentry]")?.dataset.dayentry;
   const paper = !btn ? "" : btn.dataset.paper ? `data-paper="${esc(btn.dataset.paper)}"` : `data-daylog="${esc(btn.dataset.daylog)}"`;
   const plan = p => p && n(p.stop) > 0 && n(p.target) > 0 && n(p.entry) > 0 ? { e: n(p.entry), s: n(p.stop), t: n(p.target), loss: n(p.loss), gain: n(p.profit) } : null;   /* المبالغ هي نفس اللي الكارت بيعرضها */

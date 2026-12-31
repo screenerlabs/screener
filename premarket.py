@@ -99,6 +99,19 @@ def grade(p, rec, start):
             "sec": hot[:3]}
 
 
+def share(ps, recs, start):
+    """خبر جه مع سهم ومكتوب فيه تيكر سهم تاني في القايمة (أو نفس الشركة بتيكر تاني زي GOOG وGOOGL) بيتحسب للتاني كمان."""
+    every = {x["headline"]: x for r in recs.values() for x in r["items"]}
+    for p in ps:
+        rec = recs[p["t"]]
+        if any(is_news(p, x, start) for x in rec["items"]):
+            continue
+        twin = {x["headline"] for q in ps if q is not p and q["name"] == p["name"] for x in recs[q["t"]]["items"]}
+        have = {x["headline"] for x in rec["items"]}
+        rec["items"] = [x for h, x in every.items() if h not in have and is_news(p, x, start)
+                        and (h in twin or len(p["t"]) > 2 and re.search(rf"(?<!\w){re.escape(p['t'])}(?!\w)", h))] + rec["items"]
+
+
 def news_of(ps, start, delay=2.1):
     """Yahoo الأول، وinstnews بس للي لسه مفيش عليه خبر: كده الفحص بياخد نص الوقت."""
     recs = {}
@@ -109,6 +122,7 @@ def news_of(ps, start, delay=2.1):
             b = N.one(q["t"], delay, 5)
             rec = {"items": N.pick_active(q, rec["items"] + b["items"]), "failed": bool(rec.get("failed") or b.get("failed"))}
         recs[p["t"]] = rec
+    share(ps, recs, start)
     N.add_sec(recs, list(recs))
     return recs
 

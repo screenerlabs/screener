@@ -274,9 +274,10 @@ try {
     __set('mkt', 'US'); await wait(1200);
     const of = t => [...list.querySelectorAll('.prb')].find(c => c.querySelector('.tk .tk').textContent === t), c = t => ({ g: of(t)?.dataset.pre, text: of(t)?.innerText || '', note: of(t)?.querySelector('[data-prenote]')?.dataset.prenote });
     const out = { eg, order: [...list.querySelectorAll('.prb')].map(x => x.dataset.pre).join(''), a: c('PREA'), b: c('PREB'), q: c('PREQ'), html: !!of('PREA').querySelector('.prn b'), name: document.getElementById('stratSel').selectedOptions[0].text };
-    __set('minP', '20'); await wait(200); out.filt = list.querySelectorAll('.prb').length; __set('minP', '1'); localStorage.removeItem('bh.filt'); return out;
+    __set('minP', '20'); await wait(200); out.filt = list.querySelectorAll('.prb').length; __set('minP', '1'); out.tab = document.querySelector('.tab[data-k=dpre] .num').textContent;
+    of('PREB').querySelector('[data-preone]').click(); await wait(500); out.go = document.getElementById('stratSel').value; localStorage.removeItem('bh.filt'); return out;
   });
-  ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1, `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
+  ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);
   // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----

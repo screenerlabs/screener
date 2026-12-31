@@ -90,4 +90,10 @@ jobs:
       - name: Pre Market list with the news behind every grade
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
-        run: python3 ci/check_premarket.py
+        run: python3 ci/check_premarket.py premarket.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premarket
+          path: premarket.json
+          retention-days: 3

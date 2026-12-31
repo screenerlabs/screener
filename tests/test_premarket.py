@@ -66,6 +66,13 @@ class Grade(unittest.TestCase):
         self.assertIsNone(g({"items": [], "secFailed": True}))
         self.assertEqual(g({"items": [item("Veea completes acquisition")], "failed": True}), "A")
 
+    def test_a_headline_naming_two_stocks_counts_for_both(self):
+        ps = [{"t": "FCX", "name": "Freeport"}, {"t": "HBM", "name": "Hudbay Minerals"}, {"t": "GOOGL", "name": "Alphabet Inc."}, {"t": "GOOG", "name": "Alphabet Inc."}, {"t": "MSTR", "name": "Strategy Inc"}]
+        recs = {p["t"]: {"items": []} for p in ps}
+        recs["FCX"]["items"], recs["GOOGL"]["items"] = [item("Copper tariff lifts FCX, HBM")], [item("Alphabet unveils a new cloud strategy")]
+        P.share(ps, recs, START)
+        self.assertEqual([len(recs[p["t"]]["items"]) for p in ps], [1, 1, 1, 1, 0])
+
     def test_filings(self):
         f = lambda form, **k: {"items": [], "sec": [{"form": form, "filed": "2026-12-31", "at": "2026-12-31T11:00:00.000Z", "url": "", **k}]}
         self.assertEqual(g(f("424B5")), "A")
