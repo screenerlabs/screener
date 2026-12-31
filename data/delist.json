@@ -1,7 +1,7 @@
 {
 "checked": {
-"egx": "2026-12-31T22:37:00Z",
-"us": "2026-12-31T22:37:00Z"
+"egx": "2026-12-31T22:54:39Z",
+"us": "2026-12-31T22:54:39Z"
 },
 "days": 180,
 "egx": {
@@ -5568,6 +5568,19 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1321851/000110465926120676/tm2628531d1_6k.htm",
 "why": [
 "bid",
+"value"
+]
+},
+"SEGG": {
+"by": "2027-06-28",
+"date": "2026-12-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1673481/000149315226059134/form8-k.htm",
+"why": [
+"equity",
 "value"
 ]
 },
