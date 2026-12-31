@@ -27,6 +27,12 @@ assert.deepStrictEqual(rules({ type: 'long', market: 'US', ticker: 'WM', tv: tv(
 assert.deepStrictEqual(rules({ type: 'long', market: 'US', ticker: 'RPRX', tv: tv('RPRX'), plan: { stop: 60, target: 73.86 }, text: 'مفيش خبر' }), ['planMismatch']);
 assert.deepStrictEqual(rules({ type: 'long', market: 'US', ticker: 'RPRX', tv: tv('RPRX'), text: SES.replace('2026-12-22', '2026-12-21') + 'مفيش خبر' }), ['session']);
 
+// WULF، 30 ديسمبر: Most Active قال «مفيش خبر» والأخبار ما اتراجعتش
+const act = (ticker, text) => rules({ type: 'active', market: 'US', ticker, tv: tv(ticker), chart: { candles: 40, zones: 1 }, text });
+assert.deepStrictEqual(act('WULF', 'الخبر — مفيش خبر'), ['newsFalseNone']);
+assert.deepStrictEqual(act('RPRX', 'الخبر — مفيش خبر'), ['newsFalseNone']);
+assert.deepStrictEqual(act('WULF', 'الخبر — أخبار السهم ده لسه ما اتراجعتش'), []);
+
 // التفاصيل: خبر على اللوحة و«لا يوجد خبر» جوه، ودرجتين، وROE بـ33502%
 assert.deepStrictEqual(rules({ type: 'details', market: 'US', ticker: 'RPRX', score: 78, text: 'الدرجة المالية 87 من 100\nلا يوجد خبر حديث.' }), ['newsContradiction', 'scoreTwice']);
 assert.deepStrictEqual(rules({ type: 'details', market: 'EGX', ticker: 'ACAMD', text: 'العائد على حقوق الملكية ROE\n33502.6%' }), ['ratio']);

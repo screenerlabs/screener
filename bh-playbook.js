@@ -119,6 +119,15 @@
     product: { what: ["الشركة أعلنت منتج جديد أو براءة اختراع أو إصدار.", "The company announced a new product, patent or release."],
       move: ["التأثير غالباً محدود لحد ما يبان في المبيعات.", "Usually a limited effect until it shows in sales."],
       watch: ["الخبر فيه أرقام أو عملاء حقيقيين، ولا كلام دعاية.", "Whether it has numbers or real customers, or is just promotion."] },
+    insiderSale: { what: ["حد من إدارة الشركة أو كبار ملاكها باع أسهم من اللي معاه.", "An executive or a large holder of the company sold some of their own shares."],
+      move: ["كتير بيضغط على السعر كام يوم لأن السوق بيقراه قلة ثقة. بس الشركة نفسها ما باعتش أسهم، وعدد الأسهم ما زادش.", "It often weighs on the price for a few days because the market reads it as less confidence. The company itself sold nothing and the share count did not grow."],
+      watch: ["باع قد إيه من اللي معاه، والبيع كان بخطة متحددة قبلها (10b5-1) ولا قرار جديد.", "How much of their holding was sold, and whether it was a plan set earlier (10b5-1) or a new decision."] },
+    insiderBuy: { what: ["حد من إدارة الشركة أو كبار ملاكها اشترى أسهم بفلوسه.", "An executive or a large holder of the company bought shares with their own money."],
+      move: ["ممكن يدعم السعر لأن السوق بيقراه ثقة في الشركة.", "It can support the price because the market reads it as confidence."],
+      watch: ["المبلغ كبير بالنسبة له ولا رمزي، وفيه أكتر من واحد اشترى ولا لأ.", "Whether the amount is meaningful or symbolic, and whether more than one person bought."] },
+    debt: { what: ["الشركة بتستلف فلوس بسندات، مش بتبيع أسهم جديدة.", "The company is borrowing money with notes or bonds, not selling new shares."],
+      move: ["مفيش زيادة في عدد الأسهم، بس الديون والفوايد بتزيد. التأثير حسب حجم الدين والفلوس رايحة فين.", "The share count does not grow, but debt and interest do. The effect depends on the size of the debt and what the money is for."],
+      watch: ["سعر الفايدة وميعاد السداد، وحجم الدين بالنسبة لقيمة الشركة.", "The interest rate, the due date, and the size of the debt against the company's value."] },
     notNamed: { what: ["اسم الشركة دي مش مكتوب في العنوان. ممكن الخبر يكون عن شركة تانية أو عن القطاع كله.", "This company isn't named in the headline. The story may be about another company or the whole sector."],
       move: ["العنوان ده لوحده مش بيفسر حركة السهم.", "This headline alone doesn't explain the stock's move."],
       watch: ["دوّر على خبر أو إفصاح من الشركة نفسها.", "Look for news or a filing from the company itself."] },
@@ -137,6 +146,14 @@
   };
   const GENERIC = /^(the|inc|corp|corporation|company|co|ltd|limited|plc|lp|llc|sa|nv|ag|group|holdings?|new|first|american|united|global|international|national|general|class|common|stock)$/i;
   const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /* display only: these never change TYPES, so the Gainers pick and rank stay as they are.
+     debt = a notes or bonds sale with nothing about shares or converting into them */
+  const isDebt = t => /\b(notes|bonds|debentures)\b/i.test(t) && !/\b(convertible|exchangeable|shares?|stock|equity|warrants?|units)\b/i.test(t);
+  const WHO = "(?:insiders?|ceo|cfo|coo|cto|chairman|chairwoman|chair|president|directors?|founder|co-founder|executives?|officers?)";
+  const INSIDER = {
+    insiderSale: new RegExp("\\b" + WHO + "(?:['’]s)?\\b[^;:]{0,40}?\\b(?:sells?|sold|selling|dump(?:s|ed)|unload(?:s|ed)|(?:stock|shares?) sales?|sales? of (?:[\\w$.,]+ ){0,3}?(?:stock|shares))\\b", "i"),
+    insiderBuy: new RegExp("\\b" + WHO + "\\b[^;:]{0,20}?\\b(?:buys?|bought|purchase[sd]?)\\b[^;:]{0,40}?\\b(?:shares|stock)\\b", "i") };
+  const insiderKind = t => Object.keys(INSIDER).find(k => INSIDER[k].test(t)) || null;
   /* where this company is named in a headline: its ticker, or the first distinctive word of its name */
   function nameHits(title, o) {
     const w = String(o.name || "").split(/[^\p{L}\p{N}&]+/u).filter(x => x.length > 2 && !GENERIC.test(x))[0];
@@ -166,6 +183,8 @@
     const o = opt || {}, m = news && news.main; if (!m) return null;
     let kind = m.type, offer = null;
     const price = num(o.price), pc = num(o.prevClose), target = num(o.target), facts = [];
+    if (kind === "other") kind = insiderKind(String(m.title || "")) || kind;
+    if (kind === "offering" && isDebt(String(m.title || ""))) kind = "debt";
     if (kind === "merger") {
       const heads = [m].concat(news.items || []).filter((h, i, a) => h && h.type === "merger" && a.findIndex(x => x.title === h.title) === i);
       const roles = heads.map(h => dealRole(String(h.title || ""), o));
@@ -401,5 +420,5 @@
   const NEWS_AR = { bankruptcy: "إفلاس/شطب", offering: "طرح أسهم", legal: "قضية/تحقيق", merger: "استحواذ/اندماج", fda: "FDA/تجارب", earnings: "نتايج أعمال",
     guidance: "توقعات", contract: "عقد/شراكة", analyst: "محللين", product: "منتج", other: "خبر تاني" };
 
-  return { RULES, TYPES, IMPACT, newsRead, EXPLAIN, explain, orb, gapZones, gainers, gainersRank, confluence, target, buildPlan, bounceConfirmed, punch, punchRank, WHY_AR, NEWS_AR };
+  return { RULES, TYPES, IMPACT, newsRead, EXPLAIN, explain, isDebt, insiderKind, orb, gapZones, gainers, gainersRank, confluence, target, buildPlan, bounceConfirmed, punch, punchRank, WHY_AR, NEWS_AR };
 });

@@ -22,6 +22,8 @@ BOARD = "https://screenerlabs.github.io/screener/data/api/scan.json"
 PREOPEN = "https://screenerlabs.github.io/screener/data/api/scan_preopen.json"
 RATINGS = os.environ.get("NEWS_RATINGS") or ""      # ملف تقييمات Claude، لو الـworkflow لقاه
 GAINERS = {"minGap": 10.0, "minPrice": 1, "maxPrice": 20, "max": 25}   # نفس حدود كروت Gainers في bh-playbook.js
+# نفس شروط قايمة Most Active (RULES في bh-ma.js)، بهامش أوسع شوية: القايمة بتتغير مع كل فحص للوحة، والأخبار بتتجاب قبلها
+ACTIVE = {"minPrice": 2, "minDollar": 150e6, "minRel": 1.0, "minAbsChg": 3, "slack": 0.75, "max": 40, "items": 5}
 UA = {"User-Agent": "BessHawk screener (news field)"}
 YUA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}      # نفس هيدر الـworker
 DAYS = 7
@@ -108,25 +110,173 @@ def gainers():
     return out[:GAINERS["max"]]
 
 
-def yahoo_items(t, rows, now):
+def actives(stocks):
+    """أسهم Most Active من اللوحة المنشورة: اللي في الشروط الأول، وبعده القريب منها، والأعلى قيمة تداول الأول."""
+    num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) else 0
+    out = []
+    for s in stocks or []:
+        px = num(s.get("price"))
+        dollar = max(num(s.get("dollar20")), px * num(s.get("volume")))
+        near = min(dollar / ACTIVE["minDollar"], num(s.get("relVolume")) / ACTIVE["minRel"], abs(num(s.get("changePct"))) / ACTIVE["minAbsChg"])
+        if s.get("ticker") and px >= ACTIVE["minPrice"] and near >= ACTIVE["slack"]:
+            out.append((near < 1, -dollar, {"t": str(s["ticker"]).upper(), "name": s.get("name") or ""}))
+    return [p for *_, p in sorted(out, key=lambda x: x[:2])][:ACTIVE["max"]]
+
+
+GENERIC = re.compile(r"^(the|inc|corp|corporation|company|co|ltd|limited|plc|lp|llc|sa|nv|ag|group|holdings?|new|first|american|united|global|international|national|general|class|common|stock)$", re.I)
+
+
+def names_it(title, t, name):
+    """العنوان فيه تيكر السهم أو أول كلمة مميزة من اسمه (زي nameHits في bh-playbook.js). التيكر الحرف الواحد مش دليل."""
+    w = next((x for x in re.split(r"[^\w&]+", name or "") if len(x) > 2 and not GENERIC.match(x)), "")
+    return bool((w and re.search(rf"(?<!\w){re.escape(w)}(?!\w)", title, re.I))
+                or (len(t) > 1 and re.search(rf"(?<!\w){re.escape(t)}(?!\w)", title)))
+
+
+# خبر عن حدث حصل، مش رأي ولا مقارنة. بيرتّب العناوين بس، ومالوش أي تأثير على الاختيار أو الخطة
+EVENT = re.compile(
+    r"\b(offering|private placement|notes|bankruptcy|chapter 11|delist\w*|fraud|investigat\w+|probe|subpoena|lawsuit|sued|short report|recalls?|breach|halt\w*"
+    r"|acquir\w+|acquisition|merger|takeover|buyout|to buy|stake in|fda|cms|medicare|phase [123]|approv\w+|clearance|earnings|results|revenue|guidance|outlook"
+    r"|contract|awarded|partnership|deal|resign\w*|steps? down|appoint\w*|names? new|layoffs|downgrad\w+|upgrad\w+|buyback|repurchase|dividend|stock split|reverse split"
+    r"|s&p (?:500|midcap|smallcap)|nasdaq-100|russell|index inclusion|short seller"
+    r"|(?:insiders?|ceo|cfo|chairman|president|directors?|founder)(?:['’]s)?\b.{0,40}\b(?:sells?|sold|sales?|buys|bought|purchase[sd]?))\b", re.I)
+OPINION = re.compile(
+    r"\bvs\.?\s|\?|\b(better buy|prediction|worth investing|should you|time to buy|narrative|undervalued|overvalued|richer|millionaire|could be worth|here['’]s (?:what|why)|what to know"
+    r"|things? (?:investors|to)|takeaways|top analyst forecasts|featured highlights|price tag|looks like the|to own)\b", re.I)
+
+
+def pick_active(p, items):
+    """أحداث الشركة الأول (3 بالكتير)، وبعدها أحدث أخبارها، ثم مقالات الرأي، ثم اللي مش مسميها. من غير تكرار نفس العنوان."""
+    old = dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+    rows, seen, tier = [], [], {0: [], 1: [], 2: [], 3: []}
+    for x in sorted(items, key=lambda x: news_ratings.when(x["at"]) or old, reverse=True):
+        h = x["headline"]
+        w = words(h)
+        if any(w and len(w & s) / len(w | s) >= 0.5 for s in seen):
+            continue
+        seen.append(w)
+        k = 3 if not names_it(h, p["t"], p["name"]) else 2 if OPINION.search(h) else 0 if EVENT.search(h) and len(tier[0]) < 3 else 1
+        tier[k].append(x)
+    for k in tier:
+        rows += tier[k]
+    return rows[:ACTIVE["items"]]
+
+
+# بنود 8-K اللي بتتكتب على الكارت، والباقي روتيني (نشر عرض، مرفقات)
+ITEMS_8K = ("1.01", "1.02", "1.03", "1.05", "2.01", "2.02", "2.03", "2.04", "2.05", "2.06", "3.01", "3.02", "4.01", "4.02", "5.01", "5.02", "8.01")
+SEC_FORMS = re.compile(r"^(8-K|6-K|144|4|424B\d|S-1|S-3|S-3ASR|F-1|F-3|F-3ASR|SC TO-T|25|25-NSE)(/A)?$")
+SEC_DAYS, SEC_MAX = 7, 6
+
+
+def insider_trade(xml, cik):
+    """نموذج 4: البيع (S) والشراء (P) من السوق المفتوح بس. منح الأسهم والضرايب مش بيع ولا شراء = None."""
+    root = ET_XML.fromstring(xml)
+    if int(root.findtext("issuer/issuerCik") or 0) != int(cik):
+        return None                 # الشركة هنا هي المالك في شركة تانية
+    usd = {"S": 0.0, "P": 0.0}
+    for x in root.iter("nonDerivativeTransaction"):
+        code = x.findtext("transactionCoding/transactionCode")
+        if code in usd:
+            usd[code] += float(x.findtext("transactionAmounts/transactionShares/value") or 0) * float(x.findtext("transactionAmounts/transactionPricePerShare/value") or 0)
+    side = "S" if usd["S"] > usd["P"] else "P"
+    if not usd[side]:
+        return None
+    who = root.find("reportingOwner")
+    title = (who.findtext("reportingOwnerRelationship/officerTitle") or "").strip() if who is not None else ""
+    flag = lambda k: who is not None and str(who.findtext("reportingOwnerRelationship/" + k) or "").strip().lower() in ("1", "true")
+    return {"side": "sell" if side == "S" else "buy", "usd": round(usd[side]), "who": title[:60] or ("Director" if flag("isDirector") else "10% owner" if flag("isTenPercentOwner") else "")}
+
+
+def sec_rows(cik, recent, get, today):
+    """إفصاحات آخر أسبوع اللي ليها معنى على الكارت، الأحدث الأول."""
+    since, out = (today - dt.timedelta(days=SEC_DAYS)).isoformat(), []
+    for form, filed, at, items, acc, doc in zip(*(recent.get(k) or [] for k in ("form", "filingDate", "acceptanceDateTime", "items", "accessionNumber", "primaryDocument"))):
+        if filed < since or len(out) >= SEC_MAX:
+            break
+        if not SEC_FORMS.match(form):
+            continue
+        base = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/"
+        row = {"form": form, "filed": filed, "at": at, "url": base + doc}
+        if form.startswith("8-K"):
+            row["items"] = [i for i in (items or "").split(",") if i in ITEMS_8K]
+            if not row["items"]:
+                continue
+        elif form in ("4", "4/A"):
+            trade = insider_trade(get(base + doc.split("/")[-1]), cik)
+            if not trade:
+                continue
+            row.update(trade)
+        out.append(row)
+    return out
+
+
+def add_sec(tickers, names, get=None):
+    """إفصاحات SEC نفسها لأسهم Most Active، من غير ما نستنى موقع أخبار يكتب عنها. SEC ما ردتش = secFailed، مش «مفيش إفصاحات»."""
+    if get is None:
+        import delist_feed          # بيستورد الملف ده، فالاستيراد هنا مش فوق
+        get = delist_feed.sec_get
+    try:
+        cik = {str(v["ticker"]).upper(): v["cik_str"] for v in json.loads(get("https://www.sec.gov/files/company_tickers.json")).values()}
+    except Exception as e:
+        log(f"  SEC tickers failed: {str(e)[:60]}")
+        cik = None
+    n, bad, today = 0, 0, dt.datetime.now(ET).date()
+    for t in names:
+        rec = tickers[t]
+        try:
+            c = cik[t if t in cik else t.replace(".", "-")]
+            rec["sec"] = sec_rows(c, json.loads(get("https://data.sec.gov/submissions/CIK%010d.json" % int(c)))["filings"]["recent"], get, today)
+            n += len(rec["sec"])
+        except Exception:
+            rec["secFailed"] = True
+            bad += 1
+    log(f"  SEC filings: {n} for {len(names)} most active, failed for {bad}")
+
+
+def one_active(p, delay):
+    """أخبار سهم من Most Active من المصدرين مع بعض. مصدر واحد وقع = failed، عشان الكارت ما يقولش «مفيش خبر» من غير ما يتأكد."""
+    a, b = one(p["t"], delay, 5), one_gainer(p, 20)
+    items = pick_active(p, a["items"] + b["items"])
+    rec = {"items": items, "count": len(items), "newest": max((x["at"] for x in items), key=news_ratings.when, default=None),
+           "note": None, "name": p["name"]}
+    if a.get("failed") or b.get("failed"):
+        rec.update(failed=True, note=a["note"] if a.get("failed") else b["note"])
+    elif not items:
+        rec["note"] = a["note"]
+    return rec
+
+
+def yahoo_items(t, rows, now, days=4):
     """نفس فلتر أخبار كارت Gainers (dayNews في الـworker): مربوط بالسهم وعمره أقل من 4 أيام."""
     out = []
     for x in rows:
         at = x.get("providerPublishTime") or 0
         rel = x.get("relatedTickers")
-        if x.get("title") and (not rel or t in rel) and now - at < 4 * 86400:
+        if x.get("title") and (not rel or t in rel) and now - at < days * 86400:
             out.append({"at": dt.datetime.fromtimestamp(at, dt.timezone.utc).isoformat(), "headline": x["title"].strip(),
                         "source": x.get("publisher") or "", "link": x.get("link") or ""})
     return out
 
 
-def one_gainer(p):
+def yahoo_search(t, tries=3):
+    """Yahoo ساعات بيرد 200 بقايمة فاضية لسهم عليه أخبار (RBRK، 31 ديسمبر). القايمة بتيجي بالقديم والجديد، فالفاضية مش إجابة: نسأل تاني."""
+    for k in range(tries):
+        d = get_json(f"https://query{2 - k % 2}.finance.yahoo.com/v1/finance/search?q=" + urllib.parse.quote(t) + "&newsCount=20&quotesCount=0", ua=YUA)
+        if d.get("news"):
+            return d["news"]
+        time.sleep(1 + k)
+    return []
+
+
+def one_gainer(p, keep=3):
     """أخبار سهم من كروت Gainers، من نفس مصدر الكارت، عشان التقييم يبقى على نفس العنوان."""
     rec = {"items": [], "count": 0, "newest": None, "note": None, "name": p["name"], "gainer": True}
     try:
-        d = get_json("https://query2.finance.yahoo.com/v1/finance/search?q=" + urllib.parse.quote(p["t"]) + "&newsCount=8&quotesCount=0", ua=YUA)
-        items = yahoo_items(p["t"], d.get("news") or [], time.time())
-        rec.update(items=items[:3], count=len(items), newest=items[0]["at"] if items else None)
+        rows = yahoo_search(p["t"])
+        if not rows and keep > 3:       # Most Active: أسهم كبيرة، فالفاضي معناه إن المصدر ما ردش
+            raise ValueError("empty answer")
+        items = yahoo_items(p["t"], rows, time.time(), DAYS if keep > 3 else 4)      # كارت Most Active بيقول «آخر 7 أيام»
+        rec.update(items=items[:keep], count=len(items), newest=items[0]["at"] if items else None)
         if not items:
             rec["note"] = "no news in the last 4 days"
     except Exception as e:
@@ -135,13 +285,12 @@ def one_gainer(p):
     return rec
 
 
-def picks():
+def board():
     try:
-        d = get_json(BOARD, 30)
+        return get_json(BOARD, 30)
     except Exception as e:
         log(f"  board unavailable: {e}")
-        return []
-    return [p for p in (d.get("picks") or []) if p.get("t")]
+        return {}
 
 
 def attach_ratings(tickers, rated, old):
@@ -255,7 +404,7 @@ def market_news(old):
     return out
 
 
-def one(t, delay):
+def one(t, delay, most=3):
     rec = {"items": [], "count": 0, "newest": None, "note": None}
     try:
         d = get_json("https://www.instnews.net/api/news?tickers=" + urllib.parse.quote(t) + "&limit=5")
@@ -267,7 +416,7 @@ def one(t, delay):
                 continue
             keep.append(with_brief({"at": pub, "headline": (x.get("title") or (x.get("summary") or "")[:160]).strip(),
                                     "source": x.get("source") or "", "link": x.get("link") or ""}, x.get("summary")))
-        rec["items"] = keep[:3]
+        rec["items"] = keep[:most]
         rec["count"] = len(keep)
         rec["newest"] = keep[0]["at"] if keep else None
         if not keep:
@@ -288,7 +437,8 @@ def recover(tickers, old, again, wait=30, most=20):
     for t in bad:
         r = tickers[t] if down else again(t)
         if r.get("failed"):
-            items = [x for x in (((old or {}).get("tickers") or {}).get(t) or {}).get("items") or [] if fresh(x.get("at"))]
+            # مصدر واحد وقع والتاني رد: أخباره هي الأحدث
+            items = r.get("items") or [x for x in (((old or {}).get("tickers") or {}).get(t) or {}).get("items") or [] if fresh(x.get("at"))]
             r.update(items=items, count=len(items), newest=items[0]["at"] if items else None)
         tickers[t] = dict(r, name=tickers[t].get("name") or "")
     return bad, [t for t in bad if tickers[t].get("failed")]
@@ -328,28 +478,34 @@ def market_only():
 
 def main():
     lim = int(os.environ.get("NEWS_LIMIT") or 0)
-    ps = picks()
+    b = board()
+    ps = [p for p in (b.get("picks") or []) if p.get("t")]
+    acts = {p["t"]: p for p in actives(b.get("stocks"))}
     if lim:
         ps = ps[:lim]
     log(f"  picks: {len(ps)}")
     gs = gainers()
-    log(f"  gainers: {len(gs)}")
-    if not ps and not gs:
+    log(f"  gainers: {len(gs)} · most active: {len(acts)}")
+    if not ps and not gs and not acts:
         return 0
     delay = 2.1  # 30 طلب في الدقيقة
     out = {"generated_at": bh_session.iso(dt.datetime.now(ET)), "dataSession": bh_session.block("US", *bh_session.current("US")),
            "updated": dt.datetime.now(ET).isoformat(), "days": DAYS,
-           "sources": {"headlines": "instnews.net", "gainers": "Yahoo Finance", "egxMarket": "alborsaanews.com", "filings": "xoomar.com (8-K)"},
+           "sources": {"headlines": "instnews.net", "gainers": "Yahoo Finance", "mostActive": "instnews.net + Yahoo Finance", "egxMarket": "alborsaanews.com", "filings": "xoomar.com (8-K)"},
            "note": ("newest item only, with its time and source. An empty entry means the source returned nothing in the window, "
                     "not that nothing happened."),
            "tickers": {}}
     for i, p in enumerate(ps, 1):
         t = str(p["t"]).upper()
+        if t in acts:
+            continue               # بيتجاب تحت من المصدرين
         out["tickers"][t] = dict(one(t, delay), name=p.get("name") or "")
         if i % 15 == 0:
             log(f"  {i}/{len(ps)}")
+    for t, p in acts.items():
+        out["tickers"][t] = one_active(p, delay)
     old = read_old()
-    bad, still = recover(out["tickers"], old, lambda t: one(t, delay * 2))
+    bad, still = recover(out["tickers"], old, lambda t: one_active(acts[t], delay * 2) if t in acts else one(t, delay * 2))
     if bad:
         log(f"  source failed for {len(bad)}, still failed after a retry: {', '.join(still) or 'none'}")
     for g in gs:
@@ -358,7 +514,10 @@ def main():
         if had:                     # السهم في اللوحة وفي Gainers: خبر الكارتين الاتنين
             rec["items"] += [x for x in had["items"] if x["headline"] not in {y["headline"] for y in rec["items"]}]
             rec["count"] = len(rec["items"])
+            if had.get("failed"):
+                rec["failed"] = True
         out["tickers"][g["t"]] = rec
+    add_sec(out["tickers"], list(acts))
     got = sum(1 for v in out["tickers"].values() if v["count"])
     log(f"  tickers with news: {got} of {len(out['tickers'])}")
     out["market"] = market_news(old)
