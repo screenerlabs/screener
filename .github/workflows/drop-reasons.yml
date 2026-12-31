@@ -1,0 +1,57 @@
+name: Why stocks fell
+
+# ليه كل سهم نزل من قمته (drop_reasons.py). الناتج على فرع بيانات لوحده drop-data: كوميت واحد بيتبدّل كل مرة، عشان المستودع ما يكبرش.
+on:
+  schedule:
+    - cron: "25 22 * * 1-5"          # بعد إقفال أمريكا: كل الأسهم
+    - cron: "50 13-21 * * 1-5"       # وقت الجلسة: أسهم الحركة اللي لسه مالهاش ملف
+    - cron: "10 13 * * 0-4"          # بعد إقفال مصر
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: drop-reasons
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the published files
+        run: |
+          mkdir -p "$RUNNER_TEMP/drop"
+          if git ls-remote --exit-code origin refs/heads/drop-data >/dev/null; then
+            git fetch --depth 1 origin drop-data
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/drop"
+          else
+            echo "::notice::first run, no drop-data branch yet"
+          fi
+      # سوق وقع = ملفاته القديمة بتفضل بتاريخها، والتاني بينزل عادي، والرن بيبان أحمر
+      - name: Find why each stock fell
+        id: find
+        continue-on-error: true
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && '--us --egx' || github.event.schedule == '25 22 * * 1-5' && '--us' || github.event.schedule == '10 13 * * 0-4' && '--egx' || '--movers' }}
+        run: python3 drop_reasons.py "$RUNNER_TEMP/drop" $MODE
+      - name: Publish to the data branch
+        run: |
+          cd "$RUNNER_TEMP/drop"
+          if [ -z "$(ls -A .)" ]; then echo "::error::nothing to publish"; exit 1; fi
+          git init -q -b drop-data .
+          git config user.name screenerlabs
+          git config user.email 370407756+screenerlabs@users.noreply.github.com
+          git add -A
+          git commit -qm "drop reasons: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q --force "https://github.com/$GITHUB_REPOSITORY.git" drop-data
+        env:
+          TOKEN: ${{ github.token }}
+      - if: steps.find.outcome == 'failure'
+        run: exit 1

@@ -48,12 +48,16 @@ const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, t
 /* خبر شطب ثابت للسهم المرجعي: التحذير لازم يبان على الصف المقفول وعلى الكارت المفتوح */
 const DELIST = JSON.stringify({ checked: { us: new Date().toISOString() }, us: { [REF.ticker]: { level: 'risk', kind: 'notice', ex: 'Nasdaq', why: ['bid'], date: '2026-01-02', url: 'javascript:alert(1)', src: 'SEC 8-K' } }, egx: {} });
 
+/* ملف «ليه نزل من القمة» للسهم المرجعي: يوم بخبر طرح، ويوم من غير سبب، ولينك خطر لازم يترمي */
+const DROP = JSON.stringify({ t: REF.ticker, at: new Date().toISOString(), read: true, peak: { d: '2025-10-01', p: 9999 }, last: { d: '2025-12-30', p: 1 }, pct: -90, mkt: 4, sum: -30,
+  days: [{ d: '2025-11-03', c: -20, w: [{ k: 'filing', t: 'Fixture Announces Pricing of Public Offering of Common Stock', u: 'https://example.com/8k', s: 'SEC 8-K' }, { k: 'news', t: 'Fixture shares drop', u: 'javascript:alert(1)', s: 'Test' }] }, { d: '2025-12-01', c: -12, m: -1.6, w: [] }] });
+
 async function open(now) {
   const ctx = await browser.createBrowserContext();          // جهاز جديد: مفيش localStorage ولا نسخة محفوظة
   const p = await ctx.newPage();
   if (now) await p.evaluateOnNewDocument(t => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }, Date.parse(now));
   await p.setRequestInterception(true);
-  p.on('request', r => r.url().includes('/data/api/delist.json') ? r.respond({ contentType: 'application/json', body: DELIST }) : r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
+  p.on('request', r => r.url().includes(`/data/api/drops/us/${REF.ticker}.json`) ? r.respond({ contentType: 'application/json', body: DROP }) : r.url().includes('/data/api/delist.json') ? r.respond({ contentType: 'application/json', body: DELIST }) : r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
   const errs = [], navs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('framenavigated', f => { if (f === p.mainFrame()) navs.push(f.url()); });
@@ -187,6 +191,18 @@ try {
   ok(row && [REF.target, REF.stop].every(v => row.short.includes(Number(v).toFixed(2))) && row.paper && row.tv.includes('tradingview.com'), 'the row shows the published target and stop, the paper-trade button and the TradingView link');
   ok(row && row.open === 1 && row.kept && row.back === row.n, `tapping a row opens that stock alone, it survives a redraw, and back restores the list (${row && [row.open, row.kept, row.back]})`);
   ok(row && row.money === 'true,true', `the row's gain and loss are the card's own amounts (${row && row.money})`);
+  // ---- «ليه نزل من القمة؟»: ملخص واحد جوه التفاصيل بمصدره، واليوم اللي مالوش سبب بيتقال، ومفيش طلب قبل ما السهم يتفتح ----
+  const drop = await safeEval(a.p, async t => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), list = document.getElementById('list');
+    const el = [...list.querySelectorAll('.pick')].find(e => e.querySelector('span.tk').textContent.trim() === t);
+    el.querySelector('.qid').click(); await wait(800);
+    const b = [...list.querySelectorAll('.dropbox')].filter(e => e.getClientRects().length), out = { n: b.length, open: b[0]?.open, text: b[0]?.innerText || '', html: b[0]?.innerHTML || '' };
+    b[0].querySelector('.dpm').open = true; await wait(100); render(); await wait(300);
+    const again = [...list.querySelectorAll('.dropbox')].find(e => e.getClientRects().length); out.kept = !!again?.querySelector('.dpm[open]'); out.more = again?.innerText || '';
+    list.querySelector('.qback').click(); await wait(200); return out;
+  }, REF.ticker);
+  ok(drop && drop.n === 1 && drop.open && /بيع أسهم جديدة/.test(drop.text) && /يوم من غير سبب معلن/.test(drop.text), `the open card says why the stock fell, and says when no reason was found (${drop && drop.text.slice(0, 260)})`);
+  ok(drop && drop.kept && /ملقيناش سبب|S&P 500/.test(drop.more) && drop.html.includes('https://example.com/8k') && !/javascript:/.test(drop.html), 'the list of days survives a redraw, links to the filing and drops an unsafe link');
   // ---- علامة الخبر بتفتح الخبر وشرحه من غير ما تفتح الكارت، وقفل الصفقة بيسأل على السعر ----
   const act = await safeEval(a.p, async t => {
     const wait = () => new Promise(r => setTimeout(r, 200)), $ = id => document.getElementById(id), list = $('list');

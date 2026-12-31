@@ -44,6 +44,8 @@ MOVE = re.compile(r"\b(shares?|stock)\b.{0,40}\b(drop|fall|fell|slid|slide|sink|
 RISE = re.compile(r"\b(shares?|stock)\b.{0,40}\b(jump|soar|surg|ris(?:e|ing)|rally|rallies|climb|gain|up\b|higher|spik|skyrocket|pop)|(سهم|أسهم).{0,40}(يقفز|تقفز|يرتفع|ترتفع|يصعد|تصعد|صعود|ارتفاع)", re.I)      # خبر بيحكي عن طلوع مش سبب نزول
 LISTS = re.compile(r"\b(stocks (moving|to watch|making)|biggest movers|movers|top (gainers|losers)|\d+ stocks|premarket|pre-market session|52-week)\b", re.I)
 EG_FALL = re.compile(r"تراجع|يتراجع|تتراجع|هبوط|يهبط|تهبط|خسائر|يخسر|تخسر|نزيف|انخفاض|ينخفض|تنخفض|يفقد|تفقد")
+EG_KIND = (("capital", re.compile(r"زيادة رأس ?(?:ال)?مال|حقوق (?:ال)?اكتتاب|أسهم مجانية|تجزئة|خفض رأس")), ("earnings", re.compile(r"(أرباح|خسائر|إيرادات|مبيعات|نتائج).{0,60}(الربع|النصف|أشهر|شهور|العام المالي|خلال|20\d\d)")),
+           ("dividend", re.compile(r"توزيع(?:ات)?\b|كوبون")), ("deal", re.compile(r"استحواذ|تستحوذ|اندماج|تخارج")), ("mgmt", re.compile(r"استقالة|رئيس(?:ا|ًا) (?:تنفيذي|لمجلس)|تشكيل مجلس")))
 HEAD = re.compile(r"\b(announc\w*|report\w*|pric(?:es|ed|ing)|complet\w*|clos(?:es|ed|ing)|enter\w*|provid\w*|appoint\w*|receiv\w*|commenc\w*|launch\w*|sign\w*|updat\w*|results|agree\w*|offering|acqui\w*|names|declares|files|terminat\w*|withdraw\w*|resign\w*|transition\w*|regain\w*|guidance)\b", re.I)
 
 
@@ -378,6 +380,12 @@ def build(t, bars, div, hi52, mk, ctx):
     return out
 
 
+def capital_since(why, day):
+    """زيادة رأس مال أو أسهم مجانية بعد القمة: سعر السهم بيتعدّل، فجزء من النزول ممكن ما يبقاش خسارة. أحدث خبر."""
+    got = sorted((w for d, v in why.items() if d and d > day for w in v if w["k"] == "capital"), key=lambda w: w["at"])
+    return {k: v for k, v in got[-1].items() if k != "o"} if got else None
+
+
 def groups(all_bars, key):
     """أسهم نفس النشاط: الوسيط من غير السهم نفسه، ولازم 5 أسهم على الأقل."""
     by, mv = {}, {t: moves(b) for t, b in all_bars.items()}
@@ -514,12 +522,13 @@ def run_egx(out, now, only=None):
     posts = eg_archive(load(os.path.join(out, "cache", "egx-news.json")), now.date())
     save(os.path.join(out, "cache", "egx-news.json"), posts)
     names = D.egx_names()
-    sector = {}
+    sector, tv = {}, {}
     try:
-        body = json.dumps({"columns": ["name", "industry"], "range": [0, 500]}).encode()
+        body = json.dumps({"columns": ["name", "industry", "price_52_week_high", "price_52_week_high_date"], "range": [0, 500]}).encode()
         req = D.urllib.request.Request(D.TV, data=body, headers={"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"})
         with D.urllib.request.urlopen(req, timeout=25) as r:
-            sector = {x["d"][0]: x["d"][1] for x in json.loads(r.read())["data"]}
+            tv = {x["d"][0]: x["d"] for x in json.loads(r.read())["data"]}
+            sector = {t: x[1] for t, x in tv.items()}
     except Exception as e:
         log(f"  egx sectors: {str(e)[:60]}")
     got = charts(list(rows), "egx", now, ".CA")
@@ -548,9 +557,9 @@ def run_egx(out, now, only=None):
         d = session_of(w, sessions, "egx", move)
         t = D.egx_match(title, names)
         if t:
-            why.setdefault(t, {}).setdefault(d, []).append({"k": "news", "t": title[:240], "u": url, "s": N.EGX_SOURCE, "at": w.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": 1})
+            why.setdefault(t, {}).setdefault(d, []).append({"k": next((k for k, rx in EG_KIND if rx.search(title)), "news"), "t": title[:240], "u": url, "s": N.EGX_SOURCE, "at": w.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": 1})
         elif move and re.search(r"البورصة|مؤشر|EGX", title, re.I) and not N.EGX_SKIP.search(title):
-            market.setdefault(d, {"k": "market", "t": title[:240], "u": url, "s": N.EGX_SOURCE, "at": w.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": 5})
+            market[d] = {"k": "market", "t": title[:240], "u": url, "s": N.EGX_SOURCE, "at": w.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "o": 5}
     period, pday = groups(bars, sector)
     n = 0
     for t, b in bars.items():
@@ -561,7 +570,17 @@ def run_egx(out, now, only=None):
             if d and (mday.get(d) or 0) <= MK["egx"]["mkt"]:
                 mine.setdefault(d, []).append(m)
         doc = build(t, b, got[t][1], rows[t].get("week52High"), "egx", {"at": at, "read": t in names and bool(posts["rows"]), "median": median, "peers": period, "mday": mday.get, "pday": pday, "why": mine})
+        doc["cap"] = capital_since(why.get(t) or {}, doc["peak"]["d"])
         save(os.path.join(out, "egx", t + ".json"), doc)
+        n += 1
+    for t, s in rows.items():               # من غير شموع عند Yahoo: القمة وتاريخها من TradingView، وأخبار الشركة من غير ربط بأيام
+        px, x = s.get("price"), tv.get(t) or [None] * 4
+        if t in bars or not px or not x[2] or not x[3] or (only and t not in only):
+            continue
+        d = dt.datetime.fromtimestamp(x[3], MK["egx"]["tz"]).date().isoformat()
+        mine = sorted((w for k, v in (why.get(t) or {}).items() if k and k > d for w in v), key=lambda w: w["at"], reverse=True)[:3]
+        save(os.path.join(out, "egx", t + ".json"), {"t": t, "at": at, "nobars": True, "peak": {"d": d, "p": round(x[2], 4)}, "last": {"d": s.get("priceDate"), "p": px}, "pct": r1((px / x[2] - 1) * 100),
+             "mkt": r1(median(d, t)), "read": t in names, "cap": capital_since(why.get(t) or {}, d), "days": [], "posts": [{k: v for k, v in w.items() if k != "o"} for w in mine]})
         n += 1
     docs = [load(os.path.join(out, "egx", t + ".json")) for t in bars if not only or t in only]
     log(f"  egx: wrote {n}/{len(rows)} · archive {len(posts['rows'])} titles · peak mismatch {[d['t'] for d in docs if d.get('bad')]} · big drop days {sum(len(d['days']) for d in docs)}, with something found {sum(bool(x['w'] or x.get('m') or x.get('p')) for d in docs for x in d['days'])}")
