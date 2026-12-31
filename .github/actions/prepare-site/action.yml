@@ -59,6 +59,9 @@ runs:
         curl -fsSL "${LIVE}data/api/egx/others.json?t=$(date +%s)" -o "$L/others.json" || { echo "::notice::مفيش others.json على الحي"; rm -f "$L/others.json"; }
         mkdir -p "${{ inputs.site }}/data/api/egx"
         python3 keep_newest.py "${{ inputs.site }}/data/api/egx" "$L"
+        # نفس الحكاية لقايمة Pre Market: فحص مصري أو أمريكي بدأ بدري ما يرجّعهاش لورا
+        P=$(mktemp -d); curl -fsSL "${LIVE}data/api/premarket.json?t=$(date +%s)" -o "$P/premarket.json" || { echo "::notice::مفيش premarket.json على الحي"; rm -f "$P/premarket.json"; }
+        python3 keep_newest.py "${{ inputs.site }}/data/api" "$P"
 
     # شموع المصري كمان مش في الـmanifest: لو التشغيل بدأ من غير نسخة الموقع السابقة، بترجع من الحي قبل ما تتمسح منه
     - name: Keep the EGX candle files the page draws charts from
