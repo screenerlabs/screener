@@ -227,6 +227,15 @@ class Feed(unittest.TestCase):
         news_feed.add_sec(tickers := {"WULF": {"items": []}}, ["WULF"], down)
         self.assertEqual(tickers["WULF"], {"items": [], "secFailed": True})
 
+    def test_an_empty_yahoo_answer_is_asked_again_and_never_read_as_no_news(self):
+        row = {"title": "Rubrik wins", "providerPublishTime": dt.datetime.now().timestamp() - 60, "relatedTickers": ["RBRK"]}
+        p = {"t": "RBRK", "name": "Rubrik, Inc."}
+        with mock.patch.object(news_feed.time, "sleep"), mock.patch.object(news_feed, "get_json", side_effect=[{"news": []}, {"news": [row]}]):
+            self.assertEqual(news_feed.one_gainer(p, 20)["count"], 1)
+        with mock.patch.object(news_feed.time, "sleep"), mock.patch.object(news_feed, "get_json", return_value={"news": []}):
+            self.assertTrue(news_feed.one_gainer(p, 20)["failed"])
+            self.assertNotIn("failed", news_feed.one_gainer(p))
+
     def test_most_active_with_one_dead_source_keeps_the_other_and_says_so(self):
         at = dt.datetime.now(dt.timezone.utc).isoformat()
         good = {"items": [{"at": at, "headline": "TeraWulf CEO sells"}], "count": 1, "newest": at, "note": None}

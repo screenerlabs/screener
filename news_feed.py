@@ -258,12 +258,24 @@ def yahoo_items(t, rows, now):
     return out
 
 
+def yahoo_search(t, tries=3):
+    """Yahoo ساعات بيرد 200 بقايمة فاضية لسهم عليه أخبار (RBRK، 31 ديسمبر). القايمة بتيجي بالقديم والجديد، فالفاضية مش إجابة: نسأل تاني."""
+    for k in range(tries):
+        d = get_json(f"https://query{2 - k % 2}.finance.yahoo.com/v1/finance/search?q=" + urllib.parse.quote(t) + "&newsCount=20&quotesCount=0", ua=YUA)
+        if d.get("news"):
+            return d["news"]
+        time.sleep(1 + k)
+    return []
+
+
 def one_gainer(p, keep=3):
     """أخبار سهم من كروت Gainers، من نفس مصدر الكارت، عشان التقييم يبقى على نفس العنوان."""
     rec = {"items": [], "count": 0, "newest": None, "note": None, "name": p["name"], "gainer": True}
     try:
-        d = get_json("https://query2.finance.yahoo.com/v1/finance/search?q=" + urllib.parse.quote(p["t"]) + "&newsCount=8&quotesCount=0", ua=YUA)
-        items = yahoo_items(p["t"], d.get("news") or [], time.time())
+        rows = yahoo_search(p["t"])
+        if not rows and keep > 3:       # Most Active: أسهم كبيرة، فالفاضي معناه إن المصدر ما ردش
+            raise ValueError("empty answer")
+        items = yahoo_items(p["t"], rows, time.time())
         rec.update(items=items[:keep], count=len(items), newest=items[0]["at"] if items else None)
         if not items:
             rec["note"] = "no news in the last 4 days"
