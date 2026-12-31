@@ -1,7 +1,7 @@
 {
 "checked": {
-"egx": "2026-12-31T21:10:20Z",
-"us": "2026-12-31T21:10:20Z"
+"egx": "2026-12-31T21:30:58Z",
+"us": "2026-12-31T21:30:58Z"
 },
 "days": 180,
 "egx": {
@@ -1331,6 +1331,18 @@
 "value"
 ]
 },
+"BSEM": {
+"by": "2027-06-28",
+"date": "2026-12-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1658678/000119312526516394/bsem-20261230.htm",
+"why": [
+"bid"
+]
+},
 "BTAIQ": {
 "date": "2026-09-01",
 "ex": "Nasdaq",
@@ -2176,6 +2188,19 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1787518/000118518526004951/dfns8k102326.htm",
 "why": [
 "equity"
+]
+},
+"DLPN": {
+"by": "2027-06-28",
+"date": "2026-12-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1282224/000107997326001672/dlpn_8k.htm",
+"why": [
+"bid",
+"value"
 ]
 },
 "DOGZ": {
