@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T15:09:45Z",
+ "generated_at": "2026-12-31T15:28:58Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T15:09:45Z"
+  "fetchedAt": "2026-12-31T15:28:58Z"
  },
- "updated": "2026-12-31T10:09:45.929386-05:00",
+ "updated": "2026-12-31T10:28:58.482428-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -24,13 +24,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Veralto Corporation"
-  },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
   },
   "PAYO": {
    "items": [],
@@ -62,12 +55,49 @@
    "note": null,
    "name": "Chubb Limited"
   },
+  "WTRG": {
+   "items": [
+    {
+     "at": "2026-12-25T01:19:54+00:00",
+     "headline": "Essential Utilities Inc (A2A.F) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXeXRibjJxb0RubzVXOEpPTGljT2hMRTJucDlMRFZHQ1JLaUs2aHhHbU5ZbmNhdEdndFBmbUN4d3ZQdk81MHMtSDhPYVlSajlQU2tKeVVpWTk4WFBDbkZjdWhYMlNyTFFsdlE?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ده مش خبر، دي صفحة سعر السهم وآخر الأخبار على موقع رويترز. مفيهاش أي معلومة جديدة عن الشركة.",
+      "why_en": "This is not a story. It is the Reuters page for the share price and latest news, with no new information about the company.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T01:19:54+00:00",
+   "note": null,
+   "name": "Essential Utilities, Inc."
+  },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
+  },
   "YUM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
+  },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
   },
   "LLY": {
    "items": [
@@ -95,19 +125,43 @@
    "note": null,
    "name": "Eli Lilly and Company"
   },
-  "FAST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fastenal Company"
+  "RPRX": {
+   "items": [
+    {
+     "at": "2026-12-29T20:05:02+00:00",
+     "headline": "The Quarter Behind the Numbers: 3 Key Takeaways on Royalty Pharma",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/quarter-behind-numbers-3-key-takeaways-royalty-pharma",
+     "brief": "Key PointsRoyalty Receipts grew 12% during the first nine months of 2026.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال تحليلي بيراجع أرقام معلنة قبل كده لشركة رويالتي فارما: متحصلاتها زادت 12% في أول 9 شهور من 2026. مش إعلان نتايج جديدة.",
+      "why_en": "An analysis piece reviewing Royalty Pharma figures for a past period: Royalty Receipts grew 12% in the first nine months of 2026. It does not appear to be a new results release.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T20:05:02+00:00",
+   "note": null,
+   "name": "Royalty Pharma plc"
   },
-  "KIM": {
+  "UDR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
+   "name": "UDR, Inc."
+  },
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Maplebear Inc."
   },
   "KO": {
    "items": [
@@ -136,6 +190,13 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
+  "FAST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fastenal Company"
+  },
   "BAM": {
    "items": [],
    "count": 0,
@@ -143,26 +204,26 @@
    "note": "no news in the last 7 days",
    "name": "Brookfield Asset Management Ltd."
   },
-  "BILL": {
+  "CTRE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "CareTrust REIT, Inc."
   },
-  "FTV": {
+  "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
+   "name": "Brixmor Property Group Inc."
   },
-  "BUD": {
+  "BBVA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Anheuser-Busch InBev SA/NV"
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A."
   },
   "CURB": {
    "items": [],
@@ -171,19 +232,28 @@
    "note": "no news in the last 7 days",
    "name": "Curbline Properties Corp."
   },
-  "SPGI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "S&P Global Inc."
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+  "LIND": {
+   "items": [
+    {
+     "at": "2026-12-25T09:07:00+00:00",
+     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
+      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-25T09:07:00+00:00",
+   "note": null,
+   "name": "Lindblad Expeditions Holdings, Inc."
   },
   "AMH": {
    "items": [],
@@ -198,13 +268,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
-  },
-  "MOD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Modexus Solutions, Inc."
   },
   "VRTX": {
    "items": [
@@ -230,35 +293,26 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "DXCM": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+   "name": "BILL Holdings, Inc."
   },
-  "LIND": {
-   "items": [
-    {
-     "at": "2026-12-25T09:07:00+00:00",
-     "headline": "LIND Merger Notice: Lindblad Expeditions Shareholders are - GlobeNewswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOMDFzeFBPdGhGcE56bmo5SWI5T3lSeFRyR3hEeU5GUDhXNHl4MTV4TFFUMThDVEZaV21zbkh1amU0T1RVbl93cXJKWDQtaTNPbjRqbWMyUU5SUGxXNVNzanB2OG5kYlYtcDR1NkplcXdjNUtHTkQwUXlQaUhINHozMUE4b2tfVURtcDdtQ3Y1dnBSN3pBZHdxMFQzdHhVQXdXVzI5X1h6QVdZWThXYzVjMzVNRzFFMXB2VUVGTUo0dEtkRzNOZ2x0VEJiU2VBdGF2XzhQU29yLWhJUTVYZUwtNGh5cFdFanB0RlpnMktMSnFjVGlFQ0V2OFl4M1RMczA5V3pHWmxxamJWam9NMlBKMVVEbDRGa3gxNUFiU00xQVdoZE1JeV91TDhfd1hWRGJOb1hpOE5Qb2poT1dlZ0l0MHV3cmpKR2ZjTmREXzVHbC1kRGlUa29pRHV0THkwOG8?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "إعلان موجّه لمساهمي ليندبلاد بخصوص اندماج، وشكله دعاية من مكتب محاماة. العنوان مقطوع ومفيهوش تفاصيل عن الصفقة.",
-      "why_en": "A notice aimed at Lindblad shareholders about a merger; it looks like law-firm promotion. The headline is cut off and gives no deal terms.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T09:07:00+00:00",
-   "note": null,
-   "name": "Lindblad Expeditions Holdings, Inc."
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
   },
   "EPRT": {
    "items": [],
@@ -266,6 +320,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Essential Properties Realty Trust, Inc."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
   },
   "OKE": {
    "items": [
@@ -298,49 +366,6 @@
    "note": "no news in the last 7 days",
    "name": "Ventas, Inc."
   },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
-  "NWSA": {
-   "items": [
-    {
-     "at": "2026-12-31T11:16:50+00:00",
-     "headline": "News Corp updates on $1 billion stock repurchase program disclosure",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-stock-repurchase-program-disclosure-93CH-5108628"
-    },
-    {
-     "at": "2026-12-30T11:10:19+00:00",
-     "headline": "News Corp confirms ongoing $1 billion stock repurchase program",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-confirms-ongoing-1-billion-stock-repurchase-program-93CH-5107210",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "نيوز كورب بتأكد إن برنامج شراء أسهمها بمليار دولار لسه مستمر. العنوان بيقول إنه برنامج قايم، مش مبلغ جديد.",
-      "why_en": "News Corp confirms that its $1 billion share repurchase program is ongoing. The headline describes an existing program, not new money.",
-      "basis": "headline",
-      "at": "2026-12-30T21:11:51+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-31T11:16:50+00:00",
-   "note": null,
-   "name": "News Corporation"
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
   "PAYX": {
    "items": [
     {
@@ -365,12 +390,28 @@
    "note": null,
    "name": "Paychex, Inc."
   },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
+      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
   },
   "RDN": {
    "items": [],
@@ -400,12 +441,19 @@
    "note": "no news in the last 7 days",
    "name": "AMETEK, Inc."
   },
-  "OPCH": {
+  "NBIX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
+   "name": "Neurocrine Biosciences, Inc."
+  },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
   },
   "SHC": {
    "items": [],
@@ -414,13 +462,6 @@
    "note": "no news in the last 7 days",
    "name": "Sotera Health Company"
   },
-  "TEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
-  },
   "ECL": {
    "items": [],
    "count": 0,
@@ -428,40 +469,52 @@
    "note": "no news in the last 7 days",
    "name": "Ecolab Inc."
   },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
+  "ZBH": {
+   "items": [
+    {
+     "at": "2026-12-28T19:05:01+00:00",
+     "headline": "3 Takeaways on Zimmer Biomet's Costs, Margins, and Outlook",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/3-takeaways-zimmer-biomets-costs-margins-and-outlook",
+     "brief": "Key PointsZimmer Biomet raised full-year organic sales growth guidance to 3% to 3.5%.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي عن زيمر بايومت بيقول إن الشركة رفعت توقعها لنمو المبيعات في السنة كلها لـ3% إلى 3.5%. ده إيجابي، بس المقال تلخيص ومش إعلان جديد من الشركة.",
+      "why_en": "An analysis piece says Zimmer Biomet raised its full-year organic sales growth guidance to 3% to 3.5%. That is positive, but the piece is a recap, not a new company announcement.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "more_ar": "المقال بيراجع تكاليف زيمر بايومت وهوامش ربحها وتوقعاتها. أهم نقطة في الملخص إن الشركة رفعت توقعها للنمو العضوي للمبيعات في السنة كلها لـ3% إلى 3.5%. النمو العضوي يعني نمو الشغل نفسه من غير تأثير شراء شركات تانية. رفع التوقعات غالبًا علامة إن الشغل ماشي أحسن من اللي الإدارة كانت شايفاه. الملخص ما قالش التوقع القديم كان كام، ولا الرفع حصل إمتى، ولا تفاصيل التكاليف.",
+      "more_en": "The article reviews Zimmer Biomet's costs, margins and outlook. The main point in the brief is that the company raised its full-year organic sales growth guidance to 3% to 3.5%. Organic growth means growth of the business itself, without the effect of buying other companies. Raising guidance usually signals that business is going better than management had expected. The brief does not give the old guidance, say when it was raised, or give details on costs.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T19:05:01+00:00",
+   "note": null,
+   "name": "Zimmer Biomet Holdings, Inc."
   },
-  "INVH": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Invitation Homes Inc."
+   "name": "Halozyme Therapeutics, Inc."
   },
-  "REG": {
+  "EPD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
+   "name": "Enterprise Products Partners L.P."
   },
-  "PFGC": {
+  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "ASB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Associated Banc-Corp"
+   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [
@@ -494,19 +547,40 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "PM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Philip Morris International Inc."
-  },
   "BNY": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Bank of New York Mellon Corporation"
+  },
+  "TEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TE Connectivity plc"
+  },
+  "HST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Host Hotels & Resorts, Inc."
+  },
+  "ARMK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Aramark"
+  },
+  "NNN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NNN REIT, Inc."
   },
   "AXTA": {
    "items": [],
@@ -515,12 +589,12 @@
    "note": "no news in the last 7 days",
    "name": "Axalta Coating Systems Ltd."
   },
-  "WEC": {
+  "ASB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
+   "name": "Associated Banc-Corp"
   },
   "CHD": {
    "items": [],
@@ -536,12 +610,19 @@
    "note": "no news in the last 7 days",
    "name": "Cenovus Energy Inc."
   },
-  "VNOM": {
+  "INVH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Viper Energy, Inc."
+   "name": "Invitation Homes Inc."
+  },
+  "WPC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "W. P. Carey Inc."
   },
   "CUZ": {
    "items": [],
@@ -550,12 +631,65 @@
    "note": "no news in the last 7 days",
    "name": "Cousins Properties Incorporated"
   },
+  "GGG": {
+   "items": [
+    {
+     "at": "2026-12-29T22:15:00+00:00",
+     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "جراكو أعلنت عن مكالمة نتايج الربع الرابع من 2026. ده إعلان ميعاد بس، ومفيهوش أرقام.",
+      "why_en": "Graco announced its conference call for fourth-quarter 2026 results. This is only a scheduling notice, with no figures.",
+      "basis": "headline",
+      "at": "2026-12-30T17:12:18+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T22:15:00+00:00",
+   "note": null,
+   "name": "Graco Inc."
+  },
+  "CZR": {
+   "items": [
+    {
+     "at": "2026-12-24T17:39:00+00:00",
+     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
+      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
+      "basis": "headline",
+      "at": "2026-12-28T21:11:20+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-24T17:39:00+00:00",
+   "note": null,
+   "name": "Caesars Entertainment, Inc."
+  },
   "HOMB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Home BancShares, Inc."
+  },
+  "PEG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Public Service Enterprise Group Incorporated"
   },
   "MDLZ": {
    "items": [],
@@ -571,33 +705,19 @@
    "note": "no news in the last 7 days",
    "name": "Duke Energy Corporation"
   },
-  "EVRG": {
+  "DOC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Evergy, Inc."
+   "name": "Healthpeak Properties, Inc."
   },
-  "CCEP": {
+  "REXR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Coca-Cola Europacific Partners PLC"
-  },
-  "SN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SharkNinja, Inc."
-  },
-  "CTRE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CareTrust REIT, Inc."
+   "name": "Rexford Industrial Realty, Inc."
   },
   "VNT": {
    "items": [],
@@ -620,12 +740,12 @@
    "note": null,
    "name": "American Water Works Company, Inc."
   },
-  "UDR": {
+  "SN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
+   "name": "SharkNinja, Inc."
   },
   "HDB": {
    "items": [],
@@ -633,56 +753,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
-  },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2026-12-25T01:19:54+00:00",
-     "headline": "Essential Utilities Inc (A2A.F) | Stock Price & Latest News - Reuters",
-     "source": "Reuters_Business",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXeXRibjJxb0RubzVXOEpPTGljT2hMRTJucDlMRFZHQ1JLaUs2aHhHbU5ZbmNhdEdndFBmbUN4d3ZQdk81MHMtSDhPYVlSajlQU2tKeVVpWTk4WFBDbkZjdWhYMlNyTFFsdlE?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ده مش خبر، دي صفحة سعر السهم وآخر الأخبار على موقع رويترز. مفيهاش أي معلومة جديدة عن الشركة.",
-      "why_en": "This is not a story. It is the Reuters page for the share price and latest news, with no new information about the company.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-25T01:19:54+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
-  },
-  "AVAH": {
-   "items": [
-    {
-     "at": "2026-12-29T10:48:03+00:00",
-     "headline": "Aveanna Healthcare Holdings shares are trading higher after the company announced its inclusion in the S&P SmallCap 600 Index from January 5, 2027.",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/quote/AVAH"
-    },
-    {
-     "at": "2026-12-28T22:24:49+00:00",
-     "headline": "Aveanna Healthcare Will Replace Centerspace In The S&P SmallCap 600 Effective Prior To The Opening Of Trading On Tuesday, January 5",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64468697/aveanna-healthcare-will-replace-centerspace-s-p-smallcap-600-effective-prior-opening-trading-tuesday"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-29T10:48:03+00:00",
-   "note": null,
-   "name": "Aveanna Healthcare Holdings Inc."
-  },
-  "ALH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Alliance Laundry Holdings Inc."
   },
   "FCX": {
    "items": [
@@ -756,6 +826,14 @@
    "name": "Phaos Technology Holdings (Caym",
    "gainer": true
   },
+  "WTF": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Waton Financial Limited",
+   "gainer": true
+  },
   "TONX": {
    "items": [
     {
@@ -771,12 +849,12 @@
    "name": "TON Strategy Company",
    "gainer": true
   },
-  "LICN": {
+  "JEM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Lichen International Limited",
+   "name": "707 Cayman Holdings Limited",
    "gainer": true
   },
   "TGB": {
@@ -787,27 +865,45 @@
    "name": "Trekor Metals Limited",
    "gainer": true
   },
-  "JEM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "707 Cayman Holdings Limited",
-   "gainer": true
-  },
-  "OMSW": {
+  "DFLI": {
    "items": [
     {
-     "at": "2026-12-28T13:30:00+00:00",
-     "headline": "Ohmyswift Limited Announces Share Consolidation",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
+     "at": "2026-12-30T19:12:37+00:00",
+     "headline": "Top Midday Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-191237918.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "دي قايمة بأكتر الأسهم طلوعًا في نص اليوم. الجزء المفتوح بيذكر إن محكمة في نيفادا رفضت طلب من مؤثر في قضية تخص دراجون فلاي، والباقي مقفول.",
+      "why_en": "This is a list of midday gainers. The open part says a Nevada court denied an influencer's motion, according to Dragonfly; the rest is behind a paywall.",
+      "basis": "headline",
+      "at": "2026-12-30T21:11:51+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-30T12:30:00+00:00",
+     "headline": "Dragonfly Energy Prevails in Key Court Ruling as Will Prowse's Anti-SLAPP Motion Is Denied",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/technology/articles/dragonfly-energy-prevails-key-court-123000245.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "محكمة في نيفادا رفضت طلب يوتيوبر إنه يقفل بدري قضية دراجون فلاي ضده عن كلامه على بطارياتها. القضية هتكمل ولسه مفيش حكم نهائي.",
+      "why_en": "A Nevada court refused a YouTuber's bid to end early Dragonfly's lawsuit over claims about its batteries. The case goes on, with no final ruling yet.",
+      "basis": "article",
+      "at": "2026-12-30T17:12:18+00:00",
+      "more_ar": "دراجون فلاي رافعة قضية على ويل براوز، وبتقول إن فيديوهاته عن بطاريات باتل بورن مضللة. هو طلب قفل القضية بقانون بيحمي حرية الرأي، والمحكمة رفضت. القاضي شاف إن الشركة قدمت أدلة مبدئية بتبين احتمال إنها تكسب. ده ممكن يساعد سمعة المنتج، بس المحكمة اعتبرت أدلة الشركة صحيحة في المرحلة دي بس. المصدر بيان من الشركة نفسها، والجزء اللي قريناه مش بيذكر مبلغ تعويض.",
+      "more_en": "Dragonfly is suing Will Prowse, saying his videos about its Battle Born batteries were misleading. He asked to end the case under a law protecting free speech, and the court refused. It found the company had shown early evidence that it could win. This may help the product's reputation, but the court accepted the company's evidence as true only for this stage. The source is the company's own statement, and the part we read gives no damages amount.",
+      "about": "company"
+     }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-28T13:30:00+00:00",
+   "count": 2,
+   "newest": "2026-12-30T19:12:37+00:00",
    "note": null,
-   "name": "Ohmyswift Limited",
+   "name": "Dragonfly Energy Holdings Corp",
    "gainer": true
   },
   "INBS": {
@@ -829,6 +925,29 @@
    "newest": "2026-12-31T13:46:35+00:00",
    "note": null,
    "name": "Intelligent Bio Solutions Inc.",
+   "gainer": true
+  },
+  "LICN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lichen International Limited",
+   "gainer": true
+  },
+  "OMSW": {
+   "items": [
+    {
+     "at": "2026-12-28T13:30:00+00:00",
+     "headline": "Ohmyswift Limited Announces Share Consolidation",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:30:00+00:00",
+   "note": null,
+   "name": "Ohmyswift Limited",
    "gainer": true
   },
   "SQNS": {
@@ -954,7 +1073,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T15:13:20Z"
+   "checked": "2026-12-31T15:32:13Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1119,7 +1238,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T15:13:20Z"
+   "checked": "2026-12-31T15:32:13Z"
   }
  }
 }
