@@ -210,10 +210,17 @@ try {
     list.querySelector('[data-snapback]').click(); await wait(); paper.back = list.querySelectorAll('.snap .q').length;
     document.querySelector('.tab[data-k=trades]').click(); await wait();
     const btn = () => list.querySelector('[data-tclose]');
-    // تصحيح سعر دخول صفقة مفتوحة
+    // تعديل صفقة مفتوحة زي ما اتنفذت: دخول تحت ستوب الخطة بيترفض لحد ما الستوب يتغير أو يتمسح، والعدد بيتعدل
     const rows = () => JSON.parse(localStorage.getItem('bh.db.trades')), id = Object.keys(rows())[0];
     list.querySelector('[data-tentry]').click(); await wait(); put(String(plan)); okb().click(); await wait();
     paper.fixed = { entry: rows()[id].entry, card: !!rows()[id].card, shut: !sheet.open };
+    const set = (i, v) => { $(i).value = v; $(i).dispatchEvent(new Event('input', { bubbles: true })); };
+    const low = +(saved[0].stop * 0.98).toFixed(2);
+    list.querySelector('[data-tentry]').click(); await wait(); set('paPx', String(low)); set('paSh', '300');
+    paper.off = { refused: okb().disabled, low };
+    set('paSt', ''); paper.off.ok = !okb().disabled; set('paSh', '0'); paper.off.zero = okb().disabled; set('paSh', '٣٠٠'); okb().click(); await wait();
+    { const z = rows()[id]; Object.assign(paper.off, { entry: z.entry, shares: z.shares, stop: z.stop, target: z.target === saved[0].target, card: !!z.card, shut: !sheet.open, open: z.status }); }
+    list.querySelector('[data-tentry]').click(); await wait(); set('paPx', String(plan)); set('paSt', String(saved[0].stop)); okb().click(); await wait(); paper.off.back = rows()[id].stop === saved[0].stop;
     btn().click(); await wait();
     const asked = sheet.open && !!btn(), type = v => { $('clPx').value = v; $('clPx').dispatchEvent(new Event('input', { bubbles: true })); };
     type(''); $('sheetBody').querySelector('[data-tcloseok]').click(); await wait();
@@ -239,6 +246,7 @@ try {
   ok(pt && pt.gone, 'closing the trade takes its card off My list and keeps its record');
   ok(pt && pt.card && pt.card.text.includes(Number(REF.target).toFixed(2)) && pt.card.chart > 5 && pt.card.tv && !pt.card.live && !pt.card.rows, `tapping it opens the frozen card (${pt && pt.card && [pt.card.chart, pt.card.live, pt.card.rows]})`);
   ok(pt && pt.fixed && pt.fixed.entry === pt.plan && pt.fixed.card && pt.fixed.shut, `the entry of an open paper trade can be corrected and keeps its card (${pt && JSON.stringify(pt.fixed)})`);
+  ok(pt && pt.off && pt.off.refused && pt.off.ok && pt.off.zero && pt.off.entry === pt.off.low && pt.off.shares === 300 && pt.off.stop === null && pt.off.target && pt.off.card && pt.off.shut && pt.off.open === 'open' && pt.off.back, `an open paper trade can be edited to what really happened: entry under the plan's stop, share count, no stop (${pt && JSON.stringify(pt.off)})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
   // ---- مود «تجميع» (المصري بس): الكارت بخطته ونتيجة الاختبار مكتوبة عليه، والصفقة الورقية بتتحسب على السعر المكتوب وبتبان في صفقات المود بس ----
