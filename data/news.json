@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T17:09:53Z",
+ "generated_at": "2026-12-31T17:24:40Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T17:09:53Z"
+  "fetchedAt": "2026-12-31T17:24:40Z"
  },
- "updated": "2026-12-31T12:09:53.406422-05:00",
+ "updated": "2026-12-31T12:24:40.534604-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -25,12 +25,12 @@
    "note": "no news in the last 7 days",
    "name": "Veralto Corporation"
   },
-  "MPLX": {
+  "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "MPLX LP"
+   "name": "Payoneer Global Inc."
   },
   "CB": {
    "items": [
@@ -54,6 +54,13 @@
    "newest": "2026-12-29T19:36:23+00:00",
    "note": null,
    "name": "Chubb Limited"
+  },
+  "MPLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MPLX LP"
   },
   "WTRG": {
    "items": [
@@ -84,13 +91,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
-  },
-  "KIM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
   },
   "RPRX": {
    "items": [
@@ -130,39 +130,70 @@
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
   },
-  "FAST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fastenal Company"
-  },
   "KO": {
    "items": [
     {
      "at": "2026-12-28T23:47:00+00:00",
      "headline": "Coca-Cola CEO says the quiet part out loud about prices - TheStreet",
      "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HdnJBWEVfTVptNVZHTlZ5S0tCQW5PbHB1X282ejZ4aEUwQ2FUY2hqbXJMa3FiVFFTT2h1aXBZeUl4ZXZTUUgwWWdZd2FLWEd2UDZOcklTRzVjSHlCSWU1YWZlbmlxdkJQSWVLUVRB?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HdnJBWEVfTVptNVZHTlZ5S0tCQW5PbHB1X282ejZ4aEUwQ2FUY2hqbXJMa3FiVFFTT2h1aXBZeUl4ZXZTUUgwWWdZd2FLWEd2UDZOcklTRzVjSHlCSWU1YWZlbmlxdkJQSWVLUVRB?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "العنوان بيقول إن رئيس كوكاكولا اتكلم بصراحة عن الأسعار، لكن مش بيقول قال إيه.",
+      "why_en": "The headline says Coca-Cola's CEO spoke openly about prices, but it does not say what was said.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-28T15:56:40+00:00",
      "headline": "Freedom Broker Maintains Hold on Coca-Cola, Raises Price Target to $97",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64454089/freedom-broker-maintains-hold-coca-cola-raises-price-target-97",
-     "brief": "Freedom Broker analyst Georgy Vashchenko maintains Coca-Cola (NYSE:KO) with a Hold and raises the price target from $89 to $97."
+     "brief": "Freedom Broker analyst Georgy Vashchenko maintains Coca-Cola (NYSE:KO) with a Hold and raises the price target from $89 to $97.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "فريدوم بروكر رفعت السعر المستهدف لكوكاكولا من 89 لـ97 دولار، وسابت التقييم على احتفاظ.",
+      "why_en": "Freedom Broker raised its Coca-Cola price target from $89 to $97 and kept its Hold rating.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "السعر المستهدف هو تقدير المحلل لسعر السهم في المستقبل، ومش وعد ولا نتيجة من الشركة. المحلل رفع التقدير، لكنه ساب التقييم على احتفاظ، وده تقييم محايد. عشان كده التأثير غالبًا محدود. الملخص مش بيقول سبب الرفع.",
+      "more_en": "A price target is an analyst's estimate of a future share price. It is not a promise or a company result. The estimate went up, but the rating stayed at Hold, which is neutral, so the effect is usually limited. The summary does not give the reason for the increase.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-28T15:50:53+00:00",
      "headline": "Coca-Cola stock price target raised to $97 by Freedom Broker on revised estimates",
      "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/cocacola-stock-price-target-raised-to-97-by-freedom-broker-on-revised-estimates-93CH-5104834"
+     "link": "https://www.investing.com/news/analyst-ratings/cocacola-stock-price-target-raised-to-97-by-freedom-broker-on-revised-estimates-93CH-5104834",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "فريدوم بروكر رفعت السعر المستهدف لكوكاكولا لـ97 دولار بعد ما عدلت توقعاتها.",
+      "why_en": "Freedom Broker raised its Coca-Cola price target to $97 after revising its estimates.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "السعر المستهدف هو تقدير المحلل لسعر السهم في المستقبل، ومش وعد ولا نتيجة من الشركة. العنوان بيقول إن الرفع جه بعد تعديل التوقعات، يعني المحلل غير حساباته عن الشركة. مش واضح من العنوان إيه اللي اتغير في التوقعات بالظبط.",
+      "more_en": "A price target is an analyst's estimate of a future share price. It is not a promise or a company result. The headline says the increase followed revised estimates, meaning the analyst changed the numbers used for the company. It does not say exactly what changed.",
+      "about": "company"
+     }
     }
    ],
    "count": 3,
    "newest": "2026-12-28T23:47:00+00:00",
    "note": null,
    "name": "The Coca-Cola Company"
+  },
+  "FAST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fastenal Company"
   },
   "WEC": {
    "items": [],
@@ -178,26 +209,19 @@
    "note": "no news in the last 7 days",
    "name": "CareTrust REIT, Inc."
   },
-  "SPGI": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "S&P Global Inc."
-  },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
   "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
+  },
+  "SPGI": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "S&P Global Inc."
   },
   "VRTX": {
    "items": [
@@ -260,19 +284,26 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
+  },
+  "CURB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Curbline Properties Corp."
+  },
   "DXCM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
-  },
-  "O": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Realty Income Corporation"
   },
   "REG": {
    "items": [],
@@ -288,12 +319,19 @@
    "note": "no news in the last 7 days",
    "name": "Performance Food Group Company"
   },
-  "VTR": {
+  "MOD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ventas, Inc."
+   "name": "Modexus Solutions, Inc."
+  },
+  "O": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Realty Income Corporation"
   },
   "SAP": {
    "items": [],
@@ -301,6 +339,34 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "SAP SE"
+  },
+  "RDN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Radian Group Inc."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
+  },
+  "VTR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ventas, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
   },
   "GMAB": {
    "items": [
@@ -332,19 +398,12 @@
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
   },
-  "RDN": {
+  "AM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
+   "name": "Antero Midstream Corporation"
   },
   "OKE": {
    "items": [
@@ -369,27 +428,6 @@
    "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
    "name": "ONEOK, Inc."
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
-  "WMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
-  },
-  "PAYX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
   },
   "ZBH": {
    "items": [
@@ -417,12 +455,12 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "HALO": {
+  "NBIX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
+   "name": "Neurocrine Biosciences, Inc."
   },
   "OPCH": {
    "items": [],
@@ -430,6 +468,69 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sotera Health Company"
+  },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
+  },
+  "PAYX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Paychex, Inc."
+  },
+  "ECL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ecolab Inc."
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "BALL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ball Corporation"
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "EPRT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Essential Properties Realty Trust, Inc."
+  },
+  "CUZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cousins Properties Incorporated"
   },
   "ASB": {
    "items": [],
@@ -462,41 +563,6 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "BALL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ball Corporation"
-  },
-  "NNN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NNN REIT, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
-  },
-  "ECL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
-  },
   "CHD": {
    "items": [],
    "count": 0,
@@ -511,19 +577,19 @@
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
   "ARMK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Aramark"
+  },
+  "NNN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NNN REIT, Inc."
   },
   "ELS": {
    "items": [],
@@ -538,13 +604,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
-  },
-  "TEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
   },
   "SSNC": {
    "items": [
@@ -561,6 +620,13 @@
    "note": null,
    "name": "SS&C Technologies Holdings, Inc."
   },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
   "INVH": {
    "items": [],
    "count": 0,
@@ -574,27 +640,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Enterprise Products Partners L.P."
-  },
-  "WPC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "W. P. Carey Inc."
-  },
-  "HOMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
-  },
-  "LYV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Live Nation Entertainment, Inc."
   },
   "CZR": {
    "items": [
@@ -619,6 +664,57 @@
    "note": null,
    "name": "Caesars Entertainment, Inc."
   },
+  "HOMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Home BancShares, Inc."
+  },
+  "LYV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Live Nation Entertainment, Inc."
+  },
+  "TEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TE Connectivity plc"
+  },
+  "GGG": {
+   "items": [
+    {
+     "at": "2026-12-29T22:15:00+00:00",
+     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "جراكو أعلنت عن مكالمة نتايج الربع الرابع من 2026. ده إعلان ميعاد بس، ومفيهوش أرقام.",
+      "why_en": "Graco announced its conference call for fourth-quarter 2026 results. This is only a scheduling notice, with no figures.",
+      "basis": "headline",
+      "at": "2026-12-30T17:12:18+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T22:15:00+00:00",
+   "note": null,
+   "name": "Graco Inc."
+  },
+  "WPC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "W. P. Carey Inc."
+  },
   "MDLZ": {
    "items": [],
    "count": 0,
@@ -640,6 +736,78 @@
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
   },
+  "COLB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Columbia Banking System, Inc."
+  },
+  "DUK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Duke Energy Corporation"
+  },
+  "AME": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AMETEK, Inc."
+  },
+  "VNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vontier Corporation"
+  },
+  "AWK": {
+   "items": [
+    {
+     "at": "2026-12-28T21:55:00+00:00",
+     "headline": "American Water Charitable Foundation Announces Final Wave of 2026 State Strategic Impact Grants in Virginia Totaling $28,000 - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPT0ZnWHFGMEdRazRKSFZMemtSQUxjMktia01XeEhHYWY5cEstZkh2cV9KclZtSlNNNTk5Y0JIeHFvTzltaXZQX2g3MXJwOTlZQjVEdmRZN2hITUtWQTd2LTFhWkRnSjVybVZiU3dPbVphLTdsVVRkNUNoem5GQ191ZWtqM2NfY01rQlc4OW5xelNScTRpVkkta0ZiYzlFMUVkMlE3bWNiTWZPdHB6LXZySkFmeHlJV3NnLTdyRVRwZ2J1VWx5WkhkYzloZ09CZlg4YkQwVkx4ckcyamRLN3JwWjdQTlFLOXJqSXFCY1M3TE9rM2tmR2pWS0RfcENfSE9RM1VVWnVEZmFLeklw?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المؤسسة الخيرية التابعة للشركة قدمت منح في فرجينيا بإجمالي 28 ألف دولار. مبلغ صغير ومالوش تأثير على قيمة الشركة.",
+      "why_en": "The company's charitable foundation gave grants in Virginia totaling $28,000. The amount is small and does not affect the company's value.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:55:00+00:00",
+   "note": null,
+   "name": "American Water Works Company, Inc."
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "FR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "First Industrial Realty Trust, Inc."
+  },
+  "NTST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NETSTREIT Corp."
+  },
   "SN": {
    "items": [],
    "count": 0,
@@ -653,33 +821,88 @@
      "at": "2026-12-31T16:12:34+00:00",
      "headline": "Wells Fargo Downgraded Freeport and Its Chairman Filed to Sell",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-downgraded-freeport-chairman-161234987.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-downgraded-freeport-chairman-161234987.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "ويلز فارجو خفض تقييم فريبورت لمحايد بهدف 50 دولار، ورئيس مجلس الإدارة قدم إخطار بيع أسهم. الاتنين حصلوا قبل رسوم النحاس الجديدة.",
+      "why_en": "Wells Fargo cut Freeport to a neutral rating with a $50 target, and its chairman filed to sell shares. Both came before the new copper tariff.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "خفض التقييم معناه إن البنك بقى أقل تفاؤلًا بالسهم. ويلز فارجو شايف إن السعر بقى واخد حقه، وقلل توقعاته لسعر النحاس. إخطار رئيس مجلس الإدارة عن 23,490 سهم بحوالي 1.1 مليون دولار، يعني نص في المية تقريبًا من أسهمه، ومن غير سبب مكتوب. الخبرين من نص ديسمبر، وبعدهم اتفرضت رسوم على النحاس المستورد ممكن تفيد إنتاج الشركة في أمريكا.",
+      "more_en": "A downgrade means the bank became less positive on the stock. Wells Fargo said it looks fully priced and lowered its copper forecasts. The chairman's notice covers 23,490 shares worth about $1.1 million, roughly 0.5% of those held, with no reason given. Both date from mid-December. A tariff on imported copper came later, and it may help the company's US output.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T15:09:00+00:00",
      "headline": "PT Freeport Indonesia Completes Redemption of 4.763% Senior Notes Due 2027",
      "source": "Business Wire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/pt-freeport-indonesia-completes-redemption-150900482.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/pt-freeport-indonesia-completes-redemption-150900482.html",
+     "ai": {
+      "imp": "low",
+      "dir": "none",
+      "why_ar": "شركة فريبورت إندونيسيا سددت بدري سندات بقيمة 750 مليون دولار كانت مستحقة في 2027. السداد كان معلن قبل كده.",
+      "why_en": "PT Freeport Indonesia repaid $750 million of notes early that were due in 2027. The repayment had already been announced.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "السندات دين الشركة بتاخده من المستثمرين وبترجعه في ميعاد محدد مع فايدة. هنا الشركة رجعت الدين كله قبل ميعاده، بالقيمة الأصلية زائد الفايدة المستحقة. ده بيقلل ديون الوحدة الإندونيسية، وفريبورت بتملك 48.76% منها. الخطوة كانت معلنة، فمش مفاجأة. الجزء اللي قريناه مش بيوضح الفلوس جت منين.",
+      "more_en": "Notes are debt that a company takes from investors and repays by a set date with interest. Here the full amount was repaid early, at face value plus interest owed. That removes this debt from the Indonesian unit, of which Freeport owns 48.76%. It had been announced before, so it is not a surprise. The part we read does not say where the money came from.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T16:19:36+00:00",
      "headline": "Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "أمريكا فرضت رسوم 15% على النحاس المكرر المستورد. فريبورت بتقول إنها بتنتج حوالي 70% من النحاس المكرر في أمريكا، فممكن تستفيد.",
+      "why_en": "The US set a 15% tariff on imported refined copper. Freeport says it makes about 70% of US refined copper, so it may benefit.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الرسوم ضريبة على المستورد بتغليه، فالمنتج المحلي ممكن يبيع بسعر أعلى. فريبورت بتقول إنها بتنتج حوالي 70% من النحاس المكرر في أمريكا، والرسوم هتزيد لـ30% في 2028. لكن محلل في المقال بيقول إن المخزون الأمريكي يكفي حوالي سنة، فالاستفادة ممكن تتأخر. ولسه مش معروف الفرق في السعر هيستمر قد إيه.",
+      "more_en": "A tariff is a tax on imports that makes them dearer, so local producers may sell at higher prices. Freeport says it makes about 70% of US refined copper, and the tariff rises to 30% in 2028. An analyst quoted in the article says US stocks could cover about a year of use, so the benefit may be slow. It is not known how long any price gap will last.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T15:39:17+00:00",
      "headline": "Concorde International, Freeport-McMoRan, Hudbay Minerals And Other Big Stocks Moving Higher On Thursday",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64530992/concorde-international-freeport-mcmoran-hudbay-minerals-and-other-big-stocks-moving-higher-on-thursday",
-     "brief": "U.S. stocks fell as Nasdaq dropped 250 points, while Concorde surged 15% and copper miners rallied after a 15% refined-copper tariff."
+     "brief": "U.S. stocks fell as Nasdaq dropped 250 points, while Concorde surged 15% and copper miners rallied after a 15% refined-copper tariff.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "قايمة أسهم طالعة فيها فريبورت مع غيرها. السبب المذكور لشركات النحاس هو رسوم 15% على النحاس المكرر.",
+      "why_en": "A list of rising stocks that includes Freeport among others. The reason given for copper miners is a 15% tariff on refined copper.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الخبر قايمة أسهم متحركة، مش إعلان من فريبورت. الملخص بيربط صعود شركات النحاس برسوم 15% على النحاس المكرر. الرسوم ضريبة على المستورد، وممكن تخلي المنتج المحلي يبيع بسعر أعلى. الملخص مش بيقول فريبورت هتستفيد قد إيه.",
+      "more_en": "This is a list of moving stocks, not an announcement from Freeport. The summary links the rise in copper miners to a 15% tariff on refined copper. A tariff is a tax on imports, and it can let local producers sell at higher prices. The summary does not say how much Freeport would gain.",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-31T14:32:17+00:00",
      "headline": "Trump’s Copper Tariff Sends Freeport Stock Soaring 10%: 7 Copper Miners on the Move Thursday",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/markets/commodities/26/12/64527088/freeport-copper-miners-trump-tariff-winners-losers",
-     "brief": "Freeport (FCX) and copper miners ETF COPX surge as Trump imposes a 15% refined copper tariff. Here is who wins, who loses and what is priced in."
+     "brief": "Freeport (FCX) and copper miners ETF COPX surge as Trump imposes a 15% refined copper tariff. Here is who wins, who loses and what is priced in.",
+     "ai": {
+      "imp": "high",
+      "dir": "up",
+      "why_ar": "ترامب فرض رسوم 15% على النحاس المكرر. الخبر بيقدم فريبورت كواحدة من أبرز الشركات المتأثرة إيجابيًا.",
+      "why_en": "Trump imposed a 15% tariff on refined copper. The story presents Freeport as one of the main companies helped by it.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الرسوم الجمركية ضريبة على البضاعة المستوردة. لما المستورد يغلى، الشركات اللي بتنتج جوه أمريكا ممكن تبيع بسعر أعلى، وده بيأثر مباشرة على شركة نشاطها الأساسي النحاس. في المقابل، المصانع اللي بتستخدم النحاس ممكن تكلفتها تزيد. الملخص بيقول إن فيه كسبانين وخسرانين، لكن مش بيدي أرقام عن فريبورت.",
+      "more_en": "A tariff is a tax on imported goods. When imports cost more, companies producing inside the US may sell at higher prices, which matters directly to a copper miner. On the other side, factories that use copper may face higher costs. The summary says there are winners and losers, but it gives no figures for Freeport's earnings.",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -757,25 +980,14 @@
      }
     },
     {
-     "at": "2026-12-28T17:23:48+00:00",
-     "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الصين بتفكر تقيد تصدير المعادن النادرة، والسهم طلع 30% في 5 جلسات. لو القيود حصلت، ممكن الطلب يزيد على مصادر برة الصين.",
-      "why_en": "China is weighing rare earth export limits, and the stock rose 30% in five sessions. If limits come, demand for sources outside China could rise.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "المعادن النادرة مهمة لصناعة المغناطيس والأجهزة، والصين أكبر منتج ليها. لو قللت التصدير، المصانع محتاجة بديل، وUSA Rare Earth من الشركات اللي بتحاول توفره. العنوان بيقول إن الصين \"بتدرس\"، يعني مفيش قرار نهائي. ومفيش فيه عقد أو إعلان جديد من الشركة نفسها.",
-      "more_en": "Rare earths are important for magnets and devices, and China is the largest producer. If it limits exports, factories need another source, and USA Rare Earth is among the companies trying to offer one. The headline says China is \"weighing\" limits, so there is no final decision. It shows no new contract or announcement from the company itself.",
-      "about": "company"
-     }
+     "at": "2026-12-31T07:54:32+00:00",
+     "headline": "Could USA Rare Earth Actually Climb 51%? Or Is Canaccord Totally Wrong?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/could-usa-rare-earth-actually-075432650.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-30T13:10:35+00:00",
+   "newest": "2026-12-31T07:54:32+00:00",
    "note": null,
    "name": "USA Rare Earth, Inc.",
    "sec": []
@@ -801,8 +1013,7 @@
    "count": 1,
    "newest": "2026-12-31T15:30:16+00:00",
    "note": null,
-   "name": "Meiwu Technology Company Limite",
-   "gainer": true,
+   "name": "Meiwu Technology Company Limited",
    "sec": []
   },
   "MSTR": {
@@ -878,7 +1089,18 @@
      "headline": "IonQ to Join S&P MidCap 400 Index; Xerox Up on Cyberattack Concerns | Stock Movers",
      "source": "Yahoo_Finance",
      "link": "https://finance.yahoo.com/video/ionq-join-p-midcap-400-143014607.html?.tsrc=rss",
-     "brief": "On this episode of Stock Movers: - IonQ (IONQ) shares are higher as it's set to replace Equitable holdings in the S&P MidCap 400. - Nvidia (NVDA) shares are holding steady as other tech stocks waver amid uncertainty on the AI trade and data center buildout. - Eastman Kodak (KODK) shares are looking to continue their rally alongside Xerox (XRX) amid recently AI-powered cyberattacks. In the wake of…"
+     "brief": "On this episode of Stock Movers: - IonQ (IONQ) shares are higher as it's set to replace Equitable holdings in the S&P MidCap 400. - Nvidia (NVDA) shares are holding steady as other tech stocks waver amid uncertainty on the AI trade and data center buildout. - Eastman Kodak (KODK) shares are looking to continue their rally alongside Xerox (XRX) amid recently AI-powered cyberattacks. In the wake of…",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "أيون كيو هتدخل مؤشر S&P MidCap 400 يوم 4 يناير مكان إكويتابل. الصناديق اللي بتتبع المؤشر بتحتاج تشتري السهم.",
+      "why_en": "IonQ joins the S&P MidCap 400 index on January 4, replacing Equitable Holdings. Funds that track the index need to hold the stock.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "المؤشر قايمة أسهم، وده بيضم شركات أمريكية متوسطة الحجم. فيه صناديق بتقلد المؤشر، فلما سهم يدخل بتشتريه، وده ممكن يزود الطلب عليه لفترة. لكن الدخول مش بيغير مبيعات الشركة ولا أرباحها. الفيديو كمان بيقول إن الإيرادات زادت 336% في الربع التالت، ومش بيقول الصناديق هتشتري قد إيه.",
+      "more_en": "An index is a list of stocks, and this one covers mid-sized US companies. Some funds copy the index, so they buy a stock when it joins, which can raise demand for a while. Joining does not change the company's sales or profit. The video also says revenue rose 336% in the third quarter. It does not say how much the funds will buy.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T22:12:14+00:00",
@@ -919,7 +1141,16 @@
      "at": "2026-12-30T21:07:52+00:00",
      "headline": "IonQ valuation and catalysts: quantum growth priced at 29x forward sales",
      "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-valuation-catalysts-quantum-growth-210752791.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-valuation-catalysts-quantum-growth-210752791.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال تحليلي عن تقييم أيون كيو ونقط القوة والضعف. مفيش حدث جديد من الشركة.",
+      "why_en": "An analysis piece on IonQ's valuation, strengths and weaknesses. It has no new event from the company.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -975,13 +1206,35 @@
      "headline": "Dragonfly Energy Notes That Second Judicial District Court Of Nevada Denied The Anti-SLAPP Motion Filed By DIY Influencer Will Prowse",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/news/26/12/64499515/dragonfly-energy-notes-second-judicial-district-court-nevada-denied-anti-slapp-motion-filed-diy-infl",
-     "brief": "Nevada court rejects DIY influencer’s bid to dismiss lawsuit over allegedly false and misleading statements about Battle Born BatteriesThe Court found that Will Prowse and Prowse Publications LLC failed to…"
+     "brief": "Nevada court rejects DIY influencer’s bid to dismiss lawsuit over allegedly false and misleading statements about Battle Born BatteriesThe Court found that Will Prowse and Prowse Publications LLC failed to…",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "محكمة في نيفادا رفضت طلب المؤثر ويل براوز بإسقاط قضية دراجون فلاي ضده. القضية لسه ما اتحكمش فيها.",
+      "why_en": "A Nevada court refused influencer Will Prowse's request to dismiss Dragonfly's lawsuit. The case itself is not decided yet.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الشركة رافعة قضية على مؤثر، وبتقول إنه نشر كلام غلط ومضلل عن بطاريات باتل بورن بتاعتها. المؤثر استخدم قانون اسمه anti-SLAPP، وده بيسمح بإسقاط القضايا اللي هدفها تسكيت حرية الكلام. المحكمة رفضت طلبه، فالقضية تكمل. ده مش معناه إن الشركة كسبت، والملخص مش بيذكر أي تعويض. الكلام ده من بيان الشركة نفسها.",
+      "more_en": "The company is suing an influencer, saying false and misleading statements were made about its Battle Born batteries. The influencer used an anti-SLAPP law, which lets courts drop cases meant to silence free speech. The court refused, so the case can go on. This does not mean the company has won, and the summary mentions no damages. The account comes from the company itself.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T13:21:05+00:00",
      "headline": "Dragonfly Energy Holdings shares are trading higher after a Nevada court ruled that a solar energy influencer can't use an anti-SLAPP law as defense against a libel case that the company brought, claiming the influencer made malicious and misleading claims about its Battle Born batteries.",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/quote/DFLI"
+     "link": "https://www.benzinga.com/quote/DFLI",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "محكمة في نيفادا قالت إن المؤثر مش هيقدر يستخدم قانون anti-SLAPP كدفاع في قضية التشهير اللي رفعتها دراجون فلاي.",
+      "why_en": "A Nevada court ruled that an influencer cannot use an anti-SLAPP law as a defense in the libel case Dragonfly brought.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "التشهير يعني نشر كلام غلط يضر سمعة حد أو شركة. دراجون فلاي بتقول إن المؤثر نشر كلام مضلل عن بطارياتها. قانون anti-SLAPP بيحمي الناس من قضايا هدفها تسكيتهم، والمحكمة رفضت استخدامه هنا. ده بيخلي القضية تكمل، لكنه مش حكم نهائي. العنوان مش بيقول هل فيه تعويض مطلوب.",
+      "more_en": "Libel means publishing false statements that harm a person's or company's reputation. Dragonfly says the influencer made misleading claims about its batteries. Anti-SLAPP laws protect people from lawsuits meant to silence them, and the court refused to apply one here. That lets the case continue, but it is not a final ruling. The headline does not say if damages are sought.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T12:30:00+00:00",
@@ -1005,7 +1258,18 @@
      "headline": "Dragonfly Energy Q3: Trucking Up, RV Sales Down",
      "source": "Nasdaq",
      "link": "https://www.nasdaq.com/articles/dragonfly-energy-q3-trucking-rv-sales-down",
-     "brief": "Key PointsTrucking revenue rose sequentially to $1.3 million in the third quarter."
+     "brief": "Key PointsTrucking revenue rose sequentially to $1.3 million in the third quarter.",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "ملخص لنتائج الربع التالت لدراجون فلاي: إيراد الشاحنات زاد لـ1.3 مليون دولار، ومبيعات عربيات الرحلات قلت.",
+      "why_en": "A summary of Dragonfly's third quarter: trucking revenue rose to $1.3 million, while RV sales fell.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "النتائج الفصلية بتوضح مبيعات الشركة وأرباحها في 3 شهور. هنا فيه جزء بيتحسن، وهو الشاحنات اللي إيرادها زاد عن الربع اللي قبله، وجزء بيضعف، وهو عربيات الرحلات. المقال عن الربع التالت، يعني مش أحدث فترة. العنوان والملخص مش بيقولوا إجمالي الإيراد ولا الشركة كسبت ولا خسرت، فالاتجاه مش واضح.",
+      "more_en": "Quarterly results show a company's sales and profit over three months. One part is improving, as trucking revenue rose from the previous quarter, and another is weaker, as RV sales fell. The article covers the third quarter, so it is not the latest period. The headline and summary do not give total revenue or say if there was a profit, so the direction is unclear.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T19:12:37+00:00",
@@ -1035,25 +1299,61 @@
      "at": "2026-12-28T13:00:11+00:00",
      "headline": "CLEAR Secure, Inc. (YOU) is Attracting Investor Attention: Here is What You Should Know",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-inc-attracting-investor-130011472.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-inc-attracting-investor-130011472.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عام عن كلير سكيور لأنها من الأسهم الأكتر بحثًا على موقع زاكس. مفيش خبر جديد.",
+      "why_en": "A general article on Clear Secure because it is among the most searched stocks on Zacks. It has no new event.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-25T20:08:22+00:00",
      "headline": "Clear Secure (YOU) Stock Still Looks Below Fair Value On Cash Flow",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-stock-still-looks-200822825.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-stock-still-looks-200822825.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي بيقدر قيمة كلير سكيور من التدفقات النقدية. ده حساب من الموقع، مش خبر من الشركة.",
+      "why_en": "An opinion piece estimating Clear Secure's value from its cash flow. It is the site's own calculation, not company news.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T12:50:39+00:00",
      "headline": "What Next For Clear Secure Stock After The Jump?",
      "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/next-clear-secure-stock-jump-125039113.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/next-clear-secure-stock-jump-125039113.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيعلق على حركة السهم، وبيقول إن الشركة ما أعلنتش نتائج ولا قدمت إفصاح يومها.",
+      "why_en": "An article commenting on the stock's move. It says the company had no results or filing that day.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T23:14:40+00:00",
      "headline": "Okta Stock And 2 Identity Plays In The Digital Safety Compliance Shift",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-2-identity-plays-231440037.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-2-identity-plays-231440037.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال قايمة من 3 أسهم في مجال التحقق من الهوية، والتركيز على أوكتا. مفيش خبر جديد عن كلير سكيور.",
+      "why_en": "The article is a list of three identity-check stocks, led by Okta. It has no new event about Clear Secure.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 4,
@@ -1091,7 +1391,16 @@
      "at": "2026-12-31T15:30:16+00:00",
      "headline": "BC-Most Active Stocks",
      "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "جدول من وكالة AP للأسهم الأكتر تداولًا. مفيش خبر عن أبتيفو نفسها.",
+      "why_en": "An AP table of the most actively traded stocks. It has no news about Aptevo itself.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 1,
@@ -1138,13 +1447,33 @@
      "at": "2026-12-31T16:19:36+00:00",
      "headline": "Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "رسوم 15% على النحاس المستورد ممكن تفيد منجم فلورنس بتاع تريكور في أريزونا. لكنه بس حوالي سدس إنتاج الشركة.",
+      "why_en": "A 15% tariff on imported copper may help Trekor's Florence mine in Arizona. But it is only about a sixth of the company's output.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الرسوم ضريبة على المستورد، وممكن تخلي النحاس المنتج في أمريكا يتباع بسعر أعلى. منجم فلورنس بينتج النوع ده، لكن أغلب إنتاج تريكور من منجم جبرالتار في كندا، وده بياخد السعر العالمي بس. كمان الشركة قللت في أكتوبر توقعات إنتاج فلورنس لسنة 2026. لسه مش معروف هيوصل لكامل طاقته في أول 2027 زي المخطط ولا لأ.",
+      "more_en": "A tariff is a tax on imports, and it may let copper made in the US sell for more. The Florence mine makes that kind of copper, but most of Trekor's output comes from Gibraltar in Canada, which gets only the global price. In October the company also cut its 2026 output forecast for Florence. It is not yet known if the mine will reach full capacity in early 2027 as planned.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T15:34:45+00:00",
      "headline": "S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-flat-153445309.html"
+     "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-flat-153445309.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي لحركة مؤشر بورصة كندا وأسهم المعادن. مش خبر عن تريكور نفسها.",
+      "why_en": "A daily summary of Canada's stock index and metal shares. It is not news about Trekor itself.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 2,
@@ -1159,7 +1488,18 @@
      "at": "2026-12-31T14:06:00+00:00",
      "headline": "TON Strategy Puts Share Buybacks on Autopilot Under Existing $250M Program",
      "source": "CryptoProwl",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ton-strategy-puts-share-buybacks-140600514.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ton-strategy-puts-share-buybacks-140600514.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "تون ستراتيجي عملت خطة شراء تلقائي لأسهمها من برنامج قديم بـ250 مليون دولار. الشركة ما قالتش هتشتري كام سهم.",
+      "why_en": "TON Strategy set up an automatic plan to buy back shares under an existing $250 million program. It did not say how many it expects to buy.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "إعادة شراء الأسهم يعني الشركة تشتري أسهمها من السوق، فعدد الأسهم يقل ونصيب كل سهم في الشركة يزيد. الجديد هنا إن الشراء هيمشي بقواعد متفق عليها من قبل. البرنامج نفسه موافق عليه من سبتمبر 2025، فمفيش فلوس جديدة. في الربع التالت اشترت حوالي 1.8 مليون سهم بـ5.7 مليون دولار. حجم الخطة وميعاد نهايتها مش معلنين.",
+      "more_en": "A buyback means a company buys its own shares, so there are fewer shares and each one owns a bit more of the company. What is new is that purchases will follow rules set in advance. The program was approved in September 2025, so no new money is added. In the third quarter it bought about 1.8 million shares for $5.7 million. The plan's size and end date were not given.",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
@@ -1168,31 +1508,47 @@
    "name": "TON Strategy Company",
    "gainer": true
   },
-  "SQNS": {
+  "INBS": {
    "items": [
     {
-     "at": "2026-12-31T16:22:44+00:00",
-     "headline": "European Equities Traded in US as ADRs Decline Thursday",
+     "at": "2026-12-31T13:46:35+00:00",
+     "headline": "Intelligent Bio Solutions to Acquire Smart Sales",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-traded-us-adrs-162244378.html"
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-acquire-smart-134635802.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "إنتليجنت بايو وقعت اتفاق لشراء شركة سمارت سيلز. العنوان مش بيقول السعر.",
+      "why_en": "Intelligent Bio Solutions signed an agreement to buy Smart Sales. The headline does not give the price.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الاستحواذ يعني شركة بتشتري شركة تانية. ده ممكن يضيف عملاء ومبيعات للشركة المشترية، لكنه كمان بيكلفها فلوس أو أسهم جديدة، ومحتاج وقت لدمج الشغل. المتاح لينا من الخبر مش بيقول تمن الصفقة ولا هتتدفع إزاي، ودي حاجة مهمة للحكم عليها.",
+      "more_en": "An acquisition means one company buys another. It can add customers and sales for the buyer, but it also costs cash or new shares, and joining the two businesses takes time. The part of the story available to us does not give the price or how it will be paid, which matters a lot in judging the deal.",
+      "about": "company"
+     }
     },
     {
-     "at": "2026-12-29T16:20:27+00:00",
-     "headline": "European Equities Traded in the US as American Depositary Receipts Edge Lower Tuesday",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-traded-us-american-162027021.html"
-    },
-    {
-     "at": "2026-12-28T16:25:58+00:00",
-     "headline": "European Equities Traded in the US as American Depositary Receipts Edge Higher Monday",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/european-equities-traded-us-american-162558403.html"
+     "at": "2026-12-31T13:30:00+00:00",
+     "headline": "Intelligent Bio Solutions Signs Definitive Agreement to Acquire SMARTOX®, Strengthening U.S. Foothold in Non-Invasive Drug Testing",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-signs-definitive-133000306.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة هتشتري سمارتوكس لاختبارات المخدرات، وبتتوقع زيادة إيرادها السنوي بأكتر من 2 مليون دولار، حوالي 50%.",
+      "why_en": "The company will buy drug-testing firm SMARTOX and expects to add over $2 million in yearly revenue, about 50% more.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "سمارتوكس شركة أمريكية بتعمل اختبارات مخدرات، وكانت شريك تجاري للشركة. الصفقة هتضيف 121 عميل في أمريكا وأكتر من 2 مليون دولار إيراد سنوي، حوالي 50% من إيراد آخر سنة مالية. الإيراد يعني المبيعات، مش الربح. الإغلاق متوقع في الربع الأول من 2027 بشروط. الجزء اللي قدرنا نقراه مش بيقول التمن، والشركة ذكرت تمويل الصفقة ضمن المخاطر.",
+      "more_en": "SMARTOX is a US drug-testing firm and has been the company's commercial partner. The deal would add 121 US accounts and more than $2 million in yearly revenue, about 50% of last fiscal year's revenue. Revenue means sales, not profit. Closing is expected in the first quarter of 2027, subject to conditions. The text we could read does not give the price, and the company lists funding the purchase among the risks.",
+      "about": "company"
+     }
     }
    ],
-   "count": 3,
-   "newest": "2026-12-31T16:22:44+00:00",
+   "count": 2,
+   "newest": "2026-12-31T13:46:35+00:00",
    "note": null,
-   "name": "Sequans Communications S.A.",
+   "name": "Intelligent Bio Solutions Inc.",
    "gainer": true
   },
   "LICN": {
@@ -1203,25 +1559,58 @@
    "name": "Lichen International Limited",
    "gainer": true
   },
-  "INBS": {
+  "SQNS": {
    "items": [
     {
-     "at": "2026-12-31T13:46:35+00:00",
-     "headline": "Intelligent Bio Solutions to Acquire Smart Sales",
+     "at": "2026-12-31T16:22:44+00:00",
+     "headline": "European Equities Traded in US as ADRs Decline Thursday",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-acquire-smart-134635802.html"
+     "link": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-traded-us-adrs-162244378.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي لحركة الأسهم الأوروبية المتداولة في أمريكا يوم الخميس. مش خبر عن سيكوانس نفسها.",
+      "why_en": "A daily summary of European stocks traded in the US on Thursday. It is not news about Sequans itself.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
     },
     {
-     "at": "2026-12-31T13:30:00+00:00",
-     "headline": "Intelligent Bio Solutions Signs Definitive Agreement to Acquire SMARTOX®, Strengthening U.S. Foothold in Non-Invasive Drug Testing",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-signs-definitive-133000306.html"
+     "at": "2026-12-29T16:20:27+00:00",
+     "headline": "European Equities Traded in the US as American Depositary Receipts Edge Lower Tuesday",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-traded-us-american-162027021.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي لحركة الأسهم الأوروبية المتداولة في أمريكا يوم التلات. مش خبر عن سيكوانس نفسها.",
+      "why_en": "A daily summary of European stocks traded in the US on Tuesday. It is not news about Sequans itself.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-28T16:25:58+00:00",
+     "headline": "European Equities Traded in the US as American Depositary Receipts Edge Higher Monday",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/european-equities-traded-us-american-162558403.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي لحركة الأسهم الأوروبية المتداولة في أمريكا يوم الاتنين. مش خبر عن سيكوانس نفسها.",
+      "why_en": "A daily summary of European stocks traded in the US on Monday. It is not news about Sequans itself.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
     }
    ],
-   "count": 2,
-   "newest": "2026-12-31T13:46:35+00:00",
+   "count": 3,
+   "newest": "2026-12-31T16:22:44+00:00",
    "note": null,
-   "name": "Intelligent Bio Solutions Inc.",
+   "name": "Sequans Communications S.A.",
    "gainer": true
   },
   "TMQ": {
@@ -1230,7 +1619,16 @@
      "at": "2026-12-28T13:26:51+00:00",
      "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
      "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html"
+     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن حصة الحكومة الأمريكية في إنتل وقانون رقايق الصين. تريلوجي ميتالز مذكورة في سطر واحد بس.",
+      "why_en": "The article is about the US government's stake in Intel and a China chip law. Trilogy Metals gets only a brief mention.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 1,
@@ -1245,7 +1643,18 @@
      "at": "2026-12-28T13:30:00+00:00",
      "headline": "Ohmyswift Limited Announces Share Consolidation",
      "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "أوه ماي سويفت هتدمج كل 40 سهم من الفئة A في سهم واحد من 31 ديسمبر. ده بيغير عدد الأسهم، مش قيمة الشركة.",
+      "why_en": "Ohmyswift will combine every 40 Class A shares into one from December 31. This changes the share count, not the company's value.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "دمج الأسهم يعني كل 40 سهم يبقوا سهم واحد، وسعر السهم المفروض يعلى بنفس النسبة. يعني اللي عنده أسهم قيمتها نظريًا ما بتتغيرش. عدد أسهم الفئة A هيقل من حوالي 196 مليون لـ4.9 مليون. الشركات كتير بتعمل كده لما سعر سهمها يبقى قليل قوي، عشان تفضل ملتزمة بشروط البورصة. البيان مش بيقول سبب القرار.",
+      "more_en": "A share consolidation turns every 40 shares into one, and the share price should rise by the same ratio. In theory, the value of a holding does not change. Class A shares will drop from about 196 million to about 4.9 million. Companies often do this when their share price is very low, to keep meeting exchange rules. The statement does not give a reason for the decision.",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
@@ -1270,45 +1679,114 @@
      "headline": "Is the stock market open on New Year's Eve and New Year's Day? Trading hours heading into 2027. - Yahoo Finance",
      "source": "Google_News_Business",
      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQbTVrTVFKWGI0U2ZBRWxoT3piTjZuaFU4TkVKWkV6QXNEalc3a0FPdUh3S2tsbE5BXzVoWnN6SFVFeHlBVnhRVGgyMHBxazVCaERzUTlfeDlHSm4zRmVYQjZGRWl4WEU1bXJyUXBSdEdnR1NtZzR0TWV1aFNrR3daTVFpU2M1WUtDYjZ6bzJNMmNpQ1ZSaWx2Q3BPNlpTTTFvUmEtZm92NEFnWklyZlY2Zlgzbmg2N2xUdEVaRWg1YnRVbzhhVlF3YzJlZ08xaExlUnIzbXJiQTlDMEdYZFJpdWhZYnAxX1RGUnZxYVlKQ1JOTk0yS1o5STgxdw?oc=5",
-     "brief": "Is the stock market open on New Year's Eve and New Year's Day? Trading hours heading into 2027. Yahoo Finance Is the Stock Market Open Today? Here Are the Trading Hours for New Year’s Eve and New Year’s Day. Barron's Is the stock market open on New Year's Eve and New Year's Day? (VOO) Seeking Alpha Is the stock market open on New Year’s Eve and New Year’s Day? MarketWatch Is the Stock Market Open…"
+     "brief": "Is the stock market open on New Year's Eve and New Year's Day? Trading hours heading into 2027. Yahoo Finance Is the Stock Market Open Today? Here Are the Trading Hours for New Year’s Eve and New Year’s Day. Barron's Is the stock market open on New Year's Eve and New Year's Day? (VOO) Seeking Alpha Is the stock market open on New Year’s Eve and New Year’s Day? MarketWatch Is the Stock Market Open…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "الخبر عن مواعيد عمل البورصة الأمريكية ليلة رأس السنة ويوم رأس السنة. مواعيد بس، من غير تأثير على قيمة الأسهم.",
+      "why_en": "This is about US market trading hours on New Year's Eve and New Year's Day. It is a schedule note, with no effect on stock values.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T13:33:06+00:00",
      "headline": "US Initial Jobless Claims Muted at 188,000 in Christmas Week",
      "source": "Bloomberg_Markets",
      "link": "https://www.bloomberg.com/news/articles/2026-12-31/us-initial-jobless-claims-muted-at-188-000-in-christmas-week",
-     "brief": "Applications for US unemployment benefits remained near historic lows last week as disruptions to state unemployment insurance systems following cyberattacks continued to prevent some workers from filing."
+     "brief": "Applications for US unemployment benefits remained near historic lows last week as disruptions to state unemployment insurance systems following cyberattacks continued to prevent some workers from filing.",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "طلبات إعانة البطالة 188 ألف، قريبة من أقل مستوياتها. لكن هجمات إلكترونية عطلت أنظمة التقديم في بعض الولايات، فالرقم مش دقيق قوي.",
+      "why_en": "Jobless claims were 188,000, near historic lows. But cyberattacks disrupted some state filing systems, so the number may be too low.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "طلبات إعانة البطالة هي عدد الناس اللي قدموا على دعم حكومي بعد ما فقدوا شغلهم، وبتطلع كل أسبوع. الرقم القليل معناه غالبًا إن الشركات مش بتسرح ناس كتير، وده كويس للاقتصاد، لكنه ممكن يقلل حاجة البنك المركزي لخفض الفايدة. المشكلة إن هجمات إلكترونية عطلت أنظمة التقديم في ولايات ومنعت ناس تقدم. الملخص مش بيقول كام طلب اتأخر.",
+      "more_en": "Jobless claims count people who applied for government support after losing work, and they come out weekly. A low number usually means few layoffs. That is good for the economy, but it can also reduce the need for interest rate cuts. The problem is that cyberattacks on state systems kept some workers from filing. The summary does not say how many claims were delayed.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T13:30:23+00:00",
      "headline": "Initial Jobless Claims Prior Revised From 181K To 182K",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526095/initial-jobless-claims-prior-revised-181k-182k"
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526095/initial-jobless-claims-prior-revised-181k-182k",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تعديل بسيط لرقم طلبات البطالة بتاع الأسبوع اللي قبله، من 181 ألف لـ182 ألف. الفرق صغير جدًا.",
+      "why_en": "A small revision to the previous week's jobless claims, from 181,000 to 182,000. The change is tiny.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T13:30:16+00:00",
      "headline": "Continuing Jobless Claims Prior Revised From 1.652M To 1.638M",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526068/continuing-jobless-claims-prior-revised-1-652m-1-638m"
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526068/continuing-jobless-claims-prior-revised-1-652m-1-638m",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تعديل لرقم المستمرين في إعانة البطالة عن الفترة السابقة، من 1.652 مليون لـ1.638 مليون. تعديل صغير على رقم قديم.",
+      "why_en": "The previous count of people still on jobless benefits was revised from 1.652 million to 1.638 million. It is a small change to an old number.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T13:30:09+00:00",
      "headline": "Continuing Jobless Claims 1.637M",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526057/continuing-jobless-claims-1-637m"
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526057/continuing-jobless-claims-1-637m",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "عدد المستمرين في صرف إعانة البطالة 1.637 مليون. العنوان مش بيقول المتوقع كان كام.",
+      "why_en": "The number of people still receiving jobless benefits was 1.637 million. The headline does not give the forecast.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الرقم ده بيعد الناس اللي لسه بتصرف إعانة بطالة، مش اللي قدموا جديد. لو زاد مع الوقت، ده غالبًا معناه إن اللي فقد شغله بيلاقي صعوبة يرجع يشتغل. العنوان فيه الرقم بس، من غير المتوقع ولا أي شرح، فصعب نعرف تأثيره على السوق.",
+      "more_en": "This number counts people who are still receiving jobless benefits, not new applicants. If it rises over time, it usually means people who lost jobs are struggling to find new ones. The headline gives only the figure, with no forecast or explanation, so its effect on the market is not clear.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T13:30:04+00:00",
      "headline": "Initial Jobless Claims 188K Vs 188K Est",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526052/initial-jobless-claims-188k-vs-188k-est"
+     "link": "https://www.benzinga.com/economics/macro-economic-events/26/12/64526052/initial-jobless-claims-188k-vs-188k-est",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "طلبات إعانة البطالة الجديدة 188 ألف، زي المتوقع بالظبط. يعني مفيش مفاجأة للسوق.",
+      "why_en": "New jobless claims were 188,000, exactly as forecast. There was no surprise for the market.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "طلبات إعانة البطالة هي عدد الناس اللي قدموا على دعم حكومي بعد ما فقدوا شغلهم، وبتطلع كل أسبوع. الرقم القليل معناه غالبًا إن الشركات مش بتسرح ناس كتير، وده كويس للاقتصاد، لكنه ممكن يقلل حاجة البنك المركزي لخفض الفايدة. السوق بيهتم أكتر بالفرق بين الرقم والمتوقع، وهنا مفيش فرق. العنوان مش بيشرح أسباب الرقم.",
+      "more_en": "Jobless claims count people who applied for government support after losing work, and they come out weekly. A low number usually means few layoffs. That is good for the economy, but it can also reduce the need for interest rate cuts. Markets usually react to the gap between the number and the forecast, and here there was none. The headline does not explain what is behind the number.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T13:14:30+00:00",
      "headline": "A Stock Market Signal Not Seen in Over 5 Years — Here's What It Means for January",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/markets/equities/26/12/64525918/a-stock-market-signal-not-seen-in-over-5-years-heres-what-it-means-for-january",
-     "brief": "SentimenTrader identified a rare confidence shift that historically preceded another month of stock gains before those gains faded."
+     "brief": "SentimenTrader identified a rare confidence shift that historically preceded another month of stock gains before those gains faded.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "رأي مبني على إشارة نادرة في ثقة المستثمرين حصلت قبل كده. ده تحليل للماضي، مش حدث جديد.",
+      "why_en": "An opinion piece based on a rare shift in investor confidence seen in the past. It is a look at history, not a new event.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T11:22:00+00:00",
@@ -1347,7 +1825,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T17:13:11Z"
+   "checked": "2026-12-31T17:29:29Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1356,7 +1834,18 @@
      "headline": "“الرقابة المالية” تطلق منصة تقارير البصمة الكربونية للقطاع غير المصرفي",
      "source": "جريدة البورصة",
      "link": "https://alborsaanews.com/2026/12/31/2017315",
-     "brief": "أطلقت الهيئة العامة للرقابة المالية، المنصة الخاصة بتقديم نماذج إفصاح شركات الأنشطة المالية غير المصرفية التي يزيد رأسمالها المصدر أو حقوق ملكيتها على 100 مليون جنيهٍ، عن الانبعاثات الكربونية الناتجة عن ممارسة أنشطتها (تقارير البصمة الكربونية)، ونماذج الإخطار بشراء شهادات الكربون لتعويض نسبة 20% من إجمالي انبعاثاتها. وأوضحت الهيئة في بيانٍ اليوم الخميس، أن هذه…"
+     "brief": "أطلقت الهيئة العامة للرقابة المالية، المنصة الخاصة بتقديم نماذج إفصاح شركات الأنشطة المالية غير المصرفية التي يزيد رأسمالها المصدر أو حقوق ملكيتها على 100 مليون جنيهٍ، عن الانبعاثات الكربونية الناتجة عن ممارسة أنشطتها (تقارير البصمة الكربونية)، ونماذج الإخطار بشراء شهادات الكربون لتعويض نسبة 20% من إجمالي انبعاثاتها. وأوضحت الهيئة في بيانٍ اليوم الخميس، أن هذه…",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الرقابة المالية فتحت منصة لتقارير البصمة الكربونية للشركات المالية غير المصرفية الكبيرة، ومدت المهلة لحد 31 مارس 2027.",
+      "why_en": "Egypt's financial regulator opened a platform for carbon reports from larger non-bank financial firms and extended the deadline to March 31, 2027.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "البصمة الكربونية هي كمية الانبعاثات الناتجة عن نشاط الشركة. القرار على الشركات المالية غير المصرفية اللي رأسمالها المصدر أو حقوق ملكيتها فوق 100 مليون جنيه. لازم تقدم التقرير وتشتري شهادات كربون تعوض 20% من انبعاثاتها، وده تكلفة إضافية عليها. المهلة لتقارير 2025 اتمدت من 31 ديسمبر 2026 لـ31 مارس 2027. الجزء اللي قريناه مش بيقول التكلفة كام.",
+      "more_en": "A carbon footprint is the amount of emissions a company's activity causes. The rule covers non-bank financial firms with issued capital or equity above EGP 100 million. They must report and buy carbon certificates to offset 20% of emissions, which is an extra cost. The deadline for 2025 reports moved from December 31, 2026 to March 31, 2027. The part we read does not say how much this will cost.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T11:45:37+00:00",
@@ -1512,7 +2001,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T17:13:11Z"
+   "checked": "2026-12-31T17:29:30Z"
   }
  }
 }
