@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T17:24:40Z",
+ "generated_at": "2026-12-31T17:45:26Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T17:24:40Z"
+  "fetchedAt": "2026-12-31T17:45:26Z"
  },
- "updated": "2026-12-31T12:24:40.534604-05:00",
+ "updated": "2026-12-31T12:45:26.803387-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -24,6 +24,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Veralto Corporation"
+  },
+  "MPLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MPLX LP"
   },
   "PAYO": {
    "items": [],
@@ -54,13 +61,6 @@
    "newest": "2026-12-29T19:36:23+00:00",
    "note": null,
    "name": "Chubb Limited"
-  },
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
   },
   "WTRG": {
    "items": [
@@ -130,6 +130,13 @@
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
   },
+  "FAST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fastenal Company"
+  },
   "KO": {
    "items": [
     {
@@ -188,13 +195,6 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "FAST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fastenal Company"
-  },
   "WEC": {
    "items": [],
    "count": 0,
@@ -209,19 +209,19 @@
    "note": "no news in the last 7 days",
    "name": "CareTrust REIT, Inc."
   },
-  "ZTO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
-  },
   "SPGI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "S&P Global Inc."
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
   },
   "VRTX": {
    "items": [
@@ -246,6 +246,13 @@
    "newest": "2026-12-27T22:36:02+00:00",
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
   },
   "BILL": {
    "items": [],
@@ -284,26 +291,12 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "BRX": {
+  "SAP": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
-  "CURB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+   "name": "SAP SE"
   },
   "REG": {
    "items": [],
@@ -312,20 +305,6 @@
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
   },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "MOD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Modexus Solutions, Inc."
-  },
   "O": {
    "items": [],
    "count": 0,
@@ -333,40 +312,12 @@
    "note": "no news in the last 7 days",
    "name": "Realty Income Corporation"
   },
-  "SAP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SAP SE"
-  },
-  "RDN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
   "VTR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Ventas, Inc."
-  },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
   },
   "GMAB": {
    "items": [
@@ -398,12 +349,19 @@
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
   },
-  "AM": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
+   "name": "Performance Food Group Company"
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
   },
   "OKE": {
    "items": [
@@ -428,6 +386,27 @@
    "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
    "name": "ONEOK, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
+  },
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
+  },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
   },
   "ZBH": {
    "items": [
@@ -455,48 +434,6 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
-  },
-  "WMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
-  },
-  "PAYX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
-  },
-  "ECL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
-  },
   "HALO": {
    "items": [],
    "count": 0,
@@ -504,40 +441,12 @@
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
   },
-  "BALL": {
+  "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ball Corporation"
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "EPRT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Essential Properties Realty Trust, Inc."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
-  },
-  "ASB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Associated Banc-Corp"
+   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [
@@ -563,12 +472,19 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "CHD": {
+  "PAYX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
+   "name": "Paychex, Inc."
+  },
+  "ECL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ecolab Inc."
   },
   "HST": {
    "items": [],
@@ -577,12 +493,12 @@
    "note": "no news in the last 7 days",
    "name": "Host Hotels & Resorts, Inc."
   },
-  "ARMK": {
+  "BALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Aramark"
+   "name": "Ball Corporation"
   },
   "NNN": {
    "items": [],
@@ -590,6 +506,34 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "NNN REIT, Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "ARMK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Aramark"
   },
   "ELS": {
    "items": [],
@@ -604,6 +548,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
+  },
+  "TEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TE Connectivity plc"
   },
   "SSNC": {
    "items": [
@@ -620,13 +571,6 @@
    "note": null,
    "name": "SS&C Technologies Holdings, Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
   "INVH": {
    "items": [],
    "count": 0,
@@ -641,36 +585,6 @@
    "note": "no news in the last 7 days",
    "name": "Enterprise Products Partners L.P."
   },
-  "CZR": {
-   "items": [
-    {
-     "at": "2026-12-24T17:39:00+00:00",
-     "headline": "JURY AWARDS $16.6 MILLION TO WOMAN RAPED ON 21ST BIRTHDAY TRIP TO CAESARS' FLAMINGO LAS VEGAS - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWGMzMk9sdlZiRTZNZWU5ajM1WmZiRVB4WlRpaVhYcTZHVzVmckx0akhfci1HTGRQZGdsZnNfQW9TWVNYbVgtd0hRU3RpVGlGWkV2TjlPcEhicmZBd0FmMWFhbVZOOHJpTUo2VTlxQ2dRVnc1SG9obkdvMW9HYzlRS3NhQXd0cklIUUpCN1NRVTdxSGFqdVNnMXhuWlBPdl9vMUQ4LTNyM3J2bHpZeXo5eFA3M0NkVzlEUk5sT3NvZGZYSWkzeEQ4a2xjZXczOWhSbUVFWnpUWTVMMUZ3SEZMWQ?oc=5",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "هيئة محلفين حكمت بـ16.6 مليون دولار لست اتعرضت لاغتصاب في رحلة لفندق فلامنجو التابع لسيزرز. العنوان مش بيقول مين هيدفع ولا هل فيه استئناف.",
-      "why_en": "A jury awarded $16.6M to a woman raped on a trip to Caesars' Flamingo hotel in Las Vegas. The headline does not say who must pay or whether there will be an appeal.",
-      "basis": "headline",
-      "at": "2026-12-28T21:11:20+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-24T17:39:00+00:00",
-   "note": null,
-   "name": "Caesars Entertainment, Inc."
-  },
-  "HOMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
-  },
   "LYV": {
    "items": [],
    "count": 0,
@@ -678,42 +592,19 @@
    "note": "no news in the last 7 days",
    "name": "Live Nation Entertainment, Inc."
   },
-  "TEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
-  },
-  "GGG": {
-   "items": [
-    {
-     "at": "2026-12-29T22:15:00+00:00",
-     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "جراكو أعلنت عن مكالمة نتايج الربع الرابع من 2026. ده إعلان ميعاد بس، ومفيهوش أرقام.",
-      "why_en": "Graco announced its conference call for fourth-quarter 2026 results. This is only a scheduling notice, with no figures.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T22:15:00+00:00",
-   "note": null,
-   "name": "Graco Inc."
-  },
   "WPC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "W. P. Carey Inc."
+  },
+  "CZR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Caesars Entertainment, Inc."
   },
   "MDLZ": {
    "items": [],
@@ -736,64 +627,6 @@
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
   },
-  "COLB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
-  },
-  "DUK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
-  },
-  "AME": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AMETEK, Inc."
-  },
-  "VNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vontier Corporation"
-  },
-  "AWK": {
-   "items": [
-    {
-     "at": "2026-12-28T21:55:00+00:00",
-     "headline": "American Water Charitable Foundation Announces Final Wave of 2026 State Strategic Impact Grants in Virginia Totaling $28,000 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPT0ZnWHFGMEdRazRKSFZMemtSQUxjMktia01XeEhHYWY5cEstZkh2cV9KclZtSlNNNTk5Y0JIeHFvTzltaXZQX2g3MXJwOTlZQjVEdmRZN2hITUtWQTd2LTFhWkRnSjVybVZiU3dPbVphLTdsVVRkNUNoem5GQ191ZWtqM2NfY01rQlc4OW5xelNScTRpVkkta0ZiYzlFMUVkMlE3bWNiTWZPdHB6LXZySkFmeHlJV3NnLTdyRVRwZ2J1VWx5WkhkYzloZ09CZlg4YkQwVkx4ckcyamRLN3JwWjdQTlFLOXJqSXFCY1M3TE9rM2tmR2pWS0RfcENfSE9RM1VVWnVEZmFLeklw?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المؤسسة الخيرية التابعة للشركة قدمت منح في فرجينيا بإجمالي 28 ألف دولار. مبلغ صغير ومالوش تأثير على قيمة الشركة.",
-      "why_en": "The company's charitable foundation gave grants in Virginia totaling $28,000. The amount is small and does not affect the company's value.",
-      "basis": "headline",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:55:00+00:00",
-   "note": null,
-   "name": "American Water Works Company, Inc."
-  },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
   "FR": {
    "items": [],
    "count": 0,
@@ -801,12 +634,12 @@
    "note": "no news in the last 7 days",
    "name": "First Industrial Realty Trust, Inc."
   },
-  "NTST": {
+  "VNT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "NETSTREIT Corp."
+   "name": "Vontier Corporation"
   },
   "SN": {
    "items": [],
@@ -911,160 +744,6 @@
    "name": "Freeport-McMoRan Inc.",
    "sec": []
   },
-  "USAR": {
-   "items": [
-    {
-     "at": "2026-12-30T13:10:35+00:00",
-     "headline": "USA Rare Earth Stock Hinges On Cash Holding Out",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-hinges-131035562.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "مقال رأي بيقول إن مستقبل الشركة مربوط بإن الكاش يكفيها. تحليل، مش خبر جديد.",
-      "why_en": "An opinion piece says the company depends on its cash lasting. It is analysis, not new news.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "الشركات اللي لسه بتبني مشاريعها بتصرف قبل ما تبيع. الكاش هو الفلوس اللي معاها تكمل بيها. لو قرب يخلص، بتستلف أو تصدر أسهم جديدة، والأسهم الجديدة بتقلل نصيب الملاك الحاليين. العنوان مش بيذكر الشركة معاها كام ولا بتصرف كام.",
-      "more_en": "Companies still building their projects spend before they sell. Cash is what lets them keep going. If it runs low, they borrow or issue new shares, and new shares reduce the part each current owner holds. The headline does not say how much cash the company has or how fast it spends it.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T07:03:03+00:00",
-     "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر عن أربع شركات معادن نادرة وأخبار من تايلاند والصين، مش عن USA Rare Earth لوحدها. قيود الصين لسه احتمال، مش قرار.",
-      "why_en": "The story covers four rare earth companies and news from Thailand and China, not USA Rare Earth alone. Chinese curbs are still a possibility, not a decision.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "المعادن النادرة بتدخل في المغناطيس والإلكترونيات، والصين أكبر منتج ليها. لو الصين قللت التصدير، ناس كتير بتدور على مصدر تاني، وده ممكن يفيد شركات أمريكية. ولو الموضوع ما حصلش، الاهتمام ده ممكن يهدى. العنوان كمان بيقول إن الشركات الأربعة رايحة تقفل 2026 بخسارة في السعر.",
-      "more_en": "Rare earths go into magnets and electronics, and China is the largest producer. If China limits exports, buyers look for other sources, which could help US companies. If it does not happen, that interest can fade. The headline also says all four stocks are heading for a loss in 2026.",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-29T21:33:00+00:00",
-     "headline": "USA Rare Earth stock rallies despite steep Wall Street target cuts",
-     "source": "TheStreet",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-rallies-213300013.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "محللين خفضوا السعر المستهدف للسهم بنسب كبيرة، رغم إنه طلع يومها. العنوان مش بيذكر مين خفض ولا السبب.",
-      "why_en": "Analysts cut their price targets sharply even though the stock rose that day. The headline does not say who cut or why.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "السعر المستهدف هو توقع المحلل للسعر اللي السهم ممكن يوصله. خفضه بشكل كبير معناه إن المحللين بقوا أقل تفاؤلاً. لكن العنوان مش بيقول إن التقييم نفسه اتغير. الصعود في نفس اليوم معناه إن المتعاملين اهتموا بحاجة تانية، والعنوان مش بيوضحها.",
-      "more_en": "A price target is an analyst's estimate of where the stock could go. A steep cut means analysts have become less optimistic. But the headline does not say the rating itself changed. The rise on the same day means traders were focused on something else, which the headline does not explain.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T20:36:01+00:00",
-     "headline": "Why USA Rare Earth Stock Is Gaining Today",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-usa-rare-earth-stock-203601347.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيشرح صعود السهم، والعنوان مش بيذكر السبب.",
-      "why_en": "An article on why the stock is rising. The headline does not give the reason.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T07:54:32+00:00",
-     "headline": "Could USA Rare Earth Actually Climb 51%? Or Is Canaccord Totally Wrong?",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/could-usa-rare-earth-actually-075432650.html"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-31T07:54:32+00:00",
-   "note": null,
-   "name": "USA Rare Earth, Inc.",
-   "sec": []
-  },
-  "WNW": {
-   "items": [
-    {
-     "at": "2026-12-31T15:30:16+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بأكتر الأسهم تداولاً، ومفيهاش خبر عن الشركة نفسها.",
-      "why_en": "A list of the most active stocks, with no news about the company itself.",
-      "basis": "headline",
-      "at": "2026-12-24T21:11:25+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-31T15:30:16+00:00",
-   "note": null,
-   "name": "Meiwu Technology Company Limited",
-   "sec": []
-  },
-  "MSTR": {
-   "items": [
-    {
-     "at": "2026-12-30T18:05:50+00:00",
-     "headline": "Strategy’s CEO Says It Bought Too Much Bitcoin. Now a $6 Billion Debt Cliff Looms.",
-     "source": "Barchart",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/strategy-ceo-says-bought-too-180550064.html"
-    },
-    {
-     "at": "2026-12-31T16:46:28+00:00",
-     "headline": "Strategy Expands Position in Snowflake (SNOW) as High-Upside Enterprise AI Beneficiary",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/technology/ai/articles/strategy-expands-position-snowflake-snow-164628157.html"
-    },
-    {
-     "at": "2026-12-31T16:30:52+00:00",
-     "headline": "Strategy Increased NVIDIA Corp. (NVDA) Exposure as GPU and Software Moat Expands",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/technology/ai/articles/strategy-increased-nvidia-corp-nvda-163052555.html"
-    },
-    {
-     "at": "2026-12-31T16:30:04+00:00",
-     "headline": "Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/strategys-real-risk-even-1-163004836.html"
-    },
-    {
-     "at": "2026-12-31T16:20:17+00:00",
-     "headline": "Strategy Soars 5% as Bitcoin Tops $51,000 After US Agencies Say Encryption Assessment “Has Not Changed”",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-5-bitcoin-tops-162017287.html"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-31T16:46:28+00:00",
-   "note": null,
-   "name": "Strategy Inc",
-   "sec": [
-    {
-     "form": "8-K",
-     "filed": "2026-12-28",
-     "at": "2026-12-28T13:00:17.000Z",
-     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
-     "items": [
-      "8.01"
-     ]
-    }
-   ]
-  },
   "IONQ": {
    "items": [
     {
@@ -1159,8 +838,168 @@
    "name": "IonQ, Inc.",
    "sec": []
   },
+  "WNW": {
+   "items": [
+    {
+     "at": "2026-12-31T15:30:16+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم تداولاً، ومفيهاش خبر عن الشركة نفسها.",
+      "why_en": "A list of the most active stocks, with no news about the company itself.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T15:30:16+00:00",
+   "note": null,
+   "name": "Meiwu Technology Company Limited",
+   "sec": []
+  },
+  "USAR": {
+   "items": [
+    {
+     "at": "2026-12-30T13:10:35+00:00",
+     "headline": "USA Rare Earth Stock Hinges On Cash Holding Out",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-hinges-131035562.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "مقال رأي بيقول إن مستقبل الشركة مربوط بإن الكاش يكفيها. تحليل، مش خبر جديد.",
+      "why_en": "An opinion piece says the company depends on its cash lasting. It is analysis, not new news.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "الشركات اللي لسه بتبني مشاريعها بتصرف قبل ما تبيع. الكاش هو الفلوس اللي معاها تكمل بيها. لو قرب يخلص، بتستلف أو تصدر أسهم جديدة، والأسهم الجديدة بتقلل نصيب الملاك الحاليين. العنوان مش بيذكر الشركة معاها كام ولا بتصرف كام.",
+      "more_en": "Companies still building their projects spend before they sell. Cash is what lets them keep going. If it runs low, they borrow or issue new shares, and new shares reduce the part each current owner holds. The headline does not say how much cash the company has or how fast it spends it.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T07:03:03+00:00",
+     "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر عن أربع شركات معادن نادرة وأخبار من تايلاند والصين، مش عن USA Rare Earth لوحدها. قيود الصين لسه احتمال، مش قرار.",
+      "why_en": "The story covers four rare earth companies and news from Thailand and China, not USA Rare Earth alone. Chinese curbs are still a possibility, not a decision.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "المعادن النادرة بتدخل في المغناطيس والإلكترونيات، والصين أكبر منتج ليها. لو الصين قللت التصدير، ناس كتير بتدور على مصدر تاني، وده ممكن يفيد شركات أمريكية. ولو الموضوع ما حصلش، الاهتمام ده ممكن يهدى. العنوان كمان بيقول إن الشركات الأربعة رايحة تقفل 2026 بخسارة في السعر.",
+      "more_en": "Rare earths go into magnets and electronics, and China is the largest producer. If China limits exports, buyers look for other sources, which could help US companies. If it does not happen, that interest can fade. The headline also says all four stocks are heading for a loss in 2026.",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-29T21:33:00+00:00",
+     "headline": "USA Rare Earth stock rallies despite steep Wall Street target cuts",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-rallies-213300013.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "محللين خفضوا السعر المستهدف للسهم بنسب كبيرة، رغم إنه طلع يومها. العنوان مش بيذكر مين خفض ولا السبب.",
+      "why_en": "Analysts cut their price targets sharply even though the stock rose that day. The headline does not say who cut or why.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "السعر المستهدف هو توقع المحلل للسعر اللي السهم ممكن يوصله. خفضه بشكل كبير معناه إن المحللين بقوا أقل تفاؤلاً. لكن العنوان مش بيقول إن التقييم نفسه اتغير. الصعود في نفس اليوم معناه إن المتعاملين اهتموا بحاجة تانية، والعنوان مش بيوضحها.",
+      "more_en": "A price target is an analyst's estimate of where the stock could go. A steep cut means analysts have become less optimistic. But the headline does not say the rating itself changed. The rise on the same day means traders were focused on something else, which the headline does not explain.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T20:36:01+00:00",
+     "headline": "Why USA Rare Earth Stock Is Gaining Today",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-usa-rare-earth-stock-203601347.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيشرح صعود السهم، والعنوان مش بيذكر السبب.",
+      "why_en": "An article on why the stock is rising. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T07:54:32+00:00",
+     "headline": "Could USA Rare Earth Actually Climb 51%? Or Is Canaccord Totally Wrong?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/could-usa-rare-earth-actually-075432650.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T07:54:32+00:00",
+   "note": null,
+   "name": "USA Rare Earth, Inc.",
+   "sec": []
+  },
+  "MSTR": {
+   "items": [
+    {
+     "at": "2026-12-30T18:05:50+00:00",
+     "headline": "Strategy’s CEO Says It Bought Too Much Bitcoin. Now a $6 Billion Debt Cliff Looms.",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/strategy-ceo-says-bought-too-180550064.html"
+    },
+    {
+     "at": "2026-12-31T16:46:28+00:00",
+     "headline": "Strategy Expands Position in Snowflake (SNOW) as High-Upside Enterprise AI Beneficiary",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/technology/ai/articles/strategy-expands-position-snowflake-snow-164628157.html"
+    },
+    {
+     "at": "2026-12-31T16:30:52+00:00",
+     "headline": "Strategy Increased NVIDIA Corp. (NVDA) Exposure as GPU and Software Moat Expands",
+     "source": "Insider Monkey",
+     "link": "https://finance.yahoo.com/technology/ai/articles/strategy-increased-nvidia-corp-nvda-163052555.html"
+    },
+    {
+     "at": "2026-12-31T16:30:04+00:00",
+     "headline": "Strategy's Real Risk: Even 1.5x Bitcoin Swings Since 2024",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/strategys-real-risk-even-1-163004836.html"
+    },
+    {
+     "at": "2026-12-31T16:20:17+00:00",
+     "headline": "Strategy Soars 5% as Bitcoin Tops $51,000 After US Agencies Say Encryption Assessment “Has Not Changed”",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/strategy-soars-5-bitcoin-tops-162017287.html"
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T16:46:28+00:00",
+   "note": null,
+   "name": "Strategy Inc",
+   "sec": [
+    {
+     "form": "8-K",
+     "filed": "2026-12-28",
+     "at": "2026-12-28T13:00:17.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+     "items": [
+      "8.01"
+     ]
+    }
+   ]
+  },
   "SCCO": {
    "items": [
+    {
+     "at": "2026-12-31T17:10:31+00:00",
+     "headline": "Why Southern Copper Investors Could Turn To ETFs Now",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-southern-copper-investors-could-171031286.html"
+    },
     {
      "at": "2026-12-31T13:29:55+00:00",
      "headline": "Southern Copper Gains As US Refined Copper Tariffs Near",
@@ -1185,16 +1024,10 @@
      "headline": "Copper prices jump after Trump imposes new tariff",
      "source": "Yahoo Finance",
      "link": "https://finance.yahoo.com/markets/commodities/article/copper-prices-jump-after-trump-imposes-new-tariff-163444170.html"
-    },
-    {
-     "at": "2026-12-31T16:19:36+00:00",
-     "headline": "Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T16:34:44+00:00",
+   "newest": "2026-12-31T17:10:31+00:00",
    "note": null,
    "name": "Southern Copper Corporation",
    "sec": []
@@ -1369,6 +1202,54 @@
     }
    ]
   },
+  "TGB": {
+   "items": [
+    {
+     "at": "2026-12-31T16:19:36+00:00",
+     "headline": "Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "رسوم 15% على النحاس المستورد ممكن تفيد منجم فلورنس بتاع تريكور في أريزونا. لكنه بس حوالي سدس إنتاج الشركة.",
+      "why_en": "A 15% tariff on imported copper may help Trekor's Florence mine in Arizona. But it is only about a sixth of the company's output.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الرسوم ضريبة على المستورد، وممكن تخلي النحاس المنتج في أمريكا يتباع بسعر أعلى. منجم فلورنس بينتج النوع ده، لكن أغلب إنتاج تريكور من منجم جبرالتار في كندا، وده بياخد السعر العالمي بس. كمان الشركة قللت في أكتوبر توقعات إنتاج فلورنس لسنة 2026. لسه مش معروف هيوصل لكامل طاقته في أول 2027 زي المخطط ولا لأ.",
+      "more_en": "A tariff is a tax on imports, and it may let copper made in the US sell for more. The Florence mine makes that kind of copper, but most of Trekor's output comes from Gibraltar in Canada, which gets only the global price. In October the company also cut its 2026 output forecast for Florence. It is not yet known if the mine will reach full capacity in early 2027 as planned.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T15:34:45+00:00",
+     "headline": "S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-flat-153445309.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص يومي لحركة مؤشر بورصة كندا وأسهم المعادن. مش خبر عن تريكور نفسها.",
+      "why_en": "A daily summary of Canada's stock index and metal shares. It is not news about Trekor itself.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-31T15:28:50+00:00",
+     "headline": "Trekor Metals leaps 26% amid refined-copper tariff attention",
+     "source": "SeekingAlpha",
+     "link": "https://seekingalpha.com/news/4687845-trekor-metals-leaps-26-percent-amid-refined-copper-tariff-attention?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-31T16:19:36+00:00",
+   "note": null,
+   "name": "Trekor Metals Limited",
+   "gainer": true,
+   "sec": []
+  },
   "CPOP": {
    "items": [],
    "count": 0,
@@ -1409,14 +1290,6 @@
    "name": "Aptevo Therapeutics Inc.",
    "gainer": true
   },
-  "YMT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Yimutian Inc.",
-   "gainer": true
-  },
   "WTF": {
    "items": [],
    "count": 0,
@@ -1425,12 +1298,12 @@
    "name": "Waton Financial Limited",
    "gainer": true
   },
-  "POAS": {
+  "YMT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Phaos Technology Holdings (Caym",
+   "name": "Yimutian Inc.",
    "gainer": true
   },
   "JEM": {
@@ -1439,47 +1312,6 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "707 Cayman Holdings Limited",
-   "gainer": true
-  },
-  "TGB": {
-   "items": [
-    {
-     "at": "2026-12-31T16:19:36+00:00",
-     "headline": "Trekor Metals Soars 14%, Freeport Up 9% as Trump’s 15% Copper Tariff Lifts Miners",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-soars-14-freeport-161936042.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "رسوم 15% على النحاس المستورد ممكن تفيد منجم فلورنس بتاع تريكور في أريزونا. لكنه بس حوالي سدس إنتاج الشركة.",
-      "why_en": "A 15% tariff on imported copper may help Trekor's Florence mine in Arizona. But it is only about a sixth of the company's output.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "more_ar": "الرسوم ضريبة على المستورد، وممكن تخلي النحاس المنتج في أمريكا يتباع بسعر أعلى. منجم فلورنس بينتج النوع ده، لكن أغلب إنتاج تريكور من منجم جبرالتار في كندا، وده بياخد السعر العالمي بس. كمان الشركة قللت في أكتوبر توقعات إنتاج فلورنس لسنة 2026. لسه مش معروف هيوصل لكامل طاقته في أول 2027 زي المخطط ولا لأ.",
-      "more_en": "A tariff is a tax on imports, and it may let copper made in the US sell for more. The Florence mine makes that kind of copper, but most of Trekor's output comes from Gibraltar in Canada, which gets only the global price. In October the company also cut its 2026 output forecast for Florence. It is not yet known if the mine will reach full capacity in early 2027 as planned.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T15:34:45+00:00",
-     "headline": "S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-flat-153445309.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص يومي لحركة مؤشر بورصة كندا وأسهم المعادن. مش خبر عن تريكور نفسها.",
-      "why_en": "A daily summary of Canada's stock index and metal shares. It is not news about Trekor itself.",
-      "basis": "headline",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-31T16:19:36+00:00",
-   "note": null,
-   "name": "Trekor Metals Limited",
    "gainer": true
   },
   "TONX": {
@@ -1508,55 +1340,12 @@
    "name": "TON Strategy Company",
    "gainer": true
   },
-  "INBS": {
-   "items": [
-    {
-     "at": "2026-12-31T13:46:35+00:00",
-     "headline": "Intelligent Bio Solutions to Acquire Smart Sales",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-acquire-smart-134635802.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "إنتليجنت بايو وقعت اتفاق لشراء شركة سمارت سيلز. العنوان مش بيقول السعر.",
-      "why_en": "Intelligent Bio Solutions signed an agreement to buy Smart Sales. The headline does not give the price.",
-      "basis": "headline",
-      "at": "2026-12-31T17:12:41+00:00",
-      "more_ar": "الاستحواذ يعني شركة بتشتري شركة تانية. ده ممكن يضيف عملاء ومبيعات للشركة المشترية، لكنه كمان بيكلفها فلوس أو أسهم جديدة، ومحتاج وقت لدمج الشغل. المتاح لينا من الخبر مش بيقول تمن الصفقة ولا هتتدفع إزاي، ودي حاجة مهمة للحكم عليها.",
-      "more_en": "An acquisition means one company buys another. It can add customers and sales for the buyer, but it also costs cash or new shares, and joining the two businesses takes time. The part of the story available to us does not give the price or how it will be paid, which matters a lot in judging the deal.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T13:30:00+00:00",
-     "headline": "Intelligent Bio Solutions Signs Definitive Agreement to Acquire SMARTOX®, Strengthening U.S. Foothold in Non-Invasive Drug Testing",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-signs-definitive-133000306.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "الشركة هتشتري سمارتوكس لاختبارات المخدرات، وبتتوقع زيادة إيرادها السنوي بأكتر من 2 مليون دولار، حوالي 50%.",
-      "why_en": "The company will buy drug-testing firm SMARTOX and expects to add over $2 million in yearly revenue, about 50% more.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "more_ar": "سمارتوكس شركة أمريكية بتعمل اختبارات مخدرات، وكانت شريك تجاري للشركة. الصفقة هتضيف 121 عميل في أمريكا وأكتر من 2 مليون دولار إيراد سنوي، حوالي 50% من إيراد آخر سنة مالية. الإيراد يعني المبيعات، مش الربح. الإغلاق متوقع في الربع الأول من 2027 بشروط. الجزء اللي قدرنا نقراه مش بيقول التمن، والشركة ذكرت تمويل الصفقة ضمن المخاطر.",
-      "more_en": "SMARTOX is a US drug-testing firm and has been the company's commercial partner. The deal would add 121 US accounts and more than $2 million in yearly revenue, about 50% of last fiscal year's revenue. Revenue means sales, not profit. Closing is expected in the first quarter of 2027, subject to conditions. The text we could read does not give the price, and the company lists funding the purchase among the risks.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-31T13:46:35+00:00",
-   "note": null,
-   "name": "Intelligent Bio Solutions Inc.",
-   "gainer": true
-  },
-  "LICN": {
+  "POAS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Lichen International Limited",
+   "name": "Phaos Technology Holdings (Caym",
    "gainer": true
   },
   "SQNS": {
@@ -1613,28 +1402,55 @@
    "name": "Sequans Communications S.A.",
    "gainer": true
   },
-  "TMQ": {
+  "LICN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lichen International Limited",
+   "gainer": true
+  },
+  "INBS": {
    "items": [
     {
-     "at": "2026-12-28T13:26:51+00:00",
-     "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
+     "at": "2026-12-31T13:46:35+00:00",
+     "headline": "Intelligent Bio Solutions to Acquire Smart Sales",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-acquire-smart-134635802.html",
      "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن حصة الحكومة الأمريكية في إنتل وقانون رقايق الصين. تريلوجي ميتالز مذكورة في سطر واحد بس.",
-      "why_en": "The article is about the US government's stake in Intel and a China chip law. Trilogy Metals gets only a brief mention.",
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "إنتليجنت بايو وقعت اتفاق لشراء شركة سمارت سيلز. العنوان مش بيقول السعر.",
+      "why_en": "Intelligent Bio Solutions signed an agreement to buy Smart Sales. The headline does not give the price.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "الاستحواذ يعني شركة بتشتري شركة تانية. ده ممكن يضيف عملاء ومبيعات للشركة المشترية، لكنه كمان بيكلفها فلوس أو أسهم جديدة، ومحتاج وقت لدمج الشغل. المتاح لينا من الخبر مش بيقول تمن الصفقة ولا هتتدفع إزاي، ودي حاجة مهمة للحكم عليها.",
+      "more_en": "An acquisition means one company buys another. It can add customers and sales for the buyer, but it also costs cash or new shares, and joining the two businesses takes time. The part of the story available to us does not give the price or how it will be paid, which matters a lot in judging the deal.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T13:30:00+00:00",
+     "headline": "Intelligent Bio Solutions Signs Definitive Agreement to Acquire SMARTOX®, Strengthening U.S. Foothold in Non-Invasive Drug Testing",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-signs-definitive-133000306.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الشركة هتشتري سمارتوكس لاختبارات المخدرات، وبتتوقع زيادة إيرادها السنوي بأكتر من 2 مليون دولار، حوالي 50%.",
+      "why_en": "The company will buy drug-testing firm SMARTOX and expects to add over $2 million in yearly revenue, about 50% more.",
       "basis": "article",
       "at": "2026-12-31T17:12:41+00:00",
-      "about": "other"
+      "more_ar": "سمارتوكس شركة أمريكية بتعمل اختبارات مخدرات، وكانت شريك تجاري للشركة. الصفقة هتضيف 121 عميل في أمريكا وأكتر من 2 مليون دولار إيراد سنوي، حوالي 50% من إيراد آخر سنة مالية. الإيراد يعني المبيعات، مش الربح. الإغلاق متوقع في الربع الأول من 2027 بشروط. الجزء اللي قدرنا نقراه مش بيقول التمن، والشركة ذكرت تمويل الصفقة ضمن المخاطر.",
+      "more_en": "SMARTOX is a US drug-testing firm and has been the company's commercial partner. The deal would add 121 US accounts and more than $2 million in yearly revenue, about 50% of last fiscal year's revenue. Revenue means sales, not profit. Closing is expected in the first quarter of 2027, subject to conditions. The text we could read does not give the price, and the company lists funding the purchase among the risks.",
+      "about": "company"
      }
     }
    ],
-   "count": 1,
-   "newest": "2026-12-28T13:26:51+00:00",
+   "count": 2,
+   "newest": "2026-12-31T13:46:35+00:00",
    "note": null,
-   "name": "Trilogy Metals Inc.",
+   "name": "Intelligent Bio Solutions Inc.",
    "gainer": true
   },
   "OMSW": {
@@ -1662,6 +1478,30 @@
    "note": null,
    "name": "Ohmyswift Limited",
    "gainer": true
+  },
+  "TMQ": {
+   "items": [
+    {
+     "at": "2026-12-28T13:26:51+00:00",
+     "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن حصة الحكومة الأمريكية في إنتل وقانون رقايق الصين. تريلوجي ميتالز مذكورة في سطر واحد بس.",
+      "why_en": "The article is about the US government's stake in Intel and a China chip law. Trilogy Metals gets only a brief mention.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:26:51+00:00",
+   "note": null,
+   "name": "Trilogy Metals Inc.",
+   "gainer": true
   }
  },
  "market": {
@@ -1673,6 +1513,12 @@
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/markets/equities/26/12/64534805/sp-500-2027-forecast-wall-street-targets",
      "brief": "Only one of 21 Wall Street firms nailed the S&P 500 for 2026, and it later abandoned the call. The new 2027 targets promise a 14% gain, about as much as the average forecast has missed by since 2021."
+    },
+    {
+     "at": "2026-12-31T14:29:57+00:00",
+     "headline": "Unemployment benefit applications rise slightly, yet remain near historic lows - ABC News - Breaking News, Latest News and Videos",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPN0w0WDk2WnhDbTBMdkQ4NXk4SThTNFNIMDdOTGtYSHJFaUt6UWt3bFVHVkJiNkpzWFNwTUtna0pqTmszRTFnbjdUdWc1U1IwVUg1WEViQkxKUUV0eFctdS16RzJ2aVdkQlUycUROcXpsVkNQb05tdVdaNGd6TlRGRTFROWVFcmZHYzU2eElmUFpmMVhmazVYMnlCXzhveUN4WG1VRnY5dHVQV2dQdVJTemJYTG1JaWJx0gG-AUFVX3lxTE02TllwR1FsNVR0eXhGX0FSTnpaR0FxOThXZ0VibTNvZFlZbnFQZVU0ZEFMX0h0Rmp2TGtLMnZMYk0zVjZoNFhFU1FDeHpLdGUtMFhDc0ZHV3hQQ1c3QjFtaEdXd05YV3lnM2RMZ3YwUlplUW5xekZ5cXBYNy1pWnkxMjBEZS00WVBDZkEtODA0WE5HVVZKSXlmXzVVVGxqTmlxUTE4WmFybHZFb0EyOHJpanBEMkl0S1hyZDktd1E?oc=5"
     },
     {
      "at": "2026-12-31T13:33:27+00:00",
@@ -1805,27 +1651,10 @@
       "more_en": "The Fed is the US central bank, and the minutes summarize the discussion at its last meeting. \"Hawkish\" means officials care more about fighting inflation than supporting growth. When rates rise, loans cost companies and people more, and savings and bonds compete with shares. The summary gives no figures and does not say when the next hike may come or how large it could be.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T11:07:02+00:00",
-     "headline": "Jobs data could provide early 2027 jolt for US stocks",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/economy-news/jobs-data-could-provide-early-2027-jolt-for-us-stocks-5108602",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "بيانات الوظايف الجاية ممكن تحرّك السوق في أول 2027. الأرقام لسه ما طلعتش، فالاتجاه مش معروف.",
-      "why_en": "Upcoming jobs data could move the market in early 2027. The figures are not out yet, so the direction is not known.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "تقرير الوظايف بيقول كام شخص اشتغل ونسبة البطالة كام. السوق بيتابعه لأنه بيأثر على قرار الفايدة في البنك المركزي الأمريكي. وظايف قوية معناها اقتصاد كويس، بس ممكن تشجع البنك يرفع الفايدة. ووظايف ضعيفة ممكن تقلل ضغط الفايدة، بس تقلق الناس على النمو. ده مقال تمهيدي قبل البيانات، والعنوان مفيهوش أي توقع بالأرقام.",
-      "more_en": "The jobs report shows how many people were hired and the unemployment rate. Markets follow it because it feeds into the US central bank's interest rate decisions. Strong hiring points to a healthy economy but can encourage higher rates. Weak hiring can ease rate pressure but raise worries about growth. This is a preview written before the data, and the headline gives no forecast figures.",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T17:29:29Z"
+   "checked": "2026-12-31T17:49:00Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -2001,7 +1830,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T17:29:30Z"
+   "checked": "2026-12-31T17:49:00Z"
   }
  }
 }
