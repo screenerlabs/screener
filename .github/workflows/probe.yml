@@ -63,3 +63,25 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python3 ci/check_delist.py 180
+  drops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Why each stock fell from its peak (nothing is published)
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python3 drop_reasons.py "$RUNNER_TEMP/drop" --us --egx
+      - name: Sample of the result
+        if: always()
+        run: python3 ci/check_drops.py "$RUNNER_TEMP/drop"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drops
+          path: ${{ runner.temp }}/drop
