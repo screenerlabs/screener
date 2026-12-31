@@ -1,7 +1,7 @@
 {
 "checked": {
-"egx": "2026-12-31T21:30:58Z",
-"us": "2026-12-31T21:30:58Z"
+"egx": "2026-12-31T21:45:24Z",
+"us": "2026-12-31T21:45:24Z"
 },
 "days": 180,
 "egx": {
@@ -2140,6 +2140,17 @@
 "level": "risk",
 "src": "SEC 8-K",
 "url": "https://www.sec.gov/Archives/edgar/data/1822359/000162828026051396/dcgo-20260728.htm",
+"why": [
+"bid"
+]
+},
+"DCOY": {
+"date": "2026-12-31",
+"ex": "Nasdaq",
+"kind": "notice",
+"level": "risk",
+"src": "SEC 8-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1615219/000119312526516412/dcoy-20261229.htm",
 "why": [
 "bid"
 ]

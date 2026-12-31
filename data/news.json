@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T21:25:52Z",
+ "generated_at": "2026-12-31T21:40:06Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T21:25:52Z"
+  "fetchedAt": "2026-12-31T21:40:06Z"
  },
- "updated": "2026-12-31T16:25:52.472922-05:00",
+ "updated": "2026-12-31T16:40:06.738639-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -291,19 +291,19 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
+  "SAP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SAP SE"
+  },
   "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
-  },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
   },
   "PFGC": {
    "items": [],
@@ -312,19 +312,19 @@
    "note": "no news in the last 7 days",
    "name": "Performance Food Group Company"
   },
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
+  },
   "AMH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
-  },
-  "SAP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SAP SE"
   },
   "BMRN": {
    "items": [],
@@ -649,13 +649,6 @@
    "note": "no news in the last 7 days",
    "name": "Caesars Entertainment, Inc."
   },
-  "VNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vontier Corporation"
-  },
   "DUK": {
    "items": [],
    "count": 0,
@@ -676,6 +669,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Coca-Cola Europacific Partners PLC"
+  },
+  "VNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vontier Corporation"
   },
   "SN": {
    "items": [],
@@ -720,88 +720,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
-  },
-  "FCX": {
-   "items": [
-    {
-     "at": "2026-12-31T16:12:34+00:00",
-     "headline": "Wells Fargo Downgraded Freeport and Its Chairman Filed to Sell",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-downgraded-freeport-chairman-161234987.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "ويلز فارجو خفض تقييم فريبورت لمحايد بهدف 50 دولار، ورئيس مجلس الإدارة قدم إخطار بيع أسهم. الاتنين حصلوا قبل رسوم النحاس الجديدة.",
-      "why_en": "Wells Fargo cut Freeport to a neutral rating with a $50 target, and its chairman filed to sell shares. Both came before the new copper tariff.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "more_ar": "خفض التقييم معناه إن البنك بقى أقل تفاؤلًا بالسهم. ويلز فارجو شايف إن السعر بقى واخد حقه، وقلل توقعاته لسعر النحاس. إخطار رئيس مجلس الإدارة عن 23,490 سهم بحوالي 1.1 مليون دولار، يعني نص في المية تقريبًا من أسهمه، ومن غير سبب مكتوب. الخبرين من نص ديسمبر، وبعدهم اتفرضت رسوم على النحاس المستورد ممكن تفيد إنتاج الشركة في أمريكا.",
-      "more_en": "A downgrade means the bank became less positive on the stock. Wells Fargo said it looks fully priced and lowered its copper forecasts. The chairman's notice covers 23,490 shares worth about $1.1 million, roughly 0.5% of those held, with no reason given. Both date from mid-December. A tariff on imported copper came later, and it may help the company's US output.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T15:09:00+00:00",
-     "headline": "PT Freeport Indonesia Completes Redemption of 4.763% Senior Notes Due 2027",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/pt-freeport-indonesia-completes-redemption-150900482.html",
-     "ai": {
-      "imp": "low",
-      "dir": "none",
-      "why_ar": "شركة فريبورت إندونيسيا سددت بدري سندات بقيمة 750 مليون دولار كانت مستحقة في 2027. السداد كان معلن قبل كده.",
-      "why_en": "PT Freeport Indonesia repaid $750 million of notes early that were due in 2027. The repayment had already been announced.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "more_ar": "السندات دين الشركة بتاخده من المستثمرين وبترجعه في ميعاد محدد مع فايدة. هنا الشركة رجعت الدين كله قبل ميعاده، بالقيمة الأصلية زائد الفايدة المستحقة. ده بيقلل ديون الوحدة الإندونيسية، وفريبورت بتملك 48.76% منها. الخطوة كانت معلنة، فمش مفاجأة. الجزء اللي قريناه مش بيوضح الفلوس جت منين.",
-      "more_en": "Notes are debt that a company takes from investors and repays by a set date with interest. Here the full amount was repaid early, at face value plus interest owed. That removes this debt from the Indonesian unit, of which Freeport owns 48.76%. It had been announced before, so it is not a surprise. The part we read does not say where the money came from.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T21:08:37+00:00",
-     "headline": "Copper Tariffs Just Changed The Case For Freeport McMoRan Stock",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/copper-tariffs-just-changed-case-210837974.html"
-    },
-    {
-     "at": "2026-12-31T20:28:52+00:00",
-     "headline": "Freeport-McMoRan stock backed by Goldman Sachs on copper tariff gains",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/freeportmcmoran-stock-backed-by-goldman-sachs-on-copper-tariff-gains-93CH-5109069",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "جولدمان ساكس بيدعم سهم فريبورت بعد مكاسب رسوم النحاس. ده رأي بنك واحد، والعنوان مش بيذكر تقييم أو سعر جديد.",
-      "why_en": "Goldman Sachs backs Freeport stock on copper tariff gains. It is one bank's view, and the headline gives no new rating or target.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الرسوم ضريبة على النحاس المستورد، وممكن تخلي النحاس المنتج في أمريكا يتباع بسعر أعلى. جولدمان شايف إن ده في صالح فريبورت حسب العنوان. لكن رأي البنك مش نتيجة من الشركة، والأثر الحقيقي هيبان في المبيعات والأرباح الجاية. العنوان مش بيقول البنك متوقع الاستفادة بكام.",
-      "more_en": "The tariff is a tax on imported copper, and it can let copper made in the US sell at a higher price. Goldman sees this as good for Freeport, according to the headline. A bank's view is not a company result, though, and the real effect will show in future sales and profit. The headline does not say how large a benefit the bank expects.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T18:52:33+00:00",
-     "headline": "Noteworthy Thursday Option Activity: FCX, MSFT, AXP",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/noteworthy-thursday-option-activity-fcx-msft-axp",
-     "brief": "Looking at options trading activity among components of the S&P 500 index, there is noteworthy activity today in Freeport-McMoran Copper & Gold (Symbol: FCX), where a total volume of 123,125 contracts has been traded thus far today, a contract volume which is…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "خبر عن نشاط كبير في عقود الخيارات على فريبورت. ده وصف لتداول اليوم، مش حدث في الشركة.",
-      "why_en": "A note on heavy options trading in Freeport. It describes the day's trading, not a company event.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-31T21:08:37+00:00",
-   "note": null,
-   "name": "Freeport-McMoRan Inc.",
-   "sec": []
   },
   "IONQ": {
    "items": [
@@ -897,6 +815,204 @@
    "newest": "2026-12-31T20:07:18+00:00",
    "note": null,
    "name": "IonQ, Inc.",
+   "sec": []
+  },
+  "FCX": {
+   "items": [
+    {
+     "at": "2026-12-31T16:12:34+00:00",
+     "headline": "Wells Fargo Downgraded Freeport and Its Chairman Filed to Sell",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-downgraded-freeport-chairman-161234987.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "ويلز فارجو خفض تقييم فريبورت لمحايد بهدف 50 دولار، ورئيس مجلس الإدارة قدم إخطار بيع أسهم. الاتنين حصلوا قبل رسوم النحاس الجديدة.",
+      "why_en": "Wells Fargo cut Freeport to a neutral rating with a $50 target, and its chairman filed to sell shares. Both came before the new copper tariff.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "خفض التقييم معناه إن البنك بقى أقل تفاؤلًا بالسهم. ويلز فارجو شايف إن السعر بقى واخد حقه، وقلل توقعاته لسعر النحاس. إخطار رئيس مجلس الإدارة عن 23,490 سهم بحوالي 1.1 مليون دولار، يعني نص في المية تقريبًا من أسهمه، ومن غير سبب مكتوب. الخبرين من نص ديسمبر، وبعدهم اتفرضت رسوم على النحاس المستورد ممكن تفيد إنتاج الشركة في أمريكا.",
+      "more_en": "A downgrade means the bank became less positive on the stock. Wells Fargo said it looks fully priced and lowered its copper forecasts. The chairman's notice covers 23,490 shares worth about $1.1 million, roughly 0.5% of those held, with no reason given. Both date from mid-December. A tariff on imported copper came later, and it may help the company's US output.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T15:09:00+00:00",
+     "headline": "PT Freeport Indonesia Completes Redemption of 4.763% Senior Notes Due 2027",
+     "source": "Business Wire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/pt-freeport-indonesia-completes-redemption-150900482.html",
+     "ai": {
+      "imp": "low",
+      "dir": "none",
+      "why_ar": "شركة فريبورت إندونيسيا سددت بدري سندات بقيمة 750 مليون دولار كانت مستحقة في 2027. السداد كان معلن قبل كده.",
+      "why_en": "PT Freeport Indonesia repaid $750 million of notes early that were due in 2027. The repayment had already been announced.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "more_ar": "السندات دين الشركة بتاخده من المستثمرين وبترجعه في ميعاد محدد مع فايدة. هنا الشركة رجعت الدين كله قبل ميعاده، بالقيمة الأصلية زائد الفايدة المستحقة. ده بيقلل ديون الوحدة الإندونيسية، وفريبورت بتملك 48.76% منها. الخطوة كانت معلنة، فمش مفاجأة. الجزء اللي قريناه مش بيوضح الفلوس جت منين.",
+      "more_en": "Notes are debt that a company takes from investors and repays by a set date with interest. Here the full amount was repaid early, at face value plus interest owed. That removes this debt from the Indonesian unit, of which Freeport owns 48.76%. It had been announced before, so it is not a surprise. The part we read does not say where the money came from.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T21:08:37+00:00",
+     "headline": "Copper Tariffs Just Changed The Case For Freeport McMoRan Stock",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/copper-tariffs-just-changed-case-210837974.html"
+    },
+    {
+     "at": "2026-12-31T20:28:52+00:00",
+     "headline": "Freeport-McMoRan stock backed by Goldman Sachs on copper tariff gains",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/analyst-ratings/freeportmcmoran-stock-backed-by-goldman-sachs-on-copper-tariff-gains-93CH-5109069",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "جولدمان ساكس بيدعم سهم فريبورت بعد مكاسب رسوم النحاس. ده رأي بنك واحد، والعنوان مش بيذكر تقييم أو سعر جديد.",
+      "why_en": "Goldman Sachs backs Freeport stock on copper tariff gains. It is one bank's view, and the headline gives no new rating or target.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "الرسوم ضريبة على النحاس المستورد، وممكن تخلي النحاس المنتج في أمريكا يتباع بسعر أعلى. جولدمان شايف إن ده في صالح فريبورت حسب العنوان. لكن رأي البنك مش نتيجة من الشركة، والأثر الحقيقي هيبان في المبيعات والأرباح الجاية. العنوان مش بيقول البنك متوقع الاستفادة بكام.",
+      "more_en": "The tariff is a tax on imported copper, and it can let copper made in the US sell at a higher price. Goldman sees this as good for Freeport, according to the headline. A bank's view is not a company result, though, and the real effect will show in future sales and profit. The headline does not say how large a benefit the bank expects.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T18:52:33+00:00",
+     "headline": "Noteworthy Thursday Option Activity: FCX, MSFT, AXP",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/noteworthy-thursday-option-activity-fcx-msft-axp",
+     "brief": "Looking at options trading activity among components of the S&P 500 index, there is noteworthy activity today in Freeport-McMoran Copper & Gold (Symbol: FCX), where a total volume of 123,125 contracts has been traded thus far today, a contract volume which is…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "خبر عن نشاط كبير في عقود الخيارات على فريبورت. ده وصف لتداول اليوم، مش حدث في الشركة.",
+      "why_en": "A note on heavy options trading in Freeport. It describes the day's trading, not a company event.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T21:08:37+00:00",
+   "note": null,
+   "name": "Freeport-McMoRan Inc.",
+   "sec": []
+  },
+  "LYV": {
+   "items": [
+    {
+     "at": "2026-12-28T15:50:06+00:00",
+     "headline": "Can You Live Off Disney Stock In Retirement?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/live-off-disney-stock-retirement-155006213.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن سهم ديزني والتقاعد. مش عن لايف نيشن.",
+      "why_en": "The article is about Disney stock and retirement. It is not about Live Nation.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T15:50:06+00:00",
+   "note": null,
+   "name": "Live Nation Entertainment, Inc.",
+   "sec": []
+  },
+  "DAL": {
+   "items": [
+    {
+     "at": "2026-12-28T17:05:40+00:00",
+     "headline": "FAA investigating close call between private plane and Delta flight in Kansas City airspace - KSHB 41 Kansas City",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNN3kzTDFhUzZLZTRDTktoWFVZbllseDYxLTQ5OTR0azF4b2N6a2t3V1pWeFp6X0J6M2d6bHB4TDQ2dy1RTVlVYWcyUWx5V3E3MEw0Zms0MWFBbGxRMXlMNDlETUZPbWNCbGNPb2k4YnNLUlQyZnU2M3gyei1Fb3lMcU1hQjB4LXFuTjR0c1h4SUgtWWpuOUNublprQ1Y3TFl1cDJBS2dNMTRBSFYwS0V4THJHa0p6bFpFM04wMmhoektXRXhBWHN3?oc=5",
+     "brief": "FAA investigating close call between private plane and Delta flight in Kansas City airspace KSHB 41 Kansas City FAA investigating near mid-air collision over Kansas City airspace FOX4KC.com Delta flight lands safely after midair collision alert triggered in incident involving private jet CNN DFW-bound Delta flight lands safely after close call over Kansas NBC 5 Dallas-Fort Worth FAA: Private jet…",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "هيئة الطيران بتحقق في اقتراب خطر بين طيارة خاصة ورحلة دلتا قرب كانساس سيتي. الرحلة وصلت بسلام، والأثر المالي غالبًا محدود.",
+      "why_en": "The FAA is investigating a close call between a private plane and a Delta flight near Kansas City. The flight landed safely, and the financial effect is likely small.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "إنذار التصادم اشتغل والطيارة هبطت بسلام حسب الملخص. التحقيقات دي إجراء معتاد بعد أي اقتراب خطر، وهدفها تعرف السبب. ممكن يكون السبب من الطيارة الخاصة أو المراقبة الجوية أو غيرهم. الملخص مش بيقول مين المسؤول، ومفيش ذكر لإصابات.",
+      "more_en": "The collision alert was triggered and the flight landed safely, according to the summary. Such investigations are normal after a close call and aim to find the cause. That could lie with the private plane, air traffic control or something else. The summary does not say who was responsible and mentions no injuries.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T21:50:03+00:00",
+     "headline": "Delta Air Lines (DAL) Advances While Market Declines: Some Information for Investors",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/delta-air-lines-dal-advances-215003822.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص تلقائي لحركة سهم دلتا في 30 ديسمبر. مفيش خبر جديد.",
+      "why_en": "An automated recap of Delta's move on December 30. It has no new event.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T11:26:36+00:00",
+     "headline": "Berkshire Hathaway Buys $308 Million of Delta, but Its Bigger Purchase Is Berkshire Stock",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaway-buys-308-million-112636477.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "المقال عن بيركشاير هاثاواي، اللي اشترت أسهم دلتا بـ308 مليون دولار وبقى معاها 10.6% من الشركة.",
+      "why_en": "The article is about Berkshire Hathaway, which bought $308 million of Delta shares and now owns 10.6% of the airline.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "بيركشاير مستثمر كبير ومعروف إنه بيمسك أسهمه سنين، فزيادة حصته بتتشاف كعلامة ثقة. كانت باعت كل أسهم الطيران في 2020. لكن المقال بيقول إن المبلغ ده صغير جنب 9.6 مليار دولار صرفتها على شراء أسهمها هي. الشراء مش بيغير أرباح دلتا، والصفقة اتعلنت قبل المقال بأيام.",
+      "more_en": "Berkshire is a large investor known for holding shares for years, so a bigger stake is often read as a sign of confidence. It had sold all its airline shares in 2020. The article notes the sum is small next to the $9.6 billion it spent on its own shares. The purchase does not change Delta's profit, and it was disclosed days before this article.",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-30T10:43:00+00:00",
+     "headline": "Warren Buffett Sold Delta Near $24 in 2020 and Said ‘the World Changed for Airlines.’ This Month Greg Abel’s Berkshire Paid $81 a Share for $308 Million More",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-sold-delta-near-104300566.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "بيركشاير اشترت 3.8 مليون سهم دلتا بـ308 مليون دولار بين 16 و18 ديسمبر، وحصتها بقت 10.6%. علامة ثقة من مستثمر كبير.",
+      "why_en": "Berkshire bought 3.8 million Delta shares for $308 million on December 16-18, taking its stake to 10.6%. It signals confidence from a large investor.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "الشراء كان بحوالي 81 دولار للسهم، والحصة كلها قيمتها 5.8 مليار دولار. في 2020 وارن بافيت باع أسهم الطيران وقال إن العالم اتغير، فالرجوع ملفت. لكن دلتا كانت 1.8% بس من أسهم بيركشاير، يعني مش رهان ضخم عندها. الصفقة معلنة من قبل، والمقال أغلبه مقارنة بالماضي.",
+      "more_en": "It paid about $81 a share, and the whole stake is worth $5.8 billion. In 2020 Warren Buffett sold airline shares and said the world had changed, so the return stands out. Still, Delta was only 1.8% of Berkshire's stocks, so it is not a huge bet for it. The purchase was already disclosed, and most of the article compares it with the past.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T09:16:58+00:00",
+     "headline": "DAL And RCL Crushed Travel Peers In 2026 – How Delta Airlines And Royal Caribbean Outran Energy Shock",
+     "source": "Yahoo_Finance",
+     "link": "https://stocktwits.com/news-articles/markets/equity/dal-rcl-crushed-travel-peers-2026-delta-airlines-royal-caribbean-outran-energy-shock/cNdyHJdRaQ4?.tsrc=rss",
+     "brief": "Delta and Royal Caribbean outperformed travel rivals in 2026 despite soaring fuel costs, as premium customers and pricing power lifted the stocks.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيراجع أداء دلتا ورويال كاريبيان في 2026. نظرة على سنة فاتت، مش حدث جديد.",
+      "why_en": "An article reviewing how Delta and Royal Caribbean did in 2026. It looks back and has no new event.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T21:50:03+00:00",
+   "note": null,
+   "name": "Delta Air Lines, Inc.",
    "sec": []
   },
   "CARR": {
@@ -1024,6 +1140,14 @@
    "name": "Southern Copper Corporation",
    "sec": []
   },
+  "OLN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Olin Corporation",
+   "sec": []
+  },
   "HBM": {
    "items": [
     {
@@ -1112,6 +1236,116 @@
    "newest": "2026-12-31T17:39:25+00:00",
    "note": null,
    "name": "Hudbay Minerals Inc.",
+   "sec": []
+  },
+  "YOU": {
+   "items": [
+    {
+     "at": "2026-12-28T13:00:11+00:00",
+     "headline": "CLEAR Secure, Inc. (YOU) is Attracting Investor Attention: Here is What You Should Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-inc-attracting-investor-130011472.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عام عن كلير سكيور لأنها من الأسهم الأكتر بحثًا على موقع زاكس. مفيش خبر جديد.",
+      "why_en": "A general article on Clear Secure because it is among the most searched stocks on Zacks. It has no new event.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-25T20:08:22+00:00",
+     "headline": "Clear Secure (YOU) Stock Still Looks Below Fair Value On Cash Flow",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-stock-still-looks-200822825.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي بيقدر قيمة كلير سكيور من التدفقات النقدية. ده حساب من الموقع، مش خبر من الشركة.",
+      "why_en": "An opinion piece estimating Clear Secure's value from its cash flow. It is the site's own calculation, not company news.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T12:50:39+00:00",
+     "headline": "What Next For Clear Secure Stock After The Jump?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/next-clear-secure-stock-jump-125039113.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيعلق على حركة السهم، وبيقول إن الشركة ما أعلنتش نتائج ولا قدمت إفصاح يومها.",
+      "why_en": "An article commenting on the stock's move. It says the company had no results or filing that day.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T23:14:40+00:00",
+     "headline": "Okta Stock And 2 Identity Plays In The Digital Safety Compliance Shift",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-2-identity-plays-231440037.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال قايمة من 3 أسهم في مجال التحقق من الهوية، والتركيز على أوكتا. مفيش خبر جديد عن كلير سكيور.",
+      "why_en": "The article is a list of three identity-check stocks, led by Okta. It has no new event about Clear Secure.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 4,
+   "newest": "2026-12-30T23:14:40+00:00",
+   "note": null,
+   "name": "Clear Secure, Inc.",
+   "sec": [
+    {
+     "form": "144",
+     "filed": "2026-12-29",
+     "at": "2026-12-29T18:22:21.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1856314/000195917326009004/xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "ALK": {
+   "items": [
+    {
+     "at": "2026-12-31T17:39:36+00:00",
+     "headline": "Alaska Air Stock Drops as Crude Oil Prices Spike, Margin Pressured",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64536926/alaska-air-stock-drops-as-crude-oil-prices-spike-margin-pressured",
+     "brief": "Alaska Air Group shares are slipping Thursday as surging crude oil prices raise concern about jet fuel costs and margin pressure."
+    },
+    {
+     "at": "2026-12-29T22:00:02+00:00",
+     "headline": "Here's Why Alaska Air Group (ALK) Fell More Than Broader Market",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/heres-why-alaska-air-group-220002403.html"
+    },
+    {
+     "at": "2026-12-29T14:31:00+00:00",
+     "headline": "Should Investors Hold JetBlue Despite Its Higher Valuation?",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/investors-hold-jetblue-despite-higher-143100719.html"
+    },
+    {
+     "at": "2026-12-28T10:15:26+00:00",
+     "headline": "Cruise Line, Airline Stocks Fall Pre-Bell After US Strikes on Cuba",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cruise-line-airline-stocks-fall-101526011.html"
+    }
+   ],
+   "count": 4,
+   "newest": "2026-12-31T17:39:36+00:00",
+   "note": null,
+   "name": "Alaska Air Group, Inc.",
    "sec": []
   },
   "DFLI": {
@@ -1206,81 +1440,17 @@
    "newest": "2026-12-31T18:48:18+00:00",
    "note": null,
    "name": "Dragonfly Energy Holdings Corp.",
-   "sec": []
-  },
-  "YOU": {
-   "items": [
-    {
-     "at": "2026-12-28T13:00:11+00:00",
-     "headline": "CLEAR Secure, Inc. (YOU) is Attracting Investor Attention: Here is What You Should Know",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-inc-attracting-investor-130011472.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال عام عن كلير سكيور لأنها من الأسهم الأكتر بحثًا على موقع زاكس. مفيش خبر جديد.",
-      "why_en": "A general article on Clear Secure because it is among the most searched stocks on Zacks. It has no new event.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-25T20:08:22+00:00",
-     "headline": "Clear Secure (YOU) Stock Still Looks Below Fair Value On Cash Flow",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-stock-still-looks-200822825.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي بيقدر قيمة كلير سكيور من التدفقات النقدية. ده حساب من الموقع، مش خبر من الشركة.",
-      "why_en": "An opinion piece estimating Clear Secure's value from its cash flow. It is the site's own calculation, not company news.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T12:50:39+00:00",
-     "headline": "What Next For Clear Secure Stock After The Jump?",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/next-clear-secure-stock-jump-125039113.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيعلق على حركة السهم، وبيقول إن الشركة ما أعلنتش نتائج ولا قدمت إفصاح يومها.",
-      "why_en": "An article commenting on the stock's move. It says the company had no results or filing that day.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T23:14:40+00:00",
-     "headline": "Okta Stock And 2 Identity Plays In The Digital Safety Compliance Shift",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/okta-stock-2-identity-plays-231440037.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال قايمة من 3 أسهم في مجال التحقق من الهوية، والتركيز على أوكتا. مفيش خبر جديد عن كلير سكيور.",
-      "why_en": "The article is a list of three identity-check stocks, led by Okta. It has no new event about Clear Secure.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 4,
-   "newest": "2026-12-30T23:14:40+00:00",
-   "note": null,
-   "name": "Clear Secure, Inc.",
    "sec": [
     {
-     "form": "144",
-     "filed": "2026-12-29",
-     "at": "2026-12-29T18:22:21.000Z",
-     "url": "https://www.sec.gov/Archives/edgar/data/1856314/000195917326009004/xsl144X01/primary_doc.xml"
+     "form": "8-K",
+     "filed": "2026-12-31",
+     "at": "2026-12-31T21:30:38.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1847986/000149315226059072/form8-k.htm",
+     "items": [
+      "1.01",
+      "2.03",
+      "3.02"
+     ]
     }
    ]
   },
@@ -1527,7 +1697,7 @@
    "count": 5,
    "newest": "2026-12-31T20:12:28+00:00",
    "note": null,
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "sec": []
   },
   "MSTR": {
@@ -1898,46 +2068,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000197337926000411/xsl144X01/primary_doc.xml"
     }
    ]
-  },
-  "ANET": {
-   "items": [
-    {
-     "at": "2026-12-29T12:30:03+00:00",
-     "headline": "Analysts Can’t Get Enough of Arista Networks. It’s Wall Street’s Favorite S&P 500 Stock for 2027.",
-     "source": "Barchart",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/analysts-t-enough-arista-networks-123003095.html"
-    },
-    {
-     "at": "2026-12-31T21:08:25+00:00",
-     "headline": "Arista (ANET) Stock Could Be 29% Above Fair Value On Cash Flow",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/arista-anet-stock-could-29-210825085.html"
-    },
-    {
-     "at": "2026-12-30T16:40:08+00:00",
-     "headline": "Arista Stock Prices In Growth Management Expects To Slow",
-     "source": "Yahoo_Finance",
-     "link": "https://www.trefis.com/stock/anet/articles/640149/arista-stock-prices-in-growth-management-expects-to-slow/2026-12-30?.tsrc=rss",
-     "brief": "The case for buying Arista Networks starts with its results. The company makes the switches that move data inside AI data centers, and its sales grew 58.5% from a year earlier in the quarter that ended in September. What gives a buyer pause is the price you pay for that growth, at a time when management itself expects growth to slow in 2027."
-    },
-    {
-     "at": "2026-12-30T16:25:02+00:00",
-     "headline": "Your Arista Gain Now Depends On Beating Forecasts",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/arista-gain-now-depends-beating-162502404.html"
-    },
-    {
-     "at": "2026-12-29T10:16:48+00:00",
-     "headline": "AI Agents Generate “Up to 450% More Traffic” Than Humans, per Cisco Research. That’s Great News for Cisco and Arista",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/ai-agents-generate-450-more-101648743.html"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-31T21:08:25+00:00",
-   "note": null,
-   "name": "Arista Networks, Inc.",
-   "sec": []
   },
   "GE": {
    "items": [
@@ -2455,6 +2585,106 @@
      "filed": "2026-12-28",
      "at": "2026-12-28T21:27:34.000Z",
      "url": "https://www.sec.gov/Archives/edgar/data/936395/000195004726012675/xsl144X01/primary_doc.xml"
+    }
+   ]
+  },
+  "RDDT": {
+   "items": [
+    {
+     "at": "2026-12-31T08:20:20+00:00",
+     "headline": "Reddit Lost 55.5% in 2026. Its Google Deal Clock Starts January 1",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-lost-55-5-2026-082020010.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "اتفاق جوجل مع ريديت لاستخدام بياناتها دخل آخر 120 يوم من 1 يناير. الدفع مستمر، والتجديد لسه مش مؤكد.",
+      "why_en": "Google's deal to use Reddit's data enters its final 120 days on January 1. Payments continue, and renewal is not certain.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "جوجل بتدفع لريديت مقابل استخدام كلام المستخدمين، والاتفاق من 2024 وقيمته حسب تقارير حوالي 60 مليون دولار في السنة. ده صغير جنب الإعلانات، لكنه مهم لصورة ريديت كمصدر بيانات للذكاء الاصطناعي. التجديد بسعر أعلى إيجابي، وعدم الاتفاق سلبي. الشركة ما قالتش تفاصيل عن السعر الجديد ولا فرص التجديد، والفترة بتخلص في أبريل.",
+      "more_en": "Google pays Reddit to use what people post there. The deal dates from 2024 and is reportedly worth about $60 million a year. That is small next to advertising but matters for Reddit's role as a data source for AI. A renewal at a higher price would be positive, and no deal would be negative. The company gave no details on new pricing or the odds, and the window closes in April.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T10:41:23+00:00",
+     "headline": "Baird Adjusts Price Target on Reddit to $140 From $150",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/baird-adjusts-price-target-reddit-104123864.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "بيرد خفض السعر المستهدف لريديت من 150 لـ140 دولار. رأي محلل واحد، والتغيير صغير.",
+      "why_en": "Baird lowered its Reddit price target from $150 to $140. It is one analyst's view and a small change.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "السعر المستهدف تقدير المحلل لسعر السهم في المستقبل، مش وعد. الهدف الجديد لسه أعلى من متوسط المحللين المذكور، وهو 130.37 دولار. المتاح من الخبر مش بيقول سبب الخفض، ولا تقييم بيرد نفسه اتغير ولا لأ.",
+      "more_en": "A price target is an analyst's estimate of a future price, not a promise. The new target is still above the average quoted for analysts, $130.37. The part of the story we can see does not give the reason for the cut or say whether Baird's own rating changed.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T21:50:05+00:00",
+     "headline": "Reddit Inc. (RDDT) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-inc-rddt-sees-more-215005355.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص تلقائي لحركة سهم ريديت في 29 ديسمبر. مفيش خبر جديد.",
+      "why_en": "An automated recap of Reddit's move on December 29. It has no new event.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T20:10:35+00:00",
+     "headline": "What Reddit (RDDT)'s Logged In Test Means For Shareholders",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-logged-test-means-201035737.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "ريديت بتجرب برة أمريكا إن الموقع يشتغل للمسجلين بس. دول أكتر من 80% من إيرادها، لكن الزوار الجداد ممكن يقلوا.",
+      "why_en": "Reddit is testing a logged-in-only site outside the US. Those users bring over 80% of revenue, but fewer new visitors may come.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "المستخدم المسجل قيمته أعلى، لأن الشركة تعرف اهتماماته وتعرض له إعلانات أنسب. الإيراد من كل مستخدم في أمريكا زاد 53% في الربع التالت، مع إن عدد المستخدمين اليومي هناك قل. الخطر إن اللي بيدخل من البحث من غير حساب يمشي وما يرجعش. ده اختبار، والنتيجة وقرار التعميم لسه مش معروفين.",
+      "more_en": "A registered user is worth more because the company knows their interests and can show better-matched ads. US revenue per user rose 53% in the third quarter even as daily users there declined. The risk is that people arriving from search without an account leave and do not return. This is a test, and neither its result nor any wider rollout is known.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-31T18:07:29+00:00",
+     "headline": "Is Reddit (RDDT) Reasonable After 40% Revenue Growth Guidance?",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-reasonable-40-revenue-180729848.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيقدر قيمة سهم ريديت من مضاعف الربحية. حسبة من الموقع، مش خبر جديد.",
+      "why_en": "An article estimating Reddit's value from its price-to-earnings ratio. It is the site's calculation, not new information.",
+      "basis": "article",
+      "at": "2026-12-31T21:17:08+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T18:07:29+00:00",
+   "note": null,
+   "name": "Reddit, Inc.",
+   "sec": [
+    {
+     "form": "4",
+     "filed": "2026-12-28",
+     "at": "2026-12-28T23:00:34.000Z",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713445/000182701126000049/xslF345X06/wk-form4_1798498831.xml",
+     "side": "sell",
+     "usd": 1962013,
+     "who": "CEO & President"
     }
    ]
   },
@@ -3192,30 +3422,6 @@
    "name": "Howmet Aerospace Inc.",
    "sec": []
   },
-  "LYV": {
-   "items": [
-    {
-     "at": "2026-12-28T15:50:06+00:00",
-     "headline": "Can You Live Off Disney Stock In Retirement?",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/live-off-disney-stock-retirement-155006213.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن سهم ديزني والتقاعد. مش عن لايف نيشن.",
-      "why_en": "The article is about Disney stock and retirement. It is not about Live Nation.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T15:50:06+00:00",
-   "note": null,
-   "name": "Live Nation Entertainment, Inc.",
-   "sec": []
-  },
   "TT": {
    "items": [
     {
@@ -3376,198 +3582,6 @@
    "note": null,
    "name": "Medline Inc.",
    "sec": []
-  },
-  "DAL": {
-   "items": [
-    {
-     "at": "2026-12-28T17:05:40+00:00",
-     "headline": "FAA investigating close call between private plane and Delta flight in Kansas City airspace - KSHB 41 Kansas City",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNN3kzTDFhUzZLZTRDTktoWFVZbllseDYxLTQ5OTR0azF4b2N6a2t3V1pWeFp6X0J6M2d6bHB4TDQ2dy1RTVlVYWcyUWx5V3E3MEw0Zms0MWFBbGxRMXlMNDlETUZPbWNCbGNPb2k4YnNLUlQyZnU2M3gyei1Fb3lMcU1hQjB4LXFuTjR0c1h4SUgtWWpuOUNublprQ1Y3TFl1cDJBS2dNMTRBSFYwS0V4THJHa0p6bFpFM04wMmhoektXRXhBWHN3?oc=5",
-     "brief": "FAA investigating close call between private plane and Delta flight in Kansas City airspace KSHB 41 Kansas City FAA investigating near mid-air collision over Kansas City airspace FOX4KC.com Delta flight lands safely after midair collision alert triggered in incident involving private jet CNN DFW-bound Delta flight lands safely after close call over Kansas NBC 5 Dallas-Fort Worth FAA: Private jet…",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "هيئة الطيران بتحقق في اقتراب خطر بين طيارة خاصة ورحلة دلتا قرب كانساس سيتي. الرحلة وصلت بسلام، والأثر المالي غالبًا محدود.",
-      "why_en": "The FAA is investigating a close call between a private plane and a Delta flight near Kansas City. The flight landed safely, and the financial effect is likely small.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "إنذار التصادم اشتغل والطيارة هبطت بسلام حسب الملخص. التحقيقات دي إجراء معتاد بعد أي اقتراب خطر، وهدفها تعرف السبب. ممكن يكون السبب من الطيارة الخاصة أو المراقبة الجوية أو غيرهم. الملخص مش بيقول مين المسؤول، ومفيش ذكر لإصابات.",
-      "more_en": "The collision alert was triggered and the flight landed safely, according to the summary. Such investigations are normal after a close call and aim to find the cause. That could lie with the private plane, air traffic control or something else. The summary does not say who was responsible and mentions no injuries.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T21:50:03+00:00",
-     "headline": "Delta Air Lines (DAL) Advances While Market Declines: Some Information for Investors",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/delta-air-lines-dal-advances-215003822.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص تلقائي لحركة سهم دلتا في 30 ديسمبر. مفيش خبر جديد.",
-      "why_en": "An automated recap of Delta's move on December 30. It has no new event.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T11:26:36+00:00",
-     "headline": "Berkshire Hathaway Buys $308 Million of Delta, but Its Bigger Purchase Is Berkshire Stock",
-     "source": "GuruFocus.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaway-buys-308-million-112636477.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "المقال عن بيركشاير هاثاواي، اللي اشترت أسهم دلتا بـ308 مليون دولار وبقى معاها 10.6% من الشركة.",
-      "why_en": "The article is about Berkshire Hathaway, which bought $308 million of Delta shares and now owns 10.6% of the airline.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "بيركشاير مستثمر كبير ومعروف إنه بيمسك أسهمه سنين، فزيادة حصته بتتشاف كعلامة ثقة. كانت باعت كل أسهم الطيران في 2020. لكن المقال بيقول إن المبلغ ده صغير جنب 9.6 مليار دولار صرفتها على شراء أسهمها هي. الشراء مش بيغير أرباح دلتا، والصفقة اتعلنت قبل المقال بأيام.",
-      "more_en": "Berkshire is a large investor known for holding shares for years, so a bigger stake is often read as a sign of confidence. It had sold all its airline shares in 2020. The article notes the sum is small next to the $9.6 billion it spent on its own shares. The purchase does not change Delta's profit, and it was disclosed days before this article.",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-30T10:43:00+00:00",
-     "headline": "Warren Buffett Sold Delta Near $24 in 2020 and Said ‘the World Changed for Airlines.’ This Month Greg Abel’s Berkshire Paid $81 a Share for $308 Million More",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-sold-delta-near-104300566.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "بيركشاير اشترت 3.8 مليون سهم دلتا بـ308 مليون دولار بين 16 و18 ديسمبر، وحصتها بقت 10.6%. علامة ثقة من مستثمر كبير.",
-      "why_en": "Berkshire bought 3.8 million Delta shares for $308 million on December 16-18, taking its stake to 10.6%. It signals confidence from a large investor.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الشراء كان بحوالي 81 دولار للسهم، والحصة كلها قيمتها 5.8 مليار دولار. في 2020 وارن بافيت باع أسهم الطيران وقال إن العالم اتغير، فالرجوع ملفت. لكن دلتا كانت 1.8% بس من أسهم بيركشاير، يعني مش رهان ضخم عندها. الصفقة معلنة من قبل، والمقال أغلبه مقارنة بالماضي.",
-      "more_en": "It paid about $81 a share, and the whole stake is worth $5.8 billion. In 2020 Warren Buffett sold airline shares and said the world had changed, so the return stands out. Still, Delta was only 1.8% of Berkshire's stocks, so it is not a huge bet for it. The purchase was already disclosed, and most of the article compares it with the past.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T09:16:58+00:00",
-     "headline": "DAL And RCL Crushed Travel Peers In 2026 – How Delta Airlines And Royal Caribbean Outran Energy Shock",
-     "source": "Yahoo_Finance",
-     "link": "https://stocktwits.com/news-articles/markets/equity/dal-rcl-crushed-travel-peers-2026-delta-airlines-royal-caribbean-outran-energy-shock/cNdyHJdRaQ4?.tsrc=rss",
-     "brief": "Delta and Royal Caribbean outperformed travel rivals in 2026 despite soaring fuel costs, as premium customers and pricing power lifted the stocks.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيراجع أداء دلتا ورويال كاريبيان في 2026. نظرة على سنة فاتت، مش حدث جديد.",
-      "why_en": "An article reviewing how Delta and Royal Caribbean did in 2026. It looks back and has no new event.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-30T21:50:03+00:00",
-   "note": null,
-   "name": "Delta Air Lines, Inc.",
-   "sec": []
-  },
-  "RDDT": {
-   "items": [
-    {
-     "at": "2026-12-31T08:20:20+00:00",
-     "headline": "Reddit Lost 55.5% in 2026. Its Google Deal Clock Starts January 1",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-lost-55-5-2026-082020010.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "اتفاق جوجل مع ريديت لاستخدام بياناتها دخل آخر 120 يوم من 1 يناير. الدفع مستمر، والتجديد لسه مش مؤكد.",
-      "why_en": "Google's deal to use Reddit's data enters its final 120 days on January 1. Payments continue, and renewal is not certain.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "جوجل بتدفع لريديت مقابل استخدام كلام المستخدمين، والاتفاق من 2024 وقيمته حسب تقارير حوالي 60 مليون دولار في السنة. ده صغير جنب الإعلانات، لكنه مهم لصورة ريديت كمصدر بيانات للذكاء الاصطناعي. التجديد بسعر أعلى إيجابي، وعدم الاتفاق سلبي. الشركة ما قالتش تفاصيل عن السعر الجديد ولا فرص التجديد، والفترة بتخلص في أبريل.",
-      "more_en": "Google pays Reddit to use what people post there. The deal dates from 2024 and is reportedly worth about $60 million a year. That is small next to advertising but matters for Reddit's role as a data source for AI. A renewal at a higher price would be positive, and no deal would be negative. The company gave no details on new pricing or the odds, and the window closes in April.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T10:41:23+00:00",
-     "headline": "Baird Adjusts Price Target on Reddit to $140 From $150",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/baird-adjusts-price-target-reddit-104123864.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "بيرد خفض السعر المستهدف لريديت من 150 لـ140 دولار. رأي محلل واحد، والتغيير صغير.",
-      "why_en": "Baird lowered its Reddit price target from $150 to $140. It is one analyst's view and a small change.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "السعر المستهدف تقدير المحلل لسعر السهم في المستقبل، مش وعد. الهدف الجديد لسه أعلى من متوسط المحللين المذكور، وهو 130.37 دولار. المتاح من الخبر مش بيقول سبب الخفض، ولا تقييم بيرد نفسه اتغير ولا لأ.",
-      "more_en": "A price target is an analyst's estimate of a future price, not a promise. The new target is still above the average quoted for analysts, $130.37. The part of the story we can see does not give the reason for the cut or say whether Baird's own rating changed.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T21:50:05+00:00",
-     "headline": "Reddit Inc. (RDDT) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-inc-rddt-sees-more-215005355.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص تلقائي لحركة سهم ريديت في 29 ديسمبر. مفيش خبر جديد.",
-      "why_en": "An automated recap of Reddit's move on December 29. It has no new event.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-29T20:10:35+00:00",
-     "headline": "What Reddit (RDDT)'s Logged In Test Means For Shareholders",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-logged-test-means-201035737.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "ريديت بتجرب برة أمريكا إن الموقع يشتغل للمسجلين بس. دول أكتر من 80% من إيرادها، لكن الزوار الجداد ممكن يقلوا.",
-      "why_en": "Reddit is testing a logged-in-only site outside the US. Those users bring over 80% of revenue, but fewer new visitors may come.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "المستخدم المسجل قيمته أعلى، لأن الشركة تعرف اهتماماته وتعرض له إعلانات أنسب. الإيراد من كل مستخدم في أمريكا زاد 53% في الربع التالت، مع إن عدد المستخدمين اليومي هناك قل. الخطر إن اللي بيدخل من البحث من غير حساب يمشي وما يرجعش. ده اختبار، والنتيجة وقرار التعميم لسه مش معروفين.",
-      "more_en": "A registered user is worth more because the company knows their interests and can show better-matched ads. US revenue per user rose 53% in the third quarter even as daily users there declined. The risk is that people arriving from search without an account leave and do not return. This is a test, and neither its result nor any wider rollout is known.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T18:07:29+00:00",
-     "headline": "Is Reddit (RDDT) Reasonable After 40% Revenue Growth Guidance?",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-reasonable-40-revenue-180729848.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيقدر قيمة سهم ريديت من مضاعف الربحية. حسبة من الموقع، مش خبر جديد.",
-      "why_en": "An article estimating Reddit's value from its price-to-earnings ratio. It is the site's calculation, not new information.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-31T18:07:29+00:00",
-   "note": null,
-   "name": "Reddit, Inc.",
-   "sec": [
-    {
-     "form": "4",
-     "filed": "2026-12-28",
-     "at": "2026-12-28T23:00:34.000Z",
-     "url": "https://www.sec.gov/Archives/edgar/data/1713445/000182701126000049/xslF345X06/wk-form4_1798498831.xml",
-     "side": "sell",
-     "usd": 1962013,
-     "who": "CEO & President"
-    }
-   ]
   },
   "PYPL": {
    "items": [
@@ -3868,46 +3882,6 @@
    "name": "Hecla Mining Company",
    "sec": []
   },
-  "UAL": {
-   "items": [
-    {
-     "at": "2026-12-31T13:41:15+00:00",
-     "headline": "United Airlines Stock Falls as New Safety Law Mandates Aircraft Upgrades by 2031",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64526382/united-airlines-stock-falls-as-new-safety-law-mandates-aircraft-upgrades-by-2031",
-     "brief": "United Airlines Holdings shares are trading lower Thursday alongside peers as Trump's new aviation safety law draws attention."
-    },
-    {
-     "at": "2026-12-28T12:47:13+00:00",
-     "headline": "What to Expect From United Airlines’ Q4 2026 Earnings Report",
-     "source": "Barchart",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/expect-united-airlines-q4-2026-124713728.html"
-    },
-    {
-     "at": "2026-12-31T13:26:37+00:00",
-     "headline": "Cheaper Oil Is a Gift to Airlines. Here’s How Much United Airlines Stands to Gain.",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cheaper-oil-gift-airlines-much-132637729.html"
-    },
-    {
-     "at": "2026-12-31T10:26:13+00:00",
-     "headline": "JPMorgan Adjusts Price Target on United Airlines to $215 From $203",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-adjusts-price-target-united-102613158.html"
-    },
-    {
-     "at": "2026-12-30T22:15:05+00:00",
-     "headline": "United Airlines (UAL) Rises As Market Takes a Dip: Key Facts",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/united-airlines-ual-rises-market-221505359.html"
-    }
-   ],
-   "count": 5,
-   "newest": "2026-12-31T13:41:15+00:00",
-   "note": null,
-   "name": "United Airlines Holdings, Inc.",
-   "sec": []
-  },
   "COPR": {
    "items": [],
    "count": 0,
@@ -3988,14 +3962,6 @@
    "name": "Aptevo Therapeutics Inc.",
    "gainer": true
   },
-  "POAS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Phaos Technology Holdings (Caym",
-   "gainer": true
-  },
   "TONX": {
    "items": [
     {
@@ -4038,6 +4004,14 @@
    "name": "Yimutian Inc.",
    "gainer": true
   },
+  "POAS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Phaos Technology Holdings (Caym",
+   "gainer": true
+  },
   "SEAT": {
    "items": [],
    "count": 0,
@@ -4078,6 +4052,30 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Lichen International Limited",
+   "gainer": true
+  },
+  "TMQ": {
+   "items": [
+    {
+     "at": "2026-12-28T13:26:51+00:00",
+     "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن حصة الحكومة الأمريكية في إنتل وقانون رقايق الصين. تريلوجي ميتالز مذكورة في سطر واحد بس.",
+      "why_en": "The article is about the US government's stake in Intel and a China chip law. Trilogy Metals gets only a brief mention.",
+      "basis": "article",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:26:51+00:00",
+   "note": null,
+   "name": "Trilogy Metals Inc.",
    "gainer": true
   },
   "INBS": {
@@ -4134,30 +4132,6 @@
    "newest": "2026-12-31T19:48:19+00:00",
    "note": null,
    "name": "Intelligent Bio Solutions Inc.",
-   "gainer": true
-  },
-  "TMQ": {
-   "items": [
-    {
-     "at": "2026-12-28T13:26:51+00:00",
-     "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن حصة الحكومة الأمريكية في إنتل وقانون رقايق الصين. تريلوجي ميتالز مذكورة في سطر واحد بس.",
-      "why_en": "The article is about the US government's stake in Intel and a China chip law. Trilogy Metals gets only a brief mention.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:26:51+00:00",
-   "note": null,
-   "name": "Trilogy Metals Inc.",
    "gainer": true
   },
   "AGMB": {
@@ -4419,7 +4393,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T21:30:56Z"
+   "checked": "2026-12-31T21:45:23Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4595,7 +4569,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T21:30:56Z"
+   "checked": "2026-12-31T21:45:23Z"
   }
  }
 }
