@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T13:58:55Z",
+ "generated_at": "2026-12-31T14:34:43Z",
  "dataSession": {
   "market": "US",
-  "date": "2026-12-30",
-  "phase": "premarket",
+  "date": "2026-12-31",
+  "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T13:58:55Z"
+  "fetchedAt": "2026-12-31T14:34:43Z"
  },
- "updated": "2026-12-31T08:58:55.113415-05:00",
+ "updated": "2026-12-31T09:34:43.185957-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -204,25 +204,9 @@
       "at": "2026-12-24T21:11:25+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-24T14:00:13+00:00",
-     "headline": "Morgan Stanley Maintains Equal-Weight on Paychex, Raises Price Target to $109",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64428504/morgan-stanley-maintains-equal-weight-paychex-raises-price-target-109",
-     "brief": "Morgan Stanley analyst James Faucette maintains Paychex (NASDAQ:PAYX) with a Equal-Weight and raises the price target from $108 to $109.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "Morgan Stanley رفع السعر المستهدف لـ Paychex لـ 109 دولار، بس ساب التقييم محايد زي ما هو. العنوان مش بيذكر السعر المستهدف القديم ولا سبب الرفع.",
-      "why_en": "Morgan Stanley raised its price target on Paychex to $109 but kept its neutral rating. The headline does not give the old target or the reason.",
-      "basis": "headline",
-      "at": "2026-12-24T14:22:08+00:00",
-      "about": "company"
-     }
     }
    ],
-   "count": 2,
+   "count": 1,
    "newest": "2026-12-24T17:05:52+00:00",
    "note": null,
    "name": "Paychex, Inc."
@@ -661,21 +645,11 @@
      }
     },
     {
-     "at": "2026-12-29T23:12:13+00:00",
-     "headline": "Stock Market Today, Dec. 29: IonQ Jumps on S&P MidCap 400 Inclusion",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-29-231213956.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "IonQ دخلت مؤشر S&P MidCap 400، فالصناديق اللي بتقلد المؤشر محتاجة تشتري السهم. ده تأثير طلب، مش تحسن في الشغل.",
-      "why_en": "IonQ is joining the S&P MidCap 400, so funds that copy the index need to buy it. That is a demand effect, not a better business.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "المؤشر ده بيضم شركات أمريكية متوسطة الحجم. فيه صناديق بتقلد المؤشر، فلازم تشتري أسهم أي شركة تدخله، وده بيزود الطلب لفترة. لكن الدخول نفسه ما بيزودش مبيعات الشركة ولا أرباحها. الأثر من النوع ده غالباً بيبان حوالين ميعاد الدخول، ومش معروف هيستمر بعده ولا لأ.",
-      "more_en": "This index holds mid-size US companies. Funds that copy it must buy the shares of any company that joins, which adds demand for a while. But joining does not increase the company's sales or profit. This kind of effect usually shows around the joining date, and it is not known whether it will last afterwards.",
-      "about": "company"
-     }
+     "at": "2026-12-29T14:30:14+00:00",
+     "headline": "IonQ to Join S&P MidCap 400 Index; Xerox Up on Cyberattack Concerns | Stock Movers",
+     "source": "Yahoo_Finance",
+     "link": "https://finance.yahoo.com/video/ionq-join-p-midcap-400-143014607.html?.tsrc=rss",
+     "brief": "On this episode of Stock Movers: - IonQ (IONQ) shares are higher as it's set to replace Equitable holdings in the S&P MidCap 400. - Nvidia (NVDA) shares are holding steady as other tech stocks waver amid uncertainty on the AI trade and data center buildout. - Eastman Kodak (KODK) shares are looking to continue their rally alongside Xerox (XRX) amid recently AI-powered cyberattacks. In the wake of…"
     },
     {
      "at": "2026-12-30T22:12:14+00:00",
@@ -1072,21 +1046,6 @@
   "BB": {
    "items": [
     {
-     "at": "2026-12-31T12:50:46+00:00",
-     "headline": "What Could Still Send BlackBerry Stock Higher?",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/could-still-send-blackberry-stock-125046809.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن اللي ممكن يحرك السهم. مفيش حدث جديد في الشركة.",
-      "why_en": "An opinion piece on what could move the stock. There is no new company event.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-31T05:35:12+00:00",
      "headline": "BlackBerry Stock Nears 300% Gain In 2026 — CEO, CFO Propose $1.6M In Share Sales, But Retail Bulls Shrug It Off",
      "source": "Stocktwits",
@@ -1166,11 +1125,10 @@
      }
     }
    ],
-   "count": 6,
-   "newest": "2026-12-31T12:50:46+00:00",
+   "count": 5,
+   "newest": "2026-12-31T05:35:12+00:00",
    "note": null,
    "name": "BlackBerry Limited",
-   "gainer": true,
    "sec": [
     {
      "form": "144",
@@ -1628,25 +1586,14 @@
      }
     },
     {
-     "at": "2026-12-24T14:10:49+00:00",
-     "headline": "‘A Truce Only Buys Time,’ Says Critical Metals CEO Tony Sage. CRML Just Retreated 7% and MP Fell 5% After Washington Extended Its Trade Pause With Beijing",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/truce-only-buys-time-says-141049257.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "واشنطن مددت الهدنة التجارية مع الصين، فقل القلق على إمدادات المعادن النادرة ونزل السهم. رئيس الشركة شايف إن الهدنة مؤقتة.",
-      "why_en": "Washington extended its trade pause with China, easing rare earth supply fears, and the stock fell. The company's CEO sees the truce as temporary.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "الشركات اللي بتطور مناجم معادن نادرة برة الصين بتستفيد لما الدول تخاف إن الإمداد الصيني يقف. الهدنة بتقلل الخوف ده، فالاهتمام بالبدايل بيهدى. رئيس الشركة بيقول إن الهدنة بتكسب وقت بس، وده رأيه وله مصلحة فيه. العنوان مش بيذكر أي تغيير في مشروع الشركة نفسه.",
-      "more_en": "Companies developing rare earth mines outside China benefit when countries fear that Chinese supply could stop. A truce reduces that fear, so interest in alternatives cools. The CEO says the truce only buys time, which is an opinion from someone with a stake in it. The headline mentions no change to the company's own project.",
-      "about": "company"
-     }
+     "at": "2026-12-31T09:07:39+00:00",
+     "headline": "What Does Critical Metals (CRML) Control Of Tanbreez Mean After Greenland's Ruling?",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/does-critical-metals-crml-control-090739871.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-30T07:03:03+00:00",
+   "newest": "2026-12-31T09:07:39+00:00",
    "note": null,
    "name": "Critical Metals Corp.",
    "sec": [
@@ -2259,61 +2206,32 @@
      }
     },
     {
-     "at": "2026-12-31T05:09:22+00:00",
-     "headline": "SpaceX Shoots For The Moon In 2026’s Final Weekly Space Race — SPCX Slips But Beats ECHO, RDW, RKLB, FLY, LUNR And ASTS",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/spacex-shoots-moon-2026-final-050922485.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقارنة أسبوعية لأسهم الفضاء. العنوان مش بيذكر حدث محدد في سبيس إكس.",
-      "why_en": "A weekly comparison of space stocks. The headline names no specific SpaceX event.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "about": "company"
-     }
+     "at": "2026-12-31T14:31:09+00:00",
+     "headline": "Nearly 5 million more Trump Accounts received two SpaceX shares. How to claim an account.",
+     "source": "Yahoo Personal Finance",
+     "link": "https://finance.yahoo.com/personal-finance/investing/article/nearly-5-million-more-trump-accounts-received-two-spacex-shares-how-to-claim-an-account-142819442.html"
     },
     {
-     "at": "2026-12-31T04:17:04+00:00",
-     "headline": "SPCX, ANT Stocks In Spotlight: Futurum CEO Says ‘Anthropic Needs SpaceX Right Now’ — ‘This Is Like China, US, Rare Earths And Chips’",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/technology/ai/articles/spcx-ant-stocks-spotlight-futurum-041704369.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "رئيس شركة أبحاث بيقول إن Anthropic محتاجة سبيس إكس دلوقتي. ده رأي محلل، مش اتفاق جديد.",
-      "why_en": "A research firm's CEO says Anthropic needs SpaceX right now. It is a commentator's opinion, not a new deal.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "الكلام بيوصف علاقة شركتين كل واحدة محتاجة حاجة من التانية، زي ما الصين وأمريكا محتاجين بعض في المعادن النادرة والرقايق. لو الشركة عندها عميل كبير محتاجها، ده بيقوي موقفها. لكن العنوان مش بيوضح Anthropic محتاجة إيه بالظبط. ومفيش فيه عقد ولا مبلغ.",
-      "more_en": "The comment describes two companies that each need something from the other, as China and the US do with rare earths and chips. Having a large customer that depends on you strengthens your position. But the headline does not explain what exactly Anthropic needs. It mentions no contract and no amount.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T13:39:02+00:00",
-     "headline": "If I Had $5,000 to Invest for 2027, Here's the \"Magnificent Seven\" Stock I'd Buy Instead of SpaceX",
+     "at": "2026-12-31T14:20:02+00:00",
+     "headline": "Starlink, Explained: The Engine Behind SpaceX Stock",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/had-5-000-invest-2027-133902002.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/starlink-explained-engine-behind-spacex-142002588.html"
     },
     {
-     "at": "2026-12-31T12:15:02+00:00",
-     "headline": "$10,000 Invested in Rocket Lab Stock the Day SpaceX Went Public Is Worth This Much Today",
-     "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/10-000-invested-rocket-lab-121502827.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "حسبة عن عائد سهم Rocket Lab، مش خبر عن سبيس إكس.",
-      "why_en": "A calculation of returns on Rocket Lab stock, not SpaceX news.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "about": "other"
-     }
+     "at": "2026-12-31T14:18:23+00:00",
+     "headline": "EXCLUSIVE: Elon Musk’s Orbital AI Data Center Timeline Is Too Ambitious, Says Lonestar CEO",
+     "source": "Benzinga Prediction Markets",
+     "link": "https://finance.yahoo.com/technology/ai/articles/exclusive-elon-musk-orbital-ai-141823168.html"
+    },
+    {
+     "at": "2026-12-31T14:11:46+00:00",
+     "headline": "‘I Cut Them Off,’ Says Elon Musk. Anthropic Stock Is Up 43% in a Month. Here’s What It Means for a 62-Year-Old With $150,000 in Anthropic",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cut-them-off-says-elon-141146708.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T13:39:02+00:00",
+   "newest": "2026-12-31T14:31:09+00:00",
    "note": null,
    "name": "Space Exploration Technologies Corp.",
    "sec": []
@@ -3079,21 +2997,10 @@
      }
     },
     {
-     "at": "2026-12-28T15:53:57+00:00",
-     "headline": "AST SpaceMobile Slides 5% Despite an FCC Plan That Could Open Up to 482 MHz More Spectrum for Satellite-to-Phone Service",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-slides-5-despite-155357076.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "هيئة الاتصالات الأمريكية عندها خطة ممكن تفتح لحد 482 ميجاهرتز ترددات لخدمة الموبايل بالقمر الصناعي. لسه خطة، وممكن المنافسين يستفيدوا كمان.",
-      "why_en": "A US regulator's plan could open up to 482 MHz more spectrum for satellite-to-phone service. It is still a plan, and rivals could benefit too.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "الترددات هي الموجات اللي الإشارة بتمشي عليها، وكل ما زادت، الخدمة بتستوعب ناس أكتر بسرعة أحسن. FCC هي الهيئة اللي بتوزعها في أمريكا. الخطة ممكن تفيد AST لأن خدمتها قايمة على ده. لكن نفس الترددات ممكن تروح لمنافسين زي سبيس إكس، والسهم نزل 5% يومها. العنوان مش بيقول القرار النهائي إمتى.",
-      "more_en": "Spectrum is the radio waves a signal travels on, and more of it lets a service handle more people at better speed. The FCC is the regulator that assigns it in the US. The plan could help AST because its service depends on this. But the same spectrum could go to rivals such as SpaceX, and the stock fell 5% that day. The headline does not say when a final decision is due.",
-      "about": "company"
-     }
+     "at": "2026-12-31T13:21:23+00:00",
+     "headline": "AST SpaceMobile and Rocket Lab Are Down 60%+ From Their Highs: Which Is the Better Buy?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ast-spacemobile-rocket-lab-down-132123886.html"
     },
     {
      "at": "2026-12-31T08:22:47+00:00",
@@ -3103,7 +3010,7 @@
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T08:22:47+00:00",
+   "newest": "2026-12-31T13:21:23+00:00",
    "note": null,
    "name": "AST SpaceMobile, Inc.",
    "sec": []
@@ -3619,259 +3526,114 @@
     }
    ]
   },
-  "DFLI": {
+  "VIVK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Vivakor, Inc.",
+   "gainer": true
+  },
+  "JEM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "707 Cayman Holdings Limited",
+   "gainer": true
+  },
+  "TONX": {
    "items": [
     {
-     "at": "2026-12-30T19:12:37+00:00",
-     "headline": "Top Midday Gainers",
+     "at": "2026-12-31T14:06:00+00:00",
+     "headline": "TON Strategy Puts Share Buybacks on Autopilot Under Existing $250M Program",
+     "source": "CryptoProwl",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ton-strategy-puts-share-buybacks-140600514.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T14:06:00+00:00",
+   "note": null,
+   "name": "TON Strategy Company",
+   "gainer": true
+  },
+  "POAS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Phaos Technology Holdings (Caym",
+   "gainer": true
+  },
+  "INBS": {
+   "items": [
+    {
+     "at": "2026-12-31T13:46:35+00:00",
+     "headline": "Intelligent Bio Solutions to Acquire Smart Sales",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-191237918.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم طلوعًا في نص اليوم. الجزء المفتوح بيذكر إن محكمة في نيفادا رفضت طلب من مؤثر في قضية تخص دراجون فلاي، والباقي مقفول.",
-      "why_en": "This is a list of midday gainers. The open part says a Nevada court denied an influencer's motion, according to Dragonfly; the rest is behind a paywall.",
-      "basis": "headline",
-      "at": "2026-12-30T21:11:51+00:00",
-      "about": "other"
-     }
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-acquire-smart-134635802.html"
     },
     {
-     "at": "2026-12-30T12:30:00+00:00",
-     "headline": "Dragonfly Energy Prevails in Key Court Ruling as Will Prowse's Anti-SLAPP Motion Is Denied",
+     "at": "2026-12-31T13:30:00+00:00",
+     "headline": "Intelligent Bio Solutions Signs Definitive Agreement to Acquire SMARTOX®, Strengthening U.S. Foothold in Non-Invasive Drug Testing",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/articles/dragonfly-energy-prevails-key-court-123000245.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "محكمة في نيفادا رفضت طلب يوتيوبر إنه يقفل بدري قضية دراجون فلاي ضده عن كلامه على بطارياتها. القضية هتكمل ولسه مفيش حكم نهائي.",
-      "why_en": "A Nevada court refused a YouTuber's bid to end early Dragonfly's lawsuit over claims about its batteries. The case goes on, with no final ruling yet.",
-      "basis": "article",
-      "at": "2026-12-30T17:12:18+00:00",
-      "more_ar": "دراجون فلاي رافعة قضية على ويل براوز، وبتقول إن فيديوهاته عن بطاريات باتل بورن مضللة. هو طلب قفل القضية بقانون بيحمي حرية الرأي، والمحكمة رفضت. القاضي شاف إن الشركة قدمت أدلة مبدئية بتبين احتمال إنها تكسب. ده ممكن يساعد سمعة المنتج، بس المحكمة اعتبرت أدلة الشركة صحيحة في المرحلة دي بس. المصدر بيان من الشركة نفسها، والجزء اللي قريناه مش بيذكر مبلغ تعويض.",
-      "more_en": "Dragonfly is suing Will Prowse, saying his videos about its Battle Born batteries were misleading. He asked to end the case under a law protecting free speech, and the court refused. It found the company had shown early evidence that it could win. This may help the product's reputation, but the court accepted the company's evidence as true only for this stage. The source is the company's own statement, and the part we read gives no damages amount.",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-signs-definitive-133000306.html"
     }
    ],
    "count": 2,
-   "newest": "2026-12-30T19:12:37+00:00",
+   "newest": "2026-12-31T13:46:35+00:00",
    "note": null,
-   "name": "Dragonfly Energy Holdings Corp.",
+   "name": "Intelligent Bio Solutions Inc.",
    "gainer": true
   },
-  "CYCU": {
+  "OMSW": {
    "items": [
     {
-     "at": "2026-12-30T15:30:16+00:00",
-     "headline": "BC-Most Active Stocks",
-     "source": "Associated Press",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016547.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم تداولًا في السوق، مش خبر عن سايكوريون نفسها.",
-      "why_en": "This is a list of the market's most actively traded stocks, not news about Cycurion itself.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "other"
-     }
-    },
+     "at": "2026-12-28T13:30:00+00:00",
+     "headline": "Ohmyswift Limited Announces Share Consolidation",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:30:00+00:00",
+   "note": null,
+   "name": "Ohmyswift Limited",
+   "gainer": true
+  },
+  "LICN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lichen International Limited",
+   "gainer": true
+  },
+  "VEEA": {
+   "items": [
     {
-     "at": "2026-12-30T13:47:10+00:00",
-     "headline": "Cycurion Secures Three-Year Medicaid Support Subcontract Expected to Generate $7.8 Million",
+     "at": "2026-12-31T11:54:22+00:00",
+     "headline": "Top Premarket Gainers",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/healthcare/articles/cycurion-secures-three-medicaid-support-134710632.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "سايكوريون أخدت عقد من الباطن لمدة 3 سنين لدعم نظام ميديكيد، ومتوقع يجيب 7.8 مليون دولار. المبلغ تقدير، والإيراد الفعلي ممكن يختلف.",
-      "why_en": "Cycurion won a three-year subcontract supporting a Medicaid system, expected to bring in $7.8 million. The amount is an estimate, and actual revenue may differ.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:40+00:00",
-      "more_ar": "العقد من الباطن معناه إن سايكوريون بتشتغل لصالح شركة تانية هي صاحبة العقد الأصلي. الشغل دعم لميديكيد، برنامج التأمين الصحي الحكومي الأمريكي لأصحاب الدخل القليل. لو المبلغ اتوزع بالتساوي يبقى حوالي 2.6 مليون دولار في السنة. العقود الطويلة عادة بتخلي إيرادات الشركة أوضح. العنوان مش بيقول هامش الربح، ولا العقد كبير قد إيه مقارنة بإيرادات الشركة.",
-      "more_en": "A subcontract means Cycurion works for another firm that holds the main contract. The work supports Medicaid, the US government health cover for people on low incomes. Spread evenly, the amount would be about $2.6 million a year. Longer contracts usually make a company's revenue more predictable. The headline does not give the profit margin or how large the deal is next to the company's revenue.",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html"
     },
     {
-     "at": "2026-12-30T13:20:00+00:00",
-     "headline": "Cycurion Secures Three-Year Medicaid Technology Agreement Valued at an Estimated $7.8 Million",
+     "at": "2026-12-31T11:18:24+00:00",
+     "headline": "Veea Completes NovaGen Longevity Deal to Build Regenerative Medicine Platform",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/healthcare/articles/veea-completes-novagen-longevity-deal-111824927.html"
+    },
+    {
+     "at": "2026-12-30T22:15:00+00:00",
+     "headline": "Veea and NovaGen Longevity Complete Combination to Build an AI-Powered Longevity and Regenerative Medicine Platform",
      "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/cycurion-secures-three-medicaid-technology-132000489.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "عقد من الباطن لـ3 سنين لدعم نظام ميديكيد في ولاية أمريكية، والشركة متوقعة منه 7.8 مليون دولار. ده استكمال لشغل قائم من حوالي 4 سنين.",
-      "why_en": "A three-year subcontract supporting a US state's Medicaid system, which the company expects to bring $7.8 million. It continues about four years of existing work.",
-      "basis": "article",
-      "at": "2026-12-30T17:12:18+00:00",
-      "more_ar": "سايكوريون هتشتغل كمقاول من الباطن، يعني لصالح شركة خدمات كبيرة هي صاحبة العقد الأصلي مع الولاية. الشغل دعم فني لنظام ميديكيد، برنامج التأمين الصحي الحكومي لأصحاب الدخل القليل. العقد من يناير 2027 لآخر ديسمبر 2029، والشركة متوقعة منه حوالي 7.8 مليون دولار، يعني حوالي 2.6 مليون في السنة. عقود زي دي بتخلي الإيرادات أوضح. بس ده استكمال لشغل عمره حوالي 4 سنين، فمش واضح قد إيه منه إيراد جديد، والمبلغ تقدير الشركة.",
-      "more_en": "Cycurion will work as a subcontractor, meaning for a large services firm that holds the main contract with the state. The work is technical support for the system behind Medicaid, the government health cover for people on low incomes. It runs from January 2027 to December 2029, and the company expects about $7.8 million, or roughly $2.6 million a year. Such deals make revenue more predictable. It continues about four years of work, so how much is new revenue is unclear, and the amount is the company's estimate.",
-      "about": "company"
-     }
+     "link": "https://finance.yahoo.com/technology/ai/articles/veea-novagen-longevity-complete-combination-221500343.html"
     }
    ],
    "count": 3,
-   "newest": "2026-12-30T15:30:16+00:00",
+   "newest": "2026-12-31T11:54:22+00:00",
    "note": null,
-   "name": "Cycurion, Inc.",
-   "gainer": true
-  },
-  "NWGL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "CL Workshop Group Limited",
-   "gainer": true
-  },
-  "TVRD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Tvardi Therapeutics, Inc.",
-   "gainer": true
-  },
-  "WTF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Waton Financial Limited",
-   "gainer": true
-  },
-  "VRAX": {
-   "items": [
-    {
-     "at": "2026-12-28T13:41:00+00:00",
-     "headline": "Virax Biolabs Announces 1-for-4 Share Consolidation and Receipt of Nasdaq Staff Delisting Determination",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/virax-biolabs-announces-1-4-134100850.html",
-     "ai": {
-      "imp": "high",
-      "dir": "down",
-      "why_ar": "ناسداك قررت شطب سهم فيراكس لأنه فضل تحت دولار 30 يوم شغل، والشركة طعنت. كمان بتدمج كل 4 أسهم في سهم واحد عشان ترفع السعر.",
-      "why_en": "Nasdaq staff decided to delist Virax after 30 business days below $1, and the company appealed. It is also merging every 4 shares into 1 to lift the price.",
-      "basis": "article",
-      "at": "2026-12-30T21:11:51+00:00",
-      "more_ar": "الشطب يعني إن السهم يخرج من بورصة ناسداك، وده عادة بيصعّب بيعه وشراه. الشركة طلبت جلسة استماع، والطلب ده بيوقف التنفيذ لحد القرار. هي مش مؤهلة لمهلة الـ180 يوم المعتادة لأنها عملت دمج 1 لكل 25 في يونيو 2026. الدمج الجديد بيقلل الأسهم من حوالي 2.86 مليون لـ714 ألف، ونسبة كل مساهم بتفضل زي ما هي تقريبًا. الشركة بتقول إن مفيش ضمان تفضل مدرجة، وإن أي إصدار أسهم جديد ممكن يقلل نسب المساهمين.",
-      "more_en": "Delisting means a stock leaves the Nasdaq exchange, which usually makes it harder to trade. The company asked for a hearing, and that request pauses the action until a decision. It cannot get the usual 180-day grace period because it did a 1-for-25 share merger in June 2026. The new merger cuts the share count from about 2.86 million to 714,000, while each holder's stake stays about the same. The company says there is no assurance it will stay listed, and that future share issues could dilute holders.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:41:00+00:00",
-   "note": null,
-   "name": "Virax Biolabs Group Limited",
-   "gainer": true
-  },
-  "HSCS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "HeartSciences Inc.",
-   "gainer": true
-  },
-  "APWC": {
-   "items": [
-    {
-     "at": "2026-12-30T11:50:30+00:00",
-     "headline": "Top Premarket Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115030150.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "دي قايمة بأكتر الأسهم طلوعًا قبل الافتتاح، ومش بتقول سبب خاص بالشركة.",
-      "why_en": "This is a list of the top gainers before the market opened. The headline gives no news specific to the company.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-30T11:50:30+00:00",
-   "note": null,
-   "name": "Asia Pacific Wire & Cable Corpo",
-   "gainer": true
-  },
-  "AUC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "ATIF Holdings Limited",
-   "gainer": true
-  },
-  "GCTS": {
-   "items": [
-    {
-     "at": "2026-12-29T11:55:00+00:00",
-     "headline": "GCT Semiconductor Signs Letter of Intent With Munitus Edge to Advance 5G Security and Post-Quantum Encryption",
-     "source": "Business Wire",
-     "link": "https://finance.yahoo.com/technology/articles/gct-semiconductor-signs-letter-intent-115500986.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "جي سي تي وقّعت خطاب نوايا مع ميونيتس إيدج لدراسة إضافة حماية وتشفير لشرايح 5G. مفيش مبلغ، والاتفاق لسه مش ملزم.",
-      "why_en": "GCT signed a letter of intent with Munitus Edge to explore adding security and encryption to its 5G chips. No amount is given and it is not binding yet.",
-      "basis": "article",
-      "at": "2026-12-30T17:12:18+00:00",
-      "more_ar": "خطاب النوايا اتفاق مبدئي بيقول إن الطرفين عايزين يشتغلوا مع بعض، قبل العقد النهائي. الشركتين هيدرسوا إضافة تشفير يستحمل هجمات الكمبيوترات الكمية، وممكن يتحدث عن بعد من غير تغيير الجهاز. ده ممكن يخلي الشرايح أنسب للعملاء اللي يهمهم الأمان. الشركة نفسها بتحذر إن الخطاب مش ملزم وممكن ما يوصلش لعقد نهائي. مفيش مبالغ مذكورة.",
-      "more_en": "A letter of intent is an early agreement saying two sides want to work together, before a final contract. The companies will study adding encryption built to withstand quantum computers, which could be updated remotely without replacing the device. That could make the chips more appealing to customers who care about security. The company itself warns that the letter is not binding and may not lead to a final deal. No amounts are given.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T11:55:00+00:00",
-   "note": null,
-   "name": "GCT Semiconductor Holding, Inc.",
-   "gainer": true
-  },
-  "NWCL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "newcleo plc",
-   "gainer": true
-  },
-  "SKIL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Skillsoft Corp.",
-   "gainer": true
-  },
-  "RGC": {
-   "items": [
-    {
-     "at": "2026-12-31T03:12:30+00:00",
-     "headline": "Regencell Bioscience Holdings (RGC) Stock Could Be Overvalued As Book Value Lags",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/regencell-bioscience-holdings-rgc-stock-031230555.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن سعر السهم مقارنة بقيمة أصول الشركة. مفيش حدث جديد.",
-      "why_en": "An opinion piece on the stock price compared with the company's book value. There is no new event.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-31T03:12:30+00:00",
-   "note": null,
-   "name": "Regencell Bioscience Holdings L",
+   "name": "Veea Inc.",
    "gainer": true
   },
   "FOIL": {
@@ -3890,28 +3652,12 @@
    "name": "Viomi Technology Co., Ltd",
    "gainer": true
   },
-  "CHSN": {
+  "RCON": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Chanson International Holding",
-   "gainer": true
-  },
-  "FLWS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "1-800-FLOWERS.COM, Inc.",
-   "gainer": true
-  },
-  "LEE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Lee Enterprises, Incorporated",
+   "name": "Recon Technology, Ltd.",
    "gainer": true
   }
  },
@@ -4027,7 +3773,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T14:02:32Z"
+   "checked": "2026-12-31T14:39:10Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4192,7 +3938,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T14:02:32Z"
+   "checked": "2026-12-31T14:39:10Z"
   }
  }
 }
