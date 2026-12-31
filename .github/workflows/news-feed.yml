@@ -7,6 +7,11 @@ on:
     # أخبار السوق بس: الصبح كل يوم، وباقي اليوم في الويك إند
     - cron: "15 4,6,8,10 * * *"
     - cron: "15 13,16,19,22 * * 0,6"
+  # بعد كل فحص للوحة: أسهم جديدة دخلت Most Active أو Long، وأخبارها ما تستناش ميعاد GitHub اللي بيتأخر لساعة
+  workflow_run:
+    workflows: ["Stock Screener"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,6 +23,7 @@ concurrency:
 
 jobs:
   run:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -36,7 +42,7 @@ jobs:
       - name: Fetch the newest item per pick
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
-          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '5,25,45 12-21 * * 1-5' }}
+          FULL: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' || github.event.schedule == '5,25,45 12-21 * * 1-5' }}
         run: if [ "$FULL" = true ]; then python news_feed.py; else python news_feed.py --market; fi
       # أخبار الشطب للسوقين. لو المصدر وقع، التحذيرات المنشورة بتفضل والأخبار بتتكوميت عادي
       - name: Delisting news
