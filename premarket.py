@@ -30,7 +30,7 @@ RULES = {"minPrice": 1, "minDollar": 2e6, "topDollar": 20, "topRel": 20, "hotRel
 INSIDER_MIN = 1e6               # بيع أو شراء من الإدارة أقل من كده مش خبر لوحده
 # مواقع تحليل وترشيحات: عناوينها عن السهم مش خبر حصل
 ANALYSIS = re.compile(r"tikr|simply wall|motley fool|trefis|zacks|insider monkey|investorplace|24/7 wall", re.I)
-CHATTER = re.compile(r"^opinion\b|\bstocks? to (buy|watch|own)|better buys?\b|bull case|\b(in focus|in spotlight|stock market today|wall street wrap|analyst blog)\b|\bstocks? moving\b", re.I)
+CHATTER = re.compile(r"^opinion\b|\bstocks? to (buy|watch|own)|better buys?\b|bull case|\b(stock market today|wall street wrap|analyst blog)\b|\bstocks? moving\b", re.I)
 COLS = ["name", "description", "type", "typespecs", "close", "premarket_close", "premarket_change", "premarket_volume",
         "premarket_high", "premarket_low", "average_volume_10d_calc", "premarket_time"]
 # الصفحة بتبعت نفس الطلب ده بالحرف عشان تحدّث الأسعار بين النشرات، فالشروط مكتوبة هنا بس

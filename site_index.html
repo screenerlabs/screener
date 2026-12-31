@@ -5109,14 +5109,14 @@ setInterval(() => { if (STRAT === "pre" && !isEG() && preOpen() && document.visi
 const preRows = () => (PRE.stocks || []).filter(s => dayFilt({ price: s.price, valueTraded: s.dollar, grade: s.grade }));
 function preNews(s) {
   const its = s.items || [], main = its.slice(0, s.fresh || 0), rest = its.slice(s.fresh || 0), p = (t, k = "") => `<p class="small prn"${k ? ` data-prenote="${k}"` : ""}>${t}</p>`;
-  const item = x => { const u = safeUrl(x.link), h = esc(String(x.headline).slice(0, 170)), k = newsKind({ title: String(x.headline) });
-    return p(`${ageChip(x.at)}${k !== "other" && NEWS_KIND[k] ? ` <span class="chip${["bankruptcy", "offering", "legal"].includes(k) ? " warn" : ""}">${L(...NEWS_KIND[k])}</span>` : ""} <span dir="auto">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${h}</a>` : h}</span>${x.source ? ` <small>· <bdi>${esc(x.source)}</bdi></small>` : ""}`); };
+  const item = (x, old) => { const u = safeUrl(x.link), h = esc(String(x.headline).slice(0, 170)), k = newsKind({ title: String(x.headline) });
+    return p(`${old ? `<span class="chip">${agoTxt(x.at)}</span>` : ageChip(x.at)}${k !== "other" && NEWS_KIND[k] ? ` <span class="chip${["bankruptcy", "offering", "legal"].includes(k) ? " warn" : ""}">${L(...NEWS_KIND[k])}</span>` : ""} <span dir="auto">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${h}</a>` : h}</span>${x.source ? ` <small>· <bdi>${esc(x.source)}</bdi></small>` : ""}`); };
   const sec = (s.sec || []).map(x => { const t = secTxt(x), u = safeUrl(x.url), f = `<bdi>SEC ${esc(x.form)}</bdi>`; return t ? p(`${ageChip(x.at)} ${t} <small>· ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${f}</a>` : f}</small>`) : ""; }).join("");
   const say = s.unread ? p(L("السهم دخل القايمة بعد آخر مراجعة للأخبار، فلسه مش معروف عليه خبر ولا لأ. دوس «حلّل» تشوف أخباره دلوقتي.", "This stock joined the list after the last news check, so it is not known yet whether it has news. Tap Analyze to see its news now."), "unread")
     : s.grade == null ? p(L("مصدر من مصادر الأخبار ما ردش، فمش متأكدين إن مفيش عليه خبر.", "One of the news sources didn't answer, so we can't be sure there is no news."), "unsure")
     : s.grade === "B" ? p(L("مفيش خبر جديد عن الشركة في المصادر اللي بنراجعها.", "No new company news in the sources we check."), "none")
     : s.incomplete ? p(L("مصدر تاني ما ردش، فممكن يكون فيه أخبار زيادة.", "Another source didn't answer, so there may be more news.")) : "";
-  return main.map(item).join("") + sec + say + (!main.length && rest.length ? `<p class="small prn"><b>${L("عناوين قديمة أو مقالات رأي، مش محسوبة خبر:", "Older headlines or opinion pieces, not counted as news:")}</b></p>${rest.slice(0, 2).map(item).join("")}` : "");
+  return main.map(x => item(x)).join("") + sec + say + (!main.length && rest.length ? `<p class="small prn"><b>${L("عناوين قديمة أو مقالات رأي، مش محسوبة خبر:", "Older headlines or opinion pieces, not counted as news:")}</b></p>${rest.slice(0, 2).map(x => item(x, true)).join("")}` : "");
 }
 function preCard(s) {
   const hot = (s.rel || 0) >= (PRE.file?.rules?.hotRel || .05), cell = (k, v) => `<div><small>${k}</small><span class="num" dir="ltr">${v}</span></div>`;
