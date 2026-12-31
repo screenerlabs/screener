@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T14:34:43Z",
+ "generated_at": "2026-12-31T14:52:50Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T14:34:43Z"
+  "fetchedAt": "2026-12-31T14:52:50Z"
  },
- "updated": "2026-12-31T09:34:43.185957-05:00",
+ "updated": "2026-12-31T09:52:50.100321-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -628,23 +628,6 @@
      }
     },
     {
-     "at": "2026-12-30T01:07:38+00:00",
-     "headline": "IonQ Stock Is Up 8.4% What's Changed After S&P MidCap 400 Addition",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-stock-8-4-whats-010738104.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "السهم طلع بعد إضافة IonQ لمؤشر S&P MidCap 400. الخبر عن طلب الصناديق، مش عن تغيير في شغل الشركة.",
-      "why_en": "The stock rose after IonQ was added to the S&P MidCap 400. The news is about fund demand, not a change in the business.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "المؤشر ده بيضم شركات أمريكية متوسطة الحجم. فيه صناديق بتقلد المؤشر، فلازم تشتري أسهم أي شركة تدخله، وده بيزود الطلب لفترة. لكن الدخول نفسه ما بيزودش مبيعات الشركة ولا أرباحها. العنوان مش بيذكر أي تطور تاني عند الشركة.",
-      "more_en": "This index holds mid-size US companies. Funds that copy it must buy the shares of any company that joins, which adds demand for a while. But joining does not increase the company's sales or profit. The headline mentions no other development at the company.",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-29T14:30:14+00:00",
      "headline": "IonQ to Join S&P MidCap 400 Index; Xerox Up on Cyberattack Concerns | Stock Movers",
      "source": "Yahoo_Finance",
@@ -685,6 +668,12 @@
       "more_en": "When a company issues new shares, the share count rises and each holder owns a smaller part. This is called dilution. Many companies that do not yet make a profit use it to fund their work. The money can support growth, but current owners bear the cost. The headline gives no share numbers and names no specific issue.",
       "about": "company"
      }
+    },
+    {
+     "at": "2026-12-30T21:07:52+00:00",
+     "headline": "IonQ valuation and catalysts: quantum growth priced at 29x forward sales",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-valuation-catalysts-quantum-growth-210752791.html"
     }
    ],
    "count": 5,
@@ -2189,27 +2178,22 @@
   "SPCX": {
    "items": [
     {
-     "at": "2026-12-31T08:02:08+00:00",
-     "headline": "Wall Street Wrap: Analysts Back SPCX, SHOP and ANT– GEV, PANW, PEP Draw Downgrades",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-wrap-analysts-back-080208602.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "ملخص لآراء محللين في شركات كتير، وسبيس إكس من اللي المحللين داعمينهم. العنوان مش بيذكر مين ولا ليه.",
-      "why_en": "A round-up of analyst views on many companies, with SpaceX among those backed. The headline does not say who or why.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "دعم المحللين ممكن يكون تأكيد لتقييم قديم أو سعر مستهدف أعلى أو بداية تغطية. العنوان مش بيحدد أنهي واحدة. وهو بيتكلم عن شركات كتير في نفس الوقت، فالمعلومة عن سبيس إكس نفسها قليلة. آراء المحللين بتوضح المزاج، وما بتغيرش شغل الشركة.",
-      "more_en": "Analyst backing could be a repeated rating, a higher price target or new coverage, and the headline does not say which. It covers many companies at once, so there is little about SpaceX itself. Analyst views show the mood and do not change the business.",
-      "about": "other"
-     }
+     "at": "2026-12-31T14:37:54+00:00",
+     "headline": "Musk Wants “300kW of Solar per Satellite” for Starmind, 1.4x the First Design. SpaceX’s Orbital AI Just Got Bigger",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/technology/ai/articles/musk-wants-300kw-solar-per-143754557.html"
     },
     {
      "at": "2026-12-31T14:31:09+00:00",
      "headline": "Nearly 5 million more Trump Accounts received two SpaceX shares. How to claim an account.",
      "source": "Yahoo Personal Finance",
      "link": "https://finance.yahoo.com/personal-finance/investing/article/nearly-5-million-more-trump-accounts-received-two-spacex-shares-how-to-claim-an-account-142819442.html"
+    },
+    {
+     "at": "2026-12-31T14:22:31+00:00",
+     "headline": "Google Can Soon Walk Away From Its $920 Million-a-Month SpaceX Deal on 90 Days’ Notice",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/google-soon-walk-away-920-142231732.html"
     },
     {
      "at": "2026-12-31T14:20:02+00:00",
@@ -2222,16 +2206,10 @@
      "headline": "EXCLUSIVE: Elon Musk’s Orbital AI Data Center Timeline Is Too Ambitious, Says Lonestar CEO",
      "source": "Benzinga Prediction Markets",
      "link": "https://finance.yahoo.com/technology/ai/articles/exclusive-elon-musk-orbital-ai-141823168.html"
-    },
-    {
-     "at": "2026-12-31T14:11:46+00:00",
-     "headline": "‘I Cut Them Off,’ Says Elon Musk. Anthropic Stock Is Up 43% in a Month. Here’s What It Means for a 62-Year-Old With $150,000 in Anthropic",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cut-them-off-says-elon-141146708.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T14:31:09+00:00",
+   "newest": "2026-12-31T14:37:54+00:00",
    "note": null,
    "name": "Space Exploration Technologies Corp.",
    "sec": []
@@ -2355,6 +2333,13 @@
      }
     },
     {
+     "at": "2026-12-31T14:40:38+00:00",
+     "headline": "Here's How Much $1,000 Invested In Lam Research 10 Years Ago Would Be Worth Today",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64527558/heres-how-much-1000-invested-in-lam-research-10-years-ago-would-be-worth-today",
+     "brief": "The investment delivered a 1,549% price return, while Lam Research's 32.35% annualized gain outpaced the S&P 500's 12.5% return."
+    },
+    {
      "at": "2026-12-30T21:50:04+00:00",
      "headline": "Lam Research (LRCX) Falls More Steeply Than Broader Market: What Investors Need to Know",
      "source": "Zacks",
@@ -2398,27 +2383,10 @@
       "at": "2026-12-31T13:16:50+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T12:55:12+00:00",
-     "headline": "Lam Stock Is Down $16 Since The China Chip Vote. New Tariffs Could Hurt It More",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lam-stock-down-16-since-125512062.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "تصويت أمريكي عن رقايق الصين نزّل السهم، والمقال بيقول إن رسوم جديدة ممكن تضر أكتر. الرسوم لسه احتمال في العنوان.",
-      "why_en": "A US vote on China chips has weighed on the stock, and the article says new tariffs could hurt more. In the headline the tariffs are still a possibility.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "Lam بتبيع ماكينات تصنيع رقايق لعملاء حوالين العالم. القيود على البيع للصين بتقفل جزء من السوق قدامها. والرسوم الجمركية، يعني ضريبة على المستورد، ممكن تزود تكلفة المكونات أو تخلي العملاء يأجلوا. المقال تحليل، والعنوان مش بيذكر نص التصويت ولا نسبة الرسوم ولا حجم مبيعات الصين.",
-      "more_en": "Lam sells chipmaking machines to customers around the world. Limits on sales to China close part of its market. Tariffs, a tax on imports, could raise the cost of parts or make customers delay orders. The article is analysis, and the headline does not give the text of the vote, the tariff rate or the size of Lam's China sales.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T08:03:37+00:00",
+   "newest": "2026-12-31T14:40:38+00:00",
    "note": null,
    "name": "Lam Research Corporation",
    "sec": []
@@ -3526,20 +3494,28 @@
     }
    ]
   },
+  "APVO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Aptevo Therapeutics Inc.",
+   "gainer": true
+  },
+  "WNW": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Meiwu Technology Company Limite",
+   "gainer": true
+  },
   "VIVK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Vivakor, Inc.",
-   "gainer": true
-  },
-  "JEM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "707 Cayman Holdings Limited",
    "gainer": true
   },
   "TONX": {
@@ -3557,12 +3533,51 @@
    "name": "TON Strategy Company",
    "gainer": true
   },
+  "JEM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "707 Cayman Holdings Limited",
+   "gainer": true
+  },
+  "LICN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Lichen International Limited",
+   "gainer": true
+  },
   "POAS": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Phaos Technology Holdings (Caym",
+   "gainer": true
+  },
+  "TGB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Trekor Metals Limited",
+   "gainer": true
+  },
+  "OMSW": {
+   "items": [
+    {
+     "at": "2026-12-28T13:30:00+00:00",
+     "headline": "Ohmyswift Limited Announces Share Consolidation",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:30:00+00:00",
+   "note": null,
+   "name": "Ohmyswift Limited",
    "gainer": true
   },
   "INBS": {
@@ -3586,78 +3601,25 @@
    "name": "Intelligent Bio Solutions Inc.",
    "gainer": true
   },
-  "OMSW": {
+  "SQNS": {
    "items": [
     {
-     "at": "2026-12-28T13:30:00+00:00",
-     "headline": "Ohmyswift Limited Announces Share Consolidation",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:30:00+00:00",
-   "note": null,
-   "name": "Ohmyswift Limited",
-   "gainer": true
-  },
-  "LICN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Lichen International Limited",
-   "gainer": true
-  },
-  "VEEA": {
-   "items": [
-    {
-     "at": "2026-12-31T11:54:22+00:00",
-     "headline": "Top Premarket Gainers",
+     "at": "2026-12-29T16:20:27+00:00",
+     "headline": "European Equities Traded in the US as American Depositary Receipts Edge Lower Tuesday",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-premarket-gainers-115422001.html"
+     "link": "https://finance.yahoo.com/markets/world-indices/articles/european-equities-traded-us-american-162027021.html"
     },
     {
-     "at": "2026-12-31T11:18:24+00:00",
-     "headline": "Veea Completes NovaGen Longevity Deal to Build Regenerative Medicine Platform",
+     "at": "2026-12-28T16:25:58+00:00",
+     "headline": "European Equities Traded in the US as American Depositary Receipts Edge Higher Monday",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/healthcare/articles/veea-completes-novagen-longevity-deal-111824927.html"
-    },
-    {
-     "at": "2026-12-30T22:15:00+00:00",
-     "headline": "Veea and NovaGen Longevity Complete Combination to Build an AI-Powered Longevity and Regenerative Medicine Platform",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/technology/ai/articles/veea-novagen-longevity-complete-combination-221500343.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/european-equities-traded-us-american-162558403.html"
     }
    ],
-   "count": 3,
-   "newest": "2026-12-31T11:54:22+00:00",
+   "count": 2,
+   "newest": "2026-12-29T16:20:27+00:00",
    "note": null,
-   "name": "Veea Inc.",
-   "gainer": true
-  },
-  "FOIL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Londian Wason New Energy Tech I",
-   "gainer": true
-  },
-  "VIOT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Viomi Technology Co., Ltd",
-   "gainer": true
-  },
-  "RCON": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Recon Technology, Ltd.",
+   "name": "Sequans Communications S.A.",
    "gainer": true
   }
  },
@@ -3773,7 +3735,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T14:39:10Z"
+   "checked": "2026-12-31T14:57:02Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -3938,7 +3900,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T14:39:10Z"
+   "checked": "2026-12-31T14:57:02Z"
   }
  }
 }
