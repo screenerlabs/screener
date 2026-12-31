@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T20:13:45Z",
+ "generated_at": "2026-12-31T20:24:08Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T20:13:45Z"
+  "fetchedAt": "2026-12-31T20:24:08Z"
  },
- "updated": "2026-12-31T15:13:45.657779-05:00",
+ "updated": "2026-12-31T15:24:08.712831-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -901,6 +901,12 @@
   "IONQ": {
    "items": [
     {
+     "at": "2026-12-31T20:07:18+00:00",
+     "headline": "IonQ’s Index Inclusion Is Not Why I’m Bullish on the Stock",
+     "source": "TipRanks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-index-inclusion-not-why-200718128.html"
+    },
+    {
      "at": "2026-12-30T13:35:50+00:00",
      "headline": "What IonQ to Joinning the S&P MidCap 400 Means for the Stock",
      "source": "24/7 Wall St.",
@@ -969,25 +975,10 @@
       "more_en": "When a company issues new shares, the share count rises and each holder owns a smaller part. This is called dilution. Many companies that do not yet make a profit use it to fund their work. The money can support growth, but current owners bear the cost. The headline gives no share numbers and names no specific issue.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T21:07:52+00:00",
-     "headline": "IonQ valuation and catalysts: quantum growth priced at 29x forward sales",
-     "source": "Investing.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-valuation-catalysts-quantum-growth-210752791.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال تحليلي عن تقييم أيون كيو ونقط القوة والضعف. مفيش حدث جديد من الشركة.",
-      "why_en": "An analysis piece on IonQ's valuation, strengths and weaknesses. It has no new event from the company.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-30T22:12:14+00:00",
+   "newest": "2026-12-31T20:07:18+00:00",
    "note": null,
    "name": "IonQ, Inc.",
    "sec": []
@@ -1013,7 +1004,8 @@
    "count": 1,
    "newest": "2026-12-31T15:30:16+00:00",
    "note": null,
-   "name": "Meiwu Technology Company Limited",
+   "name": "Meiwu Technology Company Limite",
+   "gainer": true,
    "sec": []
   },
   "USAR": {
@@ -1321,6 +1313,12 @@
   "ANT": {
    "items": [
     {
+     "at": "2026-12-31T20:12:28+00:00",
+     "headline": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027",
+     "source": "Investing.com",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/beyond-nvidia-anthropic-6-stocks-201228939.html"
+    },
+    {
      "at": "2026-12-31T19:42:31+00:00",
      "headline": "Anthropic Stock Loses $144 Billion Amid Claude Privacy Scandal",
      "source": "BeInCrypto",
@@ -1343,16 +1341,10 @@
      "headline": "In 2028, Anthropic “Will Be Broadcom’s Largest Customer,” per Gil Luria. Broadcom’s Growth Now Rides on Two AI Labs",
      "source": "TIKR",
      "link": "https://finance.yahoo.com/technology/ai/articles/2028-anthropic-broadcom-largest-customer-182659743.html"
-    },
-    {
-     "at": "2026-12-31T17:54:08+00:00",
-     "headline": "Cathie Wood’s ARK Owns About 1.6 Million Anthropic Shares. Today the Stock Is Falling 7%, Cutting Into Its 34% One-Month Rally",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-ark-owns-1-175408494.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T19:42:31+00:00",
+   "newest": "2026-12-31T20:12:28+00:00",
    "note": null,
    "name": "Anthropic, PBC",
    "sec": []
@@ -1420,20 +1412,20 @@
      "link": "https://finance.yahoo.com/technology/articles/intel-reportedly-eyes-acquiring-chip-180709761.html"
     },
     {
+     "at": "2026-12-31T19:15:00+00:00",
+     "headline": "Top Analyst Reports for Chevron, Palo Alto Networks & Intel",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-chevron-palo-191500271.html"
+    },
+    {
      "at": "2026-12-31T14:00:31+00:00",
      "headline": "Server Supply, Not PCs, Could Lift Intel Stock",
      "source": "Trefis",
      "link": "https://finance.yahoo.com/markets/stocks/articles/server-supply-not-pcs-could-140031632.html"
-    },
-    {
-     "at": "2026-12-31T04:43:31+00:00",
-     "headline": "AMD Could Steal The Spotlight From Nvidia And Intel In 2027, Says SemiAnalysis — Sees AI’s ‘Most Underappreciated’ Trade Taking Off",
-     "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/technology/ai/articles/amd-could-steal-spotlight-nvidia-044331662.html"
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T14:00:31+00:00",
+   "newest": "2026-12-31T19:15:00+00:00",
    "note": null,
    "name": "Intel Corporation",
    "sec": []
@@ -2841,21 +2833,6 @@
    "name": "Idaho Copper Corporation",
    "gainer": true
   },
-  "CPOP": {
-   "items": [
-    {
-     "at": "2026-12-31T18:48:18+00:00",
-     "headline": "Top Midday Gainers",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-184818760.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-31T18:48:18+00:00",
-   "note": null,
-   "name": "Pop Culture Group Co., Ltd",
-   "gainer": true
-  },
   "APVO": {
    "items": [
     {
@@ -2880,12 +2857,19 @@
    "name": "Aptevo Therapeutics Inc.",
    "gainer": true
   },
-  "WTF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Waton Financial Limited",
+  "CPOP": {
+   "items": [
+    {
+     "at": "2026-12-31T18:48:18+00:00",
+     "headline": "Top Midday Gainers",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-184818760.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T18:48:18+00:00",
+   "note": null,
+   "name": "Pop Culture Group Co., Ltd",
    "gainer": true
   },
   "TONX": {
@@ -2912,6 +2896,14 @@
    "newest": "2026-12-31T14:06:00+00:00",
    "note": null,
    "name": "TON Strategy Company",
+   "gainer": true
+  },
+  "WTF": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Waton Financial Limited",
    "gainer": true
   },
   "POAS": {
@@ -3054,6 +3046,14 @@
    "newest": "2026-12-28T13:26:51+00:00",
    "note": null,
    "name": "Trilogy Metals Inc.",
+   "gainer": true
+  },
+  "RCON": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Recon Technology, Ltd.",
    "gainer": true
   },
   "SQNS": {
@@ -3230,7 +3230,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T20:19:45Z"
+   "checked": "2026-12-31T20:30:15Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -3406,7 +3406,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T20:19:45Z"
+   "checked": "2026-12-31T20:30:15Z"
   }
  }
 }
