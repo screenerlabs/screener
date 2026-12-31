@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31T15:28:58Z",
+ "generated_at": "2026-12-31T15:46:32Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T15:28:58Z"
+  "fetchedAt": "2026-12-31T15:46:32Z"
  },
- "updated": "2026-12-31T10:28:58.482428-05:00",
+ "updated": "2026-12-31T10:46:32.257295-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -24,13 +24,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Veralto Corporation"
-  },
-  "PAYO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Payoneer Global Inc."
   },
   "CB": {
    "items": [
@@ -78,13 +71,6 @@
    "note": null,
    "name": "Essential Utilities, Inc."
   },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
   "YUM": {
    "items": [],
    "count": 0,
@@ -98,6 +84,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
+  },
+  "RDN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Radian Group Inc."
   },
   "LLY": {
    "items": [
@@ -163,6 +156,27 @@
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
   },
+  "FAST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fastenal Company"
+  },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
+  },
+  "BAM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brookfield Asset Management Ltd."
+  },
   "KO": {
    "items": [
     {
@@ -190,19 +204,12 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "FAST": {
+  "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fastenal Company"
-  },
-  "BAM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brookfield Asset Management Ltd."
+   "name": "ZTO Express (Cayman) Inc."
   },
   "CTRE": {
    "items": [],
@@ -211,13 +218,6 @@
    "note": "no news in the last 7 days",
    "name": "CareTrust REIT, Inc."
   },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
-  },
   "BBVA": {
    "items": [],
    "count": 0,
@@ -225,12 +225,12 @@
    "note": "no news in the last 7 days",
    "name": "Banco Bilbao Vizcaya Argentaria, S.A."
   },
-  "CURB": {
+  "SPGI": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
+   "name": "S&P Global Inc."
   },
   "LIND": {
    "items": [
@@ -262,12 +262,12 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "ZTO": {
+  "BRX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "Brixmor Property Group Inc."
   },
   "VRTX": {
    "items": [
@@ -300,13 +300,6 @@
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
   },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
-  },
   "PFGC": {
    "items": [],
    "count": 0,
@@ -314,19 +307,26 @@
    "note": "no news in the last 7 days",
    "name": "Performance Food Group Company"
   },
-  "EPRT": {
+  "CURB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Essential Properties Realty Trust, Inc."
+   "name": "Curbline Properties Corp."
   },
-  "AM": {
+  "CVBF": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
+   "name": "CVB Financial Corp."
+  },
+  "MOD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Modexus Solutions, Inc."
   },
   "DXCM": {
    "items": [],
@@ -334,6 +334,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
+  },
+  "REG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Regency Centers Corporation"
   },
   "OKE": {
    "items": [
@@ -366,6 +373,13 @@
    "note": "no news in the last 7 days",
    "name": "Ventas, Inc."
   },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
+  },
   "PAYX": {
    "items": [
     {
@@ -390,6 +404,20 @@
    "note": null,
    "name": "Paychex, Inc."
   },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
+  },
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
+  },
   "GMAB": {
    "items": [
     {
@@ -413,41 +441,6 @@
    "note": null,
    "name": "Genmab A/S"
   },
-  "RDN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
-  },
-  "WMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
-  },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
-  },
-  "AME": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AMETEK, Inc."
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
   "BMRN": {
    "items": [],
    "count": 0,
@@ -455,19 +448,19 @@
    "note": "no news in the last 7 days",
    "name": "BioMarin Pharmaceutical Inc."
   },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
-  },
   "ECL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Ecolab Inc."
+  },
+  "AME": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AMETEK, Inc."
   },
   "ZBH": {
    "items": [
@@ -495,19 +488,12 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "HALO": {
+  "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+   "name": "OGE Energy Corp."
   },
   "OPCH": {
    "items": [],
@@ -575,6 +561,20 @@
    "note": "no news in the last 7 days",
    "name": "Aramark"
   },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
   "NNN": {
    "items": [],
    "count": 0,
@@ -582,19 +582,19 @@
    "note": "no news in the last 7 days",
    "name": "NNN REIT, Inc."
   },
-  "AXTA": {
+  "EPRT": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Axalta Coating Systems Ltd."
+   "name": "Essential Properties Realty Trust, Inc."
   },
-  "ASB": {
+  "DRH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Associated Banc-Corp"
+   "name": "DiamondRock Hospitality Company"
   },
   "CHD": {
    "items": [],
@@ -603,13 +603,6 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
   "INVH": {
    "items": [],
    "count": 0,
@@ -617,19 +610,12 @@
    "note": "no news in the last 7 days",
    "name": "Invitation Homes Inc."
   },
-  "WPC": {
+  "CVE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "W. P. Carey Inc."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
+   "name": "Cenovus Energy Inc."
   },
   "GGG": {
    "items": [
@@ -654,6 +640,13 @@
    "note": null,
    "name": "Graco Inc."
   },
+  "WPC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "W. P. Carey Inc."
+  },
   "CZR": {
    "items": [
     {
@@ -677,12 +670,12 @@
    "note": null,
    "name": "Caesars Entertainment, Inc."
   },
-  "HOMB": {
+  "PAYO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
+   "name": "Payoneer Global Inc."
   },
   "PEG": {
    "items": [],
@@ -691,6 +684,13 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
+  "COLB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Columbia Banking System, Inc."
+  },
   "MDLZ": {
    "items": [],
    "count": 0,
@@ -698,12 +698,19 @@
    "note": "no news in the last 7 days",
    "name": "Mondelez International, Inc."
   },
-  "DUK": {
+  "CCEP": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
+   "name": "Coca-Cola Europacific Partners PLC"
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
   },
   "DOC": {
    "items": [],
@@ -719,12 +726,33 @@
    "note": "no news in the last 7 days",
    "name": "Rexford Industrial Realty, Inc."
   },
-  "VNT": {
+  "AM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Vontier Corporation"
+   "name": "Antero Midstream Corporation"
+  },
+  "DUK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Duke Energy Corporation"
+  },
+  "SN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SharkNinja, Inc."
+  },
+  "MET": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MetLife, Inc."
   },
   "AWK": {
    "items": [
@@ -740,19 +768,45 @@
    "note": null,
    "name": "American Water Works Company, Inc."
   },
-  "SN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SharkNinja, Inc."
-  },
   "HDB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "HDFC Bank Limited"
+  },
+  "TIGO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Millicom International Cellular S.A."
+  },
+  "MAR": {
+   "items": [
+    {
+     "at": "2026-12-29T12:23:45+00:00",
+     "headline": "Introducing the New Family Zone at Le Méridien Khao Lak Resort & Spa: A World of Fun for Everyone! - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQTk1wNWE0Nkc5WThMSW80dTUzX1Q1ZXZNWW9PVWRHX3VCOU9nSFI4bUw0MlNISklWX1diNlNNbk0yNE5ZNnRqY2VvNXdxUWVObEdHNE5nLVlVZnNNenVOWlVYeG1qTmJUdXRmVnJBa2g3Z09pdkR3Y2NnVjIyRXhzenlxR1dqdmFwY2RXZWtfTUpGeW8wQUhFMVhYdUV3ZHdoSFJJY1NQVzRWSnJ0X1ZrMUl5cUdwRC11WDc5aFE4UGR0WDZFcjJ0V0dzNjlTQjZHdHBmaG9ocXNRaTEzd3FzdTh3X0xVbXBHVDM4Vw?oc=5"
+    },
+    {
+     "at": "2026-12-29T02:17:41+00:00",
+     "headline": "THE ST. REGIS BALI RESORT CHAMPIONS WELLNESS AND SUSTAINABLE LUXURY THROUGH ITS CHEF'S GARDEN - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPTW0td0w3U0R5ZkNtYzFhMlRRYXBDcUpRUk1vN25vQ0d4VEFpOFRELXA0aWFTRFBsY1QzWWRsQ193dE4tT29YQWpPRDE3V1ZMaHdlYWUwMERhNDMxMllodkhnTU5ZRzFHU2J4NGJmZ2lSNnE5Vjc5YVpSWFF5NkF2Z3d4emltakk5S0ZWUHVEQlVHWThtaF9nMXdPNE5nZUdEY1BCZExYNTlFeEhSdTFWZGVubVc1by1DQ0JYQUtwWjJtRWs3a1FiSE8tWjU4TWp0R041N3RLVGx4bkhwVzRwRWVYYnB1YjA?oc=5"
+    },
+    {
+     "at": "2026-12-27T16:42:05+00:00",
+     "headline": "Is This The Worst Bonvoy Redemption Ever? $99 Marriott Costs 108K Points - One Mile at a Time",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9HMDV4NF9qRF9tVDdWQW5iSEJqQlRlbGR5T3k5eVpoMktZbkUwT0RtMjU4aUVMc0pzOVpKUTV5N2VBSWVqV2Y2MHhOaXBrejJCTkVIQ3p0Sk1oVFBfUlR6RFprSHFOQUMyYVhITzNROEV4S2k2ZmZtSmh1ZTQ?oc=5"
+    }
+   ],
+   "count": 4,
+   "newest": "2026-12-29T12:23:45+00:00",
+   "note": null,
+   "name": "Marriott International, Inc."
   },
   "FCX": {
    "items": [
@@ -761,6 +815,13 @@
      "headline": "PT Freeport Indonesia Completes Redemption of 4.763% Senior Notes Due 2027",
      "source": "Business Wire",
      "link": "https://finance.yahoo.com/markets/stocks/articles/pt-freeport-indonesia-completes-redemption-150900482.html"
+    },
+    {
+     "at": "2026-12-31T15:39:17+00:00",
+     "headline": "Concorde International, Freeport-McMoRan, Hudbay Minerals And Other Big Stocks Moving Higher On Thursday",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64530992/concorde-international-freeport-mcmoran-hudbay-minerals-and-other-big-stocks-moving-higher-on-thursday",
+     "brief": "U.S. stocks fell as Nasdaq dropped 250 points, while Concorde surged 15% and copper miners rallied after a 15% refined-copper tariff."
     },
     {
      "at": "2026-12-31T14:32:17+00:00",
@@ -780,42 +841,261 @@
      "headline": "Investors Heavily Search Freeport-McMoRan Inc. (FCX): Here is What You Need to Know",
      "source": "Zacks",
      "link": "https://finance.yahoo.com/markets/stocks/articles/investors-heavily-search-freeport-mcmoran-130005775.html"
-    },
-    {
-     "at": "2026-12-31T09:50:51+00:00",
-     "headline": "Biggest stock movers Thursday: CAI, VEEA, and copper tariff lifts FCX, HBM",
-     "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4687744-biggest-stock-movers-thursday-cai-veea-and-copper-tariff-lifts-fcx-hbm?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T14:32:17+00:00",
+   "newest": "2026-12-31T15:39:17+00:00",
    "note": null,
    "name": "Freeport-McMoRan Inc.",
    "sec": []
   },
+  "RBRK": {
+   "items": [
+    {
+     "at": "2026-12-31T00:37:05+00:00",
+     "headline": "Why Rubrik Stock Crushed the Market on Wednesday",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-rubrik-stock-crushed-market-003705415.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن صعود السهم يوم الأربع، والعنوان مش بيذكر السبب.",
+      "why_en": "An article on Wednesday's rise. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T23:33:00+00:00",
+     "headline": "Rubrik stock hits record high, leaving bullish Wall Street analysts behind",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rubrik-stock-hits-record-high-233300865.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "السهم وصل لمستوى قياسي وعدّى توقعات المحللين. ده وصف للسعر، مش خبر جديد عن الشغل.",
+      "why_en": "The stock hit a record above analysts' targets. That describes the price, not new business news.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T21:56:18+00:00",
+     "headline": "Rubrik CEO Calls for \"AI Speed Recovery\" as the Stock Jumps 10.9%",
+     "source": "GuruFocus.com",
+     "link": "https://finance.yahoo.com/technology/ai/articles/rubrik-ceo-calls-ai-speed-215618250.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "رئيس الشركة بيتكلم عن أهمية الرجوع السريع بعد الهجمات. كلام تسويقي، من غير عقد أو أرقام.",
+      "why_en": "The CEO talks about fast recovery after attacks. It is a marketing message with no contract or figures.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T16:03:26+00:00",
+     "headline": "Rubrik CEO warns companies could perish as AI cyberattacks trigger a 2027 reckoning",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/rubrik-ceo-warns-companies-could-perish-as-ai-cyberattacks-trigger-a-2027-reckoning-160326588.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "رئيس الشركة بيحذر من هجمات الذكاء الاصطناعي في 2027. ده رأي من حد بيبيع الحماية دي، مش حدث في الشركة.",
+      "why_en": "The CEO warns about AI attacks in 2027. It is an opinion from someone who sells this protection, not a company event.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T02:05:21+00:00",
+     "headline": "CRWD, PANW, RBRK Stocks Could Ride This AI-Driven Cybersecurity Wave In 2027 — What Wedbush Sees Coming",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/technology/ai/articles/crwd-panw-rbrk-stocks-could-020521496.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "شركة الأبحاث Wedbush متفائلة بقطاع أمن المعلومات في 2027، وRubrik من الأسماء المذكورة. ده توقع، مش حدث.",
+      "why_en": "Research firm Wedbush is upbeat on cybersecurity for 2027, and Rubrik is among the names. It is a forecast, not an event.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "المحللين بيكتبوا في آخر السنة توقعاتهم للسنة الجاية. الفكرة هنا إن انتشار الذكاء الاصطناعي بيزود المخاطر، فالشركات محتاجة حماية أكتر. ده ممكن يفيد القطاع كله، بس مش كل شركة هتستفيد بنفس القدر. العنوان مفيهوش أرقام ولا تغيير في تقييم Rubrik.",
+      "more_en": "Analysts publish their outlook for the next year around this time. The idea here is that the spread of AI raises risks, so businesses need more protection. That could help the whole sector, but companies will not all benefit equally. The headline has no figures and no change to Rubrik's rating.",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-31T00:37:05+00:00",
+   "note": null,
+   "name": "Rubrik, Inc.",
+   "sec": []
+  },
+  "USAR": {
+   "items": [
+    {
+     "at": "2026-12-30T13:10:35+00:00",
+     "headline": "USA Rare Earth Stock Hinges On Cash Holding Out",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-hinges-131035562.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "مقال رأي بيقول إن مستقبل الشركة مربوط بإن الكاش يكفيها. تحليل، مش خبر جديد.",
+      "why_en": "An opinion piece says the company depends on its cash lasting. It is analysis, not new news.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "الشركات اللي لسه بتبني مشاريعها بتصرف قبل ما تبيع. الكاش هو الفلوس اللي معاها تكمل بيها. لو قرب يخلص، بتستلف أو تصدر أسهم جديدة، والأسهم الجديدة بتقلل نصيب الملاك الحاليين. العنوان مش بيذكر الشركة معاها كام ولا بتصرف كام.",
+      "more_en": "Companies still building their projects spend before they sell. Cash is what lets them keep going. If it runs low, they borrow or issue new shares, and new shares reduce the part each current owner holds. The headline does not say how much cash the company has or how fast it spends it.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T07:03:03+00:00",
+     "headline": "USAR, MP, CRML, UUUU Head For 2026 Losses — Thailand Seeks Myanmar Mine Suspensions As China Weighs Export Curbs",
+     "source": "Stocktwits",
+     "link": "https://finance.yahoo.com/markets/commodities/articles/usar-mp-crml-uuuu-head-070303591.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "الخبر عن أربع شركات معادن نادرة وأخبار من تايلاند والصين، مش عن USA Rare Earth لوحدها. قيود الصين لسه احتمال، مش قرار.",
+      "why_en": "The story covers four rare earth companies and news from Thailand and China, not USA Rare Earth alone. Chinese curbs are still a possibility, not a decision.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "المعادن النادرة بتدخل في المغناطيس والإلكترونيات، والصين أكبر منتج ليها. لو الصين قللت التصدير، ناس كتير بتدور على مصدر تاني، وده ممكن يفيد شركات أمريكية. ولو الموضوع ما حصلش، الاهتمام ده ممكن يهدى. العنوان كمان بيقول إن الشركات الأربعة رايحة تقفل 2026 بخسارة في السعر.",
+      "more_en": "Rare earths go into magnets and electronics, and China is the largest producer. If China limits exports, buyers look for other sources, which could help US companies. If it does not happen, that interest can fade. The headline also says all four stocks are heading for a loss in 2026.",
+      "about": "other"
+     }
+    },
+    {
+     "at": "2026-12-29T21:33:00+00:00",
+     "headline": "USA Rare Earth stock rallies despite steep Wall Street target cuts",
+     "source": "TheStreet",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-stock-rallies-213300013.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "محللين خفضوا السعر المستهدف للسهم بنسب كبيرة، رغم إنه طلع يومها. العنوان مش بيذكر مين خفض ولا السبب.",
+      "why_en": "Analysts cut their price targets sharply even though the stock rose that day. The headline does not say who cut or why.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "السعر المستهدف هو توقع المحلل للسعر اللي السهم ممكن يوصله. خفضه بشكل كبير معناه إن المحللين بقوا أقل تفاؤلاً. لكن العنوان مش بيقول إن التقييم نفسه اتغير. الصعود في نفس اليوم معناه إن المتعاملين اهتموا بحاجة تانية، والعنوان مش بيوضحها.",
+      "more_en": "A price target is an analyst's estimate of where the stock could go. A steep cut means analysts have become less optimistic. But the headline does not say the rating itself changed. The rise on the same day means traders were focused on something else, which the headline does not explain.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-29T20:36:01+00:00",
+     "headline": "Why USA Rare Earth Stock Is Gaining Today",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-usa-rare-earth-stock-203601347.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيشرح صعود السهم، والعنوان مش بيذكر السبب.",
+      "why_en": "An article on why the stock is rising. The headline does not give the reason.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-28T17:23:48+00:00",
+     "headline": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/usa-rare-earth-surges-30-172348753.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "الصين بتفكر تقيد تصدير المعادن النادرة، والسهم طلع 30% في 5 جلسات. لو القيود حصلت، ممكن الطلب يزيد على مصادر برة الصين.",
+      "why_en": "China is weighing rare earth export limits, and the stock rose 30% in five sessions. If limits come, demand for sources outside China could rise.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "المعادن النادرة مهمة لصناعة المغناطيس والأجهزة، والصين أكبر منتج ليها. لو قللت التصدير، المصانع محتاجة بديل، وUSA Rare Earth من الشركات اللي بتحاول توفره. العنوان بيقول إن الصين \"بتدرس\"، يعني مفيش قرار نهائي. ومفيش فيه عقد أو إعلان جديد من الشركة نفسها.",
+      "more_en": "Rare earths are important for magnets and devices, and China is the largest producer. If it limits exports, factories need another source, and USA Rare Earth is among the companies trying to offer one. The headline says China is \"weighing\" limits, so there is no final decision. It shows no new contract or announcement from the company itself.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 5,
+   "newest": "2026-12-30T13:10:35+00:00",
+   "note": null,
+   "name": "USA Rare Earth, Inc.",
+   "sec": []
+  },
   "WNW": {
+   "items": [
+    {
+     "at": "2026-12-31T15:30:16+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأكتر الأسهم تداولاً، ومفيهاش خبر عن الشركة نفسها.",
+      "why_en": "A list of the most active stocks, with no news about the company itself.",
+      "basis": "headline",
+      "at": "2026-12-24T21:11:25+00:00",
+      "about": "other"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T15:30:16+00:00",
+   "note": null,
+   "name": "Meiwu Technology Company Limite",
+   "gainer": true,
+   "sec": []
+  },
+  "COPR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Meiwu Technology Company Limite",
+   "name": "Idaho Copper Corporation",
    "gainer": true
   },
   "APVO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-31T15:30:16+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T15:30:16+00:00",
+   "note": null,
    "name": "Aptevo Therapeutics Inc.",
    "gainer": true
   },
   "VIVK": {
+   "items": [
+    {
+     "at": "2026-12-31T15:30:16+00:00",
+     "headline": "BC-Most Active Stocks",
+     "source": "Associated Press",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153016253.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T15:30:16+00:00",
+   "note": null,
+   "name": "Vivakor, Inc.",
+   "gainer": true
+  },
+  "JEM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "Vivakor, Inc.",
+   "name": "707 Cayman Holdings Limited",
    "gainer": true
   },
   "POAS": {
@@ -824,14 +1104,6 @@
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Phaos Technology Holdings (Caym",
-   "gainer": true
-  },
-  "WTF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Waton Financial Limited",
    "gainer": true
   },
   "TONX": {
@@ -849,20 +1121,48 @@
    "name": "TON Strategy Company",
    "gainer": true
   },
-  "JEM": {
+  "WTF": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
-   "name": "707 Cayman Holdings Limited",
+   "name": "Waton Financial Limited",
    "gainer": true
   },
   "TGB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
+   "items": [
+    {
+     "at": "2026-12-31T15:34:45+00:00",
+     "headline": "S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-flat-153445309.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-31T15:34:45+00:00",
+   "note": null,
    "name": "Trekor Metals Limited",
+   "gainer": true
+  },
+  "INBS": {
+   "items": [
+    {
+     "at": "2026-12-31T13:46:35+00:00",
+     "headline": "Intelligent Bio Solutions to Acquire Smart Sales",
+     "source": "MT Newswires",
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-acquire-smart-134635802.html"
+    },
+    {
+     "at": "2026-12-31T13:30:00+00:00",
+     "headline": "Intelligent Bio Solutions Signs Definitive Agreement to Acquire SMARTOX®, Strengthening U.S. Foothold in Non-Invasive Drug Testing",
+     "source": "GlobeNewswire",
+     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-signs-definitive-133000306.html"
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-31T13:46:35+00:00",
+   "note": null,
+   "name": "Intelligent Bio Solutions Inc.",
    "gainer": true
   },
   "DFLI": {
@@ -906,48 +1206,12 @@
    "name": "Dragonfly Energy Holdings Corp",
    "gainer": true
   },
-  "INBS": {
-   "items": [
-    {
-     "at": "2026-12-31T13:46:35+00:00",
-     "headline": "Intelligent Bio Solutions to Acquire Smart Sales",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-acquire-smart-134635802.html"
-    },
-    {
-     "at": "2026-12-31T13:30:00+00:00",
-     "headline": "Intelligent Bio Solutions Signs Definitive Agreement to Acquire SMARTOX®, Strengthening U.S. Foothold in Non-Invasive Drug Testing",
-     "source": "GlobeNewswire",
-     "link": "https://finance.yahoo.com/healthcare/articles/intelligent-bio-solutions-signs-definitive-133000306.html"
-    }
-   ],
-   "count": 2,
-   "newest": "2026-12-31T13:46:35+00:00",
-   "note": null,
-   "name": "Intelligent Bio Solutions Inc.",
-   "gainer": true
-  },
   "LICN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 4 days",
    "name": "Lichen International Limited",
-   "gainer": true
-  },
-  "OMSW": {
-   "items": [
-    {
-     "at": "2026-12-28T13:30:00+00:00",
-     "headline": "Ohmyswift Limited Announces Share Consolidation",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:30:00+00:00",
-   "note": null,
-   "name": "Ohmyswift Limited",
    "gainer": true
   },
   "SQNS": {
@@ -969,6 +1233,21 @@
    "newest": "2026-12-29T16:20:27+00:00",
    "note": null,
    "name": "Sequans Communications S.A.",
+   "gainer": true
+  },
+  "OMSW": {
+   "items": [
+    {
+     "at": "2026-12-28T13:30:00+00:00",
+     "headline": "Ohmyswift Limited Announces Share Consolidation",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T13:30:00+00:00",
+   "note": null,
+   "name": "Ohmyswift Limited",
    "gainer": true
   }
  },
@@ -1073,7 +1352,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2026-12-31T15:32:13Z"
+   "checked": "2026-12-31T15:50:18Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -1238,7 +1517,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2026-12-31T15:32:13Z"
+   "checked": "2026-12-31T15:50:18Z"
   }
  }
 }
