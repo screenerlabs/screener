@@ -393,15 +393,22 @@
    "captured_at": "2026-12-30T10:08:37.968662-05:00",
    "pool": 357,
    "settled_at": "2026-12-30T17:19:54.551618-05:00"
+  },
+  {
+   "date": "2026-12-31",
+   "candidates": [],
+   "settled": false,
+   "captured_at": "2026-12-31T10:08:47.302235-05:00",
+   "pool": 358
   }
  ],
- "updated": "2026-12-30T17:19:54.551618-05:00",
- "generated_at": "2026-12-30T22:20:20Z",
+ "updated": "2026-12-31T10:08:47.302235-05:00",
+ "generated_at": "2026-12-31T15:09:03Z",
  "dataSession": {
   "market": "US",
-  "date": "2026-12-30",
-  "phase": "closed",
+  "date": "2026-12-31",
+  "phase": "open",
   "priceTime": null,
-  "fetchedAt": "2026-12-30T22:20:20Z"
+  "fetchedAt": "2026-12-31T15:09:03Z"
  }
 }
