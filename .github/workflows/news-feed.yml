@@ -35,6 +35,7 @@ jobs:
           fi
       - name: Fetch the newest item per pick
         env:
+          SEC_UA: ${{ secrets.SEC_UA }}
           FULL: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '5,25,45 12-21 * * 1-5' }}
         run: if [ "$FULL" = true ]; then python news_feed.py; else python news_feed.py --market; fi
       # أخبار الشطب للسوقين. لو المصدر وقع، التحذيرات المنشورة بتفضل والأخبار بتتكوميت عادي

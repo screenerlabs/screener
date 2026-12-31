@@ -4795,19 +4795,54 @@ function maSignalLine(s) {
 function maNotAvailHTML() {
   return `<p class="small"><b>${L("غير متاح على الكارت ده:", "Not available on this card:")}</b> ${L("VWAP (متوسط سعر الخلاصة)، RSI، نطاق أول 15 دقيقة، ومستطيلات الشموع على 5 فريمات — كلها محتاجة شموع 5 دقايق، والبايلود المنشور فيه بيانات نهاية يوم بس.", "VWAP, RSI, the first-15-minute range and the 5-frame candle rectangles — all need 5-minute bars, and the published payload carries end-of-day data only.")}</p>`;
 }
-function maNews(s) {
+/* أخبار الكارت من ملف الأخبار المنشور (news.json). صف اللوحة نفسه عنوانه فاضي دايماً، فما ينفعش يبقى دليل إن مفيش خبر */
+function maItems(s) {
+  const its = ((newsOf(s.ticker) || {}).items || []).filter(x => x && x.headline).map(x => ({ title: String(x.headline), url: safeUrl(x.link), time: x.at || null, publisher: x.source || "" }));
   const head = String(s.headline || "").trim();
-  if (!head) return `<p class="small"><b>${L("الخبر", "News")}</b> — ${L("مفيش خبر", "no news")}</p>`;
-  let nw = null;
-  try { nw = BHPlay.newsRead({ news: [{ title: head, url: s.newsUrl || null, tone: "neutral" }] }); } catch (e) { nw = null; }
-  const pp = BHMA.plan(s);
-  if (!nw || !nw.main) return `<p class="small"><b>${L("الخبر", "News")}</b> ${esc(head.slice(0, 150))}</p>`;
-  return newsHTML({ news: nw, plan: pp ? { target: pp.target } : null }, { t: s.ticker, name: s.name, price: n(s.price) });
+  return its.length || !head ? its : [{ title: head, url: safeUrl(s.newsUrl), time: null, publisher: "" }];
+}
+/* إفصاحات SEC نفسها في آخر أسبوع (news_feed.py): بتظهر حتى لو ولا موقع أخبار كتب عنها */
+const SEC_8K = { "1.01": ["اتفاق كبير جديد", "major new agreement"], "1.02": ["إلغاء اتفاق كبير", "major agreement ended"], "1.03": ["إفلاس", "bankruptcy"], "1.05": ["اختراق أمني", "cybersecurity incident"], "2.01": ["إتمام شراء أو بيع أصول", "completed purchase or sale of assets"], "2.02": ["نتايج أعمال", "results"], "2.03": ["دين جديد", "new debt"], "2.04": ["استحقاق دين قبل ميعاده", "debt due early"], "2.05": ["تكاليف إعادة هيكلة", "restructuring costs"], "2.06": ["خسارة في قيمة الأصول", "asset write-down"], "3.01": ["إنذار من البورصة أو نقل القيد", "listing notice or transfer"], "3.02": ["بيع أسهم من غير طرح عام", "unregistered share sale"], "4.01": ["تغيير مراجع الحسابات", "auditor change"], "4.02": ["القوائم المالية القديمة ما يتعتمدش عليها", "past financials can't be relied on"], "5.01": ["تغيير السيطرة على الشركة", "change of control"], "5.02": ["تغيير في الإدارة أو مجلس الإدارة", "executive or board change"], "8.01": ["حدث تاني أعلنته الشركة", "other event"] };
+function secTxt(x) {
+  const f = String(x.form || "").replace("/A", "");
+  if (f === "4") { const who = x.who ? `<bdi>${esc(x.who)}</bdi>` : "", amt = `<bdi>$${big(x.usd)}</bdi>`;
+    return x.side === "sell" ? L(`بيع أسهم من الإدارة أو كبار الملاك بحوالي ${amt}${who ? ` (${who})` : ""}`, `insider sold about ${amt} of shares${who ? ` (${who})` : ""}`) : L(`شراء أسهم من الإدارة أو كبار الملاك بحوالي ${amt}${who ? ` (${who})` : ""}`, `insider bought about ${amt} of shares${who ? ` (${who})` : ""}`); }
+  if (f === "144") return L("إخطار بنية بيع أسهم من الإدارة أو كبار الملاك", "notice that an insider plans to sell shares");
+  if (f === "8-K") return (x.items || []).map(i => SEC_8K[i] ? esc(L(...SEC_8K[i])) : "").filter(Boolean).join(L("، ", ", "));
+  if (f === "6-K") return L("إعلان من شركة أجنبية، افتحه تعرف موضوعه", "foreign company report; open it for the subject");
+  if (/^25/.test(f)) return L("إلغاء قيد ورقة مالية من البورصة", "removal of a security from the exchange");
+  if (/^SC TO/.test(f)) return L("عرض شراء لأسهم الشركة", "tender offer for the shares");
+  return L("ورق طرح أوراق مالية، ممكن أسهم أو سندات", "securities offering papers, shares or debt");
+}
+function secNewsHTML(rec) {
+  if (!rec) return "";
+  if (rec.secFailed) return `<p class="small" data-secnews="failed">${L("إفصاحات SEC ما اتقرتش في آخر تحديث، فممكن يكون فيه إفصاح مش ظاهر هنا.", "SEC filings weren't read in the last update, so there may be a filing that isn't shown here.")}</p>`;
+  const rows = (rec.sec || []).map(x => [x, secTxt(x)]).filter(r => r[1]);
+  return !rows.length ? "" : `<div class="small" data-secnews="${rows.length}"><b>${L("إفصاحات SEC في آخر 7 أيام", "SEC filings in the last 7 days")}</b><ul class="facts small">${rows.map(([x, t]) => { const u = safeUrl(x.url), f = `<bdi>${esc(x.form)}</bdi>`; return `<li>${t} <small>· ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${f}</a>` : f} · ${esc(newsWhen(x.at || x.filed))}</small></li>`; }).join("")}</ul></div>`;
+}
+function maNews(s) { return maNewsMain(s) + secNewsHTML(newsOf(s.ticker)); }
+function maNewsMain(s) {
+  const it = maItems(s)[0], rec = newsOf(s.ticker), row = t => `<p class="small"><b>${L("الخبر", "News")}</b> — ${t}</p>`;
+  const late = L("مصدر من مصادر الأخبار ما ردش في آخر تحديث، فممكن يكون فيه خبر مش ظاهر هنا.", "One of the news sources didn't answer in the last update, so there may be news that isn't shown here.");
+  if (!it) return row(!state.news ? L("ملف الأخبار لسه ما وصلش، فمش معروف لو فيه خبر.", "The news file has not arrived yet, so it's unknown whether there is news.")
+    : !rec ? L("أخبار السهم ده لسه ما اتراجعتش، فمش معروف لو فيه خبر. اكتبه في «حلّل» وهتظهر دلوقتي.", "This stock's news hasn't been checked yet, so it's unknown whether there is news. Type it in Analyze to see it now.")
+    : rec.failed ? late : L(`مفيش خبر في آخر ${state.news.days || 7} أيام في المصادر اللي بنراجعها.`, `No news in the last ${state.news.days || 7} days in the sources we check.`));
+  const link = it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" dir="auto">${esc(it.title.slice(0, 150))}</a>` : `<span dir="auto">${esc(it.title.slice(0, 150))}</span>`;
+  const line = `<p class="small"><b>${L("الخبر", "News")}</b> ${ageChip(it.time)} ${link}${it.publisher ? ` <small>· ${esc(it.publisher)}</small>` : ""}</p>${rec && rec.failed ? `<p class="small">${late}</p>` : ""}`;
+  /* قراية Claude لو موجودة، ولو لأ الشرح العام من العنوان */
+  const read = aiNewsHTML(s.ticker), pp = BHMA.plan(s);
+  let ex = "";
+  if (!read) try { ex = newsExplainHTML({ news: BHPlay.newsRead({ news: [it] }), plan: pp ? { target: pp.target } : null }, { t: s.ticker, name: s.name, price: n(s.price) }); } catch (e) { console.error(e); }
+  return line + (read || ex);
 }
 function maCat(s) {
-  const head = String(s.headline || "").trim();
-  if (!head) return null;
-  try { return BHDay.catalyst({ news: [{ title: head, url: s.newsUrl || null }] }); } catch (e) { return null; }
+  const its = maItems(s);
+  if (!its.length) return null;
+  /* سندات الديون مش طرح أسهم. ولستة العناوين كاملة، مش أول 3 بس */
+  try {
+    const c = BHDay.catalyst({ news: its.filter(x => !BHPlay.isDebt(x.title)) }), all = its.map(x => BHDay.catalyst({ news: [x] }).heads[0]).filter(Boolean);
+    return Object.assign(c, { hasNews: true, heads: all });
+  } catch (e) { return null; }
 }
 /* علامة المصدر + الرقمين جنب بعض: برتقالي = الجلسة، أزرق = متوسط 20 جلسة. نفس السطر في صف القايمة وفي الكارت */
 function maValHTML(s) {
@@ -6282,7 +6317,7 @@ function delistMount() {
 let QO = null, QY = 0, tabsAt = "";   /* السهم المفتوح دلوقتي، ومكان اللستة قبل ما يتفتح */
 const qSess = (d, m) => d && d !== BHSession.clock(m).date ? String(d) : "";   /* نفس شرط sessTag */
 const qKey = () => [cfg().mkt, STRAT, state.tab].join("|");
-const NEWS_KIND = { bankruptcy: ["إفلاس", "Bankruptcy"], offering: ["طرح أسهم", "Offering"], legal: ["قضية أو تحقيق", "Legal"], merger: ["استحواذ", "M&A"], fda: ["FDA", "FDA"], earnings: ["نتايج أعمال", "Results"], guidance: ["توقعات الشركة", "Guidance"], contract: ["عقد", "Contract"], analyst: ["رأي محللين", "Analyst view"], product: ["منتج", "Product"], other: ["خبر عام", "General news"] };
+const NEWS_KIND = { bankruptcy: ["إفلاس", "Bankruptcy"], offering: ["طرح أسهم", "Offering"], legal: ["قضية أو تحقيق", "Legal"], merger: ["استحواذ", "M&A"], fda: ["FDA", "FDA"], earnings: ["نتايج أعمال", "Results"], guidance: ["توقعات الشركة", "Guidance"], contract: ["عقد", "Contract"], analyst: ["رأي محللين", "Analyst view"], product: ["منتج", "Product"], debt: ["سندات وديون", "Debt"], insiderSale: ["بيع من الإدارة", "Insider sale"], insiderBuy: ["شراء من الإدارة", "Insider buy"], other: ["خبر عام", "General news"] };
 const NEWS_TONE = { pos: ["إيجابي", "Positive"], neg: ["سلبي", "Negative"], neutral: ["محايد", "Neutral"] };
 /* الخبر اللي ورا علامة الصف: خبر الجاينرز من كارته الأول، وبعده آخر خبر منشور للسهم، وبعده عنوان اللوحة. نفس الخبر بيتفتح بالدوسة */
 const dayHead = r => r.g?.news?.main || r.cat?.heads?.[0] || null;
@@ -6292,7 +6327,7 @@ function rowNews(t, own, url, main) {
   return { title, it: it || null, url: safeUrl(main?.url || it?.link || (it ? "" : url) || ""), pub: main?.publisher || it?.source || "", at: String(main?.time || it?.at || ""), tone: main?.tone };
 }
 /* إيجابي أو سلبي أو محايد: من قراية Claude للخبر لو موجودة، ولو لأ من كلام العنوان بنفس قاعدة BHDay. عرض بس */
-const newsKind = w => (BHPlay.TYPES.find(z => z[1].test(w.title)) || ["other"])[0];
+const newsKind = w => { const k = (BHPlay.TYPES.find(z => z[1].test(w.title)) || ["other"])[0]; return k === "offering" && BHPlay.isDebt(w.title) ? "debt" : k === "other" && BHPlay.insiderKind(w.title) || k; };
 function newsTone(w) {
   const dir = w.it?.ai?.dir;
   if (AI_DIR[dir]) return dir === "up" ? "pos" : dir === "down" ? "neg" : "neutral";

@@ -100,7 +100,14 @@ const cases = [
   ["Acme prices $10M public offering", "Acme Corp", "ACME", "offering"],
   ["Acme receives FDA approval for its lead drug", "Acme Corp", "ACME", "fda"],
   ["Acme wins $40M contract with the Navy", "Acme Corp", "ACME", "contract"],
-  ["Why Acme stock is moving today", "Acme Corp", "ACME", "other"]];
+  ["Why Acme stock is moving today", "Acme Corp", "ACME", "other"],
+  ["Acme Shares Drop After CEO Stock Sale", "Acme Corp", "ACME", "insiderSale"],
+  ["Acme Insider Sold Shares Worth $5,004,250, According to a Recent SEC Filing", "Acme Corp", "ACME", "insiderSale"],
+  ["Acme CEO buys 100,000 shares", "Acme Corp", "ACME", "insiderBuy"],
+  ["Acme CEO says demand is strong", "Acme Corp", "ACME", "other"],
+  ["Acme completes $5.25 billion senior secured notes offering", "Acme Corp", "ACME", "debt"],
+  ["Acme prices convertible senior notes offering", "Acme Corp", "ACME", "offering"]];
+chk("display kinds don't change the news type the Gainers rules read", P.newsRead({ news: [{ title: "Acme CEO sells shares" }] }).main.type === "other" && P.newsRead({ news: [{ title: "Acme senior notes offering" }] }).killGainers.includes("offering"), 0);
 for (const [t, nm, tk, want] of cases) chk("explain: " + t + " / " + (tk || "no name"), kd(t, nm, tk) === want, kd(t, nm, tk));
 const MP = "MP Materials Is Up 7% as Traders Bet China Could Retaliate With Rare Earths. What Will It Take to Get MP Stock Back to $50?";
 chk("headline about another company -> says the company isn't named", ex(MP, { name: "United States Antimony Corporat", ticker: "UAMY" }).kind === "notNamed" && ex(MP, { name: "MP Materials Corp", ticker: "MP" }).kind === "other" && ex(MP).kind === "other", 0);

@@ -145,14 +145,32 @@ await t("مربع الخبر بيظهر على التلات كروت لما في
 });
 
 await t("لما مفيش خبر الكارت بيقول «مفيش خبر» مش بيسكت", () => {
+  ctx.__bhState.news = { days: 7, tickers: { OHI: { items: [] } } };
   const ma = ctx.maCard(payloadRow(), 0);
-  assert.ok(ma.indexOf("مفيش خبر") >= 0, "كارت الأكثر نشاطاً");
+  ctx.__bhState.news = null;
+  assert.ok(ma.indexOf("مفيش خبر في آخر 7 أيام") >= 0, "كارت الأكثر نشاطاً");
   assert.ok(ma.indexOf("newsx") < 0, "مفيش مربع شرح من غير خبر");
   const g = ctx.dayLongCard(scanRow({ g: { news: { hasNews: false, main: null, items: [], impact: "none" }, plan: null, status: null } }), 0, "long");
   assert.ok(g.indexOf("مفيش خبر") >= 0, "كارت الجاينرز");
   const f = ctx.fadeCard(fadeRow({ sev: { lvl: 0, label: "مفيش خبر", title: "", src: "", at: null } }), 0);
   assert.ok(f.indexOf("مفيش خبر") >= 0, "كارت اللوزرز");
   assert.ok(f.indexOf("newsx") < 0, "مربع شرح من غير خبر على اللوزرز");
+});
+
+await t("WULF 30 ديسمبر: خبر بيع المدير التنفيذي بيظهر من ملف الأخبار، ومن غير مراجعة الكارت ما بيقولش «مفيش خبر»", () => {
+  const w = payloadRow({ ticker: "WULF", name: "TeraWulf Inc.", price: 9.79 }), card = news => { ctx.__bhState.news = news; const h = ctx.maCard(w, 0); ctx.__bhState.news = null; return h; };
+  const it = headline => ({ headline, link: "https://example.com/w", source: "Wire", at: "2026-12-30T17:10:00Z" });
+  const html = card({ days: 7, tickers: { WULF: { items: [it("TeraWulf Shares Drop After CEO Stock Sale"), it("TeraWulf Sinks 8% With the Market"), it("TeraWulf Is Worth $5.4 Billion"),
+    it("Terawulf Insider Sold Shares Worth $5,004,250"), it("Terawulf completes $5.25 billion senior secured notes offering")] } } });
+  assert.ok(html.includes("TeraWulf Shares Drop After CEO Stock Sale") && html.includes('data-newsx="insiderSale"'), "الخبر أو شرحه مش على الكارت");
+  assert.ok(html.includes("$5,004,250"), "باقي العناوين لازم تبان كلها");
+  assert.ok(!html.includes("مفيش خبر") && !html.includes("طرح أسهم"), "سندات الديون مش طرح أسهم");
+  assert.ok(card({ days: 7, tickers: { WULF: { items: [it("TeraWulf prices public offering of common stock")] } } }).includes("طرح أسهم"), "طرح الأسهم الحقيقي لازم يفضل ظاهر");
+  const sec = card({ days: 7, tickers: { WULF: { items: [], sec: [{ form: "4", filed: "2026-12-29", at: "2026-12-30T01:15:56Z", url: "https://www.sec.gov/x", side: "sell", usd: 5004250, who: "CEO <b>" }, { form: "8-K", filed: "2026-12-28", items: ["1.01", "2.03"], url: "javascript:alert(1)" }] } } });
+  assert.ok(sec.includes('data-secnews="2"') && sec.includes("$5.0M") && sec.includes("CEO &lt;b&gt;") && sec.includes("اتفاق كبير جديد، دين جديد") && !sec.includes("javascript:"), "إفصاحات SEC");
+  assert.ok(card({ days: 7, tickers: { WULF: { items: [], secFailed: true } } }).includes("إفصاحات SEC ما اتقرتش"), "SEC وقعت");
+  for (const [k, news] of [["الملف ما وصلش", null], ["السهم مش في الملف", { days: 7, tickers: {} }], ["المصدر وقع", { days: 7, tickers: { WULF: { items: [], failed: true } } }]])
+    assert.ok(!card(news).includes("مفيش خبر"), k);
 });
 
 await t("نتايج الشركة الجاية بتظهر على التلات كروت من البايلود", () => {

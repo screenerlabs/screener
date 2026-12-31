@@ -11,6 +11,7 @@ const RULES = {
   chart: 'الشارت مش بيترسم',
   zones: 'الشارت من غير دعوم ومقاومات مع إنها منشورة',
   newsMissing: 'مفيش أي سطر أخبار على الكارت',
+  newsFalseNone: 'Most Active بيقول «مفيش خبر» وفيه خبر أو الأخبار ما اتراجعتش',
   newsFailed: 'مصدر الأخبار وقع والكارت بيقول «مفيش خبر»',
   newsContradiction: 'التفاصيل بتقول مفيش خبر واللوحة عليها خبر',
   wrongCompany: 'الخبر الرئيسي عن شركة تانية',
@@ -80,6 +81,8 @@ function checkCard(c, ctx) {
   const items = (rec && rec.items) || [];
   if (c.market === 'US') {
     if (c.type === 'long' && !/آخر خبر:|مفيش خبر|أخباره لسه ما اتراجعتش|ما قدرناش نراجع أخبار/.test(t)) bad('newsMissing', rec ? 'فيه سجل ومش معروض' : 'السهم مش في ملف الأخبار');
+    // Most Active كان بيقول «مفيش خبر» على كل الأسهم وهو ما راجعش أخبارها (WULF، 30 ديسمبر)
+    if (c.type === 'active' && /مفيش خبر/.test(t) && (!rec || items.length || rec.failed)) bad('newsFalseNone', !rec ? 'السهم مش في ملف الأخبار' : items.length ? items[0].headline.slice(0, 70) : (rec.note || '').slice(0, 60));
     if (c.type === 'long' && rec && !items.length && /failed/.test(rec.note || '') && /مفيش خبر/.test(t)) bad('newsFailed', rec.note.slice(0, 60));
     if (c.type === 'details' && items.length && /لا يوجد خبر حديث|بدون خبر/.test(t)) bad('newsContradiction', items[0].headline.slice(0, 70));
     const o = c.news && !/اسم الشركة( دي)? مش مكتوب في العنوان/.test(t) && otherCompany(c.news, c.ticker, c.name, ctx.names);

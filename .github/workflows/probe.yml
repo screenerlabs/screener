@@ -49,6 +49,20 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python3 ci/check_filings.py
+  active-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: News and SEC filings for every Most Active stock
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python3 ci/check_active_news.py
   delist:
     runs-on: ubuntu-latest
     timeout-minutes: 15
