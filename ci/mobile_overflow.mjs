@@ -70,10 +70,12 @@ async function sweep(w) {
   const { ctx, p } = await open(w);
   const bad = [];
   let states = 0;
-  for (const lang of ['ar', 'en']) for (const mkt of ['US', 'EGX']) for (const strat of ['simple', 'advanced', 'fade', 'accum', 'pre', 'day']) {
-    for (const [id, v] of [['langSel', lang], ['mkt', mkt], ['stratSel', strat]]) {
+  for (const lang of ['ar', 'en']) for (const mkt of ['US', 'EGX']) for (const strat of mkt === 'US' ? ['simple', 'fade', 'advanced', 'accum', 'pre'] : ['simple', 'advanced', 'fade', 'accum']) {
+    const in3 = mkt === 'US' && ['advanced', 'accum', 'pre'].includes(strat);   // قوايم جوه Day Trade
+    for (const [id, v] of [['langSel', lang], ['mkt', mkt], ['stratSel', in3 ? 'day' : strat]]) {
       if (await p.$eval('#' + id, (e, x) => e.value !== x, v)) { await p.select('#' + id, v); await sleep(500); }
     }
+    if (in3) { await p.evaluate(k => { document.querySelector(`.tab[data-k^=d]`)?.click(); document.querySelector(`#list [data-daystage=${k}]`).click(); }, strat); await sleep(400); }
     const n = await p.$$eval('.tab', e => e.length);
     for (let i = 0; i < n; i++) {
       await p.evaluate(k => { const t = document.querySelectorAll('.tab')[k]; if (t) t.click(); }, i);
