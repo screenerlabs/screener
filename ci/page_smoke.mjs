@@ -114,7 +114,7 @@ try {
       const click = () => document.querySelector('[data-qfilt]').click(), seen = () => [...f.querySelectorAll('input,select')].filter(e => e.getClientRects().length).map(e => e.id);
       click(); const on = seen(); click(); return { on, off: seen(), dlg: document.getElementById('sheet').open };
     }, [mk, st]);
-    ok(r && ['minP', 'maxP', 'minRel', 'minDV'].every(k => r.on.includes(k)) && !r.off.length && !r.dlg, `the filter button opens the filter fields in ${mk} ${st} (${JSON.stringify(r)})`);
+    ok(r && ['minP', 'maxP', 'minDV', ...(st === 'pre' ? ['preNews', 'preChg', 'preRel'] : ['minRel'])].every(k => r.on.includes(k)) && r.on.includes('preNews') === (st === 'pre') && r.on.includes('minRel') === (st !== 'pre') && !r.off.length && !r.dlg, `the filter button opens the filter fields in ${mk} ${st} (${JSON.stringify(r)})`);
   }
   const kept = await safeEval(a.p, () => {
     const max = document.getElementById('maxP'), out = [];
@@ -282,10 +282,14 @@ try {
     __set('mkt', 'US'); await wait(1200);
     const of = t => [...list.querySelectorAll('.prb')].find(c => c.querySelector('.tk .tk').textContent === t), c = t => ({ g: of(t)?.dataset.pre, text: of(t)?.innerText || '', note: of(t)?.querySelector('[data-prenote]')?.dataset.prenote });
     const out = { eg, order: [...list.querySelectorAll('.prb')].map(x => x.dataset.pre).join(''), a: c('PREA'), b: c('PREB'), q: c('PREQ'), html: !!of('PREA').querySelector('.prn b'), name: document.getElementById('stratSel').selectedOptions[0].text };
-    __set('minP', '20'); await wait(200); out.filt = list.querySelectorAll('.prb').length; __set('minP', '1'); out.tab = document.querySelector('.tab[data-k=dpre] .num').textContent;
+    out.def = document.getElementById('minP').value + '-' + document.getElementById('maxP').value; __set('minP', '10'); await wait(200); out.filt = list.querySelectorAll('.prb').length; __set('minP', '2');
+    const left = () => [...list.querySelectorAll('.prb')].map(x => x.dataset.pre).join('');
+    out.news = ['A', 'B', '?'].map(v => { __set('preNews', v); return left(); }).join(); out.says = list.innerText.includes(document.getElementById('preNews').selectedOptions[0].textContent);
+    __set('stratSel', 'fade'); __set('stratSel', 'pre'); await wait(200); out.kept = left(); __set('preRel', '3'); out.none = left();
+    list.querySelector('[data-preclear]').click(); await wait(200); out.cleared = left(); list.querySelector('[data-preband="2"]').click(); await wait(200); out.band = left() + document.getElementById('minP').value + '-' + document.getElementById('maxP').value; list.querySelector('[data-preband="4"]').click(); await wait(200); out.all = left(); list.querySelector('[data-preband="0"]').click(); await wait(200); out.tab = document.querySelector('.tab[data-k=dpre] .num').textContent;
     of('PREB').querySelector('[data-preone]').click(); await wait(500); out.go = document.getElementById('stratSel').value; localStorage.removeItem('bh.filt'); return out;
   });
-  ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
+  ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.news === 'A,B,?' && pre.says && pre.kept === '?' && pre.none === '' && pre.cleared === 'A?B' && pre.def === '2-20' && pre.band === 'B20-50' && pre.all === 'A?BB' && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);
   // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----

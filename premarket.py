@@ -27,6 +27,8 @@ TV = "https://scanner.tradingview.com/america/scan"
 DELAY = 15                      # دقايق تأخير المصدر
 # أعلى topDollar بالقيمة، ومعاهم أعلى topRel بالنسبة لحجمهم العادي: من غير التانية القايمة كلها بتبقى الشركات العملاقة كل يوم
 RULES = {"minPrice": 1, "minDollar": 2e6, "topDollar": 20, "topRel": 20, "hotRel": 0.05}
+# الصفحة بتفتح على DEFAULT (قرار 1 يناير)، واللي بيغيّر حدود السعر بيشوف أعلى سيولة جوه حدوده: أخبار أعلى BAND_TOP في كل شريحة بتتراجع كمان
+DEFAULT, BANDS, BAND_TOP = (2, 20), ((1, 5), (20, 50), (50, float("inf"))), 15
 INSIDER_MIN = 1e6               # بيع أو شراء من الإدارة أقل من كده مش خبر لوحده
 # مواقع تحليل وترشيحات: عناوينها عن السهم مش خبر حصل
 ANALYSIS = re.compile(r"tikr|simply wall|motley fool|trefis|zacks|insider monkey|investorplace|24/7 wall", re.I)
@@ -48,8 +50,8 @@ def scan():
         return [dict(zip(COLS, x["d"])) for x in json.load(r).get("data") or []]
 
 
-def select(rows, today):
-    """الأعلى قيمة تداول قبل الفتح النهارده. صف من يوم تاني، أو سهم ممتاز أو وحدة، بيتساب."""
+def pool(rows, today):
+    """كل اللي عدّى حد السيولة قبل الفتح النهارده، الأعلى قيمة الأول. صف من يوم تاني، أو سهم ممتاز أو وحدة، بيتساب."""
     out = []
     for r in rows:
         px, vol, avg = r.get("premarket_close"), r.get("premarket_volume"), r.get("average_volume_10d_calc")
@@ -62,10 +64,18 @@ def select(rows, today):
         out.append({"t": r["name"], "name": r.get("description") or "", "price": round(px, 4), "chg": round(r["premarket_change"], 2),
                     "vol": int(vol), "dollar": round(px * vol), "rel": round(vol / avg, 3) if avg else None,
                     "close": r.get("close"), "high": r.get("premarket_high"), "low": r.get("premarket_low")})
-    out.sort(key=lambda x: -x["dollar"])
+    return sorted(out, key=lambda x: -x["dollar"])
+
+
+def pick(out):
+    """القايمة: الأعلى قيمة، ومعاهم الأعلى بالنسبة لحجمهم العادي."""
     hot = sorted((x for x in out if (x["rel"] or 0) >= RULES["hotRel"]), key=lambda x: -x["rel"])[:RULES["topRel"]]
     top = out[:RULES["topDollar"]]
     return top + [x for x in out if x in hot and x not in top]
+
+
+def select(rows, today):
+    return pick(pool(rows, today))
 
 
 def since(today):
@@ -129,19 +139,25 @@ def news_of(ps, start, delay=2.1):
 
 def build(rows, now, news=news_of):
     today = now.astimezone(ET).date().isoformat()
-    ps = select(rows, today)
-    if not ps:
+    every = pool(rows, today)
+    ps = pick([p for p in every if DEFAULT[0] <= p["price"] <= DEFAULT[1]])
+    if not every:
         return None
     start = since(today)
-    recs = news(ps, start)
-    for p in ps:
+    extra = []
+    for group in [pick(every)] + [[x for x in every if a <= x["price"] < b][:BAND_TOP] for a, b in BANDS]:
+        extra += [p for p in group if p not in ps and p not in extra]
+    recs = news(ps + extra, start)
+    # باقي اللي عدّى الحد: أخباره ما اتراجعتش، فمن غير تقدير خالص مش B
+    rest = [{**p, "grade": None, "unread": True, "items": [], "sec": []} for p in every if p not in ps and p not in extra]
+    for p in ps + extra:
         p.update(grade(p, recs[p["t"]], start))
     ps.sort(key=lambda p: ({"A": 0, None: 1, "B": 2}[p["grade"]], -p["dollar"]))
     t = now.astimezone(ET)
     # بعد الفتح بربع ساعة أرقام ما قبل الفتح بتبقى كاملة ومش بتتغير
     return {"generated_at": S.iso(now), "asOf": t.strftime("%Y-%m-%d %H:%M") + " ET", "dataSession": S.block("US", today, "premarket", now - dt.timedelta(minutes=DELAY), now),
             "final": t.hour * 60 + t.minute >= S.OPEN["US"] + DELAY, "delayMin": DELAY, "newsSince": S.iso(start), "newsAt": S.iso(dt.datetime.now(S.UTC)),
-            "rules": RULES, "live": {"url": TV, "body": QUERY}, "stocks": ps}
+            "rules": RULES, "live": {"url": TV, "body": QUERY}, "stocks": ps, "more": extra + rest}
 
 
 def due(old, now):
