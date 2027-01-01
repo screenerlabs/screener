@@ -2,7 +2,7 @@
 
   - الدعم = قاع سابق أو مقاومة قديمة اتكسرت، بنفس طريقة القمم والقيعان في bh-day.js (pivZones)، على 5 دقايق و30 دقيقة وساعة ويومي وأسبوعي.
   - الأقوى = أكتر فريمات متفقة على نفس المكان (الأسبوعي واليومي أوزنهم أعلى) ومعاها عدد اللمسات، ولحد 15% تحت السعر، وفريمين على الأقل.
-  - بيتحسب من الشموع اللي قفلت بس، لحد 9:10 نيويورك. بعدها المستوى بيثبت لباقي اليوم.
+  - بيتحسب من الشموع اللي قفلت بس، من 4:00 لحد 9:10 نيويورك. بعدها المستوى بيثبت لباقي اليوم.
   - الصفحة بتحسب منه الستوب والهدف والعدد (BHPre.plan)، ونتيجة الاختبار مكتوبة هناك في TEST.
 """
 import datetime as dt
@@ -11,8 +11,9 @@ import bh_session as S
 import bh_yahoo
 
 ET = S.TZ["US"]
-FROM, TO = 400, 550             # دقايق نيويورك: من 6:40 عشان الملف يبقى جاهز 7:00، ولحد آخر وقت دخول 9:10
-MIN_PRICE, MAX_PRICE, MIN_CHG, MIN_BARS = 2, 20, 5, 20
+FROM, CALM, TO = S.PRE_FROM, 420, 550      # دقايق نيويورك: من أول ما قبل الفتح (قرار 1 يناير) لحد آخر وقت دخول 9:10
+MIN_PRICE, MAX_PRICE, MIN_CHG = 2, 20, 5
+EARLY_BARS, MIN_BARS = 5, 20     # أقل شموع قبل الفتح: قبل 7:00 وبعدها، زي الاختبار
 NEAR, MIN_TF, GLUE = 0.15, 2, 0.003
 WEIGHT = {"5m": 1, "30m": 2, "1h": 3, "D": 4, "W": 5}
 
@@ -93,7 +94,7 @@ def level(bars, daily, now):
             pre.append(b)
         elif d < today and S.OPEN["US"] <= m < S.close_min("US", d):
             days.setdefault(d, []).append(b)
-    if len(pre) < MIN_BARS:
+    if len(pre) < (EARLY_BARS if t.hour * 60 + t.minute < CALM else MIN_BARS):
         return None
     z = strongest(pre[-1][4], pre, [days[d] for d in sorted(days)], [r for r in daily if r[0] < today.isoformat()])
     return z and {"top": round(z["top"], 4), "bot": round(z["bot"], 4), "tf": z["tf"], "at": S.iso(now)}
