@@ -43,6 +43,11 @@ class Score(unittest.TestCase):
         self.assertEqual(a["stocks"][0]["score"], 7)
         self.assertEqual(build([row("AAA")], ready=["ZZZ"], old=a)["stocks"][0]["score"], 7)
 
+    def test_early_strength_is_the_mark_from_get_ready(self):
+        a = build([row("AAA"), row("BBB")], early=["AAA"])
+        self.assertEqual({s["t"]: s["strong"] for s in a["stocks"]}, {"AAA": True, "BBB": False})
+        self.assertTrue(build([row("AAA")], old=a)["stocks"][0]["strong"])
+
     def test_premarket_high_of_today_counts_in_holding(self):
         self.assertNotIn("hold", build([row("AAA", premarket_high=14.0, premarket_time=TS)], ready=["AAA"])["stocks"][0]["pts"])
         self.assertIn("hold", build([row("AAA", premarket_high=14.0, premarket_time=TS - 86400)])["stocks"][0]["pts"])

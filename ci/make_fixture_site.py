@@ -111,10 +111,13 @@ _done = premarket.S.prev_session("US", _done) if premarket.S.current("US")[1] ==
 _eve = dt.datetime.combine(_done, dt.time(18, 0), premarket.ET)
 _ts = dt.datetime.combine(_done, dt.time(9, 30), premarket.ET).timestamp()
 _rr = [{"name": "RDY" + chr(65 + i), "description": "Ready <b>%d</b> Inc" % i, "type": "stock", "typespecs": ["common"], "close": 5.0, "change": 2.0, "high": 5.5, "low": 4.8, "time": _ts,
-        "Volatility.M": 40.0 - i, "Volatility.W": 20.0, "relative_volume_10d_calc": 3.0, "average_volume_30d_calc": 1e6, "average_volume_60d_calc": 1e6, "float_shares_outstanding": 2e6} for i in range(25)]
+        "Volatility.M": 40.0 - i, "Volatility.W": 20.0, "relative_volume_10d_calc": 3.0, "average_volume_30d_calc": 1e6, "average_volume_60d_calc": 1e6, "float_shares_outstanding": 2e6} for i in range(30)]
 _rr[24].update({"earnings_release_date": _eve.timestamp(), "earnings_release_time": 1})
 _prev = {"for": _done.isoformat(), "stocks": [{"t": "RDYA", "close": 4.0}, {"t": "RDYB", "close": 5.4}]}
-json.dump(getready.build(_rr, _prev, _eve), open(os.path.join(api, "ready.json"), "w"))
+_prev["early"] = {"names": [{"t": "RDYA", "px": 4.0}]}
+_rd = getready.build(_rr, _prev, _eve)
+_up = {s["t"]: [(360 + 5 * i, 5.4, 5.3, 5.4) for i in range(12)] if s["t"] == _rd["more"][0]["t"] else [] for s in _rd["stocks"] + _rd["more"]}
+json.dump(getready.mark(_rd, _up, _eve + dt.timedelta(minutes=5)), open(os.path.join(api, "ready.json"), "w"))   # سهم من خارج العشرين قوي من بدري
 # مود Day Trade: نفس حساب السيرفر (daytrade.py) الساعة 11 نيويورك. DAYA عدّى الحد، وDAYB ناقصه نقطة، وDAYC عليه طرح أسهم
 import daytrade  # noqa: E402
 

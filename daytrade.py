@@ -168,13 +168,13 @@ def cached(old, now):
     return {t: x for t, x in (old.get("read") or {}).items() if x["at"] >= lim and not x["rec"].get("failed") and not x["rec"].get("secFailed")}
 
 
-def build(rows, idx, now, ready=(), board=None, delisted=(), old=None, news=P.news_of, candles=premarket_plan.fetch, fin=fin_of):
+def build(rows, idx, now, ready=(), early=(), board=None, delisted=(), old=None, news=P.news_of, candles=premarket_plan.fetch, fin=fin_of):
     today, old = now.astimezone(ET).date().isoformat(), old or {}
     if not any(S.local_date("US", r.get("time")) == today for r in rows):
         return None
     spy = next((r["change"] for r in idx if r["name"] == "SPY" and S.local_date("US", r.get("time")) == today), None)
     if S.session_of(old, "US") == today:
-        ready = old.get("ready") or ready       # بعد القفل ready.json بيبقى للجلسة الجاية
+        ready, early = old.get("ready") or ready, old.get("early") or early       # بعد القفل ready.json بيبقى للجلسة الجاية
     every = pool(rows, spy, set(ready), today)
     # القوايم المالية والخبر أقصاهم نقطتين، فاللي ما يقدرش يوصل الحد بيهم ما بيتراجعش
     reach = [p for p in every if len(p["pts"]) + 2 >= RULES["near"]]
@@ -198,11 +198,12 @@ def build(rows, idx, now, ready=(), board=None, delisted=(), old=None, news=P.ne
         b = bars.get(s["t"].replace(".", "-"))
         tday = day_levels.split(b[0], b[1], now)[0] if b else []
         s["lv"], s["move"], s["plan"] = day_levels.of(b[0], b[1], now) if b else None, move_of(s, tday), plan_of(s)
+        s["strong"] = s["t"] in early           # علامة Early Strength من getready.py، بنفس تعريفها
         s["bars"] = [[S.iso(x[0])] + [round(v, 4) for v in x[1:5]] for x in tday if x[0].hour * 60 + x[0].minute >= S.OPEN["US"]]
     d = now.astimezone(ET)
     shut = d.hour * 60 + d.minute >= S.close_min("US", d.date()) + DELAY
     return {"generated_at": S.iso(now), "asOf": d.strftime("%Y-%m-%d %H:%M") + " ET", "dataSession": S.block("US", today, "closed" if shut else "open", now - dt.timedelta(minutes=DELAY), now),
-            "final": shut, "delayMin": DELAY, "rules": RULES, "test": TEST, "spy": spy and round(spy, 2), "seen": len(every), "read": read, "ready": list(ready),
+            "final": shut, "delayMin": DELAY, "rules": RULES, "test": TEST, "spy": spy and round(spy, 2), "seen": len(every), "read": read, "ready": list(ready), "early": list(early),
             "unread": len(reach) - len(ps), "blocked": out, "weak": weak + len(every) - len(reach), "near": near, "stocks": good}
 
 
@@ -233,10 +234,11 @@ def main(argv=None):
         return 0
     today = now.astimezone(ET).date().isoformat()
     ready = load(os.path.join(api, "ready.json"))
+    ready = ready if ready.get("for") == today else {}
     board = {s["ticker"]: s.get("fin") for s in load(os.path.join(api, "scan.json")).get("stocks") or [] if s.get("fin") is not None}
     delist = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "delist.json")).get("us") or {}
     try:
-        out = build(ask(QUERY), ask(INDEX), now, [s["t"] for s in ready.get("stocks") or []] if ready.get("for") == today else [], board, delist, old)
+        out = build(ask(QUERY), ask(INDEX), now, [s["t"] for s in ready.get("stocks") or []], [x["t"] for x in (ready.get("early") or {}).get("names") or []], board, delist, old)
     except Exception as e:
         print("::warning::daytrade: المصدر ما ردش (%s)، الملف المنشور زي ما هو" % str(e)[:120])
         return 0
