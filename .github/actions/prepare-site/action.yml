@@ -61,6 +61,7 @@ runs:
         python3 keep_newest.py "${{ inputs.site }}/data/api/egx" "$L"
         # نفس الحكاية لقايمة Pre Market: فحص مصري أو أمريكي بدأ بدري ما يرجّعهاش لورا
         P=$(mktemp -d); curl -fsSL "${LIVE}data/api/premarket.json?t=$(date +%s)" -o "$P/premarket.json" || { echo "::notice::مفيش premarket.json على الحي"; rm -f "$P/premarket.json"; }
+        curl -fsSL "${LIVE}data/api/ready.json?t=$(date +%s)" -o "$P/ready.json" || { echo "::notice::مفيش ready.json على الحي"; rm -f "$P/ready.json"; }
         python3 keep_newest.py "${{ inputs.site }}/data/api" "$P"
 
     # شموع المصري كمان مش في الـmanifest: لو التشغيل بدأ من غير نسخة الموقع السابقة، بترجع من الحي قبل ما تتمسح منه
