@@ -249,6 +249,21 @@ class Feed(unittest.TestCase):
         news_feed.recover(tickers, {"tickers": {"WULF": {"items": [{"at": at, "headline": "Older"}]}}}, lambda t: rec, wait=0)
         self.assertEqual([i["headline"] for i in tickers["WULF"]["items"]], ["TeraWulf CEO sells"])
 
+    def test_a_stock_without_new_company_news_gets_its_last_important_older_news(self):
+        def rec(t, name, rows):
+            now = dt.datetime.now().timestamp()
+            rows = [{"title": h, "providerPublishTime": now - d * 86400, "relatedTickers": [t], "link": f"https://x/{i}"} for i, (d, h) in enumerate(rows)]
+            none = {"items": [], "count": 0, "newest": None, "note": "no news in the last 7 days"}
+            with mock.patch.object(news_feed.time, "sleep"), mock.patch.object(news_feed, "one", return_value=none), mock.patch.object(news_feed, "get_json", return_value={"news": rows}):
+                return news_feed.one_active({"t": t, "name": name}, 0)
+        old = [(14, "Olin, Huntsman Expect to Complete Merger by Jan. 4"), (20, "Olin (OLN) Stock Could Be Trading At A Discount To Sales"), (45, "Olin Reports Results")]
+        olin = rec("OLN", "Olin Corporation", old)
+        self.assertEqual((olin["count"], olin["older"]["headline"]), (0, old[0][1]))
+        self.assertNotIn("older", rec("OLN", "Olin Corporation", old[1:]))                         # رأي، وخبر أقدم من 30 يوم
+        self.assertNotIn("older", rec("OLN", "Olin Corporation", [(1, "Olin names new CFO")] + old))   # عليه خبر جديد
+        other = rec("OLN", "Olin Corporation", [(1, "BC-Most Active Stocks")] + old)               # الجديد مش عن الشركة
+        self.assertEqual((other["count"], other["older"]["headline"]), (1, old[0][1]))
+
     def test_gainer_news_uses_the_cards_filter(self):
         now = 1_800_000_000
         rows = [{"title": "Mine", "providerPublishTime": now - 60, "relatedTickers": ["UAMY", "MP"]},
