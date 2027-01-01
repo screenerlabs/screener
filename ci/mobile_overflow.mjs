@@ -70,7 +70,7 @@ async function sweep(w) {
   const { ctx, p } = await open(w);
   const bad = [];
   let states = 0;
-  for (const lang of ['ar', 'en']) for (const mkt of ['US', 'EGX']) for (const strat of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
+  for (const lang of ['ar', 'en']) for (const mkt of ['US', 'EGX']) for (const strat of ['simple', 'advanced', 'fade', 'accum', 'pre', 'day']) {
     for (const [id, v] of [['langSel', lang], ['mkt', mkt], ['stratSel', strat]]) {
       if (await p.$eval('#' + id, (e, x) => e.value !== x, v)) { await p.select('#' + id, v); await sleep(500); }
     }

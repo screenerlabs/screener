@@ -76,7 +76,7 @@ jobs:
           REPONAME="${GITHUB_REPOSITORY#*/}"
           if [ "$(echo "$REPONAME" | tr 'A-Z' 'a-z')" = "$OWNER_LC.github.io" ]; then BASEPATH=""; else BASEPATH="/$REPONAME"; fi
           mkdir -p /tmp/live
-          for f in premarket.json ready.json scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_allA.json paper_advanced.json; do
+          for f in premarket.json ready.json daytrade.json scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_allA.json paper_advanced.json; do
             curl -fsSL "https://$OWNER_LC.github.io${BASEPATH}/data/api/$f?t=$(date +%s)" -o "/tmp/live/$f" || { echo "::notice::ملف حي مش موجود: $f"; rm -f "/tmp/live/$f"; }
           done
           python3 keep_newest.py site/data/api /tmp/live

@@ -118,6 +118,28 @@ _prev["early"] = {"names": [{"t": "RDYA", "px": 4.0}]}
 _rd = getready.build(_rr, _prev, _eve)
 _up = {s["t"]: [(360 + 5 * i, 5.4, 5.3, 5.4) for i in range(12)] if s["t"] == _rd["more"][0]["t"] else [] for s in _rd["stocks"] + _rd["more"]}
 json.dump(getready.mark(_rd, _up, _eve + dt.timedelta(minutes=5)), open(os.path.join(api, "ready.json"), "w"))   # سهم من خارج العشرين قوي من بدري
+# مود Day Trade: نفس حساب السيرفر (daytrade.py) الساعة 11 نيويورك. DAYA عدّى الحد، وDAYB ناقصه نقطة، وDAYC عليه طرح أسهم
+import daytrade  # noqa: E402
+
+_noon = dt.datetime.combine(_open.date(), dt.time(11, 0), premarket.ET)
+_dr = [{"name": t, "sym": "NASDAQ:" + t, "description": t + " Fixture <b>Holdings</b>", "type": "stock", "typespecs": ["common"], "close": 11.0, "change": 10.0, "open": 10.2, "high": 11.1, "low": 10.5, "volume": 2e6,
+        "relative_volume_intraday|5": 6.0, "average_volume_30d_calc": 1e6, "time": _noon.timestamp(), "premarket_high": 10.4, "premarket_time": _noon.timestamp()} for t in ("DAYA", "DAYB", "DAYC")]
+_dn = {"DAYA": {"items": [{"headline": "DAYA Fixture wins contract worth $40 million", "at": _open.isoformat(), "source": "Reuters", "link": "https://example.com/a"}]}, "DAYB": {"items": []},
+       "DAYC": {"items": [], "sec": [{"form": "424B5", "filed": str(_open.date()), "at": _open.isoformat(), "url": "https://example.com/s"}]}}
+
+
+def _candles(ts):
+    wave = lambda i: 9.9 + (i % 12) * 0.05
+    m5 = lambda d, base: [(dt.datetime.combine(d, dt.time(9, 30), premarket.ET) + dt.timedelta(minutes=5 * i), base(i), base(i) + .06, base(i) - .06, base(i) + .02, 1e4) for i in range(18)]
+    days = [_open.date()]
+    while len(days) < 9:
+        days.append(premarket.S.prev_session("US", days[-1]))
+    now_ = m5(_open.date(), lambda i: 10.55 + i * 0.025)
+    return {t: ([b for d in reversed(days[1:]) for b in m5(d, wave)] + now_, [(d.isoformat(), 10.0, 10.9 + .1 * (i % 3), 9.5 - .1 * (i % 3), 10.0, 1e6) for i, d in enumerate(reversed(days[1:]))]) for t in ts}
+
+
+json.dump(daytrade.build(_dr, [{"name": "SPY", "change": 0.5, "time": _noon.timestamp()}], _noon, news=lambda ps, start: {p["t"]: _dn[p["t"]] for p in ps}, candles=_candles,
+                         fin=lambda t, board: 80), open(os.path.join(api, "daytrade.json"), "w"))
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
 # باقي السوق المصري (egx_screener.off_board): سهم بره اللوحة لازم «حلّل» يفتحه
