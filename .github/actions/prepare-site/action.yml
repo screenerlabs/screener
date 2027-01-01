@@ -64,6 +64,8 @@ runs:
         curl -fsSL "${LIVE}data/api/ready.json?t=$(date +%s)" -o "$P/ready.json" || { echo "::notice::مفيش ready.json على الحي"; rm -f "$P/ready.json"; }
         curl -fsSL "${LIVE}data/api/daytrade.json?t=$(date +%s)" -o "$P/daytrade.json" || { echo "::notice::مفيش daytrade.json على الحي"; rm -f "$P/daytrade.json"; }
         python3 keep_newest.py "${{ inputs.site }}/data/api" "$P"
+        # أول نشر بعد إضافة Day Trade: القايمة بتتحسب وقت الجلسة بس، وverify_page بيرفض ملف الصفحة بتقراه ومش موجود
+        D="${{ inputs.site }}/data/api/daytrade.json"; [ -s "$D" ] || echo '{"asOf": "", "stocks": []}' > "$D"
 
     # شموع المصري كمان مش في الـmanifest: لو التشغيل بدأ من غير نسخة الموقع السابقة، بترجع من الحي قبل ما تتمسح منه
     - name: Keep the EGX candle files the page draws charts from
