@@ -290,6 +290,16 @@ try {
     of('PREB').querySelector('[data-preone]').click(); await wait(500); out.go = document.getElementById('stratSel').value; localStorage.removeItem('bh.filt'); return out;
   });
   ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.news === 'A,B,?' && pre.says && pre.kept === '?' && pre.none === '' && pre.cleared === 'A?B' && pre.def === '2-20' && pre.band === 'B20-50' && pre.all === 'A?BB' && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
+  // خطة قبل الفتح: 8:35 نيويورك في يوم القايمة. PREA عليه ورق طرح، وPREQ أخباره مش مؤكدة، فالخطة لـ PREB بس
+  const pf = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'api', 'premarket.json'), 'utf8')), pp = await open(new Date(Date.parse(pf.generated_at) + 5 * 60e3).toISOString());
+  await safeEval(pp.p, `window.__set = ${setSel}`);
+  const plan = await safeEval(pp.p, async () => {
+    __set('mkt', 'US'); __set('stratSel', 'pre'); await new Promise(r => setTimeout(r, 1500));
+    const of = t => [...document.querySelectorAll('#list .prb')].find(c => c.querySelector('.tk .tk').textContent === t)?.querySelector('[data-preplan]');
+    return { a: of('PREA')?.dataset.preplan, q: of('PREQ')?.dataset.preplan, b: of('PREB')?.dataset.preplan, nums: [...(of('PREB')?.querySelectorAll('.num') || [])].map(x => x.textContent).join(' '), note: !!document.querySelector('#list [data-preplannote]') };
+  });
+  ok(!pp.errs.length && plan && plan.a === 'news' && plan.q === 'unsure' && plan.b === 'ok' && plan.nums === '$15.68 $15.36 $16.32 31' && plan.note, `the pre-market plan shows before the open, and not on an offering or unconfirmed news (${JSON.stringify(plan)} ${pp.errs[0] || ''})`);
+  await pp.ctx.close();
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);
   // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----
