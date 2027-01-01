@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T18:13:09Z",
+ "generated_at": "2027-01-01T18:19:18Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T18:13:09Z"
+  "fetchedAt": "2027-01-01T18:19:18Z"
  },
- "updated": "2027-01-01T13:13:09.295138-05:00",
+ "updated": "2027-01-01T13:19:18.336299-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -2506,6 +2506,12 @@
   "IREN": {
    "items": [
     {
+     "at": "2027-01-01T18:06:42+00:00",
+     "headline": "IREN (IREN) Challenges 150 MW Texas Grid Ruling With Formal Complaint",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/energy/articles/iren-iren-challenges-150-mw-180642250.html"
+    },
+    {
      "at": "2026-12-31T15:45:19+00:00",
      "headline": "IREN Challenges Texas Decision Over 150 MW Power Expansion",
      "source": "GuruFocus.com",
@@ -2572,27 +2578,10 @@
       "more_en": "The company is moving from bitcoin mining to renting out computing power for AI. Large customers give some confidence in that shift. But building the sites takes a lot of money before revenue arrives, a common source of worry in such cases. The headline asks why investors are worried without answering, and it has no figures.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T21:26:40+00:00",
-     "headline": "What to Know About the M&A Rumors Impacting IREN Stock Today",
-     "source": "Barchart",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/know-m-rumors-impacting-iren-212640832.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "فيه إشاعات عن صفقة اندماج أو استحواذ تخص IREN. مفيش تأكيد في العنوان، ولا اسم الطرف التاني.",
-      "why_en": "There are rumors of a merger or takeover involving IREN. The headline has no confirmation and does not name another party.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "more_ar": "الاستحواذ معناه إن شركة بتشتري شركة تانية، وساعات بتدفع أكتر من سعر السوق. عشان كده الإشاعة لوحدها ممكن تحرك السهم. لكن إشاعات كتير ما بتتحققش، وساعتها الحركة ممكن تتعكس. العنوان مش بيقول IREN هي اللي هتشتري ولا اللي هتتباع، ولا مصدر الكلام مين.",
-      "more_en": "A takeover means one company buys another, sometimes paying more than the market price. That is why a rumor alone can move a stock. But many rumors never come true, and the move can then reverse. The headline does not say whether IREN would be the buyer or the target, or where the talk comes from.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T20:04:19+00:00",
+   "newest": "2027-01-01T18:06:42+00:00",
    "note": null,
    "name": "IREN Limited",
    "sec": []
@@ -4652,7 +4641,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T18:18:45Z"
+   "checked": "2027-01-01T18:23:48Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4828,7 +4817,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T18:18:45Z"
+   "checked": "2027-01-01T18:23:48Z"
   }
  }
 }
