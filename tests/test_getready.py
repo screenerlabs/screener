@@ -72,5 +72,41 @@ class Log(unittest.TestCase):
         self.assertEqual(len(G.build(ROWS, {**self.OLD, "for": "2026-12-30"}, at(LAST, 17))["log"]), 1)
 
 
+class Early(unittest.TestCase):
+    """العلامة من شموع قفلت لحد 7:00 بس، وبتتحسب مرة واحدة."""
+    F = {"for": "2027-01-04", "asOf": "2026-12-31 16:40 ET", "stocks": [{"t": "UP", "close": 10.0}, {"t": "FADE", "close": 10.0}, {"t": "THIN", "close": 10.0}], "more": [{"t": "MORE", "close": 5.0}]}
+
+    @staticmethod
+    def run_up(px, n=12, top=None, end=420):
+        return [(end - 5 * (n - i), top or px, px, px) for i in range(n)]
+
+    def bars(self, **k):
+        return {"UP": self.run_up(10.6), "FADE": self.run_up(10.6, top=12), "THIN": self.run_up(11, n=11), "MORE": self.run_up(5.5), **k}
+
+    def test_strong_names(self):
+        f = G.mark(self.F, self.bars(), at(NXT, 7, 20))
+        self.assertEqual([x["t"] for x in f["early"]["names"]], ["MORE", "UP"])
+        self.assertEqual(f["early"]["names"][1], {"t": "UP", "px": 10.6, "gain": 6.0, "hold": 100, "candles": 12})
+        self.assertGreater(f["asOf"], self.F["asOf"])               # keep_newest بيقارن بيه
+        self.assertFalse(G.mark_due(f, at(NXT, 7, 30)))
+
+    def test_nothing_after_seven_counts(self):
+        late = self.run_up(10.0) + [(420, 13, 10, 13), (425, 14, 13, 14)]
+        self.assertEqual([x["t"] for x in G.mark(self.F, self.bars(UP=late), at(NXT, 7, 30))["early"]["names"]], ["MORE"])
+
+    def test_waits_for_the_source(self):
+        behind = {t: self.run_up(11, end=400) for t in ("UP", "FADE", "THIN", "MORE")}
+        self.assertIsNone(G.mark(self.F, behind, at(NXT, 7, 20)))
+        self.assertIsNone(G.mark(self.F, {"UP": self.run_up(11)}, at(NXT, 7, 20)))
+
+    def test_when(self):
+        for t, want in ((at(NXT, 7, 10), False), (at(NXT, 7, 15), True), (at(NXT, 9, 29), True), (at(NXT, 9, 30), False), (at(dt.date(2027, 1, 3), 8), False)):
+            self.assertEqual(G.mark_due(self.F, t), want, t)
+
+    def test_the_mark_is_scored_after_the_close(self):
+        old = {"for": "2026-12-31", "stocks": [{"t": "S00", "close": 9.0}], "early": {"names": [{"t": "S01", "px": 8.0}, {"t": "GONE", "px": 3.0}]}}
+        self.assertEqual(G.build(ROWS, old, at(LAST, 17))["log"][-1]["strong"], [{"t": "S01", "up": 31.2, "end": 25.0}])
+
+
 if __name__ == "__main__":
     unittest.main()
