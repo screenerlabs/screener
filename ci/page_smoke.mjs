@@ -67,6 +67,9 @@ async function open(now) {
   return { p, ctx, errs, navs, text };
 }
 
+/* Get Ready وPre Market وGainers الأمريكي قوايم جوه Day Trade: بنختار المود وبعدين القايمة */
+const setSel = (id, v) => { const el = document.getElementById(id), in3 = id === 'stratSel' && document.getElementById('mkt').value === 'US' && ['accum', 'pre', 'advanced'].includes(v); el.value = in3 ? 'day' : v; el.dispatchEvent(new Event('change', { bubbles: true })); if (in3) document.querySelector(`#list [data-daystage=${v}]`).click(); };
+
 try {
   // ---- 1..3: اللوحة المنشورة موجودة ----
   const a = await open();
@@ -95,9 +98,10 @@ try {
     ok(m && m.sw <= m.cw + 1, `no horizontal scroll at ${w}px (scrollWidth ${m && m.sw} vs clientWidth ${m && m.cw})`);
   }
   // ---- النصوص التعريفية مخفية في كل مود، وزرار i بيظهرها كلها ويرجّعها ----
+  await safeEval(a.p, `window.__set = ${setSel}`);
   for (const st of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
     const r = await safeEval(a.p, async st => {
-      const el = document.getElementById('stratSel'); el.value = st; el.dispatchEvent(new Event('change', { bubbles: true }));
+      __set('stratSel', st);
       await new Promise(r => setTimeout(r, 400));
       const vis = () => [...document.querySelectorAll('#stratNote,.rules,.xinfo,footer')].filter(e => e.getClientRects().length).length;
       const total = document.querySelectorAll('#stratNote,.rules,.xinfo,footer').length, b = document.getElementById('infoBtn');
@@ -110,9 +114,7 @@ try {
     ok(r && r.before === 0 && r.after === 0 && r.on === r.total && r.ctl.length === 0, `explainer text hidden in ${st}, info button shows it, controls stay (${JSON.stringify(r)})`);
   }
   // ---- زرار الفلتر بيفتح الخانات في كل مود وسوق، والمحفوظ لكل مود لوحده ----
-  const setSel = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
-  await safeEval(a.p, `window.__set = ${setSel}`);
-  for (const mk of ['US', 'EGX']) for (const st of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
+  for (const mk of ['US', 'EGX']) for (const st of ['simple', 'advanced', 'fade', 'accum', ...(mk === 'US' ? ['pre'] : [])]) {
     const r = await safeEval(a.p, async ([mk, st]) => {
       const f = document.getElementById('filt'); f.open = false; __set('mkt', mk); __set('stratSel', st); await new Promise(r => setTimeout(r, 300));
       const click = () => document.querySelector('[data-qfilt]').click(), seen = () => [...f.querySelectorAll('input,select')].filter(e => e.getClientRects().length).map(e => e.id);
@@ -128,7 +130,7 @@ try {
   ok(JSON.stringify(kept) === '["","","37",""]', `each mode keeps its own filter (${JSON.stringify(kept)})`);
   await safeEval(a.p, () => { const el = document.getElementById('stratSel'); el.value = 'simple'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   // ---- «حلّل» على المصري: سهم بره اللوحة بيفتح كارته في كل مود، ورمز غلط بيرد برسالة، وسهم اللوحة زي ما هو ----
-  for (const st of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
+  for (const st of ['simple', 'advanced', 'fade', 'accum']) {
     const r = await safeEval(a.p, async st => {
       __set('mkt', 'EGX'); __set('stratSel', st);
       const list = document.getElementById('list'), stat = document.getElementById('status'), wait = ms => new Promise(r => setTimeout(r, ms));
@@ -269,7 +271,7 @@ try {
   const off = await safeEval(a.p, async () => { __set('mkt', 'US'); __set('stratSel', 'accum'); await new Promise(r => setTimeout(r, 600));
     const list = document.getElementById('list'), cards = [...list.querySelectorAll('[data-ready]')], top = cards[0], one = cards[1];   // الأول = «قوي من بدري»
     return { n: list.querySelectorAll('.acb').length, mark: list.querySelector('[data-readymark]')?.dataset.readymark, top: top?.innerText || '', mlog: !!list.querySelector('[data-readymlog]'), rows: cards.length, first: one?.dataset.ready, text: one?.innerText || '', html: !!list.querySelector('.nm b'), test: !!list.querySelector('[data-readytest]') && !list.querySelector('[data-readytest]').getClientRects().length && !!list.querySelector('[data-readysay]')?.innerText.includes('في الاختبار'), log: list.querySelector('[data-readylog]')?.innerText || '', trades: !!document.querySelector('.tab[data-k=trades]'), tab: document.querySelector('.tab[data-k=daccum] .num')?.textContent, name: document.getElementById('stratSel').selectedOptions[0].text, lang: document.documentElement.lang }; });
-  ok(off && !off.n && off.rows === 21 && off.mark === '1' && /Early Strength/.test(off.top) && off.top.includes('$5.40') && off.mlog && off.first === 'RDYY' && /نتايج/.test(off.text) && !off.html && off.test && /RDYA/.test(off.log) && !off.trades && off.tab === '21' && off.name === 'Get Ready' && off.lang === 'ar', `in the US the slot holds Get Ready: the strong-early name on top, then 20 names, earnings first, the test result and what happened to the last list (${JSON.stringify(off)})`);
+  ok(off && !off.n && off.rows === 21 && off.mark === '1' && /Early Strength/.test(off.top) && off.top.includes('$5.40') && off.mlog && off.first === 'RDYY' && /نتايج/.test(off.text) && !off.html && off.test && /RDYA/.test(off.log) && off.trades && off.tab === '21' && off.name === 'Day Trade' && off.lang === 'ar', `inside Day Trade, Get Ready shows the strong-early name on top, then 20 names, earnings first, the test result and what happened to the last list (${JSON.stringify(off)})`);
   for (const [mk, lost, sh] of [['EGX', false, 2893]]) {
     const r = await safeEval(a.p, async mk => {
       const wait = ms => new Promise(r => setTimeout(r, ms)), $ = id => document.getElementById(id), list = $('list');
@@ -295,8 +297,8 @@ try {
   // ---- مود Pre Market (الأمريكي بس): A للي عليه خبر، B للي مفيش عليه، ومصدر ما ردش = من غير تقدير ----
   const pre = await safeEval(a.p, async () => {
     const wait = ms => new Promise(r => setTimeout(r, ms)), list = document.getElementById('list');
-    __set('mkt', 'EGX'); __set('stratSel', 'pre'); await wait(400); const eg = !!list.querySelector('[data-preoff]') && !list.querySelector('.prb');
-    __set('mkt', 'US'); await wait(1200);
+    __set('mkt', 'US'); __set('stratSel', 'pre'); __set('mkt', 'EGX'); await wait(400); const eg = document.getElementById('stratSel').value === 'advanced' && !list.querySelector('.prb,[data-daystage]');
+    __set('mkt', 'US'); __set('stratSel', 'pre'); await wait(1200);
     const of = t => [...list.querySelectorAll('.prb')].find(c => c.querySelector('.tk .tk').textContent === t), c = t => ({ g: of(t)?.dataset.pre, text: of(t)?.innerText || '', note: of(t)?.querySelector('[data-prenote]')?.dataset.prenote });
     const out = { eg, order: [...list.querySelectorAll('.prb')].map(x => x.dataset.pre).join(''), a: c('PREA'), b: c('PREB'), q: c('PREQ'), html: !!of('PREA').querySelector('.prn b'), name: document.getElementById('stratSel').selectedOptions[0].text };
     out.def = document.getElementById('minP').value + '-' + document.getElementById('maxP').value; __set('minP', '10'); await wait(200); out.filt = list.querySelectorAll('.prb').length; __set('minP', '2');
@@ -306,15 +308,20 @@ try {
     list.querySelector('[data-preclear]').click(); await wait(200); out.cleared = left(); list.querySelector('[data-preband="2"]').click(); await wait(200); out.band = left() + document.getElementById('minP').value + '-' + document.getElementById('maxP').value; list.querySelector('[data-preband="4"]').click(); await wait(200); out.all = left(); list.querySelector('[data-preband="0"]').click(); await wait(200); out.tab = document.querySelector('.tab[data-k=dpre] .num').textContent;
     of('PREB').querySelector('[data-preone]').click(); await wait(500); out.go = document.getElementById('stratSel').value; localStorage.removeItem('bh.filt'); return out;
   });
-  ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.news === 'A,B,?' && pre.says && pre.kept === '?' && pre.none === '' && pre.cleared === 'A?B' && pre.def === '2-20' && pre.band === 'B20-50' && pre.all === 'A?BB' && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
+  ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Day Trade' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.news === 'A,B,?' && pre.says && pre.kept === '?' && pre.none === '' && pre.cleared === 'A?B' && pre.def === '2-20' && pre.band === 'B20-50' && pre.all === 'A?BB' && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
   // ---- مود Day Trade: سهم واحد عدّى الحد، واللي ناقصه نقطة اسمه بس، والحسبة بأرقام المستخدم، والمستوى اللي السعر عدّاه بيتعلّم ----
   const df = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'api', 'daytrade.json'), 'utf8')), dp = await open(new Date(Date.parse(df.generated_at) + 2 * 60e3).toISOString());
   await safeEval(dp.p, `window.__set = ${setSel}`);
   const dtr = await safeEval(dp.p, async () => {
     const wait = ms => new Promise(r => setTimeout(r, ms)), list = document.getElementById('list'), F0 = window.fetch; let px = 11.2;
-    window.fetch = (u, o) => String(u).includes('scanner.tradingview.com') ? Promise.resolve(new Response(JSON.stringify({ data: [{ d: ['DAYA', px, 12, Date.now() / 1000] }] }))) : F0(u, o);
-    __set('mkt', 'EGX'); __set('stratSel', 'day'); await wait(300); const out = { eg: !!list.querySelector('[data-dtoff]') };
-    __set('mkt', 'US'); await wait(1200);
+    const pday = (await F0('/screener/data/api/premarket.json').then(r => r.json())).dataSession.date;   // Get Ready لنفس جلسة Pre Market وفيها PREA، عشان علامات القوايم تتجرب
+    window.fetch = (u, o) => String(u).includes('scanner.tradingview.com') ? Promise.resolve(new Response(JSON.stringify({ data: [{ d: ['DAYA', px, 12, Date.now() / 1000] }] })))
+      : String(u).includes('ready.json') ? F0(u, o).then(r => r.json()).then(j => new Response(JSON.stringify({ ...j, for: pday, stocks: [{ ...j.stocks[0], t: 'PREA' }, ...j.stocks.slice(1)] }))) : F0(u, o);
+    __set('mkt', 'EGX'); await wait(300); const out = { eg: ![...document.getElementById('stratSel').options].some(o => o.value === 'day') };
+    __set('mkt', 'US'); __set('stratSel', 'day'); await wait(1200);
+    Object.assign(out, { stage: list.querySelector('[data-daystage][aria-pressed=true]').dataset.daystage, now: list.querySelector('[data-daystage] i')?.parentElement.dataset.daystage, top: !!(list.querySelector('.dtc').compareDocumentPosition(list.querySelector('[data-daystage]')) & 4), opts: [...document.getElementById('stratSel').options].map(o => o.value).join() });
+    __set('stratSel', 'accum'); document.getElementById('scan').click(); await wait(600);
+    __set('stratSel', 'pre'); await wait(300); Object.assign(out, { track: list.querySelector('[data-dayt]')?.dataset.dayt, both: list.querySelectorAll('.dtc').length === 1 && list.querySelectorAll('[data-pre]').length > 0 }); render(); out.stay = list.querySelector('[data-daystage][aria-pressed=true]').dataset.daystage; __set('stratSel', 'day');
     const c = () => list.querySelector('.dtc'), plan = () => c().querySelector('[data-dtplan]').innerText.replace(/\s+/g, ' '), put = (k, v) => { const i = c().querySelector(`[data-dtin=${k}]`); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); };
     Object.assign(out, { n: list.querySelectorAll('.dtc').length, t: c().dataset.dt, px: c().querySelector('.px').innerText, why: c().querySelector('.dtw').innerText, plan: plan(), near: list.querySelector('[data-dtnear]').textContent, say: !!list.querySelector('[data-dtsay]').getClientRects().length,
       hid: !list.querySelector('[data-dttest]').getClientRects().length && !c().querySelector('[data-dtdet]').getClientRects().length, html: !!c().querySelector('.nm b'), off: list.innerText.includes('DAYC'), rows: list.querySelectorAll('.q').length });
@@ -323,7 +330,7 @@ try {
     c().querySelector('[data-dtmore]').click(); await wait(200); out.det = [c().querySelectorAll('svg [data-zone]').length > 0, !!c().querySelector('[data-dtdet] .askhawk'), !c().querySelector(':scope>.askhawk,:scope>.dropbox')];
     c().querySelector('[data-dtreset]').click(); await wait(100); out.reset = plan().includes('11.00'); window.fetch = F0; localStorage.removeItem('bh.dtme'); return out;
   });
-  ok(!dp.errs.length && dtr && dtr.eg && dtr.n === 1 && dtr.t === 'DAYA' && dtr.px.includes('11.20') && /40 مليون دولار/.test(dtr.why) && dtr.why.includes('$10.00') && /6\.0.*ضعف/.test(dtr.why) && dtr.plan.includes('10.48') && / 45 /.test(dtr.plan) && dtr.near.includes('DAYB') && !dtr.off && dtr.say && dtr.hid && !dtr.html && !dtr.rows && dtr.bad && /40 /.test(dtr.mine) && dtr.mine.includes('$8.7') && dtr.broke === 'x' && dtr.kept && dtr.det.every(Boolean) && dtr.reset, `Day Trade shows only the stock over the bar, explains it, and recalculates on typed numbers (${JSON.stringify(dtr)} ${dp.errs[0] || ''})`);
+  ok(!dp.errs.length && dtr && dtr.eg && dtr.stage === 'advanced' && dtr.now === 'advanced' && dtr.top && dtr.opts === 'day,simple,fade' && dtr.track === 'accum,pre' && dtr.both && dtr.stay === 'pre' && dtr.n === 1 && dtr.t === 'DAYA' && dtr.px.includes('11.20') && /40 مليون دولار/.test(dtr.why) && dtr.why.includes('$10.00') && /6\.0.*ضعف/.test(dtr.why) && dtr.plan.includes('10.48') && / 45 /.test(dtr.plan) && dtr.near.includes('DAYB') && !dtr.off && dtr.say && dtr.hid && !dtr.html && !dtr.rows && dtr.bad && /40 /.test(dtr.mine) && dtr.mine.includes('$8.7') && dtr.broke === 'x' && dtr.kept && dtr.det.every(Boolean) && dtr.reset, `Day Trade shows only the stock over the bar, explains it, and recalculates on typed numbers (${JSON.stringify(dtr)} ${dp.errs[0] || ''})`);
   // خطة قبل الفتح: 8:35 نيويورك في يوم القايمة. PREA عليه ورق طرح، وPREQ أخباره مش مؤكدة، فالخطة لـ PREB بس
   const pf = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'api', 'premarket.json'), 'utf8')), pp = await open(new Date(Date.parse(pf.generated_at) + 5 * 60e3).toISOString());
   await safeEval(pp.p, `window.__set = ${setSel}`);
@@ -363,13 +370,13 @@ try {
   ok(bell && bell.on && bell.n === '1' && bell.text.includes('CPI') && bell.shut && bell.tab === 'all', `the bell counts data due within the hour, explains it and opens the Market tab (${bell && bell.n})`);
   // ---- تاب «السوق»: النبذة بتتفتح في أي وضع من غير ما الوضع يتغيّر، والتابات تحت بتاعة الوضع بس ----
   const mkt = await safeEval(a.p, async () => {
-    const wait = () => new Promise(r => setTimeout(r, 300)), sel = document.getElementById('stratSel'), out = {};
+    const wait = () => new Promise(r => setTimeout(r, 300)), out = {};
     const tab = k => document.querySelector(`.tab[data-k=${k}]`), on = () => document.querySelector('.tab[aria-selected=true]')?.dataset.k;
     for (const m of ['advanced', 'fade', 'accum', 'pre', 'simple']) {
-      sel.value = m; sel.dispatchEvent(new Event('change', { bubbles: true })); await wait();
+      __set('stratSel', m); await wait();
       const home = on(); document.querySelector('[data-qone]').click(); const opened = !document.getElementById('oneBox').hidden;
       tab('all').click(); await wait(); out.box = (out.box ?? true) && opened && document.getElementById('oneBox').hidden;
-      out[m] = { home, mode: sel.value, on: on(), brief: !!document.querySelector('#list .mkt .mks b'), stocks: document.querySelectorAll('#list .pick').length, tabs: [...document.querySelectorAll('#tabs .tab')].map(b => b.dataset.k).join() };
+      out[m] = { home, mode: localStorage.getItem('bh.strat'), on: on(), brief: !!document.querySelector('#list .mkt .mks b'), stocks: document.querySelectorAll('#list .pick').length, tabs: [...document.querySelectorAll('#tabs .tab')].map(b => b.dataset.k).join() };
     }
     return out;
   });
@@ -466,7 +473,7 @@ try {
   // ---- يوم إجازة البورصة: مكتوب فوق في كل مود إن السوق مقفول والأسعار من أنهي جلسة، ومفيش كلام «النهارده» عن السوق ----
   const [hol, day] = await Promise.all([open('2026-12-25T15:00:00Z'), open('2026-12-22T16:00:00Z')]);
   for (const m of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
-    await hol.p.select('#stratSel', m); await sleep(800);
+    await safeEval(hol.p, `(${setSel})('stratSel', '${m}')`); await sleep(800);
     const h = await safeEval(hol.p, () => ({ note: document.getElementById('closedNote').innerText, text: document.body.innerText }));
     ok(h && /مقفولة النهارده/.test(h.note) && /الاثنين 28 ديسمبر/.test(h.note), `${m}: a market holiday is announced with the next session`);
     ok(h && !/السوق النهارده|صيد النهارده|500 النهارده/.test(h.text), `${m}: a market holiday is not described as a session of today`);
