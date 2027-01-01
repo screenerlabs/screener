@@ -578,7 +578,8 @@ body:not(.info-on) :is(#stratNote,.rules,.xinfo,footer),body:not(.info-on) .stat
 #sheet .srow{display:block;width:100%;min-height:48px;text-align:start;border:1px solid var(--pl);border-radius:12px;background:var(--pill);color:var(--ink);font:600 14px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:9px 14px;margin:0 0 8px;cursor:pointer}
 #sheet a.srow{text-decoration:none}#sheet .srow.go{background:#ff6a13;border-color:#ff6a13;color:#160d09;text-align:center}#sheet .srow.go+.srow{text-align:center}
 .nwh{font-size:15px;line-height:1.6;margin:4px 0}.clask label{display:block;color:var(--ink);font-weight:700;margin:4px 0 8px}
-#clPx,#paPx{width:100%;box-sizing:border-box;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:700 22px/1 "IBM Plex Sans",system-ui,sans-serif;text-align:center}
+.pa4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.clask .pa4 label{margin:4px 0}
+#clPx,#paPx,.pa4 input{width:100%;box-sizing:border-box;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:700 22px/1 "IBM Plex Sans",system-ui,sans-serif;text-align:center}
 .clv{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}#clOut{min-height:26px;font-size:16px;text-align:center}#paOut{min-height:118px}#paOut p{margin:6px 0}
 #sheet .srow[aria-pressed=true]{border-color:#ff6a13}
 #sheet .alerts{border:0;padding:0;margin:0 0 12px}
@@ -2763,12 +2764,14 @@ function levelsBad(e, stop, target, short) {
 }
 function paperAsk(o) {
   PA = o; o.snap = o.edit ? null : snapCard(o.el, o.t);   /* من لحظة الدوسة، قبل ما أي تحديث يغيّر الكارت */
-  sheet(o.edit ? L(`سعر دخول ${o.t}`, `${o.t} entry price`) : L(`صفقة تجريبية على ${o.t}`, `Paper trade on ${o.t}`), `<form class="clask"><label for="paPx">${L("سعر الدخول", "Entry price")}</label>
-    <input id="paPx" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="${+n(o.entry).toFixed(4)}" aria-describedby="paOut">
-    <p class="small">${o.edit ? L("ده السعر المسجل. اكتب سعر دخولك الصح، والستوب والهدف وعدد الأسهم هيفضلوا زي ما هم.", "This is the recorded price. Type your correct entry; the stop, target and share count stay the same.") : L("الصفقة هتتسجل بالسعر ده. غيّره للسعر اللي تقصده.", "The trade is logged at this price. Change it to the entry you mean.")}</p>
+  const v4 = v => n(v) > 0 ? +n(v).toFixed(4) : "", box = (id, name, v) => `<div><label for="${id}">${name}</label><input id="${id}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="${v4(v)}" aria-describedby="paOut"></div>`;
+  sheet(o.edit ? L(`تعديل صفقة ${o.t}`, `Edit ${o.t} trade`) : L(`صفقة تجريبية على ${o.t}`, `Paper trade on ${o.t}`), `<form class="clask">${o.edit ? `<div class="pa4">${box("paPx", L("سعر الدخول", "Entry price"), o.entry)}${box("paSh", L("عدد الأسهم", "Shares"), o.edit.shares)}${box("paSt", L("الستوب", "Stop"), o.edit.stop)}${box("paTg", L("الهدف", "Target"), o.edit.target)}</div>`
+    : `<label for="paPx">${L("سعر الدخول", "Entry price")}</label>
+    <input id="paPx" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="${v4(o.entry)}" aria-describedby="paOut">`}
+    <p class="small">${o.edit ? L("اكتب الصفقة زي ما اتنفذت فعلاً. لو دخلت من غير ستوب أو هدف، سيب خانته فاضية.", "Type the trade as it really happened. If you had no stop or no target, leave that box empty.") : L("الصفقة هتتسجل بالسعر ده. غيّره للسعر اللي تقصده.", "The trade is logged at this price. Change it to the entry you mean.")}</p>
     <div id="paOut" aria-live="polite"></div>
     ${o.edit ? "" : `<p class="small">${L("والكارت هيتحفظ في «قائمتي» زي ما هو دلوقتي.", "The card is also saved in “My list” as it is now.")}</p>`}
-    <button type="submit" class="srow go" data-paperok>${o.edit ? L("احفظ السعر", "Save the price") : L("افتح الصفقة", "Open the trade")}</button><button type="button" class="srow" data-sheetclose>${L("إلغاء", "Cancel")}</button></form>`);
+    <button type="submit" class="srow go" data-paperok>${o.edit ? L("احفظ التعديل", "Save changes") : L("افتح الصفقة", "Open the trade")}</button><button type="button" class="srow" data-sheetclose>${L("إلغاء", "Cancel")}</button></form>`);
   paperCalc(); $("paPx").focus(); $("paPx").select();
 }
 /* السعر المكتوب زي ما هو = سعر الخطة بكل كسوره، مش المتقرب في الخانة */
@@ -2779,14 +2782,14 @@ function paperPlan() {
   return p.why || p.shares > 0 ? p : { why: L("مفيش عدد أسهم مناسب على السعر ده.", "No share count fits this price.") };
 }
 function paperCalc() {
-  const o = PA, p = paperPlan(), cur = CUR(o.m), k = o.side === "short" ? -1 : 1, px = n(o.px), cash = v => o.m === "EGX" ? v.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "$" + f2(v);
+  const o = PA, p = paperPlan(), cur = CUR(o.m), k = o.side === "short" ? -1 : 1, px = n(o.px), st = n(p.stop) > 0, tg = n(p.target) > 0, cash = v => o.m === "EGX" ? v.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "$" + f2(v);
   $("sheetBody").querySelector("[data-paperok]").disabled = !!p.why;
   if (p.why) { $("paOut").innerHTML = `<p class="down"><b>${p.why}</b></p>`; return; }
   const cell = (a, v, c = "") => `<span>${a} <b class="num ${c}" dir="ltr">${v}</b></span>`, gap = px > 0 ? (p.entry / px - 1) * 100 : 0;
-  const past = !(px > 0) ? "" : (px - p.stop) * k <= 0 ? L("السعر الحالي عدّى الستوب، فالصفقة ممكن تتقفل خسارة مع أول تحديث للأسعار.", "The current price is already past the stop, so the trade may close at a loss on the next price refresh.")
-    : (p.target - px) * k <= 0 ? L("السعر الحالي عدّى الهدف، فالصفقة ممكن تتقفل مكسب مع أول تحديث للأسعار.", "The current price is already past the target, so the trade may close at a gain on the next price refresh.") : "";
-  $("paOut").innerHTML = `<p class="clv">${cell(L("الهدف", "Target"), cur + f2(p.target))}${cell(L("الستوب", "Stop"), cur + f2(p.stop))}${cell(L("عدد الأسهم", "Shares"), shN(p.shares))}</p>
-    <p class="clv">${cell(L("المكسب", "Gain") + (o.m === "EGX" ? L(" (ج.م)", " (EGP)") : ""), "+" + cash((p.target - p.entry) * k * p.shares), "up")}${cell(L("الخسارة", "Loss") + (o.m === "EGX" ? L(" (ج.م)", " (EGP)") : ""), "−" + cash((p.entry - p.stop) * k * p.shares), "down")}</p>
+  const past = !(px > 0) ? "" : st && (px - p.stop) * k <= 0 ? L("السعر الحالي عدّى الستوب، فالصفقة ممكن تتقفل خسارة مع أول تحديث للأسعار.", "The current price is already past the stop, so the trade may close at a loss on the next price refresh.")
+    : tg && (p.target - px) * k <= 0 ? L("السعر الحالي عدّى الهدف، فالصفقة ممكن تتقفل مكسب مع أول تحديث للأسعار.", "The current price is already past the target, so the trade may close at a gain on the next price refresh.") : "";
+  $("paOut").innerHTML = `<p class="clv">${o.edit ? cell(L("قيمة الصفقة", "Trade value"), cur + f2(p.entry * p.shares)) : cell(L("الهدف", "Target"), cur + f2(p.target)) + cell(L("الستوب", "Stop"), cur + f2(p.stop)) + cell(L("عدد الأسهم", "Shares"), shN(p.shares))}</p>
+    <p class="clv">${!tg ? "" : cell((o.edit ? L("المكسب عند الهدف", "Gain at the target") : L("المكسب", "Gain")) + (o.m === "EGX" ? L(" (ج.م)", " (EGP)") : ""), "+" + cash((p.target - p.entry) * k * p.shares), "up")}${!st ? "" : cell((o.edit ? L("الخسارة عند الستوب", "Loss at the stop") : L("الخسارة", "Loss")) + (o.m === "EGX" ? L(" (ج.م)", " (EGP)") : ""), "−" + cash((p.entry - p.stop) * k * p.shares), "down")}</p>
     ${px > 0 ? `<p class="small">${L("آخر سعر عندنا", "Last price we have")} <b class="num" dir="ltr">${cur}${f2(px)}</b>${Math.abs(gap) >= .05 ? L(`، ودخولك ${gap < 0 ? "أقل" : "أعلى"} منه بـ ${Math.abs(gap).toFixed(1)}%`, `; your entry is ${Math.abs(gap).toFixed(1)}% ${gap < 0 ? "below" : "above"} it`) : ""}.</p>` : ""}${past ? `<p class="small down"><b>${past}</b></p>` : ""}`;
 }
 async function paperOk() {
@@ -2851,7 +2854,7 @@ function rowForTicker(t, m) {
 function tvTradeLine(z) {
   const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(z.openedAt)).forEach(x => { p[x.type] = x.value; });
   const px = v => n(v) > 0 ? " " + +n(v).toFixed(4) : "";
-  return `${z.t.replace("-", ".")} ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}${px(z.entry)}${px(z.stop)}${px(z.target)}`;
+  return `${z.t.replace("-", ".")} ${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}${px(z.entry)}${n(z.stop) > 0 ? px(z.stop) + px(z.target) : ""}`;   /* الترتيب ثابت: من غير ستوب، الهدف كان هيتقري ستوب */
 }
 /* كل الصفقات المفتوحة اللي سجلها المستخدم، سطر لكل سهم: اللصق بيستبدل الخانة كلها، فالمقفولة بتتشال لوحدها */
 function tvTradeLines(extra) {
@@ -2955,7 +2958,7 @@ async function snapFill() {
     try {
       const tech = await snapBars(z), r = snapRowNow(z, tech); let card = z.card && Object.assign({}, z.card, { r });
       if (!card) { const h = snapClean(await snapBuild(z, tech)); card = Object.assign(typeof CompressionStream === "function" ? { z: await snapB64(h, new CompressionStream("gzip")) } : { h }, { built: Date.now(), r }); }
-      const y = TR.find(q => q.id === z.id); if (!y || y.nocard || !snapNeed(y) || y.entry !== z.entry) { SNAP_TRY.delete(z.id); continue; }
+      const y = TR.find(q => q.id === z.id); if (!y || y.nocard || !snapNeed(y) || ["entry", "shares", "stop", "target"].some(f => y[f] !== z[f])) { SNAP_TRY.delete(z.id); continue; }
       if (JSON.stringify(card).length <= SNAP_MAX) await trSave(Object.assign({}, y, { card }));
     } catch (e) { console.error(e); }
     if (state.tab === "wl") render();
@@ -3119,7 +3122,7 @@ function tradesHTML() {
     ${trBar(z)}
     ${tradeZonesHTML(z)}
     ${z.note ? `<div class="meta2" dir="auto">${esc(z.note)}</div>` : ""}
-    ${z.status === "open" ? `<div class="cl"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button>${z.type === "paper" && !z.pending && n(z.shares) > 0 ? `<button type="button" data-tentry="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("عدّل سعر الدخول", "Edit entry price")}</button>` : ""}${z.openedAt ? `<button type="button" data-tvline="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("انسخ لـ TradingView", "Copy for TradingView")}</button>` : ""}<button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
+    ${z.status === "open" ? `<div class="cl"><button type="button" data-tclose="${esc(z.id)}">${L("اقفل الصفقة", "Close trade")}</button>${z.type === "paper" && !z.pending && n(z.shares) > 0 ? `<button type="button" data-tentry="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("عدّل الصفقة", "Edit trade")}</button>` : ""}${z.openedAt ? `<button type="button" data-tvline="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("انسخ لـ TradingView", "Copy for TradingView")}</button>` : ""}<button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>` : `<div class="cl"><button type="button" data-tdel="${esc(z.id)}" style="background:transparent;color:var(--ink);border:1px solid var(--line)">${L("امسح", "Delete")}</button></div>`}</div>`; };
   const dr = state.trDraft || {};
   const form = mode === "real" ? `<form class="tform" id="tform"><b class="full">${L("سجّل صفقة حقيقية", "Log a real trade")}</b>
     <div><label for="tfT">${L("الرمز", "Ticker")}</label><input id="tfT" required maxlength="10" value="${esc(dr.t || "")}" autocomplete="off"></div>
@@ -3183,19 +3186,31 @@ async function closeOk(id) {
   const pl = trPL(done); $("sheet").close();
   setStatus(L(`قفلت ${esc(z.t)} على ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`, `Closed ${esc(z.t)} at ${f2(px)} · ${pl ? pct2(pl.pct) : ""}`)); render();
 }
-/* تصحيح سعر دخول صفقة تجريبية مفتوحة: الستوب والهدف والعدد ثابتين، والمكسب والخسارة بيتحسبوا من السعر الجديد */
-function entryAsk(z) {
-  const at = e => (n(z.stop) > 0 && n(z.target) > 0 && levelsBad(e, z.stop, z.target, z.side === "short")) || { entry: e, shares: z.shares, stop: z.stop, target: z.target };
-  paperAsk({ edit: true, t: z.t, m: z.m, side: z.side, entry: z.entry, px: z._noPx ? null : z.last, at, save: async p => {
+/* تعديل صفقة تجريبية مفتوحة زي ما اتنفذت: الدخول والعدد والستوب والهدف. الستوب والهدف ممكن يفضلوا فاضيين (دخول من غير خطة) */
+function tradeEdit(z) {
+  const short = z.side === "short", at = e => {
+    /* الخانة اللي ما اتغيرتش بترجّع الرقم المسجل بكل كسوره */
+    const read = (id, old) => { const t = $(id).value.trim(), v = pxRead(t); return !t ? null : v && n(old) > 0 && v === +n(old).toFixed(4) ? n(old) : v || NaN; };
+    const sh = read("paSh", z.shares), stop = read("paSt", z.stop), target = read("paTg", z.target), k = short ? -1 : 1;
+    if (!(sh > 0)) return { why: L("اكتب عدد أسهم أكبر من صفر.", "Enter a share count above zero.") };
+    if (z.m === "EGX" && sh !== Math.floor(sh)) return { why: L("البورصة المصرية مفيهاش كسور أسهم. اكتب عدد صحيح.", "The Egyptian Exchange has no fractional shares. Enter a whole number.") };
+    if (Number.isNaN(stop)) return { why: L("الستوب مش رقم صح. صلّحه أو سيبه فاضي.", "The stop is not a valid number. Fix it or leave it empty.") };
+    if (Number.isNaN(target)) return { why: L("الهدف مش رقم صح. صلّحه أو سيبه فاضي.", "The target is not a valid number. Fix it or leave it empty.") };
+    if (stop != null && (e - stop) * k <= 0) return { why: short ? L(`الستوب ${f2(stop)} لازم يكون فوق دخولك ${f2(e)}. غيّره أو امسحه.`, `The stop ${f2(stop)} must be above your entry ${f2(e)}. Change it or clear it.`) : L(`الستوب ${f2(stop)} لازم يكون تحت دخولك ${f2(e)}. غيّره أو امسحه.`, `The stop ${f2(stop)} must be below your entry ${f2(e)}. Change it or clear it.`) };
+    if (target != null && (target - e) * k <= 0) return { why: short ? L(`الهدف ${f2(target)} لازم يكون تحت دخولك ${f2(e)}. غيّره أو امسحه.`, `The target ${f2(target)} must be below your entry ${f2(e)}. Change it or clear it.`) : L(`الهدف ${f2(target)} لازم يكون فوق دخولك ${f2(e)}. غيّره أو امسحه.`, `The target ${f2(target)} must be above your entry ${f2(e)}. Change it or clear it.`) };
+    return { entry: e, shares: sh, stop, target };
+  };
+  paperAsk({ edit: { shares: z.shares, stop: z.stop, target: z.target }, t: z.t, m: z.m, side: z.side, entry: z.entry, px: z._noPx ? null : z.last, at, save: async p => {
     const y = TR.find(q => q.id === z.id); if (!y || y.status !== "open") return false;
-    const k = y.side === "short" ? -1 : 1, nz = Object.assign({}, y, { entry: p.entry }, y.planLoss != null ? { planLoss: +((p.entry - p.stop) * k * p.shares).toFixed(2), planProfit: +((p.target - p.entry) * k * p.shares).toFixed(2) } : {});
-    if (nz.card?.built) { delete nz.card; SNAP_TRY.delete(z.id); SNAPS.delete(z.id); }   /* الكارت المتجمع فيه سعر الدخول، فبيتجمع تاني */
+    const k = short ? -1 : 1, amt = d => +(d * k * p.shares).toFixed(2), nz = Object.assign({}, y, { entry: p.entry, shares: p.shares, stop: p.stop, target: p.target },
+      "planLoss" in y ? { planLoss: p.stop == null ? null : amt(p.entry - p.stop), planProfit: p.target == null ? null : amt(p.target - p.entry) } : {});
+    if (nz.card?.built) { delete nz.card; SNAP_TRY.delete(z.id); SNAPS.delete(z.id); }   /* الكارت المتجمع فيه أرقام الصفقة، فبيتجمع تاني */
     if (!await trSave(nz)) return false;
-    setStatus(L(`سعر دخول ${esc(z.t)} بقى ${f2(p.entry)} ✓`, `${esc(z.t)} entry is now ${f2(p.entry)} ✓`)); render(); return true;
+    setStatus(L(`اتعدلت صفقة ${esc(z.t)}: ${shN(p.shares)} سهم بسعر ${f2(p.entry)} ✓`, `${esc(z.t)} trade updated: ${shN(p.shares)} sh at ${f2(p.entry)} ✓`)); render(); return true;
   } });
 }
 async function tradesClick(e) {
-  const eb = e.target.closest("[data-tentry]"); if (eb) { const z = TR.find(y => y.id === eb.dataset.tentry); if (z) entryAsk(z); return true; }
+  const eb = e.target.closest("[data-tentry]"); if (eb) { const z = TR.find(y => y.id === eb.dataset.tentry); if (z) tradeEdit(z); return true; }
   const mb = e.target.closest("[data-tmode]"); if (mb) { state.trMode = mb.dataset.tmode; save(); render(); return true; }
   const cb = e.target.closest("[data-tclose]");
   if (cb) {
@@ -3244,14 +3259,14 @@ Return ONLY JSON: {"results":[{"id":"","last":null,"high":null,"low":null,"bars"
       /* Advanced: دخول على فتح الجلسة اللي بعد الإشارة، 500$، ستوب 5% من يوم الدخول، خروج على إغلاق الجلسة 20 */
       if (z.kind === "day") {
         /* مضاربة يومية: الورقية بتتقفل على الستوب أو الهدف لو اتلمسوا، والباقي بتقفله انت قبل الإقفال */
-        if (z.type === "paper" && z.side !== "short" && lo != null && lo <= z.stop) Object.assign(nz, { status: "closed", exit: z.stop, closed: today(), closeWhy: "stop" });
-        else if (z.type === "paper" && z.side !== "short" && hi != null && hi >= z.target) Object.assign(nz, { status: "closed", exit: z.target, closed: today(), closeWhy: "target" });
-        else if (z.type === "paper" && z.side === "short" && hi != null && hi >= z.stop) Object.assign(nz, { status: "closed", exit: z.stop, closed: today(), closeWhy: "stop" });
-        else if (z.type === "paper" && z.side === "short" && lo != null && lo <= z.target) Object.assign(nz, { status: "closed", exit: z.target, closed: today(), closeWhy: "target" });
+        if (z.type === "paper" && z.side !== "short" && z.stop && lo != null && lo <= z.stop) Object.assign(nz, { status: "closed", exit: z.stop, closed: today(), closeWhy: "stop" });
+        else if (z.type === "paper" && z.side !== "short" && z.target && hi != null && hi >= z.target) Object.assign(nz, { status: "closed", exit: z.target, closed: today(), closeWhy: "target" });
+        else if (z.type === "paper" && z.side === "short" && z.stop && hi != null && hi >= z.stop) Object.assign(nz, { status: "closed", exit: z.stop, closed: today(), closeWhy: "stop" });
+        else if (z.type === "paper" && z.side === "short" && z.target && lo != null && lo <= z.target) Object.assign(nz, { status: "closed", exit: z.target, closed: today(), closeWhy: "target" });
       } else if (z.strat === "advanced" && z.type === "paper" && Array.isArray(q.bars) && q.bars.length) {
         const st = BHAdv.paperStep(z, q.bars);
         Object.assign(nz, st, { last: n(q.last) ?? st.last, lastAt: Date.now() });
-      } else if (z.type === "paper" && z.side !== "short" && z.atr && Array.isArray(q.bars) && q.bars.length) {
+      } else if (z.type === "paper" && z.side !== "short" && z.atr && (z.pending || (z.stop && z.target)) && Array.isArray(q.bars) && q.bars.length) {
         const st = BHRules.paperStep(z, q.bars);
         Object.assign(nz, st, { last: n(q.last) ?? st.last, lastAt: Date.now() });
       } else if (z.type === "paper" && z.side === "short") {
@@ -6746,7 +6761,7 @@ $("sheet").addEventListener("click", e => {
   if (m === "tools") { if (!document.body.classList.contains("info-on")) $("infoBtn").click(); $("bk").scrollIntoView(); }
   else if (m) goTab(m);
 });
-$("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); else if (e.target.id === "paPx") paperCalc(); });
+$("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); else if (/^pa(Px|Sh|St|Tg)$/.test(e.target.id)) paperCalc(); });
 $("sheet").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-tcloseok]"); if (b) closeOk(b.dataset.tcloseok); else if (e.target.querySelector("[data-paperok]")) paperOk(); });
 if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); }).observe($("list"), { childList: true, subtree: true });
 $("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
