@@ -80,10 +80,11 @@ t("سطر نتايج الشركة الجاية على التلات كروت", ()
 });
 
 t("مربع «الخبر ده معناه إيه؟» على كارت الأكثر نشاطاً", () => {
-  const news = fnBody("maNews");
+  const news = fnBody("maNews") + fnBody("maNewsMain");
   assert.ok(/newsRead\(/.test(news), "الكارت مش بيقرا الخبر بالشكل اللي الشرح بيحتاجه");
-  assert.ok(/newsHTML\(/.test(news), "مربع الخبر مش على الكارت");
-  assert.ok(/مفيش خبر/.test(news), "لازم يكتب «مفيش خبر» لما العنوان فاضي");
+  assert.ok(/newsExplainHTML\(/.test(news), "مربع الخبر مش على الكارت");
+  assert.ok(/newsOf\(/.test(news) && /newsOf\(/.test(fnBody("maItems")), "الأخبار لازم تيجي من ملف الأخبار: عنوان صف اللوحة فاضي دايماً");
+  assert.ok(/مفيش خبر/.test(news), "لازم يكتب «مفيش خبر» لما المصدر يرد من غير أخبار");
   assert.ok(/maNews\(s\)/.test(mostActive), "الكارت مش بينادي maNews");
 });
 

@@ -1,9 +1,11 @@
 """تقييمات Claude للأخبار: اللي شكله غلط أو فيه نصيحة ما يوصلش للصفحة، والأخبار تفضل شغالة من غيرها."""
 import datetime as dt
 import os
+import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -165,12 +167,95 @@ class Feed(unittest.TestCase):
                  [q("UAMY", 2.57, 17.9), q("FUND", 5, 20, quoteType="ETF"), q("X.WS1", 5, 20)]]
         self.assertEqual(news_feed.live_gainers(lists), [{"t": "UAMY", "name": "UAMY Inc"}, {"t": "GAPUP", "name": "GAPUP Inc"}])
 
+    def test_most_active_rule_matches_the_page(self):
+        with open(os.path.join(ROOT, "bh-ma.js"), encoding="utf-8") as f:
+            js = f.read()
+        for k, name in (("minPrice", "minPrice"), ("minDollar", "minDollar20"), ("minRel", "minRel"), ("minAbsChg", "minAbsChg")):
+            self.assertEqual(float(re.search(name + r": ([\d.e]+)", js).group(1)), news_feed.ACTIVE[k], k)
+        def s(t, px, chg, rel, dollar, vol=0):
+            return {"ticker": t, "name": t, "price": px, "changePct": chg, "relVolume": rel, "dollar20": dollar, "volume": vol}
+        rows = [s("NEAR", 10, -2.5, 1.2, 9e8), s("WULF", 9.79, -7.73, 1.12, 452e6, 52880767), s("TODAY", 10, 5, 3, 1e6, 6e7),
+                s("QUIET", 50, 0.4, 1.5, 9e9), s("THIN", 10, 9, 5, 1e6, 1000), s("PENNY", 1.5, 9, 5, 9e9), s("NONE", 10, None, None, None, None)]
+        self.assertEqual([p["t"] for p in news_feed.actives(rows)], ["TODAY", "WULF", "NEAR"])
+        early = [s("EARLY", 10, 4, 0.1, 9e8), s("IN", 10, 4, 1.1, 2e8)]      # أول الجلسة: الحجم النسبي لسه صغير
+        self.assertEqual([p["t"] for p in news_feed.actives(early)], ["IN", "EARLY"])
+
+    def test_most_active_news_puts_the_company_first_without_repeats(self):
+        def x(at, h):
+            return {"at": f"2026-12-30T{at}:00+00:00", "headline": h, "source": "", "link": ""}
+        got = news_feed.pick_active({"t": "WULF", "name": "TeraWulf Inc."}, [
+            x("09:59", "Terawulf Insider Sold Shares Worth $5,004,250"), x("23:00", "Applied Digital Is Down 59%"),
+            x("17:10", "TeraWulf Shares Drop After CEO Stock Sale"), x("17:05", "TeraWulf shares drop after CEO stock sale")])
+        self.assertEqual([i["at"][11:16] for i in got], ["17:10", "09:59", "23:00"])
+        self.assertFalse(news_feed.names_it("Our S pick is up", "S", "SentinelOne, Inc."))
+
+    def test_an_older_event_is_not_pushed_out_by_newer_opinion_pieces(self):
+        def x(hour, h):
+            return {"at": f"2026-12-30T{hour:02d}:00:00+00:00", "headline": h, "source": "", "link": ""}
+        noise = ["IonQ vs. Rigetti: which wins", "Prediction: IonQ could be worth a lot", "Is IonQ worth investing in", "IonQ narrative and valuation shift",
+                 "Should you own IonQ now", "Quantum shares slide on Tuesday"]
+        got = news_feed.pick_active({"t": "IONQ", "name": "IonQ, Inc."}, [x(1, "IonQ to Join S&P MidCap 400 Index")] + [x(9 + i, h) for i, h in enumerate(noise)])
+        self.assertEqual((got[0]["headline"], len(got)), ("IonQ to Join S&P MidCap 400 Index", 5))
+
+    def test_sec_filings_reach_the_card_without_any_news_site(self):
+        def form4(*rows):
+            t = "".join(f"<nonDerivativeTransaction><transactionCoding><transactionCode>{c}</transactionCode></transactionCoding><transactionAmounts><transactionShares><value>{n}</value>"
+                        f"</transactionShares><transactionPricePerShare><value>{p}</value></transactionPricePerShare></transactionAmounts></nonDerivativeTransaction>" for c, n, p in rows)
+            return ("<ownershipDocument><issuer><issuerCik>0001083301</issuerCik></issuer><reportingOwner><reportingOwnerRelationship><isDirector>1</isDirector>"
+                    f"<officerTitle>CEO</officerTitle></reportingOwnerRelationship></reportingOwner><nonDerivativeTable>{t}</nonDerivativeTable></ownershipDocument>")
+        self.assertEqual(news_feed.insider_trade(form4(("S", 1000, 10.5), ("S", 500, 10)), 1083301), {"side": "sell", "usd": 15500, "who": "CEO"})
+        self.assertIsNone(news_feed.insider_trade(form4(("A", 1000, 0), ("F", 500, 10)), 1083301))     # منحة وضرايب
+        self.assertIsNone(news_feed.insider_trade(form4(("S", 1000, 10)), 99))
+        day = dt.datetime.now(news_feed.ET).date()
+        ago = lambda n: (day - dt.timedelta(days=n)).isoformat()
+        cols = {"form": ["4", "144", "8-K", "8-K", "SCHEDULE 13G", "8-K"], "filingDate": [ago(0), ago(0), ago(1), ago(1), ago(2), ago(20)],
+                "items": ["", "", "7.01,9.01", "1.01,9.01", "", "2.02"]}
+        cols.update({k: ["x"] * 6 for k in ("acceptanceDateTime",)}, accessionNumber=["0-1-2"] * 6, primaryDocument=["xslF345X06/f.xml"] * 6)
+        asked = []
+
+        def get(url):
+            asked.append(url)
+            if "company_tickers" in url:
+                return '{"0": {"ticker": "WULF", "cik_str": 1083301}}'
+            return news_feed.json.dumps({"filings": {"recent": cols}}) if "submissions" in url else form4(("S", 1000, 10))
+        tickers = {"WULF": {"items": []}, "LOST": {"items": []}}
+        news_feed.add_sec(tickers, ["WULF", "LOST"], get)
+        self.assertEqual([(r["form"], r.get("usd"), r.get("items")) for r in tickers["WULF"]["sec"]], [("4", 10000, None), ("144", None, None), ("8-K", None, ["1.01"])])
+        self.assertTrue(tickers["LOST"]["secFailed"])
+        self.assertTrue(asked[-1].endswith("/1083301/012/f.xml"))
+
+        def down(url):
+            raise OSError("403")
+        news_feed.add_sec(tickers := {"WULF": {"items": []}}, ["WULF"], down)
+        self.assertEqual(tickers["WULF"], {"items": [], "secFailed": True})
+
+    def test_an_empty_yahoo_answer_is_asked_again_and_never_read_as_no_news(self):
+        row = {"title": "Rubrik wins", "providerPublishTime": dt.datetime.now().timestamp() - 60, "relatedTickers": ["RBRK"]}
+        p = {"t": "RBRK", "name": "Rubrik, Inc."}
+        with mock.patch.object(news_feed.time, "sleep"), mock.patch.object(news_feed, "get_json", side_effect=[{"news": []}, {"news": [row]}]):
+            self.assertEqual(news_feed.one_gainer(p, 20)["count"], 1)
+        with mock.patch.object(news_feed.time, "sleep"), mock.patch.object(news_feed, "get_json", return_value={"news": []}):
+            self.assertTrue(news_feed.one_gainer(p, 20)["failed"])
+            self.assertNotIn("failed", news_feed.one_gainer(p))
+
+    def test_most_active_with_one_dead_source_keeps_the_other_and_says_so(self):
+        at = dt.datetime.now(dt.timezone.utc).isoformat()
+        good = {"items": [{"at": at, "headline": "TeraWulf CEO sells"}], "count": 1, "newest": at, "note": None}
+        dead = {"items": [], "count": 0, "newest": None, "note": "yahoo failed: 429", "failed": True}
+        with mock.patch.object(news_feed, "one", return_value=good), mock.patch.object(news_feed, "one_gainer", return_value=dead):
+            rec = news_feed.one_active({"t": "WULF", "name": "TeraWulf Inc."}, 0)
+        self.assertEqual((rec["count"], rec["failed"]), (1, True))
+        tickers = {"WULF": rec}
+        news_feed.recover(tickers, {"tickers": {"WULF": {"items": [{"at": at, "headline": "Older"}]}}}, lambda t: rec, wait=0)
+        self.assertEqual([i["headline"] for i in tickers["WULF"]["items"]], ["TeraWulf CEO sells"])
+
     def test_gainer_news_uses_the_cards_filter(self):
         now = 1_800_000_000
         rows = [{"title": "Mine", "providerPublishTime": now - 60, "relatedTickers": ["UAMY", "MP"]},
                 {"title": "Theirs", "providerPublishTime": now - 60, "relatedTickers": ["MP"]},
                 {"title": "Old", "providerPublishTime": now - 5 * 86400, "relatedTickers": ["UAMY"]}]
         self.assertEqual([x["headline"] for x in news_feed.yahoo_items("UAMY", rows, now)], ["Mine"])
+        self.assertEqual([x["headline"] for x in news_feed.yahoo_items("UAMY", rows, now, 7)], ["Mine", "Old"])
 
     def test_news_about_another_company_is_labelled(self):
         self.assertIsNone(nr.problem(rating(about="other")))

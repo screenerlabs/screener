@@ -86,8 +86,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
-          RUN_ID=$(gh run list --limit 40 --status success --json databaseId,workflowName,createdAt --jq '[.[] | select(.workflowName == "Stock Screener" or .workflowName == "EGX Screener")] | sort_by(.createdAt) | reverse | .[0:3] | .[].databaseId') || RUN_ID=""
-          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then echo "::notice::مفيش تشغيل ناجح قبله — أول نشر، مفيش حاجة تتوارث"; exit 0; fi
+          RUN_ID=$(bash ci/last_site_runs.sh 3) || RUN_ID=""
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then echo "::warning::قايمة التشغيلات رجعت فاضية بعد كل المحاولات — مفيش نسخة سابقة تتوارث"; exit 0; fi
           rm -rf /tmp/prev && mkdir -p /tmp/prev
           AID=""
           for id in $RUN_ID; do
@@ -149,7 +149,7 @@ jobs:
           curl -fsSL "$BASE/data/full.json" -o site/data/full.json || rm -f site/data/full.json
           curl -fsSL "$BASE/data/quick.json" -o site/data/quick.json || rm -f site/data/quick.json
           mkdir -p site/data/api
-          for f in scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_advanced.json paper_allA.json; do
+          for f in premarket.json scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_advanced.json paper_allA.json; do
             curl -fsSL "$BASE/data/api/$f" -o "site/data/api/$f" || rm -f "site/data/api/$f"
           done
           mkdir -p site/data/api/egx
@@ -189,6 +189,15 @@ jobs:
           else
             python us_screener.py --mode ${{ steps.m.outputs.mode }} --site site
           fi
+
+      # مود Pre Market: السيولة قبل الفتح والأخبار. المصدر وقع أو الوقت خلص = الملف المنشور بيفضل، والنشر مش بيقف
+      - name: Pre Market list (liquidity and news)
+        if: contains(fromJSON('["full","quick","preopen"]'), steps.m.outputs.mode) && steps.m.outputs.ticker == ''
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python premarket.py --site site
 
       # مسار النشر الواحد: ملفات التطبيق، فحص النشر، البوابة، حاجز النشر (--strict)، ومنع الرجوع لكوميت أقدم.
       # نفس الخطوة بالحرف في screener.yml وegx.yml — ci/check_workflows.py بيمنع أي نشر من غيرها.

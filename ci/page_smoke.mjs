@@ -95,7 +95,7 @@ try {
     ok(m && m.sw <= m.cw + 1, `no horizontal scroll at ${w}px (scrollWidth ${m && m.sw} vs clientWidth ${m && m.cw})`);
   }
   // ---- النصوص التعريفية مخفية في كل مود، وزرار i بيظهرها كلها ويرجّعها ----
-  for (const st of ['simple', 'advanced', 'fade', 'accum']) {
+  for (const st of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
     const r = await safeEval(a.p, async st => {
       const el = document.getElementById('stratSel'); el.value = st; el.dispatchEvent(new Event('change', { bubbles: true }));
       await new Promise(r => setTimeout(r, 400));
@@ -112,13 +112,13 @@ try {
   // ---- زرار الفلتر بيفتح الخانات في كل مود وسوق، والمحفوظ لكل مود لوحده ----
   const setSel = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
   await safeEval(a.p, `window.__set = ${setSel}`);
-  for (const mk of ['US', 'EGX']) for (const st of ['simple', 'advanced', 'fade', 'accum']) {
+  for (const mk of ['US', 'EGX']) for (const st of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
     const r = await safeEval(a.p, async ([mk, st]) => {
       const f = document.getElementById('filt'); f.open = false; __set('mkt', mk); __set('stratSel', st); await new Promise(r => setTimeout(r, 300));
       const click = () => document.querySelector('[data-qfilt]').click(), seen = () => [...f.querySelectorAll('input,select')].filter(e => e.getClientRects().length).map(e => e.id);
       click(); const on = seen(); click(); return { on, off: seen(), dlg: document.getElementById('sheet').open };
     }, [mk, st]);
-    ok(r && ['minP', 'maxP', 'minRel', 'minDV'].every(k => r.on.includes(k)) && !r.off.length && !r.dlg, `the filter button opens the filter fields in ${mk} ${st} (${JSON.stringify(r)})`);
+    ok(r && ['minP', 'maxP', 'minDV', ...(st === 'pre' ? ['preNews', 'preChg', 'preRel'] : ['minRel'])].every(k => r.on.includes(k)) && r.on.includes('preNews') === (st === 'pre') && r.on.includes('minRel') === (st !== 'pre') && !r.off.length && !r.dlg, `the filter button opens the filter fields in ${mk} ${st} (${JSON.stringify(r)})`);
   }
   const kept = await safeEval(a.p, () => {
     const max = document.getElementById('maxP'), out = [];
@@ -128,7 +128,7 @@ try {
   ok(JSON.stringify(kept) === '["","","37",""]', `each mode keeps its own filter (${JSON.stringify(kept)})`);
   await safeEval(a.p, () => { const el = document.getElementById('stratSel'); el.value = 'simple'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   // ---- «حلّل» على المصري: سهم بره اللوحة بيفتح كارته في كل مود، ورمز غلط بيرد برسالة، وسهم اللوحة زي ما هو ----
-  for (const st of ['simple', 'advanced', 'fade', 'accum']) {
+  for (const st of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
     const r = await safeEval(a.p, async st => {
       __set('mkt', 'EGX'); __set('stratSel', st);
       const list = document.getElementById('list'), stat = document.getElementById('status'), wait = ms => new Promise(r => setTimeout(r, ms));
@@ -226,10 +226,17 @@ try {
     list.querySelector('[data-snapback]').click(); await wait(); paper.back = list.querySelectorAll('.snap .q').length;
     document.querySelector('.tab[data-k=trades]').click(); await wait();
     const btn = () => list.querySelector('[data-tclose]');
-    // تصحيح سعر دخول صفقة مفتوحة
+    // تعديل صفقة مفتوحة زي ما اتنفذت: دخول تحت ستوب الخطة بيترفض لحد ما الستوب يتغير أو يتمسح، والعدد بيتعدل
     const rows = () => JSON.parse(localStorage.getItem('bh.db.trades')), id = Object.keys(rows())[0];
     list.querySelector('[data-tentry]').click(); await wait(); put(String(plan)); okb().click(); await wait();
     paper.fixed = { entry: rows()[id].entry, card: !!rows()[id].card, shut: !sheet.open };
+    const set = (i, v) => { $(i).value = v; $(i).dispatchEvent(new Event('input', { bubbles: true })); };
+    const low = +(saved[0].stop * 0.98).toFixed(2);
+    list.querySelector('[data-tentry]').click(); await wait(); set('paPx', String(low)); set('paSh', '300');
+    paper.off = { refused: okb().disabled, low };
+    set('paSt', ''); paper.off.ok = !okb().disabled; set('paSh', '0'); paper.off.zero = okb().disabled; set('paSh', '٣٠٠'); okb().click(); await wait();
+    { const z = rows()[id]; Object.assign(paper.off, { entry: z.entry, shares: z.shares, stop: z.stop, target: z.target === saved[0].target, card: !!z.card, shut: !sheet.open, open: z.status }); }
+    list.querySelector('[data-tentry]').click(); await wait(); set('paPx', String(plan)); set('paSt', String(saved[0].stop)); okb().click(); await wait(); paper.off.back = rows()[id].stop === saved[0].stop;
     btn().click(); await wait();
     const asked = sheet.open && !!btn(), type = v => { $('clPx').value = v; $('clPx').dispatchEvent(new Event('input', { bubbles: true })); };
     type(''); $('sheetBody').querySelector('[data-tcloseok]').click(); await wait();
@@ -255,6 +262,7 @@ try {
   ok(pt && pt.gone, 'closing the trade takes its card off My list and keeps its record');
   ok(pt && pt.card && pt.card.text.includes(Number(REF.target).toFixed(2)) && pt.card.chart > 5 && pt.card.tv && !pt.card.live && !pt.card.rows, `tapping it opens the frozen card (${pt && pt.card && [pt.card.chart, pt.card.live, pt.card.rows]})`);
   ok(pt && pt.fixed && pt.fixed.entry === pt.plan && pt.fixed.card && pt.fixed.shut, `the entry of an open paper trade can be corrected and keeps its card (${pt && JSON.stringify(pt.fixed)})`);
+  ok(pt && pt.off && pt.off.refused && pt.off.ok && pt.off.zero && pt.off.entry === pt.off.low && pt.off.shares === 300 && pt.off.stop === null && pt.off.target && pt.off.card && pt.off.shut && pt.off.open === 'open' && pt.off.back, `an open paper trade can be edited to what really happened: entry under the plan's stop, share count, no stop (${pt && JSON.stringify(pt.off)})`);
   ok(act && act.asked && act.blank, 'closing a trade asks for the price first, and a blank price keeps it open');
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
   // ---- مود «تجميع» (المصري بس): الكارت بخطته ونتيجة الاختبار مكتوبة عليه، والصفقة الورقية بتتحسب على السعر المكتوب وبتبان في صفقات المود بس ----
@@ -283,6 +291,31 @@ try {
     ok(r && r.n === 1 && r.chart && !r.rows && r.text.includes('ACUM') && r.text.includes(String(sh)) && /OLDX/.test(r.old || '') && (/خسرت في اختبار/.test(r.text) === lost) && /2025–2026/.test(r.text), `the accumulation mode shows its ${mk} card with the plan and its test result (${r && r.text.replace(/\s+/g, ' ').slice(0, 260)})`);
     ok(z && r.made === 1 && z.strat === 'accum' && z.m === mk && z.entry === r.e && z.stop < z.entry && Math.abs(z.target - z.entry - 1.5 * (z.entry - z.stop)) < 1e-6 && z.atr && z.card && r.mine === 1 && r.other === 0, `its ${mk} paper trade follows the typed entry and stays in its own trades (${JSON.stringify(z)}, ${r && [r.mine, r.other]})`);
   }
+  // ---- مود Pre Market (الأمريكي بس): A للي عليه خبر، B للي مفيش عليه، ومصدر ما ردش = من غير تقدير ----
+  const pre = await safeEval(a.p, async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), list = document.getElementById('list');
+    __set('mkt', 'EGX'); __set('stratSel', 'pre'); await wait(400); const eg = !!list.querySelector('[data-preoff]') && !list.querySelector('.prb');
+    __set('mkt', 'US'); await wait(1200);
+    const of = t => [...list.querySelectorAll('.prb')].find(c => c.querySelector('.tk .tk').textContent === t), c = t => ({ g: of(t)?.dataset.pre, text: of(t)?.innerText || '', note: of(t)?.querySelector('[data-prenote]')?.dataset.prenote });
+    const out = { eg, order: [...list.querySelectorAll('.prb')].map(x => x.dataset.pre).join(''), a: c('PREA'), b: c('PREB'), q: c('PREQ'), html: !!of('PREA').querySelector('.prn b'), name: document.getElementById('stratSel').selectedOptions[0].text };
+    out.def = document.getElementById('minP').value + '-' + document.getElementById('maxP').value; __set('minP', '10'); await wait(200); out.filt = list.querySelectorAll('.prb').length; __set('minP', '2');
+    const left = () => [...list.querySelectorAll('.prb')].map(x => x.dataset.pre).join('');
+    out.news = ['A', 'B', '?'].map(v => { __set('preNews', v); return left(); }).join(); out.says = list.innerText.includes(document.getElementById('preNews').selectedOptions[0].textContent);
+    __set('stratSel', 'fade'); __set('stratSel', 'pre'); await wait(200); out.kept = left(); __set('preRel', '3'); out.none = left();
+    list.querySelector('[data-preclear]').click(); await wait(200); out.cleared = left(); list.querySelector('[data-preband="2"]').click(); await wait(200); out.band = left() + document.getElementById('minP').value + '-' + document.getElementById('maxP').value; list.querySelector('[data-preband="4"]').click(); await wait(200); out.all = left(); list.querySelector('[data-preband="0"]').click(); await wait(200); out.tab = document.querySelector('.tab[data-k=dpre] .num').textContent;
+    of('PREB').querySelector('[data-preone]').click(); await wait(500); out.go = document.getElementById('stratSel').value; localStorage.removeItem('bh.filt'); return out;
+  });
+  ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.news === 'A,B,?' && pre.says && pre.kept === '?' && pre.none === '' && pre.cleared === 'A?B' && pre.def === '2-20' && pre.band === 'B20-50' && pre.all === 'A?BB' && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
+  // خطة قبل الفتح: 8:35 نيويورك في يوم القايمة. PREA عليه ورق طرح، وPREQ أخباره مش مؤكدة، فالخطة لـ PREB بس
+  const pf = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'api', 'premarket.json'), 'utf8')), pp = await open(new Date(Date.parse(pf.generated_at) + 5 * 60e3).toISOString());
+  await safeEval(pp.p, `window.__set = ${setSel}`);
+  const plan = await safeEval(pp.p, async () => {
+    __set('mkt', 'US'); __set('stratSel', 'pre'); await new Promise(r => setTimeout(r, 1500));
+    const of = t => [...document.querySelectorAll('#list .prb')].find(c => c.querySelector('.tk .tk').textContent === t)?.querySelector('[data-preplan]');
+    return { a: of('PREA')?.dataset.preplan, q: of('PREQ')?.dataset.preplan, b: of('PREB')?.dataset.preplan, nums: [...(of('PREB')?.querySelectorAll('.num') || [])].map(x => x.textContent).join(' '), note: !!document.querySelector('#list [data-preplannote]') };
+  });
+  ok(!pp.errs.length && plan && plan.a === 'news' && plan.q === 'unsure' && plan.b === 'ok' && plan.nums === '$15.68 $15.36 $16.32 31' && plan.note, `the pre-market plan shows before the open, and not on an offering or unconfirmed news (${JSON.stringify(plan)} ${pp.errs[0] || ''})`);
+  await pp.ctx.close();
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);
   // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----
@@ -296,7 +329,7 @@ try {
   const mkt = await safeEval(a.p, async () => {
     const wait = () => new Promise(r => setTimeout(r, 300)), sel = document.getElementById('stratSel'), out = {};
     const tab = k => document.querySelector(`.tab[data-k=${k}]`), on = () => document.querySelector('.tab[aria-selected=true]')?.dataset.k;
-    for (const m of ['advanced', 'fade', 'accum', 'simple']) {
+    for (const m of ['advanced', 'fade', 'accum', 'pre', 'simple']) {
       sel.value = m; sel.dispatchEvent(new Event('change', { bubbles: true })); await wait();
       const home = on(); document.querySelector('[data-qone]').click(); const opened = !document.getElementById('oneBox').hidden;
       tab('all').click(); await wait(); out.box = (out.box ?? true) && opened && document.getElementById('oneBox').hidden;
@@ -304,7 +337,7 @@ try {
     }
     return out;
   });
-  ok(mkt && ['advanced', 'fade', 'accum', 'simple'].every(m => mkt[m].mode === m && mkt[m].on === 'all' && mkt[m].brief), `the Market tab shows the brief and keeps the chosen mode (${mkt && JSON.stringify(mkt)})`);
+  ok(mkt && ['advanced', 'fade', 'accum', 'pre', 'simple'].every(m => mkt[m].mode === m && mkt[m].on === 'all' && mkt[m].brief), `the Market tab shows the brief and keeps the chosen mode (${mkt && JSON.stringify(mkt)})`);
   // ---- أخبار السوق في تاب «السوق»: جديد وقديم، شرح بيتفتح، ونص المصدر ما بيتنفذش ----
   const mn = await safeEval(a.p, () => { const e = [...document.querySelectorAll('#list .mkt [data-mnews]')], d = e[0]?.querySelector('details.nmore'); if (d) d.open = true;
     return { n: e.length, cls: e.map(x => x.className).join('|'), age: e.map(x => x.querySelector('.nage')?.textContent), more: d?.innerText, html: !!d?.querySelector('p b'), brief: e[1]?.innerText, links: e.map(x => x.querySelector('.nhd a')?.href || ''), ask: e.map(x => !!x.querySelector('[data-explain]')).join() }; });
@@ -396,7 +429,7 @@ try {
 
   // ---- يوم إجازة البورصة: مكتوب فوق في كل مود إن السوق مقفول والأسعار من أنهي جلسة، ومفيش كلام «النهارده» عن السوق ----
   const [hol, day] = await Promise.all([open('2026-12-25T15:00:00Z'), open('2026-12-22T16:00:00Z')]);
-  for (const m of ['simple', 'advanced', 'fade', 'accum']) {
+  for (const m of ['simple', 'advanced', 'fade', 'accum', 'pre']) {
     await hol.p.select('#stratSel', m); await sleep(800);
     const h = await safeEval(hol.p, () => ({ note: document.getElementById('closedNote').innerText, text: document.body.innerText }));
     ok(h && /مقفولة النهارده/.test(h.note) && /الاثنين 28 ديسمبر/.test(h.note), `${m}: a market holiday is announced with the next session`);

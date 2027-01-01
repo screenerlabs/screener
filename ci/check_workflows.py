@@ -76,6 +76,7 @@ def check_action():
                       ("ci/no_rollback.sh", "the no-rollback check"),
                       ("ci/assemble_site.sh", "the single app-files step"),
                       ("ci/seal_build.py", "the completeness seal"),
+                      ("ci/carry_egx_charts.py", "the EGX candle files the page draws"),
                       ("publish_check.py", "the publish check")):
         if need not in a:
             errs.append("prepare-site: missing %s (%s)" % (need, why))
