@@ -1580,7 +1580,7 @@ function paintStale() {
   if (el.innerHTML !== w) el.innerHTML = w;
   const cl = closedHTML(); if ($("closedNote").innerHTML !== cl) $("closedNote").innerHTML = cl;
   /* القديم والناقص لازم يبان فوق من غير ما حد ينزل لآخر اللستة */
-  const top = $("staleTop"), bad = / class="down"/.test(w) || (!(["advanced", "pre"].includes(STRAT) && !isEG()) && !!staleWarn()) ? w : "";
+  const top = $("staleTop"), bad = / class="down"/.test(w) || (!(["advanced", "pre", "accum"].includes(STRAT) && !isEG()) && !!staleWarn()) ? w : "";
   if (top.innerHTML !== bad) top.innerHTML = bad;
 }
 /* التاريخ كامل بتوقيت القاهرة: «الثلاثاء 22 ديسمبر · 10:36 م». الساعة لوحدها خلّت قايمة امبارح تبان بتاعة النهارده */
@@ -1604,6 +1604,7 @@ function closedHTML() {
 /* سطر «آخر تحديث» تحت زرار الفحص في كل مود: وقت البيانات المعروضة نفسها، وبالأحمر لو قديمة */
 function freshHTML() {
   const line = (at, old, extra) => `<span${old ? ' class="down"' : ""}><b>${L("آخر تحديث:", "Last update:")} ${dayTxt(at)} ${L("بتوقيت القاهرة", "Cairo time")}</b>${extra ? ` · ${extra}` : ""}</span>`;
+  if (STRAT === "accum" && !isEG()) return READY.file ? line(READY.file.generated_at, readyState() === "old", "") : "";
   if (STRAT === "pre" && !isEG()) return PRE.stocks ? line(PRE.priceAt, preOpen() && Date.now() - PRE.priceAt > 60 * 60e3, PRE.date === BHSession.clock("US").date ? "" : `${L("قبل فتح", "before the open of the")} ${sesName(PRE.date)}`) : "";
   if (STRAT === "advanced" && !isEG()) {
     const pre = state.daypre && !state.daypre.none && dayPreTime() ? state.daypre.dataAt || state.daypre.at : 0;
@@ -2039,8 +2040,8 @@ async function analyzeOne() {
   if (!t) return;
   if (busy) { setStatus("<b>" + L("فيه شغل شغال دلوقتي، استنى ثانية.", "Something is running, give it a second.") + "</b>"); return; }
   const mk = cfg().mkt;
-  if (STRAT === "accum") { stratSet("simple"); applyStrat(); bandDefault(); }   /* تحليل السهم كارته في وضع Long */
-  if (STRAT === "pre") { stratSet(isEG() ? "simple" : "fade"); state.tab = homeTab(); applyStrat(); bandDefault(); }   /* التحليل اللحظي بتاع Most Active: من غير سقف للسعر */
+  if (STRAT === "accum" && isEG()) { stratSet("simple"); applyStrat(); bandDefault(); }   /* تحليل السهم كارته في وضع Long */
+  if (STRAT === "pre" || STRAT === "accum") { stratSet(isEG() ? "simple" : "fade"); state.tab = homeTab(); applyStrat(); bandDefault(); }   /* التحليل اللحظي بتاع Most Active: من غير سقف للسعر */
   readNews(t, mk);   /* من غير await: السعر والكارت ما بيستنوش القراية */
   if (mk !== "EGX" && (STRAT === "advanced" || STRAT === "fade")) return analyzeLive(t);
   busy = true; lock();
@@ -2247,7 +2248,7 @@ const SORTS = { grade: s => (GR[s.x?.grade] || 0) * 1000 + (s.x?.bounce ?? 0) + 
 
 function renderTabs() {
   if (STRAT === "advanced") { tabsPut([["dlong", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]].map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}<span class="num">${k === "dlong" ? (state.daylong?.rows || []).filter(r => r.ok && dayFilt(r)).length : k === "wl" ? wlCount() : TR.filter(z => z.status === "open" && z.m === "US").length}</span></button>`).join("")); return; }
-  tabsPut(((STRAT === "pre" ? [["dpre", L("الكل", "All")], ["wl", L("قائمتي", "My list")]] : STRAT === "accum" ? [["daccum", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : k === "daccum" ? `<span class="num">${accumRows().length}</span>` : k === "dpre" ? `<span class="num">${isEG() ? 0 : preRows().length}</span>` : k === "wl" ? `<span class="num">${wlCount()}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
+  tabsPut(((STRAT === "pre" ? [["dpre", L("الكل", "All")], ["wl", L("قائمتي", "My list")]] : STRAT === "accum" ? [["daccum", L("الكل", "All")], ...(isEG() ? [["trades", L("صفقاتي", "My trades")]] : []), ["wl", L("قائمتي", "My list")]] : STRAT === "fade" ? [["dfade", L("الكل", "All")], ["trades", L("صفقاتي", "My trades")], ["wl", L("قائمتي", "My list")]] : PRO ? (LANG === "en" ? TABS_EN : TABS_AR) : (LANG === "en" ? STABS_EN : STABS_AR))).filter(([k]) => !(k === "ext" && isEG())).map(([k, l]) => [k, k === "short" && isEG() ? L("تجنّب", "Avoid") : l]).map(([k, l]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${state.tab === k}">${l}${k === "ext" ? `<span class="num">${state.ext?.items?.length ?? 0}</span>` : k === "trades" ? `<span class="num">${TR.filter(z => z.status === "open" && z.m === cfg().mkt).length}</span>` : k === "acc" ? (logLoaded ? `<span class="num">${logRows.filter(r => mOf(r) === cfg().mkt).length}</span>` : "") : k === "dfade" ? `<span class="num">${maList().length}</span>` : k === "daccum" ? `<span class="num">${isEG() ? accumRows().length : readyRows().length}</span>` : k === "dpre" ? `<span class="num">${isEG() ? 0 : preRows().length}</span>` : k === "wl" ? `<span class="num">${wlCount()}</span>` : `<span class="num">${state.stocks.filter(s => inTab(s, k)).length}</span>`}</button>`).join(""));
 }
 
 /* كارت «حلّل» مفتوح فوق قايمة الصاعدة أو النازلة المصرية */
@@ -2261,7 +2262,7 @@ function render() {
   try { bandDefault(); } catch (e) {}
   if (STRAT === "advanced" && !["dlong", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "dlong";
   if (STRAT === "fade" && !["dfade", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "dfade";   /* من غيرها أول فتح للأكثر نشاطاً كان بيعرض كروت Long */
-  if (STRAT === "accum" && !["daccum", "trades", ...ANY_TAB].includes(state.tab)) state.tab = "daccum";
+  if (STRAT === "accum" && !["daccum", ...(isEG() ? ["trades"] : []), ...ANY_TAB].includes(state.tab)) state.tab = "daccum";
   if (STRAT === "pre" && !["dpre", ...ANY_TAB].includes(state.tab)) state.tab = "dpre";
   if ((STRAT !== "advanced" && ["adv", "dlong"].includes(state.tab)) || (STRAT !== "accum" && state.tab === "daccum") || (STRAT !== "pre" && state.tab === "dpre")) state.tab = "hawk";
   syncStratSel();
@@ -4415,6 +4416,7 @@ $("filtClose").addEventListener("click", () => { $("filt").open = false; $("filt
 /* ---------- Advanced mode: أسهم 1–20$ بعد نتايج أرباح قوية أو شراء المطّلعين (bh-adv.js) ---------- */
 const STRATS = ["simple", "advanced", "fade", "accum", "pre"], stratOf = v => STRATS.includes(v) ? v : "simple";
 let STRAT = "simple"; try { STRAT = stratOf(localStorage.getItem("bh.strat")); } catch (e) {}
+const accName = () => isEG() ? "Accumulation" : L("استعد", "Get Ready");   /* نفس المكان في القايمة: التجميع خسر في الأمريكي فمكانه «استعد»، وفاضل في المصري */
 const inStrat = z => stratOf(z && z.strat) === STRAT;
 /* التاب الأساسي لكل وضع */
 const homeTab = () => ({ advanced: "dlong", fade: "dfade", accum: "daccum", pre: "dpre" })[STRAT] || "hawk";
@@ -4427,13 +4429,13 @@ function syncControls() {
     const t = $("themeSel"); if (t) { t.options[0].text = L("ليلي", "Night"); t.options[1].text = L("نهاري", "Day"); t.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
     const l = $("langSel"); if (l) { l.options[0].text = "عربي"; l.options[1].text = "English"; l.value = LANG === "en" ? "en" : "ar"; }
     const mk = $("mkt"); if (mk) { mk.options[0].text = "US.Market"; mk.options[1].text = "EG.Market"; }
-    const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = "Accumulation"; if (st.options[4]) st.options[4].text = "Pre Market"; st.value = STRAT; }
+    const st = $("stratSel"); if (st) { st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = accName(); if (st.options[4]) st.options[4].text = "Pre Market"; st.value = STRAT; }
   } catch (e) {}
 }
 function syncStratSel() {
   /* المود في الأعلى يمشي مع التاب: Gainers = تاب لونج، Losers = تاب لوزرز */
   const st = $("stratSel"); if (!st) return;
-  st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = "Accumulation"; if (st.options[4]) st.options[4].text = "Pre Market";
+  st.options[0].text = "Long"; st.options[1].text = "Gainers"; if (st.options[2]) st.options[2].text = "Most Active"; if (st.options[3]) st.options[3].text = accName(); if (st.options[4]) st.options[4].text = "Pre Market";
   st.value = STRAT;
 }
 function applyStrat() {
@@ -5015,6 +5017,45 @@ async function egOpenMoves(kind) {
   }
   box.innerHTML = head + hidNote(every.length - list.length) + list.map(openMoveCard).join("");
 }
+/* ---------- مود «استعد» (أمريكي بس، مكان Accumulation): أسهم احتمال تتحرك جامد الجلسة الجاية ----------
+   القايمة ونتيجة الاختبار وسجل الجلسات اللي فاتت من السيرفر (getready.py) بعد القفل، وبتثبت لحد قفل الجلسة بتاعتها */
+const READY = {};   /* {at, busy, file, miss} */
+const readyRules = () => L("استعد: 20 سهم من 2$ لـ20$ احتمال يتحركوا جامد في الجلسة الجاية، فوق أو تحت. بيتحسبوا بعد القفل من مدى حركتهم في الشهر والأسبوع، وحجم آخر جلسة، ومواعيد إعلان النتايج. للمتابعة بس، ومش إشارة شراء.", "Get Ready: 20 stocks from $2 to $20 that may move hard next session, up or down. Worked out after the close from their range over the month and week, the last session's volume, and earnings dates. For watching only, not a buy signal.");
+async function readyLoad(force) {
+  if (READY.busy) return;
+  READY.busy = true;
+  let f = null;
+  try { f = await fetch(dataURL("data/api/ready.json") + "?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null); } catch (e) {}
+  const good = !!(f && Array.isArray(f.stocks) && f.for);
+  Object.assign(READY, { file: good ? f : READY.file || null, at: Date.now(), busy: false, miss: !good });
+  if (force) setStatus(good ? L("القايمة اتحدّثت ✓", "The list is up to date ✓") : `<b>${L("القايمة ما اتقرتش. جرّب تاني بعد شوية.", "The list could not be read. Try again shortly.")}</b>`);
+  if (STRAT === "accum" && !isEG()) { render(); paintStale(); }
+}
+/* now = جلسة القايمة جاية أو شغالة، done = خلصت ولسه القايمة الجديدة ما نزلتش، old = أقدم من كده */
+const readyState = () => { const c = BHSession.current("US", Date.now()), d = READY.file.for; return d > c.date || d === c.date && c.phase === "open" ? "now" : d === c.date ? "done" : "old"; };
+const readyRows = () => (READY.file?.stocks || []).filter(s => dayFilt({ price: s.close, rel: s.rel, dv20: s.dollar }));
+function readyCard(s) {
+  const cell = (k, v) => `<div><small>${k}</small><span class="num" dir="ltr">${v}</span></div>`, chip = (t, c = "") => `<span class="chip ${c}">${t}</span>`;
+  const why = [s.earn && chip({ before: L("إعلان نتايج قبل الفتح", "Earnings before the open"), after: L("إعلان نتايج بعد القفل اللي فات", "Earnings after the last close"), day: L("إعلان نتايج في اليوم ده، الوقت مش معلن", "Earnings that day, time not announced") }[s.earn] || "", "warn"),
+    s.rel >= 2 && chip(L(`حجم آخر جلسة ${s.rel >= 100 ? Math.round(s.rel) : s.rel.toFixed(1)}× العادي`, `Last session ${s.rel >= 100 ? Math.round(s.rel) : s.rel.toFixed(1)}x normal volume`)),
+    s.float > 0 && s.float < 1e7 && chip(L("أسهمه المتاحة للتداول قليلة", "Few shares available to trade")), delistOf(s.t, "US") && chip(L("عليه تحذير شطب", "Delisting warning"), "warn")].filter(Boolean).join(" ");
+  return `<article class="pick prb" data-ready="${esc(s.t)}"><div class="top"><div><div class="tk"><span class="tk">${esc(s.t)}</span></div><div class="nm" dir="auto">${esc(s.name)}</div></div>
+      <div class="px"><div class="num">$${f2(s.close)}</div><div class="chg num ${s.chg >= 0 ? "up" : "down"}" dir="ltr">${pct2(s.chg)}</div></div></div>
+    <div class="keys">${cell(L("بيتحرك في اليوم", "Daily range"), s.range.toFixed(0) + "%")}${cell(L("أعلى آخر جلسة", "Last session high"), "$" + f2(s.high))}${cell(L("تداول اليوم العادي", "Normal day's value"), "$" + big(s.dollar))}${cell(L("أسهم متاحة للتداول", "Shares that trade"), s.float ? big(s.float) : "—")}</div>
+    ${why ? `<p class="actags">${why}</p>` : ""}
+    <div class="dayform"><button type="button" data-preone="${esc(s.t)}">${L("حلّل", "Analyze")}</button><a class="tvl" href="${tvLink(s.t, "US", "5")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></article>`;
+}
+function readyHTML() {
+  if (!READY.busy && (!READY.at || Date.now() - READY.at > AUTO_MS)) readyLoad();   /* بترسم تاني لما الملف يوصل */
+  const f = READY.file, head = x => `<section class="hawk" data-readybox><h2>${L("استعد للجلسة الجاية", "Get ready for the next session")}<small>${x}</small></h2>`;
+  if (!f) return head("") + `<div class="empty">${READY.at ? `<b>${L("القايمة لسه ما نزلتش", "The list is not out yet")}</b>${L("بتتحسب مرة واحدة بعد قفل كل جلسة. دوس «حدّث القايمة» بعد شوية.", "It is worked out once after each close. Tap “Refresh the list” shortly.")}` : `<span class="spin"></span> ${L("بقرا القايمة…", "Reading the list…")}`}</div></section>`;
+  const T = f.test, st = readyState(), rows = readyRows(), log = (f.log || []).filter(x => x.seen), last = log[log.length - 1], sum = k => log.reduce((a, x) => a + (k === "big" ? x.big.length : x[k]), 0);
+  const note = `<p class="softnote" data-readytest><b>${L("القايمة للمتابعة، مش للشراء.", "This list is for watching, not for buying.")}</b> ${L(`في اختبار ${T.sessions} جلسة، ${T.big}% من أسهمها طلعت 15% أو أكتر في الجلسة، مقابل حوالي ${Math.round(T.base)}% لأي سهم تاني. بس ${T.down}% منها نزلت 10% أو أكتر. الشراء من الليلة اللي قبلها ما طلعش منه مكسب مؤكد، والدخول مع أول النطة خسر.`, `Over ${T.sessions} tested sessions, ${T.big}% of its stocks rose 15% or more during the session, against about ${Math.round(T.base)}% for any stock. But ${T.down}% of them fell 10% or more. Buying the night before showed no reliable gain, and entering on the first jump lost.`)}</p>`;
+  const when = st === "now" ? "" : `<p class="small down"><b>${st === "done" ? L(`الجلسة دي خلصت. القايمة الجديدة بتنزل بعد القفل بحوالي ساعة.`, "This session is over. The new list comes out about an hour after the close.") : L("القايمة دي قديمة، والجديدة لسه ما وصلتش.", "This list is old, and the new one has not arrived yet.")}</b></p>`;
+  const past = last ? `<p class="small" data-readylog>${L(`اللي حصل فعلاً: قايمة ${sesName(last.d)} طلع منها ${last.big.length} من ${last.seen} بـ15% أو أكتر`, `What really happened: on the list for the ${sesName(last.d)}, ${last.big.length} of ${last.seen} rose 15% or more`)}${last.big.length ? ` (${last.big.slice(0, 5).map(x => `<bdi>${esc(x.t)}</bdi> <bdi dir="ltr">${pct2(x.up)}</bdi>`).join(L("، ", ", "))})` : ""}${L(`، و${last.down} نزلوا 10% أو أكتر.`, `, and ${last.down} fell 10% or more.`)}${log.length > 1 ? " " + L(`في آخر ${log.length} جلسات: ${Math.round(100 * sum("big") / sum("seen"))}% طلعوا و${Math.round(100 * sum("down") / sum("seen"))}% نزلوا.`, `Over the last ${log.length} sessions: ${Math.round(100 * sum("big") / sum("seen"))}% rose and ${Math.round(100 * sum("down") / sum("seen"))}% fell.`) : ""}</p>` : "";
+  return head(`${L("قايمة", "List for the")} ${sesName(f.for)}`) + `<div>${when}</div>` + note + `<div>${past}</div>` + hidNote(f.stocks.length - rows.length)
+    + (rows.length ? rows.map(readyCard).join("") : `<div class="empty"><b>${L("مفيش سهم عدّى الفلتر", "No stock passes the filter")}</b></div>`) + "</section>";
+}
 /* ---------- مود «تجميع»: أسهم خرجت من نطاق 40 جلسة، والجلسة المعروضة هي أول إقفال فوق قمته ----------
    القايمة والخطة والعلامات من السيرفر (accum.py)، ونتيجة الاختبار (test) منشورة معاهم وبتتكتب زي ما هي */
 const ACUM = {};   /* US / EGX -> {at, session, stocks, recent, test, checked, total, px} أو {at, none} */
@@ -5029,7 +5070,7 @@ const accPx = (m, t) => ACUM[m]?.px?.get(t) ?? n((state.boardMkt === m && (state
 const accumRows = () => ((ACUM[accMk()] || {}).stocks || []).filter(s => dayFilt({ price: s.close, rel: s.rv, dv20: s.value }));
 const accumRules = () => isEG()
   ? L("Accumulation: السهم فضل 40 جلسة في نطاق ضيق، والجلسة دي أول إقفال فوق قمته بحجم 3 أضعاف متوسطه أو أكتر.", "Accumulation: the stock spent 40 sessions in a tight range, and this session is its first close above the top, on 3x its average volume or more.")
-  : L("Accumulation: شغال على السوق المصري بس. نفس الفكرة خسرت في اختبار الأسهم الأمريكية.", "Accumulation: Egyptian market only. The same idea lost money in the US test.");
+  : readyRules();   /* الأمريكي مكانه «استعد» */
 /* نتيجة نفس القواعد في الاختبار: متوسط الصفقة بعد التكلفة ونسبة الكسبانة */
 function accumTest(m) {
   const t = (ACUM[m] || {}).test; if (!t) return "";
@@ -5040,7 +5081,7 @@ function accumTest(m) {
 }
 async function accumLoad(force) {
   const m = accMk(), old = ACUM[m];
-  if (!ACC_LIVE.includes(m)) { if (force) setStatus(accumRules()); return; }
+  if (!ACC_LIVE.includes(m)) return readyLoad(force);
   if (old && old.busy) return;
   ACUM[m] = Object.assign({}, old, { busy: true });
   let j = null;
@@ -5072,7 +5113,7 @@ function accumCard(s, m) {
 }
 function accumHTML() {
   const m = accMk(), a = ACUM[m];
-  if (!ACC_LIVE.includes(m)) return `<section class="hawk"><h2>${L("خلصوا تجميع وبدأوا يطلعوا", "Done basing, starting to rise")}</h2><div class="empty" data-accoff><b>${L("المود ده على السوق المصري بس", "This mode covers the Egyptian market only")}</b>${L("جربنا نفس الفكرة على الأسهم الأمريكية وخسرت في اختبار 2025–2026، فمش بنعرض قايمة لها. حوّل السوق لـ EG.Market عشان تشوف القايمة.", "The same idea lost money on US stocks in the 2025–2026 test, so no list is shown. Switch the market to EG.Market to see the list.")}</div></section>`;
+  if (!ACC_LIVE.includes(m)) return readyHTML();
   if (!a || (!a.busy && Date.now() - a.at > AUTO_MS)) accumLoad();   /* بترسم تاني لما الملف يوصل */
   const head = x => `<section class="hawk"><h2>${L("خلصوا تجميع وبدأوا يطلعوا", "Done basing, starting to rise")}<small>${x}</small></h2>`;
   if (!a || (!a.stocks && !a.none)) return head("") + `<div class="empty"><span class="spin"></span> ${L("بقرا القايمة…", "Reading the list…")}</div></section>`;

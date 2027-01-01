@@ -251,8 +251,9 @@ try {
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
   // ---- مود «تجميع» (المصري بس): الكارت بخطته ونتيجة الاختبار مكتوبة عليه، والصفقة الورقية بتتحسب على السعر المكتوب وبتبان في صفقات المود بس ----
   const off = await safeEval(a.p, async () => { __set('mkt', 'US'); __set('stratSel', 'accum'); await new Promise(r => setTimeout(r, 600));
-    return { off: !!document.querySelector('#list [data-accoff]'), n: document.querySelectorAll('#list .acb').length, name: document.getElementById('stratSel').selectedOptions[0].text, lang: document.documentElement.lang }; });
-  ok(off && off.off && !off.n && off.name === 'Accumulation' && off.lang === 'ar', `the accumulation mode keeps its English name in Arabic, shows no US list and says it is Egypt only (${off && off.name})`);
+    const list = document.getElementById('list'), one = list.querySelector('[data-ready]');
+    return { n: list.querySelectorAll('.acb').length, rows: list.querySelectorAll('[data-ready]').length, first: one?.dataset.ready, text: one?.innerText || '', html: !!list.querySelector('.nm b'), test: !!list.querySelector('[data-readytest]'), log: list.querySelector('[data-readylog]')?.innerText || '', trades: !!document.querySelector('.tab[data-k=trades]'), tab: document.querySelector('.tab[data-k=daccum] .num')?.textContent, name: document.getElementById('stratSel').selectedOptions[0].text, lang: document.documentElement.lang }; });
+  ok(off && !off.n && off.rows === 20 && off.first === 'RDYY' && /نتايج/.test(off.text) && !off.html && off.test && /RDYA/.test(off.log) && !off.trades && off.tab === '20' && off.name === 'استعد' && off.lang === 'ar', `in the US the slot holds Get Ready: 20 names, earnings first, the test result and what happened to the last list (${JSON.stringify(off)})`);
   for (const [mk, lost, sh] of [['EGX', false, 2893]]) {
     const r = await safeEval(a.p, async mk => {
       const wait = ms => new Promise(r => setTimeout(r, ms)), $ = id => document.getElementById(id), list = $('list');
