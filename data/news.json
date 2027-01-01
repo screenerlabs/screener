@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T19:15:40Z",
+ "generated_at": "2027-01-01T19:26:02Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T19:15:40Z"
+  "fetchedAt": "2027-01-01T19:26:02Z"
  },
- "updated": "2027-01-01T14:15:40.847970-05:00",
+ "updated": "2027-01-01T14:26:02.399476-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -1457,20 +1457,20 @@
      }
     },
     {
+     "at": "2027-01-01T18:50:20+00:00",
+     "headline": "Micron’s $250 Billion US Build “Will Create 90,000 Plus Jobs,” Says Its CEO. Washington Has Reason to Protect Its Margins",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/micron-250-billion-us-build-185020081.html"
+    },
+    {
      "at": "2027-01-01T18:06:24+00:00",
      "headline": "Memory Makers’ Gains “Exceed the Total Market Cap Creation of Anthropic,” per Chamath Palihapitiya. Micron’s Profits Back Him Up",
      "source": "TIKR",
      "link": "https://finance.yahoo.com/markets/stocks/articles/memory-makers-gains-exceed-total-180624359.html"
-    },
-    {
-     "at": "2027-01-01T17:56:32+00:00",
-     "headline": "Robots Will Have “10 Times the Memory” of Today’s Self-Driving Cars, Says Micron’s CEO. That’s Micron’s Next Wave",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/articles/robots-10-times-memory-today-175632077.html"
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T18:36:24+00:00",
+   "newest": "2027-01-01T18:50:20+00:00",
    "note": null,
    "name": "Micron Technology, Inc.",
    "sec": [
@@ -3400,6 +3400,12 @@
   "HON": {
    "items": [
     {
+     "at": "2027-01-01T19:06:28+00:00",
+     "headline": "Honeywell (HON) Stock Still Looks Above Fair Value On Cash Flow",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/honeywell-hon-stock-still-looks-190628581.html"
+    },
+    {
      "at": "2026-12-31T16:05:02+00:00",
      "headline": "Honeywell Technologies vs. Vertiv: Which Industrial Tech Stock Is a Better Buy for 2027?",
      "source": "Motley Fool",
@@ -3458,25 +3464,10 @@
       "at": "2026-12-31T21:17:08+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-29T15:35:03+00:00",
-     "headline": "Retiring On GE Aerospace Stock? What To Decide First",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/retiring-ge-aerospace-stock-decide-153503203.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن الاعتماد على سهم جي إي أيروسبيس في التقاعد. مش عن هانيويل.",
-      "why_en": "The article is about relying on GE Aerospace stock in retirement. It is not about Honeywell.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T16:05:02+00:00",
+   "newest": "2027-01-01T19:06:28+00:00",
    "note": null,
    "name": "Honeywell International Inc.",
    "sec": []
@@ -4424,7 +4415,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T19:19:51Z"
+   "checked": "2027-01-01T19:30:23Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4600,7 +4591,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T19:19:52Z"
+   "checked": "2027-01-01T19:30:24Z"
   }
  }
 }
