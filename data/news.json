@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T20:02:13Z",
+ "generated_at": "2027-01-01T20:30:27Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T20:02:13Z"
+  "fetchedAt": "2027-01-01T20:30:27Z"
  },
- "updated": "2027-01-01T15:02:13.371235-05:00",
+ "updated": "2027-01-01T15:30:27.866944-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -54,27 +54,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Fastenal Company"
-  },
-  "KIM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "BUD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Anheuser-Busch InBev SA/NV"
   },
   "KO": {
    "items": [
@@ -134,6 +113,34 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "BUD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Anheuser-Busch InBev SA/NV"
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
   "YUM": {
    "items": [],
    "count": 0,
@@ -147,6 +154,30 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Fortive Corporation"
+  },
+  "VRTX": {
+   "items": [
+    {
+     "at": "2026-12-27T22:36:02+00:00",
+     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
+     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
+      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T22:36:02+00:00",
+   "note": null,
+   "name": "Vertex Pharmaceuticals Incorporated"
   },
   "AZN": {
    "items": [],
@@ -190,12 +221,12 @@
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
   },
-  "CSX": {
+  "BDX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CSX Corporation"
+   "name": "Becton, Dickinson and Company"
   },
   "QGEN": {
    "items": [],
@@ -224,37 +255,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
-  },
-  "VRTX": {
-   "items": [
-    {
-     "at": "2026-12-27T22:36:02+00:00",
-     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
-     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
-      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-27T22:36:02+00:00",
-   "note": null,
-   "name": "Vertex Pharmaceuticals Incorporated"
-  },
-  "BDX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Becton, Dickinson and Company"
   },
   "EPD": {
    "items": [],
@@ -310,20 +310,12 @@
    "note": "no news in the last 7 days",
    "name": "Canadian Natural Resources Limited"
   },
-  "OXY": {
-   "items": [
-    {
-     "at": "2026-12-28T12:58:56+00:00",
-     "headline": "Occidental Hits $10 Billion Debt Goal Early",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/occidental-hits-10-billion-debt-goal-early",
-     "brief": "Key PointsOccidental reached its $10 billion principal debt reduction milestone early."
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:58:56+00:00",
-   "note": null,
-   "name": "Occidental Petroleum Corporation"
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
   },
   "IR": {
    "items": [],
@@ -331,13 +323,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Ingersoll Rand Inc."
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
   },
   "CVE": {
    "items": [],
@@ -367,6 +352,20 @@
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
   },
+  "GILD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Gilead Sciences, Inc."
+  },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
+  },
   "CHD": {
    "items": [],
    "count": 0,
@@ -380,13 +379,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Performance Food Group Company"
-  },
-  "GILD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Gilead Sciences, Inc."
   },
   "TEL": {
    "items": [],
@@ -426,13 +418,6 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
-  },
   "WEC": {
    "items": [],
    "count": 0,
@@ -440,12 +425,12 @@
    "note": "no news in the last 7 days",
    "name": "WEC Energy Group, Inc."
   },
-  "SN": {
+  "PLD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "SharkNinja, Inc."
+   "name": "Prologis, Inc."
   },
   "BALL": {
    "items": [],
@@ -454,12 +439,12 @@
    "note": "no news in the last 7 days",
    "name": "Ball Corporation"
   },
-  "ECL": {
+  "SN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
+   "name": "SharkNinja, Inc."
   },
   "UDR": {
    "items": [],
@@ -493,20 +478,6 @@
    "newest": "2027-01-01T08:24:02+00:00",
    "note": null,
    "name": "Essential Utilities, Inc."
-  },
-  "VOD": {
-   "items": [
-    {
-     "at": "2026-12-28T10:05:45+00:00",
-     "headline": "Vodafone Confirms UK Data Breach Affecting Fewer Than 25,000 Customers: BleepingComputer",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64444503/vodafone-confirms-uk-data-breach-affecting-fewer-25-000-customers-bleepingcomputer"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T10:05:45+00:00",
-   "note": null,
-   "name": "Vodafone Group Public Limited Company"
   },
   "IONQ": {
    "items": [
@@ -1104,21 +1075,6 @@
      }
     },
     {
-     "at": "2026-12-25T20:08:22+00:00",
-     "headline": "Clear Secure (YOU) Stock Still Looks Below Fair Value On Cash Flow",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/clear-secure-stock-still-looks-200822825.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي بيقدر قيمة كلير سكيور من التدفقات النقدية. ده حساب من الموقع، مش خبر من الشركة.",
-      "why_en": "An opinion piece estimating Clear Secure's value from its cash flow. It is the site's own calculation, not company news.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-29T12:50:39+00:00",
      "headline": "What Next For Clear Secure Stock After The Jump?",
      "source": "Trefis",
@@ -1149,7 +1105,7 @@
      }
     }
    ],
-   "count": 5,
+   "count": 4,
    "newest": "2026-12-31T21:50:05+00:00",
    "note": null,
    "name": "Clear Secure, Inc.",
@@ -1494,6 +1450,12 @@
   "ANT": {
    "items": [
     {
+     "at": "2027-01-01T20:07:29+00:00",
+     "headline": "Anthropic (ANT) Stock May Trade At A Discount After Privacy Breach",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-ant-stock-may-trade-200729824.html"
+    },
+    {
      "at": "2027-01-01T12:58:40+00:00",
      "headline": "The Better Anthropic Stock Does, the Longer It May Wait for the S&P 500",
      "source": "24/7 Wall St.",
@@ -1547,30 +1509,12 @@
       "at": "2027-01-01T17:12:39+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2027-01-01T08:30:06+00:00",
-     "headline": "‘Orwellian State’: David Sacks Unleashes on Anthropic as Claude Privacy Controversy Deepens",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/tech/26/01/64547449/orwellian-state-david-sacks-unleashes-on-anthropic-as-claude-privacy-controversy-deepens",
-     "brief": "David Sacks accuses Anthropic of privacy overreach, raising concerns about AI surveillance, data practices and competition.",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "ديفيد ساكس اتهم أنثروبيك بتجاوزات في الخصوصية، مع استمرار الجدل حوالين بيانات Claude. ده اتهام، مش قرار رسمي.",
-      "why_en": "David Sacks accused Anthropic of privacy overreach as the dispute over Claude data continues. It is an accusation, not an official ruling.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "الشركة بتعتمد على ثقة الناس والشركات اللي بتكتب بياناتها في Claude. الجدل على الخصوصية ممكن يأثر على الثقة دي، وممكن يجذب اهتمام الجهات الرقابية. الملخص بيقول إن الانتقاد شمل المراقبة بالذكاء الاصطناعي والبيانات والمنافسة. مش مذكور إن فيه تحقيق أو غرامة أو عملاء سابوا الشركة.",
-      "more_en": "The company depends on the trust of people and businesses who put their data into Claude. A privacy dispute can hurt that trust and may draw attention from regulators. The summary says the criticism covers AI surveillance, data practices and competition. It does not mention an investigation, a fine or lost customers.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T18:06:24+00:00",
+   "newest": "2027-01-01T20:07:29+00:00",
    "note": null,
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "sec": []
   },
   "MSTR": {
@@ -3312,6 +3256,12 @@
   "PYPL": {
    "items": [
     {
+     "at": "2027-01-01T20:06:49+00:00",
+     "headline": "PayPal (PYPL) Stock Looks Like A Bargain On Earnings",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-pypl-stock-looks-bargain-200649011.html"
+    },
+    {
      "at": "2026-12-30T12:10:11+00:00",
      "headline": "YieldMax PYPL Option Income Strategy ETF declares $0.1156 dividend",
      "source": "SeekingAlpha",
@@ -3374,25 +3324,10 @@
       "more_en": "The button shown when paying online is the business PayPal was built on. Total revenue rose only 2% in the September quarter. Part of the cause is Europe, where the end of a tax exemption hurt some merchants. In the US, growth improved for a third quarter in a row. The company expects the same slow pace to the end of 2026, and what follows is unclear.",
       "about": "company"
      }
-    },
-    {
-     "at": "2027-01-01T08:10:28+00:00",
-     "headline": "PayPal Holdings (PYPL) Could Be 18% Overvalued Following Its Latest Valuation Check",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-holdings-pypl-could-18-081028958.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تقدير موقع إن سهم باي بال ممكن يكون أغلى من قيمته بـ18%. رأي في التقييم، مش حدث.",
-      "why_en": "A site's estimate that PayPal could be 18% overvalued. It is a valuation opinion, not an event.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T08:10:28+00:00",
+   "newest": "2027-01-01T20:06:49+00:00",
    "note": null,
    "name": "PayPal Holdings, Inc.",
    "sec": []
@@ -3404,6 +3339,12 @@
      "headline": "Honeywell (HON) Stock Still Looks Above Fair Value On Cash Flow",
      "source": "Simply Wall St.",
      "link": "https://finance.yahoo.com/markets/stocks/articles/honeywell-hon-stock-still-looks-190628581.html"
+    },
+    {
+     "at": "2027-01-01T20:07:43+00:00",
+     "headline": "Honeywell International (HON) Dropped, What Is Behind The Latest Shift?",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/honeywell-international-hon-dropped-behind-200743476.html"
     },
     {
      "at": "2026-12-31T16:05:02+00:00",
@@ -3449,25 +3390,10 @@
       "at": "2026-12-31T21:17:08+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-29T17:36:11+00:00",
-     "headline": "All 30 Dow Jones Stocks Ranked: Buy, Sell or Hold?",
-     "source": "Kiplinger",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/30-dow-jones-stocks-ranked-172932725.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ترتيب لأسهم مؤشر داو جونز الـ30 حسب آراء المحللين. قايمة، مش خبر عن هانيويل.",
-      "why_en": "A ranking of the 30 Dow Jones stocks by analyst views. It is a list, not news about Honeywell.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T19:06:28+00:00",
+   "newest": "2027-01-01T20:07:43+00:00",
    "note": null,
    "name": "Honeywell International Inc.",
    "sec": []
@@ -4415,7 +4341,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T20:05:58Z"
+   "checked": "2027-01-01T20:35:18Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4591,7 +4517,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T20:05:58Z"
+   "checked": "2027-01-01T20:35:18Z"
   }
  }
 }
