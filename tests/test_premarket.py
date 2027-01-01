@@ -144,10 +144,13 @@ class Plan(unittest.TestCase):
 
     def test_when_there_is_no_plan(self):
         b, sup = self.BASE, self.BASE["sup"]
-        got = self.run_js([b, 200, False], [b, 419, False], [b, 420, False], [b, 550, False], [{**b, "sup": None}, 551, False], [b, 500, True],
+        got = self.run_js([b, 239, False], [b, 240, False], [b, 420, False], [b, 550, False], [{**b, "sup": None}, 551, False], [b, 500, True],
                           [{**b, "grade": None}, 500, False], [{**b, "chg": 4.9}, 500, False], [{**b, "price": 1.9}, 500, False], [{**b, "price": 21}, 500, False],
                           [{**b, "sup": None}, 500, False], [{**b, "price": 9.7}, 500, False], [{**b, "sup": {**sup, "bot": 8.9}}, 500, False])
-        self.assertEqual([x.get("why", "plan") for x in got], ["closed", "early", "plan", "plan", "late", "news", "unsure", "chg", "price", "price", "nosup", "broken", "wide"])
+        self.assertEqual([x.get("why", "plan") for x in got], ["closed", "plan", "plan", "plan", "late", "news", "unsure", "chg", "price", "price", "nosup", "broken", "wide"])
+
+    def test_plans_before_seven_are_marked_early(self):
+        self.assertEqual([x["early"] for x in self.run_js([self.BASE, 419, False], [self.BASE, 420, False])], [True, False])
 
     def test_after_the_entry_time_the_numbers_stay_for_an_open_trade(self):
         late, at = self.run_js([{**self.BASE, "price": 9}, 700, True], [{**self.BASE, "price": 9.9}, 500, False])
@@ -221,6 +224,9 @@ class Support(unittest.TestCase):
         late = self.bars(self.DAY, 450, [1.0])          # شمعة 7:30 لسه مفتوحة
         self.assertEqual(PP.level(self.hist + self.pre + late, [], self.now), PP.level(self.hist + self.pre, [], self.now))
         self.assertIsNone(PP.level(self.hist + self.pre[:19], [], self.now))
+        early = self.now.replace(hour=6, minute=0)      # قبل 7:00 تكفي 5 شموع
+        self.assertTrue(PP.level(self.hist + self.pre[:5], [], early))
+        self.assertIsNone(PP.level(self.hist + self.pre[:4], [], early))
 
     def test_kept_when_the_source_fails_and_after_the_entry_time(self):
         sup, old = {"top": 10}, {"dataSession": {"date": "2026-12-31"}, "stocks": [{"t": "AA", "sup": {"top": 10}}], "more": []}

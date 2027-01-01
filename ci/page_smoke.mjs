@@ -330,6 +330,11 @@ try {
   }, pf.live.body.columns);
   ok(!pp.errs.length && st && st.off === 'off' && st.wait === 'wait' && st.on === 'on' && st.st === 'on' && st.text.includes('PREN') && st.text.includes('$4.10') && st.note && st.hid && st.says, `a move that is just starting shows before the open (${JSON.stringify(st)} ${pp.errs[0] || ''})`);
   await pp.ctx.close();
+  // يوم إجازة: الصفحة بتقول مفيش خطط ليه وإمتى الجاية
+  const ph = await open('2027-01-01T17:00:00Z'); await safeEval(ph.p, `window.__set = ${setSel}`);
+  const shut = await safeEval(ph.p, async () => { __set('mkt', 'US'); __set('stratSel', 'pre'); await new Promise(r => setTimeout(r, 1500)); const e = document.querySelector('#list [data-prenext]'); return { d: e?.dataset.prenext, t: e?.innerText, h: e?.getBoundingClientRect().height > 0 }; });
+  ok(shut && shut.d === '2027-01-04' && /إجازة/.test(shut.t) && /11:00/.test(shut.t) && shut.h, `on a market holiday Pre Market says why there are no plans and when the next ones start (${JSON.stringify(shut)})`);
+  await ph.ctx.close();
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);
   // ---- الجرس: البيان اللي فاضل عليه أقل من ساعة بيتعد عليه، وبيفتح تفاصيله ومنها تاب السوق ----
