@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T15:27:13Z",
+ "generated_at": "2027-01-01T15:41:33Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T15:27:13Z"
+  "fetchedAt": "2027-01-01T15:41:33Z"
  },
- "updated": "2027-01-01T10:27:13.969794-05:00",
+ "updated": "2027-01-01T10:41:33.311883-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -314,7 +314,8 @@
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "no news in the last 7 days",
+   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS",
+   "failed": true,
    "name": "Canadian Natural Resources Limited"
   },
   "OXY": {
@@ -1520,6 +1521,12 @@
      "link": "https://finance.yahoo.com/markets/crypto/articles/buy-bitcoin-every-floor-says-150918108.html"
     },
     {
+     "at": "2027-01-01T14:21:17+00:00",
+     "headline": "Opinion: Bitcoin Won’t “Ever Hit an All-Time High Again,” per Jason Calacanis. Strategy Holders Have the Most at Stake",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/crypto/articles/opinion-bitcoin-won-t-ever-142117949.html"
+    },
+    {
      "at": "2027-01-01T01:25:52+00:00",
      "headline": "MicroStrategy's New Financial Experiment Puts MSTR Stock on the Line",
      "source": "BeInCrypto",
@@ -1546,21 +1553,6 @@
       "dir": "none",
       "why_ar": "العنوان ملخبط: \"Strategy\" هنا صندوق تابع لـT. Rowe Price، مش شركة ستراتيجي. الخبر عن سنوفليك.",
       "why_en": "The headline is confusing: \"Strategy\" here is a T. Rowe Price fund, not Strategy Inc. The story is about Snowflake.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "other"
-     }
-    },
-    {
-     "at": "2026-12-31T16:30:52+00:00",
-     "headline": "Strategy Increased NVIDIA Corp. (NVDA) Exposure as GPU and Software Moat Expands",
-     "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/technology/ai/articles/strategy-increased-nvidia-corp-nvda-163052555.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "العنوان ملخبط: \"Strategy\" هنا صندوق تابع لـT. Rowe Price، مش شركة ستراتيجي. الخبر عن إنفيديا.",
-      "why_en": "The headline is confusing: \"Strategy\" here is a T. Rowe Price fund, not Strategy Inc. The story is about Nvidia.",
       "basis": "article",
       "at": "2026-12-31T21:17:08+00:00",
       "about": "other"
@@ -4287,7 +4279,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T15:30:58Z"
+   "checked": "2027-01-01T15:45:52Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4463,7 +4455,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T15:30:58Z"
+   "checked": "2027-01-01T15:45:52Z"
   }
  }
 }
