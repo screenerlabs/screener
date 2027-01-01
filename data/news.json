@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T16:46:24Z",
+ "generated_at": "2027-01-01T17:37:31Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T16:46:24Z"
+  "fetchedAt": "2027-01-01T17:37:31Z"
  },
- "updated": "2027-01-01T11:46:24.366052-05:00",
+ "updated": "2027-01-01T12:37:31.638322-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -18,13 +18,6 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
   "CB": {
    "items": [
     {
@@ -47,13 +40,6 @@
    "newest": "2026-12-29T19:36:23+00:00",
    "note": null,
    "name": "Chubb Limited"
-  },
-  "YUM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Yum! Brands, Inc."
   },
   "WTRG": {
    "items": [
@@ -81,12 +67,19 @@
    "note": null,
    "name": "Essential Utilities, Inc."
   },
-  "KIM": {
+  "MPLX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
+   "name": "MPLX LP"
+  },
+  "YUM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Yum! Brands, Inc."
   },
   "SBRA": {
    "items": [],
@@ -94,6 +87,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sabra Health Care REIT, Inc."
+  },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
   },
   "RPRX": {
    "items": [
@@ -119,19 +119,19 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
-  "UDR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
-  },
   "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
+  },
+  "UDR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "UDR, Inc."
   },
   "QGEN": {
    "items": [],
@@ -243,20 +243,6 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "LIND": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Lindblad Expeditions Holdings, Inc."
-  },
   "BRX": {
    "items": [],
    "count": 0,
@@ -270,6 +256,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
+  },
+  "SAP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SAP SE"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
   },
   "PFGC": {
    "items": [],
@@ -285,12 +285,19 @@
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
   },
-  "PAYX": {
+  "LIND": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
   },
   "GMAB": {
    "items": [
@@ -336,19 +343,26 @@
    "note": "no news in the last 7 days",
    "name": "Radian Group Inc."
   },
+  "PAYX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Paychex, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
+  },
   "NBIX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Neurocrine Biosciences, Inc."
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
   },
   "SHC": {
    "items": [],
@@ -381,6 +395,20 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
+  },
   "ZBH": {
    "items": [
     {
@@ -407,27 +435,6 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "WMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
   "OGE": {
    "items": [],
    "count": 0,
@@ -449,12 +456,26 @@
    "note": "no news in the last 7 days",
    "name": "Gilead Sciences, Inc."
   },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
+  },
   "ECL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Ecolab Inc."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
   },
   "ARMK": {
    "items": [],
@@ -477,19 +498,40 @@
    "note": "no news in the last 7 days",
    "name": "NNN REIT, Inc."
   },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
   "AXTA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Axalta Coating Systems Ltd."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "INVH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Invitation Homes Inc."
+  },
+  "SARO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "StandardAero, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
   },
   "HOMB": {
    "items": [],
@@ -505,19 +547,26 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "INVH": {
+  "PLD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Invitation Homes Inc."
+   "name": "Prologis, Inc."
   },
-  "SARO": {
+  "TEL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
+   "name": "TE Connectivity plc"
+  },
+  "PEG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Public Service Enterprise Group Incorporated"
   },
   "GGG": {
    "items": [
@@ -556,41 +605,6 @@
    "note": "no news in the last 7 days",
    "name": "Caesars Entertainment, Inc."
   },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "TEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
-  },
-  "PEG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
-  },
-  "WPM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Wheaton Precious Metals Corp."
-  },
-  "VNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vontier Corporation"
-  },
   "DUK": {
    "items": [],
    "count": 0,
@@ -604,6 +618,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "AMETEK, Inc."
+  },
+  "VNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vontier Corporation"
   },
   "SN": {
    "items": [],
@@ -648,6 +669,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
+  },
+  "VOD": {
+   "items": [
+    {
+     "at": "2026-12-28T10:05:45+00:00",
+     "headline": "Vodafone Confirms UK Data Breach Affecting Fewer Than 25,000 Customers: BleepingComputer",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/news/26/12/64444503/vodafone-confirms-uk-data-breach-affecting-fewer-25-000-customers-bleepingcomputer"
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T10:05:45+00:00",
+   "note": null,
+   "name": "Vodafone Group Public Limited Company"
   },
   "IONQ": {
    "items": [
@@ -766,7 +801,18 @@
      "at": "2027-01-01T13:52:45+00:00",
      "headline": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/trump-accounts-bought-freeport-4-135245639.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/trump-accounts-bought-freeport-4-135245639.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "المقال عن مشتريات صغيرة لحسابات ترامب في فريبورت. الأهم فيه رسم 15% على واردات النحاس المكرر من 1 يناير، وده بيدعم شغل الشركة في أمريكا.",
+      "why_en": "The story is about small purchases by Trump's accounts. What matters more is the 15% tariff on refined copper imports from January 1, which supports Freeport's US business.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "الرسم الجمركي ضريبة على البضاعة المستوردة، وبيرتفع لـ30% في 2028. فريبورت بتقول إنها بتنتج حوالي 70% من النحاس المكرر في أمريكا، فممكن تبيعه بسعر أعلى. لكن مناجم أمريكا جابت حوالي 2.5 مليار دولار بس من 7.5 مليار إيرادات في الربع التالت، والباقي بيتباع بالسعر العالمي. المشتريات المعلنة بين 32 ألف و130 ألف دولار، والمقال بيقول إن نسب الرسوم كانت معلنة قبلها. لسه مش معروف الرسم هيزود الأرباح قد إيه.",
+      "more_en": "A tariff is a tax on imported goods, and this one rises to 30% in 2028. Freeport says it makes about 70% of US refined copper, so it may be able to charge more for it. But US mines brought in only about $2.5 billion of $7.5 billion in third-quarter revenue, and the rest sells at world prices. The disclosed purchases total $32,004 to $130,000, and the article says the tariff rates were public before them. How much the tariff will add to profit is not yet known.",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T12:15:30+00:00",
@@ -978,6 +1024,12 @@
    "newest": "2026-12-31T14:27:38+00:00",
    "note": null,
    "name": "Carrier Global Corporation",
+   "older": {
+    "at": "2026-12-15T12:33:51+00:00",
+    "headline": "Wells Fargo Downgrades Carrier Global to Equalweight From Overweight, Price Target is $54",
+    "source": "MT Newswires",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-downgrades-carrier-global-123351200.html"
+   },
    "sec": []
   },
   "WNW": {
@@ -1010,7 +1062,16 @@
      "at": "2027-01-01T13:00:03+00:00",
      "headline": "Southern Copper Corporation (SCCO) is Attracting Investor Attention: Here is What You Should Know",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/southern-copper-corporation-scco-attracting-130003512.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/southern-copper-corporation-scco-attracting-130003512.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال دوري من زاكس عن سهم بيتبحث عنه كتير، وبيعرض توقعات أرباح. مفيش خبر جديد من ساذرن كوبر.",
+      "why_en": "A regular Zacks piece on a much-searched stock that goes over earnings estimates. There is no new announcement from Southern Copper.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T17:10:31+00:00",
@@ -1090,6 +1151,12 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Olin Corporation",
+   "older": {
+    "at": "2026-12-18T13:56:45+00:00",
+    "headline": "Olin, Huntsman Expect to Complete Merger by Jan. 4",
+    "source": "MT Newswires",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/olin-huntsman-expect-complete-merger-135645901.html"
+   },
    "sec": []
   },
   "HBM": {
@@ -1128,7 +1195,16 @@
      "at": "2027-01-01T13:05:19+00:00",
      "headline": "Is Hudbay Minerals Stock Now A Different Bet?",
      "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/hudbay-minerals-stock-now-different-130519115.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/hudbay-minerals-stock-now-different-130519115.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال تحليلي عن تحول كلام إدارة هادباي من سداد الديون لبناء منجم كوبر وورلد. قرار البناء معلن من نوفمبر، فمفيش جديد.",
+      "why_en": "An analysis of how Hudbay's management moved from stressing debt cuts to building the Copper World mine. That decision dates from November, so nothing is new.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T17:39:25+00:00",
@@ -1521,7 +1597,16 @@
      "at": "2027-01-01T16:07:44+00:00",
      "headline": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/micron-surged-139-2026-ai-160744867.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/micron-surged-139-2026-ai-160744867.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص لسنة ميكرون. الإيرادات القياسية وبيع كل ذاكرة HBM لسنة 2027 اتعلنوا يوم 17 ديسمبر، فمفيش خبر جديد في المقال.",
+      "why_en": "A review of Micron's year. The record revenue and the sold-out 2027 HBM memory were announced on December 17, so the article has no new announcement.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T19:59:34+00:00",
@@ -1545,19 +1630,48 @@
      "at": "2027-01-01T14:51:01+00:00",
      "headline": "Sandisk or Micron: Here's the Stock I Think Is Better Protected If Memory Prices Fall",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/sandisk-micron-heres-stock-think-145101466.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/sandisk-micron-heres-stock-think-145101466.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي بيقارن سانديسك وميكرون لو أسعار الذاكرة نزلت، بناءً على عقود معلنة قبل كده. مفيش خبر جديد من ميكرون.",
+      "why_en": "An opinion piece comparing Sandisk and Micron if memory prices fall, based on contracts already disclosed. There is no new announcement from Micron.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T14:50:37+00:00",
      "headline": "Micron Dropped “On Track” for Its Second Idaho Fab, per SemiAnalysis. That’s Good News for Micron’s Margins",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/micron-dropped-track-second-idaho-145037468.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/micron-dropped-track-second-idaho-145037468.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "شركة أبحاث لاحظت إن ميكرون بطلت تقول إن مصنعها التاني في أيداهو ماشي في ميعاده، وقدرت إن الإنتاج يتأخر لنص 2029. ميكرون ماقالتش السبب.",
+      "why_en": "A research firm noticed Micron stopped calling its second Idaho factory \"on track\" and estimates first output slips to about mid-2029. Micron has not given a reason.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "في أكتوبر ميكرون كانت متوقعة أول إنتاج من المصنع في أواخر 2028. في ديسمبر بقت بتقول إن الغرفة النظيفة هي اللي هتجهز في الميعاد ده، ودي المكان اللي بتتركب فيه المعدات قبل التصنيع. المصنع المتأخر معناه إنتاج أقل بعدين، لكن المعروض الأقل ممكن يسند أسعار الذاكرة. الكاتب شايف ده كويس للأرباح، وده رأيه. ميعاد نص 2029 تقدير من سيمي أناليسيس مش من ميكرون، والمنافسين بيزودوا طاقتهم.",
+      "more_en": "In October, Micron expected first output from the factory in late 2028. In December it said only that the cleanroom would be ready by then, which is the space where machines are installed before production starts. A later factory means less output to sell, but tighter supply can support memory prices. The writer sees this as good for profit margins, which is an opinion. The mid-2029 date is an estimate by SemiAnalysis, not Micron, and rivals are adding capacity.",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T14:42:33+00:00",
      "headline": "Opinion: Nvidia and Micron Are “Grossly Under Appreciated” While Carrying Half of 2027 Profit Growth, per Daniel Newman",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-nvidia-micron-grossly-under-144233426.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-nvidia-micron-grossly-under-144233426.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن كلام دانيال نيومان إن إنفيديا وميكرون مش واخدين حقهم. المقال بيقول إن شركته بتعمل أبحاث واستشارات لشركات منها ميكرون.",
+      "why_en": "An opinion piece on Daniel Newman's view that Nvidia and Micron are underappreciated. The article notes his firm does research and advisory work for companies including Micron.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -1588,7 +1702,18 @@
      "at": "2027-01-01T12:58:40+00:00",
      "headline": "The Better Anthropic Stock Does, the Longer It May Wait for the S&P 500",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/better-anthropic-stock-does-longer-125840177.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/better-anthropic-stock-does-longer-125840177.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "المقال بيقول إن خساير أنثروبيك على الورق ممكن تأخر دخولها مؤشر S&P 500، وإن مئات الملايين من الأسهم هيتفك حظر بيعها في يناير وفبراير.",
+      "why_en": "The article says Anthropic's paper losses could delay entry to the S&P 500, and that hundreds of millions of shares become free to sell in January and February.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "السندات القابلة للتحويل ديون ممكن تتحول لأسهم، فلما السهم يعلى الشركة بتسجل خسارة محاسبية من غير ما تدفع فلوس. المؤشر بيشترط صافي ربح، وسنة تداول على الأقل، يعني مش قبل 19 نوفمبر 2027. ومن 5 يناير ممكن يتباع لحد 303 مليون سهم زيادة، وبعدها لحد 353 مليون في 19 يناير ومثلهم في 2 فبراير. زيادة الأسهم المتاحة للبيع ممكن تضغط على السعر. مش معروف أصحابها هيبيعوا قد إيه، ولا الخسارة في الربع الرابع كام.",
+      "more_en": "Convertible notes are debt that can turn into shares, so when the stock rises the company records an accounting loss without paying cash. The index requires net profit and at least a year of trading, so November 19, 2027 is the earliest date. From January 5, up to 303 million more shares can be sold, then up to 353 million on each of January 19 and February 2. More shares available for sale can weigh on a price. How many holders will sell, and the size of any fourth-quarter loss, are not known.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T22:53:01+00:00",
@@ -1609,13 +1734,33 @@
      "at": "2027-01-01T14:10:09+00:00",
      "headline": "Bill Ackman Says Dario Amodei “Needs to Come Clean.” Banks Could Think Twice About Anthropic’s Tracking Tool",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/bill-ackman-says-dario-amodei-141009668.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/bill-ackman-says-dario-amodei-141009668.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "المستثمر بيل أكمان طالب رئيس أنثروبيك يوضح اختبار تتبع ماكانش معلن في تطبيق كلود. الشركة بتقول إنه كان لمكافحة الاحتيال، والمقال قلقان من رد فعل البنوك.",
+      "why_en": "Investor Bill Ackman wants Anthropic's CEO to explain an undisclosed tracking test in Claude Desktop. The company says it was for fraud prevention. The article worries about bank customers.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "أكمان وصف الأداة بإنها برنامج تجسس، وده وصفه هو. أنثروبيك بتقول إن الاختبار كان من 15 لـ27 ديسمبر على أقل من 10% من الحسابات الشخصية المؤهلة، ومن غير حسابات الشركات. وأعلنت كمان إن عناوين محادثات، منها لحسابات شركات، اتشاركت بالغلط مع مورد لمكافحة الاحتيال، واعتذرت. الثقة مهمة لأن 79% من إيراداتها في أول 9 شهور من 2026 جت من الدفع حسب الاستخدام. المقال ماذكرش أي بنك قلل استخدامه، والأثر المالي لسه مش معروف.",
+      "more_en": "Ackman called the tool spyware, which is his description. Anthropic says the test ran December 15 to 27 on fewer than 10% of eligible personal accounts and excluded business accounts. It also disclosed that chat titles, including some from business accounts, were shared by mistake with a fraud-prevention supplier, and it apologized. Trust matters because 79% of revenue in the first nine months of 2026 came from usage-based pricing. The article names no bank that has cut its use, and the financial effect is not known.",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T13:00:00+00:00",
      "headline": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year",
      "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/nvidia-tesla-anthropic-and-crypto-taught-me-5-investing-lessons-for-the-new-year-130000861.html"
+     "link": "https://finance.yahoo.com/markets/article/nvidia-tesla-anthropic-and-crypto-taught-me-5-investing-lessons-for-the-new-year-130000861.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن دروس استثمار من 2026، بيذكر أنثروبيك كمثال مع إنفيديا وتسلا والعملات الرقمية. مفيش خبر عن الشركة.",
+      "why_en": "An opinion piece on investing lessons from 2026 that mentions Anthropic as one example alongside Nvidia, Tesla and crypto. No company news.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2027-01-01T08:30:06+00:00",
@@ -1639,7 +1784,7 @@
    "count": 5,
    "newest": "2027-01-01T14:10:09+00:00",
    "note": null,
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "sec": []
   },
   "MSTR": {
@@ -1665,13 +1810,33 @@
      "at": "2027-01-01T15:09:18+00:00",
      "headline": "‘I Buy Bitcoin on Every Floor,’ Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin’s Slide Weighed on MSTR",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/buy-bitcoin-every-floor-says-150918108.html"
+     "link": "https://finance.yahoo.com/markets/crypto/articles/buy-bitcoin-every-floor-says-150918108.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "ملخص لسنة صعبة على سترايتجي: البيتكوين، أهم أصولها، نزل 43% في 2026، وتوزيعات الأسهم الممتازة زادت، والشراء وقف مؤقتًا في ديسمبر.",
+      "why_en": "A review of a hard year for Strategy: bitcoin, its main asset, lost 43% in 2026, preferred dividends rose, and bitcoin purchases paused in December.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "سترايتجي بتجمع فلوس من بيع أسهم وديون وأسهم ممتازة عشان تشتري بيتكوين. الأسهم الممتازة بتاخد توزيعات قبل الأسهم العادية، ووصلت لـ419.6 مليون دولار في الربع التالت. الأسهم الجديدة بتقلل نصيب كل سهم قديم، ونصيب السهم من البيتكوين قل 3.7% لحد الربع التالت. في المقابل الشركة قالت إن عندها 5.07 مليار دولار تغطي التوزيعات والفوايد 3.4 سنة. معظم الأرقام معلنة قبل كده، ومش معروف الشراء هيتمول إزاي في 2027.",
+      "more_en": "Strategy raises money by selling shares, debt and preferred stock to purchase bitcoin. Preferred stock is paid dividends before common shares, and those reached $419.6 million in the third quarter. New shares shrink each existing share's part, and bitcoin per share fell 3.7% for the year through that quarter. On the other side, the company said $5.07 billion in dollar assets covers 3.4 years of dividends and interest. Most figures were already public, and how 2027 purchases will be funded is not known.",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T14:21:17+00:00",
      "headline": "Opinion: Bitcoin Won’t “Ever Hit an All-Time High Again,” per Jason Calacanis. Strategy Holders Have the Most at Stake",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/crypto/articles/opinion-bitcoin-won-t-ever-142117949.html"
+     "link": "https://finance.yahoo.com/markets/crypto/articles/opinion-bitcoin-won-t-ever-142117949.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "رأي جيسون كالاكانيس إن البيتكوين مش هيوصل لقمة جديدة، وليه ده يهم سترايتجي. رأي شخصي، مش خبر من الشركة.",
+      "why_en": "Jason Calacanis's opinion that bitcoin will not reach a new high, and why that matters to Strategy. It is a personal view, not company news.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T01:25:52+00:00",
@@ -1728,7 +1893,18 @@
      "at": "2027-01-01T13:37:02+00:00",
      "headline": "The Nasdaq-100 Just Dumped CoreWeave And Smart Money Quietly Rotated Into Profitable AI Software Instead",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-just-dumped-coreweave-133702352.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-just-dumped-coreweave-133702352.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "كورويف خرجت من مؤشر ناسداك 100 يوم 21 ديسمبر. الكاتب بيربط ده بعبء ديونها، وكلامه عن تحرك الأموال الذكية نفسه بيقول إنه مختلط.",
+      "why_en": "CoreWeave left the Nasdaq-100 on December 21. The writer links this to its debt burden, and admits that the \"smart money\" evidence is mixed.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "الصناديق اللي بتقلد المؤشر عادة بتبيع السهم اللي بيخرج منه، وده تأثير على الطلب على السهم مش على شغل الشركة. في آخر ربع الإيرادات زادت 168% لـ3.66 مليار دولار، لكن صافي الفوايد 846 مليون كان أكبر من ربح التشغيل 207 مليون، فخسرت 709 مليون. الإدارة مش متوقعة صافي ربح معدل قبل النص الأول من 2028. الخروج حصل من أيام والأرقام معلنة من نوفمبر. المقال مش بيقول سبب رسمي للخروج.",
+      "more_en": "Funds that copy an index usually sell a stock that leaves it, which affects demand for the shares, not the business itself. Last quarter revenue rose 168% to $3.66 billion, but net interest of $846 million was larger than the $207 million operating profit, leaving a $709 million loss. Management does not expect adjusted net profit before the first half of 2028. The exit happened days ago and the results date from November. The article gives no official reason for the exit.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T21:20:38+00:00",
@@ -1751,13 +1927,33 @@
      "at": "2027-01-01T15:28:25+00:00",
      "headline": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore”",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "رأيين متعارضين في كورويف: ستيف آيزمان محذر من خطر ديونها، وبراد جيرستنر رجع بنى مركز فيها. مفيش إعلان جديد من الشركة.",
+      "why_en": "Two opposing views on CoreWeave: Steve Eisman warns its debt could sink it, while Brad Gerstner has rebuilt a position. There is no new company announcement.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "آيزمان بيشاور على 54 مليار دولار ديون والتزامات إيجار، وبيقول إن الاقتراض بفايدة 15% مكلف جدًا. الإدارة بترد إن متوسط تكلفة ديونها 7.9%، وإنها متوقعة حوالي 9 مليار دولار دفعات مقدمة من العملاء. الديون مهمة لأن الفوايد في الربع التالت كانت أكبر من ربح التشغيل. كمان مايكروسوفت كانت حوالي 67% من إيرادات 2025، فالاعتماد على عميل واحد كبير. الكاتب شايف إن آيزمان مبالغ في احتمال الإفلاس، ودي كلها آراء مش أحداث.",
+      "more_en": "Eisman points to $54 billion in debt and lease obligations and says borrowing at 15% is too costly. Management answers that its average cost of debt is 7.9% and that it expects about $9 billion in customer prepayments. Debt matters here because third-quarter interest was larger than operating profit. Microsoft was also about 67% of 2025 revenue, a heavy reliance on one customer. The writer thinks Eisman overstates the odds of bankruptcy. These are opinions, not events.",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T13:59:52+00:00",
      "headline": "One Stock Surged 464% on AI Memory While CoreWeave Bled 28%—Retail Bought the Wrong Side of the Data Center",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/one-stock-surged-464-ai-135952414.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/one-stock-surged-464-ai-135952414.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيقارن سانديسك وكورويف بأرقام نتايج معلنة قبل كده، ورأي الكاتب إن ديون كورويف خطر أكبر. مفيش خبر جديد.",
+      "why_en": "A comparison of Sandisk and CoreWeave using results already published, with the writer's view that CoreWeave's debt is the bigger risk. Nothing new.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T18:07:48+00:00",
@@ -1892,7 +2088,16 @@
      "at": "2027-01-01T15:07:18+00:00",
      "headline": "Bloom Energy Soared 137% in 2026 as AI Data Centers Lined Up for Its Fuel Cells. Can BE Stock Hit $250 in 2027?",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-soared-137-2026-150718882.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-soared-137-2026-150718882.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص لسنة بلوم إنرجي وسؤال عن سعر السهم في 2027. النتايج والصفقات المذكورة معلنة قبل كده.",
+      "why_en": "A review of Bloom Energy's year with a question about its 2027 share price. The results and deals it mentions were already public.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -2014,7 +2219,16 @@
      "at": "2027-01-01T15:07:54+00:00",
      "headline": "Is Nebius Group (NBIS) Undervalued Following Its Sharp Slide And Ongoing Funding Questions?",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/nebius-group-nbis-undervalued-following-150754660.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nebius-group-nbis-undervalued-following-150754660.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال تقييم لنيبيوس بيقارن السعر بتقديرات قيمة مختلفة، مكتوب بمساعدة الذكاء الاصطناعي. مفيش إعلان جديد من الشركة.",
+      "why_en": "A valuation piece on Nebius comparing the price with different value estimates, produced with AI help. There is no new company announcement.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T16:42:36+00:00",
@@ -2349,21 +2563,6 @@
      }
     },
     {
-     "at": "2026-12-31T11:21:11+00:00",
-     "headline": "IREN Is Down 12% in a Month. What Will It Take to Get IREN Stock Back to $14?",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/iren-down-12-month-iren-112111339.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن اللي ممكن يرجع السهم لـ 14 دولار. مفيش حدث جديد.",
-      "why_en": "An opinion piece on what could bring the stock back to $14. There is no new event.",
-      "basis": "headline",
-      "at": "2026-12-31T13:16:50+00:00",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-31T05:29:48+00:00",
      "headline": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
      "source": "Stocktwits",
@@ -2377,6 +2576,23 @@
       "at": "2026-12-31T13:16:50+00:00",
       "more_ar": "الشركة بتتحول من تعدين البيتكوين لتأجير قدرة كمبيوتر للذكاء الاصطناعي. وجود عملاء كبار بيدي ثقة في التحول ده. لكن بناء المراكز محتاج فلوس كتير قبل ما الإيراد يوصل، وده سبب قلق معتاد في الحالات دي. العنوان بيسأل عن سبب القلق ومش بيجاوب، ومفيهوش أرقام.",
       "more_en": "The company is moving from bitcoin mining to renting out computing power for AI. Large customers give some confidence in that shift. But building the sites takes a lot of money before revenue arrives, a common source of worry in such cases. The headline asks why investors are worried without answering, and it has no figures.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T21:26:40+00:00",
+     "headline": "What to Know About the M&A Rumors Impacting IREN Stock Today",
+     "source": "Barchart",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/know-m-rumors-impacting-iren-212640832.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "فيه إشاعات عن صفقة اندماج أو استحواذ تخص IREN. مفيش تأكيد في العنوان، ولا اسم الطرف التاني.",
+      "why_en": "There are rumors of a merger or takeover involving IREN. The headline has no confirmation and does not name another party.",
+      "basis": "headline",
+      "at": "2026-12-31T13:16:50+00:00",
+      "more_ar": "الاستحواذ معناه إن شركة بتشتري شركة تانية، وساعات بتدفع أكتر من سعر السوق. عشان كده الإشاعة لوحدها ممكن تحرك السهم. لكن إشاعات كتير ما بتتحققش، وساعتها الحركة ممكن تتعكس. العنوان مش بيقول IREN هي اللي هتشتري ولا اللي هتتباع، ولا مصدر الكلام مين.",
+      "more_en": "A takeover means one company buys another, sometimes paying more than the market price. That is why a rumor alone can move a stock. But many rumors never come true, and the move can then reverse. The headline does not say whether IREN would be the buyer or the target, or where the talk comes from.",
       "about": "company"
      }
     }
@@ -2644,7 +2860,16 @@
      "at": "2027-01-01T11:10:30+00:00",
      "headline": "The Compute Gap Is “Still Hugely Under-Appreciated,” Says Microsoft’s AI CEO. That’s Great News for Nvidia",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/compute-gap-still-hugely-under-111030382.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/compute-gap-still-hugely-under-111030382.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال أساسًا عن إنفيديا ورأي رئيس الذكاء الاصطناعي في مايكروسوفت إن الطلب على الحوسبة هيزيد. سيينا مذكورة بتوقع إيراداتها بس.",
+      "why_en": "Mainly about Nvidia and the Microsoft AI chief's view that computing demand will grow. Ciena is mentioned only for its revenue outlook.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 5,
@@ -2683,7 +2908,16 @@
      "at": "2027-01-01T13:00:05+00:00",
      "headline": "Reddit Inc. (RDDT) is Attracting Investor Attention: Here is What You Should Know",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-inc-rddt-attracting-investor-130005752.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-inc-rddt-attracting-investor-130005752.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال دوري من زاكس عن سهم بيتبحث عنه كتير، وبيعرض توقعات أرباح ريديت. مفيش خبر جديد من الشركة.",
+      "why_en": "A regular Zacks piece on a much-searched stock that goes over Reddit's earnings estimates. There is no new company announcement.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T10:41:23+00:00",
@@ -2819,7 +3053,16 @@
      "at": "2026-12-30T14:23:00+00:00",
      "headline": "CEG vs. VST: Which Nuclear Power Stock Has More Room to Run in 2027?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/energy/articles/ceg-vs-vst-nuclear-power-142300923.html"
+     "link": "https://finance.yahoo.com/energy/articles/ceg-vs-vst-nuclear-power-142300923.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال بيقارن فيسترا وكونستليشن في الطاقة النووية، من معلومات معلنة قبل كده. مفيش خبر جديد عن فيسترا.",
+      "why_en": "A comparison of Vistra and Constellation in nuclear power, based on information already public. There is no new Vistra announcement.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -2834,7 +3077,18 @@
      "at": "2027-01-01T16:21:41+00:00",
      "headline": "Axon Made About $1 Billion Before Stock Pay in 2024-2025 and “Pretty Much Nothing” After. Holders Pay in Dilution",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/axon-made-1-billion-stock-162141011.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/axon-made-1-billion-stock-162141011.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "تحليل بيقول إن مكافآت الموظفين بالأسهم في أكسون، 1.02 مليار دولار في سنتين، أكلت تقريبًا كل ربح التشغيل. الأرقام معلنة قبل كده.",
+      "why_en": "An analysis says Axon's $1.02 billion of stock pay to employees over two years used up nearly all its operating profit. The figures were already public.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "more_ar": "الشركة لما تدفع للموظفين بأسهم بتوفر كاش، لكن عدد الأسهم بيزيد ونصيب كل مساهم بيقل، وده اسمه تخفيف. عدد أسهم أكسون الفعلي زاد 13% من آخر 2021 لآخر 2025. في المقابل التخفيف بيهدى: الزيادة كانت 1.5% في أول 9 شهور من 2026، والشركة حققت ربح تشغيل 118.1 مليون دولار في نفس الفترة. الإدارة خفضت كمان تقدير مكافآت الأسهم لـ2026. العدد النهائي للأسهم متوقع في التقرير السنوي أواخر فبراير.",
+      "more_en": "Paying staff in shares saves cash, but the share count grows and each holder owns a smaller part, which is called dilution. Axon's actual share count rose 13% from the end of 2021 to the end of 2025. On the other side, dilution is slowing: growth was 1.5% in the first nine months of 2026, and Axon made $118.1 million of operating profit in that period. Management also lowered its 2026 stock pay estimate. The final share count is expected in the annual report in late February.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T22:00:06+00:00",
@@ -3073,7 +3327,16 @@
      "at": "2027-01-01T15:30:04+00:00",
      "headline": "Netskope (NTSK) Up 18.1% Since Last Earnings Report: Can It Continue?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/netskope-ntsk-18-1-since-153004822.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/netskope-ntsk-18-1-since-153004822.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال دوري من زاكس بيراجع آخر نتايج نتسكوب المعلنة من حوالي شهر. مفيش خبر جديد من الشركة.",
+      "why_en": "A regular Zacks piece reviewing Netskope's last results, published about a month ago. There is no new company announcement.",
+      "basis": "article",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T15:50:05+00:00",
@@ -4225,7 +4488,16 @@
      "headline": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
      "source": "Yahoo_Finance",
      "link": "https://247wallst.com/investing/2027/01/01/warren-buffetts-simple-investing-bet-returned-125-8-1-of-wall-streets-handpicked-funds-managed-just-2-8/?.tsrc=rss",
-     "brief": "Linda has $100,000 to roll over and an advisor with a two-page fee schedule. Buffett's decade-long charity bet reveals the question she should ask first, and the answer may change what you pay to own the market."
+     "brief": "Linda has $100,000 to roll over and an advisor with a two-page fee schedule. Buffett's decade-long charity bet reveals the question she should ask first, and the answer may change what you pay to own the market.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال تعليمي عن رهان بافيت الخيري القديم، بيقارن عائد استثمار بسيط بصناديق منتقاة وبيتكلم عن الرسوم. مفيش خبر جديد عن السوق.",
+      "why_en": "An educational piece on Buffett's old charity bet, comparing a simple investment with handpicked funds and discussing fees. No new market news.",
+      "basis": "headline",
+      "at": "2027-01-01T17:12:39+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T06:46:31+00:00",
@@ -4386,7 +4658,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T16:50:41Z"
+   "checked": "2027-01-01T17:41:58Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4562,7 +4834,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T16:50:41Z"
+   "checked": "2027-01-01T17:41:58Z"
   }
  }
 }

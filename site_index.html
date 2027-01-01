@@ -4418,7 +4418,7 @@ $("filtClose").addEventListener("click", () => { $("filt").open = false; $("filt
 /* ---------- Advanced mode: أسهم 1–20$ بعد نتايج أرباح قوية أو شراء المطّلعين (bh-adv.js) ---------- */
 const STRATS = ["simple", "advanced", "fade", "accum", "pre"], stratOf = v => STRATS.includes(v) ? v : "simple";
 let STRAT = "simple"; try { STRAT = stratOf(localStorage.getItem("bh.strat")); } catch (e) {}
-const accName = () => isEG() ? "Accumulation" : L("استعد", "Get Ready");   /* نفس المكان في القايمة: التجميع خسر في الأمريكي فمكانه «استعد»، وفاضل في المصري */
+const accName = () => isEG() ? "Accumulation" : "Get Ready";   /* نفس المكان في القايمة: التجميع خسر في الأمريكي فمكانه «استعد»، وفاضل في المصري */
 const inStrat = z => stratOf(z && z.strat) === STRAT;
 /* التاب الأساسي لكل وضع */
 const homeTab = () => ({ advanced: "dlong", fade: "dfade", accum: "daccum", pre: "dpre" })[STRAT] || "hawk";
@@ -5028,7 +5028,7 @@ async function egOpenMoves(kind) {
 /* ---------- مود «استعد» (أمريكي بس، مكان Accumulation): أسهم احتمال تتحرك جامد الجلسة الجاية ----------
    القايمة ونتيجة الاختبار وسجل الجلسات اللي فاتت من السيرفر (getready.py) بعد القفل، وبتثبت لحد قفل الجلسة بتاعتها */
 const READY = {};   /* {at, busy, file, miss} */
-const readyRules = () => L("استعد: 20 سهم من 2$ لـ20$ احتمال يتحركوا جامد في الجلسة الجاية، فوق أو تحت. بيتحسبوا بعد القفل من مدى حركتهم في الشهر والأسبوع، وحجم آخر جلسة، ومواعيد إعلان النتايج. للمتابعة بس، ومش إشارة شراء.", "Get Ready: 20 stocks from $2 to $20 that may move hard next session, up or down. Worked out after the close from their range over the month and week, the last session's volume, and earnings dates. For watching only, not a buy signal.");
+const readyRules = () => L("Get Ready: 20 سهم من 2$ لـ20$ احتمال يتحركوا جامد في الجلسة الجاية، فوق أو تحت. بيتحسبوا بعد القفل من مدى حركتهم في الشهر والأسبوع، وحجم آخر جلسة، ومواعيد إعلان النتايج. للمتابعة بس، ومش إشارة شراء.", "Get Ready: 20 stocks from $2 to $20 that may move hard next session, up or down. Worked out after the close from their range over the month and week, the last session's volume, and earnings dates. For watching only, not a buy signal.");
 async function readyLoad(force) {
   if (READY.busy) return;
   READY.busy = true;
@@ -5055,7 +5055,7 @@ function readyCard(s) {
 }
 function readyHTML() {
   if (!READY.busy && (!READY.at || Date.now() - READY.at > AUTO_MS)) readyLoad();   /* بترسم تاني لما الملف يوصل */
-  const f = READY.file, head = x => `<section class="hawk" data-readybox><h2>${L("استعد للجلسة الجاية", "Get ready for the next session")}<small>${x}</small></h2>`;
+  const f = READY.file, head = x => `<section class="hawk" data-readybox><h2>Get Ready<small>${x}</small></h2>`;
   if (!f) return head("") + `<div class="empty">${READY.at ? `<b>${L("القايمة لسه ما نزلتش", "The list is not out yet")}</b>${L("بتتحسب مرة واحدة بعد قفل كل جلسة. دوس «حدّث القايمة» بعد شوية.", "It is worked out once after each close. Tap “Refresh the list” shortly.")}` : `<span class="spin"></span> ${L("بقرا القايمة…", "Reading the list…")}`}</div></section>`;
   const T = f.test, st = readyState(), rows = readyRows(), log = (f.log || []).filter(x => x.seen), last = log[log.length - 1], sum = k => log.reduce((a, x) => a + (k === "big" ? x.big.length : x[k]), 0);
   const note = `<div data-readysay><b>${L("للمتابعة بس: الشراء منها ما طلعش منه مكسب مؤكد في الاختبار.", "For watching only: buying from it showed no reliable gain in testing.")}</b></div><p class="softnote xinfo" data-readytest><b>${L("القايمة للمتابعة، مش للشراء.", "This list is for watching, not for buying.")}</b> ${L(`في اختبار ${T.sessions} جلسة، ${T.big}% من أسهمها طلعت 15% أو أكتر في الجلسة، مقابل حوالي ${Math.round(T.base)}% لأي سهم تاني. بس ${T.down}% منها نزلت 10% أو أكتر. الشراء من الليلة اللي قبلها ما طلعش منه مكسب مؤكد، والدخول مع أول النطة خسر.`, `Over ${T.sessions} tested sessions, ${T.big}% of its stocks rose 15% or more during the session, against about ${Math.round(T.base)}% for any stock. But ${T.down}% of them fell 10% or more. Buying the night before showed no reliable gain, and entering on the first jump lost.`)}</p>`;
@@ -5268,7 +5268,7 @@ function preStarts() {
   const say = !PRE.live || !S ? L("الأسعار المباشرة ما وصلتش، فمش قادرين نشوف الحركات الجديدة دلوقتي.", "Live prices did not arrive, so new moves can't be seen right now.")
     : !S.ready ? L("بدأنا نراقب. سيب الصفحة مفتوحة حوالي 5 دقايق عشان نقارن الأسعار ببعض.", "Watching has started. Keep the page open for about 5 minutes so prices can be compared.")
     : L("مفيش حركة جديدة في آخر ساعة جوه حدود السعر اللي اخترتها.", "No new move in the last hour inside your price limits.");
-  return `<div class="prsts" data-prestarts="${!PRE.live || !S ? "off" : S.ready ? "on" : "wait"}"><h3 class="prh">${L("حركات لسه بادئة", "Moves just starting")} <small>(${xs.length})</small></h3>
+  return `<div class="prsts" data-prestarts="${!PRE.live || !S ? "off" : S.ready ? "on" : "wait"}"><h3 class="prh">Early Movers <small>(${xs.length})</small></h3>
     <p class="small"><b>${L("للمتابعة بس: الدخول مع أول الحركة خسر في الاختبار.", "For watching only: entering at the start of the move lost money in testing.")}</b> ${L("الأسعار متأخرة ربع ساعة.", "Prices are 15 minutes late.")}</p>
     <p class="small xinfo">${L(`سهم نط ${R.jump}% أو أكتر في حوالي ربع ساعة، وعليه ${R.minDollar / 1e3} ألف$ تداول جديد. الأسعار متأخرة ربع ساعة، فاللي بتشوفه بدأ من ربع ساعة على الأقل.`, `A stock that jumped ${R.jump}% or more in about 15 minutes on $${R.minDollar / 1e3}K of new trading. Prices are 15 minutes late, so what you see began at least 15 minutes ago.`)}</p>
     <p class="softnote xinfo" data-prestartnote><b>${L("الدخول مع أول الحركة خسر في الاختبار.", "Entering at the start of the move lost money in testing.")}</b> ${L(`اللي اشترى فوراً: ${pc(T.now.net)} في الصفقة في المتوسط (${T.now.n} صفقة، كسب منها ${T.now.win}%، بعد تكاليف متقدّرة). واللي اتأخر ربع ساعة: ${pc(T.late.net)}. القسم ده عشان تتابع وتعرف إنت بدري ولا متأخر، ومش إشارة شراء.`, `Buying at once: ${pc(T.now.net)} a trade on average (${T.now.n} trades, ${T.now.win}% won, after estimated costs). Buying 15 minutes late: ${pc(T.late.net)}. This section is for following moves and seeing whether you are early or late; it is not a buy signal.`)}</p>
