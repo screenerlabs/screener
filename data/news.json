@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T14:22:45Z",
+ "generated_at": "2027-01-01T14:36:36Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T14:22:45Z"
+  "fetchedAt": "2027-01-01T14:36:36Z"
  },
- "updated": "2027-01-01T09:22:45.168557-05:00",
+ "updated": "2027-01-01T09:36:36.004634-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -25,6 +25,36 @@
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
   },
+  "CB": {
+   "items": [
+    {
+     "at": "2026-12-29T19:36:23+00:00",
+     "headline": "Chubb names new VP for AI liability and cyber insurance",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
+      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T19:36:23+00:00",
+   "note": null,
+   "name": "Chubb Limited"
+  },
+  "YUM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Yum! Brands, Inc."
+  },
   "FAST": {
    "items": [],
    "count": 0,
@@ -38,20 +68,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "BUD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Anheuser-Busch InBev SA/NV"
   },
   "KO": {
    "items": [
@@ -111,35 +127,26 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "CB": {
-   "items": [
-    {
-     "at": "2026-12-29T19:36:23+00:00",
-     "headline": "Chubb names new VP for AI liability and cyber insurance",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
-      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T19:36:23+00:00",
-   "note": null,
-   "name": "Chubb Limited"
-  },
-  "YUM": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Yum! Brands, Inc."
+   "name": "BILL Holdings, Inc."
+  },
+  "BUD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Anheuser-Busch InBev SA/NV"
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
   },
   "FTV": {
    "items": [],
@@ -148,19 +155,29 @@
    "note": "no news in the last 7 days",
    "name": "Fortive Corporation"
   },
-  "AZN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AstraZeneca PLC"
-  },
-  "AME": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AMETEK, Inc."
+  "VRTX": {
+   "items": [
+    {
+     "at": "2026-12-27T22:36:02+00:00",
+     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
+     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
+      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
+      "basis": "headline",
+      "at": "2026-12-28T15:26:36+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-27T22:36:02+00:00",
+   "note": null,
+   "name": "Vertex Pharmaceuticals Incorporated"
   },
   "SAP": {
    "items": [],
@@ -190,19 +207,12 @@
    "note": "no news in the last 7 days",
    "name": "OGE Energy Corp."
   },
-  "CSX": {
+  "PAYX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "CSX Corporation"
-  },
-  "BDX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Becton, Dickinson and Company"
+   "name": "Paychex, Inc."
   },
   "QGEN": {
    "items": [],
@@ -210,58 +220,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Qiagen N.V."
-  },
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
-  "LIND": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Lindblad Expeditions Holdings, Inc."
-  },
-  "AMH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
-  },
-  "VRTX": {
-   "items": [
-    {
-     "at": "2026-12-27T22:36:02+00:00",
-     "headline": "Vertex Is Building 5 Potential Billion-Dollar Drug Franchises. Here's Why Investors Should Pay Attention.",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/vertex-building-5-potential-billion-dollar-drug-franchises-heres-why-investors-should-pay",
-     "brief": "Key PointsVertex Pharmaceuticals generates most of its revenue from sales of cystic fibrosis medicines.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال رأي عن أدوية فيرتكس اللي ممكن تكبر في المستقبل. مفيش في العنوان نتيجة أو قرار جديد.",
-      "why_en": "An opinion piece about Vertex drugs that could become large. The headline reports no new result or decision.",
-      "basis": "headline",
-      "at": "2026-12-28T15:26:36+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-27T22:36:02+00:00",
-   "note": null,
-   "name": "Vertex Pharmaceuticals Incorporated"
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
   },
   "NWSA": {
    "items": [
@@ -303,34 +261,33 @@
    "note": null,
    "name": "News Corporation"
   },
+  "MPLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MPLX LP"
+  },
+  "LIND": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
+  },
   "CNQ": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Canadian Natural Resources Limited"
-  },
-  "OXY": {
-   "items": [
-    {
-     "at": "2026-12-28T12:58:56+00:00",
-     "headline": "Occidental Hits $10 Billion Debt Goal Early",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/occidental-hits-10-billion-debt-goal-early",
-     "brief": "Key PointsOccidental reached its $10 billion principal debt reduction milestone early."
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:58:56+00:00",
-   "note": null,
-   "name": "Occidental Petroleum Corporation"
-  },
-  "IR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ingersoll Rand Inc."
   },
   "NBIX": {
    "items": [],
@@ -339,61 +296,12 @@
    "note": "no news in the last 7 days",
    "name": "Neurocrine Biosciences, Inc."
   },
-  "DOC": {
+  "EPD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
-  },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "VNOM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viper Energy, Inc."
-  },
-  "GILD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Gilead Sciences, Inc."
-  },
-  "TEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
+   "name": "Enterprise Products Partners L.P."
   },
   "OKE": {
    "items": [
@@ -419,6 +327,76 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "VNOM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viper Energy, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
+  },
+  "GILD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Gilead Sciences, Inc."
+  },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
+  "TEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TE Connectivity plc"
+  },
+  "ECL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ecolab Inc."
+  },
   "HLT": {
    "items": [],
    "count": 0,
@@ -426,12 +404,12 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "DXCM": {
+  "PLD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+   "name": "Prologis, Inc."
   },
   "WEC": {
    "items": [],
@@ -454,45 +432,12 @@
    "note": "no news in the last 7 days",
    "name": "Ball Corporation"
   },
-  "ECL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
-  },
   "UDR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "UDR, Inc."
-  },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2027-01-01T08:24:02+00:00",
-     "headline": "American Water, Essential Utilities Merger Receives North Carolina Regulatory Approval",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/american-water-essential-utilities-merger-receives-north-carolina-regulatory-approval",
-     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "اندماج Essential Utilities مع أمريكان ووتر أخد موافقة ولاية نورث كارولينا، ودي سادس موافقة تنظيمية.",
-      "why_en": "The merger of Essential Utilities and American Water was approved in North Carolina, the sixth favorable regulatory step.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "شركات المياه بتخضع لرقابة كل ولاية بتشتغل فيها، فالاندماج محتاج موافقات كتير. كل موافقة بتقلل احتمال إن الصفقة تقف. الخبر خطوة في طريق معروف، مش صفقة جديدة. الملخص المتاح مش موضح فاضل كام موافقة ولا إمتى الصفقة هتخلص.",
-      "more_en": "Water companies are regulated by each state they work in, so a merger needs many approvals. Each one lowers the chance that the deal is stopped. This is a step on a known path, not a new deal. The available summary does not say how many approvals remain or when the deal would close.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2027-01-01T08:24:02+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
   },
   "IONQ": {
    "items": [
@@ -1393,6 +1338,12 @@
      "link": "https://finance.yahoo.com/markets/stocks/articles/micron-alone-third-largest-test-132025150.html"
     },
     {
+     "at": "2027-01-01T10:51:46+00:00",
+     "headline": "Apple Reportedly Agreed to Samsung’s 30% Phone DRAM Hike Despite a Record $14.5 Billion Inventory. Micron’s Phone Memory Pricing Holds",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/apple-reportedly-agreed-samsung-30-105146485.html"
+    },
+    {
      "at": "2027-01-01T06:00:04+00:00",
      "headline": "AI Capex Is Now “More Dependent on External Financing.” Micron’s Biggest Buyers Are Leaning on Credit Markets",
      "source": "TIKR",
@@ -1406,23 +1357,6 @@
       "at": "2027-01-01T13:14:10+00:00",
       "more_ar": "ميكرون بتبيع رقايق ذاكرة للشركات اللي بتبني مراكز بيانات. لو الشركات دي بتصرف من ديون مش من أرباحها، صرفها ممكن يقل لو الاقتراض بقى أغلى أو أصعب. ساعتها الطلب على الذاكرة ممكن يتأثر. لكن العنوان مش بيقول إن فيه عميل قلل طلباته فعلًا.",
       "more_en": "Micron sells memory chips to companies building data centers. If those companies spend from debt and not from profit, their spending could slow if borrowing gets more expensive or harder. Memory demand could then weaken. The headline does not say that any customer has actually cut orders.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T22:36:28+00:00",
-     "headline": "Unless US Buyers Replace China, Memory Could “End Up in a Down Cycle,” per Matt Bryson. Micron Isn’t Immune",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/unless-us-buyers-replace-china-223628302.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "المحلل مات برايسون بيحذر إن سوق الذاكرة ممكن يدخل دورة هبوط لو المشترين الأمريكان ما عوضوش الصين.",
-      "why_en": "Analyst Matt Bryson warns memory could enter a down cycle unless US buyers replace China. Micron would not be immune.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "سوق الذاكرة بيمشي في دورات: شوية الطلب عالي والأسعار بتزيد، وبعدها المعروض يكتر والأسعار تنزل. دورة الهبوط معناها أسعار أقل وأرباح أقل للشركات اللي بتصنع الذاكرة. الكلام ده سيناريو مشروط من محلل، مش حاجة حصلت. العنوان مش موضح احتمال حدوثه ولا توقيته.",
-      "more_en": "Memory chips move in cycles: demand is strong and prices rise, then supply grows and prices fall. A down cycle means lower prices and lower profit for memory makers. This is an analyst's conditional scenario, not something that has happened. The headline does not give its likelihood or timing.",
       "about": "company"
      }
     }
@@ -1473,6 +1407,12 @@
      }
     },
     {
+     "at": "2027-01-01T14:10:09+00:00",
+     "headline": "Bill Ackman Says Dario Amodei “Needs to Come Clean.” Banks Could Think Twice About Anthropic’s Tracking Tool",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/technology/ai/articles/bill-ackman-says-dario-amodei-141009668.html"
+    },
+    {
      "at": "2027-01-01T13:00:00+00:00",
      "headline": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year",
      "source": "Yahoo Finance",
@@ -1495,28 +1435,10 @@
       "more_en": "The company depends on the trust of people and businesses who put their data into Claude. A privacy dispute can hurt that trust and may draw attention from regulators. The summary says the criticism covers AI surveillance, data practices and competition. It does not mention an investigation, a fine or lost customers.",
       "about": "company"
      }
-    },
-    {
-     "at": "2027-01-01T06:04:38+00:00",
-     "headline": "Anthropic Admits Claude Chats, Location Data ‘Unintentionally’ Shared With Outside Firm for Over 2 Years: ‘We Shouldn’t Have Sent It’",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/tech/26/01/64547316/anthropic-admits-claude-chats-location-data-shared-outside-firm-2-years",
-     "brief": "Anthropic apologized for accidentally sharing Claude chat titles and limited location data with Sift, ending a device-data test and promising…",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "أنثروبيك اعترفت إن عناوين محادثات Claude وبيانات موقع محدودة وصلت بالغلط لشركة خارجية لأكتر من سنتين، واعتذرت.",
-      "why_en": "Anthropic admitted that Claude chat titles and limited location data went by mistake to an outside firm for over two years, and apologized.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "البيانات راحت لشركة اسمها Sift. أنثروبيك قالت إن الإرسال ما كانش مقصود، ووقفت اختبار لبيانات الأجهزة. أخطاء الخصوصية ممكن تضر ثقة العملاء، وأحيانًا بتجيب أسئلة من الجهات الرقابية أو قضايا. الملخص المتاح مش موضح عدد المستخدمين المتأثرين، ولا إذا كان فيه إجراء رسمي.",
-      "more_en": "The data went to a firm called Sift. Anthropic said the sharing was unintentional and ended a device-data test. Privacy mistakes can damage customer trust, and sometimes lead to questions from regulators or lawsuits. The available summary does not say how many users were affected or whether any official action has started.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T13:00:00+00:00",
+   "newest": "2027-01-01T14:10:09+00:00",
    "note": null,
    "name": "Anthropic, PBC",
    "sec": []
@@ -4178,6 +4100,13 @@
   "MARKET-US": {
    "items": [
     {
+     "at": "2027-01-01T14:03:16+00:00",
+     "headline": "Warren Buffett’s Simple Investing Bet Returned 125.8%. 1 of Wall Street’s Handpicked Funds Managed Just 2.8%",
+     "source": "Yahoo_Finance",
+     "link": "https://247wallst.com/investing/2027/01/01/warren-buffetts-simple-investing-bet-returned-125-8-1-of-wall-streets-handpicked-funds-managed-just-2-8/?.tsrc=rss",
+     "brief": "Linda has $100,000 to roll over and an advisor with a two-page fee schedule. Buffett's decade-long charity bet reveals the question she should ask first, and the answer may change what you pay to own the market."
+    },
+    {
      "at": "2027-01-01T06:46:31+00:00",
      "headline": "Reported Earlier, 'Trump Set to Double Kitchen Cabinet and Vanity Tariffs to 50%' - Bloomberg",
      "source": "Benzinga_Wire",
@@ -4333,26 +4262,10 @@
       "more_en": "This figure comes out weekly and counts people who applied for support after losing a job. A low number usually means companies are not laying off many people, which is good for the economy. A strong job market can also reduce the need for interest rate cuts, so the effect on stocks is not one-way. The headline does not give the number itself.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T13:33:27+00:00",
-     "headline": "Is the stock market open on New Year's Eve and New Year's Day? Trading hours heading into 2027. - Yahoo Finance",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQbTVrTVFKWGI0U2ZBRWxoT3piTjZuaFU4TkVKWkV6QXNEalc3a0FPdUh3S2tsbE5BXzVoWnN6SFVFeHlBVnhRVGgyMHBxazVCaERzUTlfeDlHSm4zRmVYQjZGRWl4WEU1bXJyUXBSdEdnR1NtZzR0TWV1aFNrR3daTVFpU2M1WUtDYjZ6bzJNMmNpQ1ZSaWx2Q3BPNlpTTTFvUmEtZm92NEFnWklyZlY2Zlgzbmg2N2xUdEVaRWg1YnRVbzhhVlF3YzJlZ08xaExlUnIzbXJiQTlDMEdYZFJpdWhZYnAxX1RGUnZxYVlKQ1JOTk0yS1o5STgxdw?oc=5",
-     "brief": "Is the stock market open on New Year's Eve and New Year's Day? Trading hours heading into 2027. Yahoo Finance Is the Stock Market Open Today? Here Are the Trading Hours for New Year’s Eve and New Year’s Day. Barron's Is the stock market open on New Year's Eve and New Year's Day? (VOO) Seeking Alpha Is the stock market open on New Year’s Eve and New Year’s Day? MarketWatch Is the Stock Market Open…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "الخبر عن مواعيد عمل البورصة الأمريكية ليلة رأس السنة ويوم رأس السنة. مواعيد بس، من غير تأثير على قيمة الأسهم.",
-      "why_en": "This is about US market trading hours on New Year's Eve and New Year's Day. It is a schedule note, with no effect on stock values.",
-      "basis": "headline",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T14:26:55Z"
+   "checked": "2027-01-01T14:40:12Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4528,7 +4441,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T14:26:56Z"
+   "checked": "2027-01-01T14:40:12Z"
   }
  }
 }
