@@ -127,6 +127,28 @@ class Filter(unittest.TestCase):
         self.assertEqual(got, [c[1] for c in cases])
 
 
+class Plan(unittest.TestCase):
+    """خطة قبل الفتح في bh-pre.js: كسر أعلى سعر، ستوب 5%، هدف ضعف المخاطرة، ومفيش خطة من غير أخبار مؤكدة."""
+    BASE = {"t": "AA", "price": 5.5, "high": 6, "chg": 10, "grade": "A"}
+
+    def run_js(self, *cases):
+        js = "const B=require('./bh-pre.js'),D=require('./bh-day.js');console.log(JSON.stringify(%s.map(c=>B.plan(c[0],c[1],c[2],D))))" % json.dumps(cases)
+        return json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+
+    def test_numbers(self):
+        p = self.run_js([self.BASE, 500, False])[0]["plan"]
+        self.assertEqual((p["entry"], p["stop"], p["target"], p["limit"], p["shares"]), (6.01, 5.71, 6.61, 6.07, 83))
+        self.assertLessEqual(p["shares"] * (p["entry"] - p["stop"]), 25)
+        self.assertLessEqual(p["value"], 500)
+
+    def test_when_there_is_no_plan(self):
+        b = self.BASE
+        got = self.run_js([b, 200, False], [b, 419, False], [b, 420, False], [b, 550, False], [b, 551, False], [b, 570, False], [b, 500, True],
+                          [{**b, "grade": None}, 500, False], [{**b, "chg": 4.9}, 500, False], [{**b, "price": 1.9}, 500, False],
+                          [{**b, "price": 21, "high": 22}, 500, False], [{**b, "high": None}, 500, False])
+        self.assertEqual([x.get("why", "plan") for x in got], ["closed", "early", "plan", "plan", "late", "closed", "news", "unsure", "chg", "price", "price", "data"])
+
+
 class File(unittest.TestCase):
     def news(self, ps, start):
         return {p["t"]: {"items": [item(p["name"] + " wins contract")] if p["t"] == "BB" else []} for p in ps}

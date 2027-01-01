@@ -398,7 +398,7 @@ footer b{color:var(--ink)}
 .strat{margin:4px 0 6px}
 .strat button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .acsv{display:block;width:100%;margin:8px 0 4px;direction:ltr}.actags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}.acb .keys span{overflow-wrap:anywhere}
-.preband{display:flex;flex-wrap:wrap;gap:12px 8px;margin:10px 0}.preband .qchip{position:relative}.preband [aria-pressed=true]{color:light-dark(#c23c00,#ff8a45);border-color:#ff6a13}.hawk .linkb{background:none;border:0;padding:8px 4px;color:light-dark(#c23c00,#ff8a45);font:inherit;text-decoration:underline;cursor:pointer}.prb .top>div:first-child{min-width:0}.prb .keys span{overflow-wrap:anywhere}.prb .prn{margin:8px 0 0}.prh{margin:16px 0 8px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.preband{display:flex;flex-wrap:wrap;gap:12px 8px;margin:10px 0}.preband .qchip{position:relative}.preband [aria-pressed=true]{color:light-dark(#c23c00,#ff8a45);border-color:#ff6a13}.hawk .linkb{background:none;border:0;padding:8px 4px;color:light-dark(#c23c00,#ff8a45);font:inherit;text-decoration:underline;cursor:pointer}.prb .top>div:first-child{min-width:0}.prb .keys span{overflow-wrap:anywhere}.prb .prn{margin:8px 0 0}.prplan{margin-top:10px;padding-top:2px;border-top:1px dashed var(--line)}.prplan .keys{margin-top:6px}.prh{margin:16px 0 8px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pick .nm{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .stratnote{margin:0 0 10px;text-align:center}
 body.strat-adv #filt .grid>div:has(#cnt,#longT,#shortT,#sort,#capital,#riskPct,#hideNA),body.no-grade #filt .grid>div:has(#minGrade),body.strat-pre #filt .grid>div:has(#minRel,#minGrade),body:not(.strat-pre) #filt .grid>.pf,body:not(.strat-adv) #filtRules,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-adv #alerts,body.strat-adv #report{display:none!important}
@@ -5151,12 +5151,41 @@ function preNews(s) {
     : s.incomplete ? p(L("مصدر تاني ما ردش، فممكن يكون فيه أخبار زيادة.", "Another source didn't answer, so there may be more news.")) : "";
   return main.map(x => item(x)).join("") + sec + say + (!main.length && rest.length ? `<p class="small prn"><b>${L("عناوين قديمة أو مقالات رأي، مش محسوبة خبر:", "Older headlines or opinion pieces, not counted as news:")}</b></p>${rest.slice(0, 2).map(x => item(x, true)).join("")}` : "");
 }
+/* خطة قبل الفتح (BHPre.plan): المواعيد بالقاهرة من مواعيد نيويورك، فبتفضل صح لما التوقيت الصيفي يفرق بين البلدين */
+const preAt = m => `<bdi>${cairoAt(preEnd(PRE.date) - (570 - m) * 60e3)}</bdi>`;
+/* خبر بيوقف الخطة: طرح أو إفلاس أو قضية أو شطب، أو استحواذ (السعر بيقف عند سعر العرض) */
+const preBad = s => (s.items || []).slice(0, s.fresh || 0).some(x => ["bankruptcy", "offering", "legal", "merger"].includes(newsKind({ title: String(x.headline) })) || DL_HEAD.test(x.headline))
+  || (s.sec || []).some(x => /^(424B|S-1|S-3|F-1|F-3|FWP|25)/i.test(x.form || "") || /\b(1\.03|3\.01)\b/.test(String(x.items || ""))) || !!delistOf(s.t, "US");
+const preOn = () => { const c = BHSession.clock("US"); return PRE.date === c.date && BHSession.isSession("US", c.date) && c.min >= 240 && c.min < 570; };
+function prePlan(s) {
+  if (!preOn()) return "";
+  const P = BHPre.PLAN, x = Date.now() - PRE.priceAt > 25 * 60e3 ? { why: "stale" } : BHPre.plan(s, BHSession.clock("US").min, preBad(s), BHDay), p = x.plan;
+  if (!p) return `<p class="small prn" data-preplan="${x.why}"><b>${L("مفيش خطة دخول:", "No entry plan:")}</b> ${{
+    stale: L("الأسعار أقدم من 25 دقيقة. دوس «حدّث القايمة».", "the prices are more than 25 minutes old. Tap “Refresh the list”."),
+    late: L(`فات وقت الدخول (${preAt(P.to)} بتوقيت القاهرة).`, `the entry time has passed (${preAt(P.to)} Cairo).`),
+    early: L(`الخطة بتظهر من ${preAt(P.from)} بتوقيت القاهرة، لما يبقى فيه تداول كفاية.`, `plans appear from ${preAt(P.from)} Cairo, once there is enough trading.`),
+    price: L(`الخطة للأسهم من ${P.minPrice}$ لـ${P.maxPrice}$ بس.`, `plans cover $${P.minPrice} to $${P.maxPrice} stocks only.`),
+    chg: L(`السهم مش طالع ${P.minChg}% أو أكتر.`, `the stock is not up ${P.minChg}% or more.`),
+    news: L("عليه خبر أو إفصاح عن طرح أسهم أو إفلاس أو قضية أو شطب أو استحواذ.", "it has news or a filing on an offering, bankruptcy, legal case, delisting or takeover."),
+    unsure: L("أخباره لسه مش مؤكدة، وممكن يكون عليه خبر سلبي.", "its news is not confirmed yet, and there may be bad news.")
+  }[x.why] || L("أرقام السهم ناقصة.", "the stock's figures are incomplete.")}</p>`;
+  const cell = (k, v, c = "") => `<div><small>${k}</small><span class="num ${c}" dir="ltr">${v}</span></div>`;
+  return `<div class="prplan" data-preplan="ok"><p class="small prn"><b>${L("خطة قبل الفتح، للدراسة بس", "Pre-market plan, for study only")}</b></p>
+    <div class="keys">${cell(L("دخول لو كسر", "Entry on a break of"), "$" + f2(p.entry))}${cell(L("ستوب", "Stop"), "$" + f2(p.stop), "down")}${cell(L("هدف", "Target"), "$" + f2(p.target), "up")}${cell(L("عدد الأسهم", "Shares"), shN(p.shares))}</div>
+    <p class="small prn">${L(`الدخول فوق أعلى سعر قبل الفتح بسنت، وبعيد ${p.away}% عن آخر سعر. ما تدخلش فوق <bdi dir="ltr">$${f2(p.limit)}</bdi>. الخسارة عند الستوب حوالي <bdi dir="ltr">$${f2(p.loss)}</bdi> والمكسب عند الهدف حوالي <bdi dir="ltr">$${f2(p.profit)}</bdi> بعد العمولة، ومن غير حساب فرق سعر البيع والشراء.`, `The entry is one cent above the pre-market high, ${p.away}% from the last price. Do not enter above $${f2(p.limit)}. About $${f2(p.loss)} lost at the stop and $${f2(p.profit)} made at the target after commission, before the bid/ask spread.`)}</p></div>`;
+}
+/* فوق القايمة مرة واحدة: نتيجة الاختبار والمواعيد وطريقة الأوامر */
+function prePlanNote() {
+  if (!preOn()) return "";
+  const T = BHPre.TEST, P = BHPre.PLAN, net = `<bdi dir="ltr">$${Math.abs(T.net).toFixed(1)}</bdi>`;
+  return `<div class="softnote" data-preplannote><b>${L("خطة قبل الفتح خسرت في الاختبار.", "The pre-market plan lost money in testing.")}</b> ${L(`جرّبناها على ${T.n} صفقة في آخر ${T.days} يوم تداول: كسب منها ${T.win}%، ومتوسط الخسارة ${net} في الصفقة بعد تكاليف متقدّرة. اتعلّم منها على الورق، ومش بفلوس حقيقية.`, `We ran it on ${T.n} trades over the last ${T.days} trading days: ${T.win}% won, and it lost ${net} a trade on average after estimated costs. Study it on paper, not with real money.`)}<br>${L(`الدخول من ${preAt(P.from)} لـ${preAt(P.to)} بتوقيت القاهرة، والخروج قبل ${preAt(P.exit)} حتى لو السعر ما وصلش للستوب ولا الهدف. الأسعار متأخرة 15 دقيقة، فراجع السعر عند البروكر الأول. أمر الستوب العادي ممكن ما يشتغلش قبل الفتح، فاسأل البروكر بتاعك.`, `Entry from ${preAt(P.from)} to ${preAt(P.to)} Cairo time, and out before ${preAt(P.exit)} even if neither the stop nor the target was reached. Prices are 15 minutes late, so check your broker's price first. A plain stop order may not trigger before the open, so ask your broker.`)}</div>`;
+}
 function preCard(s) {
   const hot = (s.rel || 0) >= (PRE.file?.rules?.hotRel || .05), cell = (k, v) => `<div><small>${k}</small><span class="num" dir="ltr">${v}</span></div>`;
   return `<article class="pick prb" data-pre="${esc(s.grade || "?")}"><div class="top"><div><div class="tk"><span class="grade ${s.grade || "C"}">${s.grade || L("؟", "?")}</span><span class="tk">${esc(s.t)}</span></div><div class="nm" dir="auto">${esc(s.name)}</div></div>
       <div class="px"><div class="num">$${f2(s.price)}</div><div class="chg num ${s.chg >= 0 ? "up" : "down"}" dir="ltr">${pct2(s.chg)}</div></div></div>
     <div class="keys">${cell(L("قيمة التداول", "Traded value"), "$" + big(s.dollar))}${cell(L("عدد الأسهم", "Shares traded"), big(s.vol))}${cell(L("من حجم يوم عادي", "Of a normal day"), s.rel == null ? "—" : s.rel >= 2 ? (s.rel >= 100 ? Math.round(s.rel) : s.rel.toFixed(1)) + "×" : (s.rel * 100).toFixed(s.rel < .1 ? 1 : 0) + "%")}${cell(L("إقفال أمس", "Last close"), f2(s.close))}</div>
-    ${hot ? `<p class="actags"><span class="chip good">${L("سيولة أعلى من العادي", "Unusual volume")}</span></p>` : ""}${preNews(s)}
+    ${hot ? `<p class="actags"><span class="chip good">${L("سيولة أعلى من العادي", "Unusual volume")}</span></p>` : ""}${preNews(s)}${prePlan(s)}
     <div class="dayform"><button type="button" data-preone="${esc(s.t)}">${L("حلّل", "Analyze")}</button><a class="tvl" href="${tvLink(s.t, "US", "5")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></article>`;
 }
 function preHTML() {
@@ -5170,7 +5199,7 @@ function preHTML() {
   const part = (g, t) => { const x = rows.filter(s => (s.grade || null) === g); return x.length ? `<h3 class="prh"><span class="grade ${g || "C"}">${g || L("؟", "?")}</span> ${t} <small>(${x.length})</small></h3>${x.map(preCard).join("")}` : ""; };
   /* الوقت جوه div: .hawk>.small بتنزل لآخر اللستة، وده لازم يبان فوق */
   return head(L(`${rows.filter(s => s.grade === "A").length} عليه خبر · ${rows.filter(s => s.grade === "B").length} من غير خبر`, `${rows.filter(s => s.grade === "A").length} with news · ${rows.filter(s => s.grade === "B").length} without`))
-    + `<p class="softnote">${L("A معناها إن فيه خبر، والخبر ممكن يكون سلبي. للدراسة بس، ومش توصية بالشراء أو البيع.", "A means there is news, and the news can be negative. For study only, not a recommendation to buy or sell.")}</p>` + `<div>${old}${when}</div>` + preBar()
+    + `<p class="softnote">${L("A معناها إن فيه خبر، والخبر ممكن يكون سلبي. للدراسة بس، ومش توصية بالشراء أو البيع.", "A means there is news, and the news can be negative. For study only, not a recommendation to buy or sell.")}</p>` + `<div>${old}${when}</div>` + prePlanNote() + preBar()
     + (rows.length ? part("A", L("عليه خبر", "Has news")) + part(null, L("أخباره لسه مش مؤكدة", "News not confirmed yet")) + part("B", L("من غير خبر", "No news")) : box(L("مفيش سهم عدّى الفلتر", "No stock passes the filter"), "").replace("</section>", "")) + "</section>";
 }
 function openMoveCard(r) {
