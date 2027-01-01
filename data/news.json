@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T22:55:45Z",
+ "generated_at": "2027-01-01T23:15:54Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T22:55:45Z"
+  "fetchedAt": "2027-01-01T23:15:54Z"
  },
- "updated": "2027-01-01T17:55:45.814050-05:00",
+ "updated": "2027-01-01T18:15:54.430220-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -697,31 +697,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BrightSpring Health Services, Inc."
-  },
-  "VOD": {
-   "items": [
-    {
-     "at": "2026-12-28T10:05:45+00:00",
-     "headline": "Vodafone Confirms UK Data Breach Affecting Fewer Than 25,000 Customers: BleepingComputer",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64444503/vodafone-confirms-uk-data-breach-affecting-fewer-25-000-customers-bleepingcomputer",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "فودافون أكدت تسريب بيانات في بريطانيا أثر على أقل من 25 ألف عميل. الخبر سلبي للسمعة، بس عدد العملاء المعلن محدود.",
-      "why_en": "Vodafone confirmed a UK data breach affecting fewer than 25,000 customers. It is negative for its reputation, but the stated number of customers is limited.",
-      "basis": "headline",
-      "at": "2027-01-01T21:12:26+00:00",
-      "more_ar": "فودافون أكدت حصول تسريب بيانات في بريطانيا، يعني معلومات عملاء وصلت لحد مش مسموح له يشوفها. العدد المعلن أقل من 25 ألف عميل، حسب موقع BleepingComputer. النوع ده من الأخبار ممكن يضر ثقة العملاء، وأحيانا بيجيب تحقيق أو غرامة أو مصاريف حماية زيادة. العنوان مش بيقول إيه البيانات اللي اتسربت، ولا حصل إزاي، ولا التكلفة كام. المقال نفسه ما فتحش، فالشرح ده من العنوان بس.",
-      "more_en": "Vodafone confirmed a data breach in the UK, meaning customer information reached someone who should not have it. The stated number is fewer than 25,000 customers, according to BleepingComputer. News like this can hurt customer trust and sometimes leads to an investigation, a fine or extra security costs. The headline does not say what data leaked, how it happened or what it may cost. The article did not open, so this is based on the headline only.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T10:05:45+00:00",
-   "note": null,
-   "name": "Vodafone Group Public Limited Company"
   },
   "IONQ": {
    "items": [
@@ -4648,7 +4623,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T23:01:36Z"
+   "checked": "2027-01-01T23:21:51Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4824,7 +4799,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T23:01:37Z"
+   "checked": "2027-01-01T23:21:51Z"
   }
  }
 }
