@@ -5196,7 +5196,7 @@ function preNext() {
   let d = c.date;
   for (let i = 0; i < 12 && !(BHSession.isSession("US", d) && (d !== c.date || c.min <= P.to)); i++) d = new Date(Date.parse(d + "T12:00:00Z") + 864e5).toISOString().slice(0, 10);
   const at = `<b>${cairoAt(preEnd(d) - (570 - P.from) * 60e3, true)}</b>`;
-  return `<p class="small" data-prenext="${d}">${!open ? L("البورصة الأمريكية إجازة النهارده، فمفيش خطط دخول.", "The US market is closed today, so there are no entry plans.") : c.min > P.to ? L("وقت الدخول قبل الفتح خلص النهارده.", "Today's pre-market entry time is over.") : L("خطط النهارده لسه ما بدأتش.", "Today's plans have not started yet.")} ${L(`الخطط الجاية من ${at} بتوقيت القاهرة.`, `The next plans start ${at}, Cairo time.`)}</p>`;
+  return `<p class="small" data-prenext="${d}">${!open ? L("البورصة الأمريكية إجازة النهارده، فمفيش خطط دخول.", "The US market is closed today, so there are no entry plans.") : c.min > P.to ? L("وقت الدخول قبل الفتح خلص النهارده.", "Today's pre-market entry time is over.") : L("خطط النهارده لسه ما بدأتش.", "Today's plans have not started yet.")} ${L(`الخطط الجاية من ${at} بتوقيت القاهرة، وأول دفعة ممكن تتأخر لحد ساعة.`, `The next plans start ${at}, Cairo time. The first ones can take up to an hour to appear.`)}</p>`;
 }
 /* فوق القايمة مرة واحدة: نتيجة الاختبار والمواعيد وطريقة الأوامر */
 function prePlanNote() {
