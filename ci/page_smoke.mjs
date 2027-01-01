@@ -331,6 +331,15 @@ try {
     c().querySelector('[data-dtreset]').click(); await wait(100); out.reset = plan().includes('11.00'); window.fetch = F0; localStorage.removeItem('bh.dtme'); return out;
   });
   ok(!dp.errs.length && dtr && dtr.eg && dtr.stage === 'advanced' && dtr.now === 'advanced' && dtr.top && dtr.opts === 'day,simple,fade' && dtr.track === 'accum,pre' && dtr.both && dtr.stay === 'pre' && dtr.n === 1 && dtr.t === 'DAYA' && dtr.px.includes('11.20') && /40 مليون دولار/.test(dtr.why) && dtr.why.includes('$10.00') && /6\.0.*ضعف/.test(dtr.why) && dtr.plan.includes('10.48') && / 45 /.test(dtr.plan) && !dtr.near && !dtr.off && dtr.say && dtr.hid && !dtr.html && !dtr.rows && dtr.bad && /40 /.test(dtr.mine) && dtr.mine.includes('$8.7') && dtr.broke === 'x' && dtr.kept && dtr.det.every(Boolean) && dtr.reset, `Day Trade shows only the stock over the bar, explains it, and recalculates on typed numbers (${JSON.stringify(dtr)} ${dp.errs[0] || ''})`);
+  // مراجعة جلسة فاتت: بتتعرض باسم يومها بعد ما تخلص، ويوم الجلسة الجاية قبل القايمة ما بتتعرضش على إنها بتاعته
+  const last = fs.readFileSync(new URL('../data/daytrade_last.json', import.meta.url), 'utf8'), seen = {};
+  for (const [k, at] of [['old', '2027-01-02T12:00:00Z'], ['early', '2027-01-04T13:00:00Z']]) {
+    const q = await open(at); await safeEval(q.p, `window.__set = ${setSel}`);
+    seen[k] = await safeEval(q.p, async body => { const F0 = window.fetch; window.fetch = (u, o) => String(u).includes('daytrade.json') ? Promise.resolve(new Response(body)) : F0(u, o);
+      __set('mkt', 'US'); __set('stratSel', 'day'); await new Promise(r => setTimeout(r, 1200)); return document.getElementById('list').innerText.slice(0, 220); }, last);
+    await q.ctx.close();
+  }
+  ok(/31/.test(seen.old) && /مفيش سهم كان قوي/.test(seen.old) && seen.early.includes('أقوى أسهم اليوم') && !seen.early.includes('كان قوي'), `a past session shows under its own date and never as today's (${JSON.stringify(seen)})`);
   // خطة قبل الفتح: 8:35 نيويورك في يوم القايمة. PREA عليه ورق طرح، وPREQ أخباره مش مؤكدة، فالخطة لـ PREB بس
   const pf = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'api', 'premarket.json'), 'utf8')), pp = await open(new Date(Date.parse(pf.generated_at) + 5 * 60e3).toISOString());
   await safeEval(pp.p, `window.__set = ${setSel}`);

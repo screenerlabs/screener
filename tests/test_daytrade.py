@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
+import bh_session as S
 import day_levels as L
 import daytrade as D
 
@@ -141,16 +142,19 @@ class FirstPublish(unittest.TestCase):
                 f.write('<script>fetch(dataURL("data/api/daytrade.json"))</script>')
             path = os.path.join(api, "daytrade.json")
             self.assertIn("data/api/daytrade.json", verify_page.page_path_fails(site, "us")[1])
-            run = lambda: subprocess.run(["bash", "-euc", line.replace("${{ inputs.site }}", site)], check=True)
+            run = lambda: subprocess.run(["bash", "-euc", line.replace("${{ inputs.site }}", site)], check=True, cwd=root)
             run()
             self.assertEqual(verify_page.page_path_fails(site, "us")[1], [])
             old = json.load(open(path))
-            self.assertTrue(D.due(old, NOW))
-            self.assertEqual(len(build([row("AAA")], old=old)["stocks"]), 1)
+            self.assertEqual((old["replay"], S.session_of(old, "US"), old["near"]), (True, "2026-12-31", []))
+            mon = NOW + dt.timedelta(days=4)
+            self.assertTrue(D.due(old, mon))
+            live = build([row("AAA", time=mon.timestamp())], news("%s Widgets wins contract"), old=old, now=mon, idx=[{**SPY[0], "time": mon.timestamp()}])
+            self.assertEqual((S.session_of(live, "US"), live.get("replay"), live["seen"], live["ready"]), ("2027-01-04", None, 1, []))
             with open(path, "w") as f:
-                f.write('{"keep": 1}')
+                f.write('{"keep": 1, "dataSession": {}}')
             run()
-            self.assertEqual(json.load(open(path)), {"keep": 1})
+            self.assertEqual(json.load(open(path)), {"keep": 1, "dataSession": {}})
 
 
 if __name__ == "__main__":
