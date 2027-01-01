@@ -304,6 +304,8 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .dls{display:block;margin:6px 0 0 4px;padding:5px 9px;border-radius:8px;background:#b3161d;color:#fff;font-size:12.5px;line-height:1.5;font-weight:600}.dls.risk{background:#ffc53d;color:#2b1c00}
 .dls b{font-weight:800}summary .dls{flex-basis:100%;margin:6px 0 0}
 .dlbox{border:2px solid #d8262e;border-radius:12px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,#d8262e 10%,var(--card))}.dlbox.risk{border-color:#e0a100;background:color-mix(in srgb,#ffc53d 14%,var(--card))}
+.dropbox{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:10px 0;font-size:14px;line-height:1.7}.dropbox>summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 0;min-height:44px;box-sizing:border-box}.dropbox p{margin:0 0 6px}.dropbox .dpb{padding-bottom:8px;overflow-wrap:anywhere}.dropbox .dph{font-size:15px}
+.dpm>summary{cursor:pointer;color:var(--acc);font-weight:700;padding:6px 0;min-height:44px;box-sizing:border-box}.dpb ul{list-style:none;margin:0 0 6px;padding:0}.dpb li{border-top:1px dashed var(--line);padding:8px 0}.dpb li>div{margin-top:2px}
 .dlbox p{margin:0 0 4px}.dlbox p:last-child{margin:0}.dlbox .dlh{font-size:16px;font-weight:800;line-height:1.5}
 .mv{--mvd:light-dark(#c2370f,#ff8a66);--mva:light-dark(#1d5fb8,#7db4ff);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr) auto;align-items:center;gap:0 8px;margin:7px 4px;font-size:14px}
 .mvt{justify-self:start;font-weight:700;font-size:11.5px;line-height:1.35;text-align:center;border-radius:14px;padding:3px 9px;border:1.5px solid var(--mva);color:var(--mva)}
@@ -2895,7 +2897,7 @@ function snapClean(html) {
   const t = document.createElement("template"); t.innerHTML = html;
   t.content.querySelectorAll(".keys input").forEach(i => { const b = document.createElement("span"); b.className = "num"; b.textContent = i.getAttribute("value") || "—"; i.replaceWith(b); });
   t.content.querySelectorAll("details.chw").forEach(d => { d.open = true; });
-  t.content.querySelectorAll(".q,.dlbox,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
+  t.content.querySelectorAll(".q,.dlbox,.dropbox,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
   for (const e of t.content.querySelectorAll("*")) for (const a of [...e.attributes])
     if (/^(on|data-)/i.test(a.name) || (a.name === "id" && !e.closest("svg")) || (/^(href|src|xlink:href|action)$/i.test(a.name) && !/^(https?:|#)/i.test(a.value.trim()))) e.removeAttribute(a.name);
   return t.innerHTML;
@@ -4851,7 +4853,13 @@ function secNewsHTML(rec) {
   const rows = (rec.sec || []).map(x => [x, secTxt(x)]).filter(r => r[1]);
   return !rows.length ? "" : `<div class="small" data-secnews="${rows.length}"><b>${L("إفصاحات SEC في آخر 7 أيام", "SEC filings in the last 7 days")}</b><ul class="facts small">${rows.map(([x, t]) => { const u = safeUrl(x.url), f = `<bdi>${esc(x.form)}</bdi>`; return `<li><span>${t}</span> <small>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${f}</a>` : f} · ${esc(newsWhen(x.at || x.filed))}</small></li>`; }).join("")}</ul></div>`;
 }
-function maNews(s) { return maNewsMain(s) + secNewsHTML(newsOf(s.ticker)); }
+/* مفيش خبر جديد عن الشركة نفسها: آخر خبر مهم قبل كده بتاريخه. للعرض بس، ومش داخل في maItems ولا المحفّز */
+function olderNewsHTML(rec) {
+  const x = rec && rec.older; if (!x || !x.headline) return "";
+  const u = safeUrl(x.link), h = esc(String(x.headline).slice(0, 150));
+  return `<p class="small" data-oldernews><b>${L("آخر خبر مهم قبل كده", "Last important news before that")}</b> ${ageChip(x.at)} <small>${esc(newsWhen(x.at))}</small> · ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" dir="auto">${h}</a>` : `<span dir="auto">${h}</span>`}${x.source ? ` <small>· ${esc(x.source)}</small>` : ""}</p>`;
+}
+function maNews(s) { const rec = newsOf(s.ticker); return maNewsMain(s) + olderNewsHTML(rec) + secNewsHTML(rec); }
 function maNewsMain(s) {
   const it = maItems(s)[0], rec = newsOf(s.ticker), row = t => `<p class="small"><b>${L("الخبر", "News")}</b> — ${t}</p>`;
   const late = L("مصدر من مصادر الأخبار ما ردش في آخر تحديث، فممكن يكون فيه خبر مش ظاهر هنا.", "One of the news sources didn't answer in the last update, so there may be news that isn't shown here.");
@@ -6512,6 +6520,125 @@ function delistMount() {
     if (body && !body.querySelector(":scope>.dlbox")) { const a = card ? null : body.querySelector(":scope>.top"); if (a) a.insertAdjacentHTML("afterend", dlBox(e)); else if (q) q.insertAdjacentHTML("afterend", dlBox(e)); else body.insertAdjacentHTML("afterbegin", dlBox(e)); }
   }
 }
+/* ---------- ليه نزل من القمة؟ ملخص جوه تفاصيل السهم في كل المودات والسوقين ----------
+   المصدر drop_reasons.py على فرع drop-data: ملف صغير لكل سهم، بيتحمّل لما تفاصيل السهم تتفتح بس.
+   عرض بس: ما بيغيّرش الاختيار ولا الخطة. السبب بيتكتب بمصدره، واليوم اللي مالوش سبب بيتقال عليه كده.
+   بيتضاف بعد أي رسمة زي delistMount، فأي مود جديد بيرسم .pick بياخده من غير كود زيادة. */
+const DROPS = new Map(), DROP_SHUT = new Set(), DROP_MORE = new Set();   /* «السوق:السهم» -> {st, d}، واللي المستخدم قفله أو فتحه */
+const DROP_NEAR = -5, DROP_DAY = { US: -4, EGX: -3 };
+const DROP_KIND = { bankruptcy: ["إفلاس", "bankruptcy"], delist: ["إنذار أو قرار شطب", "a delisting notice"], restate: ["قوايم مالية قديمة ما ينفعش يتعتمد عليها", "past financials that can't be relied on"],
+  earnings: ["نتايج أعمال", "results"], offering: ["طرح أسهم جديدة للبيع", "new shares offered for sale"], holders: ["بيع أسهم من مساهمين كبار", "a share sale by large holders"], impair: ["خسارة في قيمة الأصول", "an asset write-down"],
+  restruct: ["إعادة هيكلة", "restructuring"], deal: ["استحواذ أو بيع أصول", "a completed deal"], mgmt: ["تغيير في الإدارة", "a management change"], debt: ["دين جديد", "new debt"], ended: ["عقد مهم انتهى", "a key contract ended"],
+  agreement: ["اتفاق جديد", "a new agreement"], late: ["تأخير القوايم المالية", "a late financial report"], report: ["تقرير مالي دوري", "a periodic financial report"], filing: ["إفصاح من الشركة", "a company filing"],
+  dividend: ["توزيع أرباح", "a dividend"], capital: ["زيادة رأس مال أو أسهم مجانية", "a capital change"], insider: ["بيع من الإدارة", "an insider sale"], news: ["خبر عن الشركة", "company news"], market: ["السوق كله نازل", "the whole market fell"], peers: ["أسهم نفس النشاط نازلة", "similar stocks fell"] };
+const DROP_REFINE = { bankruptcy: "bankruptcy", offering: "offering", legal: ["قضية أو تحقيق", "a lawsuit or probe"], merger: ["استحواذ أو اندماج", "a merger or acquisition"], fda: ["خبر FDA أو تجربة سريرية", "FDA or trial news"], earnings: "earnings", guidance: ["توقعات الشركة", "company guidance"], analyst: ["رأي محللين", "an analyst view"], contract: ["عقد أو اتفاق", "a contract or deal"] };
+/* نوع السبب: من بند الإفصاح نفسه، ولو البند عام من عنوان البيان */
+function dropLab(w) {
+  if (["news", "filing", "agreement"].includes(w.k) && w.t) {
+    if (w.k === "news" && /\b(ceo|cfo|chairman|president|insiders?|directors?)\b.{0,50}\b(sells?|sold|sales?)\b/i.test(w.t)) return DROP_KIND.insider;
+    const k = DROP_REFINE[newsKind({ title: w.t })];
+    if (Array.isArray(k)) return k;
+    if (k && !(k === "offering" && BHPlay.isDebt?.(w.t))) return DROP_KIND[k];
+  }
+  return DROP_KIND[w.k] || DROP_KIND.news;
+}
+/* السبب الأساسي لليوم: خبر أو إفصاح واضح، وبعده حركة السوق، وبعدها النشاط، وبعدها إفصاح عام */
+function dropMain(x) {
+  const w = (x.w || []).filter(z => z.k !== "market"), clear = w.find(z => !["filing", "report"].includes(z.k) || dropLab(z) !== DROP_KIND[z.k]);
+  const big = v => v != null && v / x.c >= .4;   /* السوق نزل 1.5% والسهم 15%: السوق مش هو السبب */
+  return clear ? dropLab(clear) : big(x.m) ? DROP_KIND.market : big(x.p) ? DROP_KIND.peers : w[0] ? dropLab(w[0]) : null;
+}
+const dropPct = v => { const a = Math.abs(v); return `<bdi dir="ltr" class="num">${v < 0 ? "−" : "+"}${a.toFixed(a < 10 ? 1 : 0)}%</bdi>`; };
+const dropAbs = v => `<bdi dir="ltr" class="num">${Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0)}%</bdi>`;
+const dropDays = k => LANG === "en" ? `${k} day${k > 1 ? "s" : ""}` : k === 1 ? "يوم" : k === 2 ? "يومين" : `${k} أيام`;
+function dropLoad(key) {
+  if (DROPS.has(key)) return;
+  DROPS.set(key, { st: "load" });
+  const [mk, t] = key.split(":"), rel = `${mk === "EGX" ? "egx" : "us"}/${encodeURIComponent(t)}.json`;
+  Promise.allSettled([dataURL("data/api/drops/" + rel), "https://raw.githubusercontent.com/screenerlabs/screener/drop-data/" + rel]
+    .map(u => fetch(u + "?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(r => { if (r.status === 404) return null; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })))
+    .then(got => {
+      const d = got.map(g => g.value).filter(x => x && x.t === t && x.peak && x.last).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
+      DROPS.set(key, d ? { st: "ok", d } : { st: got.some(g => g.status === "rejected") ? "err" : "none" });
+      if (!d && got.some(g => g.status === "rejected")) setTimeout(() => DROPS.delete(key), 6e4);   /* النت وقع: يتجرب تاني */
+      document.querySelectorAll("#list .dropbox").forEach(b => { if (b.dataset.drop === key) dropFill(b); });
+    });
+}
+/* سعر الكارت دلوقتي وحركة آخر جلسة، من نفس الصف اللي الكارت مرسوم بيه */
+function dropNow(el, t) {
+  let r = null; try { r = el.matches("details.card") ? null : rowData(el); } catch (e) {}
+  const s = r ? null : stk(t), mk = cfg().mkt;
+  return { px: n(r ? r.px : s?.price), chg: n(r ? r.chg : s && chgOf(s)), day: r?.tag || (s && s.chgDate) || BHSession.current(mk, Date.now()).date, nw: r?.nw || null };
+}
+function dropBody(key, now) {
+  const [mk, t] = key.split(":"), c = DROPS.get(key) || { st: "load" }, cur = CUR(mk), eg = mk === "EGX", P = v => `<bdi dir="${eg && LANG !== "en" ? "rtl" : "ltr"}" class="num">${eg && LANG !== "en" ? v + " ج.م" : cur + v}</bdi>`, px = v => P(v < 1 ? v.toFixed(3) : f2(v));
+  if (c.st === "load") return `<p><span class="spin"></span> ${L("بنجيب ملخص النزول…", "Loading the summary…")}</p>`;
+  if (c.st === "err") return `<p>${L("ملخص النزول ما اتحمّلش دلوقتي. اقفل التفاصيل وافتحها تاني بعد دقيقة.", "The summary didn't load. Close the details and open them again in a minute.")}</p>`;
+  if (c.st === "none") return `<p>${L("أسباب نزول السهم ده لسه ما اتراجعتش. المراجعة بتتعمل بعد إقفال السوق، ولأسهم الحركة الجديدة كل ساعة وقت الجلسة.", "The reasons for this stock's fall haven't been checked yet. It's done after the close, and hourly in the session for new movers.")}</p>`;
+  const d = c.d, live = now && now.px > 0 ? now.px : d.last.p, top = Math.max(d.peak.p, live), pct = (live / d.peak.p - 1) * 100, from = d.peak.d ? dlDay(d.peak.d) : "";
+  if (d.bad) return `<p><b>${L("ما قدرناش نشرح النزول:", "We can't explain the fall:")}</b> ${L("المصادر مختلفة على قمة السهم في آخر سنة", "the sources disagree on the stock's one-year high")} (${px(d.peak.p)} ${L("أو", "or")} ${px(d.bad)})${L("، وممكن يكون السبب تجزئة أو أسهم مجانية.", ", possibly because of a split or bonus shares.")}</p>`;
+  if (live >= top) return `<p>${L("السهم عند أعلى سعر له في آخر سنة أو فوقه، فمفيش نزول من القمة.", "The stock is at or above its one-year high, so there is no fall to explain.")}</p>`;
+  const cmp = [d.mkt == null ? "" : `${eg ? L("السهم المتوسط في البورصة المصرية", "the median Egyptian stock") : "S&amp;P 500"} ${dropPct(d.mkt)}`, d.peers ? `${L("متوسط أسهم نفس النشاط", "the median similar stock")} ${dropPct(d.peers.c)}` : ""];
+  let h = `<p class="dph">${L("نزل", "Down")} <b class="down">${dropAbs(pct)}</b> ${L("من قمته", "from its high of")} <b>${px(d.peak.p)}</b>${from ? ` (<bdi>${esc(from)}</bdi>)` : ""} ${L("لحد", "to")} <b>${px(live)}</b>.</p>`;
+  if (pct > DROP_NEAR) return h + `<p>${L("ده نزول بسيط والسهم لسه قريب من أعلى سعر في آخر سنة، فمفيش سبب كبير يتشرح.", "That is a small dip and the stock is still near its one-year high, so there is no big reason to explain.")}</p>`;
+  if (cmp.some(Boolean)) h += `<p>${L("في نفس الفترة:", "Over the same period:")} ${cmp.filter(Boolean).join(L("، و", ", "))}.</p>`;
+  if (d.cap) h += `<p><b>${L("خلي بالك:", "Note:")}</b> ${L("الشركة عندها خبر عن رأس المال بعد القمة، وده ممكن يعدّل سعر السهم، فمش كل النزول شرط يكون خسارة.", "The company had capital-change news after the high. That can adjust the share price, so not all of the drop is necessarily a loss.")} ${dropWhy(d.cap)}</p>`;
+  if (d.nobars) {
+    h += `<p>${L("الشموع اليومية للسهم ده مش متاحة عندنا، فمش قادرين نحدد أيام النزول ولا أسبابها.", "We have no daily candles for this stock, so we can't tell which days it fell or why.")}</p>`;
+    return h + ((d.posts || []).length ? `<p><b>${L("آخر أخبار الشركة من بعد القمة:", "Latest company news since the high:")}</b></p><ul>${d.posts.filter(w => w.u !== d.cap?.u).map(w => `<li>${dropWhy(w)}</li>`).join("")}</ul>` : "") + dropFoot(d, eg);
+  }
+  const days = d.days || [], lim = DROP_DAY[mk], tally = new Map(); let none = 0;
+  const top5 = days.filter(x => !x.new), late = days.find(x => x.new);
+  top5.forEach(x => { const k = dropMain(x); k ? tally.set(k, (tally.get(k) || 0) + 1) : none++; });
+  const today = now && now.chg != null && now.chg <= lim && now.day > d.last.d;
+  if (!days.length && !today) h += `<p>${L(`نزول بالتدريج: مفيش يوم واحد نزل ${-lim}% أو أكتر، فمفيش حدث واحد يتقال عليه السبب.`, `A gradual fall: no single day lost ${-lim}% or more, so no one event explains it.`)}</p>`;
+  if (days.length) {
+    const say = [...tally].sort((a, b) => b[1] - a[1]).map(([k, v]) => `<b>${esc(L(...k))}</b> (${dropDays(v)})`);
+    h += `<p>${top5.length === 1 ? L("في أكبر يوم نزول", "On the biggest down day") : L(`في أكبر ${dropDays(top5.length)} نزول`, `On the ${top5.length} biggest down days`)}${d.sum != null ? ` (${L("مجموعهم", "together")} ${dropPct(d.sum)})` : ""}: ${say.length ? L("لقينا ", "we found ") + say.join(L("، و", ", ")) : ""}${none ? (say.length ? L("، و", ", and ") : "") + (d.read ? L(`${dropDays(none)} من غير سبب معلن في مصادرنا`, `${dropDays(none)} with no reason in our sources`) : L(`${dropDays(none)} السبب فيهم مش معروف`, `${dropDays(none)} with an unknown reason`)) : ""}.</p>`;
+    if (late) { const k = dropMain(late); h += `<p>${L("آخر نزول كبير:", "Latest big drop:")} <bdi>${esc(dlDay(late.d))}</bdi> ${dropPct(late.c)}${L("، وأقرب سبب لقيناه:", ", closest reason we found:")} ${k ? `<b>${esc(L(...k))}</b>` : L("مفيش في مصادرنا", "none in our sources")}.</p>`; }
+  }
+  if (d.divs) h += `<p>${L(`الشركة وزّعت كاش على المساهمين من بعد القمة حوالي`, "Since the high the company paid shareholders about")} ${px(d.divs)} ${L("للسهم، والسعر بينزل بقيمة التوزيع، فالجزء ده من النزول مش خسارة.", "a share in cash. The price drops by the payout, so that part isn't a loss.")}</p>`;
+  if (d.offers) { const u = safeUrl(d.offers.u); h += `<p>${L(`من بعد القمة الشركة قدّمت ${d.offers.n === 1 ? "نشرة بيع أسهم" : d.offers.n === 2 ? "نشرتين بيع أسهم" : d.offers.n + " نشرات بيع أسهم"} عند SEC`, `Since the high the company filed ${d.offers.n} share-sale prospectus${d.offers.n > 1 ? "es" : ""} with the SEC`)} (${L("آخرها", "latest")} ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><bdi>${esc(dlDay(d.offers.d))}</bdi></a>` : `<bdi>${esc(dlDay(d.offers.d))}</bdi>`}). ${L("الأسهم الجديدة بتقلل نصيب كل سهم قديم.", "New shares shrink what each existing share owns.")}</p>`; }
+  if (days.length || today) h += `<details class="dpm" data-dropmore="${esc(key)}"${DROP_MORE.has(key) ? " open" : ""}><summary>${L("كل يوم وسببه ومصدره", "Each day, its reason and source")}</summary><ul>${days.map(x => `<li><b><bdi>${esc(dlDay(x.d))}</bdi></b> ${dropPct(x.c)}${dropDay(x, d, eg)}</li>`).join("")}${today ? `<li><b>${L("آخر جلسة", "Latest session")}</b> ${dropPct(now.chg)}<div>${now.nw && newsAge(now.nw.at, mk) === "new" ? `${L("آخر خبر:", "Latest news:")} ${dropWhy({ k: "news", t: now.nw.title, u: now.nw.url, s: now.nw.pub })}` : L("الجلسة دي لسه ما اتراجعتش هنا.", "This session hasn't been checked here yet.")}</div></li>` : ""}</ul></details>`;
+  return h + dropFoot(d, eg);
+}
+function dropWhy(w) {
+  const u = safeUrl(w.u || ""), lab = L(...dropLab(w)), ttl = w.k === "dividend" && +w.t ? L(`${w.t} للسهم`, `${w.t} a share`) : w.k === "insider" ? `${L("بحوالي", "about")} $${(w.usd / 1e6).toFixed(1)}M${w.t ? ` · ${w.t}` : ""}` : w.t || "";
+  return `<span class="chip">${esc(lab)}</span> ${ttl ? `<span dir="auto">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(ttl)}</a>` : esc(ttl)}</span> <small>(<bdi>${esc(w.s || "")}</bdi>)</small>` : u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${L("افتح الإفصاح", "Open the filing")}</a> <small>(<bdi>${esc(w.s || "")}</bdi>)</small>` : ""}`;
+}
+function dropDay(x, d, eg) {
+  const a = (x.w || []).map(w => `<div>${dropWhy(w)}</div>`);
+  if (x.m != null) a.push(`<div>${eg ? L("السهم المتوسط في البورصة نزل", "The median Egyptian stock fell") : L("السوق كله (S&amp;P 500) نزل", "The whole market (S&amp;P 500) fell")} ${dropAbs(x.m)}</div>`);
+  if (x.p != null) a.push(`<div>${L("متوسط أسهم نفس النشاط نزل", "The median similar stock fell")} ${dropAbs(x.p)}</div>`);
+  if (a.length && !dropMain(x)) a.push(`<div>${L("ده بيفسّر جزء من النزول بس، والباقي ملقيناش سببه في مصادرنا.", "That explains only part of the drop; we found no reason for the rest.")}</div>`);
+  return a.join("") || `<div>${d.read ? L("ملقيناش سبب في مصادرنا. ده مش معناه إن مفيش سبب.", "No reason in our sources. That doesn't mean there wasn't one.") : L("مصادر الشركة دي ما اتقرتش، فالسبب مش معروف.", "This company's sources weren't read, so the reason is unknown.")}</div>`;
+}
+function dropFoot(d, eg) {
+  return `<p class="small">${L(`محسوب لحد إقفال ${esc(dlDay(d.last.d))}. المصادر: ${eg ? "جريدة البورصة وحركة السوق" : "إفصاحات SEC والأخبار اللي جمعناها وحركة السوق"}. الأسباب دي حصلت وقت النزول، وده مش إثبات إنها السبب الوحيد. شرح بس، مش نصيحة.`, `Worked out to the close of ${esc(dlDay(d.last.d))}. Sources: ${eg ? "Al Borsa newspaper and market moves" : "SEC filings, the news we collected and market moves"}. These happened at the time of the fall, which doesn't prove they were the only cause. Not advice to buy or sell.`)}</p>`;
+}
+function dropFill(b) {
+  const key = b.dataset.drop, el = b.closest(".pick,details.card"), h = dropBody(key, el && !b.closest(".snap") ? dropNow(el, key.split(":")[1]) : null);
+  const box = b.querySelector(":scope>.dpb"); if (box && box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
+}
+function dropMount() {
+  const list = $("list"); if (!list || state.tab === "acc" || state.tab === "trades") return;
+  for (const el of list.querySelectorAll(".pick:not(.qd), details.card")) {
+    const card = el.matches("details.card"), body = card ? el.querySelector(":scope>.body") : el; if (!body || body.querySelector(":scope>.dropbox")) continue;
+    const sn = el.closest("[data-snap]"), z = sn && TR.find(y => y.id === sn.dataset.snap); if (sn && (!z || el.parentElement !== sn)) continue;
+    const t = z ? z.t : askTicker(el); if (!t) continue;
+    const key = `${z ? z.m : cfg().mkt}:${t}`, open = (card || el.classList.contains("qo")) && !DROP_SHUT.has(key);
+    const at = card ? null : body.querySelector(":scope>.dlbox") || body.querySelector(":scope>.top"), h = `<details class="dropbox" data-drop="${esc(key)}" dir="${LANG === "en" ? "ltr" : "rtl"}"${open ? " open" : ""}><summary>${L("ليه نزل من القمة؟", "Why did it fall from its high?")}</summary><div class="dpb"></div></details>`;
+    if (at) at.insertAdjacentHTML("afterend", h); else body.insertAdjacentHTML("afterbegin", h);
+    const b = body.querySelector(":scope>.dropbox"); dropFill(b);
+    if (open && (!card || el.open)) dropLoad(key);
+  }
+}
+document.addEventListener("toggle", e => {
+  const x = e.target; if (!x.isConnected || !x.matches) return;
+  if (x.matches("details.card") && x.open) { const b = x.querySelector(":scope>.body>.dropbox[open]"); if (b) dropLoad(b.dataset.drop); }
+  else if (x.matches(".dropbox")) { const k = x.dataset.drop; if (x.open) { DROP_SHUT.delete(k); if (!x.closest("details.card:not([open])")) dropLoad(k); } else DROP_SHUT.add(k); }
+  else if (x.matches(".dpm")) DROP_MORE[x.open ? "add" : "delete"](x.dataset.dropmore);
+}, true);
 /* ---------- الشكل الجديد: صف مدمج لكل سهم، والدوسة عليه بتفتح كارته الكامل زي ما هو ----------
    عرض بس: الأرقام من نفس الصف والخطة اللي الكارت بيرسم بيهم، والزراير بنفس الـdata- بتاعة زراير الكارت. */
 let QO = null, QY = 0, tabsAt = "";   /* السهم المفتوح دلوقتي، ومكان اللستة قبل ما يتفتح */
@@ -6878,7 +7005,7 @@ $("sheet").addEventListener("click", e => {
 });
 $("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); else if (/^pa(Px|Sh|St|Tg)$/.test(e.target.id)) paperCalc(); });
 $("sheet").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-tcloseok]"); if (b) closeOk(b.dataset.tcloseok); else if (e.target.querySelector("[data-paperok]")) paperOk(); });
-if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); }).observe($("list"), { childList: true, subtree: true });
+if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); dropMount(); }).observe($("list"), { childList: true, subtree: true });
 $("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
 const askMark = e => { const i = e.target.closest?.("[data-askin],[data-askpeer]"); askFocus = i ? { el: i, t: i.closest(".askhawk").dataset.ask, sel: i.matches("[data-askin]") ? "[data-askin]" : "[data-askpeer]", at: i.selectionStart ?? i.value.length } : null; };
 document.addEventListener("focusin", askMark);
