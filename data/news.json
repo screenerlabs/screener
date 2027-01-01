@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T22:40:12Z",
+ "generated_at": "2027-01-01T22:55:45Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T22:40:12Z"
+  "fetchedAt": "2027-01-01T22:55:45Z"
  },
- "updated": "2027-01-01T17:40:12.902472-05:00",
+ "updated": "2027-01-01T17:55:45.814050-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -67,6 +67,13 @@
    "note": null,
    "name": "Essential Utilities, Inc."
   },
+  "MPLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MPLX LP"
+  },
   "YUM": {
    "items": [],
    "count": 0,
@@ -74,19 +81,19 @@
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
   },
-  "KIM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
-  },
   "SBRA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sabra Health Care REIT, Inc."
+  },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
   },
   "RPRX": {
    "items": [
@@ -212,13 +219,6 @@
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
   },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
   "VRTX": {
    "items": [
     {
@@ -243,12 +243,33 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
+  "LIND": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
+  },
   "DXCM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
+  },
+  "SAP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SAP SE"
   },
   "BILL": {
    "items": [],
@@ -271,13 +292,6 @@
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
   },
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
   "AMH": {
    "items": [],
    "count": 0,
@@ -285,19 +299,19 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "SAP": {
+  "BMRN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "SAP SE"
+   "name": "BioMarin Pharmaceutical Inc."
   },
-  "LIND": {
+  "AM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Lindblad Expeditions Holdings, Inc."
+   "name": "Antero Midstream Corporation"
   },
   "RDN": {
    "items": [],
@@ -312,6 +326,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Paychex, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
   },
   "NBIX": {
    "items": [],
@@ -343,47 +364,12 @@
    "note": null,
    "name": "Genmab A/S"
   },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
-  "COLB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
-  },
   "SHC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sotera Health Company"
-  },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
   },
   "OKE": {
    "items": [
@@ -434,6 +420,27 @@
    "newest": "2026-12-28T19:05:01+00:00",
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
   },
   "CUZ": {
    "items": [],
@@ -491,12 +498,12 @@
    "note": "no news in the last 7 days",
    "name": "NNN REIT, Inc."
   },
-  "VNOM": {
+  "AXTA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Viper Energy, Inc."
+   "name": "Axalta Coating Systems Ltd."
   },
   "HLT": {
    "items": [],
@@ -525,6 +532,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "StandardAero, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
   },
   "HOMB": {
    "items": [],
@@ -577,6 +591,20 @@
    "note": null,
    "name": "Graco Inc."
   },
+  "COLB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Columbia Banking System, Inc."
+  },
+  "CZR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Caesars Entertainment, Inc."
+  },
   "TOST": {
    "items": [],
    "count": 0,
@@ -591,19 +619,19 @@
    "note": "no news in the last 7 days",
    "name": "Wheaton Precious Metals Corp."
   },
+  "VNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vontier Corporation"
+  },
   "DUK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Duke Energy Corporation"
-  },
-  "MET": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MetLife, Inc."
   },
   "AME": {
    "items": [],
@@ -618,13 +646,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Coca-Cola Europacific Partners PLC"
-  },
-  "HSIC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Henry Schein, Inc."
   },
   "SN": {
    "items": [],
@@ -662,13 +683,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Enterprise Products Partners L.P."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
   },
   "DOC": {
    "items": [],
@@ -1760,7 +1774,7 @@
    "count": 5,
    "newest": "2027-01-01T21:51:06+00:00",
    "note": null,
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "sec": []
   },
   "MSTR": {
@@ -4431,6 +4445,14 @@
    "name": "17 Education & Technology Group",
    "gainer": true
   },
+  "ANTD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Direxion Daily Anthropic Bear 2",
+   "gainer": true
+  },
   "DAVA": {
    "items": [],
    "count": 0,
@@ -4626,7 +4648,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T22:45:33Z"
+   "checked": "2027-01-01T23:01:36Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4802,7 +4824,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T22:45:33Z"
+   "checked": "2027-01-01T23:01:37Z"
   }
  }
 }
