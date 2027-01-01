@@ -1,5 +1,10 @@
 """مود Day Trade (daytrade.py): البوابات قبل النقط، والضعيف ما بيظهرش، والمستويات والخطة من شموع قفلت بس."""
 import datetime as dt
+import json
+import os
+import re
+import subprocess
+import tempfile
 import unittest
 
 import day_levels as L
@@ -120,6 +125,32 @@ class When(unittest.TestCase):
         end = build([row("AAA")], now=at(16, 20))
         self.assertTrue(end["final"])
         self.assertFalse(D.due(end, at(17, 0)))
+
+
+class FirstPublish(unittest.TestCase):
+    """قبل أول جلسة مفيش ملف: النشر لازم يعدّي بقايمة «لسه ما نزلتش»، ومن غير ما يمسح قايمة موجودة."""
+    def test_closed_day_with_no_file_yet(self):
+        import verify_page
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, ".github", "actions", "prepare-site", "action.yml"), encoding="utf-8") as f:
+            line = re.search(r'^ *(D=.*daytrade\.json.*)$', f.read(), re.M).group(1)
+        with tempfile.TemporaryDirectory() as site:
+            api = os.path.join(site, "data", "api")
+            os.makedirs(api)
+            with open(os.path.join(site, "index.html"), "w") as f:
+                f.write('<script>fetch(dataURL("data/api/daytrade.json"))</script>')
+            path = os.path.join(api, "daytrade.json")
+            self.assertIn("data/api/daytrade.json", verify_page.page_path_fails(site, "us")[1])
+            run = lambda: subprocess.run(["bash", "-euc", line.replace("${{ inputs.site }}", site)], check=True)
+            run()
+            self.assertEqual(verify_page.page_path_fails(site, "us")[1], [])
+            old = json.load(open(path))
+            self.assertTrue(D.due(old, NOW))
+            self.assertEqual(len(build([row("AAA")], old=old)["stocks"]), 1)
+            with open(path, "w") as f:
+                f.write('{"keep": 1}')
+            run()
+            self.assertEqual(json.load(open(path)), {"keep": 1})
 
 
 if __name__ == "__main__":
