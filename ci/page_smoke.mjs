@@ -299,6 +299,18 @@ try {
     return { a: of('PREA')?.dataset.preplan, q: of('PREQ')?.dataset.preplan, b: of('PREB')?.dataset.preplan, nums: [...(of('PREB')?.querySelectorAll('.num') || [])].map(x => x.textContent).join(' '), note: !!document.querySelector('#list [data-preplannote]') };
   });
   ok(!pp.errs.length && plan && plan.a === 'news' && plan.q === 'unsure' && plan.b === 'ok' && plan.nums === '$15.68 $15.36 $16.32 31' && plan.note, `the pre-market plan shows before the open, and not on an offering or unconfirmed news (${JSON.stringify(plan)} ${pp.errs[0] || ''})`);
+  // حركات لسه بادئة: قرايتين من المصدر بينهم 6 دقايق، وPREN لسه تحت حد سيولة القايمة. الساعة بتتقدم من غير استنى
+  const st = await safeEval(pp.p, async cols => {
+    const t0 = Date.now(), D0 = Date.now, F0 = window.fetch, at = (px, v) => ({ data: [{ d: cols.map(c => ({ name: 'PREN', description: 'PREN <b>x</b>', type: 'stock', typespecs: ['common'], close: 4, premarket_close: px, premarket_change: (px / 4 - 1) * 100, premarket_volume: v, premarket_high: px, premarket_low: 4, average_volume_10d_calc: 1e6, premarket_time: t0 / 1000 })[c] ?? null) },
+      { d: cols.map(c => ({ name: 'PREB', description: 'PREB', type: 'stock', typespecs: ['common'], close: 15, premarket_close: 15, premarket_change: 1, premarket_volume: 9e5, premarket_high: 15, premarket_low: 15, average_volume_10d_calc: 1e6, premarket_time: t0 / 1000 })[c] ?? null) }] });
+    let feed = at(4.1, 20000); window.fetch = (u, o) => String(u).includes('scanner.tradingview.com') ? Promise.resolve(new Response(JSON.stringify(feed))) : F0(u, o);
+    const q = () => document.querySelector('#list [data-prestarts]'), load = async () => { document.getElementById('scan').click(); await new Promise(r => setTimeout(r, 1200)); };
+    const out = { off: q()?.dataset.prestarts }; await load(); out.wait = q()?.dataset.prestarts;
+    Date.now = () => D0() + 6 * 60e3; feed = at(4.6, 80000); await load();
+    Object.assign(out, { on: q()?.dataset.prestarts, st: q()?.querySelector('[data-prestart]')?.dataset.prestart, text: q()?.querySelector('[data-prestart]')?.innerText || '', note: !!q()?.querySelector('[data-prestartnote]') });
+    Date.now = D0; window.fetch = F0; return out;
+  }, pf.live.body.columns);
+  ok(!pp.errs.length && st && st.off === 'off' && st.wait === 'wait' && st.on === 'on' && st.st === 'on' && st.text.includes('PREN') && st.text.includes('$4.10') && st.note, `a move that is just starting shows before the open (${JSON.stringify(st)} ${pp.errs[0] || ''})`);
   await pp.ctx.close();
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);

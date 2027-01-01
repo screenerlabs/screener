@@ -398,7 +398,7 @@ footer b{color:var(--ink)}
 .strat{margin:4px 0 6px}
 .strat button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .acsv{display:block;width:100%;margin:8px 0 4px;direction:ltr}.actags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0}.acb .keys span{overflow-wrap:anywhere}
-.preband{display:flex;flex-wrap:wrap;gap:12px 8px;margin:10px 0}.preband .qchip{position:relative}.preband [aria-pressed=true]{color:light-dark(#c23c00,#ff8a45);border-color:#ff6a13}.hawk .linkb{background:none;border:0;padding:8px 4px;color:light-dark(#c23c00,#ff8a45);font:inherit;text-decoration:underline;cursor:pointer}.prb .top>div:first-child{min-width:0}.prb .keys span{overflow-wrap:anywhere}.prb .prn{margin:8px 0 0}.prplan{margin-top:10px;padding-top:2px;border-top:1px dashed var(--line)}.prplan .keys{margin-top:6px}.prh{margin:16px 0 8px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.preband{display:flex;flex-wrap:wrap;gap:12px 8px;margin:10px 0}.preband .qchip{position:relative}.preband [aria-pressed=true]{color:light-dark(#c23c00,#ff8a45);border-color:#ff6a13}.hawk .linkb{background:none;border:0;padding:8px 4px;color:light-dark(#c23c00,#ff8a45);font:inherit;text-decoration:underline;cursor:pointer}.prb .top>div:first-child{min-width:0}.prb .keys span{overflow-wrap:anywhere}.prb .prn{margin:8px 0 0}.prsts{margin:12px 0}.prst{padding:10px 0;border-top:1px solid var(--line)}.prst p{margin:4px 0 0}.prplan{margin-top:10px;padding-top:2px;border-top:1px dashed var(--line)}.prplan .keys{margin-top:6px}.prh{margin:16px 0 8px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pick .nm{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .stratnote{margin:0 0 10px;text-align:center}
 body.strat-adv #filt .grid>div:has(#cnt,#longT,#shortT,#sort,#capital,#riskPct,#hideNA),body.no-grade #filt .grid>div:has(#minGrade),body.strat-pre #filt .grid>div:has(#minRel,#minGrade),body:not(.strat-pre) #filt .grid>.pf,body:not(.strat-adv) #filtRules,body.strat-adv .row.rep,body.strat-adv #regime,body.strat-adv #alerts,body.strat-adv #report{display:none!important}
@@ -5101,7 +5101,8 @@ async function accumSave(s, m, p, px, card) {
 }
 /* ---------- مود Pre Market (أمريكي بس): أعلى سيولة قبل الفتح، A للي عليه خبر وB للي مفيش عليه ----------
    القايمة والتقدير من السيرفر (premarket.py). وقبل الفتح الصفحة بتجيب أسعار وسيولة أحدث من نفس المصدر بنفس الطلب المكتوب في الملف (bh-pre.js) */
-const PRE = {};   /* {at, busy, file, date, stocks, priceAt, live, miss} */
+const PRE = {};   /* {at, busy, file, date, stocks, priceAt, live, miss, starts} */
+const PRE_MS = 2 * 60e3;   /* قبل الفتح القراية كل دقيقتين، عشان الحركة تبان وهي لسه بادئة */
 const PRE_SRC = "https://scanner.tradingview.com/america/scan";
 const preOpen = () => { const c = BHSession.clock("US"); return BHSession.isSession("US", c.date) && c.min >= 240 && c.min < 585; };   /* لحد 9:45: المصدر متأخر ربع ساعة */
 const preRules = () => { const R = PRE.file?.rules || {}; return isEG()
@@ -5117,7 +5118,9 @@ async function preLoad(force) {
   const day = BHSession.clock("US").date;
   if (f && preOpen() && f.live && f.live.url === PRE_SRC) try {
     const j = await fetch(PRE_SRC, { method: "POST", body: JSON.stringify(f.live.body), credentials: "omit", referrerPolicy: "origin", signal: AbortSignal.timeout(12000) }).then(r => r.ok ? r.json() : null);
-    rows = BHPre.pool((j?.data || []).map(x => Object.fromEntries(f.live.body.columns.map((c, i) => [c, x.d[i]]))), day, f.rules);
+    const raw = (j?.data || []).map(x => Object.fromEntries(f.live.body.columns.map((c, i) => [c, x.d[i]])));
+    rows = BHPre.pool(raw, day, f.rules);
+    if (raw.length) PRE.starts = BHPre.starts(PRE.starts, raw, day, Date.now() - (f.delayMin || 15) * 60e3);
   } catch (e) {}
   const live = !!(rows && rows.length), lag = (f?.delayMin || 15) * 60e3;
   if (f && (live || !PRE.stocks || !PRE.live || PRE.date !== day || Date.parse(f.generated_at) - lag >= PRE.priceAt))
@@ -5128,7 +5131,7 @@ async function preLoad(force) {
 }
 /* 9:30 نيويورك لليوم ده: آخر وقت ممكن لسعر ما قبل الفتح */
 const preEnd = d => { for (const z of [4, 5]) { const t = Date.parse(d + "T00:00:00Z") + (570 + z * 60) * 60e3; if (BHSession.clock("US", t).min === 570) return t; } return Date.now(); };
-setInterval(() => { if (STRAT === "pre" && !isEG() && preOpen() && document.visibilityState === "visible" && Date.now() - (PRE.at || 0) >= AUTO_MS) preLoad(); }, 30e3);
+setInterval(() => { if (STRAT === "pre" && !isEG() && preOpen() && document.visibilityState === "visible" && Date.now() - (PRE.at || 0) >= PRE_MS) preLoad(); }, 30e3);
 const preRows = () => { const c = cfg(), f = { min: c.min, max: c.max, dollar: c.dv, rel: n($("preRel").value) || 0, news: $("preNews").value, chg: $("preChg").value }; return PRE.stocks ? BHPre.list(PRE.stocks, f, PRE.file.rules) : []; };
 const preClear = () => { try { const o = filtAll(); delete o[filtKey]; localStorage.setItem("bh.filt", JSON.stringify(o)); } catch (e) {} filtKey = ""; bandDefault(); render(); };
 /* حدود السعر فوق القايمة: شرايح جاهزة بدوسة، و«حدود تانية» بتفتح خانتين أقل وأعلى سعر في الفلاتر */
@@ -5195,6 +5198,23 @@ function preCard(s) {
     ${hot ? `<p class="actags"><span class="chip good">${L("سيولة أعلى من العادي", "Unusual volume")}</span></p>` : ""}${preNews(s)}${prePlan(s)}
     <div class="dayform"><button type="button" data-preone="${esc(s.t)}">${L("حلّل", "Analyze")}</button><a class="tvl" href="${tvLink(s.t, "US", "5")}" target="_blank" rel="noopener">${L("افتح على TradingView", "Open in TradingView")}</a></div></article>`;
 }
+/* حركات لسه بادئة (BHPre.starts): الصفحة بتقارن كل قراية باللي قبلها، فلازم تفضل مفتوحة */
+function preStarts() {
+  const S = PRE.starts, T = BHPre.START_TEST, R = BHPre.START; if (!preOpen() || PRE.date !== BHSession.clock("US").date) return "";
+  const c = cfg(), pc = v => `<bdi dir="ltr">${pct2(v)}</bdi>`, usd = v => `<bdi dir="ltr">$${f2(v)}</bdi>`;
+  const xs = PRE.live && S ? BHPre.startList(S, PRE.priceAt, { min: c.min, max: c.max }).slice(0, 8) : [];
+  const news = t => { const g = PRE.stocks.find(x => x.t === t)?.grade; return g === "A" ? L("عليه خبر", "News: yes") : g === "B" ? L("مفيش عليه خبر", "News: none found") : L("أخباره لسه ما اتأكدتش", "News: not confirmed yet"); };
+  const tag = { on: ["", L("لسه قريب من أول الحركة", "Still near the start")], late: ["warn", L("جري بعيد، الدخول متأخر", "Already ran, late to enter")], faded: ["", L("رجع عن الحركة", "Gave the move back")] };
+  const row = x => `<div class="prst" data-prestart="${x.st}"><div><b><bdi>${esc(x.t)}</bdi></b> <span class="num">${usd(x.last)}</span> <span class="num ${x.chg >= 0 ? "up" : "down"}">${pc(x.chg)}</span> <span class="chip ${tag[x.st][0]}">${tag[x.st][1]}</span></div>
+    <p class="small">${L(`نط من ${usd(x.from)} لـ${usd(x.price)} في حوالي ${x.mins} ${x.mins > 10 ? "دقيقة" : "دقايق"}، والحركة بانت ${dayTxt(x.at)}. من ساعتها ${pc(x.run)}. ${news(x.t)}.`, `Jumped from ${usd(x.from)} to ${usd(x.price)} in about ${x.mins} minutes, seen at ${dayTxt(x.at)}. Since then ${pc(x.run)}. ${news(x.t)}.`)} <button type="button" class="linkb" data-preone="${esc(x.t)}">${L("حلّل", "Analyze")}</button></p></div>`;
+  const say = !PRE.live || !S ? L("الأسعار المباشرة ما وصلتش، فمش قادرين نشوف الحركات الجديدة دلوقتي.", "Live prices did not arrive, so new moves can't be seen right now.")
+    : !S.ready ? L("بدأنا نراقب. سيب الصفحة مفتوحة حوالي 5 دقايق عشان نقارن الأسعار ببعض.", "Watching has started. Keep the page open for about 5 minutes so prices can be compared.")
+    : L("مفيش حركة جديدة في آخر ساعة جوه حدود السعر اللي اخترتها.", "No new move in the last hour inside your price limits.");
+  return `<div class="prsts" data-prestarts="${!PRE.live || !S ? "off" : S.ready ? "on" : "wait"}"><h3 class="prh">${L("حركات لسه بادئة", "Moves just starting")} <small>(${xs.length})</small></h3>
+    <p class="small">${L(`سهم نط ${R.jump}% أو أكتر في حوالي ربع ساعة، وعليه ${R.minDollar / 1e3} ألف$ تداول جديد. الأسعار متأخرة ربع ساعة، فاللي بتشوفه بدأ من ربع ساعة على الأقل.`, `A stock that jumped ${R.jump}% or more in about 15 minutes on $${R.minDollar / 1e3}K of new trading. Prices are 15 minutes late, so what you see began at least 15 minutes ago.`)}</p>
+    <p class="softnote" data-prestartnote><b>${L("الدخول مع أول الحركة خسر في الاختبار.", "Entering at the start of the move lost money in testing.")}</b> ${L(`اللي اشترى فوراً: ${pc(T.now.net)} في الصفقة في المتوسط (${T.now.n} صفقة، كسب منها ${T.now.win}%، بعد تكاليف متقدّرة). واللي اتأخر ربع ساعة: ${pc(T.late.net)}. القسم ده عشان تتابع وتعرف إنت بدري ولا متأخر، ومش إشارة شراء.`, `Buying at once: ${pc(T.now.net)} a trade on average (${T.now.n} trades, ${T.now.win}% won, after estimated costs). Buying 15 minutes late: ${pc(T.late.net)}. This section is for following moves and seeing whether you are early or late; it is not a buy signal.`)}</p>
+    ${xs.length ? xs.map(row).join("") : `<p class="small">${say}</p>`}</div>`;
+}
 function preHTML() {
   const head = x => `<section class="hawk"><h2>${L("أعلى سيولة قبل الفتح", "Highest pre-market liquidity")}<small>${x}</small></h2>`, box = (b, t) => `<div class="empty"><b>${b}</b>${t}</div></section>`;
   if (isEG()) return head("") + `<div data-preoff>${box(L("المود ده على السوق الأمريكي بس", "This mode covers the US market only"), L("البورصة المصرية مفيهاش تداول قبل الفتح. حوّل السوق لـ US.Market.", "The Egyptian exchange has no pre-market trading. Switch to US.Market.")).replace("</section>", "")}</div></section>`;
@@ -5206,7 +5226,7 @@ function preHTML() {
   const part = (g, t) => { const x = rows.filter(s => (s.grade || null) === g); return x.length ? `<h3 class="prh"><span class="grade ${g || "C"}">${g || L("؟", "?")}</span> ${t} <small>(${x.length})</small></h3>${x.map(preCard).join("")}` : ""; };
   /* الوقت جوه div: .hawk>.small بتنزل لآخر اللستة، وده لازم يبان فوق */
   return head(L(`${rows.filter(s => s.grade === "A").length} عليه خبر · ${rows.filter(s => s.grade === "B").length} من غير خبر`, `${rows.filter(s => s.grade === "A").length} with news · ${rows.filter(s => s.grade === "B").length} without`))
-    + `<p class="softnote">${L("A معناها إن فيه خبر، والخبر ممكن يكون سلبي. للدراسة بس، ومش توصية بالشراء أو البيع.", "A means there is news, and the news can be negative. For study only, not a recommendation to buy or sell.")}</p>` + `<div>${old}${when}</div>` + prePlanNote() + preBar()
+    + `<p class="softnote">${L("A معناها إن فيه خبر، والخبر ممكن يكون سلبي. للدراسة بس، ومش توصية بالشراء أو البيع.", "A means there is news, and the news can be negative. For study only, not a recommendation to buy or sell.")}</p>` + `<div>${old}${when}</div>` + preStarts() + prePlanNote() + preBar()
     + (rows.length ? part("A", L("عليه خبر", "Has news")) + part(null, L("أخباره لسه مش مؤكدة", "News not confirmed yet")) + part("B", L("من غير خبر", "No news")) : box(L("مفيش سهم عدّى الفلتر", "No stock passes the filter"), "").replace("</section>", "")) + "</section>";
 }
 function openMoveCard(r) {
