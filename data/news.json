@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T10:48:09Z",
+ "generated_at": "2027-01-01T11:04:53Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T10:48:09Z"
+  "fetchedAt": "2027-01-01T11:04:53Z"
  },
- "updated": "2027-01-01T05:48:09.624295-05:00",
+ "updated": "2027-01-01T06:04:53.414285-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -86,12 +86,33 @@
    "note": "no news in the last 7 days",
    "name": "Fastenal Company"
   },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
+  },
   "KIM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "BUD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Anheuser-Busch InBev SA/NV"
   },
   "KO": {
    "items": [
@@ -151,41 +172,6 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "BUD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Anheuser-Busch InBev SA/NV"
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
   "VRTX": {
    "items": [
     {
@@ -210,6 +196,34 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "PAYX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Paychex, Inc."
+  },
   "SAP": {
    "items": [],
    "count": 0,
@@ -223,6 +237,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
   },
   "NWSA": {
    "items": [
@@ -285,19 +306,12 @@
    "note": "no news in the last 7 days",
    "name": "Columbia Banking System, Inc."
   },
-  "OGE": {
+  "NBIX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "PAYX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
+   "name": "Neurocrine Biosciences, Inc."
   },
   "EPD": {
    "items": [],
@@ -305,13 +319,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Enterprise Products Partners L.P."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
   },
   "LIND": {
    "items": [],
@@ -326,13 +333,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Canadian Natural Resources Limited"
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
   },
   "OKE": {
    "items": [
@@ -358,12 +358,31 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
+  "ZBH": {
+   "items": [
+    {
+     "at": "2026-12-28T19:05:01+00:00",
+     "headline": "3 Takeaways on Zimmer Biomet's Costs, Margins, and Outlook",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/3-takeaways-zimmer-biomets-costs-margins-and-outlook",
+     "brief": "Key PointsZimmer Biomet raised full-year organic sales growth guidance to 3% to 3.5%.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي عن زيمر بايومت بيقول إن الشركة رفعت توقعها لنمو المبيعات في السنة كلها لـ3% إلى 3.5%. ده إيجابي، بس المقال تلخيص ومش إعلان جديد من الشركة.",
+      "why_en": "An analysis piece says Zimmer Biomet raised its full-year organic sales growth guidance to 3% to 3.5%. That is positive, but the piece is a recap, not a new company announcement.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "more_ar": "المقال بيراجع تكاليف زيمر بايومت وهوامش ربحها وتوقعاتها. أهم نقطة في الملخص إن الشركة رفعت توقعها للنمو العضوي للمبيعات في السنة كلها لـ3% إلى 3.5%. النمو العضوي يعني نمو الشغل نفسه من غير تأثير شراء شركات تانية. رفع التوقعات غالبًا علامة إن الشغل ماشي أحسن من اللي الإدارة كانت شايفاه. الملخص ما قالش التوقع القديم كان كام، ولا الرفع حصل إمتى، ولا تفاصيل التكاليف.",
+      "more_en": "The article reviews Zimmer Biomet's costs, margins and outlook. The main point in the brief is that the company raised its full-year organic sales growth guidance to 3% to 3.5%. Organic growth means growth of the business itself, without the effect of buying other companies. Raising guidance usually signals that business is going better than management had expected. The brief does not give the old guidance, say when it was raised, or give details on costs.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T19:05:01+00:00",
+   "note": null,
+   "name": "Zimmer Biomet Holdings, Inc."
   },
   "DOC": {
    "items": [],
@@ -372,19 +391,33 @@
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
   },
-  "VNOM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viper Energy, Inc."
-  },
   "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
+  },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "VNOM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viper Energy, Inc."
   },
   "GILD": {
    "items": [
@@ -410,12 +443,12 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "WMB": {
+  "ECL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
+   "name": "Ecolab Inc."
   },
   "CHD": {
    "items": [],
@@ -438,13 +471,6 @@
    "note": "no news in the last 7 days",
    "name": "TE Connectivity plc"
   },
-  "ECL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
-  },
   "HLT": {
    "items": [],
    "count": 0,
@@ -466,19 +492,19 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
-  "SN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SharkNinja, Inc."
-  },
   "BALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Ball Corporation"
+  },
+  "SN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SharkNinja, Inc."
   },
   "UDR": {
    "items": [],
@@ -1057,6 +1083,12 @@
      "link": "https://finance.yahoo.com/markets/stocks/articles/heres-why-alaska-air-group-220002403.html"
     },
     {
+     "at": "2027-01-01T10:55:00+00:00",
+     "headline": "The West Coast Welcomes 2027: New Year's at the Needle",
+     "source": "PR Newswire",
+     "link": "https://finance.yahoo.com/media-advertising/articles/west-coast-welcomes-2027-years-105500949.html"
+    },
+    {
      "at": "2026-12-29T14:31:00+00:00",
      "headline": "Should Investors Hold JetBlue Despite Its Higher Valuation?",
      "source": "Zacks",
@@ -1069,8 +1101,8 @@
      "link": "https://finance.yahoo.com/markets/stocks/articles/cruise-line-airline-stocks-fall-101526011.html"
     }
    ],
-   "count": 4,
-   "newest": "2026-12-31T17:39:36+00:00",
+   "count": 5,
+   "newest": "2027-01-01T10:55:00+00:00",
    "note": null,
    "name": "Alaska Air Group, Inc.",
    "sec": []
@@ -3952,7 +3984,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T10:53:20Z"
+   "checked": "2027-01-01T11:08:51Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4128,7 +4160,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T10:53:21Z"
+   "checked": "2027-01-01T11:08:51Z"
   }
  }
 }
