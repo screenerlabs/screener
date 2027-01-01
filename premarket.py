@@ -20,6 +20,7 @@ import urllib.request
 import bh_session as S
 import news_feed as N
 import news_ratings
+import premarket_plan
 
 ET = S.TZ["US"]
 FILE = os.path.join("data", "api", "premarket.json")
@@ -190,6 +191,10 @@ def main(argv=None):
     if not out:
         print("::notice::premarket: لسه مفيش سهم عدّى حد السيولة النهارده")
         return 0
+    try:
+        premarket_plan.add(out["stocks"] + out["more"], old, dt.datetime.now(S.UTC))
+    except Exception as e:          # الخطة إضافة: غلطة فيها ما توقفش القايمة والأخبار
+        print("::warning::premarket plan: %s" % str(e)[:120])
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, allow_nan=False)

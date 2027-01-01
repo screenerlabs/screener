@@ -298,7 +298,7 @@ try {
     const of = t => [...document.querySelectorAll('#list .prb')].find(c => c.querySelector('.tk .tk').textContent === t)?.querySelector('[data-preplan]');
     return { a: of('PREA')?.dataset.preplan, q: of('PREQ')?.dataset.preplan, b: of('PREB')?.dataset.preplan, nums: [...(of('PREB')?.querySelectorAll('.num') || [])].map(x => x.textContent).join(' '), note: !!document.querySelector('#list [data-preplannote]') };
   });
-  ok(!pp.errs.length && plan && plan.a === 'news' && plan.q === 'unsure' && plan.b === 'ok' && plan.nums === '$18.01 $17.11 $19.81 27' && plan.note, `the pre-market plan shows before the open, and not on an offering or unconfirmed news (${JSON.stringify(plan)} ${pp.errs[0] || ''})`);
+  ok(!pp.errs.length && plan && plan.a === 'news' && plan.q === 'unsure' && plan.b === 'ok' && plan.nums === '$15.68 $15.36 $16.32 31' && plan.note, `the pre-market plan shows before the open, and not on an offering or unconfirmed news (${JSON.stringify(plan)} ${pp.errs[0] || ''})`);
   await pp.ctx.close();
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);

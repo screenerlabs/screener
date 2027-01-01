@@ -7,6 +7,7 @@ import unittest
 from unittest import mock
 
 import premarket as P
+import premarket_plan as PP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOW = dt.datetime(2026, 12, 31, 13, 30, tzinfo=dt.timezone.utc)      # 08:30 نيويورك
@@ -128,8 +129,8 @@ class Filter(unittest.TestCase):
 
 
 class Plan(unittest.TestCase):
-    """خطة قبل الفتح في bh-pre.js: كسر أعلى سعر، ستوب 5%، هدف ضعف المخاطرة، ومفيش خطة من غير أخبار مؤكدة."""
-    BASE = {"t": "AA", "price": 5.5, "high": 6, "chg": 10, "grade": "A"}
+    """خطة قبل الفتح في bh-pre.js: شراء عند الدعم، ستوب تحته، هدف ضعف المخاطرة، ومفيش خطة من غير أخبار مؤكدة."""
+    BASE = {"t": "AA", "price": 11, "high": 12, "chg": 10, "grade": "A", "sup": {"top": 10, "bot": 9.8, "tf": ["5m", "D"]}}
 
     def run_js(self, *cases):
         js = "const B=require('./bh-pre.js'),D=require('./bh-day.js');console.log(JSON.stringify(%s.map(c=>B.plan(c[0],c[1],c[2],D))))" % json.dumps(cases)
@@ -137,16 +138,62 @@ class Plan(unittest.TestCase):
 
     def test_numbers(self):
         p = self.run_js([self.BASE, 500, False])[0]["plan"]
-        self.assertEqual((p["entry"], p["stop"], p["target"], p["limit"], p["shares"]), (6.01, 5.71, 6.61, 6.07, 83))
+        self.assertEqual((p["entry"], p["stop"], p["target"], p["shares"], p["away"]), (10, 9.75, 10.5, 50, 9.1))
         self.assertLessEqual(p["shares"] * (p["entry"] - p["stop"]), 25)
         self.assertLessEqual(p["value"], 500)
 
     def test_when_there_is_no_plan(self):
-        b = self.BASE
-        got = self.run_js([b, 200, False], [b, 419, False], [b, 420, False], [b, 550, False], [b, 551, False], [b, 570, False], [b, 500, True],
-                          [{**b, "grade": None}, 500, False], [{**b, "chg": 4.9}, 500, False], [{**b, "price": 1.9}, 500, False],
-                          [{**b, "price": 21, "high": 22}, 500, False], [{**b, "high": None}, 500, False])
-        self.assertEqual([x.get("why", "plan") for x in got], ["closed", "early", "plan", "plan", "late", "closed", "news", "unsure", "chg", "price", "price", "data"])
+        b, sup = self.BASE, self.BASE["sup"]
+        got = self.run_js([b, 200, False], [b, 419, False], [b, 420, False], [b, 550, False], [{**b, "sup": None}, 551, False], [b, 500, True],
+                          [{**b, "grade": None}, 500, False], [{**b, "chg": 4.9}, 500, False], [{**b, "price": 1.9}, 500, False], [{**b, "price": 21}, 500, False],
+                          [{**b, "sup": None}, 500, False], [{**b, "price": 9.7}, 500, False], [{**b, "sup": {**sup, "bot": 8.9}}, 500, False])
+        self.assertEqual([x.get("why", "plan") for x in got], ["closed", "early", "plan", "plan", "late", "news", "unsure", "chg", "price", "price", "nosup", "broken", "wide"])
+
+    def test_after_the_entry_time_the_numbers_stay_for_an_open_trade(self):
+        late, at = self.run_js([{**self.BASE, "price": 9}, 700, True], [{**self.BASE, "price": 9.9}, 500, False])
+        self.assertEqual((late["late"], late["plan"]["stop"]), (True, 9.75))
+        self.assertTrue(at["at"])
+
+
+class Support(unittest.TestCase):
+    """premarket_plan.py: أقوى دعم من الشموع اللي قفلت بس."""
+    DAY = dt.date(2026, 12, 31)
+
+    def bars(self, d, start, lows):
+        t0 = dt.datetime.combine(d, dt.time(0), P.ET) + dt.timedelta(minutes=start)
+        return [(t0 + dt.timedelta(minutes=5 * i), x + 0.1, x + 0.2, x, x + 0.1) for i, x in enumerate(lows)]
+
+    def setUp(self):
+        dip = [14, 13, 12, 11, 10, 11, 12, 13, 14, 14.1] * 7 + [14.1] * 8       # قاع عند 10 كل شوية في الجلسات اللي فاتت
+        self.hist = [b for d in (28, 29, 30) for b in self.bars(dt.date(2026, 12, d), 570, dip)]
+        self.pre = self.bars(self.DAY, 240, [11 + 0.01 * i for i in range(50)])
+        self.now = dt.datetime.combine(self.DAY, dt.time(7, 30), P.ET)
+
+    def test_finds_the_shared_level_under_the_price(self):
+        z = PP.level(self.hist + self.pre, [], self.now)
+        self.assertEqual(z["bot"], 10)
+        self.assertGreaterEqual(len(z["tf"]), 2)
+        self.assertLess(z["top"], 12)
+
+    def test_bars_that_have_not_closed_are_not_used(self):
+        late = self.bars(self.DAY, 450, [1.0])          # شمعة 7:30 لسه مفتوحة
+        self.assertEqual(PP.level(self.hist + self.pre + late, [], self.now), PP.level(self.hist + self.pre, [], self.now))
+        self.assertIsNone(PP.level(self.hist + self.pre[:19], [], self.now))
+
+    def test_kept_when_the_source_fails_and_after_the_entry_time(self):
+        sup, old = {"top": 10}, {"dataSession": {"date": "2026-12-31"}, "stocks": [{"t": "AA", "sup": {"top": 10}}], "more": []}
+        new = lambda: [{"t": "AA", "price": 11.5, "chg": 9}]
+        down = lambda ts: (_ for _ in ()).throw(OSError("down"))
+        for now, get in ((self.now, down), (self.now + dt.timedelta(hours=3), None)):
+            s = new()
+            PP.add(s, old, now, get)
+            self.assertEqual(s[0]["sup"], sup)
+        s = new()
+        PP.add(s, {**old, "dataSession": {"date": "2026-12-30"}}, self.now, down)
+        self.assertNotIn("sup", s[0])
+        s = new()
+        PP.add(s, old, self.now, lambda ts: {"AA": (self.hist + self.pre, [])})
+        self.assertEqual(s[0]["sup"]["bot"], 10)
 
 
 class File(unittest.TestCase):

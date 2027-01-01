@@ -99,7 +99,10 @@ _rows = [{"name": t, "description": t + " Fixture Holdings International", "type
           "premarket_high": px * 1.2, "premarket_low": px, "average_volume_10d_calc": 1e6, "premarket_time": _open.timestamp()} for t, px, v in (("PREA", 5.0, 2_181_819), ("PREB", 15.0, 400_000), ("PREQ", 9.0, 900_000), ("PRED", 30.0, 100_000))]
 _news = {"PREA": {"items": [{"headline": "PREA wins contract <b>worth $40 million</b>", "at": _open.isoformat(), "source": "Reuters", "link": "https://example.com/a"}],
                   "sec": [{"form": "424B5", "filed": str(_open.date()), "at": _open.isoformat(), "url": "https://example.com/s"}]}, "PREB": {"items": []}, "PRED": {"items": []}, "PREQ": {"items": [], "failed": True}}
-json.dump(premarket.build(_rows, _open, lambda ps, start: _news), open(os.path.join(api, "premarket.json"), "w"))
+_pre = premarket.build(_rows, _open, lambda ps, start: _news)
+for _s in _pre["stocks"]:
+    _s["sup"] = {"top": round(_s["price"] * 0.95, 4), "bot": round(_s["price"] * 0.94, 4), "tf": ["30m", "1h", "D"], "at": _pre["generated_at"]}   # الخطة (premarket_plan.py)
+json.dump(_pre, open(os.path.join(api, "premarket.json"), "w"))
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
 # باقي السوق المصري (egx_screener.off_board): سهم بره اللوحة لازم «حلّل» يفتحه

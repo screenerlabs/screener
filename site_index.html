@@ -5156,29 +5156,36 @@ const preAt = m => `<bdi>${cairoAt(preEnd(PRE.date) - (570 - m) * 60e3)}</bdi>`;
 /* خبر بيوقف الخطة: طرح أو إفلاس أو قضية أو شطب، أو استحواذ (السعر بيقف عند سعر العرض) */
 const preBad = s => (s.items || []).slice(0, s.fresh || 0).some(x => ["bankruptcy", "offering", "legal", "merger"].includes(newsKind({ title: String(x.headline) })) || DL_HEAD.test(x.headline))
   || (s.sec || []).some(x => /^(424B|S-1|S-3|F-1|F-3|FWP|25)/i.test(x.form || "") || /\b(1\.03|3\.01)\b/.test(String(x.items || ""))) || !!delistOf(s.t, "US");
-const preOn = () => { const c = BHSession.clock("US"); return PRE.date === c.date && BHSession.isSession("US", c.date) && c.min >= 240 && c.min < 570; };
+const preOn = () => { const c = BHSession.clock("US"); return PRE.date === c.date && BHSession.isSession("US", c.date) && c.min >= 240 && c.min < BHSession.closeMin("US", c.date); };
+const PRE_TF = { "5m": ["5 دقايق", "5-minute"], "30m": ["30 دقيقة", "30-minute"], "1h": ["ساعة", "1-hour"], D: ["يومي", "daily"], W: ["أسبوعي", "weekly"] };
 function prePlan(s) {
   if (!preOn()) return "";
-  const P = BHPre.PLAN, x = Date.now() - PRE.priceAt > 25 * 60e3 ? { why: "stale" } : BHPre.plan(s, BHSession.clock("US").min, preBad(s), BHDay), p = x.plan;
-  if (!p) return `<p class="small prn" data-preplan="${x.why}"><b>${L("مفيش خطة دخول:", "No entry plan:")}</b> ${{
-    stale: L("الأسعار أقدم من 25 دقيقة. دوس «حدّث القايمة».", "the prices are more than 25 minutes old. Tap “Refresh the list”."),
-    late: L(`فات وقت الدخول (${preAt(P.to)} بتوقيت القاهرة).`, `the entry time has passed (${preAt(P.to)} Cairo).`),
+  const P = BHPre.PLAN, min = BHSession.clock("US").min, late = min > P.to, old = !late && (Date.now() - PRE.priceAt > 25 * 60e3 || s.sup && Date.now() - Date.parse(s.sup.at) > 90 * 60e3);
+  const x = old ? { why: "stale" } : BHPre.plan(s, min, preBad(s), BHDay), p = x.plan;
+  if (!p) return x.why === "late" ? "" : `<p class="small prn" data-preplan="${x.why}"><b>${L("مفيش خطة دخول:", "No entry plan:")}</b> ${{
+    stale: L("الأسعار أو مستوى الدعم مش محدّثين. دوس «حدّث القايمة».", "the prices or the support level are out of date. Tap “Refresh the list”."),
     early: L(`الخطة بتظهر من ${preAt(P.from)} بتوقيت القاهرة، لما يبقى فيه تداول كفاية.`, `plans appear from ${preAt(P.from)} Cairo, once there is enough trading.`),
     price: L(`الخطة للأسهم من ${P.minPrice}$ لـ${P.maxPrice}$ بس.`, `plans cover $${P.minPrice} to $${P.maxPrice} stocks only.`),
     chg: L(`السهم مش طالع ${P.minChg}% أو أكتر.`, `the stock is not up ${P.minChg}% or more.`),
     news: L("عليه خبر أو إفصاح عن طرح أسهم أو إفلاس أو قضية أو شطب أو استحواذ.", "it has news or a filing on an offering, bankruptcy, legal case, delisting or takeover."),
-    unsure: L("أخباره لسه مش مؤكدة، وممكن يكون عليه خبر سلبي.", "its news is not confirmed yet, and there may be bad news.")
+    unsure: L("أخباره لسه مش مؤكدة، وممكن يكون عليه خبر سلبي.", "its news is not confirmed yet, and there may be bad news."),
+    nosup: L("مفيش دعم واضح قريب تحت السعر، أو لسه ما اتحسبش.", "there is no clear support close under the price, or it has not been worked out yet."),
+    broken: L("السعر نزل تحت الدعم.", "the price has fallen through the support."),
+    wide: L(`الستوب تحت الدعم أبعد من ${P.maxStop * 100}%.`, `the stop under the support is more than ${P.maxStop * 100}% away.`)
   }[x.why] || L("أرقام السهم ناقصة.", "the stock's figures are incomplete.")}</p>`;
-  const cell = (k, v, c = "") => `<div><small>${k}</small><span class="num ${c}" dir="ltr">${v}</span></div>`;
-  return `<div class="prplan" data-preplan="ok"><p class="small prn"><b>${L("خطة قبل الفتح، للدراسة بس", "Pre-market plan, for study only")}</b></p>
-    <div class="keys">${cell(L("دخول لو كسر", "Entry on a break of"), "$" + f2(p.entry))}${cell(L("ستوب", "Stop"), "$" + f2(p.stop), "down")}${cell(L("هدف", "Target"), "$" + f2(p.target), "up")}${cell(L("عدد الأسهم", "Shares"), shN(p.shares))}</div>
-    <p class="small prn">${L(`الدخول فوق أعلى سعر قبل الفتح بسنت، وبعيد ${p.away}% عن آخر سعر. ما تدخلش فوق <bdi dir="ltr">$${f2(p.limit)}</bdi>. الخسارة عند الستوب حوالي <bdi dir="ltr">$${f2(p.loss)}</bdi> والمكسب عند الهدف حوالي <bdi dir="ltr">$${f2(p.profit)}</bdi> بعد العمولة، ومن غير حساب فرق سعر البيع والشراء.`, `The entry is one cent above the pre-market high, ${p.away}% from the last price. Do not enter above $${f2(p.limit)}. About $${f2(p.loss)} lost at the stop and $${f2(p.profit)} made at the target after commission, before the bid/ask spread.`)}</p></div>`;
+  const cell = (k, v, c = "") => `<div><small>${k}</small><span class="num ${c}" dir="ltr">${v}</span></div>`, usd = v => `<bdi dir="ltr">$${f2(v)}</bdi>`;
+  const say = x.late ? L("وقت الدخول خلص. الأرقام دي للي دخل بس.", "The entry time is over. These numbers are only for a trade already opened.")
+    : x.at ? L("السعر وصل للدعم. الدخول بسعر الدعم أو أقل بس.", "The price is at the support. Enter at the support price or lower only.")
+    : L(`استنى السعر ينزل ${p.away}% لحد الدعم، وما تشتريش أعلى منه.`, `Wait for the price to fall ${p.away}% to the support, and do not buy above it.`);
+  return `<div class="prplan" data-preplan="${x.late ? "late" : "ok"}"><p class="small prn"><b>${L("خطة قبل الفتح عند أقوى دعم، للدراسة بس", "Pre-market plan at the strongest support, for study only")}</b></p>
+    <div class="keys">${cell(L("دخول عند الدعم", "Entry at support"), "$" + f2(p.entry))}${cell(L("ستوب", "Stop"), "$" + f2(p.stop), "down")}${cell(L("هدف", "Target"), "$" + f2(p.target), "up")}${cell(L("عدد الأسهم", "Shares"), shN(p.shares))}</div>
+    <p class="small prn">${say} ${L("الدعم باين على فريم:", "The support shows on:")} ${p.tf.map(t => L(...PRE_TF[t])).join(L("، ", ", "))}. ${L(`الخسارة عند الستوب حوالي ${usd(p.loss)} والمكسب عند الهدف حوالي ${usd(p.profit)} بعد العمولة، ومن غير حساب فرق سعر البيع والشراء.`, `About ${usd(p.loss)} lost at the stop and ${usd(p.profit)} made at the target after commission, before the bid/ask spread.`)}</p></div>`;
 }
 /* فوق القايمة مرة واحدة: نتيجة الاختبار والمواعيد وطريقة الأوامر */
 function prePlanNote() {
   if (!preOn()) return "";
-  const T = BHPre.TEST, P = BHPre.PLAN, net = `<bdi dir="ltr">$${Math.abs(T.net).toFixed(1)}</bdi>`;
-  return `<div class="softnote" data-preplannote><b>${L("خطة قبل الفتح خسرت في الاختبار.", "The pre-market plan lost money in testing.")}</b> ${L(`جرّبناها على ${T.n} صفقة في آخر ${T.days} يوم تداول: كسب منها ${T.win}%، ومتوسط الخسارة ${net} في الصفقة بعد تكاليف متقدّرة. اتعلّم منها على الورق، ومش بفلوس حقيقية.`, `We ran it on ${T.n} trades over the last ${T.days} trading days: ${T.win}% won, and it lost ${net} a trade on average after estimated costs. Study it on paper, not with real money.`)}<br>${L(`الدخول من ${preAt(P.from)} لـ${preAt(P.to)} بتوقيت القاهرة، والخروج قبل ${preAt(P.exit)} حتى لو السعر ما وصلش للستوب ولا الهدف. الأسعار متأخرة 15 دقيقة، فراجع السعر عند البروكر الأول. أمر الستوب العادي ممكن ما يشتغلش قبل الفتح، فاسأل البروكر بتاعك.`, `Entry from ${preAt(P.from)} to ${preAt(P.to)} Cairo time, and out before ${preAt(P.exit)} even if neither the stop nor the target was reached. Prices are 15 minutes late, so check your broker's price first. A plain stop order may not trigger before the open, so ask your broker.`)}</div>`;
+  const T = BHPre.TEST, P = BHPre.PLAN, end = preAt(BHSession.closeMin("US", PRE.date) - 5), net = `<bdi dir="ltr">$${Math.abs(T.net).toFixed(1)}</bdi>`;
+  return `<div class="softnote" data-preplannote><b>${L("خطة قبل الفتح ما كسبتش في الاختبار.", "The pre-market plan did not make money in testing.")}</b> ${L(`جرّبناها على ${T.n} صفقة في آخر ${T.days} يوم تداول: كسب منها ${T.win}%، والنتيجة تعادل تقريباً (خسارة ${net} في الصفقة في المتوسط) بعد تكاليف متقدّرة. اتعلّم منها على الورق، ومش بفلوس حقيقية.`, `We ran it on ${T.n} trades over the last ${T.days} trading days: ${T.win}% won, and it came out about even (${net} lost a trade on average) after estimated costs. Study it on paper, not with real money.`)}<br>${L(`الدخول من ${preAt(P.from)} لـ${preAt(P.to)} بتوقيت القاهرة. لو السعر ما وصلش للستوب ولا الهدف، الإقفال قبل ${end}. المستوى ممكن يتغير لحد آخر وقت دخول، فاكتب أرقامك وقت ما تدخل. الأسعار متأخرة 15 دقيقة، فراجع السعر عند البروكر الأول. أمر الستوب العادي ممكن ما يشتغلش قبل الفتح، فاسأل البروكر بتاعك.`, `Entry from ${preAt(P.from)} to ${preAt(P.to)} Cairo time. If neither the stop nor the target is reached, close before ${end}. The level can change until the entry time ends, so write down your numbers when you enter. Prices are 15 minutes late, so check your broker's price first. A plain stop order may not trigger before the open, so ask your broker.`)}</div>`;
 }
 function preCard(s) {
   const hot = (s.rel || 0) >= (PRE.file?.rules?.hotRel || .05), cell = (k, v) => `<div><small>${k}</small><span class="num" dir="ltr">${v}</span></div>`;
