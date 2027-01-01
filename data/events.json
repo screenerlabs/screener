@@ -1,19 +1,9 @@
 {
- "updated": "2026-12-31T18:00:30.794067-05:00",
+ "updated": "2027-01-01T17:59:47.853263-05:00",
  "boardAsOf": "2026-12-31 16:00 ET — آخر جلسة: الخميس 31 ديسمبر",
  "note": "calendar and measurement only: a scheduled event and how much this name moved around that kind of event in the past. Not a forecast of the outcome.",
  "method": "the move is the absolute change of the first session on or after each past report date, from daily closes; the sample is the number of past reports inside our two years of price data",
  "stocks": {
-  "MPLX": {
-   "earningsNext": "2027-02-02",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 2.02,
-    "medianAbsPct": 2.41
-   }
-  },
   "CB": {
    "earningsNext": "2027-02-02",
    "earningsSource": "Yahoo earnings calendar",
@@ -22,16 +12,6 @@
     "n": 8,
     "avgAbsPct": 1.17,
     "medianAbsPct": 0.66
-   }
-  },
-  "YUM": {
-   "earningsNext": "2027-02-03",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 3.8,
-    "medianAbsPct": 2.75
    }
   },
   "WTRG": {
@@ -44,14 +24,24 @@
     "medianAbsPct": 0.87
    }
   },
-  "KIM": {
-   "earningsNext": "2027-02-11",
+  "MPLX": {
+   "earningsNext": "2027-02-02",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 2.17,
-    "medianAbsPct": 1.75
+    "avgAbsPct": 2.02,
+    "medianAbsPct": 2.41
+   }
+  },
+  "YUM": {
+   "earningsNext": "2027-02-03",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 3.8,
+    "medianAbsPct": 2.75
    }
   },
   "SBRA": {
@@ -62,6 +52,16 @@
     "n": 8,
     "avgAbsPct": 1.26,
     "medianAbsPct": 0.79
+   }
+  },
+  "KIM": {
+   "earningsNext": "2027-02-11",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 2.17,
+    "medianAbsPct": 1.75
    }
   },
   "RPRX": {
@@ -154,16 +154,6 @@
     "medianAbsPct": 0.92
    }
   },
-  "BILL": {
-   "earningsNext": "2027-02-04",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 2.61,
-    "medianAbsPct": 2.46
-   }
-  },
   "LIND": {
    "earningsNext": "2027-02-25",
    "earningsSource": "Yahoo earnings calendar",
@@ -184,16 +174,6 @@
     "medianAbsPct": 0.42
    }
   },
-  "CURB": {
-   "earningsNext": "2027-02-08",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 2.25,
-    "medianAbsPct": 1.62
-   }
-  },
   "DXCM": {
    "earningsNext": "2027-02-11",
    "earningsSource": "Yahoo earnings calendar",
@@ -202,6 +182,26 @@
     "n": 8,
     "avgAbsPct": 1.58,
     "medianAbsPct": 1.18
+   }
+  },
+  "SAP": {
+   "earningsNext": "2027-01-28",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 3.93,
+    "medianAbsPct": 2.09
+   }
+  },
+  "BILL": {
+   "earningsNext": "2027-02-04",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 2.61,
+    "medianAbsPct": 2.46
    }
   },
   "PFGC": {
@@ -224,24 +224,14 @@
     "medianAbsPct": 0.94
    }
   },
-  "PAYX": {
-   "earningsNext": "2027-03-24",
+  "AMH": {
+   "earningsNext": "2027-02-18",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 4.02,
-    "medianAbsPct": 2.47
-   }
-  },
-  "GMAB": {
-   "earningsNext": "2027-02-10",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 3.25,
-    "medianAbsPct": 3.61
+    "avgAbsPct": 1.38,
+    "medianAbsPct": 1.41
    }
   },
   "BMRN": {
@@ -274,6 +264,26 @@
     "medianAbsPct": 1.1
    }
   },
+  "PAYX": {
+   "earningsNext": "2027-03-24",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 4.02,
+    "medianAbsPct": 2.47
+   }
+  },
+  "CNQ": {
+   "earningsNext": "2027-03-04",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 2.25,
+    "medianAbsPct": 1.94
+   }
+  },
   "NBIX": {
    "earningsNext": "2027-02-11",
    "earningsSource": "Yahoo earnings calendar",
@@ -284,14 +294,14 @@
     "medianAbsPct": 0.63
    }
   },
-  "HALO": {
-   "earningsNext": "2027-02-16",
+  "GMAB": {
+   "earningsNext": "2027-02-10",
    "earningsSource": "Yahoo earnings calendar",
    "earningsNote": null,
    "move": {
     "n": 8,
-    "avgAbsPct": 2.35,
-    "medianAbsPct": 1.8
+    "avgAbsPct": 3.25,
+    "medianAbsPct": 3.61
    }
   },
   "SHC": {
@@ -324,6 +334,16 @@
     "medianAbsPct": 9.28
    }
   },
+  "HALO": {
+   "earningsNext": "2027-02-16",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 2.35,
+    "medianAbsPct": 1.8
+   }
+  },
   "OPCH": {
    "earningsNext": "2027-02-23",
    "earningsSource": "Yahoo earnings calendar",
@@ -332,16 +352,6 @@
     "n": 8,
     "avgAbsPct": 7.03,
     "medianAbsPct": 6.37
-   }
-  },
-  "WMB": {
-   "earningsNext": "2027-02-09",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.31,
-    "medianAbsPct": 1.11
    }
   },
   "OGE": {
@@ -372,6 +382,16 @@
     "n": 8,
     "avgAbsPct": 1.59,
     "medianAbsPct": 1.17
+   }
+  },
+  "WMB": {
+   "earningsNext": "2027-02-09",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.31,
+    "medianAbsPct": 1.11
    }
   },
   "ECL": {
@@ -444,6 +464,16 @@
     "medianAbsPct": 2.55
    }
   },
+  "CVE": {
+   "earningsNext": "2027-02-18",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 4.27,
+    "medianAbsPct": 4.33
+   }
+  },
   "INVH": {
    "earningsNext": "2027-02-17",
    "earningsSource": "Yahoo earnings calendar",
@@ -464,16 +494,6 @@
     "medianAbsPct": 2.33
    }
   },
-  "GGG": {
-   "earningsNext": "2027-01-25",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 0.87,
-    "medianAbsPct": 0.57
-   }
-  },
   "ELS": {
    "earningsNext": "2027-01-27",
    "earningsSource": "Yahoo earnings calendar",
@@ -482,26 +502,6 @@
     "n": 8,
     "avgAbsPct": 1.34,
     "medianAbsPct": 1.44
-   }
-  },
-  "COLB": {
-   "earningsNext": "2027-01-21",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 2.1,
-    "medianAbsPct": 2.2
-   }
-  },
-  "CZR": {
-   "earningsNext": "2027-02-16",
-   "earningsSource": "Yahoo earnings calendar",
-   "earningsNote": null,
-   "move": {
-    "n": 8,
-    "avgAbsPct": 1.7,
-    "medianAbsPct": 1.26
    }
   },
   "HOMB": {
@@ -544,6 +544,46 @@
     "medianAbsPct": 0.94
    }
   },
+  "GGG": {
+   "earningsNext": "2027-01-25",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 0.87,
+    "medianAbsPct": 0.57
+   }
+  },
+  "COLB": {
+   "earningsNext": "2027-01-21",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 2.1,
+    "medianAbsPct": 2.2
+   }
+  },
+  "CZR": {
+   "earningsNext": "2027-02-16",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 1.7,
+    "medianAbsPct": 1.26
+   }
+  },
+  "TOST": {
+   "earningsNext": "2027-02-11",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 3.13,
+    "medianAbsPct": 3.17
+   }
+  },
   "WPM": {
    "earningsNext": "2027-03-11",
    "earningsSource": "Yahoo earnings calendar",
@@ -582,6 +622,17 @@
     "n": 8,
     "avgAbsPct": 3.3,
     "medianAbsPct": 3.05
+   }
+  },
+  "CCEP": {
+   "earningsNext": "2027-02-18",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 0,
+    "avgAbsPct": null,
+    "medianAbsPct": null,
+    "note": "too few past reports in our price data"
    }
   },
   "LYV": {
@@ -633,14 +684,77 @@
     "avgAbsPct": 1.06,
     "medianAbsPct": 1.15
    }
+  },
+  "BTSG": {
+   "earningsNext": "2027-02-26",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 8,
+    "avgAbsPct": 9.03,
+    "medianAbsPct": 7.96
+   }
+  },
+  "VOD": {
+   "earningsNext": "2027-05-18",
+   "earningsSource": "Yahoo earnings calendar",
+   "earningsNote": null,
+   "move": {
+    "n": 0,
+    "avgAbsPct": null,
+    "medianAbsPct": null,
+    "note": "too few past reports in our price data"
+   }
   }
  },
  "market": [
+  {
+   "date": "2027-01-07",
+   "event": "U.S. International Trade in Goods and Services, November 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
   {
    "date": "2027-01-26",
    "event": "FOMC decision",
    "kind": "fed",
    "source": "federalreserve.gov"
+  },
+  {
+   "date": "2027-01-28",
+   "event": "GDP (Advance Estimate), 4th Quarter and Year 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-01-28",
+   "event": "Personal Income and Outlays, December 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-02-04",
+   "event": "U.S. International Trade in Goods and Services, December and Annual 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-02-25",
+   "event": "GDP (Second Estimate), 4th Quarter and Year 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-02-25",
+   "event": "Personal Income and Outlays, January 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-03-09",
+   "event": "U.S. International Trade in Goods and Services, January 2027",
+   "kind": "bea",
+   "source": "bea.gov"
   },
   {
    "date": "2027-03-17",
@@ -649,10 +763,64 @@
    "source": "federalreserve.gov"
   },
   {
+   "date": "2027-03-24",
+   "event": "U.S. International Transactions and Investment Position, 4th Quarter and Year 20",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-03-31",
+   "event": "Personal Income and Outlays, February 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-04-06",
+   "event": "U.S. International Trade in Goods and Services, February 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
    "date": "2027-04-28",
    "event": "FOMC decision",
    "kind": "fed",
    "source": "federalreserve.gov"
+  },
+  {
+   "date": "2027-04-29",
+   "event": "GDP (Advance Estimate), 1st Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-04-29",
+   "event": "Personal Income and Outlays, March 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-04-30",
+   "event": "Activities of U.S. Affiliates of Foreign Multinational Enterprises, 2025",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-05-05",
+   "event": "U.S. International Trade in Goods and Services, March 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-05-27",
+   "event": "GDP (Second Estimate) and Corporate Profits, 1st Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-05-27",
+   "event": "Personal Income and Outlays, April 2027",
+   "kind": "bea",
+   "source": "bea.gov"
   },
   {
    "date": "2027-06-09",
@@ -661,10 +829,94 @@
    "source": "federalreserve.gov"
   },
   {
+   "date": "2027-06-09",
+   "event": "U.S. International Trade in Goods and Services, April 2027 and Annual Update",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-06-10",
+   "event": "New Foreign Direct Investment in the United States, 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-06-24",
+   "event": "U.S. International Transactions and Investment Position, 1st Quarter 2027 and An",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-06-25",
+   "event": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Person",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-06-25",
+   "event": "Personal Income and Outlays, May 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-07-07",
+   "event": "U.S. International Trade in Goods and Services, May 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-07-20",
+   "event": "Direct Investment by Country and Industry, 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
    "date": "2027-07-28",
    "event": "FOMC decision",
    "kind": "fed",
    "source": "federalreserve.gov"
+  },
+  {
+   "date": "2027-07-29",
+   "event": "GDP (Advance Estimate), 2nd Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-07-29",
+   "event": "Personal Income and Outlays, June 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-08-05",
+   "event": "U.S. International Trade in Goods and Services, June 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-08-20",
+   "event": "Activities of U.S. Multinational Enterprises, 2025",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-08-25",
+   "event": "GDP (Second Estimate) and Corporate Profits, 2nd Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-08-25",
+   "event": "Personal Income and Outlays, July 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-09-08",
+   "event": "U.S. International Trade in Goods and Services, July 2027",
+   "kind": "bea",
+   "source": "bea.gov"
   },
   {
    "date": "2027-09-15",
@@ -673,21 +925,99 @@
    "source": "federalreserve.gov"
   },
   {
+   "date": "2027-09-22",
+   "event": "U.S. International Transactions and Investment Position, 2nd Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-09-30",
+   "event": "Personal Income and Outlays, August 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-10-06",
+   "event": "U.S. International Trade in Goods and Services, August 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
    "date": "2027-10-27",
    "event": "FOMC decision",
    "kind": "fed",
    "source": "federalreserve.gov"
   },
   {
+   "date": "2027-10-28",
+   "event": "GDP (Advance Estimate), 3rd Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-10-28",
+   "event": "Personal Income and Outlays, September 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-11-04",
+   "event": "U.S. International Trade in Goods and Services, September 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
    "date": "2027-11-17",
    "event": "FOMC decision",
    "kind": "fed",
    "source": "federalreserve.gov"
+  },
+  {
+   "date": "2027-11-24",
+   "event": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-11-24",
+   "event": "Personal Income and Outlays, October 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-12-01",
+   "event": "GDP by County and Personal Income by County, 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-12-07",
+   "event": "U.S. International Trade in Goods and Services, October 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-12-15",
+   "event": "Real Consumer Spending by State and Real Personal Income by State, 2026",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-12-17",
+   "event": "U.S. International Transactions and Investment Position, 3rd Quarter 2027",
+   "kind": "bea",
+   "source": "bea.gov"
+  },
+  {
+   "date": "2027-12-22",
+   "event": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Person",
+   "kind": "bea",
+   "source": "bea.gov"
   }
  ],
  "sources": {
   "fed": "9 upcoming FOMC dates parsed",
-  "bea": "0 upcoming BEA releases parsed",
+  "bea": "43 upcoming BEA releases parsed",
   "bls": "FRED unreachable and BLS blocks server access — CPI and jobs dates unavailable"
  },
  "caveats": {
@@ -696,12 +1026,12 @@
   "egx": "no free source for Egyptian earnings or AGM dates, so EGX carries no event dates",
   "agm": "US annual-meeting dates live inside the DEF 14A proxy as prose and are not parsed, so none are shown"
  },
- "generated_at": "2026-12-31T23:00:30Z",
+ "generated_at": "2027-01-01T22:59:47Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2026-12-31T23:00:30Z"
+  "fetchedAt": "2027-01-01T22:59:47Z"
  }
 }
