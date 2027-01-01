@@ -149,7 +149,7 @@ jobs:
           curl -fsSL "$BASE/data/full.json" -o site/data/full.json || rm -f site/data/full.json
           curl -fsSL "$BASE/data/quick.json" -o site/data/quick.json || rm -f site/data/quick.json
           mkdir -p site/data/api
-          for f in premarket.json scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_advanced.json paper_allA.json; do
+          for f in premarket.json ready.json scan.json scan_preopen.json scan_partial.json extended.json run_status.json paper_top5.json paper_advanced.json paper_allA.json; do
             curl -fsSL "$BASE/data/api/$f" -o "site/data/api/$f" || rm -f "site/data/api/$f"
           done
           mkdir -p site/data/api/egx
@@ -198,6 +198,13 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python premarket.py --site site
+
+      # مود «استعد»: قايمة الجلسة الجاية، مرة واحدة بعد القفل
+      - name: Get Ready list (next session)
+        if: contains(fromJSON('["full","quick","preopen"]'), steps.m.outputs.mode) && steps.m.outputs.ticker == ''
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python getready.py --site site
 
       # مسار النشر الواحد: ملفات التطبيق، فحص النشر، البوابة، حاجز النشر (--strict)، ومنع الرجوع لكوميت أقدم.
       # نفس الخطوة بالحرف في screener.yml وegx.yml — ci/check_workflows.py بيمنع أي نشر من غيرها.

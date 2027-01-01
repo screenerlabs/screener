@@ -267,8 +267,9 @@ try {
   ok(act && /%/.test(act.calc) && !act.done.open && !act.done.still && act.done.row.includes('110.50') && act.left === 0, `the trade closes at the typed price, Arabic digits included (${act && act.calc})`);
   // ---- مود «تجميع» (المصري بس): الكارت بخطته ونتيجة الاختبار مكتوبة عليه، والصفقة الورقية بتتحسب على السعر المكتوب وبتبان في صفقات المود بس ----
   const off = await safeEval(a.p, async () => { __set('mkt', 'US'); __set('stratSel', 'accum'); await new Promise(r => setTimeout(r, 600));
-    return { off: !!document.querySelector('#list [data-accoff]'), n: document.querySelectorAll('#list .acb').length, name: document.getElementById('stratSel').selectedOptions[0].text, lang: document.documentElement.lang }; });
-  ok(off && off.off && !off.n && off.name === 'Accumulation' && off.lang === 'ar', `the accumulation mode keeps its English name in Arabic, shows no US list and says it is Egypt only (${off && off.name})`);
+    const list = document.getElementById('list'), one = list.querySelector('[data-ready]');
+    return { n: list.querySelectorAll('.acb').length, rows: list.querySelectorAll('[data-ready]').length, first: one?.dataset.ready, text: one?.innerText || '', html: !!list.querySelector('.nm b'), test: !!list.querySelector('[data-readytest]') && !list.querySelector('[data-readytest]').getClientRects().length && !!list.querySelector('[data-readysay]')?.innerText.includes('في الاختبار'), log: list.querySelector('[data-readylog]')?.innerText || '', trades: !!document.querySelector('.tab[data-k=trades]'), tab: document.querySelector('.tab[data-k=daccum] .num')?.textContent, name: document.getElementById('stratSel').selectedOptions[0].text, lang: document.documentElement.lang }; });
+  ok(off && !off.n && off.rows === 20 && off.first === 'RDYY' && /نتايج/.test(off.text) && !off.html && off.test && /RDYA/.test(off.log) && !off.trades && off.tab === '20' && off.name === 'استعد' && off.lang === 'ar', `in the US the slot holds Get Ready: 20 names, earnings first, the test result and what happened to the last list (${JSON.stringify(off)})`);
   for (const [mk, lost, sh] of [['EGX', false, 2893]]) {
     const r = await safeEval(a.p, async mk => {
       const wait = ms => new Promise(r => setTimeout(r, ms)), $ = id => document.getElementById(id), list = $('list');
@@ -312,9 +313,22 @@ try {
   const plan = await safeEval(pp.p, async () => {
     __set('mkt', 'US'); __set('stratSel', 'pre'); await new Promise(r => setTimeout(r, 1500));
     const of = t => [...document.querySelectorAll('#list .prb')].find(c => c.querySelector('.tk .tk').textContent === t)?.querySelector('[data-preplan]');
-    return { a: of('PREA')?.dataset.preplan, q: of('PREQ')?.dataset.preplan, b: of('PREB')?.dataset.preplan, nums: [...(of('PREB')?.querySelectorAll('.num') || [])].map(x => x.textContent).join(' '), note: !!document.querySelector('#list [data-preplannote]') };
+    return { a: of('PREA')?.dataset.preplan, q: of('PREQ')?.dataset.preplan, b: of('PREB')?.dataset.preplan, nums: [...(of('PREB')?.querySelectorAll('.num') || [])].map(x => x.textContent).join(' '), note: !!document.querySelector('#list [data-preplannote]'),
+      hid: [...document.querySelectorAll('#list .softnote')].every(e => !e.getClientRects().length), says: !!of('PREB')?.innerText.includes('ما كسبتش في الاختبار') };   // الشرح مخفي زي باقي المودات، ونتيجة الاختبار على الكارت نفسه
   });
-  ok(!pp.errs.length && plan && plan.a === 'news' && plan.q === 'unsure' && plan.b === 'ok' && plan.nums === '$15.68 $15.36 $16.32 31' && plan.note, `the pre-market plan shows before the open, and not on an offering or unconfirmed news (${JSON.stringify(plan)} ${pp.errs[0] || ''})`);
+  ok(!pp.errs.length && plan && plan.a === 'news' && plan.q === 'unsure' && plan.b === 'ok' && plan.nums === '$15.68 $15.36 $16.32 31' && plan.note && plan.hid && plan.says, `the pre-market plan shows before the open, and not on an offering or unconfirmed news (${JSON.stringify(plan)} ${pp.errs[0] || ''})`);
+  // حركات لسه بادئة: قرايتين من المصدر بينهم 6 دقايق، وPREN لسه تحت حد سيولة القايمة. الساعة بتتقدم من غير استنى
+  const st = await safeEval(pp.p, async cols => {
+    const t0 = Date.now(), D0 = Date.now, F0 = window.fetch, at = (px, v) => ({ data: [{ d: cols.map(c => ({ name: 'PREN', description: 'PREN <b>x</b>', type: 'stock', typespecs: ['common'], close: 4, premarket_close: px, premarket_change: (px / 4 - 1) * 100, premarket_volume: v, premarket_high: px, premarket_low: 4, average_volume_10d_calc: 1e6, premarket_time: t0 / 1000 })[c] ?? null) },
+      { d: cols.map(c => ({ name: 'PREB', description: 'PREB', type: 'stock', typespecs: ['common'], close: 15, premarket_close: 15, premarket_change: 1, premarket_volume: 9e5, premarket_high: 15, premarket_low: 15, average_volume_10d_calc: 1e6, premarket_time: t0 / 1000 })[c] ?? null) }] });
+    let feed = at(4.1, 20000); window.fetch = (u, o) => String(u).includes('scanner.tradingview.com') ? Promise.resolve(new Response(JSON.stringify(feed))) : F0(u, o);
+    const q = () => document.querySelector('#list [data-prestarts]'), load = async () => { document.getElementById('scan').click(); await new Promise(r => setTimeout(r, 1200)); };
+    const out = { off: q()?.dataset.prestarts }; await load(); out.wait = q()?.dataset.prestarts;
+    Date.now = () => D0() + 6 * 60e3; feed = at(4.6, 80000); await load();
+    Object.assign(out, { on: q()?.dataset.prestarts, st: q()?.querySelector('[data-prestart]')?.dataset.prestart, text: q()?.querySelector('[data-prestart]')?.innerText || '', note: !!q()?.querySelector('[data-prestartnote]'), hid: !q()?.querySelector('[data-prestartnote]')?.getClientRects().length, says: !!q()?.innerText.includes('خسر في الاختبار') });
+    Date.now = D0; window.fetch = F0; return out;
+  }, pf.live.body.columns);
+  ok(!pp.errs.length && st && st.off === 'off' && st.wait === 'wait' && st.on === 'on' && st.st === 'on' && st.text.includes('PREN') && st.text.includes('$4.10') && st.note && st.hid && st.says, `a move that is just starting shows before the open (${JSON.stringify(st)} ${pp.errs[0] || ''})`);
   await pp.ctx.close();
   await safeEval(a.p, () => { __set('mkt', 'US'); __set('stratSel', 'simple'); });
   await sleep(600);

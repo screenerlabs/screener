@@ -155,6 +155,48 @@ class Plan(unittest.TestCase):
         self.assertTrue(at["at"])
 
 
+class Starts(unittest.TestCase):
+    """حركات لسه بادئة: كل خطوة = (دقيقة، صفوف)."""
+    def run_js(self, *steps):
+        js = ("const B=require('./bh-pre.js');let S=null;for(const [m,r,d] of %s)S=B.starts(S,r,d||'2026-12-31',m*60e3);const at=S.snaps[S.snaps.length-1].at;"
+              "console.log(JSON.stringify({ready:S.ready,list:B.startList(S,at,{min:2,max:20})}))" % json.dumps(steps))
+        return json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+
+    def mv(self, px, vol=100_000, chg=None, t="MOV"):
+        return row(t, px, vol, close=10.0, premarket_change=(px / 10 - 1) * 100 if chg is None else chg)
+
+    def test_a_jump_is_caught_below_the_list_liquidity(self):
+        got = self.run_js([100, [self.mv(10.1, 20_000)]], [106, [self.mv(10.8, 60_000)]])
+        x = got["list"][0]
+        self.assertEqual((x["from"], x["price"], x["mins"], x["st"]), (10.1, 10.8, 6, "on"))
+        self.assertLess(60_000 * 10.8, P.RULES["minDollar"])
+
+    def test_first_reading_says_nothing(self):
+        got = self.run_js([100, [self.mv(15)]])
+        self.assertEqual((got["ready"], got["list"]), (False, []))
+
+    def test_not_a_start(self):
+        for a, b in ((self.mv(13), self.mv(13.2, 200_000)),          # طالع من بدري ومش بيتحرك دلوقتي
+                     (self.mv(10.1, 20_000), self.mv(11, 21_000)),   # نط من غير تداول
+                     (self.mv(8), self.mv(9, 200_000))):             # لسه تحت إقفال أمس
+            self.assertEqual(self.run_js([100, [a]], [106, [b]])["list"], [])
+
+    def test_new_name_is_measured_from_the_last_close(self):
+        got = self.run_js([100, [self.mv(5, t="ELSE")]], [106, [self.mv(11, 50_000)]])
+        self.assertEqual([(x["t"], x["from"]) for x in got["list"]], [("MOV", 10.0)])
+
+    def test_late_faded_and_expired(self):
+        first = [100, [self.mv(10, 20_000)]], [106, [self.mv(11, 60_000)]]
+        for px, st in ((12.5, "late"), (11.2, "on"), (10.5, "faded")):
+            self.assertEqual(self.run_js(*first, [110, [self.mv(px, 90_000)]])["list"][0]["st"], st)
+        self.assertEqual(self.run_js(*first, [170, [self.mv(11, 90_000)]])["list"], [])
+
+    def test_a_gap_in_watching_or_another_day_starts_over(self):
+        self.assertFalse(self.run_js([100, [self.mv(10)]], [160, [self.mv(12, 300_000)]])["ready"])
+        got = self.run_js([100, [self.mv(10)]], [106, [self.mv(12, 300_000)], "2027-01-04"])
+        self.assertEqual((got["ready"], got["list"]), (False, []))
+
+
 class Support(unittest.TestCase):
     """premarket_plan.py: أقوى دعم من الشموع اللي قفلت بس."""
     DAY = dt.date(2026, 12, 31)
