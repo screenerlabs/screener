@@ -163,14 +163,22 @@ def mark(old, bars, now):
     return {**old, "generated_at": S.iso(now), "asOf": stamp(now), "early": {"at": S.iso(now), "rules": EARLY, "test": EARLY_TEST, "checked": len(bars), "names": sorted(names, key=lambda x: -x["gain"])}}
 
 
+def frozen(old, t):
+    """قايمة الجلسة دي محسوبة. ملف من قبل ما more يتضاف بيتكمّل مرة واحدة، والعشرين المعروضين ما بيتغيروش."""
+    return old.get("for") == t[1].isoformat() and "more" in old
+
+
 def build(rows, old, now):
     t = target(now)
-    if not t or old.get("for") == t[1].isoformat():
+    if not t or frozen(old, t):
         return None
     last, nxt = t
     got = select(rows, last, nxt, EARLY["n"])
     if len(got) < RULES["n"]:
         return None
+    if old.get("for") == nxt.isoformat():
+        seen = {s["t"] for s in old["stocks"]}
+        got = old["stocks"] + [s for s in got if s["t"] not in seen][:EARLY["n"] - len(seen)]
     res = result(old, rows, last)
     log = [x for x in old.get("log") or [] if x["d"] != last.isoformat()] + ([res] if res else [])
     return {"generated_at": S.iso(now), "asOf": stamp(now), "dataSession": S.block("US", last, "closed", None, now),
@@ -207,7 +215,7 @@ def main(argv=None):
             print("::notice::getready: شموع ما قبل الفتح لسه ناقصة")
         return 0
     t = target(now)
-    if not t or old.get("for") == t[1].isoformat():
+    if not t or frozen(old, t):
         print("getready: مش وقته أو القايمة محسوبة خلاص، الملف زي ما هو")
         return 0
     try:

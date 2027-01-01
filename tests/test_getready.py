@@ -33,6 +33,13 @@ class When(unittest.TestCase):
         self.assertEqual((a["for"], len(a["stocks"]), a["stocks"][0]["t"]), ("2027-01-04", 20, "S24"))
         self.assertIsNone(G.build(ROWS[::-1], a, at(NXT, 8)))
 
+    def test_a_file_without_more_is_completed_once(self):
+        a = G.build(ROWS, {}, at(LAST, 17))
+        old = {**{k: v for k, v in a.items() if k != "more"}, "stocks": a["stocks"][::-1]}
+        b = G.build(ROWS, old, at(LAST, 18))
+        self.assertEqual((b["stocks"], b["more"]), (old["stocks"], a["more"]))
+        self.assertIsNone(G.build(ROWS, b, at(LAST, 19)))
+
     def test_rows_of_an_older_session_make_no_list(self):
         self.assertIsNone(G.build([{**r, "time": at(dt.date(2026, 12, 30), 9, 30).timestamp()} for r in ROWS], {}, at(LAST, 17)))
 
