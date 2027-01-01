@@ -103,6 +103,18 @@ _pre = premarket.build(_rows, _open, lambda ps, start: _news)
 for _s in _pre["stocks"]:
     _s["sup"] = {"top": round(_s["price"] * 0.95, 4), "bot": round(_s["price"] * 0.94, 4), "tf": ["30m", "1h", "D"], "at": _pre["generated_at"]}   # الخطة (premarket_plan.py)
 json.dump(_pre, open(os.path.join(api, "premarket.json"), "w"))
+# مود «استعد»: نفس حساب السيرفر (getready.py) على صفوف ثابتة لآخر جلسة قفلت
+import getready  # noqa: E402
+
+_done = premarket.S.current("US")[0]
+_done = premarket.S.prev_session("US", _done) if premarket.S.current("US")[1] == "open" else _done
+_eve = dt.datetime.combine(_done, dt.time(18, 0), premarket.ET)
+_ts = dt.datetime.combine(_done, dt.time(9, 30), premarket.ET).timestamp()
+_rr = [{"name": "RDY" + chr(65 + i), "description": "Ready <b>%d</b> Inc" % i, "type": "stock", "typespecs": ["common"], "close": 5.0, "change": 2.0, "high": 5.5, "low": 4.8, "time": _ts,
+        "Volatility.M": 40.0 - i, "Volatility.W": 20.0, "relative_volume_10d_calc": 3.0, "average_volume_30d_calc": 1e6, "average_volume_60d_calc": 1e6, "float_shares_outstanding": 2e6} for i in range(25)]
+_rr[24].update({"earnings_release_date": _eve.timestamp(), "earnings_release_time": 1})
+_prev = {"for": _done.isoformat(), "stocks": [{"t": "RDYA", "close": 4.0}, {"t": "RDYB", "close": 5.4}]}
+json.dump(getready.build(_rr, _prev, _eve), open(os.path.join(api, "ready.json"), "w"))
 json.dump(us, open(os.path.join(api, "scan.json"), "w"))
 json.dump(egx, open(os.path.join(api, "egx", "scan.json"), "w"))
 # باقي السوق المصري (egx_screener.off_board): سهم بره اللوحة لازم «حلّل» يفتحه
