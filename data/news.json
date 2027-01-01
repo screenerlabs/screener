@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T13:09:41Z",
+ "generated_at": "2027-01-01T13:28:45Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T13:09:41Z"
+  "fetchedAt": "2027-01-01T13:28:45Z"
  },
- "updated": "2027-01-01T08:09:41.820933-05:00",
+ "updated": "2027-01-01T08:28:45.840424-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -18,13 +18,6 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
   "CB": {
    "items": [
     {
@@ -55,13 +48,31 @@
      "headline": "American Water, Essential Utilities Merger Receives North Carolina Regulatory Approval",
      "source": "Nasdaq",
      "link": "https://www.nasdaq.com/articles/american-water-essential-utilities-merger-receives-north-carolina-regulatory-approval",
-     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…"
+     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "اندماج Essential Utilities مع أمريكان ووتر أخد موافقة ولاية نورث كارولينا، ودي سادس موافقة تنظيمية.",
+      "why_en": "The merger of Essential Utilities and American Water was approved in North Carolina, the sixth favorable regulatory step.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "شركات المياه بتخضع لرقابة كل ولاية بتشتغل فيها، فالاندماج محتاج موافقات كتير. كل موافقة بتقلل احتمال إن الصفقة تقف. الخبر خطوة في طريق معروف، مش صفقة جديدة. الملخص المتاح مش موضح فاضل كام موافقة ولا إمتى الصفقة هتخلص.",
+      "more_en": "Water companies are regulated by each state they work in, so a merger needs many approvals. Each one lowers the chance that the deal is stopped. This is a step on a known path, not a new deal. The available summary does not say how many approvals remain or when the deal would close.",
+      "about": "company"
+     }
     }
    ],
    "count": 1,
    "newest": "2027-01-01T08:24:02+00:00",
    "note": null,
    "name": "Essential Utilities, Inc."
+  },
+  "MPLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MPLX LP"
   },
   "YUM": {
    "items": [],
@@ -70,19 +81,19 @@
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
   },
-  "KIM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
-  },
   "SBRA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Sabra Health Care REIT, Inc."
+  },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
   },
   "RPRX": {
    "items": [
@@ -108,13 +119,6 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
-  "UDR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
-  },
   "CART": {
    "items": [],
    "count": 0,
@@ -122,12 +126,33 @@
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
   },
+  "UDR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "UDR, Inc."
+  },
   "QGEN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Qiagen N.V."
+  },
+  "FAST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fastenal Company"
+  },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
   },
   "KO": {
    "items": [
@@ -187,20 +212,6 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "FAST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fastenal Company"
-  },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
   "ZTO": {
    "items": [],
    "count": 0,
@@ -232,26 +243,12 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
   "LIND": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Lindblad Expeditions Holdings, Inc."
-  },
-  "AMH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
   },
   "BRX": {
    "items": [],
@@ -274,6 +271,13 @@
    "note": "no news in the last 7 days",
    "name": "SAP SE"
   },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
   "PFGC": {
    "items": [],
    "count": 0,
@@ -287,6 +291,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Regency Centers Corporation"
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
   },
   "GMAB": {
    "items": [
@@ -417,13 +428,6 @@
    "note": "no news in the last 7 days",
    "name": "Halozyme Therapeutics, Inc."
   },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
   "OPCH": {
    "items": [],
    "count": 0,
@@ -431,19 +435,12 @@
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
   },
-  "WMB": {
+  "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
+   "name": "OGE Energy Corp."
   },
   "CUZ": {
    "items": [],
@@ -459,12 +456,26 @@
    "note": "no news in the last 7 days",
    "name": "Gilead Sciences, Inc."
   },
+  "WMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Williams Companies, Inc."
+  },
   "ECL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Ecolab Inc."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
   },
   "ARMK": {
    "items": [],
@@ -487,26 +498,12 @@
    "note": "no news in the last 7 days",
    "name": "NNN REIT, Inc."
   },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
   "AXTA": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Axalta Coating Systems Ltd."
-  },
-  "HOMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
   },
   "HLT": {
    "items": [],
@@ -535,6 +532,41 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "StandardAero, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "HOMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Home BancShares, Inc."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
+  },
+  "TEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TE Connectivity plc"
+  },
+  "PEG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Public Service Enterprise Group Incorporated"
   },
   "GGG": {
    "items": [
@@ -572,27 +604,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Caesars Entertainment, Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
-  },
-  "TEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
-  },
-  "PEG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
   },
   "WPM": {
    "items": [],
@@ -672,20 +683,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
-  },
-  "VOD": {
-   "items": [
-    {
-     "at": "2026-12-28T10:05:45+00:00",
-     "headline": "Vodafone Confirms UK Data Breach Affecting Fewer Than 25,000 Customers: BleepingComputer",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64444503/vodafone-confirms-uk-data-breach-affecting-fewer-25-000-customers-bleepingcomputer"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T10:05:45+00:00",
-   "note": null,
-   "name": "Vodafone Group Public Limited Company"
   },
   "IONQ": {
    "items": [
@@ -804,19 +801,50 @@
      "at": "2027-01-01T12:15:30+00:00",
      "headline": "Freeport-McMoran Plummeted 20% in 3 Months: This J.P. Morgan Analyst Expects a 60% Rebound Soon",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/freeport-mcmoran-plummeted-20-3-121530511.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/freeport-mcmoran-plummeted-20-3-121530511.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "محلل في جي بي مورجان متفائل بفريبورت بعد ما السهم نزل 20% في 3 شهور. ده رأي محلل، مش حدث في الشركة.",
+      "why_en": "A J.P. Morgan analyst is positive on Freeport after a 20% fall in three months. It is an analyst's opinion, not a company event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "المحللين بيحطوا سعر مستهدف، يعني تقديرهم للسهم خلال فترة جاية. التقدير مبني على افتراضات، زي سعر النحاس وحجم الإنتاج، وممكن يطلع غلط. العنوان مش موضح أسباب المحلل ولا إذا كان الرأي جديد. السهم نفسه نزل 20% قبلها، وده معناه إن السوق كان قلقان من حاجة.",
+      "more_en": "Analysts publish a price target, meaning their estimate for a share over a coming period. It rests on assumptions, such as copper prices and output, and can turn out wrong. The headline does not give the analyst's reasons or say whether the view is new. The 20% fall before it shows the market had concerns.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T23:52:41+00:00",
      "headline": "Why Freeport-McMoRan Stock Crushed it on Thursday",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-freeport-mcmoran-stock-crushed-235241157.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-freeport-mcmoran-stock-crushed-235241157.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "مقال بيشرح ليه سهم فريبورت طلع بقوة يوم الخميس، لكن العنوان مش بيقول السبب.",
+      "why_en": "An article on why Freeport shares rose strongly on Thursday, but the headline does not give the reason.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T21:08:37+00:00",
      "headline": "Copper Tariffs Just Changed The Case For Freeport McMoRan Stock",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/copper-tariffs-just-changed-case-210837974.html"
+     "link": "https://finance.yahoo.com/markets/commodities/articles/copper-tariffs-just-changed-case-210837974.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "المقال بيقول إن رسوم النحاس الجمركية غيّرت الصورة لفريبورت، من غير ما العنوان يوضح للأحسن ولا للأوحش.",
+      "why_en": "The article says copper tariffs changed the case for Freeport, but the headline does not say for better or worse.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "الرسوم الجمركية ضريبة على البضاعة المستوردة. لو اتفرضت على النحاس، سعره جوه أمريكا ممكن يعلى، وده غالبًا بيفيد اللي بينتج محليًا. في المقابل الرسوم ممكن تقلل الطلب عند المصانع اللي بتستخدم النحاس. العنوان مش موضح نسبة الرسوم ولا أنواع النحاس اللي عليها ولا موعدها.",
+      "more_en": "A tariff is a tax on imported goods. If it covers copper, the price inside the US can rise, which often helps those producing locally. On the other side, it can reduce demand from factories that use copper. The headline does not give the rate, the types of copper covered, or the timing.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T20:28:52+00:00",
@@ -890,13 +918,35 @@
      "at": "2027-01-01T10:07:31+00:00",
      "headline": "Delta Air Lines (DAL) Rises On Ukraine Peace Hopes But Is The Valuation Already Priced In",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/delta-air-lines-dal-rises-100731088.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/delta-air-lines-dal-rises-100731088.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "سهم دلتا طلع مع أمل في السلام في أوكرانيا، والمقال بيسأل إذا كان السعر سابق الخبر. مفيش خبر من الشركة نفسها.",
+      "why_en": "Delta rose on hopes of peace in Ukraine, and the article asks if the price already reflects it. There is no news from the company itself.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "السلام ممكن يهدي أسعار البترول، والوقود من أكبر مصاريف شركات الطيران. كمان الحركة الجوية ممكن تتحسن. لكن ده أمل لسه مش اتفاق، فالأثر ممكن يتغير بسرعة. سؤال التقييم معناه: هل سعر السهم عالي بالنسبة لأرباح الشركة؟ ودي وجهة نظر الموقع.",
+      "more_en": "Peace could calm oil prices, and fuel is one of an airline's largest costs. Air traffic could also improve. But this is a hope and not an agreement, so the effect can change quickly. The valuation question asks whether the share price is high compared with company earnings, and the answer is the site's view.",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T00:07:18+00:00",
      "headline": "Warren Buffett Dumped Airline Stocks in 2020 but Berkshire Now Owns $5.4 Billion of Delta",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-dumped-airline-stocks-000718275.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-dumped-airline-stocks-000718275.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "بيركشاير عندها دلوقتي حصة في دلتا بـ5.4 مليار دولار، بعد ما بافيت باع أسهم الطيران في 2020. المقال بيراجع موقف معروف.",
+      "why_en": "Berkshire now holds $5.4 billion of Delta, after Buffett sold airline stocks in 2020. The article looks back at a holding, not a new event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "لما مستثمر كبير زي بيركشاير يملك حصة، ناس كتير بتشوفها علامة ثقة. لكن الحصة لوحدها ما بتغيرش إيرادات الشركة ولا أرباحها. كمان الشركات دي بتعلن حصصها بعد فترة، فالرقم ممكن يكون اتغير. العنوان مش موضح إمتى الحصة اتاخدت ولا ليه.",
+      "more_en": "When a large investor like Berkshire owns a stake, many read it as a sign of confidence. The stake alone does not change the company's revenue or profit. Such holdings are also disclosed with a delay, so the figure may have changed. The headline does not say when the shares were bought or why.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T21:50:03+00:00",
@@ -943,13 +993,31 @@
      "at": "2026-12-31T14:27:38+00:00",
      "headline": "4 S&P 500 Industrial Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/4-p-500-industrial-dividend-142738586.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/4-p-500-industrial-dividend-142738586.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بأربع أسهم صناعية بتوزع أرباح، مش خبر عن كارير لوحدها.",
+      "why_en": "A list of four industrial dividend stocks, not news about Carrier alone.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-31T01:10:15+00:00",
      "headline": "3 AI Infrastructure Stocks for Rising Data Center Power Demand",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-rising-011015067.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-rising-011015067.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "قايمة بتلات أسهم مرتبطة بكهرباء مراكز البيانات، مش خبر عن كارير.",
+      "why_en": "A list of three stocks tied to data center power, not news about Carrier.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 2,
@@ -1053,7 +1121,16 @@
      "at": "2027-01-01T12:15:30+00:00",
      "headline": "Freeport-McMoran Plummeted 20% in 3 Months: This J.P. Morgan Analyst Expects a 60% Rebound Soon",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/freeport-mcmoran-plummeted-20-3-121530511.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/freeport-mcmoran-plummeted-20-3-121530511.html",
+     "ai": {
+      "imp": "low",
+      "dir": "none",
+      "why_ar": "الخبر عن فريبورت ورأي محلل فيها، مش عن ساذرن كوبر.",
+      "why_en": "The story is about Freeport and an analyst's view of it, not Southern Copper.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 5,
@@ -1076,7 +1153,16 @@
      "at": "2027-01-01T00:11:11+00:00",
      "headline": "Hudbay Minerals (TSX:HBM) Stock Still Looks Like A Bargain As Its 318% Run Continues",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/hudbay-minerals-tsx-hbm-stock-001111668.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/hudbay-minerals-tsx-hbm-stock-001111668.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "رأي موقع في تقييم سهم هدباي بعد طلوع 318%. مفيش حدث جديد من الشركة.",
+      "why_en": "A site's opinion on Hudbay's valuation after a 318% run. There is no new company event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T22:15:03+00:00",
@@ -1092,6 +1178,12 @@
       "at": "2026-12-31T21:17:08+00:00",
       "about": "company"
      }
+    },
+    {
+     "at": "2027-01-01T13:05:19+00:00",
+     "headline": "Is Hudbay Minerals Stock Now A Different Bet?",
+     "source": "Trefis",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/hudbay-minerals-stock-now-different-130519115.html"
     },
     {
      "at": "2026-12-31T17:39:25+00:00",
@@ -1126,25 +1218,10 @@
       "more_en": "The tariff is a tax on imports. It starts on January 1 and rises to 30% in 2028. It pushed New York copper prices up sharply. The article says raising US output could take years, and that countries that reach trade deals with the US may get relief. It does not explain how much Hudbay would gain.",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-31T15:34:45+00:00",
-     "headline": "S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge",
-     "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-flat-153445309.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص للبورصة الكندية: المؤشر ثابت تقريبًا وأسهم المعادن طالعة. مش خبر عن هدباي نفسها.",
-      "why_en": "A summary of the Canadian market: the index was nearly flat while metal shares rose. It is not news about Hudbay itself.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T00:11:11+00:00",
+   "newest": "2027-01-01T13:05:19+00:00",
    "note": null,
    "name": "Hudbay Minerals Inc.",
    "sec": []
@@ -1155,7 +1232,16 @@
      "at": "2026-12-31T21:50:05+00:00",
      "headline": "Why Clear Secure (YOU) Dipped More Than Broader Market Today",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-clear-secure-dipped-more-215005087.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-clear-secure-dipped-more-215005087.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص لحركة السهم في اليوم، والعنوان مفيهوش سبب من الشركة.",
+      "why_en": "A daily price-move summary, and the headline gives no company reason.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-28T13:00:11+00:00",
@@ -1238,31 +1324,80 @@
      "headline": "Alaska Air Stock Drops as Crude Oil Prices Spike, Margin Pressured",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64536926/alaska-air-stock-drops-as-crude-oil-prices-spike-margin-pressured",
-     "brief": "Alaska Air Group shares are slipping Thursday as surging crude oil prices raise concern about jet fuel costs and margin pressure."
+     "brief": "Alaska Air Group shares are slipping Thursday as surging crude oil prices raise concern about jet fuel costs and margin pressure.",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "سهم ألاسكا إير نزل لأن البترول قفز، وده بيزود تكلفة الوقود ويضغط على هامش الربح.",
+      "why_en": "Alaska Air shares fell as crude oil jumped, raising worries about fuel costs and profit margins.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "وقود الطيارات بيتعمل من البترول، وهو من أكبر مصاريف أي شركة طيران. هامش الربح هو اللي بيفضل من كل دولار إيراد بعد المصاريف، فلو الوقود غلي والتذاكر ما غليتش، الهامش بيقل. الضغط ده على القطاع كله مش ألاسكا بس. لسه مش معروف ارتفاع البترول هيستمر قد إيه.",
+      "more_en": "Jet fuel is made from crude oil and is one of an airline's largest costs. Profit margin is what remains from each dollar of revenue after costs, so if fuel rises and fares do not, the margin shrinks. The pressure is on the whole sector, not only Alaska. It is not known how long the higher oil price will last.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T22:00:02+00:00",
      "headline": "Here's Why Alaska Air Group (ALK) Fell More Than Broader Market",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/heres-why-alaska-air-group-220002403.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/heres-why-alaska-air-group-220002403.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص لحركة السهم في يوم 29 ديسمبر، والعنوان مفيهوش سبب واضح.",
+      "why_en": "A summary of the December 29 price move, with no clear reason in the headline.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T10:55:00+00:00",
      "headline": "The West Coast Welcomes 2027: New Year's at the Needle",
      "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/media-advertising/articles/west-coast-welcomes-2027-years-105500949.html"
+     "link": "https://finance.yahoo.com/media-advertising/articles/west-coast-welcomes-2027-years-105500949.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "بيان عن احتفال راس السنة في برج سبيس نيدل، مالوش علاقة بأرباح الشركة.",
+      "why_en": "A release about a New Year's event at the Needle, unrelated to the airline's results.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-29T14:31:00+00:00",
      "headline": "Should Investors Hold JetBlue Despite Its Higher Valuation?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/investors-hold-jetblue-despite-higher-143100719.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/investors-hold-jetblue-despite-higher-143100719.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن جيت بلو وتقييمها، مش عن ألاسكا إير.",
+      "why_en": "The article is about JetBlue and its valuation, not Alaska Air.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2026-12-28T10:15:26+00:00",
      "headline": "Cruise Line, Airline Stocks Fall Pre-Bell After US Strikes on Cuba",
      "source": "MT Newswires",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cruise-line-airline-stocks-fall-101526011.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cruise-line-airline-stocks-fall-101526011.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "أسهم الكروز والطيران نزلت قبل الفتح بعد ضربات أمريكية على كوبا. الخبر عن القطاع كله، مش ألاسكا لوحدها.",
+      "why_en": "Cruise and airline shares fell before the open after US strikes on Cuba. It is about the whole sector, not Alaska alone.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "التوتر العسكري ممكن يغير خطوط الرحلات ويخلي الناس تأجل السفر. كمان ممكن يرفع سعر البترول، وده بيزود تكلفة الوقود. التأثير بيختلف من شركة للتانية حسب رحلاتها في المنطقة. العنوان مش موضح حجم تعرض ألاسكا إير، ولا الضربات هتستمر ولا لأ.",
+      "more_en": "Military tension can change flight routes and make people delay travel. It can also push up oil prices, which raises fuel costs. The effect differs by company, depending on how much it flies in the area. The headline does not say how exposed Alaska Air is or whether the strikes will continue.",
+      "about": "other"
+     }
     }
    ],
    "count": 5,
@@ -1365,7 +1500,18 @@
      "at": "2026-12-31T23:13:23+00:00",
      "headline": "Trekor Metals (TSX:TKO) Stock May Be Above Fair Value Following Copper Tariff News",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-tsx-tko-stock-231323021.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/trekor-metals-tsx-tko-stock-231323021.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "موقع شايف إن سهم تريكور ممكن يكون أغلى من قيمته بعد خبر رسوم النحاس. ده رأي في السعر، مش حدث جديد.",
+      "why_en": "A site thinks Trekor may trade above its fair value after the copper tariff news. It is an opinion on price, not a new event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "القيمة العادلة تقدير لسعر السهم المناسب، بيتحسب من توقعات الأرباح والكاش. كل موقع ليه طريقته، فالنتيجة بتختلف. خبر الرسوم نفسه ممكن يفيد منتجين النحاس جوه أمريكا لو رفع السعر المحلي. العنوان مش موضح الفرق بين السعر والتقدير قد إيه.",
+      "more_en": "Fair value is an estimate of what a share should cost, based on forecasts of profit and cash. Each site uses its own method, so results differ. The tariff news itself could help copper producers in the US if it lifts local prices. The headline does not say how large the gap is between the price and the estimate.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T16:19:36+00:00",
@@ -1403,7 +1549,18 @@
      "at": "2026-12-31T15:28:50+00:00",
      "headline": "Trekor Metals leaps 26% amid refined-copper tariff attention",
      "source": "SeekingAlpha",
-     "link": "https://seekingalpha.com/news/4687845-trekor-metals-leaps-26-percent-amid-refined-copper-tariff-attention?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news"
+     "link": "https://seekingalpha.com/news/4687845-trekor-metals-leaps-26-percent-amid-refined-copper-tariff-attention?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "سهم تريكور قفز 26% مع اهتمام السوق برسوم على النحاس المكرر.",
+      "why_en": "Trekor jumped 26% as the market focused on tariffs on refined copper.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "النحاس المكرر هو النحاس النضيف الجاهز للمصانع. لو عليه رسوم استيراد، سعره جوه أمريكا ممكن يزيد، وده غالبًا بيفيد المنتج المحلي. القفزة دي رد فعل على سياسة حكومية، مش على نتايج الشركة. العنوان مش موضح نسبة الرسوم ولا الشركة هتستفيد بكام، والأسهم اللي بتقفز كده بتتحرك بعنف في الاتجاهين.",
+      "more_en": "Refined copper is purified metal ready for factories. If imports of it are taxed, the price inside the US can rise, which often helps local producers. This jump is a reaction to government policy, not to company results. The headline does not give the tariff rate or the benefit to the company, and shares that jump this much often move sharply both ways.",
+      "about": "company"
+     }
     }
    ],
    "count": 4,
@@ -1437,13 +1594,35 @@
      "at": "2027-01-01T06:00:04+00:00",
      "headline": "AI Capex Is Now “More Dependent on External Financing.” Micron’s Biggest Buyers Are Leaning on Credit Markets",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/ai-capex-now-more-dependent-060004314.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/ai-capex-now-more-dependent-060004314.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "مقال بيحذر إن عملاء ميكرون الكبار بقوا يعتمدوا أكتر على الاقتراض لتمويل الذكاء الاصطناعي. تحليل مخاطر، مش خبر من الشركة.",
+      "why_en": "An article warns that Micron's biggest buyers rely more on borrowing to fund AI spending. It is risk analysis, not company news.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "ميكرون بتبيع رقايق ذاكرة للشركات اللي بتبني مراكز بيانات. لو الشركات دي بتصرف من ديون مش من أرباحها، صرفها ممكن يقل لو الاقتراض بقى أغلى أو أصعب. ساعتها الطلب على الذاكرة ممكن يتأثر. لكن العنوان مش بيقول إن فيه عميل قلل طلباته فعلًا.",
+      "more_en": "Micron sells memory chips to companies building data centers. If those companies spend from debt and not from profit, their spending could slow if borrowing gets more expensive or harder. Memory demand could then weaken. The headline does not say that any customer has actually cut orders.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T22:36:28+00:00",
      "headline": "Unless US Buyers Replace China, Memory Could “End Up in a Down Cycle,” per Matt Bryson. Micron Isn’t Immune",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/unless-us-buyers-replace-china-223628302.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/unless-us-buyers-replace-china-223628302.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "المحلل مات برايسون بيحذر إن سوق الذاكرة ممكن يدخل دورة هبوط لو المشترين الأمريكان ما عوضوش الصين.",
+      "why_en": "Analyst Matt Bryson warns memory could enter a down cycle unless US buyers replace China. Micron would not be immune.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "سوق الذاكرة بيمشي في دورات: شوية الطلب عالي والأسعار بتزيد، وبعدها المعروض يكتر والأسعار تنزل. دورة الهبوط معناها أسعار أقل وأرباح أقل للشركات اللي بتصنع الذاكرة. الكلام ده سيناريو مشروط من محلل، مش حاجة حصلت. العنوان مش موضح احتمال حدوثه ولا توقيته.",
+      "more_en": "Memory chips move in cycles: demand is strong and prices rise, then supply grows and prices fall. A down cycle means lower prices and lower profit for memory makers. This is an analyst's conditional scenario, not something that has happened. The headline does not give its likelihood or timing.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T18:51:23+00:00",
@@ -1504,10 +1683,25 @@
   "ANT": {
    "items": [
     {
+     "at": "2027-01-01T12:58:40+00:00",
+     "headline": "The Better Anthropic Stock Does, the Longer It May Wait for the S&P 500",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/better-anthropic-stock-does-longer-125840177.html"
+    },
+    {
      "at": "2026-12-31T22:53:01+00:00",
      "headline": "Your S&P 500 Index Fund Doesn't Own SpaceX or Anthropic. Here's My Estimate of the Cost So Far on Every $10,000.",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/p-500-index-fund-doesnt-225301108.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/p-500-index-fund-doesnt-225301108.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي عن صناديق S&P 500 وإنها مش شاملة أنثروبيك وسبيس إكس. مش خبر عن الشركة نفسها.",
+      "why_en": "An opinion piece about S&P 500 funds not holding Anthropic or SpaceX. It is not news about the company itself.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "other"
+     }
     },
     {
      "at": "2027-01-01T13:00:00+00:00",
@@ -1520,20 +1714,36 @@
      "headline": "‘Orwellian State’: David Sacks Unleashes on Anthropic as Claude Privacy Controversy Deepens",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/markets/tech/26/01/64547449/orwellian-state-david-sacks-unleashes-on-anthropic-as-claude-privacy-controversy-deepens",
-     "brief": "David Sacks accuses Anthropic of privacy overreach, raising concerns about AI surveillance, data practices and competition."
+     "brief": "David Sacks accuses Anthropic of privacy overreach, raising concerns about AI surveillance, data practices and competition.",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "ديفيد ساكس اتهم أنثروبيك بتجاوزات في الخصوصية، مع استمرار الجدل حوالين بيانات Claude. ده اتهام، مش قرار رسمي.",
+      "why_en": "David Sacks accused Anthropic of privacy overreach as the dispute over Claude data continues. It is an accusation, not an official ruling.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "الشركة بتعتمد على ثقة الناس والشركات اللي بتكتب بياناتها في Claude. الجدل على الخصوصية ممكن يأثر على الثقة دي، وممكن يجذب اهتمام الجهات الرقابية. الملخص بيقول إن الانتقاد شمل المراقبة بالذكاء الاصطناعي والبيانات والمنافسة. مش مذكور إن فيه تحقيق أو غرامة أو عملاء سابوا الشركة.",
+      "more_en": "The company depends on the trust of people and businesses who put their data into Claude. A privacy dispute can hurt that trust and may draw attention from regulators. The summary says the criticism covers AI surveillance, data practices and competition. It does not mention an investigation, a fine or lost customers.",
+      "about": "company"
+     }
     },
     {
      "at": "2027-01-01T06:04:38+00:00",
      "headline": "Anthropic Admits Claude Chats, Location Data ‘Unintentionally’ Shared With Outside Firm for Over 2 Years: ‘We Shouldn’t Have Sent It’",
      "source": "Benzinga_Wire",
      "link": "https://www.benzinga.com/markets/tech/26/01/64547316/anthropic-admits-claude-chats-location-data-shared-outside-firm-2-years",
-     "brief": "Anthropic apologized for accidentally sharing Claude chat titles and limited location data with Sift, ending a device-data test and promising…"
-    },
-    {
-     "at": "2027-01-01T01:13:12+00:00",
-     "headline": "Anthropic Sinks 6% as Musk Ships Grok 5 Beta and Amodei Makes Security “Its Top Priority”",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-sinks-6-musk-ships-011312830.html"
+     "brief": "Anthropic apologized for accidentally sharing Claude chat titles and limited location data with Sift, ending a device-data test and promising…",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "أنثروبيك اعترفت إن عناوين محادثات Claude وبيانات موقع محدودة وصلت بالغلط لشركة خارجية لأكتر من سنتين، واعتذرت.",
+      "why_en": "Anthropic admitted that Claude chat titles and limited location data went by mistake to an outside firm for over two years, and apologized.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "البيانات راحت لشركة اسمها Sift. أنثروبيك قالت إن الإرسال ما كانش مقصود، ووقفت اختبار لبيانات الأجهزة. أخطاء الخصوصية ممكن تضر ثقة العملاء، وأحيانًا بتجيب أسئلة من الجهات الرقابية أو قضايا. الملخص المتاح مش موضح عدد المستخدمين المتأثرين، ولا إذا كان فيه إجراء رسمي.",
+      "more_en": "The data went to a firm called Sift. Anthropic said the sharing was unintentional and ended a device-data test. Privacy mistakes can damage customer trust, and sometimes lead to questions from regulators or lawsuits. The available summary does not say how many users were affected or whether any official action has started.",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -1565,7 +1775,18 @@
      "at": "2027-01-01T01:25:52+00:00",
      "headline": "MicroStrategy's New Financial Experiment Puts MSTR Stock on the Line",
      "source": "BeInCrypto",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/microstrategys-financial-experiment-puts-mstr-012552036.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/microstrategys-financial-experiment-puts-mstr-012552036.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "سترايتجي بتجرب خطوة مالية جديدة، والعنوان بيقول إنها بتحط السهم على المحك. التفاصيل مش واضحة.",
+      "why_en": "Strategy is trying a new financial move that the headline says puts its stock on the line. The details are not given.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "العنوان بيوصف الخطوة بإنها تجربة مالية، من غير ما يقول هي إيه. في الشركات عمومًا، الخطوات دي ممكن تكون ديون أو أسهم جديدة. الأسهم الجديدة بتقلل نصيب كل سهم، والديون بتزود الالتزامات. من غير تفاصيل صعب نعرف الأثر على المساهمين، وكلمة على المحك وصف من الكاتب.",
+      "more_en": "The headline calls it a financial experiment without saying what it is. In general, such steps can involve debt or new shares. New shares shrink each existing share's part of the company, and debt adds obligations. Without details it is hard to judge the effect on shareholders, and the phrase about the stock being on the line is the writer's.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T16:46:28+00:00",
@@ -1701,7 +1922,18 @@
      "at": "2026-12-31T16:12:30+00:00",
      "headline": "OpenAI Is Getting Its Own Chips. CoreWeave Holds Up to $22.4 Billion of Its Contracts",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/openai-getting-own-chips-coreweave-161230807.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/openai-getting-own-chips-coreweave-161230807.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "OpenAI هيبقى عندها رقايق خاصة بيها، وكور ويف عندها عقود معاها لحد 22.4 مليار دولار. المقال بيسأل عن أثر ده.",
+      "why_en": "OpenAI is getting its own chips, while CoreWeave holds up to $22.4 billion of its contracts. The headline raises the question of the effect.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "كور ويف بتأجر قدرة حوسبة لشركات الذكاء الاصطناعي. لو عميل كبير بقى عنده رقايق خاصة، ممكن يحتاج التأجير أقل في المستقبل. لكن العقود الموقعة بتفضل التزام، والعنوان مش بيقول إن حاجة منها اتلغت. الاعتماد على عميل كبير خطر معروف، لأن أي تغيير عنده بيأثر على جزء كبير من الإيراد.",
+      "more_en": "CoreWeave rents computing power to AI companies. If a large customer has its own chips, it may need less rental in the future. Signed contracts remain commitments, though, and the headline does not say any were cancelled. Relying on one big customer is a known risk, because any change there affects a large part of revenue.",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -1753,31 +1985,86 @@
      "at": "2026-12-30T12:47:33+00:00",
      "headline": "Bloom Energy’s $4.6 Billion Revenue Target Could Change Its Stock Outlook",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-4-6-billion-124733439.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-4-6-billion-124733439.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال عن هدف بلوم إنرجي إنها توصل لإيراد 4.6 مليار دولار. العنوان مش موضح إذا كان الهدف جديد.",
+      "why_en": "An article on Bloom Energy's $4.6 billion revenue target. The headline does not say whether the target is new.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "الإيراد هو إجمالي المبيعات قبل المصاريف. الهدف الكبير معناه إن الشركة متوقعة طلب قوي، لكن الهدف مش نتيجة اتحققت. كمان المبيعات ممكن تزيد من غير ما الربح يزيد بنفس القدر. العنوان مش موضح الفترة ولا مين اللي حدد الرقم.",
+      "more_en": "Revenue is total sales before costs. A large target suggests strong demand is expected, but a target is not a result. Sales can also grow without profit growing as much. The headline does not give the period or say who set the figure.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T18:01:32+00:00",
      "headline": "BE stock has given up its prior gain. Bloom Energy shares were trading higher. Reports suggesting that its customer Oracle has arranged nearly $16 billion in financing to purchase Jalapeño AI chips may give investors confidence in continued strong demand for its fuel cell systems amid continued compute growth.",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/quote/BE"
+     "link": "https://www.benzinga.com/quote/BE",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "تقارير إن أوراكل، عميلة بلوم، رتبت تمويل حوالي 16 مليار دولار لشراء رقايق. ده ممكن يدعم الطلب، لكن السهم رجع عن مكسبه.",
+      "why_en": "Reports say Bloom's customer Oracle arranged nearly $16 billion to buy AI chips. That may support demand, but the stock gave back its gain.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "بلوم بتبيع خلايا وقود، ودي أجهزة بتولد كهرباء في مكان الاستخدام. كل ما عميل زي أوراكل يوسع الحوسبة، احتياجه للكهرباء ممكن يزيد. لكن التمويل ده للرقايق، مش طلب جديد من بلوم. الربط بين الخبرين تفسير من المصدر، ومفيش رقم لأي مبيعات إضافية.",
+      "more_en": "Bloom sells fuel cells, devices that generate electricity where it is used. As a customer like Oracle expands computing, its need for power may grow. But this financing is for chips and is not a new order for Bloom. The link between the two is the source's reading, and no figure is given for extra sales.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T15:00:13+00:00",
      "headline": "Bloom Energy's Cash, Not Its Price, Is The Warning",
      "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energys-cash-not-price-150013426.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energys-cash-not-price-150013426.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "تحليل بيقول إن التحذير في بلوم إنرجي هو الكاش مش سعر السهم. رأي كاتب، والعنوان مفيهوش أرقام.",
+      "why_en": "An analysis says Bloom Energy's cash, not its share price, is the warning. It is a writer's view with no figures in the headline.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "الكاش هو الفلوس الفعلية اللي داخلة وخارجة، وده غير الربح المحاسبي. شركة بتكبر بسرعة ممكن تبيع كتير ومع ده تصرف كاش أكتر مما بيدخل. لو ده طوّل، ممكن تحتاج قروض أو أسهم جديدة. العنوان مش موضح المشكلة بالظبط ولا حجمها.",
+      "more_en": "Cash is the actual money coming in and going out, which differs from accounting profit. A fast-growing company can sell a lot and still spend more cash than it receives. If that lasts, it may need loans or new shares. The headline does not explain the exact problem or its size.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T21:39:00+00:00",
      "headline": "Mizuho Picks Bloom Energy Over Nvidia and Micron as Its Top Stock for 2027",
      "source": "GuruFocus.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/mizuho-picks-bloom-energy-over-213900251.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/mizuho-picks-bloom-energy-over-213900251.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "بنك ميزوهو اختار بلوم إنرجي كأفضل سهم عنده لـ2027، قبل إنفيديا وميكرون. ده رأي محللين.",
+      "why_en": "Mizuho named Bloom Energy its top stock for 2027, ahead of Nvidia and Micron. It is an analyst opinion.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "البنوك بتنشر قايمة اختياراتها في آخر السنة، وده ممكن يلفت الانتباه للسهم. لكنه ما بيغيرش مبيعات الشركة ولا أرباحها. اختيارات المحللين مبنية على توقعات، وبتطلع غلط في أوقات كتير. العنوان مش موضح أسباب ميزوهو.",
+      "more_en": "Banks often publish their picks at the end of the year, which can draw attention to a stock. It does not change the company's sales or profit. Analyst picks rest on forecasts and are often wrong. The headline does not give Mizuho's reasons.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T16:28:55+00:00",
      "headline": "Bloom Energy, GE Vernova Could Be Big AI Winners In 2027 As Data Centers Race To Secure Their Own Power, Says Baird’s Ross Mayfield",
      "source": "Stocktwits",
-     "link": "https://finance.yahoo.com/technology/ai/articles/bloom-energy-ge-vernova-could-162855142.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/bloom-energy-ge-vernova-could-162855142.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "خبير في بيرد شايف إن بلوم وجي إي فيرنوفا ممكن يستفيدوا في 2027 من سباق مراكز البيانات على الكهرباء. رأي مش حدث.",
+      "why_en": "A Baird strategist says Bloom and GE Vernova could benefit in 2027 as data centers race for power. It is an opinion, not an event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "مراكز البيانات محتاجة كهرباء كتير، وبعضها بيدور على مصدر خاص بيه بدل ما يستنى الشبكة العامة. ده ممكن يزود الطلب على الشركات اللي بتبيع معدات توليد. لكن الكلام توقع لسنة جاية، والعنوان مفيهوش عقود ولا أرقام. الخبير اتكلم عن شركتين مش بلوم بس.",
+      "more_en": "Data centers need a lot of electricity, and some look for their own source so they do not wait for the public grid. That can raise demand for companies selling power equipment. But this is a forecast for the coming year, and the headline has no contracts or figures. The comment covers two companies, not only Bloom.",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -1792,31 +2079,82 @@
      "at": "2026-12-31T15:20:53+00:00",
      "headline": "Google’s TPU Ramp Is Good News for Lumentum, Where Google Is an Estimated 15% to 20% of Revenue",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/google-tpu-ramp-good-news-152053639.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/google-tpu-ramp-good-news-152053639.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "تحليل بيقول إن توسع جوجل في رقايقها TPU مفيد للومنتم، لأن جوجل حوالي 15% لـ20% من إيرادها تقديريًا.",
+      "why_en": "An analysis says Google's TPU growth helps Lumentum, since Google is an estimated 15% to 20% of its revenue.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "TPU هي رقايق الذكاء الاصطناعي اللي جوجل بتصممها لنفسها. لو جوجل وسعت استخدامها، ممكن تطلب قطع أكتر من مورديها، ومنهم لومنتم. في المقابل، الاعتماد على عميل واحد بالحجم ده معناه إن أي تأجيل عنده بيأثر. النسبة تقديرية، والعنوان مفيهوش طلبية جديدة معلنة.",
+      "more_en": "TPUs are the AI chips Google designs for itself. If Google uses more of them, it may order more parts from suppliers such as Lumentum. On the other side, relying on one customer of that size means any delay there matters. The share is an estimate, and the headline mentions no announced new order.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T19:42:36+00:00",
      "headline": "Lumentum (LITE) Gained 11 Hedge Fund Holders in Q3 Before Marvell’s Buyout Offer",
      "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lumentum-lite-gained-11-hedge-194236036.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lumentum-lite-gained-11-hedge-194236036.html",
+     "ai": {
+      "imp": "low",
+      "dir": "none",
+      "why_ar": "عدد صناديق التحوط اللي معاها لومنتم زاد 11 في الربع التالت، قبل عرض مارفل لشرائها. دي بيانات قديمة.",
+      "why_en": "Lumentum gained 11 hedge fund holders in Q3, before Marvell's buyout offer. This is older data.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "صناديق التحوط صناديق استثمار خاصة بتعلن حصصها كل ربع سنة وبتأخير. يعني الرقم بيوصف وضع قديم، وممكن يكون اتغير. الحدث الأهم في العنوان هو عرض مارفل للاستحواذ، لكنه مذكور كخلفية مش كخبر جديد. العنوان مش بيقول قيمة العرض ولا وضعه.",
+      "more_en": "Hedge funds are private investment funds that disclose holdings each quarter, with a delay. So the figure describes an older position and may have changed. The bigger event in the headline is Marvell's buyout offer, but it appears as background and not as new news. The headline gives neither the offer's value nor its status.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T14:04:00+00:00",
      "headline": "Lumentum's Component Business Accelerates: Can It Beat AAOI and FN?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lumentums-component-business-accelerates-beat-140400526.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lumentums-component-business-accelerates-beat-140400526.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال بيقول إن قسم المكونات في لومنتم بيتسارع، وبيقارنها بمنافسين. مقارنة، مش نتايج جديدة.",
+      "why_en": "An article says Lumentum's component business is speeding up and compares it with rivals. It is a comparison, not new results.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T19:00:01+00:00",
      "headline": "Lumentum (LITE) Hit $1,133.40 in October. Could Marvell’s Offer Match That Price?",
      "source": "Insider Monkey",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/lumentum-lite-hit-1-133-190001634.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/lumentum-lite-hit-1-133-190001634.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "المقال بيسأل إذا كان عرض مارفل لشراء لومنتم ممكن يوصل لأعلى سعر في أكتوبر، 1,133.40 دولار. العنوان مش بيجاوب.",
+      "why_en": "The article asks whether Marvell's offer for Lumentum could match October's $1,133.40 high. The headline does not answer.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "في عروض الاستحواذ، السعر المعروض بيأثر جدًا على سعر السهم في السوق. لو السوق شاف العرض قليل، المساهمين ممكن يطلبوا أكتر، ولو فيه شك في إتمامه السهم ممكن يفضل تحته. أعلى سعر سابق مش معناه إن المشتري ملزم يدفعه. العنوان مش موضح قيمة العرض ولا رد لومنتم.",
+      "more_en": "In a buyout, the offered price strongly affects where the shares trade. If shareholders see it as low they may ask for more, and if completion is in doubt the shares may stay below it. A past high does not oblige the buyer to pay it. The headline gives neither the offer's value nor Lumentum's response.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T14:15:00+00:00",
      "headline": "AAOI's CATV Business Gains Momentum: Can It Beat LITE and COHR?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/aaois-catv-business-gains-momentum-141500186.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/aaois-catv-business-gains-momentum-141500186.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المقال عن شركة AAOI وقسم الكابل عندها، ولومنتم مذكورة للمقارنة بس.",
+      "why_en": "The article is about AAOI's cable TV business, with Lumentum named only for comparison.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "other"
+     }
     }
    ],
    "count": 5,
@@ -1831,31 +2169,84 @@
      "at": "2026-12-31T13:07:38+00:00",
      "headline": "Leopold Aschenbrenner Sold Every Nebius Share but Held $333 Million in Call Options at Sept. 30. It’s Down 63% Since",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/options/articles/leopold-aschenbrenner-sold-every-nebius-130738265.html"
+     "link": "https://finance.yahoo.com/markets/options/articles/leopold-aschenbrenner-sold-every-nebius-130738265.html",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "المستثمر أشنبرينر باع كل أسهم نيبيوس، وكان معاه خيارات شراء بـ333 مليون دولار يوم 30 سبتمبر. العنوان بيقول إنها نزلت 63% من ساعتها.",
+      "why_en": "Investor Leopold Aschenbrenner sold all his Nebius shares but held $333 million in call options at Sept. 30. The headline says it is down 63% since.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "خيار الشراء عقد بيدي صاحبه حق يشتري السهم بسعر محدد قبل تاريخ معين، وقيمته بتتحرك أعنف من السهم نفسه. البيانات دي لحد 30 سبتمبر، فممكن يكون المركز اتغير بعدها. قرار مستثمر واحد مش بيغير شغل الشركة. العنوان مش واضح إذا كان نزول 63% للسهم ولا للخيارات.",
+      "more_en": "A call option is a contract giving the right to buy a share at a set price before a set date, and its value moves more sharply than the share. The data is from September 30, so the position may have changed. One investor's decision does not change the business. The headline is not clear on whether the 63% fall is the share or the options.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T16:42:36+00:00",
      "headline": "Nebius Is Worth $27 Billion and Wants to Spend Up to $45 Billion Next Year. Buy or Sell?",
      "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/nebius-worth-27-billion-wants-164236665.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nebius-worth-27-billion-wants-164236665.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "نيبيوس قيمتها 27 مليار دولار وعايزة تصرف لحد 45 مليار السنة الجاية. الصرف أكبر من قيمة الشركة نفسها.",
+      "why_en": "Nebius is worth $27 billion and wants to spend up to $45 billion next year, more than the company's own value.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "الصرف ده استثمار في التوسع، زي مراكز بيانات وأجهزة. لو الطلب موجود، ممكن يكبر الإيراد كتير. لكن مبلغ أكبر من قيمة الشركة غالبًا محتاج تمويل من بره، زي قروض أو أسهم جديدة بتقلل نصيب كل سهم. العنوان مش موضح التمويل هيجي منين، ولا إذا كانت الخطة جديدة.",
+      "more_en": "This kind of spending is investment in growth, such as data centers and equipment. If demand is there, revenue could grow a lot. But a sum larger than the company's value usually needs outside funding, such as loans or new shares that shrink each share's part. The headline does not say where the money would come from or whether the plan is new.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T15:53:43+00:00",
      "headline": "Is Cantor Fitzgerald Wrong to Give Up on Nebius? Wall Street Still Sees $218",
      "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-wrong-nebius-wall-155343502.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-wrong-nebius-wall-155343502.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "العنوان بيقول إن كانتور فيتزجيرالد سابت تفاؤلها بنيبيوس، بينما متوسط وول ستريت لسه 218 دولار.",
+      "why_en": "The headline says Cantor Fitzgerald gave up on Nebius, while Wall Street's view still stands at $218.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "لما بيت خبرة يتراجع عن رأي إيجابي، ده ممكن يضغط على السهم لأن مستثمرين كتير بيتابعوا التقييمات. لكنه رأي جهة واحدة، والعنوان بيقول إن الباقين لسه متفائلين. السعر المستهدف تقدير مش وعد. العنوان مش موضح أسباب كانتور ولا التقييم الجديد بالظبط.",
+      "more_en": "When a research firm drops a positive view, it can weigh on a stock because many investors follow ratings. But it is one firm's opinion, and the headline says others remain positive. A price target is an estimate and not a promise. The headline does not give Cantor's reasons or its exact new rating.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T13:59:00+00:00",
      "headline": "Nebius' Q3 Growth Was Strong, but Can Capacity Keep Pace in 2027?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/technology/ai/articles/nebius-q3-growth-strong-capacity-135900322.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/nebius-q3-growth-strong-capacity-135900322.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "مقال بيقول إن نمو نيبيوس في الربع التالت كان قوي، وبيسأل إذا كانت قدرتها هتلحق الطلب في 2027. نتايج معروفة.",
+      "why_en": "An article says Nebius grew strongly in Q3 and asks if capacity can keep up in 2027. The results are already known.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "القدرة هنا معناها الأجهزة والكهرباء ومراكز البيانات المتاحة للتأجير. لو الطلب أكبر من القدرة، الشركة ما تقدرش تحول كل الطلب لإيراد. التوسع بيحتاج وقت وفلوس كتير، وأي تأخير بيأخر المبيعات. العنوان سؤال، ومفيهوش رقم جديد.",
+      "more_en": "Capacity here means the equipment, power and data centers available to rent. If demand is larger than capacity, the company cannot turn all of it into revenue. Expansion takes time and a lot of money, and any delay pushes sales back. The headline is a question and contains no new figure.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T13:51:00+00:00",
      "headline": "Is Nebius Stock a Buy as AI Cloud Growth Meets Heavy Capital Spending?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/nebius-stock-buy-ai-cloud-135100973.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nebius-stock-buy-ai-cloud-135100973.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال رأي بيوازن بين نمو نيبيوس وصرفها الكبير. مفيش حدث جديد.",
+      "why_en": "An opinion piece weighing Nebius's growth against its heavy spending. There is no new event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -2034,7 +2425,16 @@
      "at": "2027-01-01T09:09:41+00:00",
      "headline": "Cerebras Systems (CBRS) Stock Looks Fully Priced Despite Sales Growth Hopes",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/cerebras-systems-cbrs-stock-looks-090941019.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/cerebras-systems-cbrs-stock-looks-090941019.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "رأي موقع إن سعر سهم سيريبراس واخد حقه رغم توقعات نمو المبيعات. مفيش حدث جديد.",
+      "why_en": "A site's view that Cerebras looks fully priced despite sales growth hopes. There is no new event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T15:16:33+00:00",
@@ -2099,7 +2499,18 @@
      "at": "2026-12-31T20:04:19+00:00",
      "headline": "What to Know About the Texas Grid Dispute Pressuring IREN Stock Heading into 2027",
      "source": "Barchart",
-     "link": "https://finance.yahoo.com/technology/ai/articles/know-texas-grid-dispute-pressuring-200419909.html"
+     "link": "https://finance.yahoo.com/technology/ai/articles/know-texas-grid-dispute-pressuring-200419909.html",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "خلاف على شبكة الكهرباء في تكساس بيضغط على سهم IREN مع بداية 2027. التفاصيل مش في العنوان.",
+      "why_en": "A dispute over the Texas power grid is weighing on IREN stock going into 2027. The headline does not give details.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "شركات الحوسبة محتاجة كهرباء كتير، فتوصيلها بالشبكة شرط أساسي لشغلها. أي خلاف ممكن يأخر التشغيل أو يزود التكلفة. ده بيأثر على مواعيد الإيراد المتوقعة. العنوان مش موضح أطراف الخلاف، ولا المواقع المتأثرة، ولا إمتى ممكن يتحل.",
+      "more_en": "Computing companies need a lot of electricity, so a grid connection is essential to their work. A dispute can delay operations or raise costs, which affects when revenue arrives. The headline does not say who is involved, which sites are affected, or when it may be settled.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T14:51:06+00:00",
@@ -2163,7 +2574,18 @@
      "at": "2026-12-31T21:51:01+00:00",
      "headline": "RKLB, LUNR: Cathie Wood Loads Up on One Space Stock, Trims the Other",
      "source": "TipRanks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/rklb-lunr-cathie-wood-loads-215101813.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/rklb-lunr-cathie-wood-loads-215101813.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "كاثي وود اشترت في سهم فضاء وقللت في التاني، بين روكيت لاب وإنتويتيف ماشينز. العنوان مش بيقول أنهي فيهم.",
+      "why_en": "Cathie Wood added to one space stock and trimmed another, between Rocket Lab and LUNR. The headline does not say which is which.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "كاثي وود بتدير صناديق معروفة بتعلن صفقاتها أول بأول، فناس كتير بتتابعها. صفقات الصناديق بتحصل لأسباب كتير، منها إعادة توزيع النسب بين الأسهم. هي ما بتغيرش عقود الشركة ولا إيراداتها. حجم الصفقتين مش مذكور في العنوان.",
+      "more_en": "Cathie Wood runs well-known funds that publish their trades often, so many people follow them. Funds trade for many reasons, including rebalancing, which means adjusting the share of each holding. It does not change the company's contracts or revenue. The headline does not give the size of either trade.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T20:08:02+00:00",
@@ -2243,31 +2665,80 @@
      "at": "2026-12-31T15:50:05+00:00",
      "headline": "Why Vertiv Can Price Its Way Past Copper Duties",
      "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-vertiv-price-way-past-155005709.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-vertiv-price-way-past-155005709.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "تحليل بيقول إن فيرتيف تقدر ترفع أسعارها وتعوض رسوم النحاس. رأي كاتب، مش إعلان من الشركة.",
+      "why_en": "An analysis says Vertiv can raise prices to offset copper duties. It is a writer's view, not a company statement.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "النحاس خامة أساسية في المعدات الكهربائية، فالرسوم عليه ممكن تزود التكلفة. الشركة اللي عملاءها محتاجين منتجاتها بشدة تقدر أحيانًا تحمّلهم الزيادة، وده اسمه قوة تسعير. لو ما قدرتش، الربح بيقل. العنوان مش موضح حجم التكلفة ولا إذا كانت الأسعار زادت فعلًا.",
+      "more_en": "Copper is a basic material in electrical equipment, so duties on it can raise costs. A company whose customers badly need its products can sometimes pass the increase on, which is called pricing power. If it cannot, profit shrinks. The headline does not give the size of the cost or say whether prices have risen.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T13:15:06+00:00",
      "headline": "Why Vertiv Stock's Biggest Risk Isn't Demand",
      "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/why-vertiv-stocks-biggest-risk-131506296.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/why-vertiv-stocks-biggest-risk-131506296.html",
+     "ai": {
+      "imp": "low",
+      "dir": "unclear",
+      "why_ar": "تحليل بيقول إن أكبر خطر على فيرتيف مش الطلب، لكن العنوان مش بيقول إيه هو الخطر.",
+      "why_en": "An analysis says Vertiv's biggest risk is not demand, but the headline does not name the risk.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-29T22:44:57+00:00",
      "headline": "Vertiv's Best Bounce Argument Is Its Speeding Sales",
      "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/vertivs-best-bounce-argument-speeding-224457968.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/vertivs-best-bounce-argument-speeding-224457968.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "تحليل بيقول إن تسارع مبيعات فيرتيف أقوى حجة لتعافي السهم. رأي، مش نتايج جديدة.",
+      "why_en": "An analysis calls Vertiv's faster sales the best argument for a rebound. It is opinion, not new results.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T16:05:02+00:00",
      "headline": "Honeywell Technologies vs. Vertiv: Which Industrial Tech Stock Is a Better Buy for 2027?",
      "source": "Motley Fool",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/honeywell-technologies-vs-vertiv-industrial-160502449.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/honeywell-technologies-vs-vertiv-industrial-160502449.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال مقارنة بين هانيويل وفيرتيف. رأي من غير حدث جديد.",
+      "why_en": "A comparison article between Honeywell and Vertiv. It is opinion with no new event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T14:06:00+00:00",
      "headline": "VRT Gains From Strong Operating Margin Growth: Can It Beat APH & TER?",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/vrt-gains-strong-operating-margin-140600441.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/vrt-gains-strong-operating-margin-140600441.html",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال بيقول إن هامش التشغيل في فيرتيف بينمو بقوة، وبيقارنها بمنافسين. مش إعلان نتايج جديد.",
+      "why_en": "An article says Vertiv's operating margin is growing strongly and compares it with peers. It is not a new results release.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "هامش التشغيل هو نسبة اللي بيفضل من المبيعات بعد مصاريف الشغل، قبل الفوايد والضرايب. لما يزيد، الشركة بتكسب أكتر من كل دولار مبيعات. العنوان مش موضح الهامش زاد كام ولا في أنهي فترة. المقارنة مع شركات تانية رأي من الموقع.",
+      "more_en": "Operating margin is the share of sales left after running costs, before interest and taxes. When it rises, the company earns more from each dollar of sales. The headline does not say how much it grew or over what period. The comparison with other companies is the site's opinion.",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -2562,7 +3033,16 @@
      "at": "2026-12-31T22:00:06+00:00",
      "headline": "Axon Enterprise (AXON) Dips More Than Broader Market: What You Should Know",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/axon-enterprise-axon-dips-more-220006366.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/axon-enterprise-axon-dips-more-220006366.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص لحركة سهم أكسون في اليوم، ومفيش سبب من الشركة في العنوان.",
+      "why_en": "A daily price-move summary for Axon, with no company reason in the headline.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T13:00:05+00:00",
@@ -2842,7 +3322,16 @@
      "at": "2026-12-31T21:45:03+00:00",
      "headline": "Royal Caribbean (RCL) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/royal-caribbean-rcl-sees-more-214503118.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/royal-caribbean-rcl-sees-more-214503118.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص لنزول رويال كاريبيان في اليوم، والعنوان مفيهوش سبب.",
+      "why_en": "A daily summary of Royal Caribbean's dip, with no reason in the headline.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T04:19:48+00:00",
@@ -3080,7 +3569,16 @@
      "at": "2027-01-01T08:10:28+00:00",
      "headline": "PayPal Holdings (PYPL) Could Be 18% Overvalued Following Its Latest Valuation Check",
      "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-holdings-pypl-could-18-081028958.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-holdings-pypl-could-18-081028958.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تقدير موقع إن سهم باي بال ممكن يكون أغلى من قيمته بـ18%. رأي في التقييم، مش حدث.",
+      "why_en": "A site's estimate that PayPal could be 18% overvalued. It is a valuation opinion, not an event.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     }
    ],
    "count": 5,
@@ -3179,7 +3677,16 @@
      "at": "2026-12-31T22:00:03+00:00",
      "headline": "Howmet (HWM) Falls More Steeply Than Broader Market: What Investors Need to Know",
      "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/howmet-hwm-falls-more-steeply-220003568.html"
+     "link": "https://finance.yahoo.com/markets/stocks/articles/howmet-hwm-falls-more-steeply-220003568.html",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "ملخص لنزول هاوميت في اليوم، ومفيش سبب من الشركة في العنوان.",
+      "why_en": "A daily summary of Howmet's fall, with no company reason in the headline.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T06:41:00+00:00",
@@ -3378,7 +3885,18 @@
      "at": "2027-01-01T11:18:00+00:00",
      "headline": "MDLN Securities Alert: Medline Product Quality Issues and - GlobeNewswire",
      "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOazNOTVVjbFhqeHBRRjhLVHRZNmRwbEp2bFRrZHZrMWxzNzdZZUxHekNVWVRRY3lhVmkyT2o4VUdndE9pRGpNdzNYcENyYzZGTFZRTVJ0U2lCZFhNczlOVG9xT1NtSkRfaVYtOHZ4ZHhwRlVvRWZneHBOQ0VENnkwdnJtOEFRRXJnWWtKNnNWZ21JeEVoblBRRXVNU1ZURWxqRHFzbzd6TkFIZ0pnOUlFbkdLY0RZOC1zU2M3aDZOZmpoWW9rLU1BRDA3UXphNE8wZWFPQVRaLTU4YTVQUnJhRTFEaGVUSDl5UVdDMHBLZWdPNEtrVDI2bjBrdkx2UF9mWFFac0pIdXlyV2tSX2VENC1Kalc0YWxwdE9LWnMxOUZCYUYtVmw4VDlmT2g4WUJySnhGWFVmY3BGWm51OTBsU1R3UGVfdnowTk55dA?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOazNOTVVjbFhqeHBRRjhLVHRZNmRwbEp2bFRrZHZrMWxzNzdZZUxHekNVWVRRY3lhVmkyT2o4VUdndE9pRGpNdzNYcENyYzZGTFZRTVJ0U2lCZFhNczlOVG9xT1NtSkRfaVYtOHZ4ZHhwRlVvRWZneHBOQ0VENnkwdnJtOEFRRXJnWWtKNnNWZ21JeEVoblBRRXVNU1ZURWxqRHFzbzd6TkFIZ0pnOUlFbkdLY0RZOC1zU2M3aDZOZmpoWW9rLU1BRDA3UXphNE8wZWFPQVRaLTU4YTVQUnJhRTFEaGVUSDl5UVdDMHBLZWdPNEtrVDI2bjBrdkx2UF9mWFFac0pIdXlyV2tSX2VENC1Kalc0YWxwdE9LWnMxOUZCYUYtVmw4VDlmT2g4WUJySnhGWFVmY3BGWm51OTBsU1R3UGVfdnowTk55dA?oc=5",
+     "ai": {
+      "imp": "low",
+      "dir": "down",
+      "why_ar": "تنبيه قانوني للمستثمرين بيتكلم عن مشاكل في جودة منتجات ميدلاين. العنوان ناقص ومش بيذكر تحقيق رسمي.",
+      "why_en": "A securities alert to investors cites Medline product quality issues. The headline is cut off and mentions no official investigation.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "النوع ده من التنبيهات غالبًا بتنشره مكاتب محاماة بتدور على مساهمين خسروا، وده مش حكم ولا إثبات. لكن مشاكل الجودة في المنتجات الطبية ممكن تكون مهمة، لأنها أحيانًا بتؤدي لسحب منتجات أو تكاليف. العنوان مش موضح أنهي منتجات ولا حجم المشكلة ولا مين ناشر التنبيه.",
+      "more_en": "Alerts like this are often published by law firms looking for shareholders who lost money, and they are not a ruling or proof. Quality issues in medical products can still matter, since they sometimes lead to recalls or extra costs. The headline does not say which products, how large the problem is, or who issued the alert.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-30T11:36:00+00:00",
@@ -3736,28 +4254,10 @@
    "gainer": true
   },
   "OMSW": {
-   "items": [
-    {
-     "at": "2026-12-28T13:30:00+00:00",
-     "headline": "Ohmyswift Limited Announces Share Consolidation",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/ohmyswift-limited-announces-share-consolidation-133000627.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "أوه ماي سويفت هتدمج كل 40 سهم من الفئة A في سهم واحد من 31 ديسمبر. ده بيغير عدد الأسهم، مش قيمة الشركة.",
-      "why_en": "Ohmyswift will combine every 40 Class A shares into one from December 31. This changes the share count, not the company's value.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "more_ar": "دمج الأسهم يعني كل 40 سهم يبقوا سهم واحد، وسعر السهم المفروض يعلى بنفس النسبة. يعني اللي عنده أسهم قيمتها نظريًا ما بتتغيرش. عدد أسهم الفئة A هيقل من حوالي 196 مليون لـ4.9 مليون. الشركات كتير بتعمل كده لما سعر سهمها يبقى قليل قوي، عشان تفضل ملتزمة بشروط البورصة. البيان مش بيقول سبب القرار.",
-      "more_en": "A share consolidation turns every 40 shares into one, and the share price should rise by the same ratio. In theory, the value of a holding does not change. Class A shares will drop from about 196 million to about 4.9 million. Companies often do this when their share price is very low, to keep meeting exchange rules. The statement does not give a reason for the decision.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:30:00+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "Ohmyswift Limited",
    "gainer": true
   },
@@ -3770,26 +4270,10 @@
    "gainer": true
   },
   "TMQ": {
-   "items": [
-    {
-     "at": "2026-12-28T13:26:51+00:00",
-     "headline": "Uncle Sam's Intel roller coaster: +$52B, -$36B, with a China chip showdown up next — Chart of the Day",
-     "source": "Yahoo Finance",
-     "link": "https://finance.yahoo.com/markets/article/uncle-sams-intel-roller-coaster-52b--36b-with-a-china-chip-showdown-up-next--chart-of-the-day-132651408.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن حصة الحكومة الأمريكية في إنتل وقانون رقايق الصين. تريلوجي ميتالز مذكورة في سطر واحد بس.",
-      "why_en": "The article is about the US government's stake in Intel and a China chip law. Trilogy Metals gets only a brief mention.",
-      "basis": "article",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "other"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T13:26:51+00:00",
-   "note": null,
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
    "name": "Trilogy Metals Inc.",
    "gainer": true
   },
@@ -3959,28 +4443,70 @@
      "at": "2027-01-01T06:46:31+00:00",
      "headline": "Reported Earlier, 'Trump Set to Double Kitchen Cabinet and Vanity Tariffs to 50%' - Bloomberg",
      "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/27/01/64547367/reported-earlier-trump-set-double-kitchen-cabinet-and-vanity-tariffs-50-bloomberg"
+     "link": "https://www.benzinga.com/news/27/01/64547367/reported-earlier-trump-set-double-kitchen-cabinet-and-vanity-tariffs-50-bloomberg",
+     "ai": {
+      "imp": "medium",
+      "dir": "unclear",
+      "why_ar": "بلومبرج بتقول إن ترامب ناوي يرفع الرسوم على دواليب المطبخ ووحدات الحمام للضعف، لـ50%. الأثر على قطاع محدد مش السوق كله.",
+      "why_en": "Bloomberg reports Trump is set to double tariffs on kitchen cabinets and vanities to 50%. It touches one sector more than the whole market.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "الرسوم الجمركية ضريبة بتتدفع على البضاعة المستوردة. لما بتزيد، المستورد يا إما يتحمل التكلفة يا إما يرفع السعر على الزبون. ده ممكن يضغط على محلات الأثاث وشركات البناء، ويفيد المصانع المحلية. العنوان مش موضح إمتى القرار هيتطبق ولا على أنهي دول.",
+      "more_en": "A tariff is a tax on imported goods. When it rises, importers either absorb the cost or charge customers more. That can squeeze furniture sellers and home builders, while local makers may benefit. The headline does not say when the change would start or which countries it covers.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T21:56:43+00:00",
      "headline": "Update: Equities Fall on Last Day of 2026 as Oil Jumps",
      "source": "Yahoo_Finance",
      "link": "https://finance.yahoo.com/markets/stocks/articles/equities-fall-last-day-2026-215643824.html?.tsrc=rss",
-     "brief": "(Updates with market moves and other changes, if any.) US stocks fell Thursday, capping a…"
+     "brief": "(Updates with market moves and other changes, if any.) US stocks fell Thursday, capping a…",
+     "ai": {
+      "imp": "medium",
+      "dir": "down",
+      "why_ar": "الأسهم الأمريكية نزلت في آخر يوم في 2026 مع قفزة في سعر البترول.",
+      "why_en": "US stocks fell on the last trading day of 2026 as oil prices jumped.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "لما البترول يغلى، تكلفة النقل والإنتاج بتزيد على شركات كتير، وممكن الأسعار ترتفع على الناس. ده بيقلق السوق من التضخم، يعني زيادة الأسعار بشكل عام. شركات الطيران بتتأثر أكتر من غيرها، وشركات البترول ممكن تستفيد. الملخص المتاح مش موضح حجم النزول ولا سبب قفزة البترول.",
+      "more_en": "When oil gets more expensive, transport and production cost more for many companies, and consumer prices can rise. That makes markets worry about inflation, meaning a general rise in prices. Airlines are usually hurt more, while oil producers may benefit. The available summary does not give the size of the fall or the reason for the oil jump.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T21:45:25+00:00",
      "headline": "Stocks Slide as Oil Surges on Fresh War Worries",
      "source": "Yahoo_Finance",
      "link": "https://finance.yahoo.com/video/stocks-slide-oil-surges-fresh-214525292.html?.tsrc=rss",
-     "brief": "US stocks and Treasuries tumbled as crude oil climbed on the last day of the year, with tensions in the Middle East, doubts over the technology sector and potential Federal Reserve interest-rate hikes clouding the outlook for 2027. The S&P 500 Index fell 0.9% to notch a four-month losing streak, though the benchmark gained 6.1% for the year. The Nasdaq 100 was down 1.1% on the session. The yield…"
+     "brief": "US stocks and Treasuries tumbled as crude oil climbed on the last day of the year, with tensions in the Middle East, doubts over the technology sector and potential Federal Reserve interest-rate hikes clouding the outlook for 2027. The S&P 500 Index fell 0.9% to notch a four-month losing streak, though the benchmark gained 6.1% for the year. The Nasdaq 100 was down 1.1% on the session. The yield…",
+     "ai": {
+      "imp": "high",
+      "dir": "down",
+      "why_ar": "الأسهم والسندات الأمريكية نزلت مع ارتفاع البترول وتوتر الشرق الأوسط. S&P 500 نزل 0.9%، وده رابع شهر خسارة على التوالي.",
+      "why_en": "US stocks and bonds fell as oil rose on Middle East tension. The S&P 500 lost 0.9% and ended a fourth losing month in a row.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "السوق قلقان من تلات حاجات: التوتر في الشرق الأوسط، والشك في قطاع التكنولوجيا، واحتمال إن الفيدرالي، يعني البنك المركزي الأمريكي، يرفع الفايدة. الفايدة الأعلى بتخلي الاقتراض أغلى وبتضغط على أسعار الأسهم. ناسداك 100 نزل 1.1%. ومع ده S&P 500 كسب 6.1% في السنة كلها. لسه مش معروف التوتر هيكبر ولا لأ.",
+      "more_en": "Markets are worried about three things: Middle East tension, doubts over technology companies, and possible rate hikes by the Federal Reserve, the US central bank. Higher rates make borrowing cost more and tend to weigh on share prices. The Nasdaq 100 fell 1.1%. Even so, the S&P 500 gained 6.1% for the year. It is not yet known whether the tension will grow.",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T21:02:07+00:00",
      "headline": "He Moves His $1.1 Million 401(k) to Cash at 62 After the S&P 500 Flashes a “Death Cross.” That Same Move Last Time Meant Walking Away From $333,000 in a Single Year",
      "source": "Yahoo_Finance",
      "link": "https://247wallst.com/personal-finance/2026/12/31/he-moves-his-1-1-million-401k-to-cash-at-62-after-the-sp-500-flashes-a-death-cross-that-same-move-last-time-meant-walking-away-from-333000-in-a-single-year/?.tsrc=rss",
-     "brief": "Take a 62-year-old with $1.1 million in his 401(k) who saw the S&P 500's 50-day average fall below its 200-day average on Dec. 29, 2026. He is a hypothetical, but the trading setup is real. He moved his whole balance into his plan's cash option. That shift is tax-free, yet it can cost him a…"
+     "brief": "Take a 62-year-old with $1.1 million in his 401(k) who saw the S&P 500's 50-day average fall below its 200-day average on Dec. 29, 2026. He is a hypothetical, but the trading setup is real. He moved his whole balance into his plan's cash option. That shift is tax-free, yet it can cost him a…",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال عن قرارات التقاعد بمثال افتراضي لشخص نقل فلوسه لكاش. مش خبر جديد عن السوق.",
+      "why_en": "A retirement-planning article built on a hypothetical person who moved to cash. It is not new market news.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "about": "company"
+     }
     },
     {
      "at": "2026-12-31T19:07:57+00:00",
@@ -4088,7 +4614,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T13:14:41Z"
+   "checked": "2027-01-01T13:33:45Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4264,7 +4790,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T13:14:41Z"
+   "checked": "2027-01-01T13:33:45Z"
   }
  }
 }
