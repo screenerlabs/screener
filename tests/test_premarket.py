@@ -47,6 +47,28 @@ class Select(unittest.TestCase):
         self.assertEqual(got, P.select(self.ROWS, "2026-12-31"))
 
 
+class Pool(unittest.TestCase):
+    ROWS = [row("G%02d" % i, 200, 1_000_000 + i) for i in range(30)] + [row("C%02d" % i, 3, 1_000_000 + i) for i in range(30)]
+
+    def test_price_limits_fill_the_list_from_inside(self):
+        js = ("const B=require('./bh-pre.js'),R=%s,p=B.pool(%s,'2026-12-31',R),f={min:1,max:Infinity,dollar:0,rel:0,news:'',chg:''};"
+              "console.log(JSON.stringify([p,B.list(p,f,R),B.list(p,{...f,max:5},R)]))" % (json.dumps(P.RULES), json.dumps(self.ROWS)))
+        every, all_, cheap = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(every, P.pool(self.ROWS, "2026-12-31"))
+        self.assertEqual({x["t"][0] for x in all_}, {"G"})
+        self.assertEqual([x["t"] for x in cheap], ["C%02d" % i for i in range(29, 9, -1)])
+
+    def test_file_has_the_rest_and_unchecked_news_is_never_b(self):
+        seen = []
+        d = P.build(self.ROWS, NOW, lambda ps, start: seen.extend(p["t"] for p in ps) or {p["t"]: {"items": []} for p in ps})
+        self.assertEqual({x["t"][0] for x in d["stocks"]}, {"C"})                 # الافتراضي 2–20$
+        self.assertEqual((len(d["stocks"]), len(d["more"])), (20, 40))
+        self.assertEqual(len(seen), len(set(seen)))
+        self.assertEqual(len(seen), 40)                                            # 20 في الافتراضي + أعلى 20 من غير حدود سعر
+        for x in d["more"]:
+            self.assertEqual((x["grade"], x.get("unread", False)), ("B", False) if x["t"] in seen else (None, True))
+
+
 class Grade(unittest.TestCase):
     def test_company_news_is_a(self):
         self.assertEqual(g({"items": [item("Veea completes NovaGen acquisition")]}), "A")
@@ -91,6 +113,18 @@ class Merge(unittest.TestCase):
         got = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
         self.assertEqual(got[0], [["Y", "A", False], ["Z", None, True], ["X", "B", False]])
         self.assertTrue(all(x[1] is None and x[2] for x in got[1]))
+
+
+class Filter(unittest.TestCase):
+    def test_pass(self):
+        rows = [{"t": "A1", "price": 5, "dollar": 9e6, "rel": .3, "chg": 12, "grade": "A"}, {"t": "B1", "price": 50, "dollar": 3e6, "rel": .05, "chg": -5, "grade": "B"},
+                {"t": "Q1", "price": 9, "dollar": 4e6, "rel": None, "chg": 0, "grade": None}]
+        cases = [({}, "A1 B1 Q1"), ({"news": "A"}, "A1"), ({"news": "B"}, "B1"), ({"news": "?"}, "Q1"), ({"chg": "up"}, "A1"), ({"chg": "down"}, "B1"), ({"chg": "up5"}, "A1"),
+                 ({"chg": "down5"}, "B1"), ({"chg": "abs10"}, "A1"), ({"rel": .05}, "A1 B1"), ({"rel": .2}, "A1"), ({"min": 9}, "B1 Q1"), ({"max": 9}, "A1 Q1"), ({"dollar": 4e6}, "A1 Q1"),
+                 ({"news": "A", "chg": "down"}, "")]
+        js = "const B=require('./bh-pre.js'),r=%s;console.log(JSON.stringify(%s.map(f=>r.filter(s=>B.pass(s,Object.assign({min:1,max:Infinity,dollar:0,rel:0,news:'',chg:''},f))).map(s=>s.t).join(' '))))" % (json.dumps(rows), json.dumps([c[0] for c in cases]))
+        got = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(got, [c[1] for c in cases])
 
 
 class File(unittest.TestCase):

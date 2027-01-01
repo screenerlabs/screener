@@ -6,7 +6,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   var ny = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
   var rnd = function (v, k) { var p = Math.pow(10, k); return Math.round(v * p) / p; };
-  function select(rows, today, R) {
+  function pool(rows, today, R) {
     var out = [];
     rows.forEach(function (r) {
       var px = r.premarket_close, vol = r.premarket_volume, avg = r.average_volume_10d_calc;
@@ -16,19 +16,36 @@
       out.push({ t: r.name, name: r.description || "", price: rnd(px, 4), chg: rnd(r.premarket_change, 2), vol: vol, dollar: Math.round(px * vol),
         rel: avg ? rnd(vol / avg, 3) : null, close: r.close, high: r.premarket_high, low: r.premarket_low });
     });
-    out.sort(function (a, b) { return b.dollar - a.dollar; });
+    return out.sort(function (a, b) { return b.dollar - a.dollar; });
+  }
+  function pick(out, R) {
     var hot = out.filter(function (x) { return (x.rel || 0) >= R.hotRel; }).sort(function (a, b) { return b.rel - a.rel; }).slice(0, R.topRel), top = out.slice(0, R.topDollar);
     return top.concat(out.filter(function (x) { return hot.indexOf(x) >= 0 && top.indexOf(x) < 0; }));
   }
+  function select(rows, today, R) { return pick(pool(rows, today, R), R); }
   var RANK = { A: 0, B: 2 }, rank = function (g) { return g in RANK ? RANK[g] : 1; };
   /* أسعار وسيولة أحدث + تقدير الأخبار من الملف. سهم دخل القايمة بعد آخر مراجعة، أو الملف من يوم تاني = unread من غير تقدير، مش B */
   function merge(file, fresh, today) {
     var same = file && file.dataSession && file.dataSession.date === today, was = {};
-    (same ? file.stocks : []).forEach(function (s) { was[s.t] = s; });
+    (same ? file.stocks.concat(file.more || []) : []).forEach(function (s) { was[s.t] = s; });
     return fresh.map(function (x) {
       var o = was[x.t];
-      return Object.assign({}, x, o ? { grade: o.grade, incomplete: o.incomplete, fresh: o.fresh, items: o.items, sec: o.sec } : { grade: null, unread: true, items: [], sec: [] });
+      return Object.assign({}, x, o ? { grade: o.grade, incomplete: o.incomplete, fresh: o.fresh, items: o.items, sec: o.sec, unread: !!o.unread } : { grade: null, unread: true, items: [], sec: [] });
     }).sort(function (a, b) { return rank(a.grade) - rank(b.grade) || b.dollar - a.dollar; });
   }
-  return { select: select, merge: merge };
+  /* فلتر الصفحة. سهم أخباره مش مؤكدة ما بيعديش على إنه A ولا B، وحجم مش معروف ما بيعديش حد الحجم */
+  function pass(s, f) {
+    var up = { up: [0, 1], up5: [5, 1], down: [0, -1], down5: [5, -1] }[f.chg], c = s.chg || 0;
+    if (s.price < f.min || s.price > f.max || s.dollar < f.dollar) return false;
+    if (f.rel > 0 && !(s.rel >= f.rel)) return false;
+    if (f.news && (s.grade || "?") !== f.news) return false;
+    if (up && !(c * up[1] > 0 && c * up[1] >= up[0])) return false;
+    return f.chg !== "abs10" || Math.abs(c) >= 10;
+  }
+  /* القايمة المعروضة: الفلتر بيتطبق على كل اللي عدّى حد السيولة، وبعده بنختار الأعلى، فتضييق السعر بيملا القايمة من جوه الحدود مش بيفضّيها */
+  function list(all, f, R) {
+    return pick(all.filter(function (s) { return pass(s, f); }).sort(function (a, b) { return b.dollar - a.dollar; }), R)
+      .sort(function (a, b) { return rank(a.grade) - rank(b.grade) || b.dollar - a.dollar; });
+  }
+  return { select: select, pool: pool, merge: merge, pass: pass, list: list };
 });
