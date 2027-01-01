@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T10:19:38Z",
+ "generated_at": "2027-01-01T10:48:09Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T10:19:38Z"
+  "fetchedAt": "2027-01-01T10:48:09Z"
  },
- "updated": "2027-01-01T05:19:38.688352-05:00",
+ "updated": "2027-01-01T05:48:09.624295-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -18,12 +18,12 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "MPLX": {
+  "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "MPLX LP"
+   "name": "Maplebear Inc."
   },
   "CB": {
    "items": [
@@ -55,35 +55,6 @@
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
   },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2027-01-01T08:24:02+00:00",
-     "headline": "American Water, Essential Utilities Merger Receives North Carolina Regulatory Approval",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/american-water-essential-utilities-merger-receives-north-carolina-regulatory-approval",
-     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…"
-    }
-   ],
-   "count": 1,
-   "newest": "2027-01-01T08:24:02+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
-  },
-  "KIM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
-  },
-  "SBRA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sabra Health Care REIT, Inc."
-  },
   "RPRX": {
    "items": [
     {
@@ -108,27 +79,6 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
-  },
-  "UDR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
-  },
   "FAST": {
    "items": [],
    "count": 0,
@@ -136,12 +86,12 @@
    "note": "no news in the last 7 days",
    "name": "Fastenal Company"
   },
-  "WEC": {
+  "KIM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
+   "name": "Kimco Realty Corporation"
   },
   "KO": {
    "items": [
@@ -201,12 +151,40 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "ZTO": {
+  "WEC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "ZTO Express (Cayman) Inc."
+   "name": "WEC Energy Group, Inc."
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
+  },
+  "BUD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Anheuser-Busch InBev SA/NV"
+  },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
+  "FTV": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fortive Corporation"
   },
   "VRTX": {
    "items": [
@@ -232,54 +210,87 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "BILL": {
+  "SAP": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "SAP SE"
   },
-  "LIND": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Lindblad Expeditions Holdings, Inc."
+   "name": "Halozyme Therapeutics, Inc."
   },
-  "BRX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Brixmor Property Group Inc."
+  "NWSA": {
+   "items": [
+    {
+     "at": "2026-12-31T11:16:50+00:00",
+     "headline": "News Corp updates on $1 billion stock repurchase program disclosure",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-stock-repurchase-program-disclosure-93CH-5108628",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "تحديث إفصاح عن برنامج نيوز كورب لشراء أسهمها بمليار دولار. العنوان بيتكلم عن برنامج قائم، مش عن برنامج جديد.",
+      "why_en": "An updated disclosure on News Corp's $1 billion share buyback. The headline refers to an existing program, not a new one.",
+      "basis": "headline",
+      "at": "2026-12-31T21:17:08+00:00",
+      "more_ar": "إعادة شراء الأسهم يعني الشركة تشتري أسهمها من السوق، فعدد الأسهم يقل ونصيب كل سهم في الأرباح يزيد. الشركات بتنشر تحديثات دورية عن اللي اشترته. العنوان مش بيقول اشترت كام لحد دلوقتي ولا فاضل كام من البرنامج، فصعب نقيس الأثر.",
+      "more_en": "A buyback means the company buys its own shares in the market, so there are fewer shares and each one has a larger part of profits. Companies publish regular updates on what they have bought. The headline does not say how much has been bought so far or how much is left, so the effect is hard to measure.",
+      "about": "company"
+     }
+    },
+    {
+     "at": "2026-12-30T11:10:19+00:00",
+     "headline": "News Corp confirms ongoing $1 billion stock repurchase program",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/sec-filings/news-corp-confirms-ongoing-1-billion-stock-repurchase-program-93CH-5107210",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "نيوز كورب بتأكد إن برنامج شراء أسهمها بمليار دولار لسه مستمر. العنوان بيقول إنه برنامج قايم، مش مبلغ جديد.",
+      "why_en": "News Corp confirms that its $1 billion share repurchase program is ongoing. The headline describes an existing program, not new money.",
+      "basis": "headline",
+      "at": "2026-12-30T21:11:51+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 2,
+   "newest": "2026-12-31T11:16:50+00:00",
+   "note": null,
+   "name": "News Corporation"
   },
-  "CURB": {
+  "MPLX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Curbline Properties Corp."
+   "name": "MPLX LP"
   },
-  "DXCM": {
+  "AMH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+   "name": "American Homes 4 Rent"
   },
-  "PFGC": {
+  "COLB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
+   "name": "Columbia Banking System, Inc."
   },
-  "REG": {
+  "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
+   "name": "OGE Energy Corp."
   },
   "PAYX": {
    "items": [],
@@ -288,49 +299,33 @@
    "note": "no news in the last 7 days",
    "name": "Paychex, Inc."
   },
-  "GMAB": {
-   "items": [
-    {
-     "at": "2026-12-28T12:38:00+00:00",
-     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
-      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
-      "basis": "headline",
-      "at": "2026-12-29T13:12:13+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T12:38:00+00:00",
-   "note": null,
-   "name": "Genmab A/S"
-  },
-  "BMRN": {
+  "EPD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
+   "name": "Enterprise Products Partners L.P."
   },
-  "AM": {
+  "QGEN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
+   "name": "Qiagen N.V."
   },
-  "RDN": {
+  "LIND": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "CNQ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Canadian Natural Resources Limited"
   },
   "NBIX": {
    "items": [],
@@ -338,13 +333,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Neurocrine Biosciences, Inc."
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
   },
   "OKE": {
    "items": [
@@ -370,38 +358,26 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
-  "ZBH": {
-   "items": [
-    {
-     "at": "2026-12-28T19:05:01+00:00",
-     "headline": "3 Takeaways on Zimmer Biomet's Costs, Margins, and Outlook",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/3-takeaways-zimmer-biomets-costs-margins-and-outlook",
-     "brief": "Key PointsZimmer Biomet raised full-year organic sales growth guidance to 3% to 3.5%.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي عن زيمر بايومت بيقول إن الشركة رفعت توقعها لنمو المبيعات في السنة كلها لـ3% إلى 3.5%. ده إيجابي، بس المقال تلخيص ومش إعلان جديد من الشركة.",
-      "why_en": "An analysis piece says Zimmer Biomet raised its full-year organic sales growth guidance to 3% to 3.5%. That is positive, but the piece is a recap, not a new company announcement.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "المقال بيراجع تكاليف زيمر بايومت وهوامش ربحها وتوقعاتها. أهم نقطة في الملخص إن الشركة رفعت توقعها للنمو العضوي للمبيعات في السنة كلها لـ3% إلى 3.5%. النمو العضوي يعني نمو الشغل نفسه من غير تأثير شراء شركات تانية. رفع التوقعات غالبًا علامة إن الشغل ماشي أحسن من اللي الإدارة كانت شايفاه. الملخص ما قالش التوقع القديم كان كام، ولا الرفع حصل إمتى، ولا تفاصيل التكاليف.",
-      "more_en": "The article reviews Zimmer Biomet's costs, margins and outlook. The main point in the brief is that the company raised its full-year organic sales growth guidance to 3% to 3.5%. Organic growth means growth of the business itself, without the effect of buying other companies. Raising guidance usually signals that business is going better than management had expected. The brief does not give the old guidance, say when it was raised, or give details on costs.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T19:05:01+00:00",
-   "note": null,
-   "name": "Zimmer Biomet Holdings, Inc."
-  },
-  "HALO": {
+  "CVE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
+   "name": "Cenovus Energy Inc."
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "VNOM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viper Energy, Inc."
   },
   "OPCH": {
    "items": [],
@@ -409,27 +385,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
-  },
-  "WMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
   },
   "GILD": {
    "items": [
@@ -455,12 +410,12 @@
    "note": null,
    "name": "Gilead Sciences, Inc."
   },
-  "ECL": {
+  "WMB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
+   "name": "The Williams Companies, Inc."
   },
   "CHD": {
    "items": [],
@@ -469,105 +424,12 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "ARMK": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Aramark"
-  },
-  "BALL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ball Corporation"
-  },
-  "NNN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NNN REIT, Inc."
-  },
-  "AXTA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Axalta Coating Systems Ltd."
-  },
-  "HLT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Hilton Worldwide Holdings Inc."
-  },
-  "INVH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Invitation Homes Inc."
-  },
-  "SARO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
-  },
-  "GGG": {
-   "items": [
-    {
-     "at": "2026-12-29T22:15:00+00:00",
-     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "جراكو أعلنت عن مكالمة نتايج الربع الرابع من 2026. ده إعلان ميعاد بس، ومفيهوش أرقام.",
-      "why_en": "Graco announced its conference call for fourth-quarter 2026 results. This is only a scheduling notice, with no figures.",
-      "basis": "headline",
-      "at": "2026-12-30T17:12:18+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T22:15:00+00:00",
-   "note": null,
-   "name": "Graco Inc."
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "CZR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Caesars Entertainment, Inc."
-  },
-  "HOMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
-  },
-  "PLD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
+   "name": "Performance Food Group Company"
   },
   "TEL": {
    "items": [],
@@ -576,47 +438,33 @@
    "note": "no news in the last 7 days",
    "name": "TE Connectivity plc"
   },
+  "ECL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ecolab Inc."
+  },
+  "HLT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Hilton Worldwide Holdings Inc."
+  },
+  "PLD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Prologis, Inc."
+  },
   "PEG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
-  },
-  "COLB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
-  },
-  "WPM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Wheaton Precious Metals Corp."
-  },
-  "VNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vontier Corporation"
-  },
-  "DUK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
-  },
-  "AME": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AMETEK, Inc."
   },
   "SN": {
    "items": [],
@@ -625,42 +473,19 @@
    "note": "no news in the last 7 days",
    "name": "SharkNinja, Inc."
   },
-  "AWK": {
-   "items": [
-    {
-     "at": "2026-12-28T21:55:00+00:00",
-     "headline": "American Water Charitable Foundation Announces Final Wave of 2026 State Strategic Impact Grants in Virginia Totaling $28,000 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPT0ZnWHFGMEdRazRKSFZMemtSQUxjMktia01XeEhHYWY5cEstZkh2cV9KclZtSlNNNTk5Y0JIeHFvTzltaXZQX2g3MXJwOTlZQjVEdmRZN2hITUtWQTd2LTFhWkRnSjVybVZiU3dPbVphLTdsVVRkNUNoem5GQ191ZWtqM2NfY01rQlc4OW5xelNScTRpVkkta0ZiYzlFMUVkMlE3bWNiTWZPdHB6LXZySkFmeHlJV3NnLTdyRVRwZ2J1VWx5WkhkYzloZ09CZlg4YkQwVkx4ckcyamRLN3JwWjdQTlFLOXJqSXFCY1M3TE9rM2tmR2pWS0RfcENfSE9RM1VVWnVEZmFLeklw?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المؤسسة الخيرية التابعة للشركة قدمت منح في فرجينيا بإجمالي 28 ألف دولار. مبلغ صغير ومالوش تأثير على قيمة الشركة.",
-      "why_en": "The company's charitable foundation gave grants in Virginia totaling $28,000. The amount is small and does not affect the company's value.",
-      "basis": "headline",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:55:00+00:00",
-   "note": null,
-   "name": "American Water Works Company, Inc."
-  },
-  "EPD": {
+  "BALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+   "name": "Ball Corporation"
   },
-  "DOC": {
+  "UDR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
+   "name": "UDR, Inc."
   },
   "IONQ": {
    "items": [
@@ -872,6 +697,12 @@
      }
     },
     {
+     "at": "2027-01-01T10:07:31+00:00",
+     "headline": "Delta Air Lines (DAL) Rises On Ukraine Peace Hopes But Is The Valuation Already Priced In",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/delta-air-lines-dal-rises-100731088.html"
+    },
+    {
      "at": "2027-01-01T00:07:18+00:00",
      "headline": "Warren Buffett Dumped Airline Stocks in 2020 but Berkshire Now Owns $5.4 Billion of Delta",
      "source": "24/7 Wall St.",
@@ -908,27 +739,10 @@
       "more_en": "Berkshire is a large investor known for holding shares for years, so a bigger stake is often read as a sign of confidence. It had sold all its airline shares in 2020. The article notes the sum is small next to the $9.6 billion it spent on its own shares. The purchase does not change Delta's profit, and it was disclosed days before this article.",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-30T10:43:00+00:00",
-     "headline": "Warren Buffett Sold Delta Near $24 in 2020 and Said ‘the World Changed for Airlines.’ This Month Greg Abel’s Berkshire Paid $81 a Share for $308 Million More",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-sold-delta-near-104300566.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "بيركشاير اشترت 3.8 مليون سهم دلتا بـ308 مليون دولار بين 16 و18 ديسمبر، وحصتها بقت 10.6%. علامة ثقة من مستثمر كبير.",
-      "why_en": "Berkshire bought 3.8 million Delta shares for $308 million on December 16-18, taking its stake to 10.6%. It signals confidence from a large investor.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الشراء كان بحوالي 81 دولار للسهم، والحصة كلها قيمتها 5.8 مليار دولار. في 2020 وارن بافيت باع أسهم الطيران وقال إن العالم اتغير، فالرجوع ملفت. لكن دلتا كانت 1.8% بس من أسهم بيركشاير، يعني مش رهان ضخم عندها. الصفقة معلنة من قبل، والمقال أغلبه مقارنة بالماضي.",
-      "more_en": "It paid about $81 a share, and the whole stake is worth $5.8 billion. In 2020 Warren Buffett sold airline shares and said the world had changed, so the return stands out. Still, Delta was only 1.8% of Berkshire's stocks, so it is not a huge bet for it. The purchase was already disclosed, and most of the article compares it with the past.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T00:07:18+00:00",
+   "newest": "2027-01-01T10:07:31+00:00",
    "note": null,
    "name": "Delta Air Lines, Inc.",
    "sec": []
@@ -4138,7 +3952,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T10:24:09Z"
+   "checked": "2027-01-01T10:52:19Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4314,7 +4128,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T10:24:09Z"
+   "checked": "2027-01-01T10:52:20Z"
   }
  }
 }
