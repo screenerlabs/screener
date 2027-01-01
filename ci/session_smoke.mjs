@@ -63,6 +63,7 @@ async function open(p0, { strat = 'simple', wait = 4500, seed } = {}) {
   p.on('framenavigated', f => { if (f === p.mainFrame()) navs.push(f.url().slice(O.length)); });
   await p.goto(O + p0, { waitUntil: 'load' });
   await sleep(wait);
+  if (strat === 'advanced') await p.evaluate(() => document.querySelector('#list [data-daystage=advanced]').click());   // قبل الفتح Day Trade بيفتح على Pre Market، والفحص ده على Gainers
   return { p, ctx, navs, errs, text: await p.evaluate(() => document.body.innerText).catch(() => '') };
 }
 const shot = async (a, n) => { if (SHOTS) await a.p.screenshot({ path: path.join(SHOTS, n + '.png'), fullPage: false }); };
