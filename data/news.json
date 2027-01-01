@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T13:56:16Z",
+ "generated_at": "2027-01-01T14:03:10Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T13:56:16Z"
+  "fetchedAt": "2027-01-01T14:03:10Z"
  },
- "updated": "2027-01-01T08:56:16.531026-05:00",
+ "updated": "2027-01-01T09:03:10.984849-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -48,37 +48,6 @@
    "note": null,
    "name": "Chubb Limited"
   },
-  "YUM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Yum! Brands, Inc."
-  },
-  "RPRX": {
-   "items": [
-    {
-     "at": "2026-12-29T20:05:02+00:00",
-     "headline": "The Quarter Behind the Numbers: 3 Key Takeaways on Royalty Pharma",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/quarter-behind-numbers-3-key-takeaways-royalty-pharma",
-     "brief": "Key PointsRoyalty Receipts grew 12% during the first nine months of 2026.",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال تحليلي بيراجع أرقام معلنة قبل كده لشركة رويالتي فارما: متحصلاتها زادت 12% في أول 9 شهور من 2026. مش إعلان نتايج جديدة.",
-      "why_en": "An analysis piece reviewing Royalty Pharma figures for a past period: Royalty Receipts grew 12% in the first nine months of 2026. It does not appear to be a new results release.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T20:05:02+00:00",
-   "note": null,
-   "name": "Royalty Pharma plc"
-  },
   "FAST": {
    "items": [],
    "count": 0,
@@ -92,6 +61,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Kimco Realty Corporation"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
   },
   "BUD": {
    "items": [],
@@ -158,19 +134,96 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "WEC": {
+  "YUM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
+   "name": "Yum! Brands, Inc."
   },
-  "BILL": {
+  "FTV": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
+   "name": "Fortive Corporation"
+  },
+  "AZN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AstraZeneca PLC"
+  },
+  "AME": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AMETEK, Inc."
+  },
+  "SAP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SAP SE"
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "COLB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Columbia Banking System, Inc."
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "CSX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "CSX Corporation"
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
+  },
+  "MPLX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "MPLX LP"
+  },
+  "LIND": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
   },
   "VRTX": {
    "items": [
@@ -196,47 +249,19 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "DXCM": {
+  "BDX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
+   "name": "Becton, Dickinson and Company"
   },
-  "FTV": {
+  "EPD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "PAYX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
-  },
-  "SAP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SAP SE"
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "QGEN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
+   "name": "Enterprise Products Partners L.P."
   },
   "NWSA": {
    "items": [
@@ -278,34 +303,6 @@
    "note": null,
    "name": "News Corporation"
   },
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
-  "AMH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
-  },
-  "COLB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
   "CNQ": {
    "items": [],
    "count": 0,
@@ -313,19 +310,27 @@
    "note": "no news in the last 7 days",
    "name": "Canadian Natural Resources Limited"
   },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+  "OXY": {
+   "items": [
+    {
+     "at": "2026-12-28T12:58:56+00:00",
+     "headline": "Occidental Hits $10 Billion Debt Goal Early",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/occidental-hits-10-billion-debt-goal-early",
+     "brief": "Key PointsOccidental reached its $10 billion principal debt reduction milestone early."
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:58:56+00:00",
+   "note": null,
+   "name": "Occidental Petroleum Corporation"
   },
-  "LIND": {
+  "IR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Lindblad Expeditions Holdings, Inc."
+   "name": "Ingersoll Rand Inc."
   },
   "NBIX": {
    "items": [],
@@ -333,6 +338,55 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Neurocrine Biosciences, Inc."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
+  },
+  "PFGC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Performance Food Group Company"
+  },
+  "VNOM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Viper Energy, Inc."
+  },
+  "GILD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Gilead Sciences, Inc."
+  },
+  "TEL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "TE Connectivity plc"
   },
   "OKE": {
    "items": [
@@ -358,101 +412,12 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
-  "VNOM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Viper Energy, Inc."
-  },
-  "ZBH": {
-   "items": [
-    {
-     "at": "2026-12-28T19:05:01+00:00",
-     "headline": "3 Takeaways on Zimmer Biomet's Costs, Margins, and Outlook",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/3-takeaways-zimmer-biomets-costs-margins-and-outlook",
-     "brief": "Key PointsZimmer Biomet raised full-year organic sales growth guidance to 3% to 3.5%.",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "مقال تحليلي عن زيمر بايومت بيقول إن الشركة رفعت توقعها لنمو المبيعات في السنة كلها لـ3% إلى 3.5%. ده إيجابي، بس المقال تلخيص ومش إعلان جديد من الشركة.",
-      "why_en": "An analysis piece says Zimmer Biomet raised its full-year organic sales growth guidance to 3% to 3.5%. That is positive, but the piece is a recap, not a new company announcement.",
-      "basis": "headline",
-      "at": "2026-12-29T17:12:07+00:00",
-      "more_ar": "المقال بيراجع تكاليف زيمر بايومت وهوامش ربحها وتوقعاتها. أهم نقطة في الملخص إن الشركة رفعت توقعها للنمو العضوي للمبيعات في السنة كلها لـ3% إلى 3.5%. النمو العضوي يعني نمو الشغل نفسه من غير تأثير شراء شركات تانية. رفع التوقعات غالبًا علامة إن الشغل ماشي أحسن من اللي الإدارة كانت شايفاه. الملخص ما قالش التوقع القديم كان كام، ولا الرفع حصل إمتى، ولا تفاصيل التكاليف.",
-      "more_en": "The article reviews Zimmer Biomet's costs, margins and outlook. The main point in the brief is that the company raised its full-year organic sales growth guidance to 3% to 3.5%. Organic growth means growth of the business itself, without the effect of buying other companies. Raising guidance usually signals that business is going better than management had expected. The brief does not give the old guidance, say when it was raised, or give details on costs.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T19:05:01+00:00",
-   "note": null,
-   "name": "Zimmer Biomet Holdings, Inc."
-  },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
-  },
-  "GILD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Gilead Sciences, Inc."
-  },
-  "WMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "The Williams Companies, Inc."
-  },
-  "ECL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
-  },
   "CHD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
-  },
-  "PFGC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "TEL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
   },
   "HLT": {
    "items": [],
@@ -461,19 +426,19 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "PLD": {
+  "DXCM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Prologis, Inc."
+   "name": "DexCom, Inc."
   },
-  "PEG": {
+  "WEC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
+   "name": "WEC Energy Group, Inc."
   },
   "SN": {
    "items": [],
@@ -489,12 +454,45 @@
    "note": "no news in the last 7 days",
    "name": "Ball Corporation"
   },
+  "ECL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Ecolab Inc."
+  },
   "UDR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "UDR, Inc."
+  },
+  "WTRG": {
+   "items": [
+    {
+     "at": "2027-01-01T08:24:02+00:00",
+     "headline": "American Water, Essential Utilities Merger Receives North Carolina Regulatory Approval",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/american-water-essential-utilities-merger-receives-north-carolina-regulatory-approval",
+     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "اندماج Essential Utilities مع أمريكان ووتر أخد موافقة ولاية نورث كارولينا، ودي سادس موافقة تنظيمية.",
+      "why_en": "The merger of Essential Utilities and American Water was approved in North Carolina, the sixth favorable regulatory step.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "شركات المياه بتخضع لرقابة كل ولاية بتشتغل فيها، فالاندماج محتاج موافقات كتير. كل موافقة بتقلل احتمال إن الصفقة تقف. الخبر خطوة في طريق معروف، مش صفقة جديدة. الملخص المتاح مش موضح فاضل كام موافقة ولا إمتى الصفقة هتخلص.",
+      "more_en": "Water companies are regulated by each state they work in, so a merger needs many approvals. Each one lowers the chance that the deal is stopped. This is a step on a known path, not a new deal. The available summary does not say how many approvals remain or when the deal would close.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2027-01-01T08:24:02+00:00",
+   "note": null,
+   "name": "Essential Utilities, Inc."
   },
   "IONQ": {
    "items": [
@@ -1542,7 +1540,7 @@
    "count": 5,
    "newest": "2027-01-01T13:00:00+00:00",
    "note": null,
-   "name": "Anthropic, PBC",
+   "name": "Anthropic, PBC Class A Common Stock",
    "sec": []
   },
   "MSTR": {
@@ -4396,7 +4394,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T14:00:57Z"
+   "checked": "2027-01-01T14:07:13Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4572,7 +4570,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T14:00:58Z"
+   "checked": "2027-01-01T14:07:14Z"
   }
  }
 }
