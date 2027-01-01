@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T15:41:33Z",
+ "generated_at": "2027-01-01T15:47:55Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T15:41:33Z"
+  "fetchedAt": "2027-01-01T15:47:55Z"
  },
- "updated": "2027-01-01T10:41:33.311883-05:00",
+ "updated": "2027-01-01T10:47:55.729081-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -314,8 +314,7 @@
    "items": [],
    "count": 0,
    "newest": null,
-   "note": "instnews failed: HTTP Error 429: TOO MANY REQUESTS",
-   "failed": true,
+   "note": "no news in the last 7 days",
    "name": "Canadian Natural Resources Limited"
   },
   "OXY": {
@@ -1601,6 +1600,12 @@
      }
     },
     {
+     "at": "2027-01-01T15:28:25+00:00",
+     "headline": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore”",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html"
+    },
+    {
      "at": "2027-01-01T13:59:52+00:00",
      "headline": "One Stock Surged 464% on AI Memory While CoreWeave Bled 28%—Retail Bought the Wrong Side of the Data Center",
      "source": "24/7 Wall St.",
@@ -1620,27 +1625,10 @@
       "at": "2026-12-31T21:17:08+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T16:51:54+00:00",
-     "headline": "‘Big Short’ Investor Steve Eisman Warned CoreWeave Could Go Bankrupt. Today the Stock Is Sliding 4%, Deepening Its 28% Loss for 2026",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-165154180.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "المستثمر ستيف آيزمان حذر إن CoreWeave ممكن تفلس في يوم بسبب 87 مليار دولار التزامات. ده رأي، مش حدث، وفيه مستثمرين شايفين العكس.",
-      "why_en": "Investor Steve Eisman warned CoreWeave could one day go bankrupt, citing $87 billion in liabilities. It is an opinion, and others disagree.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الالتزامات هي كل اللي على الشركة، وقدامها حقوق ملكية 4 مليار بس، يعني المساحة قليلة لو الأمور ساءت. في الناحية التانية، المقال بيقول إن الإيراد زاد 168%، والعقود المتراكمة 133 مليار دولار، وإن الشركة جمعت حوالي 20 مليار في ربع واحد. الخلاف على سؤال واحد: هل العقود هتتحول لكاش قبل ما الديون تضغط؟",
-      "more_en": "Liabilities are everything the company owes, against only $4 billion of equity, so there is little room if things go badly. On the other side, the article cites 168% revenue growth, a $133 billion backlog of contracts, and nearly $20 billion raised in one quarter. The disagreement is over one question: will the contracts turn into cash before the debt bites?",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T13:59:52+00:00",
+   "newest": "2027-01-01T15:28:25+00:00",
    "note": null,
    "name": "CoreWeave, Inc.",
    "sec": [
@@ -4279,7 +4267,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T15:45:52Z"
+   "checked": "2027-01-01T15:52:20Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4455,7 +4443,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T15:45:52Z"
+   "checked": "2027-01-01T15:52:20Z"
   }
  }
 }
