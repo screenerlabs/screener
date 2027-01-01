@@ -307,6 +307,23 @@ try {
     of('PREB').querySelector('[data-preone]').click(); await wait(500); out.go = document.getElementById('stratSel').value; localStorage.removeItem('bh.filt'); return out;
   });
   ok(pre && pre.eg && pre.order === 'A?B' && pre.name === 'Pre Market' && pre.a.text.includes('wins contract') && pre.a.text.includes('$12.0M') && pre.b.note === 'none' && pre.q.note === 'unsure' && !pre.html && pre.filt === 1 && pre.news === 'A,B,?' && pre.says && pre.kept === '?' && pre.none === '' && pre.cleared === 'A?B' && pre.def === '2-20' && pre.band === 'B20-50' && pre.all === 'A?BB' && pre.tab === '3' && pre.go === 'fade', `Pre Market lists A with its news, B without, and leaves an unanswered source ungraded (${JSON.stringify(pre)})`);
+  // ---- مود Day Trade: سهم واحد عدّى الحد، واللي ناقصه نقطة اسمه بس، والحسبة بأرقام المستخدم، والمستوى اللي السعر عدّاه بيتعلّم ----
+  const df = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'api', 'daytrade.json'), 'utf8')), dp = await open(new Date(Date.parse(df.generated_at) + 2 * 60e3).toISOString());
+  await safeEval(dp.p, `window.__set = ${setSel}`);
+  const dtr = await safeEval(dp.p, async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), list = document.getElementById('list'), F0 = window.fetch; let px = 11.2;
+    window.fetch = (u, o) => String(u).includes('scanner.tradingview.com') ? Promise.resolve(new Response(JSON.stringify({ data: [{ d: ['DAYA', px, 12, Date.now() / 1000] }] }))) : F0(u, o);
+    __set('mkt', 'EGX'); __set('stratSel', 'day'); await wait(300); const out = { eg: !!list.querySelector('[data-dtoff]') };
+    __set('mkt', 'US'); await wait(1200);
+    const c = () => list.querySelector('.dtc'), plan = () => c().querySelector('[data-dtplan]').innerText.replace(/\s+/g, ' '), put = (k, v) => { const i = c().querySelector(`[data-dtin=${k}]`); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); };
+    Object.assign(out, { n: list.querySelectorAll('.dtc').length, t: c().dataset.dt, px: c().querySelector('.px').innerText, why: c().querySelector('.dtw').innerText, plan: plan(), near: list.querySelector('[data-dtnear]').textContent, say: !!list.querySelector('[data-dtsay]').getClientRects().length,
+      hid: !list.querySelector('[data-dttest]').getClientRects().length && !c().querySelector('[data-dtdet]').getClientRects().length, html: !!c().querySelector('.nm b'), off: list.innerText.includes('DAYC'), rows: list.querySelectorAll('.q').length });
+    c().querySelector('[data-dtcalc]').click(); await wait(100); put('e', '10.2'); out.bad = !!c().querySelector('.dtbad') && !c().querySelector('[data-dtout]'); put('s', '10'); put('n', '40'); out.mine = plan();
+    px = 10.3; document.getElementById('scan').click(); await wait(900); out.broke = c().querySelector('[data-dtz=sup]').className; out.kept = plan().includes('10.20');
+    c().querySelector('[data-dtmore]').click(); await wait(200); out.det = [c().querySelectorAll('svg [data-zone]').length > 0, !!c().querySelector('[data-dtdet] .askhawk'), !c().querySelector(':scope>.askhawk,:scope>.dropbox')];
+    c().querySelector('[data-dtreset]').click(); await wait(100); out.reset = plan().includes('11.00'); window.fetch = F0; localStorage.removeItem('bh.dtme'); return out;
+  });
+  ok(!dp.errs.length && dtr && dtr.eg && dtr.n === 1 && dtr.t === 'DAYA' && dtr.px.includes('11.20') && /40 مليون دولار/.test(dtr.why) && dtr.why.includes('$10.00') && /6\.0.*ضعف/.test(dtr.why) && dtr.plan.includes('10.48') && / 45 /.test(dtr.plan) && dtr.near.includes('DAYB') && !dtr.off && dtr.say && dtr.hid && !dtr.html && !dtr.rows && dtr.bad && /40 /.test(dtr.mine) && dtr.mine.includes('$8.7') && dtr.broke === 'x' && dtr.kept && dtr.det.every(Boolean) && dtr.reset, `Day Trade shows only the stock over the bar, explains it, and recalculates on typed numbers (${JSON.stringify(dtr)} ${dp.errs[0] || ''})`);
   // خطة قبل الفتح: 8:35 نيويورك في يوم القايمة. PREA عليه ورق طرح، وPREQ أخباره مش مؤكدة، فالخطة لـ PREB بس
   const pf = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'api', 'premarket.json'), 'utf8')), pp = await open(new Date(Date.parse(pf.generated_at) + 5 * 60e3).toISOString());
   await safeEval(pp.p, `window.__set = ${setSel}`);
