@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T14:03:10Z",
+ "generated_at": "2027-01-01T14:22:45Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T14:03:10Z"
+  "fetchedAt": "2027-01-01T14:22:45Z"
  },
- "updated": "2027-01-01T09:03:10.984849-05:00",
+ "updated": "2027-01-01T09:22:45.168557-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -24,29 +24,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
-  },
-  "CB": {
-   "items": [
-    {
-     "at": "2026-12-29T19:36:23+00:00",
-     "headline": "Chubb names new VP for AI liability and cyber insurance",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
-      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
-      "basis": "headline",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-29T19:36:23+00:00",
-   "note": null,
-   "name": "Chubb Limited"
   },
   "FAST": {
    "items": [],
@@ -134,6 +111,29 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
+  "CB": {
+   "items": [
+    {
+     "at": "2026-12-29T19:36:23+00:00",
+     "headline": "Chubb names new VP for AI liability and cyber insurance",
+     "source": "Investing_com",
+     "link": "https://www.investing.com/news/company-news/chubb-names-new-vp-for-ai-liability-and-cyber-insurance-93CH-5106417",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "تشب عينت نائب رئيس جديد لتأمين مسؤولية الذكاء الاصطناعي والتأمين السيبراني. ده تعيين إداري عادي.",
+      "why_en": "Chubb named a new vice president for AI liability and cyber insurance. This is an ordinary appointment.",
+      "basis": "headline",
+      "at": "2026-12-29T21:11:46+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T19:36:23+00:00",
+   "note": null,
+   "name": "Chubb Limited"
+  },
   "YUM": {
    "items": [],
    "count": 0,
@@ -197,6 +197,13 @@
    "note": "no news in the last 7 days",
    "name": "CSX Corporation"
   },
+  "BDX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Becton, Dickinson and Company"
+  },
   "QGEN": {
    "items": [],
    "count": 0,
@@ -248,13 +255,6 @@
    "newest": "2026-12-27T22:36:02+00:00",
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
-  },
-  "BDX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Becton, Dickinson and Company"
   },
   "EPD": {
    "items": [],
@@ -339,13 +339,6 @@
    "note": "no news in the last 7 days",
    "name": "Neurocrine Biosciences, Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
   "DOC": {
    "items": [],
    "count": 0,
@@ -359,6 +352,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
+  },
+  "CHD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Church & Dwight Co., Inc."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
   },
   "PFGC": {
    "items": [],
@@ -411,13 +418,6 @@
    "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
    "name": "ONEOK, Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
   },
   "HLT": {
    "items": [],
@@ -608,6 +608,12 @@
      }
     },
     {
+     "at": "2027-01-01T13:52:45+00:00",
+     "headline": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/trump-accounts-bought-freeport-4-135245639.html"
+    },
+    {
      "at": "2027-01-01T12:15:30+00:00",
      "headline": "Freeport-McMoran Plummeted 20% in 3 Months: This J.P. Morgan Analyst Expects a 60% Rebound Soon",
      "source": "24/7 Wall St.",
@@ -655,27 +661,10 @@
       "more_en": "A tariff is a tax on imported goods. If it covers copper, the price inside the US can rise, which often helps those producing locally. On the other side, it can reduce demand from factories that use copper. The headline does not give the rate, the types of copper covered, or the timing.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T20:28:52+00:00",
-     "headline": "Freeport-McMoRan stock backed by Goldman Sachs on copper tariff gains",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/analyst-ratings/freeportmcmoran-stock-backed-by-goldman-sachs-on-copper-tariff-gains-93CH-5109069",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "جولدمان ساكس بيدعم سهم فريبورت بعد مكاسب رسوم النحاس. ده رأي بنك واحد، والعنوان مش بيذكر تقييم أو سعر جديد.",
-      "why_en": "Goldman Sachs backs Freeport stock on copper tariff gains. It is one bank's view, and the headline gives no new rating or target.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الرسوم ضريبة على النحاس المستورد، وممكن تخلي النحاس المنتج في أمريكا يتباع بسعر أعلى. جولدمان شايف إن ده في صالح فريبورت حسب العنوان. لكن رأي البنك مش نتيجة من الشركة، والأثر الحقيقي هيبان في المبيعات والأرباح الجاية. العنوان مش بيقول البنك متوقع الاستفادة بكام.",
-      "more_en": "The tariff is a tax on imported copper, and it can let copper made in the US sell at a higher price. Goldman sees this as good for Freeport, according to the headline. A bank's view is not a company result, though, and the real effect will show in future sales and profit. The headline does not say how large a benefit the bank expects.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T12:15:30+00:00",
+   "newest": "2027-01-01T13:52:45+00:00",
    "note": null,
    "name": "Freeport-McMoRan Inc.",
    "sec": []
@@ -863,6 +852,12 @@
   "SCCO": {
    "items": [
     {
+     "at": "2027-01-01T13:00:03+00:00",
+     "headline": "Southern Copper Corporation (SCCO) is Attracting Investor Attention: Here is What You Should Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/southern-copper-corporation-scco-attracting-130003512.html"
+    },
+    {
      "at": "2026-12-31T17:10:31+00:00",
      "headline": "Why Southern Copper Investors Could Turn To ETFs Now",
      "source": "Simply Wall St.",
@@ -926,16 +921,10 @@
       "more_en": "The Tia Maria project is about half finished and is planned to produce 120,000 tons of copper a year. Two other projects in Peru aim for 2031 and 2032. Mines take years and a lot of money before they earn revenue, so this growth is long term. What is unknown is the copper price by then and whether the projects finish on time.",
       "about": "company"
      }
-    },
-    {
-     "at": "2027-01-01T13:31:45+00:00",
-     "headline": "Buy Freeport Stock On The Copper Tariff, Or Wait?",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/buy-freeport-stock-copper-tariff-133145347.html"
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T13:31:45+00:00",
+   "newest": "2027-01-01T13:00:03+00:00",
    "note": null,
    "name": "Southern Copper Corporation",
    "sec": []
@@ -1398,6 +1387,12 @@
      "link": "https://finance.yahoo.com/markets/stocks/articles/amd-now-bigger-micron-earns-132821432.html"
     },
     {
+     "at": "2027-01-01T13:20:25+00:00",
+     "headline": "Micron Alone Would Be the “Third Largest Test Company,” Says Its CEO. Rivals Have a Hard Act to Copy",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/micron-alone-third-largest-test-132025150.html"
+    },
+    {
      "at": "2027-01-01T06:00:04+00:00",
      "headline": "AI Capex Is Now “More Dependent on External Financing.” Micron’s Biggest Buyers Are Leaning on Credit Markets",
      "source": "TIKR",
@@ -1429,23 +1424,6 @@
       "more_ar": "سوق الذاكرة بيمشي في دورات: شوية الطلب عالي والأسعار بتزيد، وبعدها المعروض يكتر والأسعار تنزل. دورة الهبوط معناها أسعار أقل وأرباح أقل للشركات اللي بتصنع الذاكرة. الكلام ده سيناريو مشروط من محلل، مش حاجة حصلت. العنوان مش موضح احتمال حدوثه ولا توقيته.",
       "more_en": "Memory chips move in cycles: demand is strong and prices rise, then supply grows and prices fall. A down cycle means lower prices and lower profit for memory makers. This is an analyst's conditional scenario, not something that has happened. The headline does not give its likelihood or timing.",
       "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-31T18:51:23+00:00",
-     "headline": "SK Hynix Orders Another $7 Billion of ASML Machines, $15 Billion This Year. Micron’s Tight-Supply Story Just Got Harder",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-orders-another-7-185123111.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "SK hynix طلبت مكن من ASML بـ6.9 مليار دولار، ومجموع طلباتها السنة دي حوالي 14.9 مليار. ده ممكن يزود معروض الذاكرة في 2027 و2028.",
-      "why_en": "SK hynix ordered $6.9 billion of ASML machines, about $14.9 billion this year. That may add memory supply in 2027 and 2028.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الشركة الكورية بتشتري مكن من ASML بيستخدم في صناعة شرايح الذاكرة. مكن أكتر معناه إنتاج أكتر بعدين، ولما المعروض يزيد السعر ممكن يهدا. المقال بيقول إن ذاكرة HBM بتاعة مايكرون لسنة 2027 متباعة كلها بأسعار نهائية، فالأثر القريب محدود. القلق على 2028، لأن حوالي نص الكمية بس متعاقد عليها. خطة صرف SK hynix لسنة 2027 لسه ما اتعلنتش.",
-      "more_en": "The Korean company is buying ASML machines used to make memory chips. More machines mean more output later, and when supply grows prices may cool. The article says Micron's HBM memory for 2027 is sold out at final prices, so the near-term effect is limited. The concern is 2028, when only about half of its volume is under contract. SK hynix's 2027 spending plan has not been announced yet.",
-      "about": "other"
      }
     }
    ],
@@ -1540,7 +1518,7 @@
    "count": 5,
    "newest": "2027-01-01T13:00:00+00:00",
    "note": null,
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "sec": []
   },
   "MSTR": {
@@ -1684,6 +1662,12 @@
      }
     },
     {
+     "at": "2027-01-01T13:59:52+00:00",
+     "headline": "One Stock Surged 464% on AI Memory While CoreWeave Bled 28%—Retail Bought the Wrong Side of the Data Center",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/one-stock-surged-464-ai-135952414.html"
+    },
+    {
      "at": "2026-12-31T18:07:48+00:00",
      "headline": "CoreWeave (CRWV) Stock Looks Like A Bargain Despite Its 32% Slump",
      "source": "Simply Wall St.",
@@ -1697,27 +1681,10 @@
       "at": "2026-12-31T21:17:08+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T16:51:54+00:00",
-     "headline": "‘Big Short’ Investor Steve Eisman Warned CoreWeave Could Go Bankrupt. Today the Stock Is Sliding 4%, Deepening Its 28% Loss for 2026",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-165154180.html",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "المستثمر ستيف آيزمان حذر إن CoreWeave ممكن تفلس في يوم بسبب 87 مليار دولار التزامات. ده رأي، مش حدث، وفيه مستثمرين شايفين العكس.",
-      "why_en": "Investor Steve Eisman warned CoreWeave could one day go bankrupt, citing $87 billion in liabilities. It is an opinion, and others disagree.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الالتزامات هي كل اللي على الشركة، وقدامها حقوق ملكية 4 مليار بس، يعني المساحة قليلة لو الأمور ساءت. في الناحية التانية، المقال بيقول إن الإيراد زاد 168%، والعقود المتراكمة 133 مليار دولار، وإن الشركة جمعت حوالي 20 مليار في ربع واحد. الخلاف على سؤال واحد: هل العقود هتتحول لكاش قبل ما الديون تضغط؟",
-      "more_en": "Liabilities are everything the company owes, against only $4 billion of equity, so there is little room if things go badly. On the other side, the article cites 168% revenue growth, a $133 billion backlog of contracts, and nearly $20 billion raised in one quarter. The disagreement is over one question: will the contracts turn into cash before the debt bites?",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T13:37:02+00:00",
+   "newest": "2027-01-01T13:59:52+00:00",
    "note": null,
    "name": "CoreWeave, Inc.",
    "sec": [
@@ -2650,6 +2617,12 @@
      }
     },
     {
+     "at": "2027-01-01T13:00:05+00:00",
+     "headline": "Reddit Inc. (RDDT) is Attracting Investor Attention: Here is What You Should Know",
+     "source": "Zacks",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-inc-rddt-attracting-investor-130005752.html"
+    },
+    {
      "at": "2026-12-31T10:41:23+00:00",
      "headline": "Baird Adjusts Price Target on Reddit to $140 From $150",
      "source": "MT Newswires",
@@ -2697,25 +2670,10 @@
       "more_en": "A registered user is worth more because the company knows their interests and can show better-matched ads. US revenue per user rose 53% in the third quarter even as daily users there declined. The risk is that people arriving from search without an account leave and do not return. This is a test, and neither its result nor any wider rollout is known.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T18:07:29+00:00",
-     "headline": "Is Reddit (RDDT) Reasonable After 40% Revenue Growth Guidance?",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-rddt-reasonable-40-revenue-180729848.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "مقال بيقدر قيمة سهم ريديت من مضاعف الربحية. حسبة من الموقع، مش خبر جديد.",
-      "why_en": "An article estimating Reddit's value from its price-to-earnings ratio. It is the site's calculation, not new information.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T18:07:29+00:00",
+   "newest": "2027-01-01T13:00:05+00:00",
    "note": null,
    "name": "Reddit, Inc.",
    "sec": [
@@ -4394,7 +4352,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T14:07:13Z"
+   "checked": "2027-01-01T14:26:55Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4570,7 +4528,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T14:07:14Z"
+   "checked": "2027-01-01T14:26:56Z"
   }
  }
 }
