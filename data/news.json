@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T18:19:18Z",
+ "generated_at": "2027-01-01T18:50:41Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T18:19:18Z"
+  "fetchedAt": "2027-01-01T18:50:41Z"
  },
- "updated": "2027-01-01T13:19:18.336299-05:00",
+ "updated": "2027-01-01T13:50:41.325862-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -18,13 +18,6 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
-  },
   "CB": {
    "items": [
     {
@@ -48,12 +41,38 @@
    "note": null,
    "name": "Chubb Limited"
   },
-  "RDN": {
+  "WTRG": {
+   "items": [
+    {
+     "at": "2027-01-01T08:24:02+00:00",
+     "headline": "American Water, Essential Utilities Merger Receives North Carolina Regulatory Approval",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/american-water-essential-utilities-merger-receives-north-carolina-regulatory-approval",
+     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…",
+     "ai": {
+      "imp": "medium",
+      "dir": "up",
+      "why_ar": "اندماج Essential Utilities مع أمريكان ووتر أخد موافقة ولاية نورث كارولينا، ودي سادس موافقة تنظيمية.",
+      "why_en": "The merger of Essential Utilities and American Water was approved in North Carolina, the sixth favorable regulatory step.",
+      "basis": "headline",
+      "at": "2027-01-01T13:14:10+00:00",
+      "more_ar": "شركات المياه بتخضع لرقابة كل ولاية بتشتغل فيها، فالاندماج محتاج موافقات كتير. كل موافقة بتقلل احتمال إن الصفقة تقف. الخبر خطوة في طريق معروف، مش صفقة جديدة. الملخص المتاح مش موضح فاضل كام موافقة ولا إمتى الصفقة هتخلص.",
+      "more_en": "Water companies are regulated by each state they work in, so a merger needs many approvals. Each one lowers the chance that the deal is stopped. This is a step on a known path, not a new deal. The available summary does not say how many approvals remain or when the deal would close.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2027-01-01T08:24:02+00:00",
+   "note": null,
+   "name": "Essential Utilities, Inc."
+  },
+  "MPLX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
+   "name": "MPLX LP"
   },
   "YUM": {
    "items": [],
@@ -61,6 +80,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
+  },
+  "SBRA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sabra Health Care REIT, Inc."
+  },
+  "KIM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Kimco Realty Corporation"
   },
   "RPRX": {
    "items": [
@@ -86,12 +119,40 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
-  "SBRA": {
+  "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Sabra Health Care REIT, Inc."
+   "name": "Maplebear Inc."
+  },
+  "UDR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "UDR, Inc."
+  },
+  "QGEN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Qiagen N.V."
+  },
+  "FAST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Fastenal Company"
+  },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
   },
   "KO": {
    "items": [
@@ -151,61 +212,12 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "FAST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fastenal Company"
-  },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
-  "KIM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
   "ZTO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "ZTO Express (Cayman) Inc."
-  },
-  "BUD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Anheuser-Busch InBev SA/NV"
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
-  "CVBF": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CVB Financial Corp."
   },
   "VRTX": {
    "items": [
@@ -231,33 +243,26 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
+  "LIND": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Lindblad Expeditions Holdings, Inc."
+  },
+  "BRX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Brixmor Property Group Inc."
+  },
   "DXCM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
-  },
-  "MPLX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MPLX LP"
-  },
-  "AMH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "American Homes 4 Rent"
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
   },
   "SAP": {
    "items": [],
@@ -266,26 +271,54 @@
    "note": "no news in the last 7 days",
    "name": "SAP SE"
   },
-  "EPD": {
+  "BILL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
+   "name": "BILL Holdings, Inc."
   },
-  "QGEN": {
+  "PFGC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Qiagen N.V."
+   "name": "Performance Food Group Company"
   },
-  "LIND": {
+  "REG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Lindblad Expeditions Holdings, Inc."
+   "name": "Regency Centers Corporation"
+  },
+  "AMH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "American Homes 4 Rent"
+  },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
+  },
+  "AM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Antero Midstream Corporation"
+  },
+  "RDN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Radian Group Inc."
   },
   "PAYX": {
    "items": [],
@@ -294,59 +327,49 @@
    "note": "no news in the last 7 days",
    "name": "Paychex, Inc."
   },
-  "HALO": {
+  "CNQ": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
+   "name": "Canadian Natural Resources Limited"
   },
-  "NWSA": {
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
+  },
+  "GMAB": {
    "items": [
     {
-     "at": "2026-12-31T11:16:50+00:00",
-     "headline": "News Corp updates on $1 billion stock repurchase program disclosure",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-updates-on-1-billion-stock-repurchase-program-disclosure-93CH-5108628",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "تحديث إفصاح عن برنامج نيوز كورب لشراء أسهمها بمليار دولار. العنوان بيتكلم عن برنامج قائم، مش عن برنامج جديد.",
-      "why_en": "An updated disclosure on News Corp's $1 billion share buyback. The headline refers to an existing program, not a new one.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "إعادة شراء الأسهم يعني الشركة تشتري أسهمها من السوق، فعدد الأسهم يقل ونصيب كل سهم في الأرباح يزيد. الشركات بتنشر تحديثات دورية عن اللي اشترته. العنوان مش بيقول اشترت كام لحد دلوقتي ولا فاضل كام من البرنامج، فصعب نقيس الأثر.",
-      "more_en": "A buyback means the company buys its own shares in the market, so there are fewer shares and each one has a larger part of profits. Companies publish regular updates on what they have bought. The headline does not say how much has been bought so far or how much is left, so the effect is hard to measure.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T11:10:19+00:00",
-     "headline": "News Corp confirms ongoing $1 billion stock repurchase program",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/sec-filings/news-corp-confirms-ongoing-1-billion-stock-repurchase-program-93CH-5107210",
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
      "ai": {
       "imp": "routine",
       "dir": "none",
-      "why_ar": "نيوز كورب بتأكد إن برنامج شراء أسهمها بمليار دولار لسه مستمر. العنوان بيقول إنه برنامج قايم، مش مبلغ جديد.",
-      "why_en": "News Corp confirms that its $1 billion share repurchase program is ongoing. The headline describes an existing program, not new money.",
+      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
+      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
       "basis": "headline",
-      "at": "2026-12-30T21:11:51+00:00",
+      "at": "2026-12-29T13:12:13+00:00",
       "about": "company"
      }
     }
    ],
-   "count": 2,
-   "newest": "2026-12-31T11:16:50+00:00",
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
    "note": null,
-   "name": "News Corporation"
+   "name": "Genmab A/S"
   },
-  "COLB": {
+  "SHC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
+   "name": "Sotera Health Company"
   },
   "OKE": {
    "items": [
@@ -372,33 +395,38 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
+  "ZBH": {
+   "items": [
+    {
+     "at": "2026-12-28T19:05:01+00:00",
+     "headline": "3 Takeaways on Zimmer Biomet's Costs, Margins, and Outlook",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/3-takeaways-zimmer-biomets-costs-margins-and-outlook",
+     "brief": "Key PointsZimmer Biomet raised full-year organic sales growth guidance to 3% to 3.5%.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي عن زيمر بايومت بيقول إن الشركة رفعت توقعها لنمو المبيعات في السنة كلها لـ3% إلى 3.5%. ده إيجابي، بس المقال تلخيص ومش إعلان جديد من الشركة.",
+      "why_en": "An analysis piece says Zimmer Biomet raised its full-year organic sales growth guidance to 3% to 3.5%. That is positive, but the piece is a recap, not a new company announcement.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "more_ar": "المقال بيراجع تكاليف زيمر بايومت وهوامش ربحها وتوقعاتها. أهم نقطة في الملخص إن الشركة رفعت توقعها للنمو العضوي للمبيعات في السنة كلها لـ3% إلى 3.5%. النمو العضوي يعني نمو الشغل نفسه من غير تأثير شراء شركات تانية. رفع التوقعات غالبًا علامة إن الشغل ماشي أحسن من اللي الإدارة كانت شايفاه. الملخص ما قالش التوقع القديم كان كام، ولا الرفع حصل إمتى، ولا تفاصيل التكاليف.",
+      "more_en": "The article reviews Zimmer Biomet's costs, margins and outlook. The main point in the brief is that the company raised its full-year organic sales growth guidance to 3% to 3.5%. Organic growth means growth of the business itself, without the effect of buying other companies. Raising guidance usually signals that business is going better than management had expected. The brief does not give the old guidance, say when it was raised, or give details on costs.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T19:05:01+00:00",
+   "note": null,
+   "name": "Zimmer Biomet Holdings, Inc."
   },
-  "NBIX": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
-  "INVH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Invitation Homes Inc."
-  },
-  "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Regency Centers Corporation"
+   "name": "Halozyme Therapeutics, Inc."
   },
   "OPCH": {
    "items": [],
@@ -407,26 +435,19 @@
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
   },
-  "DOC": {
+  "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
+   "name": "OGE Energy Corp."
   },
-  "PFGC": {
+  "CUZ": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Performance Food Group Company"
-  },
-  "NTST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "NETSTREIT Corp."
+   "name": "Cousins Properties Incorporated"
   },
   "GILD": {
    "items": [],
@@ -456,19 +477,33 @@
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
   },
-  "CVE": {
+  "ARMK": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
+   "name": "Aramark"
   },
-  "VNOM": {
+  "BALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Viper Energy, Inc."
+   "name": "Ball Corporation"
+  },
+  "NNN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "NNN REIT, Inc."
+  },
+  "AXTA": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Axalta Coating Systems Ltd."
   },
   "HLT": {
    "items": [],
@@ -476,6 +511,41 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "INVH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Invitation Homes Inc."
+  },
+  "SARO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "StandardAero, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "HOMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Home BancShares, Inc."
   },
   "PLD": {
    "items": [],
@@ -498,19 +568,56 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
-  "EVRG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Evergy, Inc."
+  "GGG": {
+   "items": [
+    {
+     "at": "2026-12-29T22:15:00+00:00",
+     "headline": "Graco Inc. Announces Fourth Quarter 2026 Earnings Conference Call - Business Wire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPREp5NTJwU1pBdGNFN1U0b1p5UlJSRFRrLXNRQ3RnMks1MXdoRzV6cWtudi1jSzZrYXpXbnJGcEJlWWdvaC1KQi1oeXZDVmxfZ3ppZ0tuemlvNERIekFlakdLd190UDc2RWRVRjR6TzYwN3p4Q09FUXI3d1NuVmw2SnVfZDREM3o2ektCU0hOMVlPNi1xRVc3TGx1TUlCdVRFR05uV3dHal9VSjJSNlNWcWpiM3pVWHBMZjFhMXdHMA?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "جراكو أعلنت عن مكالمة نتايج الربع الرابع من 2026. ده إعلان ميعاد بس، ومفيهوش أرقام.",
+      "why_en": "Graco announced its conference call for fourth-quarter 2026 results. This is only a scheduling notice, with no figures.",
+      "basis": "headline",
+      "at": "2026-12-30T17:12:18+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-29T22:15:00+00:00",
+   "note": null,
+   "name": "Graco Inc."
   },
-  "BALL": {
+  "COLB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ball Corporation"
+   "name": "Columbia Banking System, Inc."
+  },
+  "CZR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Caesars Entertainment, Inc."
+  },
+  "WPM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Wheaton Precious Metals Corp."
+  },
+  "VNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vontier Corporation"
   },
   "DUK": {
    "items": [],
@@ -518,13 +625,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Duke Energy Corporation"
-  },
-  "MET": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "MetLife, Inc."
   },
   "AME": {
    "items": [],
@@ -539,27 +639,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Coca-Cola Europacific Partners PLC"
-  },
-  "HSIC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Henry Schein, Inc."
-  },
-  "AM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Antero Midstream Corporation"
-  },
-  "CSX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CSX Corporation"
   },
   "SN": {
    "items": [],
@@ -591,101 +670,19 @@
    "note": null,
    "name": "American Water Works Company, Inc."
   },
-  "UDR": {
+  "EPD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
+   "name": "Enterprise Products Partners L.P."
   },
-  "AFL": {
-   "items": [
-    {
-     "at": "2026-12-28T14:15:56+00:00",
-     "headline": "Japan Post sells $1.27M in Aflac shares",
-     "source": "Investing_com",
-     "link": "https://www.investing.com/news/insider-trading-news/japan-post-sells-127m-in-aflac-shares-93CH-5104698"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T14:15:56+00:00",
-   "note": null,
-   "name": "Aflac Incorporated"
-  },
-  "ARMK": {
+  "DOC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Aramark"
-  },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2027-01-01T08:24:02+00:00",
-     "headline": "American Water, Essential Utilities Merger Receives North Carolina Regulatory Approval",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/american-water-essential-utilities-merger-receives-north-carolina-regulatory-approval",
-     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "اندماج Essential Utilities مع أمريكان ووتر أخد موافقة ولاية نورث كارولينا، ودي سادس موافقة تنظيمية.",
-      "why_en": "The merger of Essential Utilities and American Water was approved in North Carolina, the sixth favorable regulatory step.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "شركات المياه بتخضع لرقابة كل ولاية بتشتغل فيها، فالاندماج محتاج موافقات كتير. كل موافقة بتقلل احتمال إن الصفقة تقف. الخبر خطوة في طريق معروف، مش صفقة جديدة. الملخص المتاح مش موضح فاضل كام موافقة ولا إمتى الصفقة هتخلص.",
-      "more_en": "Water companies are regulated by each state they work in, so a merger needs many approvals. Each one lowers the chance that the deal is stopped. This is a step on a known path, not a new deal. The available summary does not say how many approvals remain or when the deal would close.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2027-01-01T08:24:02+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
-  },
-  "CMS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "CMS Energy Corporation"
-  },
-  "SARO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
-  },
-  "CZR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Caesars Entertainment, Inc."
-  },
-  "VOD": {
-   "items": [
-    {
-     "at": "2026-12-28T10:05:45+00:00",
-     "headline": "Vodafone Confirms UK Data Breach Affecting Fewer Than 25,000 Customers: BleepingComputer",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64444503/vodafone-confirms-uk-data-breach-affecting-fewer-25-000-customers-bleepingcomputer"
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T10:05:45+00:00",
-   "note": null,
-   "name": "Vodafone Group Public Limited Company"
-  },
-  "AXTA": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Axalta Coating Systems Ltd."
+   "name": "Healthpeak Properties, Inc."
   },
   "IONQ": {
    "items": [
@@ -1630,6 +1627,12 @@
      }
     },
     {
+     "at": "2027-01-01T18:06:24+00:00",
+     "headline": "Memory Makers’ Gains “Exceed the Total Market Cap Creation of Anthropic,” per Chamath Palihapitiya. Micron’s Profits Back Him Up",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/memory-makers-gains-exceed-total-180624359.html"
+    },
+    {
      "at": "2027-01-01T17:56:32+00:00",
      "headline": "Robots Will Have “10 Times the Memory” of Today’s Self-Driving Cars, Says Micron’s CEO. That’s Micron’s Next Wave",
      "source": "TIKR",
@@ -1649,27 +1652,10 @@
       "at": "2027-01-01T17:12:39+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2027-01-01T14:50:37+00:00",
-     "headline": "Micron Dropped “On Track” for Its Second Idaho Fab, per SemiAnalysis. That’s Good News for Micron’s Margins",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/micron-dropped-track-second-idaho-145037468.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "شركة أبحاث لاحظت إن ميكرون بطلت تقول إن مصنعها التاني في أيداهو ماشي في ميعاده، وقدرت إن الإنتاج يتأخر لنص 2029. ميكرون ماقالتش السبب.",
-      "why_en": "A research firm noticed Micron stopped calling its second Idaho factory \"on track\" and estimates first output slips to about mid-2029. Micron has not given a reason.",
-      "basis": "article",
-      "at": "2027-01-01T17:12:39+00:00",
-      "more_ar": "في أكتوبر ميكرون كانت متوقعة أول إنتاج من المصنع في أواخر 2028. في ديسمبر بقت بتقول إن الغرفة النظيفة هي اللي هتجهز في الميعاد ده، ودي المكان اللي بتتركب فيه المعدات قبل التصنيع. المصنع المتأخر معناه إنتاج أقل بعدين، لكن المعروض الأقل ممكن يسند أسعار الذاكرة. الكاتب شايف ده كويس للأرباح، وده رأيه. ميعاد نص 2029 تقدير من سيمي أناليسيس مش من ميكرون، والمنافسين بيزودوا طاقتهم.",
-      "more_en": "In October, Micron expected first output from the factory in late 2028. In December it said only that the cleanroom would be ready by then, which is the space where machines are installed before production starts. A later factory means less output to sell, but tighter supply can support memory prices. The writer sees this as good for profit margins, which is an opinion. The mid-2029 date is an estimate by SemiAnalysis, not Micron, and rivals are adding capacity.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T17:56:32+00:00",
+   "newest": "2027-01-01T18:06:24+00:00",
    "note": null,
    "name": "Micron Technology, Inc.",
    "sec": [
@@ -1725,6 +1711,12 @@
      }
     },
     {
+     "at": "2027-01-01T18:06:24+00:00",
+     "headline": "Memory Makers’ Gains “Exceed the Total Market Cap Creation of Anthropic,” per Chamath Palihapitiya. Micron’s Profits Back Him Up",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/memory-makers-gains-exceed-total-180624359.html"
+    },
+    {
      "at": "2027-01-01T14:10:09+00:00",
      "headline": "Bill Ackman Says Dario Amodei “Needs to Come Clean.” Banks Could Think Twice About Anthropic’s Tracking Tool",
      "source": "TIKR",
@@ -1755,28 +1747,10 @@
       "at": "2027-01-01T17:12:39+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2027-01-01T08:30:06+00:00",
-     "headline": "‘Orwellian State’: David Sacks Unleashes on Anthropic as Claude Privacy Controversy Deepens",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/tech/26/01/64547449/orwellian-state-david-sacks-unleashes-on-anthropic-as-claude-privacy-controversy-deepens",
-     "brief": "David Sacks accuses Anthropic of privacy overreach, raising concerns about AI surveillance, data practices and competition.",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "ديفيد ساكس اتهم أنثروبيك بتجاوزات في الخصوصية، مع استمرار الجدل حوالين بيانات Claude. ده اتهام، مش قرار رسمي.",
-      "why_en": "David Sacks accused Anthropic of privacy overreach as the dispute over Claude data continues. It is an accusation, not an official ruling.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "الشركة بتعتمد على ثقة الناس والشركات اللي بتكتب بياناتها في Claude. الجدل على الخصوصية ممكن يأثر على الثقة دي، وممكن يجذب اهتمام الجهات الرقابية. الملخص بيقول إن الانتقاد شمل المراقبة بالذكاء الاصطناعي والبيانات والمنافسة. مش مذكور إن فيه تحقيق أو غرامة أو عملاء سابوا الشركة.",
-      "more_en": "The company depends on the trust of people and businesses who put their data into Claude. A privacy dispute can hurt that trust and may draw attention from regulators. The summary says the criticism covers AI surveillance, data practices and competition. It does not mention an investigation, a fine or lost customers.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T14:10:09+00:00",
+   "newest": "2027-01-01T18:06:24+00:00",
    "note": null,
    "name": "Anthropic, PBC",
    "sec": []
@@ -2079,23 +2053,14 @@
      }
     },
     {
-     "at": "2027-01-01T15:07:18+00:00",
-     "headline": "Bloom Energy Soared 137% in 2026 as AI Data Centers Lined Up for Its Fuel Cells. Can BE Stock Hit $250 in 2027?",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-soared-137-2026-150718882.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص لسنة بلوم إنرجي وسؤال عن سعر السهم في 2027. النتايج والصفقات المذكورة معلنة قبل كده.",
-      "why_en": "A review of Bloom Energy's year with a question about its 2027 share price. The results and deals it mentions were already public.",
-      "basis": "article",
-      "at": "2027-01-01T17:12:39+00:00",
-      "about": "company"
-     }
+     "at": "2027-01-01T18:07:06+00:00",
+     "headline": "Is Bloom Energy (BE) Undervalued As SpaceX Data Center Plans Refocus Attention?",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-undervalued-spacex-data-180706576.html"
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T15:07:18+00:00",
+   "newest": "2027-01-01T18:07:06+00:00",
    "note": null,
    "name": "Bloom Energy Corporation",
    "sec": []
@@ -4641,7 +4606,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T18:23:48Z"
+   "checked": "2027-01-01T18:56:17Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4817,7 +4782,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T18:23:48Z"
+   "checked": "2027-01-01T18:56:18Z"
   }
  }
 }
