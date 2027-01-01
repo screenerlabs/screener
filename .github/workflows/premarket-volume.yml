@@ -1,0 +1,46 @@
+name: Pre-market volume log
+
+on:
+  schedule:
+    # وقت السوق المطلوب 6:00 لـ8:00 نيويورك، والمصدر متأخر 15 دقيقة. جداول GitHub بتتأخر لحد ساعة، فبنبدأ بدري والسكربت بيستنى.
+    # الأول للتوقيت الصيفي والتاني للشتوي: اللي مش وقته بيخرج على طول، واليوم المتسجل ما بيتكررش.
+    - cron: "5 9 * * 1-5"
+    - cron: "5 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: premarket-volume
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main               # الميعاد التاني بيبدأ بعد الأول: لازم يشوف ملف النهارده لو اتسجل
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record pre-market volume around 7:00 New York
+        run: python premarket_volume.py
+
+      - name: Commit the day
+        run: |
+          git config user.name screenerlabs
+          git config user.email 370407756+screenerlabs@users.noreply.github.com
+          mkdir -p data/premarket_volume
+          git add data/premarket_volume
+          if git diff --cached --quiet; then
+            echo "nothing to record"
+          else
+            git commit -m "pre-market volume: $(date -u +%Y-%m-%d)"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
