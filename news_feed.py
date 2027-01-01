@@ -27,6 +27,7 @@ ACTIVE = {"minPrice": 2, "minDollar": 150e6, "minRel": 1.0, "minAbsChg": 3, "sla
 UA = {"User-Agent": "BessHawk screener (news field)"}
 YUA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}      # نفس هيدر الـworker
 DAYS = 7
+OLDER_DAYS = 30       # كارت Most Active اللي مالوش خبر جديد عن شركته: لحد فين نرجع ندوّر على آخر خبر مهم
 # أخبار السوق كله لتاب «السوق»، مش مربوطة بسهم. المفتاح بيدخل في رقم الخبر زي التيكر
 MARKET_NAMES = {"MARKET-US": "US stock market as a whole", "MARKET-EGX": "Egyptian Exchange as a whole"}
 MARKET_DAYS, MARKET_MAX, BRIEF_MAX = 4, 10, 400
@@ -163,6 +164,14 @@ def pick_active(p, items):
     return rows[:ACTIVE["items"]]
 
 
+def last_event(p, items, older):
+    """آخر حدث مهم عن الشركة قبل آخر 7 أيام (اندماج مستني يقفل مثلاً)، لما مفيش خبر جديد عن الشركة نفسها. رأي أو خبر شركة تانية مش بيتحسب."""
+    mine = lambda x: names_it(x["headline"], p["t"], p["name"]) and not OPINION.search(x["headline"])
+    if any(mine(x) for x in items):
+        return None
+    return max((x for x in older if mine(x) and EVENT.search(x["headline"])), key=lambda x: news_ratings.when(x["at"]), default=None)
+
+
 # بنود 8-K اللي بتتكتب على الكارت، والباقي روتيني (نشر عرض، مرفقات)
 ITEMS_8K = ("1.01", "1.02", "1.03", "1.05", "2.01", "2.02", "2.03", "2.04", "2.05", "2.06", "3.01", "3.02", "4.01", "4.02", "5.01", "5.02", "8.01")
 SEC_FORMS = re.compile(r"^(8-K|6-K|144|4|424B\d|S-1|S-3|S-3ASR|F-1|F-3|F-3ASR|SC TO-T|25|25-NSE)(/A)?$")
@@ -244,6 +253,9 @@ def one_active(p, delay):
         rec.update(failed=True, note=a["note"] if a.get("failed") else b["note"])
     elif not items:
         rec["note"] = a["note"]
+    last = last_event(p, items, b.get("older") or [])
+    if last:
+        rec["older"] = last         # بره items عن قصد: مش خبر جديد، وما يدخلش في أي حساب
     return rec
 
 
@@ -278,6 +290,9 @@ def one_gainer(p, keep=3):
             raise ValueError("empty answer")
         items = yahoo_items(p["t"], rows, time.time(), DAYS if keep > 3 else 4)      # كارت Most Active بيقول «آخر 7 أيام»
         rec.update(items=items[:keep], count=len(items), newest=items[0]["at"] if items else None)
+        if keep > 3:
+            new = {x["link"] for x in items}
+            rec["older"] = [x for x in yahoo_items(p["t"], rows, time.time(), OLDER_DAYS) if x["link"] not in new]
         if not items:
             rec["note"] = "no news in the last 4 days"
     except Exception as e:
@@ -517,6 +532,8 @@ def main():
             rec["count"] = len(rec["items"])
             if had.get("failed"):
                 rec["failed"] = True
+            if had.get("older"):
+                rec["older"] = had["older"]
         out["tickers"][g["t"]] = rec
     add_sec(out["tickers"], list(acts))
     got = sum(1 for v in out["tickers"].values() if v["count"])

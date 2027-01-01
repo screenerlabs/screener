@@ -4851,7 +4851,13 @@ function secNewsHTML(rec) {
   const rows = (rec.sec || []).map(x => [x, secTxt(x)]).filter(r => r[1]);
   return !rows.length ? "" : `<div class="small" data-secnews="${rows.length}"><b>${L("إفصاحات SEC في آخر 7 أيام", "SEC filings in the last 7 days")}</b><ul class="facts small">${rows.map(([x, t]) => { const u = safeUrl(x.url), f = `<bdi>${esc(x.form)}</bdi>`; return `<li><span>${t}</span> <small>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${f}</a>` : f} · ${esc(newsWhen(x.at || x.filed))}</small></li>`; }).join("")}</ul></div>`;
 }
-function maNews(s) { return maNewsMain(s) + secNewsHTML(newsOf(s.ticker)); }
+/* مفيش خبر جديد عن الشركة نفسها: آخر خبر مهم قبل كده بتاريخه. للعرض بس، ومش داخل في maItems ولا المحفّز */
+function olderNewsHTML(rec) {
+  const x = rec && rec.older; if (!x || !x.headline) return "";
+  const u = safeUrl(x.link), h = esc(String(x.headline).slice(0, 150));
+  return `<p class="small" data-oldernews><b>${L("آخر خبر مهم قبل كده", "Last important news before that")}</b> ${ageChip(x.at)} <small>${esc(newsWhen(x.at))}</small> · ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" dir="auto">${h}</a>` : `<span dir="auto">${h}</span>`}${x.source ? ` <small>· ${esc(x.source)}</small>` : ""}</p>`;
+}
+function maNews(s) { const rec = newsOf(s.ticker); return maNewsMain(s) + olderNewsHTML(rec) + secNewsHTML(rec); }
 function maNewsMain(s) {
   const it = maItems(s)[0], rec = newsOf(s.ticker), row = t => `<p class="small"><b>${L("الخبر", "News")}</b> — ${t}</p>`;
   const late = L("مصدر من مصادر الأخبار ما ردش في آخر تحديث، فممكن يكون فيه خبر مش ظاهر هنا.", "One of the news sources didn't answer in the last update, so there may be news that isn't shown here.");
