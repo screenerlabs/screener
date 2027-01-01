@@ -50,25 +50,25 @@
   /* خطة قبل الفتح: شراء عند أقوى دعم (s.sup من premarket_plan.py)، وستوب تحت الدعم، وهدف ضعف المخاطرة، والصفقة ممكن تفضل لحد قفل السوق.
      للدراسة بس: TEST = نتيجة الاختبار، تعادل تقريباً بعد التكاليف.
      min = دقايق نيويورك دلوقتي، bad = خبر يمنع الخطة، D = BHDay (الحجم والعمولة). بترجع {plan, late, at} أو {why} */
-  var PLAN = { minPrice: 2, maxPrice: 20, minChg: 5, from: 420, to: 550, minStop: 0.02, maxStop: 0.10, under: 0.995, rMult: 2 };
-  var TEST = { days: 60, n: 249, win: 40, net: -0.1, stop: 50, target: 25, costPre: 0.5, costDay: 0.2, from: "2026-10-07", to: "2026-12-31" };
+  var PLAN = { minPrice: 2, maxPrice: 20, minChg: 5, from: 240, calm: 420, to: 550, minStop: 0.02, maxStop: 0.10, under: 0.995, rMult: 2 };
+  var TEST = { days: 60, n: 249, win: 40, net: -0.1, stop: 50, target: 25, costPre: 0.5, costDay: 0.2, from: "2026-10-07", to: "2026-12-31",
+    early: { n: 202, win: 30, net: -6.3 } };   /* الدخول قبل calm (7:00 نيويورك): خسارة واضحة، والكارت بيقولها */
   function plan(s, min, bad, D) {
     var R = PLAN, no = function (w) { return { why: w }; }, late = min > R.to, z = s.sup;
     if (late && !z) return no("late");
     if (!late) {
-      if (min < 240) return no("closed");
+      if (min < R.from) return no("closed");
       if (!(s.price >= R.minPrice && s.price <= R.maxPrice)) return no("price");
       if (!(s.chg >= R.minChg)) return no("chg");
       if (bad) return no("news");
       if (!s.grade) return no("unsure");
-      if (min < R.from) return no("early");
       if (!z) return no("nosup");
     }
     var e = rnd(z.top, 2), stop = Math.floor(Math.min(z.bot * R.under, z.top * (1 - R.minStop)) * 100 + 1e-6) / 100;
     if ((e - stop) / e > R.maxStop) return no("wide");
     if (!late && s.price <= stop) return no("broken");
     var p = D.plan({ side: "long", entry: e, stop: stop, target: rnd(e + R.rMult * (e - stop), 2) });
-    return p ? { plan: Object.assign(p, { away: rnd((1 - e / s.price) * 100, 1), tf: z.tf }), late: late, at: !late && s.price <= e } : no("wide");
+    return p ? { plan: Object.assign(p, { away: rnd((1 - e / s.price) * 100, 1), tf: z.tf }), late: late, early: min < R.calm, at: !late && s.price <= e } : no("wide");
   }
   return { PLAN: PLAN, TEST: TEST, plan: plan, select: select, pool: pool, merge: merge, pass: pass, list: list };
 });
