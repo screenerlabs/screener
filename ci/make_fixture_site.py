@@ -124,7 +124,7 @@ import daytrade  # noqa: E402
 _noon = dt.datetime.combine(_open.date(), dt.time(11, 0), premarket.ET)
 _dr = [{"name": t, "sym": "NASDAQ:" + t, "description": t + " Fixture <b>Holdings</b>", "type": "stock", "typespecs": ["common"], "close": 11.0, "change": 10.0, "open": 10.2, "high": 11.1, "low": 10.5, "volume": 2e6,
         "relative_volume_intraday|5": 6.0, "average_volume_30d_calc": 1e6, "time": _noon.timestamp(), "premarket_high": 10.4, "premarket_time": _noon.timestamp()} for t in ("DAYA", "DAYB", "DAYC")]
-_dn = {"DAYA": {"items": [{"headline": "DAYA Fixture wins contract worth $40 million", "at": _open.isoformat(), "source": "Reuters", "link": "https://example.com/a"}]}, "DAYB": {"items": []},
+_dn = {"DAYA": {"items": [{"headline": "DAYA Fixture wins contract worth $40 million", "at": _open.isoformat(), "source": "GlobeNewswire", "link": "https://example.com/a"}]}, "DAYB": {"items": [{"headline": "DAYB Fixture shares jump as analysts raise price target", "at": _open.isoformat(), "source": "Benzinga", "link": "https://example.com/b"}]},
        "DAYC": {"items": [], "sec": [{"form": "424B5", "filed": str(_open.date()), "at": _open.isoformat(), "url": "https://example.com/s"}]}}
 
 

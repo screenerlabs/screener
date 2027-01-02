@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-02T14:51:42Z",
+ "generated_at": "2027-01-02T16:01:20Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-02T14:51:42Z"
+  "fetchedAt": "2027-01-02T16:01:20Z"
  },
- "updated": "2027-01-02T09:51:42.805339-05:00",
+ "updated": "2027-01-02T11:01:20.508312-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -81,19 +81,19 @@
    "note": "no news in the last 7 days",
    "name": "MPLX LP"
   },
-  "YUM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Yum! Brands, Inc."
-  },
   "ALL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
+  },
+  "YUM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Yum! Brands, Inc."
   },
   "SBRA": {
    "items": [],
@@ -133,19 +133,19 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
-  "UDR": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "UDR, Inc."
-  },
   "CART": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Maplebear Inc."
+  },
+  "UDR": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "UDR, Inc."
   },
   "QGEN": {
    "items": [],
@@ -160,6 +160,13 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Fastenal Company"
+  },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
   },
   "KO": {
    "items": [
@@ -219,12 +226,12 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "WEC": {
+  "TRV": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
+   "name": "The Travelers Companies, Inc."
   },
   "ZTO": {
    "items": [],
@@ -257,13 +264,6 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
-  },
   "LIND": {
    "items": [],
    "count": 0,
@@ -278,6 +278,13 @@
    "note": "no news in the last 7 days",
    "name": "Brixmor Property Group Inc."
   },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
   "SAP": {
    "items": [],
    "count": 0,
@@ -291,13 +298,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
-  },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
   },
   "PFGC": {
    "items": [],
@@ -327,20 +327,6 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "PAYX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
   "GMAB": {
    "items": [
     {
@@ -364,6 +350,13 @@
    "note": null,
    "name": "Genmab A/S"
   },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
+  },
   "AM": {
    "items": [],
    "count": 0,
@@ -378,12 +371,26 @@
    "note": "no news in the last 7 days",
    "name": "Monster Beverage Corporation"
   },
-  "HALO": {
+  "PAYX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
+   "name": "Paychex, Inc."
+  },
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
+  },
+  "SHC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Sotera Health Company"
   },
   "OKE": {
    "items": [
@@ -408,6 +415,20 @@
    "newest": "2026-12-28T21:46:12+00:00",
    "note": null,
    "name": "ONEOK, Inc."
+  },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
   },
   "ZBH": {
    "items": [
@@ -435,12 +456,19 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "OPCH": {
+  "OGE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
+   "name": "OGE Energy Corp."
+  },
+  "CUZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cousins Properties Incorporated"
   },
   "GILD": {
    "items": [],
@@ -456,48 +484,6 @@
    "note": "no news in the last 7 days",
    "name": "The Williams Companies, Inc."
   },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
-  },
-  "ABNB": {
-   "items": [
-    {
-     "at": "2026-12-31T19:50:02+00:00",
-     "headline": "Airbnb vs. GameStop: Which Stock Is a Better Buy for 2027?",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/airbnb-vs-gamestop-which-stock-better-buy-2027",
-     "brief": "Key PointsAirbnb grew revenue about 17% to approximately $13.9 billion in the 12 months ended Sept. 30, 2026."
-    },
-    {
-     "at": "2026-12-31T19:41:16+00:00",
-     "headline": "Airbnb Stock Tumbles: What's Going On?",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64541699/airbnb-stock-tumbles-whats-going-on",
-     "brief": "Airbnb shares are trading lower Thursday amid broader market weakness as rising oil prices and U.S.-Iran tensions weigh on travel sentiment."
-    },
-    {
-     "at": "2026-12-31T17:43:48+00:00",
-     "headline": "Live On CNBC, Josh Brown Hosts Segment Titled “Josh’s Best Stocks In The Market: Airbnb”",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/trading-ideas/26/12/64537208/live-cnbc-josh-brown-hosts-segment-titled-josh-s-best-stocks-market-airbnb"
-    }
-   ],
-   "count": 3,
-   "newest": "2026-12-31T19:50:02+00:00",
-   "note": null,
-   "name": "Airbnb, Inc."
-  },
   "ECL": {
    "items": [],
    "count": 0,
@@ -511,20 +497,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
-  },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
-  "SARO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
   },
   "ARMK": {
    "items": [],
@@ -561,6 +533,69 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
+  "ABNB": {
+   "items": [
+    {
+     "at": "2026-12-31T19:50:02+00:00",
+     "headline": "Airbnb vs. GameStop: Which Stock Is a Better Buy for 2027?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/airbnb-vs-gamestop-which-stock-better-buy-2027",
+     "brief": "Key PointsAirbnb grew revenue about 17% to approximately $13.9 billion in the 12 months ended Sept. 30, 2026."
+    },
+    {
+     "at": "2026-12-31T19:41:16+00:00",
+     "headline": "Airbnb Stock Tumbles: What's Going On?",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64541699/airbnb-stock-tumbles-whats-going-on",
+     "brief": "Airbnb shares are trading lower Thursday amid broader market weakness as rising oil prices and U.S.-Iran tensions weigh on travel sentiment."
+    },
+    {
+     "at": "2026-12-31T17:43:48+00:00",
+     "headline": "Live On CNBC, Josh Brown Hosts Segment Titled “Josh’s Best Stocks In The Market: Airbnb”",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/26/12/64537208/live-cnbc-josh-brown-hosts-segment-titled-josh-s-best-stocks-market-airbnb"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-31T19:50:02+00:00",
+   "note": null,
+   "name": "Airbnb, Inc."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "INVH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Invitation Homes Inc."
+  },
+  "SARO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "StandardAero, Inc."
+  },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
+  "HOMB": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Home BancShares, Inc."
+  },
   "PLD": {
    "items": [],
    "count": 0,
@@ -575,12 +610,12 @@
    "note": "no news in the last 7 days",
    "name": "TE Connectivity plc"
   },
-  "INVH": {
+  "PEG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Invitation Homes Inc."
+   "name": "Public Service Enterprise Group Incorporated"
   },
   "GGG": {
    "items": [
@@ -605,33 +640,12 @@
    "note": null,
    "name": "Graco Inc."
   },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
   "COLB": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Columbia Banking System, Inc."
-  },
-  "PEG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
-  },
-  "TOST": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
   },
   "CZR": {
    "items": [],
@@ -640,12 +654,105 @@
    "note": "no news in the last 7 days",
    "name": "Caesars Entertainment, Inc."
   },
+  "TOST": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Toast, Inc."
+  },
+  "WPM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Wheaton Precious Metals Corp."
+  },
+  "VNT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Vontier Corporation"
+  },
+  "LIN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Linde plc"
+  },
+  "DUK": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Duke Energy Corporation"
+  },
+  "AME": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "AMETEK, Inc."
+  },
+  "CCEP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Coca-Cola Europacific Partners PLC"
+  },
   "SN": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "SharkNinja, Inc."
+  },
+  "AWK": {
+   "items": [
+    {
+     "at": "2026-12-28T21:55:00+00:00",
+     "headline": "American Water Charitable Foundation Announces Final Wave of 2026 State Strategic Impact Grants in Virginia Totaling $28,000 - PR Newswire",
+     "source": "Earnings_Wires",
+     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPT0ZnWHFGMEdRazRKSFZMemtSQUxjMktia01XeEhHYWY5cEstZkh2cV9KclZtSlNNNTk5Y0JIeHFvTzltaXZQX2g3MXJwOTlZQjVEdmRZN2hITUtWQTd2LTFhWkRnSjVybVZiU3dPbVphLTdsVVRkNUNoem5GQ191ZWtqM2NfY01rQlc4OW5xelNScTRpVkkta0ZiYzlFMUVkMlE3bWNiTWZPdHB6LXZySkFmeHlJV3NnLTdyRVRwZ2J1VWx5WkhkYzloZ09CZlg4YkQwVkx4ckcyamRLN3JwWjdQTlFLOXJqSXFCY1M3TE9rM2tmR2pWS0RfcENfSE9RM1VVWnVEZmFLeklw?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "المؤسسة الخيرية التابعة للشركة قدمت منح في فرجينيا بإجمالي 28 ألف دولار. مبلغ صغير ومالوش تأثير على قيمة الشركة.",
+      "why_en": "The company's charitable foundation gave grants in Virginia totaling $28,000. The amount is small and does not affect the company's value.",
+      "basis": "headline",
+      "at": "2026-12-31T17:12:41+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T21:55:00+00:00",
+   "note": null,
+   "name": "American Water Works Company, Inc."
+  },
+  "EPD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Enterprise Products Partners L.P."
+  },
+  "DOC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Healthpeak Properties, Inc."
+  },
+  "BTSG": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BrightSpring Health Services, Inc."
   },
   "IONQ": {
    "items": [
@@ -752,6 +859,13 @@
      }
     },
     {
+     "at": "2027-01-02T15:20:59+00:00",
+     "headline": "Galaxy Digital Falls 14% as Crypto and AI Data-Center Stocks Slide; Freeport Jumps 10% on Copper Tariff",
+     "source": "Yahoo_Finance",
+     "link": "https://www.tikr.com/blog/galaxy-digital-stock-falls-freeport-copper-tariff?ref=yahoofinance&tlnk=yf-270102-9w433cwv&.tsrc=rss",
+     "brief": "Key TakeawaysGalaxy Digital (GLXY:NASDAQ) fell 14% in the year’s last trading week with no company news, as bitcoin slipped and rising Treasury yields hit crypto and AI data-center stocks. Freeport-McMoRan (FCX:NYSE) rose 10% after a new 15% tariff on refined copper imports sent copper prices higher."
+    },
+    {
      "at": "2027-01-01T13:52:45+00:00",
      "headline": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff",
      "source": "24/7 Wall St.",
@@ -799,27 +913,10 @@
       "at": "2027-01-01T13:14:10+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T21:08:37+00:00",
-     "headline": "Copper Tariffs Just Changed The Case For Freeport McMoRan Stock",
-     "source": "Simply Wall St.",
-     "link": "https://finance.yahoo.com/markets/commodities/articles/copper-tariffs-just-changed-case-210837974.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "unclear",
-      "why_ar": "المقال بيقول إن رسوم النحاس الجمركية غيّرت الصورة لفريبورت، من غير ما العنوان يوضح للأحسن ولا للأوحش.",
-      "why_en": "The article says copper tariffs changed the case for Freeport, but the headline does not say for better or worse.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "الرسوم الجمركية ضريبة على البضاعة المستوردة. لو اتفرضت على النحاس، سعره جوه أمريكا ممكن يعلى، وده غالبًا بيفيد اللي بينتج محليًا. في المقابل الرسوم ممكن تقلل الطلب عند المصانع اللي بتستخدم النحاس. العنوان مش موضح نسبة الرسوم ولا أنواع النحاس اللي عليها ولا موعدها.",
-      "more_en": "A tariff is a tax on imported goods. If it covers copper, the price inside the US can rise, which often helps those producing locally. On the other side, it can reduce demand from factories that use copper. The headline does not give the rate, the types of copper covered, or the timing.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T13:52:45+00:00",
+   "newest": "2027-01-02T15:20:59+00:00",
    "note": null,
    "name": "Freeport-McMoRan Inc.",
    "sec": []
@@ -1589,6 +1686,12 @@
   "ANT": {
    "items": [
     {
+     "at": "2027-01-02T14:07:36+00:00",
+     "headline": "Musk Cut Off Anthropic Over “Tainted Data,” Then Tesla Signed a Deal. SpaceX’s $3 Billion-a-Month Lease Looks Safer",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/technology/ai/articles/musk-cut-off-anthropic-over-140736054.html"
+    },
+    {
      "at": "2027-01-02T02:37:19+00:00",
      "headline": "Anthropic’s “Massive Legal Mess” Puts Alphabet’s $121.3 Billion Cloud Deal Under Scrutiny",
      "source": "TIKR",
@@ -1610,23 +1713,6 @@
      }
     },
     {
-     "at": "2027-01-01T12:58:40+00:00",
-     "headline": "The Better Anthropic Stock Does, the Longer It May Wait for the S&P 500",
-     "source": "24/7 Wall St.",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/better-anthropic-stock-does-longer-125840177.html",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "المقال بيقول إن خساير أنثروبيك على الورق ممكن تأخر دخولها مؤشر S&P 500، وإن مئات الملايين من الأسهم هيتفك حظر بيعها في يناير وفبراير.",
-      "why_en": "The article says Anthropic's paper losses could delay entry to the S&P 500, and that hundreds of millions of shares become free to sell in January and February.",
-      "basis": "article",
-      "at": "2027-01-01T17:12:39+00:00",
-      "more_ar": "السندات القابلة للتحويل ديون ممكن تتحول لأسهم، فلما السهم يعلى الشركة بتسجل خسارة محاسبية من غير ما تدفع فلوس. المؤشر بيشترط صافي ربح، وسنة تداول على الأقل، يعني مش قبل 19 نوفمبر 2027. ومن 5 يناير ممكن يتباع لحد 303 مليون سهم زيادة، وبعدها لحد 353 مليون في 19 يناير ومثلهم في 2 فبراير. زيادة الأسهم المتاحة للبيع ممكن تضغط على السعر. مش معروف أصحابها هيبيعوا قد إيه، ولا الخسارة في الربع الرابع كام.",
-      "more_en": "Convertible notes are debt that can turn into shares, so when the stock rises the company records an accounting loss without paying cash. The index requires net profit and at least a year of trading, so November 19, 2027 is the earliest date. From January 5, up to 303 million more shares can be sold, then up to 353 million on each of January 19 and February 2. More shares available for sale can weigh on a price. How many holders will sell, and the size of any fourth-quarter loss, are not known.",
-      "about": "company"
-     }
-    },
-    {
      "at": "2027-01-02T14:00:00+00:00",
      "headline": "Why Anthropic wants AI regulation — and how California's plan could help its $2 trillion stock: Chart of the Day",
      "source": "Yahoo Finance",
@@ -1640,7 +1726,7 @@
     }
    ],
    "count": 5,
-   "newest": "2027-01-02T14:00:00+00:00",
+   "newest": "2027-01-02T14:07:36+00:00",
    "note": null,
    "name": "Anthropic, PBC",
    "sec": []
@@ -2043,6 +2129,12 @@
      }
     },
     {
+     "at": "2027-01-02T15:06:41+00:00",
+     "headline": "CoreWeave Fell 28% in 2026 While Nebius Rose 3%: Which Is the Better Buy?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/coreweave-fell-28-2026-while-150641912.html"
+    },
+    {
      "at": "2027-01-01T15:07:54+00:00",
      "headline": "Is Nebius Group (NBIS) Undervalued Following Its Sharp Slide And Ongoing Funding Questions?",
      "source": "Simply Wall St.",
@@ -2090,27 +2182,10 @@
       "more_en": "When a research firm drops a positive view, it can weigh on a stock because many investors follow ratings. But it is one firm's opinion, and the headline says others remain positive. A price target is an estimate and not a promise. The headline does not give Cantor's reasons or its exact new rating.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T13:59:00+00:00",
-     "headline": "Nebius' Q3 Growth Was Strong, but Can Capacity Keep Pace in 2027?",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/technology/ai/articles/nebius-q3-growth-strong-capacity-135900322.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "مقال بيقول إن نمو نيبيوس في الربع التالت كان قوي، وبيسأل إذا كانت قدرتها هتلحق الطلب في 2027. نتايج معروفة.",
-      "why_en": "An article says Nebius grew strongly in Q3 and asks if capacity can keep up in 2027. The results are already known.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "القدرة هنا معناها الأجهزة والكهرباء ومراكز البيانات المتاحة للتأجير. لو الطلب أكبر من القدرة، الشركة ما تقدرش تحول كل الطلب لإيراد. التوسع بيحتاج وقت وفلوس كتير، وأي تأخير بيأخر المبيعات. العنوان سؤال، ومفيهوش رقم جديد.",
-      "more_en": "Capacity here means the equipment, power and data centers available to rent. If demand is larger than capacity, the company cannot turn all of it into revenue. Expansion takes time and a lot of money, and any delay pushes sales back. The headline is a question and contains no new figure.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T15:07:54+00:00",
+   "newest": "2027-01-02T15:06:41+00:00",
    "note": null,
    "name": "Nebius Group N.V.",
    "sec": [
@@ -3659,24 +3734,9 @@
       "at": "2026-12-31T21:17:08+00:00",
       "about": "other"
      }
-    },
-    {
-     "at": "2026-12-26T15:20:00+00:00",
-     "headline": "3 Ways to Invest in the Industrials Sector’s Next Wave of Growth",
-     "source": "MarketBeat",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/3-ways-invest-industrials-sector-152000110.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "قايمة بتلات أسهم صناعية، منها ترين. بتعيد معلومات معروفة عن نموها وصفقة شراء معلقة.",
-      "why_en": "A list of three industrial stocks, including Trane. It repeats known points on its growth and a pending acquisition.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "other"
-     }
     }
    ],
-   "count": 4,
+   "count": 3,
    "newest": "2026-12-31T03:06:40+00:00",
    "note": null,
    "name": "Trane Technologies plc",
@@ -4242,6 +4302,14 @@
    "name": "17 Education & Technology Group",
    "gainer": true
   },
+  "ANTD": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 4 days",
+   "name": "Direxion Daily Anthropic Bear 2",
+   "gainer": true
+  },
   "DAVA": {
    "items": [],
    "count": 0,
@@ -4416,10 +4484,17 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-02T14:58:04Z"
+   "checked": "2027-01-02T16:06:09Z"
   },
   "MARKET-EGX": {
    "items": [
+    {
+     "at": "2027-01-02T14:59:24+00:00",
+     "headline": "التكنولوجيا المالية تعيد ترتيب سماسرة البورصة المصرية في 2026",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2027/01/02/2017509",
+     "brief": "أعادت التكنولوجيا المالية وزيادة تعاملات الأفراد رسم خريطة المنافسة بين شركات السمسرة في البورصة المصرية خلال 2026، بعدما نجحت شركة «ثاندر» لتداول الأوراق المالية في انتزاع صدارة ترتيب الشركات لأول مرة في تاريخها، بحصة سوقية تضاعفت إلى 16.7%، مقابل 8.3% خلال 2025، لتتقدم بفارق واسع على أقرب منافسيها. وسجلت «ثاندر» قيم تداولات بلغت نحو 833.2…"
+    },
     {
      "at": "2027-01-02T14:21:37+00:00",
      "headline": "«طاقة عربية» تعزز توسعاتها عبر محطات «وطنية»",
@@ -4562,26 +4637,10 @@
       "at": "2026-12-30T17:12:18+00:00",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-29T18:58:32+00:00",
-     "headline": "اختراق 51 ألف نقطة يفتح الطريق أمام EGX30 لاستهداف مستويات جديدة",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/29/2016920",
-     "brief": "أبوالنصر: أسهم الأغذية والأدوية مرشحة لفرص جيدة خلال الفترة المقبلة اقترب المؤشر الرئيسي للبورصة المصرية من اختبار مستوى 51 ألف نقطة، بعد ارتداد إيجابي عزز تماسكه أعلى منطقة الدعم 50,500 نقطة، وسط تحسن نسبي في أداء عدد من الأسهم القيادية، بالتزامن مع استمرار التحركات الإيجابية لأسهم الشركات الصغيرة والمتوسطة. ورجح محللون فنيون استمرار التحركات الصاعدة…",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "ملخص يومي: EGX30 طلع 0.29% لحد 50,818 نقطة والسيولة لسه ضعيفة. الكلام عن اختراق 51 ألف رأي محللين فنيين، ولسه ما حصلش.",
-      "why_en": "A daily summary: EGX30 rose 0.29% to 50,818 and trading stayed thin. The talk of passing 51,000 is technical analysts' opinion and has not happened yet.",
-      "basis": "article",
-      "at": "2026-12-29T21:11:46+00:00",
-      "about": "company"
-     }
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-02T14:58:04Z"
+   "checked": "2027-01-02T16:06:09Z"
   }
  }
 }

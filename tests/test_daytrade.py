@@ -22,8 +22,8 @@ def row(t, **k):
             "relative_volume_intraday|5": 6.0, "average_volume_30d_calc": 1e6, "time": TS, "premarket_high": None, "premarket_time": None, **k}
 
 
-def news(h="%s Widgets wins contract", **k):
-    return lambda ps, start: {p["t"]: {"items": [{"headline": h % p["t"], "at": NOW.isoformat(), "source": "Reuters", "link": "https://x.example/1"}], **k} for p in ps}
+def news(h="%s Widgets wins contract worth $40 million", source="GlobeNewswire", **k):
+    return lambda ps, start: {p["t"]: {"items": [{"headline": h % p["t"], "at": NOW.isoformat(), "source": source, "link": "https://x.example/1"}], **k} for p in ps}
 
 
 def build(rows, n=None, fin=80, **k):
@@ -70,6 +70,31 @@ class Gates(unittest.TestCase):
                            ("delist", news("%s Widgets files for Chapter 11"), {}), ("delist", None, {"delisted": ["AAA"]}), ("unsure", news(secFailed=True), {})):
             out = build([row("AAA")], n, **k)
             self.assertEqual(({want: 1}, []), (out["blocked"], out["stocks"]))
+
+    def test_only_material_company_news_gets_the_point(self):
+        yes = ["%s Widgets Reports Third Quarter 2026 Financial Results", "%s Widgets Raises Full-Year Guidance", "%s Widgets Completes Acquisition of Gadget Corp", "%s Widgets Receives FDA Approval for X1",
+               "%s Widgets Announces Positive Topline Results from Phase 2 Trial"]
+        no = ["%s Widgets to Report Third Quarter 2026 Financial Results", "%s Widgets Appoints New Chief Financial Officer", "%s Widgets to Present at Growth Conference", "%s Widgets wins contract",
+              "%s Widgets Signs Letter of Intent for $40 Million Order", "%s Widgets to be Acquired by Gadget Corp", "Gadget Corp Completes Acquisition of %s Widgets", "%s Widgets Reports Third Quarter 2026 Results, Lowers Full-Year Guidance",
+              "INVESTOR ALERT: %s Widgets Class Action Deadline", "%s Widgets Market Forecast to Grow from $2 Billion to $3 Billion"]
+        for want, hs in ((1, yes), (0, no)):
+            for h in hs:
+                self.assertEqual(len(build([row("AAA")], news(h))["stocks"]), want, h)
+        for src in ("Reuters", "MT Newswires", "Zacks", "Benzinga"):     # نفس الحدث من جريدة أو محلل
+            self.assertEqual(build([row("AAA")], news(source=src))["stocks"], [], src)
+        self.assertEqual(len(build([row("AAA")], news("%s Widgets Raises Full-Year Guidance - Business Wire", source="Earnings_Wires"))["stocks"]), 1)
+
+    def test_filing_counts_by_its_subject(self):
+        for items, want in ((["2.02", "9.01"], 1), (["1.01"], 1), (["1.01", "2.03"], 0), (["1.01", "3.02"], 0), (["5.02"], 0), (["8.01"], 0)):
+            n = lambda ps, start, i=items: {p["t"]: {"items": [], "sec": [{"form": "8-K", "items": i, "at": NOW.isoformat()}]} for p in ps}
+            self.assertEqual(len(build([row("AAA")], n)["stocks"]), want, items)
+
+    def test_news_in_the_session_brings_a_stock_in_and_keeps_its_first_time(self):
+        a = build([row("AAA")], news("%s Widgets shares jump", source="Benzinga"))
+        later = lambda m: NOW + dt.timedelta(minutes=m)
+        b = build([row("AAA", time=later(30).timestamp())], old=a, now=later(30))
+        c = build([row("AAA", time=later(60).timestamp())], old=b, now=later(60))
+        self.assertEqual(([], S.iso(later(30)), S.iso(later(30))), (a["stocks"], b["stocks"][0]["since"], c["stocks"][0]["since"]))
 
     def test_bad_news_gets_no_point(self):
         self.assertEqual(build([row("AAA")], news("%s Widgets faces lawsuit and misses estimates, shares plunge"))["stocks"], [])
@@ -149,7 +174,7 @@ class FirstPublish(unittest.TestCase):
             self.assertEqual((old["replay"], S.session_of(old, "US"), old["near"]), (True, "2026-12-31", []))
             mon = NOW + dt.timedelta(days=4)
             self.assertTrue(D.due(old, mon))
-            live = build([row("AAA", time=mon.timestamp())], news("%s Widgets wins contract"), old=old, now=mon, idx=[{**SPY[0], "time": mon.timestamp()}])
+            live = build([row("AAA", time=mon.timestamp())], news(), old=old, now=mon, idx=[{**SPY[0], "time": mon.timestamp()}])
             self.assertEqual((S.session_of(live, "US"), live.get("replay"), live["seen"], live["ready"]), ("2027-01-04", None, 1, []))
             with open(path, "w") as f:
                 f.write('{"keep": 1, "dataSession": {}}')
