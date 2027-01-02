@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-02T04:25:08Z",
+ "generated_at": "2027-01-02T14:51:42Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-02T04:25:08Z"
+  "fetchedAt": "2027-01-02T14:51:42Z"
  },
- "updated": "2027-01-01T23:25:08.700562-05:00",
+ "updated": "2027-01-02T09:51:42.805339-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -18,6 +18,13 @@
  },
  "note": "newest item only, with its time and source. An empty entry means the source returned nothing in the window, not that nothing happened.",
  "tickers": {
+  "TW": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Tradeweb Markets Inc."
+  },
   "CB": {
    "items": [
     {
@@ -81,6 +88,13 @@
    "note": "no news in the last 7 days",
    "name": "Yum! Brands, Inc."
   },
+  "ALL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "The Allstate Corporation"
+  },
   "SBRA": {
    "items": [],
    "count": 0,
@@ -119,19 +133,19 @@
    "note": null,
    "name": "Royalty Pharma plc"
   },
-  "CART": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Maplebear Inc."
-  },
   "UDR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "UDR, Inc."
+  },
+  "CART": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Maplebear Inc."
   },
   "QGEN": {
    "items": [],
@@ -146,13 +160,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Fastenal Company"
-  },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
   },
   "KO": {
    "items": [
@@ -212,6 +219,13 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
+  "WEC": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "WEC Energy Group, Inc."
+  },
   "ZTO": {
    "items": [],
    "count": 0,
@@ -243,6 +257,13 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
+  "DXCM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "DexCom, Inc."
+  },
   "LIND": {
    "items": [],
    "count": 0,
@@ -256,13 +277,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Brixmor Property Group Inc."
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
   },
   "SAP": {
    "items": [],
@@ -278,6 +292,13 @@
    "note": "no news in the last 7 days",
    "name": "BILL Holdings, Inc."
   },
+  "BMRN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BioMarin Pharmaceutical Inc."
+  },
   "PFGC": {
    "items": [],
    "count": 0,
@@ -286,10 +307,17 @@
    "name": "Performance Food Group Company"
   },
   "REG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
+   "items": [
+    {
+     "at": "2027-01-02T06:06:55+00:00",
+     "headline": "Regency Centers Corp (REG.F) | Stock Price & Latest News - Reuters",
+     "source": "Reuters_Business",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA3ci1SNEgyU0YtN0FiQ3Z4em1CNzZxcnNfZ1pGQkFhZDV5MkNLQlhxT2FWU2JueXRTRHQ1S3ZKVEhmZDUwc1BvUUt5WUJYbks3VW9lcUVnck1aUVBiTkpPYkRnMkxIamF0QVE?oc=5"
+    }
+   ],
+   "count": 1,
+   "newest": "2027-01-02T06:06:55+00:00",
+   "note": null,
    "name": "Regency Centers Corporation"
   },
   "AMH": {
@@ -298,6 +326,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
+  },
+  "PAYX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Paychex, Inc."
+  },
+  "NBIX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Neurocrine Biosciences, Inc."
   },
   "GMAB": {
    "items": [
@@ -322,13 +364,6 @@
    "note": null,
    "name": "Genmab A/S"
   },
-  "BMRN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BioMarin Pharmaceutical Inc."
-  },
   "AM": {
    "items": [],
    "count": 0,
@@ -336,33 +371,19 @@
    "note": "no news in the last 7 days",
    "name": "Antero Midstream Corporation"
   },
-  "RDN": {
+  "MNST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Radian Group Inc."
+   "name": "Monster Beverage Corporation"
   },
-  "PAYX": {
+  "HALO": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
-  },
-  "SHC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Sotera Health Company"
+   "name": "Halozyme Therapeutics, Inc."
   },
   "OKE": {
    "items": [
@@ -414,33 +435,12 @@
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
   },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
   "OPCH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Option Care Health, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
-  },
-  "CUZ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cousins Properties Incorporated"
   },
   "GILD": {
    "items": [],
@@ -456,6 +456,48 @@
    "note": "no news in the last 7 days",
    "name": "The Williams Companies, Inc."
   },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "CUZ": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cousins Properties Incorporated"
+  },
+  "ABNB": {
+   "items": [
+    {
+     "at": "2026-12-31T19:50:02+00:00",
+     "headline": "Airbnb vs. GameStop: Which Stock Is a Better Buy for 2027?",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/airbnb-vs-gamestop-which-stock-better-buy-2027",
+     "brief": "Key PointsAirbnb grew revenue about 17% to approximately $13.9 billion in the 12 months ended Sept. 30, 2026."
+    },
+    {
+     "at": "2026-12-31T19:41:16+00:00",
+     "headline": "Airbnb Stock Tumbles: What's Going On?",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/movers/26/12/64541699/airbnb-stock-tumbles-whats-going-on",
+     "brief": "Airbnb shares are trading lower Thursday amid broader market weakness as rising oil prices and U.S.-Iran tensions weigh on travel sentiment."
+    },
+    {
+     "at": "2026-12-31T17:43:48+00:00",
+     "headline": "Live On CNBC, Josh Brown Hosts Segment Titled “Josh’s Best Stocks In The Market: Airbnb”",
+     "source": "Benzinga_Wire",
+     "link": "https://www.benzinga.com/trading-ideas/26/12/64537208/live-cnbc-josh-brown-hosts-segment-titled-josh-s-best-stocks-market-airbnb"
+    }
+   ],
+   "count": 3,
+   "newest": "2026-12-31T19:50:02+00:00",
+   "note": null,
+   "name": "Airbnb, Inc."
+  },
   "ECL": {
    "items": [],
    "count": 0,
@@ -469,6 +511,20 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Church & Dwight Co., Inc."
+  },
+  "CVE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Cenovus Energy Inc."
+  },
+  "SARO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "StandardAero, Inc."
   },
   "ARMK": {
    "items": [],
@@ -505,41 +561,6 @@
    "note": "no news in the last 7 days",
    "name": "Hilton Worldwide Holdings Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
-  "INVH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Invitation Homes Inc."
-  },
-  "SARO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "StandardAero, Inc."
-  },
-  "ELS": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Equity LifeStyle Properties, Inc."
-  },
-  "HOMB": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Home BancShares, Inc."
-  },
   "PLD": {
    "items": [],
    "count": 0,
@@ -554,12 +575,12 @@
    "note": "no news in the last 7 days",
    "name": "TE Connectivity plc"
   },
-  "PEG": {
+  "INVH": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Public Service Enterprise Group Incorporated"
+   "name": "Invitation Homes Inc."
   },
   "GGG": {
    "items": [
@@ -584,6 +605,13 @@
    "note": null,
    "name": "Graco Inc."
   },
+  "ELS": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Equity LifeStyle Properties, Inc."
+  },
   "COLB": {
    "items": [],
    "count": 0,
@@ -591,12 +619,12 @@
    "note": "no news in the last 7 days",
    "name": "Columbia Banking System, Inc."
   },
-  "CZR": {
+  "PEG": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Caesars Entertainment, Inc."
+   "name": "Public Service Enterprise Group Incorporated"
   },
   "TOST": {
    "items": [],
@@ -605,40 +633,12 @@
    "note": "no news in the last 7 days",
    "name": "Toast, Inc."
   },
-  "WPM": {
+  "CZR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Wheaton Precious Metals Corp."
-  },
-  "VNT": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Vontier Corporation"
-  },
-  "DUK": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Duke Energy Corporation"
-  },
-  "AME": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "AMETEK, Inc."
-  },
-  "CCEP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Coca-Cola Europacific Partners PLC"
+   "name": "Caesars Entertainment, Inc."
   },
   "SN": {
    "items": [],
@@ -646,75 +646,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "SharkNinja, Inc."
-  },
-  "AWK": {
-   "items": [
-    {
-     "at": "2026-12-28T21:55:00+00:00",
-     "headline": "American Water Charitable Foundation Announces Final Wave of 2026 State Strategic Impact Grants in Virginia Totaling $28,000 - PR Newswire",
-     "source": "Earnings_Wires",
-     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPT0ZnWHFGMEdRazRKSFZMemtSQUxjMktia01XeEhHYWY5cEstZkh2cV9KclZtSlNNNTk5Y0JIeHFvTzltaXZQX2g3MXJwOTlZQjVEdmRZN2hITUtWQTd2LTFhWkRnSjVybVZiU3dPbVphLTdsVVRkNUNoem5GQ191ZWtqM2NfY01rQlc4OW5xelNScTRpVkkta0ZiYzlFMUVkMlE3bWNiTWZPdHB6LXZySkFmeHlJV3NnLTdyRVRwZ2J1VWx5WkhkYzloZ09CZlg4YkQwVkx4ckcyamRLN3JwWjdQTlFLOXJqSXFCY1M3TE9rM2tmR2pWS0RfcENfSE9RM1VVWnVEZmFLeklw?oc=5",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المؤسسة الخيرية التابعة للشركة قدمت منح في فرجينيا بإجمالي 28 ألف دولار. مبلغ صغير ومالوش تأثير على قيمة الشركة.",
-      "why_en": "The company's charitable foundation gave grants in Virginia totaling $28,000. The amount is small and does not affect the company's value.",
-      "basis": "headline",
-      "at": "2026-12-31T17:12:41+00:00",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T21:55:00+00:00",
-   "note": null,
-   "name": "American Water Works Company, Inc."
-  },
-  "EPD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Enterprise Products Partners L.P."
-  },
-  "DOC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Healthpeak Properties, Inc."
-  },
-  "BTSG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BrightSpring Health Services, Inc."
-  },
-  "VOD": {
-   "items": [
-    {
-     "at": "2026-12-28T10:05:45+00:00",
-     "headline": "Vodafone Confirms UK Data Breach Affecting Fewer Than 25,000 Customers: BleepingComputer",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/news/26/12/64444503/vodafone-confirms-uk-data-breach-affecting-fewer-25-000-customers-bleepingcomputer",
-     "ai": {
-      "imp": "low",
-      "dir": "down",
-      "why_ar": "فودافون أكدت تسريب بيانات في بريطانيا أثر على أقل من 25 ألف عميل. الخبر سلبي للسمعة، بس عدد العملاء المعلن محدود.",
-      "why_en": "Vodafone confirmed a UK data breach affecting fewer than 25,000 customers. It is negative for its reputation, but the stated number of customers is limited.",
-      "basis": "headline",
-      "at": "2027-01-01T21:12:26+00:00",
-      "more_ar": "فودافون أكدت حصول تسريب بيانات في بريطانيا، يعني معلومات عملاء وصلت لحد مش مسموح له يشوفها. العدد المعلن أقل من 25 ألف عميل، حسب موقع BleepingComputer. النوع ده من الأخبار ممكن يضر ثقة العملاء، وأحيانا بيجيب تحقيق أو غرامة أو مصاريف حماية زيادة. العنوان مش بيقول إيه البيانات اللي اتسربت، ولا حصل إزاي، ولا التكلفة كام. المقال نفسه ما فتحش، فالشرح ده من العنوان بس.",
-      "more_en": "Vodafone confirmed a data breach in the UK, meaning customer information reached someone who should not have it. The stated number is fewer than 25,000 customers, according to BleepingComputer. News like this can hurt customer trust and sometimes leads to an investigation, a fine or extra security costs. The headline does not say what data leaked, how it happened or what it may cost. The article did not open, so this is based on the headline only.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2026-12-28T10:05:45+00:00",
-   "note": null,
-   "name": "Vodafone Group Public Limited Company"
   },
   "IONQ": {
    "items": [
@@ -1612,6 +1543,12 @@
      }
     },
     {
+     "at": "2027-01-02T01:30:05+00:00",
+     "headline": "Opinion: The AI Selloff Is “a Growth Scare,” Just Like 2022. Sold-Out Memory Makers Like Micron Shouldn’t Be Sold",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-ai-selloff-growth-scare-013005876.html"
+    },
+    {
      "at": "2027-01-01T18:50:20+00:00",
      "headline": "Micron’s $250 Billion US Build “Will Create 90,000 Plus Jobs,” Says Its CEO. Washington Has Reason to Protect Its Margins",
      "source": "TIKR",
@@ -1621,21 +1558,6 @@
       "dir": "none",
       "why_ar": "رئيس ميكرون قال إن استثمار الـ250 مليار دولار في أمريكا هيوفر أكتر من 90 ألف وظيفة مع الوقت. الباقي تعليق من الكاتب على أرقام معلنة.",
       "why_en": "Micron's CEO said its $250 billion US investment will create over 90,000 jobs over time. The rest is the writer's commentary on figures already published.",
-      "basis": "article",
-      "at": "2027-01-01T21:12:26+00:00",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2027-01-01T18:06:24+00:00",
-     "headline": "Memory Makers’ Gains “Exceed the Total Market Cap Creation of Anthropic,” per Chamath Palihapitiya. Micron’s Profits Back Him Up",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/memory-makers-gains-exceed-total-180624359.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "رأي من بودكاست إن شركات الذاكرة هي أكبر كسبان في 2026. الكاتب بيقول إن حساب القيمة السوقية مش مظبوط، وأرقام ميكرون معلنة قبل كده.",
-      "why_en": "A podcast opinion that memory makers were 2026's biggest winners. The writer says the market-value claim falls short, and Micron's figures were already public.",
       "basis": "article",
       "at": "2027-01-01T21:12:26+00:00",
       "about": "company"
@@ -1666,6 +1588,12 @@
   },
   "ANT": {
    "items": [
+    {
+     "at": "2027-01-02T02:37:19+00:00",
+     "headline": "Anthropic’s “Massive Legal Mess” Puts Alphabet’s $121.3 Billion Cloud Deal Under Scrutiny",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-massive-legal-mess-puts-023719346.html"
+    },
     {
      "at": "2027-01-01T20:07:29+00:00",
      "headline": "Anthropic (ANT) Stock May Trade At A Discount After Privacy Breach",
@@ -1699,48 +1627,22 @@
      }
     },
     {
-     "at": "2027-01-01T21:51:06+00:00",
-     "headline": "Cipher Digital Is the Real Loser in Anthropic’s 6% Slide. Here’s the $5.2 Billion Reason",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/cipher-digital-real-loser-anthropic-215106809.html"
+     "at": "2027-01-02T14:00:00+00:00",
+     "headline": "Why Anthropic wants AI regulation — and how California's plan could help its $2 trillion stock: Chart of the Day",
+     "source": "Yahoo Finance",
+     "link": "https://finance.yahoo.com/markets/article/why-anthropic-wants-ai-regulation--and-how-californias-plan-could-help-its-2-trillion-stock-chart-of-the-day-140000306.html"
     },
     {
-     "at": "2027-01-01T20:41:27+00:00",
-     "headline": "“People are Declauding”: TeraWulf Has $19 Billion Riding on Anthropic After Anthropic’s 6% Drop",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/technology/ai/articles/people-declauding-terawulf-19-billion-204127783.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "بيانات من منصة Ramp بتقول إن حصة أنثروبيك من إنفاق شركاتها على الذكاء الاصطناعي 58.5%. الكاتب بيقول إن أسبوع إجازة مش كفاية لإثبات تراجع.",
-      "why_en": "Ramp data puts Anthropic at 58.5% of AI token spending by businesses on its platform. The writer says one holiday week does not prove a lasting decline.",
-      "basis": "article",
-      "at": "2027-01-01T21:12:26+00:00",
-      "more_ar": "منشور على موقع X قال إن حصة أنثروبيك من الإنفاق على الذكاء الاصطناعي نزلت من 75% لـ58.5%. منصة Ramp أكدت رقم 58.5% لأسبوع 25 ديسمبر، بس ده لعملائها هي مش للسوق كله. الموضوع مهم لأن حوالي 79% من إيرادات الشركة في أول 9 شهور من 2026 بتتحسب على قد الاستخدام، فلو الاستخدام قل الإيراد ممكن يقل. المقال بيقول كمان إن الشركة وقفت خاصية جمع بيانات ما كانتش معلنة في Claude Desktop، وهتزود الإنفاق على الأمان. لسه مش معروف إذا كان التراجع مستمر ولا بسبب الإجازات.",
-      "more_en": "A post on X claimed Anthropic's share of AI spending fell from 75% to 58.5%. Ramp confirms the 58.5% figure for the week ending December 25, but only for businesses on its platform, not the whole market. It matters because about 79% of revenue in the first nine months of 2026 was based on usage, so lower use can mean lower revenue. The article also says the company ended an undisclosed data collection feature in Claude Desktop and will spend more on security. Whether the decline is lasting or a holiday effect is unknown.",
-      "about": "company"
-     }
-    },
-    {
-     "at": "2027-01-01T18:06:24+00:00",
-     "headline": "Memory Makers’ Gains “Exceed the Total Market Cap Creation of Anthropic,” per Chamath Palihapitiya. Micron’s Profits Back Him Up",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/memory-makers-gains-exceed-total-180624359.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن شركات الذاكرة زي ميكرون، وأنثروبيك مذكورة للمقارنة بس. مفيش خبر جديد عنها.",
-      "why_en": "The article is about memory makers such as Micron. Anthropic appears only as a comparison, with no new announcement about it.",
-      "basis": "article",
-      "at": "2027-01-01T21:12:26+00:00",
-      "about": "other"
-     }
+     "at": "2027-01-02T13:52:59+00:00",
+     "headline": "Anthropic Has $900 Billion of Bills on the Books",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-900-billion-bills-books-135259913.html"
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T21:51:06+00:00",
+   "newest": "2027-01-02T14:00:00+00:00",
    "note": null,
-   "name": "Anthropic, PBC Class A Common Stock",
+   "name": "Anthropic, PBC",
    "sec": []
   },
   "MSTR": {
@@ -1863,21 +1765,10 @@
      }
     },
     {
-     "at": "2026-12-30T21:20:38+00:00",
-     "headline": "Applied Digital Is the Real Winner in CoreWeave’s Takeover Talk. Here’s the $11 Billion Reason",
-     "source": "TIKR",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/applied-digital-real-winner-coreweave-212038974.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "المقال عن Applied Digital، وإزاي ممكن تستفيد لو حد اشترى CoreWeave. مفيش مفاوضات شراء معلنة.",
-      "why_en": "The article is about Applied Digital and how it might gain if someone bought CoreWeave. No purchase talks have been reported.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الفكرة جاية من مقال رأي في The Information بيقول إن CoreWeave بقت رخيصة كفاية إن مايكروسوفت أو صناديق استثمار تفكر تشتريها. ده رأي كاتبة، مش عرض. Applied Digital بتأجر لـCoreWeave مراكز بيانات بعقود حوالي 11 مليار دولار، فمشتري أقوى هيخلي الإيجار أضمن. المقال بيقول صراحة إن مفيش مفاوضات اتعلنت.",
-      "more_en": "The idea comes from a column in The Information arguing CoreWeave is cheap enough for Microsoft or investment funds to consider buying. That is a columnist's view, not an offer. Applied Digital leases data centers to CoreWeave under contracts of about $11 billion, so a stronger owner would make the rent safer. The article says plainly that no talks have been reported.",
-      "about": "other"
-     }
+     "at": "2027-01-02T13:37:05+00:00",
+     "headline": "CoreWeave Has Nearly $11 Billion of Debt Coming Due in 2027",
+     "source": "24/7 Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/coreweave-nearly-11-billion-debt-133705313.html"
     },
     {
      "at": "2027-01-01T15:28:25+00:00",
@@ -1928,7 +1819,7 @@
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T15:28:25+00:00",
+   "newest": "2027-01-02T13:37:05+00:00",
    "note": null,
    "name": "CoreWeave, Inc.",
    "sec": [
@@ -2024,21 +1915,10 @@
      }
     },
     {
-     "at": "2026-12-29T21:39:00+00:00",
-     "headline": "Mizuho Picks Bloom Energy Over Nvidia and Micron as Its Top Stock for 2027",
-     "source": "GuruFocus.com",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/mizuho-picks-bloom-energy-over-213900251.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "بنك ميزوهو اختار بلوم إنرجي كأفضل سهم عنده لـ2027، قبل إنفيديا وميكرون. ده رأي محللين.",
-      "why_en": "Mizuho named Bloom Energy its top stock for 2027, ahead of Nvidia and Micron. It is an analyst opinion.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "البنوك بتنشر قايمة اختياراتها في آخر السنة، وده ممكن يلفت الانتباه للسهم. لكنه ما بيغيرش مبيعات الشركة ولا أرباحها. اختيارات المحللين مبنية على توقعات، وبتطلع غلط في أوقات كتير. العنوان مش موضح أسباب ميزوهو.",
-      "more_en": "Banks often publish their picks at the end of the year, which can draw attention to a stock. It does not change the company's sales or profit. Analyst picks rest on forecasts and are often wrong. The headline does not give Mizuho's reasons.",
-      "about": "company"
-     }
+     "at": "2027-01-02T12:22:08+00:00",
+     "headline": "NuScale Power Fell 80% in 2026 While Bloom Energy Rose 137%: Which Is the Better Buy?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/nuscale-power-fell-80-2026-122208398.html"
     },
     {
      "at": "2027-01-01T18:07:06+00:00",
@@ -2057,7 +1937,7 @@
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T18:07:06+00:00",
+   "newest": "2027-01-02T12:22:08+00:00",
    "note": null,
    "name": "Bloom Energy Corporation",
    "sec": []
@@ -2099,6 +1979,12 @@
      }
     },
     {
+     "at": "2027-01-02T13:38:14+00:00",
+     "headline": "Fabrinet Fell 27% in 2026 While Lumentum Rose 64%: Which Is the Better Buy?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/fabrinet-fell-27-2026-while-133814028.html"
+    },
+    {
      "at": "2026-12-31T14:04:00+00:00",
      "headline": "Lumentum's Component Business Accelerates: Can It Beat AAOI and FN?",
      "source": "Zacks",
@@ -2129,25 +2015,10 @@
       "more_en": "In a buyout, the offered price strongly affects where the shares trade. If shareholders see it as low they may ask for more, and if completion is in doubt the shares may stay below it. A past high does not oblige the buyer to pay it. The headline gives neither the offer's value nor Lumentum's response.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T14:15:00+00:00",
-     "headline": "AAOI's CATV Business Gains Momentum: Can It Beat LITE and COHR?",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/aaois-catv-business-gains-momentum-141500186.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "المقال عن شركة AAOI وقسم الكابل عندها، ولومنتم مذكورة للمقارنة بس.",
-      "why_en": "The article is about AAOI's cable TV business, with Lumentum named only for comparison.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "about": "other"
-     }
     }
    ],
    "count": 5,
-   "newest": "2026-12-31T15:20:53+00:00",
+   "newest": "2027-01-02T13:38:14+00:00",
    "note": null,
    "name": "Lumentum Holdings Inc.",
    "sec": []
@@ -2685,21 +2556,6 @@
      }
     },
     {
-     "at": "2026-12-29T22:44:57+00:00",
-     "headline": "Vertiv's Best Bounce Argument Is Its Speeding Sales",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/vertivs-best-bounce-argument-speeding-224457968.html",
-     "ai": {
-      "imp": "low",
-      "dir": "up",
-      "why_ar": "تحليل بيقول إن تسارع مبيعات فيرتيف أقوى حجة لتعافي السهم. رأي، مش نتايج جديدة.",
-      "why_en": "An analysis calls Vertiv's faster sales the best argument for a rebound. It is opinion, not new results.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-31T16:05:02+00:00",
      "headline": "Honeywell Technologies vs. Vertiv: Which Industrial Tech Stock Is a Better Buy for 2027?",
      "source": "Motley Fool",
@@ -2730,6 +2586,12 @@
       "more_en": "Operating margin is the share of sales left after running costs, before interest and taxes. When it rises, the company earns more from each dollar of sales. The headline does not say how much it grew or over what period. The comparison with other companies is the site's opinion.",
       "about": "company"
      }
+    },
+    {
+     "at": "2026-12-30T21:58:01+00:00",
+     "headline": "Vertiv Is Down About 50% From Its High Even After Raising Guidance. Here's What It Needs to Show in 2027.",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/vertiv-down-50-high-even-215801647.html"
     }
    ],
    "count": 5,
@@ -4380,14 +4242,6 @@
    "name": "17 Education & Technology Group",
    "gainer": true
   },
-  "ANTD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 4 days",
-   "name": "Direxion Daily Anthropic Bear 2",
-   "gainer": true
-  },
   "DAVA": {
    "items": [],
    "count": 0,
@@ -4408,6 +4262,13 @@
  "market": {
   "MARKET-US": {
    "items": [
+    {
+     "at": "2027-01-02T14:26:01+00:00",
+     "headline": "President Donald Trump Just Called the Federal Reserve \"Our Country's Most Dangerous Enemy\" -- but He's Completely Missed the Mark on Inflation",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/president-donald-trump-just-called-federal-reserve-our-countrys-most-dangerous-enemy-hes",
+     "brief": "Key PointsAlthough artificial intelligence (AI) has been the driving force on Wall Street for years, inflation and Fed policy are taking precedence in the new year."
+    },
     {
      "at": "2027-01-02T01:15:00+00:00",
      "headline": "Goldman Sachs, JPMorgan split on S&P 500 price targets for 2027 - TheStreet",
@@ -4552,31 +4413,20 @@
       "more_en": "Oil feeds into the cost of transport, industry and flying, so a fast rise can cut profits at many companies. Costly energy can also add to inflation, meaning a general rise in prices, which makes interest rate cuts harder. Oil producers themselves may benefit. The part of the story we can see does not give the size of the fall or details of the tension.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T16:53:36+00:00",
-     "headline": "Wall Street Got the S&P 500 Wrong in 2026: Here's What It Predicts for 2027",
-     "source": "Benzinga_Wire",
-     "link": "https://www.benzinga.com/markets/equities/26/12/64534805/sp-500-2027-forecast-wall-street-targets",
-     "brief": "Only one of 21 Wall Street firms nailed the S&P 500 for 2026, and it later abandoned the call. The new 2027 targets promise a 14% gain, about as much as the average forecast has missed by since 2021.",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "مقال عن توقعات البنوك للسوق في 2027: مكسب 14%، بعد ما 20 من 21 جهة غلطت في توقع 2026. دي توقعات، مش حدث.",
-      "why_en": "A story on bank forecasts for 2027: a 14% gain, after 20 of 21 firms missed on 2026. These are forecasts, not an event.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "كل سنة البنوك الكبيرة بتحط رقم متوقع لمؤشر S&P 500. الملخص بيقول إن جهة واحدة بس من 21 أصابت توقع 2026، وحتى دي رجعت في كلامها بعدها. وكمان متوسط الغلط من 2021 تقريبًا قد المكسب المتوقع نفسه. يعني الأرقام دي بتوضح مزاج البنوك أكتر ما بتوضح اللي هيحصل.",
-      "more_en": "Each year large banks publish an expected level for the S&P 500. The summary says only one of 21 firms got 2026 right, and even that one later dropped its call. The average miss since 2021 is about as large as the gain now expected. So these numbers show the mood of the banks more than what will happen.",
-      "about": "company"
-     }
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-02T13:49:32Z"
+   "checked": "2027-01-02T14:58:04Z"
   },
   "MARKET-EGX": {
    "items": [
+    {
+     "at": "2027-01-02T14:21:37+00:00",
+     "headline": "«طاقة عربية» تعزز توسعاتها عبر محطات «وطنية»",
+     "source": "جريدة البورصة",
+     "link": "https://alborsaanews.com/2027/01/02/2017501",
+     "brief": "وقعت «طاقة عربية» الاتفاقيات النهائية للاستحواذ على 10% من «كويك فيول»، مع توليها الإشراف التشغيلي الكامل، والاحتفاظ بخيار زيادة حصتها 15% إضافية بالتزامن مع الطرح العام المرتقب للشركة في البورصة. ولا يزال تنفيذ الصفقة مرهونًا بالحصول على الموافقات الرقابية، مع توقع إتمامها خلال الربع الأول من 2027. تأتي الخطوة لتعزز حضور المجموعة في سوق توزيع…"
+    },
     {
      "at": "2026-12-31T13:40:36+00:00",
      "headline": "“الرقابة المالية” تطلق منصة تقارير البصمة الكربونية للقطاع غير المصرفي",
@@ -4714,24 +4564,6 @@
      }
     },
     {
-     "at": "2026-12-30T14:12:05+00:00",
-     "headline": "الرقابة المالية تُقر زيادة رأسمال “المنصورة للدواجن” إلى 395 مليون جنيه",
-     "source": "جريدة البورصة",
-     "link": "https://alborsaanews.com/2026/12/30/2017111",
-     "brief": "وافقت الهيئة العامة للرقابة المالية، على قيام شركة المنصورة للدواحن، بنشر دعوة قدامى المساهمين للاكتتاب في أسهم زيادة رأسمال الشركة المصدر والبالغ عددها 975 مليون سهم، بالقيمة الاسمية 20 قرشاً للسهم، بقيمة إجمالية 195 مليون جنيه.",
-     "ai": {
-      "imp": "low",
-      "dir": "none",
-      "why_ar": "الرقابة المالية وافقت على زيادة رأسمال المنصورة للدواجن بـ195 مليون جنيه عن طريق المساهمين الحاليين. الخبر يخص الشركة، مش البورصة ككل.",
-      "why_en": "The regulator approved a EGP 195 million capital increase at Mansoura Poultry, offered to existing shareholders. It concerns the company, not the whole market.",
-      "basis": "article",
-      "at": "2026-12-30T17:12:18+00:00",
-      "more_ar": "رأسمال الشركة هيزيد من 200 لـ395 مليون جنيه، بإصدار 975 مليون سهم بسعر 20 قرش للسهم. المساهم القديم ليه حق يشتري في الزيادة، والحق ده ممكن يتباع لوحده، واللي ما يشاركش نسبته في الشركة بتقل. الفلوس رايحة لـ3 مشروعات في مصر والإمارات، أكبرها ورش صناعية في العاشر من رمضان. الشركة خسرت 115.7 مليون جنيه في أول 9 شهور من 2026. لسه مش معروف الاكتتاب هيتغطى قد إيه.",
-      "more_en": "The company's capital will rise from EGP 200 million to 395 million by issuing 975 million shares at EGP 0.20 each. Existing shareholders have the right to buy, and that right can be traded separately. Those who do not take part end up with a smaller percentage. The money is for three projects in Egypt and the UAE, the largest being industrial workshops. The company lost EGP 115.7 million in the first nine months of 2026. How much of the offer will be taken up is not yet known.",
-      "about": "company"
-     }
-    },
-    {
      "at": "2026-12-29T18:58:32+00:00",
      "headline": "اختراق 51 ألف نقطة يفتح الطريق أمام EGX30 لاستهداف مستويات جديدة",
      "source": "جريدة البورصة",
@@ -4749,7 +4581,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-02T13:49:32Z"
+   "checked": "2027-01-02T14:58:04Z"
   }
  }
 }
