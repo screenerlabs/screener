@@ -47,6 +47,7 @@ cp data/premarket_log.json "$SITE/data/api/premarket_log.json" || echo "::notice
 cp data/events.json "$SITE/data/api/events.json" || echo "::notice::مفيش events.json في التشغيل ده"
 cp data/news.json "$SITE/data/api/news.json" || echo "::notice::مفيش news.json في التشغيل ده"
 cp data/delist.json "$SITE/data/api/delist.json" || echo "::notice::مفيش delist.json في التشغيل ده"
+cp data/offers.json "$SITE/data/api/offers.json" || echo "::notice::مفيش offers.json في التشغيل ده"
 # drop_reasons.py: ملف لكل سهم على فرع drop-data. مش موجود = الصفحة بتقرا الفرع على طول
 if git fetch -q --depth 1 origin drop-data 2>/dev/null; then rm -rf "$SITE/data/api/drops"; mkdir -p "$SITE/data/api/drops"; git archive FETCH_HEAD us egx | tar -x -C "$SITE/data/api/drops" || echo "::notice::فرع drop-data ناقص"; else echo "::notice::مفيش فرع drop-data في التشغيل ده"; fi
 cp data/accuracy.json "$SITE/data/api/accuracy.json"      # plan_accuracy.py — تبويب «دقة السكرينر»

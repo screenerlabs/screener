@@ -304,6 +304,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .dls{display:block;margin:6px 0 0 4px;padding:5px 9px;border-radius:8px;background:#b3161d;color:#fff;font-size:12.5px;line-height:1.5;font-weight:600}.dls.risk{background:#ffc53d;color:#2b1c00}
 .dls b{font-weight:800}summary .dls{flex-basis:100%;margin:6px 0 0}
 .dlbox{border:2px solid #d8262e;border-radius:12px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,#d8262e 10%,var(--card))}.dlbox.risk{border-color:#e0a100;background:color-mix(in srgb,#ffc53d 14%,var(--card))}
+.dls.offer{background:#c2410c;color:#fff}.dls.offer.plan{background:#ffd9b8;color:#4a1d00}.dlbox.offer{border-color:#c2410c;background:color-mix(in srgb,#f97316 12%,var(--card))}
 .dropbox{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:10px 0;font-size:14px;line-height:1.7}.dropbox>summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 0;min-height:44px;box-sizing:border-box}.dropbox p{margin:0 0 6px}.dropbox .dpb{padding-bottom:8px;overflow-wrap:anywhere}.dropbox .dph{font-size:15px}
 .dpm>summary{cursor:pointer;color:var(--acc);font-weight:700;padding:6px 0;min-height:44px;box-sizing:border-box}.dpb ul{list-style:none;margin:0 0 6px;padding:0}.dpb li{border-top:1px dashed var(--line);padding:8px 0}.dpb li>div{margin-top:2px}
 .dlbox p{margin:0 0 4px}.dlbox p:last-child{margin:0}.dlbox .dlh{font-size:16px;font-weight:800;line-height:1.5}
@@ -1515,7 +1516,7 @@ async function wakeUp() {
   _hiddenAt = 0;
   await pollBoard();                          /* لو فيه نسخة أحدث من الصفحة نفسها بيتنقل عليها */
   if (!busy) hydratePicks();
-  loadNews(); loadEvents(); loadDelist();
+  loadNews(); loadEvents(); loadDelist(); loadOffers();
   render(); dayFreshen();                     /* الصفحة ممكن تكون نايمة من امبارح: قايمة الجاينرز القديمة تتشال وتتفحص تاني */
   if (away > 600000) requestRefresh(false);   /* غاب أكتر من 10 دقايق = فتحة جديدة: نطلب فحص زي أول فتح */
 }
@@ -2091,7 +2092,7 @@ async function analyzeOne() {
         state.off1 = state.focus = null; state.tab = "all"; render();   /* render بيمسح القايمة، فالرسالة بتتكتب بعده */
         $("list").innerHTML = mk === "EGX" ? `<div class="empty"><b>${esc(t)}</b>${egxMiss(t, r)}</div>`
           : `<div class="empty"><b>${esc(t)} ${L("مش على اللوحة المنشورة", "is not on the published board")}</b>${L(`اللوحة فيها ${n} سهم بعد فلتر السعر وقيمة التداول. مش باحلله بطريقة تانية — لو عايزه على اللوحة، لازم يعدّي نفس الفلتر في الفحص.`, `The board carries ${n} names after the price and traded-value filter. I will not analyse it another way; it has to pass the same filter in a scan to appear.`)}</div>`;
-        setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}${delistOf(t, mk) ? dlStrip(delistOf(t, mk)) : ""}`);
+        setStatus(`<b>${esc(t)}</b>: ${mk === "EGX" ? egxMiss(t, r) : L("مش على اللوحة المنشورة.", "is not on the published board.")}${delistOf(t, mk) ? dlStrip(delistOf(t, mk)) : ""}${offerOf(t, mk) ? ofStrip(offerOf(t, mk)) : ""}`);
       }
       busy = false; lock(); $("one").value = "";
       return;
@@ -6684,7 +6685,7 @@ async function loadDelist() {
   for (const x of [state.delist, ...got.map(g => g.value)]) for (const k of ["us", "egx"])
     if (x && x[k] && x.checked && (!out[k] || at(x, k) > at(out, k))) { out[k] = x[k]; out.checked[k] = x.checked[k]; }
   state.delist = out;
-  document.querySelectorAll("#list .dls,#list .dlbox").forEach(e => e.remove()); delistMount();
+  document.querySelectorAll("#list .dls:not(.offer),#list .dlbox:not(.offer)").forEach(e => e.remove()); delistMount();
 }
 /* التحذير الساري للسهم: من الملف، وإلا إفصاح أو عنوان خبر أحدث منه وصل مع الكارت نفسه */
 function delistOf(t, mk) {
@@ -6717,11 +6718,69 @@ function delistMount() {
   const list = $("list"); if (!list || state.tab === "acc") return;
   for (const el of list.querySelectorAll(".pick, details.card")) {
     const card = el.matches("details.card"), q = el.querySelector(":scope>.q"), row = card ? el.querySelector(":scope>summary") : q, body = card ? el.querySelector(":scope>.body") : el;
-    if ((!row || row.querySelector(".dls")) && (!body || body.querySelector(":scope>.dlbox"))) continue;
+    if ((!row || row.querySelector(".dls:not(.offer)")) && (!body || body.querySelector(":scope>.dlbox:not(.offer)"))) continue;
     const sn = el.closest("[data-snap]"), z = sn && TR.find(y => y.id === sn.dataset.snap), e = z ? delistOf(z.t, z.m) : sn ? null : delistOf(askTicker(el), cfg().mkt);
     if (!e) continue;
-    if (row && !row.querySelector(".dls")) { const a = card ? null : row.querySelector(":scope>.q1"); if (a) a.insertAdjacentHTML("afterend", dlStrip(e)); else row.insertAdjacentHTML("beforeend", dlStrip(e)); }
-    if (body && !body.querySelector(":scope>.dlbox")) { const a = card ? null : body.querySelector(":scope>.top"); if (a) a.insertAdjacentHTML("afterend", dlBox(e)); else if (q) q.insertAdjacentHTML("afterend", dlBox(e)); else body.insertAdjacentHTML("afterbegin", dlBox(e)); }
+    if (row && !row.querySelector(".dls:not(.offer)")) { const a = card ? null : row.querySelector(":scope>.q1"); if (a) a.insertAdjacentHTML("afterend", dlStrip(e)); else row.insertAdjacentHTML("beforeend", dlStrip(e)); }
+    if (body && !body.querySelector(":scope>.dlbox:not(.offer)")) { const a = card ? null : body.querySelector(":scope>.top"); if (a) a.insertAdjacentHTML("afterend", dlBox(e)); else if (q) q.insertAdjacentHTML("afterend", dlBox(e)); else body.insertAdjacentHTML("afterbegin", dlBox(e)); }
+  }
+}
+/* ---------- أخبار طرح أسهم جديدة: علامة قصيرة على السهم في كل المودات والسوقين، والتفاصيل جوه الكارت ----------
+   المصدر data/offers.json (offer_feed.py): إفصاحات SEC للأمريكي، وأخبار زيادة رأس المال من جريدة البورصة للمصري. عرض بس: ما بيغيّرش الاختيار ولا الخطة.
+   منفصل عن delistOf عن قصد: خطط Pre Market بتقف على تحذير الشطب، ونصها بيقول «شطب». */
+const OF_KIND = {
+  priced: ["طرح أسهم جديدة", "New share offering", "الشركة قدّمت لـ SEC نشرة بيع أسهم جديدة. عدد الأسهم بيزيد ونصيب كل سهم بيقل، والسعر كتير بيتشد ناحية سعر الطرح.", "The company filed a prospectus to sell new shares. The share count grows, each share owns less, and the price is often pulled towards the offering price."],
+  private: ["بيع أسهم جديدة لمستثمرين", "New shares sold to investors", "الشركة أعلنت بيع أسهم جديدة، أو حقوق شراء أسهم، لمستثمرين معيّنين من غير طرح عام. عدد الأسهم بيزيد ونصيب كل سهم بيقل.", "The company announced a sale of new shares, or rights to buy shares, to chosen investors without a public offering. The share count grows and each share owns less."],
+  atm: ["بيع أسهم جديدة على دفعات", "Selling new shares in steps", "الشركة عندها برنامج يسمح لها تبيع أسهم جديدة في السوق على دفعات بسعر السوق. ممكن تبيع في أي يوم من غير إعلان قبلها، وكتير بيحصل وقت ما السهم يطلع.", "The company has a programme to sell new shares into the market in steps at market prices. It can sell on any day without notice, often while the stock is rising."],
+  filed: ["طرح أسهم لسه ما تمّش", "Share offering filed", "الشركة قدّمت لـ SEC طلب طرح أسهم. البيع لسه ما بدأش، والسعر والعدد ممكن يتغيروا أو الطلب يتسحب.", "The company filed with the SEC for a share offering. The sale hasn't started; price and size can change or the filing can be withdrawn."],
+  news: ["خبر عن طرح أسهم", "Share offering in the news", "عنوان خبر عن السهم بيتكلم عن طرح أسهم جديدة. افتح الخبر واتأكد.", "A headline about this stock mentions a new share offering. Open it to check."],
+  study: ["زيادة رأس مال بأسهم جديدة", "Capital increase planned", "فيه خبر عن زيادة رأس مال الشركة بأسهم جديدة، ولسه في مرحلة القرارات والموافقات. لو تمّت، عدد الأسهم هيزيد، واللي ما يكتتبش نصيبه بيقل.", "There is news of a capital increase with new shares, still going through decisions and approvals. If it goes ahead the share count grows, and holders who don't subscribe own less."],
+  open: ["اكتتاب في أسهم جديدة", "Rights issue", "الشركة بتزوّد رأس مالها باكتتاب في أسهم جديدة. سعر السهم بينزل حسابياً بعد آخر يوم لحق الاكتتاب، واللي ما يكتتبش ولا يبيع حقه نصيبه بيقل. راجع المواعيد في الخبر.", "The company is raising capital by selling new shares to holders. The price adjusts down after the last day that carries the right, and holders who neither subscribe nor sell the right own less. Check the dates in the story."],
+  done: ["زيادة رأس مال اتغطت", "Capital increase sold", "الأسهم الجديدة اتباعت أو في مرحلة القيد. بعد قيدها بتنزل التداول وعدد الأسهم المعروضة بيزيد.", "The new shares were sold or are being listed. Once listed they start trading and more shares are available."],
+  deal: ["أسهم جديدة مقابل استحواذ", "New shares for a deal", "الشركة بتصدر أسهم جديدة لصالح طرف في صفقة، مش بتبيعها للجمهور. عدد الأسهم بيزيد ونصيب المساهم الحالي بيقل.", "The company is issuing new shares to a party in a deal, not selling them to the public. The share count grows and current holders own less."] };
+const OF_HEAD = /\b(?:public offering|registered direct|private placement|at[- ]the[- ]market|(?:share|stock) offering|offering of (?:[\w-]+ ){0,4}(?:shares|stock|ADSs?)|warrant inducement)\b/i;
+const OF_NOT = /\bnotes?\b|\bdebt|\bbonds?\b|preferred|initial public|\bIPO\b|selling (?:stock|share)holders?|secondary|withdraw|terminat|cancel/i;
+async function loadOffers() {
+  const got = await Promise.allSettled([dataURL("data/api/offers.json"), "https://raw.githubusercontent.com/screenerlabs/screener/main/data/offers.json"]
+    .map(u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })));
+  const at = (x, k) => Date.parse(x.checked?.[k] || "") || 0, out = { checked: {} };
+  for (const x of [state.offers, ...got.map(g => g.value)]) for (const k of ["us", "egx"])
+    if (x && x[k] && x.checked && (!out[k] || at(x, k) > at(out, k))) { out[k] = x[k]; out.checked[k] = x.checked[k]; }
+  state.offers = out;
+  document.querySelectorAll("#list .dls.offer,#list .dlbox.offer").forEach(e => e.remove()); offerMount();
+}
+function offerOf(t, mk) {
+  t = String(t || "").toUpperCase(); if (!t) return null;
+  const O = state.offers || {}, e = mk === "EGX" ? O.egx?.[t] : O.us?.[t] || O.us?.[t.replace(".", "-")];
+  const age = d => (Date.now() - Date.parse(d)) / 864e5;
+  if (e && OF_KIND[e.kind] && age(e.date) <= (mk === "EGX" ? 61 : 31)) return e;
+  if (mk === "EGX") return null;
+  /* عنوان خبر أحدث من آخر قراية: البيان الصحفي ساعات بينزل قبل النشرة عند SEC */
+  const nm = newsOf(t)?.name || stk(t)?.name || "", w1 = askTidy(nm).split(/[\s,.]+/).find(w => w.length > 2 && !/^the$/i.test(w));
+  const about = h => new RegExp(`(^|[^A-Za-z0-9])(${[t, w1].filter(Boolean).map(x => x.replace(/[^A-Za-z0-9]/g, "\\$&")).join("|")})([^A-Za-z0-9]|$)`, "i").test(h);
+  const x = (newsOf(t)?.items || []).find(x => x.ai?.about !== "other" && OF_HEAD.test(x.headline || "") && !OF_NOT.test(x.headline) && about(x.headline) && age(x.at) <= 7);
+  return x ? { kind: "news", level: "plan", date: String(x.at || "").slice(0, 10), url: x.link, src: x.source || "", title: x.headline } : null;
+}
+const ofCls = e => e.level === "now" ? "offer" : "offer plan";
+const ofStrip = e => `<span class="dls ${ofCls(e)}" data-offering="${esc(e.kind)}" dir="${LANG === "en" ? "ltr" : "rtl"}">⚠ <b>${esc(L(OF_KIND[e.kind][0], OF_KIND[e.kind][1]))}</b></span>`;
+const ofUsd = v => v >= 1e9 ? L(`${+(v / 1e9).toFixed(2)} مليار دولار`, `$${+(v / 1e9).toFixed(2)}B`) : v >= 1e6 ? L(`${+(v / 1e6).toFixed(1)} مليون دولار`, `$${+(v / 1e6).toFixed(1)}M`) : L(`${Math.round(v / 1e3)} ألف دولار`, `$${Math.round(v / 1e3)}K`);
+function ofBox(e) {
+  const u = safeUrl(e.url), k = OF_KIND[e.kind];
+  return `<div class="dlbox ${ofCls(e)}" role="note" dir="${LANG === "en" ? "ltr" : "rtl"}"><p class="dlh">⚠ ${esc(L(k[0], k[1]))}</p>
+    <p>${esc(L(k[2], k[3]))}</p>${n(e.px) ? `<p><b>${L("سعر السهم في الطرح:", "Offering price:")}</b> <bdi dir="ltr">$${esc(String(n(e.px)))}</bdi></p>` : ""}${n(e.usd) ? `<p><b>${e.kind === "atm" ? L("الحد الأقصى للبرنامج:", "Programme size, up to:") : L("قيمة الطرح:", "Offering size:")}</b> ${esc(ofUsd(n(e.usd)))}</p>` : ""}${e.title ? `<p dir="auto">«${esc(String(e.title).slice(0, 200))}»</p>` : ""}
+    <p class="small">${dlDay(e.date) ? `${L("بتاريخ", "Dated")} ${esc(dlDay(e.date))} · ` : ""}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${L("افتح المصدر", "Open the source")}${e.src ? ` (<bdi>${esc(e.src.trim())}</bdi>)` : ""}</a>` : esc(e.src || "")}</p></div>`;
+}
+/* نفس أماكن تحذير الشطب، وتحته لو السهم عليه الاتنين */
+function offerMount() {
+  const list = $("list"); if (!list || state.tab === "acc") return;
+  for (const el of list.querySelectorAll(".pick, details.card")) {
+    const card = el.matches("details.card"), q = el.querySelector(":scope>.q"), row = card ? el.querySelector(":scope>summary") : q, body = card ? el.querySelector(":scope>.body") : el;
+    const needRow = row && !row.querySelector(".dls.offer"), needBox = body && !body.querySelector(":scope>.dlbox.offer");
+    if (!needRow && !needBox) continue;
+    const sn = el.closest("[data-snap]"), z = sn && TR.find(y => y.id === sn.dataset.snap), e = z ? offerOf(z.t, z.m) : sn ? null : offerOf(askTicker(el), cfg().mkt);
+    if (!e) continue;
+    if (needRow) { const a = row.querySelector(".dls") || (card ? null : row.querySelector(":scope>.q1")); if (a) a.insertAdjacentHTML("afterend", ofStrip(e)); else row.insertAdjacentHTML("beforeend", ofStrip(e)); }
+    if (needBox) { const a = body.querySelector(":scope>.dlbox") || (card ? null : body.querySelector(":scope>.top")) || (card ? null : q); if (a) a.insertAdjacentHTML("afterend", ofBox(e)); else body.insertAdjacentHTML("afterbegin", ofBox(e)); }
   }
 }
 /* ---------- ليه نزل من القمة؟ ملخص جوه تفاصيل السهم في كل المودات والسوقين ----------
@@ -7209,7 +7268,7 @@ $("sheet").addEventListener("click", e => {
 });
 $("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); else if (/^pa(Px|Sh|St|Tg)$/.test(e.target.id)) paperCalc(); });
 $("sheet").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-tcloseok]"); if (b) closeOk(b.dataset.tcloseok); else if (e.target.querySelector("[data-paperok]")) paperOk(); });
-if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); dropMount(); }).observe($("list"), { childList: true, subtree: true });
+if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); offerMount(); dropMount(); }).observe($("list"), { childList: true, subtree: true });
 $("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
 const askMark = e => { const i = e.target.closest?.("[data-askin],[data-askpeer]"); askFocus = i ? { el: i, t: i.closest(".askhawk").dataset.ask, sel: i.matches("[data-askin]") ? "[data-askin]" : "[data-askpeer]", at: i.selectionStart ?? i.value.length } : null; };
 document.addEventListener("focusin", askMark);
@@ -7400,7 +7459,7 @@ try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
 try { setTimeout(function () { loadEvents(); }, 1200); } catch (e) {}
 try { setTimeout(function () { loadNews(); }, 1600); } catch (e) {}
-try { setTimeout(function () { loadDelist(); }, 900); } catch (e) {}
+try { setTimeout(function () { loadDelist(); loadOffers(); }, 900); } catch (e) {}
 try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); setTimeout(loadNews, 900); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
 

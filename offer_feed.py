@@ -30,16 +30,19 @@ LOG = os.path.join(HERE, "data", "offers_log.json")
 DAYS = {"us": 30, "egx": 60}
 DONE_DAYS = 30                  # المصري: الزيادة اللي اتغطت أو اتقيدت بتفضل شهر
 OVERLAP = 3
+MIN_PRIVATE = 1e6
 MAX_DOCS, MAX_SECONDS = 2500, 420
-FORMS = ("424B1", "424B3", "424B4", "424B5", "424B7", "S-1", "S-1/A", "F-1", "F-1/A", "RW")
+# 424B3 و424B7 برّه عن قصد: اتراجع 900 إفصاح، والنوعين دول بيع مساهمين واندماجات وسندات بنوك
+FORMS = ("424B1", "424B4", "424B5", "S-1", "S-1/A", "F-1", "F-1/A", "RW")
 QUERIES = tuple((f, "") for f in FORMS) + (("8-K", '"Item 3.02"'),)
 LISTED = ("Nasdaq", "NYSE", "CBOE")
-LEVEL = {"priced": "now", "private": "now", "atm": "now", "filed": "plan", "open": "now", "done": "now", "study": "plan"}
+LEVEL = {"priced": "now", "private": "now", "atm": "now", "filed": "plan", "open": "now", "done": "now", "deal": "plan", "study": "plan"}
 DUMP = None                     # ci/check_offers.py بيجمع فيه النصوص
 log = D.log
 
 STOCK = r"(?:common stock|ordinary shares?|common shares?|american depositary shares|\bADSs?\b|pre-funded warrants|class [ab] shares)"
 DEBT = r"\b(?:notes? due|senior notes|subordinated notes|debentures|bonds due|medium-term notes|preferred stock|preferred shares|preference shares)\b"
+NOT_SHARES = r"convertible (?:senior |promissory |secured )*notes?|promissory notes?|debentures?|merger agreement|agreement and plan of merger|business combination|consideration for the acquisition|membership interests"
 NUM = r"(\d[\d,]*(?:\.\d+)?)"
 
 
@@ -51,12 +54,12 @@ def number(s, unit=""):
 def figures(text, kind):
     """سعر السهم في الطرح وقيمة الطرح، زي ما هم مكتوبين. مش واضحين = مش بيتكتبوا."""
     out = {}
-    m = re.search(r"(?:public |combined |purchase |offering )+price (?:of|is|was|equal to) (?:US)?\$" + NUM + r" per (?:share|ADS|ordinary share|common share)", text, re.I)
-    if m and kind in ("priced", "private") and 0 < number(m.group(1)) < 5000:
+    m = re.search(r"(?:public |combined |purchase |offering )+price (?:of|is|was|equal to) (?:US)?\$" + NUM + r" per (?:share|ADS|ordinary share|common share|class a ordinary share)", text, re.I)
+    if m and kind == "priced" and 0 < number(m.group(1)) < 5000:
         out["px"] = number(m.group(1))
-    rx = (r"aggregate (?:gross )?(?:offering|sales) (?:price|amount|proceeds)[^.$]{0,60}(?:US)?\$" + NUM + r"( [mb]illion)?" if kind == "atm"
-          else r"gross proceeds[^.$]{0,120}(?:US)?\$" + NUM + r"( [mb]illion)?")
-    m = re.search(rx, text, re.I)
+    rx = (r"(?:aggregate (?:gross )?(?:offering|sales) (?:price|amount|proceeds)|\bsell)[^.$]{0,60}(?:US)?\$" + NUM + r"( [mb]illion)?" if kind == "atm"
+          else r"gross proceeds (?:to (?:us|the company)[^.$]{0,40})?(?:of |are |is |will be |were |was )?(?:expected to be )?(?:approximately |up to |about )*(?:US)?\$" + NUM + r"( [mb]illion)?")
+    m = (re.search(r"\bup to (?:US)?\$" + NUM + r"( [mb]illion)?", text[:4000], re.I) if kind == "atm" else None) or re.search(rx, text, re.I)
     if m:
         v = number(m.group(1), (m.group(2) or "").strip())
         if 1e5 <= v <= 1e11:
@@ -67,24 +70,34 @@ def figures(text, kind):
 def classify(text, form):
     """نوع الطرح، أو None لو مش أسهم جديدة بتتباع. text: النص من غير HTML."""
     if form.startswith("8-K"):
-        m = re.search(r"Item\s*3\.02\.?(.*?)(?=Item\s*\d\.\d\d\.?\s+[A-Z]|SIGNATURES?\b|$)", text, re.S | re.I)
-        body = text[:14000]
-        if not m or not re.search(STOCK + r"|\bshares\b", body, re.I):
+        # بند 1.01 فيه تفاصيل العقد، و3.02 كتير بيقول «راجع بند 1.01»
+        m = re.search(r"Item\s*1\.01\.?\s", text, re.I) or re.search(r"Item\s*3\.02\.?\s", text, re.I)
+        if not m or not re.search(r"Item\s*3\.02", text, re.I):
             return None
-        sale = re.search(r"private placement|securities purchase agreement|subscription agreements?|registered direct|\bPIPE\b|share purchase agreement|stock purchase agreement|at[- ]the[- ]market", body, re.I)
-        cash = re.search(r"gross proceeds|aggregate (?:purchase price|proceeds)|net proceeds|purchase price (?:of|per)", body, re.I)
-        other = re.search(r"convertible (?:senior |promissory )?notes?|merger agreement|agreement and plan of merger|business combination|consideration for the acquisition|upon (?:the )?conversion", body, re.I)
-        return "private" if sale and cash and not other else None
+        body = text[m.end():m.end() + 9000]
+        stock, other = re.search(STOCK + r"|(?<!preferred )\bshares of (?:the company's|its) common", body, re.I), re.search(DEBT + "|" + NOT_SHARES, body, re.I)
+        if not stock or (other and other.start() < stock.start()):
+            return None
+        if re.search(r"equity line|right,? but not the obligation,? to (?:sell|issue|direct)|committed equity", body, re.I):
+            return "atm"
+        sale = re.search(r"private placement|securities purchase agreement|subscription agreements?|registered direct|\bPIPE\b|(?:share|stock) purchase agreement", body, re.I)
+        cash = re.search(r"gross proceeds|aggregate (?:cash )?(?:purchase price|proceeds)|net proceeds|purchase price (?:of|per)", body, re.I)
+        return "private" if sale and cash else None
+    if form.startswith(("S-1", "F-1")):     # الغلاف بعد صفحة التسجيل وجدول العناوين
+        m = re.search(r"subject to completion|(?:preliminary )?prospectus is not complete|preliminary prospectus", text, re.I)
+        text = text[m.start():] if m else text
     cover = text[:9000]
-    if re.search(r"prospectus supplement no\.? ?\d+", cover[:2500], re.I):
+    if re.search(r"prospectus supplement no\.? ?\d+", cover[:2500], re.I) and not re.search(r"sales agreement|at[- ]the[- ]market offering", cover, re.I):
         return None                     # تحديث متكرر لنشرة قديمة، مش طرح جديد
     stock, debt = re.search(STOCK, cover, re.I), re.search(DEBT, cover, re.I)
     if not stock or (debt and debt.start() < stock.start()):
         return None
-    ours = re.search(r"\bwe (?:are|may) (?:offer|sell)\w*|\bwe are (?:hereby )?(?:offering|selling)|being offered by us|offered by (?:us|the company)|we have entered into", cover, re.I)
+    ours = re.search(r"\bwe (?:are|may) (?:offer|sell)\w*|\b(?:we are|is) (?:hereby )?(?:offering|selling)\b|being offered by us|offered by (?:us|the company)|we have entered into", cover, re.I)
     if re.search(r"\bselling (?:stock|share|security|securit(?:y|ies))\s?-?holders?\b|\bresale\b", cover, re.I) and not ours:
         return None
     if re.search(r"initial public offering of|\bour initial public offering|this is (?:the|an|our) initial public|no public market for our|prior to this offering,? there (?:has been|was) no", cover, re.I):
+        return None
+    if re.search(r"exchange[- ]traded (?:fund|product)|shares of beneficial interest|\bthe \"?sponsor\"? of the trust|closed-end", cover, re.I):
         return None
     if form.startswith(("S-1", "F-1")):
         return "filed"
@@ -108,6 +121,11 @@ def rows_of(hits, form):
     return list(out.values())
 
 
+def excerpt(text, form):
+    m = re.search(r"Item\s*1\.01\.?\s|Item\s*3\.02\.?\s" if form.startswith("8-K") else r"subject to completion|preliminary prospectus", text, re.I) if not form.startswith("424B") else None
+    return text[m.start() if m else 0:][:3000]
+
+
 def read_filing(r):
     url = "https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (r["ciks"][-1], r["id"].replace("-", ""), r["name"])
     ev = {"id": r["id"], "date": r["date"], "kind": "withdrawn" if r["form"] == "RW" else None}
@@ -116,8 +134,10 @@ def read_filing(r):
         ev["kind"] = classify(text, r["form"])
         if ev["kind"]:
             ev.update(figures(text[:14000], ev["kind"]))
+        if ev["kind"] == "private" and ev.get("usd", MIN_PRIVATE) < MIN_PRIVATE:
+            ev = {"id": r["id"], "date": r["date"], "kind": None}     # بيع صغير لمدير أو مستثمر واحد، مش خبر طرح
         if DUMP is not None:
-            DUMP[r["id"]] = [r["form"], r["date"], r["ciks"], ev, text[:4500]]
+            DUMP[r["id"]] = [r["form"], r["date"], r["ciks"], ev, excerpt(text, r["form"])]
     if ev["kind"]:
         ev.update(ciks=r["ciks"], form=r["form"], url=url)
     return ev
@@ -213,7 +233,11 @@ def egx_kind(title, body):
     if not EG_ABOUT.search(title) or EG_NOT.search(title):
         return None
     has = lambda rx, s=body: re.search(rx, s)
-    cash = has(r"نقد|قدامى المساهمين|الاكتتاب|اكتتاب", title + " " + body[:2500])
+    if has(r"[إا]ثابة", body[:900]):
+        return None
+    if has(r"مبادلة (?:ال)?أسهم|بالكامل لصالح"):
+        return "deal"
+    cash = has(r"نقد|قدامى المساهمين|اكتتاب|إيداع بنكية|الإيداع البنكية", title + " " + body[:2500])
     if not cash or (has(r"أسهم مجانية|سهم مجاني") and not has(r"قدامى المساهمين|زيادة نقدية|نقداً|نقدًا")):
         return None
     if has(r"رفض|إلغاء|تلغي|تتراجع|العدول|صرف النظر|تؤجل", title):
@@ -256,7 +280,7 @@ def egx_current(events, today):
     for e in events:
         by.setdefault(e["t"], []).append(e)
     for t, v in by.items():
-        last = max(v, key=lambda e: (e["date"], ("study", "open", "done", "withdrawn").index(e["kind"])))
+        last = max(v, key=lambda e: (e["date"], ("study", "deal", "open", "done", "withdrawn").index(e["kind"])))
         old = last["kind"] == "done" and (today - dt.date.fromisoformat(last["date"])).days > DONE_DAYS
         cur = None if old else resolve([last])
         if cur:
