@@ -48,6 +48,9 @@ const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, t
 /* خبر شطب ثابت للسهم المرجعي: التحذير لازم يبان على الصف المقفول وعلى الكارت المفتوح */
 const DELIST = JSON.stringify({ checked: { us: new Date().toISOString() }, us: { [REF.ticker]: { level: 'risk', kind: 'notice', ex: 'Nasdaq', why: ['bid'], date: '2026-01-02', url: 'javascript:alert(1)', src: 'SEC 8-K' } }, egx: {} });
 
+/* «خطر عالي» ثابت للسهم المرجعي */
+const DANGER = JSON.stringify({ asOf: new Date(Date.now() - 864e5).toISOString().slice(0, 10), test: { from: 2020, to: 2026, down: 20.2, up: 15.6, cleanDown: 1.9 }, us: { [REF.ticker]: { f: ['loss', 'wild', 'weak'], net: -38.2, day: 7.5, year: -57 }, ZZFEW: { f: ['loss'], net: -1 } } });
+
 /* ملف «ليه نزل من القمة» للسهم المرجعي: يوم بخبر طرح، ويوم من غير سبب، ولينك خطر لازم يترمي */
 const DROP = JSON.stringify({ t: REF.ticker, at: new Date().toISOString(), read: true, peak: { d: '2025-10-01', p: 9999 }, last: { d: '2025-12-30', p: 1 }, pct: -90, mkt: 4, sum: -30,
   days: [{ d: '2025-11-03', c: -20, w: [{ k: 'filing', t: 'Fixture Announces Pricing of Public Offering of Common Stock', u: 'https://example.com/8k', s: 'SEC 8-K' }, { k: 'news', t: 'Fixture shares drop', u: 'javascript:alert(1)', s: 'Test' }] }, { d: '2025-12-01', c: -12, m: -1.6, w: [] }] });
@@ -57,7 +60,7 @@ async function open(now) {
   const p = await ctx.newPage();
   if (now) await p.evaluateOnNewDocument(t => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }, Date.parse(now));
   await p.setRequestInterception(true);
-  p.on('request', r => r.url().includes(`/data/api/drops/us/${REF.ticker}.json`) ? r.respond({ contentType: 'application/json', body: DROP }) : r.url().includes('/data/api/delist.json') ? r.respond({ contentType: 'application/json', body: DELIST }) : r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
+  p.on('request', r => r.url().includes(`/data/api/drops/us/${REF.ticker}.json`) ? r.respond({ contentType: 'application/json', body: DROP }) : r.url().includes('/data/api/delist.json') ? r.respond({ contentType: 'application/json', body: DELIST }) : r.url().includes('/data/api/danger.json') ? r.respond({ contentType: 'application/json', body: DANGER }) : r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
   const errs = [], navs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('framenavigated', f => { if (f === p.mainFrame()) navs.push(f.url()); });
@@ -78,6 +81,8 @@ try {
   const dl = await safeEval(a.p, t => [...document.querySelectorAll('#list .dls')].map(e => ({ t: e.closest('.pick,details.card').innerText.includes(t), txt: e.innerText, on: e.getBoundingClientRect().height > 0, box: e.closest('.pick,details.card').querySelector('.dlbox')?.innerHTML || '' })), REF.ticker);
   ok(dl && dl.length > 0 && dl.every(x => x.t && x.on && /شطب من Nasdaq/.test(x.txt)), `delisting warning visible on ${REF.ticker} and on no other stock (${dl && dl.length})`);
   ok(dl && dl.every(x => x.box && !/javascript:/.test(x.box)), 'delisting box on the full card, unsafe link dropped');
+  const rk = await safeEval(a.p, t => [...document.querySelectorAll('#list .rks')].map(e => { const c = e.closest('.pick,details.card'); return { t: c.innerText.includes(t), txt: e.innerText, on: e.getBoundingClientRect().height > 0, one: c.querySelectorAll('.rks').length === 1 && c.querySelectorAll('.rkbox').length === 1, dl: c.querySelectorAll('.dlbox:not(.rkbox)').length === 1, box: c.querySelector('.rkbox')?.textContent || '' }; }), REF.ticker);
+  ok(rk && rk.length > 0 && rk.every(x => x.t && x.on && x.one && x.dl && /خطر عالي/.test(x.txt) && /3 علامات من 4/.test(x.box) && /20\.2%/.test(x.box) && !/undefined|NaN/.test(x.box)), `high-risk warning on ${REF.ticker} only, beside the delisting one (${rk && rk.length})`);
   // ---- 4أ: وضع standalone (زي ما الصفحة بتتفتح من الأيقونة على الشاشة الرئيسية) ----
   const cdp = await a.p.createCDPSession();
   for (const w of [360, 390]) {

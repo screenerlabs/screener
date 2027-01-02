@@ -302,6 +302,7 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .chip.watch,.chip.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);font-weight:700}
 .chip.news{background:var(--ink);color:var(--bg)}
 .dls{display:block;margin:6px 0 0 4px;padding:5px 9px;border-radius:8px;background:#b3161d;color:#fff;font-size:12.5px;line-height:1.5;font-weight:600}.dls.risk{background:#ffc53d;color:#2b1c00}
+.rks{display:block;margin:6px 0 0 4px;padding:5px 9px;border-radius:8px;border:1.5px solid #d8262e;background:color-mix(in srgb,#d8262e 12%,var(--card));color:var(--ink);font-size:12.5px;line-height:1.5;font-weight:600}.rks b{font-weight:800;color:var(--down)}summary .rks{flex-basis:100%;margin:6px 0 0}
 .dls b{font-weight:800}summary .dls{flex-basis:100%;margin:6px 0 0}
 .dlbox{border:2px solid #d8262e;border-radius:12px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,#d8262e 10%,var(--card))}.dlbox.risk{border-color:#e0a100;background:color-mix(in srgb,#ffc53d 14%,var(--card))}
 .dropbox{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:10px 0;font-size:14px;line-height:1.7}.dropbox>summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 0;min-height:44px;box-sizing:border-box}.dropbox p{margin:0 0 6px}.dropbox .dpb{padding-bottom:8px;overflow-wrap:anywhere}.dropbox .dph{font-size:15px}
@@ -1515,7 +1516,7 @@ async function wakeUp() {
   _hiddenAt = 0;
   await pollBoard();                          /* لو فيه نسخة أحدث من الصفحة نفسها بيتنقل عليها */
   if (!busy) hydratePicks();
-  loadNews(); loadEvents(); loadDelist();
+  loadNews(); loadEvents(); loadDelist(); loadDanger();
   render(); dayFreshen();                     /* الصفحة ممكن تكون نايمة من امبارح: قايمة الجاينرز القديمة تتشال وتتفحص تاني */
   if (away > 600000) requestRefresh(false);   /* غاب أكتر من 10 دقايق = فتحة جديدة: نطلب فحص زي أول فتح */
 }
@@ -2909,7 +2910,7 @@ function snapClean(html) {
   const t = document.createElement("template"); t.innerHTML = html;
   t.content.querySelectorAll(".keys input").forEach(i => { const b = document.createElement("span"); b.className = "num"; b.textContent = i.getAttribute("value") || "—"; i.replaceWith(b); });
   t.content.querySelectorAll("details.chw").forEach(d => { d.open = true; });
-  t.content.querySelectorAll(".q,.dlbox,.dropbox,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
+  t.content.querySelectorAll(".q,.dlbox,.rkbox,.dropbox,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
   for (const e of t.content.querySelectorAll("*")) for (const a of [...e.attributes])
     if (/^(on|data-)/i.test(a.name) || (a.name === "id" && !e.closest("svg")) || (/^(href|src|xlink:href|action)$/i.test(a.name) && !/^(https?:|#)/i.test(a.value.trim()))) e.removeAttribute(a.name);
   return t.innerHTML;
@@ -6684,7 +6685,7 @@ async function loadDelist() {
   for (const x of [state.delist, ...got.map(g => g.value)]) for (const k of ["us", "egx"])
     if (x && x[k] && x.checked && (!out[k] || at(x, k) > at(out, k))) { out[k] = x[k]; out.checked[k] = x.checked[k]; }
   state.delist = out;
-  document.querySelectorAll("#list .dls,#list .dlbox").forEach(e => e.remove()); delistMount();
+  document.querySelectorAll("#list .dls,#list .dlbox:not(.rkbox)").forEach(e => e.remove()); delistMount();
 }
 /* التحذير الساري للسهم: من الملف، وإلا إفصاح أو عنوان خبر أحدث منه وصل مع الكارت نفسه */
 function delistOf(t, mk) {
@@ -6717,11 +6718,52 @@ function delistMount() {
   const list = $("list"); if (!list || state.tab === "acc") return;
   for (const el of list.querySelectorAll(".pick, details.card")) {
     const card = el.matches("details.card"), q = el.querySelector(":scope>.q"), row = card ? el.querySelector(":scope>summary") : q, body = card ? el.querySelector(":scope>.body") : el;
-    if ((!row || row.querySelector(".dls")) && (!body || body.querySelector(":scope>.dlbox"))) continue;
+    if ((!row || row.querySelector(".dls")) && (!body || body.querySelector(":scope>.dlbox:not(.rkbox)"))) continue;
     const sn = el.closest("[data-snap]"), z = sn && TR.find(y => y.id === sn.dataset.snap), e = z ? delistOf(z.t, z.m) : sn ? null : delistOf(askTicker(el), cfg().mkt);
     if (!e) continue;
     if (row && !row.querySelector(".dls")) { const a = card ? null : row.querySelector(":scope>.q1"); if (a) a.insertAdjacentHTML("afterend", dlStrip(e)); else row.insertAdjacentHTML("beforeend", dlStrip(e)); }
-    if (body && !body.querySelector(":scope>.dlbox")) { const a = card ? null : body.querySelector(":scope>.top"); if (a) a.insertAdjacentHTML("afterend", dlBox(e)); else if (q) q.insertAdjacentHTML("afterend", dlBox(e)); else body.insertAdjacentHTML("afterbegin", dlBox(e)); }
+    if (body && !body.querySelector(":scope>.dlbox:not(.rkbox)")) { const a = card ? null : body.querySelector(":scope>.top"); if (a) a.insertAdjacentHTML("afterend", dlBox(e)); else if (q) q.insertAdjacentHTML("afterend", dlBox(e)); else body.insertAdjacentHTML("afterbegin", dlBox(e)); }
+  }
+}
+/* ---------- «خطر عالي»: 4 علامات على السهم الأمريكي (danger.py، بعد كل إقفال) ----------
+   المصدر data/danger.json، وفيه الأسهم اللي عليها 3 علامات أو أكتر بس. عرض بس: ما بيغيّرش الاختيار ولا الخطة.
+   ملف أقدم من 10 أيام ما بيتعرضش. بيتضاف بعد أي رسمة زي delistMount. */
+const RK = {
+  loss: [() => L("الشركة بتخسر", "the company loses money"), e => L(`خسرت ${qM(-e.net)} في آخر سنة مالية محسوبة.`, `It lost ${qM(-e.net)} in the last full year counted.`)],
+  wild: [() => L("حركته عنيفة", "it swings hard"), e => L(`بيتحرك في العادي حوالي <bdi dir="ltr">${e.day}%</bdi> في اليوم، وده من أعنف 20% من الأسهم.`, `It typically moves about ${e.day}% a day, among the wildest 20% of stocks.`)],
+  shares: [() => L("عدد أسهمه زاد", "its share count grew"), e => L(`عدد الأسهم زاد <bdi dir="ltr">${e.more}%</bdi> في سنة، فنصيب كل سهم من الشركة بيقل.`, `The share count rose ${e.more}% in a year, so each share owns less of the company.`)],
+  weak: [() => L("من الأضعف في سنة", "it is among the year's weakest"), e => L(`اتغيّر <bdi dir="ltr">${e.year > 0 ? "+" : e.year < 0 ? "−" : ""}${Math.abs(e.year)}%</bdi> في سنة من غير آخر شهر، وده من أضعف 20% من الأسهم.`, `It changed ${e.year > 0 ? "+" : e.year < 0 ? "−" : ""}${Math.abs(e.year)}% over a year, last month left out, among the weakest 20% of stocks.`)] };
+const qM = v => `<bdi dir="ltr">$${v >= 1000 ? (v / 1000).toFixed(1) + "B" : (v < 10 ? v.toFixed(1) : Math.round(v)) + "M"}</bdi>`;
+async function loadDanger() {
+  const got = await Promise.allSettled([dataURL("data/api/danger.json"), "https://raw.githubusercontent.com/screenerlabs/screener/main/data/danger.json"]
+    .map(u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })));
+  state.danger = [state.danger, ...got.map(g => g.value)].filter(x => x && x.us && x.test && x.asOf).sort((a, b) => String(b.asOf).localeCompare(String(a.asOf)))[0] || null;
+  document.querySelectorAll("#list .rks,#list .rkbox").forEach(e => e.remove()); dangerMount();
+}
+function dangerOf(t, mk) {
+  const D = state.danger; t = String(t || "").toUpperCase();
+  if (!D || !t || mk === "EGX" || !(Date.now() - Date.parse(D.asOf) < 10 * 864e5)) return null;
+  const e = Object.hasOwn(D.us, t) ? D.us[t] : D.us[t.replace("-", ".")], f = (e?.f || []).filter(k => Object.hasOwn(RK, k));
+  return f.length >= 3 ? { ...e, f } : null;
+}
+const rkDir = () => LANG === "en" ? "ltr" : "rtl";
+const rkStrip = e => `<span class="rks" dir="${rkDir()}">⚠ <b>${L("خطر عالي", "High risk")}</b>: ${e.f.map(k => RK[k][0]()).join(L("، و", ", "))}</span>`;
+function rkBox(e) {
+  const T = state.danger.test, p = v => `<bdi dir="ltr">${v}%</bdi>`;
+  return `<div class="dlbox rkbox" role="note" dir="${rkDir()}"><p class="dlh">⚠ ${L(`خطر عالي: ${e.f.length} علامات من 4`, `High risk: ${e.f.length} of 4 signs`)}</p>
+    ${e.f.map(k => `<p>• ${RK[k][1](e)}</p>`).join("")}
+    <p>${L(`في ${T.from}–${T.to}، ${p(T.down)} من المرات اللي السهم كان عليه فيها 3 علامات أو أكتر، خسر أكتر من 20% في شهر. الرقم ده ${p(T.cleanDown)} بس للأسهم اللي من غير علامات. وفي ${p(T.up)} من المرات طلع أكتر من 20%.`, `In ${T.from}–${T.to}, stocks with 3 or more signs lost over 20% in a month ${p(T.down)} of the time, against ${p(T.cleanDown)} for stocks with none. They also gained over 20% ${p(T.up)} of the time.`)}</p>
+    <p class="small">${L("تحذير بس، ومش بيغيّر الاختيار ولا الخطة. محسوب على إقفال", "A warning only; it doesn't change the picks or the plan. Based on the close of")} ${esc(dlDay(state.danger.asOf))}.</p></div>`;
+}
+function dangerMount() {
+  const list = $("list"); if (!list || state.tab === "acc" || !state.danger) return;
+  for (const el of list.querySelectorAll(".pick, details.card")) {
+    const card = el.matches("details.card"), q = el.querySelector(":scope>.q"), row = card ? el.querySelector(":scope>summary") : q, body = card ? el.querySelector(":scope>.body") : el;
+    if ((!row || row.querySelector(".rks")) && (!body || body.querySelector(":scope>.rkbox"))) continue;
+    if (el.closest("[data-snap]")) continue;      /* صفقة محفوظة: كارت يومها زي ما كان */
+    const e = dangerOf(askTicker(el), cfg().mkt); if (!e) continue;
+    if (row && !row.querySelector(".rks")) { const a = row.querySelector(":scope>.dls") || (card ? null : row.querySelector(":scope>.q1")); if (a) a.insertAdjacentHTML("afterend", rkStrip(e)); else row.insertAdjacentHTML("beforeend", rkStrip(e)); }
+    if (body && !body.querySelector(":scope>.rkbox")) { const a = body.querySelector(":scope>.dlbox:not(.rkbox)") || (card ? null : body.querySelector(":scope>.top")) || q; if (a) a.insertAdjacentHTML("afterend", rkBox(e)); else body.insertAdjacentHTML("afterbegin", rkBox(e)); }
   }
 }
 /* ---------- ليه نزل من القمة؟ ملخص جوه تفاصيل السهم في كل المودات والسوقين ----------
@@ -6831,7 +6873,7 @@ function dropMount() {
     const sn = el.closest("[data-snap]"), z = sn && TR.find(y => y.id === sn.dataset.snap); if (sn && (!z || el.parentElement !== sn)) continue;
     const t = z ? z.t : askTicker(el); if (!t) continue;
     const key = `${z ? z.m : cfg().mkt}:${t}`, open = (card || el.classList.contains("qo")) && !DROP_SHUT.has(key);
-    const at = card ? null : body.querySelector(":scope>.dlbox") || body.querySelector(":scope>.top"), h = `<details class="dropbox" data-drop="${esc(key)}" dir="${LANG === "en" ? "ltr" : "rtl"}"${open ? " open" : ""}><summary>${L("ليه نزل من القمة؟", "Why did it fall from its high?")}</summary><div class="dpb"></div></details>`;
+    const at = card ? null : body.querySelector(":scope>.rkbox") || body.querySelector(":scope>.dlbox") || body.querySelector(":scope>.top"), h = `<details class="dropbox" data-drop="${esc(key)}" dir="${LANG === "en" ? "ltr" : "rtl"}"${open ? " open" : ""}><summary>${L("ليه نزل من القمة؟", "Why did it fall from its high?")}</summary><div class="dpb"></div></details>`;
     if (at) at.insertAdjacentHTML("afterend", h); else body.insertAdjacentHTML("afterbegin", h);
     const b = body.querySelector(":scope>.dropbox"); dropFill(b);
     if (open && (!card || el.open)) dropLoad(key);
@@ -7209,7 +7251,7 @@ $("sheet").addEventListener("click", e => {
 });
 $("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); else if (/^pa(Px|Sh|St|Tg)$/.test(e.target.id)) paperCalc(); });
 $("sheet").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-tcloseok]"); if (b) closeOk(b.dataset.tcloseok); else if (e.target.querySelector("[data-paperok]")) paperOk(); });
-if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); dropMount(); }).observe($("list"), { childList: true, subtree: true });
+if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); dangerMount(); dropMount(); }).observe($("list"), { childList: true, subtree: true });
 $("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
 const askMark = e => { const i = e.target.closest?.("[data-askin],[data-askpeer]"); askFocus = i ? { el: i, t: i.closest(".askhawk").dataset.ask, sel: i.matches("[data-askin]") ? "[data-askin]" : "[data-askpeer]", at: i.selectionStart ?? i.value.length } : null; };
 document.addEventListener("focusin", askMark);
@@ -7400,7 +7442,7 @@ try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
 try { setTimeout(function () { loadEvents(); }, 1200); } catch (e) {}
 try { setTimeout(function () { loadNews(); }, 1600); } catch (e) {}
-try { setTimeout(function () { loadDelist(); }, 900); } catch (e) {}
+try { setTimeout(function () { loadDelist(); loadDanger(); }, 900); } catch (e) {}
 try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); setTimeout(loadNews, 900); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
 
