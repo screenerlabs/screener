@@ -35,6 +35,11 @@ class Kinds(unittest.TestCase):
         head = "Item 3.02 Unregistered Sales of Equity Securities. "
         self.assertEqual(O.classify(head + "The Company entered into a securities purchase agreement for the private placement of 2,000,000 shares of common stock for gross proceeds of $4.0 million.", "8-K"), "private")
         self.assertIsNone(O.classify(head + "The Company issued 2,000,000 shares of common stock as consideration for the acquisition of the business.", "8-K"))
+        self.assertIsNone(O.classify("Item 1.01 Entry into a Material Definitive Agreement. The Company consummated its initial public offering of 7,500,000 Class A ordinary shares and a private placement for gross proceeds of $75,000,000. " + head + "See Item 1.01.", "8-K"))
+
+    def test_the_seller_named_on_the_cover_decides(self):
+        self.assertIsNone(O.classify("7,000,000 Shares Common Stock. The selling stockholder named in this prospectus is offering 7,000,000 shares of our common stock.", "424B4"))
+        self.assertEqual(O.classify("A10 Networks, Inc. is offering 2,857,143 shares of its common stock. SELLING SECURITYHOLDERS 20 PLAN OF DISTRIBUTION 21", "424B5"), "priced")
 
 
 class Current(unittest.TestCase):

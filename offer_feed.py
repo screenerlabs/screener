@@ -36,7 +36,7 @@ LEVEL = {"priced": "now", "private": "now", "atm": "now", "filed": "plan"}
 DUMP = None                     # ci/check_offers.py بيجمع فيه النصوص
 log = D.log
 
-STOCK = r"(?:common stock|ordinary shares?|common shares?|american depositary shares|\bADSs?\b|pre-funded warrants|class [ab] shares)"
+STOCK = r"(?:common stock|ordinary shares?|common shares?|american depositary shares|\bADSs?\b|pre-funded warrants|class [ab] shares|voting shares)"
 DEBT = r"\b(?:notes? due|senior notes|subordinated notes|debentures|bonds due|medium-term notes|preferred stock|preferred shares|preference shares)\b"
 NOT_SHARES = r"convertible (?:senior |promissory |secured )*notes?|promissory notes?|debentures?|merger agreement|agreement and plan of merger|business combination|consideration for the acquisition|membership interests"
 NUM = r"(\d[\d,]*(?:\.\d+)?)"
@@ -74,9 +74,12 @@ def classify(text, form):
         stock, other = re.search(STOCK + r"|(?<!preferred )\bshares of (?:the company's|its) common", body, re.I), re.search(DEBT + "|" + NOT_SHARES, body, re.I)
         if not stock or (other and other.start() < stock.start()):
             return None
-        if re.search(r"equity line|right,? but not the obligation,? to (?:sell|issue|direct)|committed equity", body, re.I):
+        if re.search(r"equity line|right,? but not the obligation,? to (?:sell|issue|direct)|committed equity|equity facility", body[:1800], re.I):
             return "atm"
-        sale = re.search(r"private placement|securities purchase agreement|subscription agreements?|registered direct|\bPIPE\b|(?:share|stock) purchase agreement", body, re.I)
+        # شركة استحواذ لسه داخلة البورصة، أو مبادلة، أو شراء شركة: مش بيع أسهم جديدة بفلوس
+        if re.search(r"initial public offering|\bIPO\b|exchange agreement|equity interests|outstanding shares of (?:common|capital) stock of|\bacquisition\b|lock-up agreements|collaboration|licen[sc]e agreement", body[:1500], re.I):
+            return None
+        sale = re.search(r"private placement|securities purchase agreement|subscription agreements?|registered direct|\bPIPE\b|(?:share|stock) purchase agreement", body[:2500], re.I) and re.search(r"(?:issu|sell|sold|sale|purchase)[^.]{0,250}\b(?:shares|units|warrants)\b", body[:2500], re.I)
         cash = re.search(r"gross proceeds|aggregate (?:cash )?(?:purchase price|proceeds)|net proceeds|purchase price (?:of|per)", body, re.I)
         return "private" if sale and cash else None
     if form.startswith(("S-1", "F-1")):     # الغلاف بعد صفحة التسجيل وجدول العناوين
@@ -87,6 +90,10 @@ def classify(text, form):
         return None                     # تحديث متكرر لنشرة قديمة، مش طرح جديد
     stock, debt = re.search(STOCK, cover, re.I), re.search(DEBT, cover, re.I)
     if not stock or (debt and debt.start() < stock.start()):
+        return None
+    if re.search(r"prospectus (?:supplement )?relates to the (?:offer and |potential |proposed |possible )*(?:resale|sale or other disposition|resale or other disposition)", cover, re.I) and not re.search(r"\bwe are offering\b", cover[:3500], re.I):
+        return None
+    if re.search(r"selling (?:stock|share|security)\s?-?holders?[^.]{0,160}\b(?:is|are) offering", cover[:4000], re.I) and not re.search(r"\bwe are offering\b", cover[:4000], re.I):
         return None
     ours = re.search(r"\bwe (?:are|may) (?:offer|sell)\w*|\b(?:we are|is) (?:hereby )?(?:offering|selling)\b|being offered by us|offered by (?:us|the company)|we have entered into", cover, re.I)
     if re.search(r"\bselling (?:stock|share|security|securit(?:y|ies))\s?-?holders?\b|\bresale\b", cover, re.I) and not ours:
