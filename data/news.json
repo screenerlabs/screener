@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-01T23:15:54Z",
+ "generated_at": "2027-01-02T04:06:53Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-01T23:15:54Z"
+  "fetchedAt": "2027-01-02T04:06:53Z"
  },
- "updated": "2027-01-01T18:15:54.430220-05:00",
+ "updated": "2027-01-01T23:06:53.688279-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -264,13 +264,6 @@
    "note": "no news in the last 7 days",
    "name": "DexCom, Inc."
   },
-  "SAP": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SAP SE"
-  },
   "BILL": {
    "items": [],
    "count": 0,
@@ -299,6 +292,13 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
+  "SAP": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SAP SE"
+  },
   "BMRN": {
    "items": [],
    "count": 0,
@@ -326,13 +326,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Paychex, Inc."
-  },
-  "CNQ": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Canadian Natural Resources Limited"
   },
   "NBIX": {
    "items": [],
@@ -395,6 +388,20 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
+  "HALO": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Halozyme Therapeutics, Inc."
+  },
+  "OPCH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Option Care Health, Inc."
+  },
   "ZBH": {
    "items": [
     {
@@ -420,20 +427,6 @@
    "newest": "2026-12-28T19:05:01+00:00",
    "note": null,
    "name": "Zimmer Biomet Holdings, Inc."
-  },
-  "HALO": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Halozyme Therapeutics, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
   },
   "OGE": {
    "items": [],
@@ -1353,21 +1346,6 @@
      }
     },
     {
-     "at": "2027-01-01T10:55:00+00:00",
-     "headline": "The West Coast Welcomes 2027: New Year's at the Needle",
-     "source": "PR Newswire",
-     "link": "https://finance.yahoo.com/media-advertising/articles/west-coast-welcomes-2027-years-105500949.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "بيان عن احتفال راس السنة في برج سبيس نيدل، مالوش علاقة بأرباح الشركة.",
-      "why_en": "A release about a New Year's event at the Needle, unrelated to the airline's results.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "about": "other"
-     }
-    },
-    {
      "at": "2026-12-29T14:31:00+00:00",
      "headline": "Should Investors Hold JetBlue Despite Its Higher Valuation?",
      "source": "Zacks",
@@ -1400,8 +1378,8 @@
      }
     }
    ],
-   "count": 5,
-   "newest": "2027-01-01T10:55:00+00:00",
+   "count": 4,
+   "newest": "2026-12-31T17:39:36+00:00",
    "note": null,
    "name": "Alaska Air Group, Inc.",
    "sec": []
@@ -1573,6 +1551,12 @@
   "MU": {
    "items": [
     {
+     "at": "2027-01-02T01:41:01+00:00",
+     "headline": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
+     "source": "Motley Fool",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-costco-micron-gone-decades-014101031.html"
+    },
+    {
      "at": "2027-01-01T18:36:24+00:00",
      "headline": "Opinion: Broadcom, Micron and Nvidia “Should Do Very Well Next Year,” per Bryn Talkington. The Market’s Earnings Growth Lives There",
      "source": "TIKR",
@@ -1600,24 +1584,6 @@
       "basis": "article",
       "at": "2027-01-01T17:12:39+00:00",
       "about": "company"
-     }
-    },
-    {
-     "at": "2026-12-30T19:59:34+00:00",
-     "headline": "SK hynix’s $7 Billion ASML Deal Raises the Stakes for Micron as AI Memory Race Intensifies",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/sk-hynixs-7-billion-asml-deal-raises-stakes-micron-ai-memory-race-intensifies",
-     "brief": "Key PointsDeep ultraviolet (DUV) scanners are an integral part of the High Bandwidth Memory (HBM) manufacturing process.",
-     "ai": {
-      "imp": "medium",
-      "dir": "down",
-      "why_ar": "الخبر عن SK hynix، منافسة مايكرون، اللي بتشتري مكن بـ7 مليار دولار من ASML. ده بيزود المنافسة في ذاكرة الذكاء الاصطناعي.",
-      "why_en": "The story is about SK hynix, a Micron rival, buying $7 billion of ASML machines. It adds competition in AI memory.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "الشركة الكورية بتشتري مكن من ASML بيستخدم في صناعة شرايح الذاكرة. مكن أكتر معناه إنتاج أكتر بعدين، ولما المعروض يزيد السعر ممكن يهدا. العنوان بيقول إن ده بيرفع التحدي على مايكرون. اللي مش واضح من العنوان إمتى الإنتاج الجديد هينزل السوق، وهل الطلب على الذكاء الاصطناعي هيستوعبه.",
-      "more_en": "The Korean company is buying ASML machines used to make memory chips. More machines mean more output later, and when supply grows prices may cool. The headline says this raises the stakes for Micron. What it does not say is when the new output will reach the market, or whether AI demand will absorb it.",
-      "about": "other"
      }
     },
     {
@@ -1652,7 +1618,7 @@
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T18:50:20+00:00",
+   "newest": "2027-01-02T01:41:01+00:00",
    "note": null,
    "name": "Micron Technology, Inc.",
    "sec": [
@@ -3039,6 +3005,13 @@
   "AXON": {
    "items": [
     {
+     "at": "2027-01-02T02:36:02+00:00",
+     "headline": "Why Police Keep Buying More From Axon",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/why-police-keep-buying-more-axon",
+     "brief": "Key PointsSoftware and services brought in 48% of Axon's sales in the third quarter of 2026, nearly twice as much as its Tasers did."
+    },
+    {
      "at": "2027-01-01T16:21:41+00:00",
      "headline": "Axon Made About $1 Billion Before Stock Pay in 2024-2025 and “Pretty Much Nothing” After. Holders Pay in Dilution",
      "source": "TIKR",
@@ -3101,25 +3074,10 @@
       "more_en": "Axon becomes the only distributor of Skydio drones to public safety agencies in the US and Canada. The cash spent equals about three years of the free cash flow expected for 2026, meaning cash left after costs. The new shares carry no votes, and Axon will not book a share of Skydio's profits. The return must come from distribution fees and the stake's later value, which is unknown.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T12:10:14+00:00",
-     "headline": "Axon Stock At 10 Times Sales Is Not Cheap",
-     "source": "Trefis",
-     "link": "https://finance.yahoo.com/markets/stocks/articles/axon-stock-10-times-sales-121014316.html",
-     "ai": {
-      "imp": "routine",
-      "dir": "none",
-      "why_ar": "تحليل لتقييم سهم أكسون والكاش بتاعها بأرقام الربع التالت المعروفة. مفيش حدث جديد.",
-      "why_en": "An analysis of Axon's valuation and cash flow using known third-quarter figures. There is no new event.",
-      "basis": "article",
-      "at": "2026-12-31T21:17:08+00:00",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T16:21:41+00:00",
+   "newest": "2027-01-02T02:36:02+00:00",
    "note": null,
    "name": "Axon Enterprise, Inc.",
    "sec": [
@@ -3984,6 +3942,12 @@
      }
     },
     {
+     "at": "2027-01-02T03:12:03+00:00",
+     "headline": "TeraWulf (WULF) Fell While It Turned A Profit",
+     "source": "Simply Wall St.",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/terawulf-wulf-fell-while-turned-031203919.html"
+    },
+    {
      "at": "2027-01-01T20:41:27+00:00",
      "headline": "“People are Declauding”: TeraWulf Has $19 Billion Riding on Anthropic After Anthropic’s 6% Drop",
      "source": "TIKR",
@@ -3999,28 +3963,10 @@
       "more_en": "TeraWulf has a 20-year data center lease with Anthropic worth about $19 billion, with deliveries starting in late 2027. To build the site, it completed a $5.25 billion bond sale on December 28 at 10.25% interest; bonds are debt that must be repaid. Relying on one large customer means that customer's finances matter a lot. Google backs some of the lease obligations, but the cover for each building starts only once it is fully in service. The article does not report any change to the lease.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-31T14:51:21+00:00",
-     "headline": "SpaceX Lost Anthropic’s AI for Grok “After Getting Caught.” TeraWulf, Anthropic’s $19 Billion Landlord, Could Win - Yahoo Finance",
-     "source": "Google_News_Business",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMXhIMjA0ZkFQeHJ4cFhWLUVvT2VzTjlSZURlZXhRSnJ5NkgzV3lnYmVRSVJBMnZsTFJVN0ljV28wZ1pGVnJaaktrRXhPZ2Y2QUxDNkRZTXA2RnJWSjc3Z1NNbms3T2FKX1Y3eWpfMjB6RHJJYlJZV2lpaU1jSHUzZ1NrZ2x0aEYxeXZPY2NCSlBWTVRwdFVNWQ?oc=5",
-     "brief": "SpaceX Lost Anthropic’s AI for Grok “After Getting Caught.” TeraWulf, Anthropic’s $19 Billion Landlord, Could Win Yahoo Finance How Elon Musk Copied Anthropic’s A.I. and Got Caught The New York Times Musk says SpaceX-Anthropic dispute resolved after cutoff The Hill SpaceX Cut Off Employee Access to Anthropic Claude Following Distillation The Information Elon Musk’s SpaceX Caught Using Rival AI…",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "الخبر عن خلاف بين SpaceX وAnthropic. تيراوولف مذكورة لأنها مؤجر لـAnthropic بعقود 19 مليار دولار، واستفادتها رأي الكاتب.",
-      "why_en": "The story is about a dispute between SpaceX and Anthropic. TeraWulf appears as Anthropic's $19 billion landlord; its gain is the writer's idea.",
-      "basis": "headline",
-      "at": "2026-12-31T21:17:08+00:00",
-      "more_ar": "تيراوولف بتأجر مراكز بيانات، وAnthropic مستأجر كبير عندها. الفكرة إن أي تغيير في علاقة Anthropic بـSpaceX ممكن يزود حاجتها لقدرة من غيرها. لكن الملخص بيذكر كمان إن ماسك قال إن الخلاف اتحل. مفيش في العنوان أو الملخص عقد جديد لتيراوولف.",
-      "more_en": "TeraWulf leases data centers, and Anthropic is a large tenant. The idea is that a change in Anthropic's ties with SpaceX could raise its need for capacity elsewhere. But the summary also says Musk called the dispute resolved. Neither the headline nor the summary mentions a new contract for TeraWulf.",
-      "about": "other"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T20:41:27+00:00",
+   "newest": "2027-01-02T03:12:03+00:00",
    "note": null,
    "name": "TeraWulf Inc.",
    "sec": [
@@ -4623,7 +4569,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-01T23:21:51Z"
+   "checked": "2027-01-02T04:11:30Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4799,7 +4745,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-01T23:21:51Z"
+   "checked": "2027-01-02T04:11:30Z"
   }
  }
 }
