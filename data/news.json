@@ -1,13 +1,13 @@
 {
- "generated_at": "2027-01-02T15:30:49Z",
+ "generated_at": "2027-01-02T15:44:16Z",
  "dataSession": {
   "market": "US",
   "date": "2026-12-31",
   "phase": "closed",
   "priceTime": null,
-  "fetchedAt": "2027-01-02T15:30:49Z"
+  "fetchedAt": "2027-01-02T15:44:16Z"
  },
- "updated": "2027-01-02T10:30:49.901613-05:00",
+ "updated": "2027-01-02T10:44:16.565352-05:00",
  "days": 7,
  "sources": {
   "headlines": "instnews.net",
@@ -55,6 +55,13 @@
    "note": null,
    "name": "Chubb Limited"
   },
+  "YUM": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Yum! Brands, Inc."
+  },
   "ALL": {
    "items": [],
    "count": 0,
@@ -62,12 +69,12 @@
    "note": "no news in the last 7 days",
    "name": "The Allstate Corporation"
   },
-  "YUM": {
+  "KIM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Yum! Brands, Inc."
+   "name": "Kimco Realty Corporation"
   },
   "RPRX": {
    "items": [
@@ -100,12 +107,12 @@
    "note": "no news in the last 7 days",
    "name": "Fastenal Company"
   },
-  "KIM": {
+  "WEC": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Kimco Realty Corporation"
+   "name": "WEC Energy Group, Inc."
   },
   "BUD": {
    "items": [],
@@ -172,34 +179,6 @@
    "note": null,
    "name": "The Coca-Cola Company"
   },
-  "WEC": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "WEC Energy Group, Inc."
-  },
-  "BILL": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BILL Holdings, Inc."
-  },
-  "DXCM": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "DexCom, Inc."
-  },
-  "FTV": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Fortive Corporation"
-  },
   "VRTX": {
    "items": [
     {
@@ -224,12 +203,12 @@
    "note": null,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
-  "PAYX": {
+  "DXCM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Paychex, Inc."
+   "name": "DexCom, Inc."
   },
   "SAP": {
    "items": [],
@@ -237,6 +216,50 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "SAP SE"
+  },
+  "OGE": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "OGE Energy Corp."
+  },
+  "PAYX": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Paychex, Inc."
+  },
+  "GMAB": {
+   "items": [
+    {
+     "at": "2026-12-28T12:38:00+00:00",
+     "headline": "Genmab, Long in Big Pharma’s Shadow, Charts Its Own Path - WSJ",
+     "source": "Google_News_Business",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNXhVdzhSS2VNTS1mbzRQQzlxRkRnNHVibjAzMjBCVUVUdEh5NzRlUnl3aE5NcHhtRU52WUhRWFBLTVFFTF9qUE1Mc1pyVkZ2Z25ZMlJLZVlyaEhOanZoeld0WFF6TTJTc0NUY0pJSFVNQ1JaUHlCWlVmUlpucVpjY0oxem1EOThtQ2duNkdxMkhJalBWbTRHOGY4YUI?oc=5",
+     "ai": {
+      "imp": "routine",
+      "dir": "none",
+      "why_ar": "مقال من وول ستريت جورنال عن جنماب ومحاولتها تمشي في طريق مستقل عن شركات الأدوية الكبيرة. العنوان مفيهوش حدث أو رقم جديد.",
+      "why_en": "A Wall Street Journal feature on Genmab trying to chart its own path apart from big drug makers. The headline reports no new event or figure.",
+      "basis": "headline",
+      "at": "2026-12-29T13:12:13+00:00",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T12:38:00+00:00",
+   "note": null,
+   "name": "Genmab A/S"
+  },
+  "BILL": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "BILL Holdings, Inc."
   },
   "HALO": {
    "items": [],
@@ -306,19 +329,12 @@
    "note": "no news in the last 7 days",
    "name": "American Homes 4 Rent"
   },
-  "COLB": {
+  "NBIX": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Columbia Banking System, Inc."
-  },
-  "OGE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "OGE Energy Corp."
+   "name": "Neurocrine Biosciences, Inc."
   },
   "EPD": {
    "items": [],
@@ -340,13 +356,6 @@
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Monster Beverage Corporation"
-  },
-  "NBIX": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Neurocrine Biosciences, Inc."
   },
   "OKE": {
    "items": [
@@ -372,6 +381,32 @@
    "note": null,
    "name": "ONEOK, Inc."
   },
+  "ZBH": {
+   "items": [
+    {
+     "at": "2026-12-28T19:05:01+00:00",
+     "headline": "3 Takeaways on Zimmer Biomet's Costs, Margins, and Outlook",
+     "source": "Nasdaq",
+     "link": "https://www.nasdaq.com/articles/3-takeaways-zimmer-biomets-costs-margins-and-outlook",
+     "brief": "Key PointsZimmer Biomet raised full-year organic sales growth guidance to 3% to 3.5%.",
+     "ai": {
+      "imp": "low",
+      "dir": "up",
+      "why_ar": "مقال تحليلي عن زيمر بايومت بيقول إن الشركة رفعت توقعها لنمو المبيعات في السنة كلها لـ3% إلى 3.5%. ده إيجابي، بس المقال تلخيص ومش إعلان جديد من الشركة.",
+      "why_en": "An analysis piece says Zimmer Biomet raised its full-year organic sales growth guidance to 3% to 3.5%. That is positive, but the piece is a recap, not a new company announcement.",
+      "basis": "headline",
+      "at": "2026-12-29T17:12:07+00:00",
+      "more_ar": "المقال بيراجع تكاليف زيمر بايومت وهوامش ربحها وتوقعاتها. أهم نقطة في الملخص إن الشركة رفعت توقعها للنمو العضوي للمبيعات في السنة كلها لـ3% إلى 3.5%. النمو العضوي يعني نمو الشغل نفسه من غير تأثير شراء شركات تانية. رفع التوقعات غالبًا علامة إن الشغل ماشي أحسن من اللي الإدارة كانت شايفاه. الملخص ما قالش التوقع القديم كان كام، ولا الرفع حصل إمتى، ولا تفاصيل التكاليف.",
+      "more_en": "The article reviews Zimmer Biomet's costs, margins and outlook. The main point in the brief is that the company raised its full-year organic sales growth guidance to 3% to 3.5%. Organic growth means growth of the business itself, without the effect of buying other companies. Raising guidance usually signals that business is going better than management had expected. The brief does not give the old guidance, say when it was raised, or give details on costs.",
+      "about": "company"
+     }
+    }
+   ],
+   "count": 1,
+   "newest": "2026-12-28T19:05:01+00:00",
+   "note": null,
+   "name": "Zimmer Biomet Holdings, Inc."
+  },
   "DOC": {
    "items": [],
    "count": 0,
@@ -379,26 +414,12 @@
    "note": "no news in the last 7 days",
    "name": "Healthpeak Properties, Inc."
   },
-  "CVE": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Cenovus Energy Inc."
-  },
   "VNOM": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "Viper Energy, Inc."
-  },
-  "OPCH": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Option Care Health, Inc."
   },
   "GILD": {
    "items": [],
@@ -414,19 +435,12 @@
    "note": "no news in the last 7 days",
    "name": "The Williams Companies, Inc."
   },
-  "ECL": {
+  "CVE": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Ecolab Inc."
-  },
-  "CHD": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "Church & Dwight Co., Inc."
+   "name": "Cenovus Energy Inc."
   },
   "PFGC": {
    "items": [],
@@ -463,19 +477,19 @@
    "note": null,
    "name": "Airbnb, Inc."
   },
-  "TEL": {
+  "ECL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "TE Connectivity plc"
+   "name": "Ecolab Inc."
   },
-  "HLT": {
+  "CHD": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Hilton Worldwide Holdings Inc."
+   "name": "Church & Dwight Co., Inc."
   },
   "PLD": {
    "items": [],
@@ -484,12 +498,26 @@
    "note": "no news in the last 7 days",
    "name": "Prologis, Inc."
   },
-  "TOST": {
+  "TEL": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Toast, Inc."
+   "name": "TE Connectivity plc"
+  },
+  "INVH": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Invitation Homes Inc."
+  },
+  "HLT": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "Hilton Worldwide Holdings Inc."
   },
   "PEG": {
    "items": [],
@@ -498,19 +526,12 @@
    "note": "no news in the last 7 days",
    "name": "Public Service Enterprise Group Incorporated"
   },
-  "LIN": {
+  "TOST": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
-   "name": "Linde plc"
-  },
-  "SN": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "SharkNinja, Inc."
+   "name": "Toast, Inc."
   },
   "BALL": {
    "items": [],
@@ -519,45 +540,19 @@
    "note": "no news in the last 7 days",
    "name": "Ball Corporation"
   },
+  "SN": {
+   "items": [],
+   "count": 0,
+   "newest": null,
+   "note": "no news in the last 7 days",
+   "name": "SharkNinja, Inc."
+  },
   "UDR": {
    "items": [],
    "count": 0,
    "newest": null,
    "note": "no news in the last 7 days",
    "name": "UDR, Inc."
-  },
-  "WTRG": {
-   "items": [
-    {
-     "at": "2027-01-01T08:24:02+00:00",
-     "headline": "American Water, Essential Utilities Merger Receives North Carolina Regulatory Approval",
-     "source": "Nasdaq",
-     "link": "https://www.nasdaq.com/articles/american-water-essential-utilities-merger-receives-north-carolina-regulatory-approval",
-     "brief": "(RTTNews) - Water utility companies American Water Works Co., Inc. (AWK) and Essential Utilities, Inc. (WTRG) said on Thursday their proposed merger received approval from the North Carolina Utilities Commission, marking the sixth favorable regulatory action toward completing…",
-     "ai": {
-      "imp": "medium",
-      "dir": "up",
-      "why_ar": "اندماج Essential Utilities مع أمريكان ووتر أخد موافقة ولاية نورث كارولينا، ودي سادس موافقة تنظيمية.",
-      "why_en": "The merger of Essential Utilities and American Water was approved in North Carolina, the sixth favorable regulatory step.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "شركات المياه بتخضع لرقابة كل ولاية بتشتغل فيها، فالاندماج محتاج موافقات كتير. كل موافقة بتقلل احتمال إن الصفقة تقف. الخبر خطوة في طريق معروف، مش صفقة جديدة. الملخص المتاح مش موضح فاضل كام موافقة ولا إمتى الصفقة هتخلص.",
-      "more_en": "Water companies are regulated by each state they work in, so a merger needs many approvals. Each one lowers the chance that the deal is stopped. This is a step on a known path, not a new deal. The available summary does not say how many approvals remain or when the deal would close.",
-      "about": "company"
-     }
-    }
-   ],
-   "count": 1,
-   "newest": "2027-01-01T08:24:02+00:00",
-   "note": null,
-   "name": "Essential Utilities, Inc."
-  },
-  "BTSG": {
-   "items": [],
-   "count": 0,
-   "newest": null,
-   "note": "no news in the last 7 days",
-   "name": "BrightSpring Health Services, Inc."
   },
   "IONQ": {
    "items": [
@@ -1944,6 +1939,12 @@
      }
     },
     {
+     "at": "2027-01-02T15:06:41+00:00",
+     "headline": "CoreWeave Fell 28% in 2026 While Nebius Rose 3%: Which Is the Better Buy?",
+     "source": "TIKR",
+     "link": "https://finance.yahoo.com/markets/stocks/articles/coreweave-fell-28-2026-while-150641912.html"
+    },
+    {
      "at": "2027-01-01T15:07:54+00:00",
      "headline": "Is Nebius Group (NBIS) Undervalued Following Its Sharp Slide And Ongoing Funding Questions?",
      "source": "Simply Wall St.",
@@ -1991,27 +1992,10 @@
       "more_en": "When a research firm drops a positive view, it can weigh on a stock because many investors follow ratings. But it is one firm's opinion, and the headline says others remain positive. A price target is an estimate and not a promise. The headline does not give Cantor's reasons or its exact new rating.",
       "about": "company"
      }
-    },
-    {
-     "at": "2026-12-30T13:59:00+00:00",
-     "headline": "Nebius' Q3 Growth Was Strong, but Can Capacity Keep Pace in 2027?",
-     "source": "Zacks",
-     "link": "https://finance.yahoo.com/technology/ai/articles/nebius-q3-growth-strong-capacity-135900322.html",
-     "ai": {
-      "imp": "low",
-      "dir": "unclear",
-      "why_ar": "مقال بيقول إن نمو نيبيوس في الربع التالت كان قوي، وبيسأل إذا كانت قدرتها هتلحق الطلب في 2027. نتايج معروفة.",
-      "why_en": "An article says Nebius grew strongly in Q3 and asks if capacity can keep up in 2027. The results are already known.",
-      "basis": "headline",
-      "at": "2027-01-01T13:14:10+00:00",
-      "more_ar": "القدرة هنا معناها الأجهزة والكهرباء ومراكز البيانات المتاحة للتأجير. لو الطلب أكبر من القدرة، الشركة ما تقدرش تحول كل الطلب لإيراد. التوسع بيحتاج وقت وفلوس كتير، وأي تأخير بيأخر المبيعات. العنوان سؤال، ومفيهوش رقم جديد.",
-      "more_en": "Capacity here means the equipment, power and data centers available to rent. If demand is larger than capacity, the company cannot turn all of it into revenue. Expansion takes time and a lot of money, and any delay pushes sales back. The headline is a question and contains no new figure.",
-      "about": "company"
-     }
     }
    ],
    "count": 5,
-   "newest": "2027-01-01T15:07:54+00:00",
+   "newest": "2027-01-02T15:06:41+00:00",
    "note": null,
    "name": "Nebius Group N.V.",
    "sec": [
@@ -4310,7 +4294,7 @@
     }
    ],
    "name": "US stock market as a whole",
-   "checked": "2027-01-02T15:35:15Z"
+   "checked": "2027-01-02T15:48:35Z"
   },
   "MARKET-EGX": {
    "items": [
@@ -4457,7 +4441,7 @@
     }
    ],
    "name": "Egyptian Exchange as a whole",
-   "checked": "2027-01-02T15:35:16Z"
+   "checked": "2027-01-02T15:48:35Z"
   }
  }
 }
