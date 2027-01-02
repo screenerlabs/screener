@@ -47,6 +47,8 @@ const NEWS = JSON.stringify({ generated_at: new Date().toISOString(), days: 7, t
 
 /* خبر شطب ثابت للسهم المرجعي: التحذير لازم يبان على الصف المقفول وعلى الكارت المفتوح */
 const DELIST = JSON.stringify({ checked: { us: new Date().toISOString() }, us: { [REF.ticker]: { level: 'risk', kind: 'notice', ex: 'Nasdaq', why: ['bid'], date: '2026-01-02', url: 'javascript:alert(1)', src: 'SEC 8-K' } }, egx: {} });
+const TODAY = new Date().toISOString().slice(0, 10);
+const OFFERS = JSON.stringify({ checked: { us: new Date().toISOString() }, us: { [REF.ticker]: { level: 'now', kind: 'priced', px: 2.5, date: TODAY, url: 'javascript:alert(1)', src: 'SEC 424B5' } } });
 
 /* ملف «ليه نزل من القمة» للسهم المرجعي: يوم بخبر طرح، ويوم من غير سبب، ولينك خطر لازم يترمي */
 const DROP = JSON.stringify({ t: REF.ticker, at: new Date().toISOString(), read: true, peak: { d: '2025-10-01', p: 9999 }, last: { d: '2025-12-30', p: 1 }, pct: -90, mkt: 4, sum: -30,
@@ -57,7 +59,7 @@ async function open(now) {
   const p = await ctx.newPage();
   if (now) await p.evaluateOnNewDocument(t => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }, Date.parse(now));
   await p.setRequestInterception(true);
-  p.on('request', r => r.url().includes(`/data/api/drops/us/${REF.ticker}.json`) ? r.respond({ contentType: 'application/json', body: DROP }) : r.url().includes('/data/api/delist.json') ? r.respond({ contentType: 'application/json', body: DELIST }) : r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
+  p.on('request', r => r.url().includes(`/data/api/drops/us/${REF.ticker}.json`) ? r.respond({ contentType: 'application/json', body: DROP }) : r.url().includes('/data/api/delist.json') ? r.respond({ contentType: 'application/json', body: DELIST }) : r.url().includes('/data/api/offers.json') ? r.respond({ contentType: 'application/json', body: OFFERS }) : r.url().includes('/data/api/news.json') ? r.respond({ contentType: 'application/json', body: NEWS }) : (r.url().startsWith(ORIGIN) || r.url().startsWith('data:')) ? r.continue() : r.abort());
   const errs = [], navs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('framenavigated', f => { if (f === p.mainFrame()) navs.push(f.url()); });
@@ -75,9 +77,12 @@ try {
   const a = await open();
   ok(a.errs.length === 0, 'no JavaScript error on load' + (a.errs.length ? ': ' + a.errs.slice(0, 3).join(' | ') : ''));
   ok(a.navs.length === 1, `no reload loop on a fresh device (${a.navs.length} navigation(s) in 6s)`);
-  const dl = await safeEval(a.p, t => [...document.querySelectorAll('#list .dls')].map(e => ({ t: e.closest('.pick,details.card').innerText.includes(t), txt: e.innerText, on: e.getBoundingClientRect().height > 0, box: e.closest('.pick,details.card').querySelector('.dlbox')?.innerHTML || '' })), REF.ticker);
+  const dl = await safeEval(a.p, t => [...document.querySelectorAll('#list .dls:not(.offer)')].map(e => ({ t: e.closest('.pick,details.card').innerText.includes(t), txt: e.innerText, on: e.getBoundingClientRect().height > 0, box: e.closest('.pick,details.card').querySelector('.dlbox:not(.offer)')?.innerHTML || '' })), REF.ticker);
   ok(dl && dl.length > 0 && dl.every(x => x.t && x.on && /شطب من Nasdaq/.test(x.txt)), `delisting warning visible on ${REF.ticker} and on no other stock (${dl && dl.length})`);
   ok(dl && dl.every(x => x.box && !/javascript:/.test(x.box)), 'delisting box on the full card, unsafe link dropped');
+  const of = await safeEval(a.p, t => [...document.querySelectorAll('#list .dls.offer')].map(e => ({ t: e.closest('.pick,details.card').innerText.includes(t), txt: e.innerText, on: e.getBoundingClientRect().height > 0, box: e.closest('.pick,details.card').querySelector('.dlbox.offer')?.innerHTML || '', n: e.closest('.pick,details.card').querySelectorAll('.dls.offer,.dlbox.offer').length })), REF.ticker);
+  ok(of && of.length > 0 && of.every(x => x.t && x.on && x.n === 2 && /طرح أسهم جديدة/.test(x.txt) && !/\$|202\d/.test(x.txt)), `short share offering mark on ${REF.ticker} only, next to the delisting one (${of && of.length})`);
+  ok(of && of.every(x => /\$2\.5/.test(x.box) && !/javascript:/.test(x.box)), 'offering details are in the open card, unsafe link dropped');
   // ---- 4أ: وضع standalone (زي ما الصفحة بتتفتح من الأيقونة على الشاشة الرئيسية) ----
   const cdp = await a.p.createCDPSession();
   for (const w of [360, 390]) {

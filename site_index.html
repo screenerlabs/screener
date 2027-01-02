@@ -6725,36 +6725,29 @@ function delistMount() {
     if (body && !body.querySelector(":scope>.dlbox:not(.offer)")) { const a = card ? null : body.querySelector(":scope>.top"); if (a) a.insertAdjacentHTML("afterend", dlBox(e)); else if (q) q.insertAdjacentHTML("afterend", dlBox(e)); else body.insertAdjacentHTML("afterbegin", dlBox(e)); }
   }
 }
-/* ---------- أخبار طرح أسهم جديدة: علامة قصيرة على السهم في كل المودات والسوقين، والتفاصيل جوه الكارت ----------
-   المصدر data/offers.json (offer_feed.py): إفصاحات SEC للأمريكي، وأخبار زيادة رأس المال من جريدة البورصة للمصري. عرض بس: ما بيغيّرش الاختيار ولا الخطة.
+/* ---------- أخبار طرح أسهم جديدة: علامة قصيرة على السهم الأمريكي في كل المودات، والتفاصيل جوه الكارت ----------
+   المصدر data/offers.json (offer_feed.py): إفصاحات SEC. المصري لسه مش هنا. عرض بس: ما بيغيّرش الاختيار ولا الخطة.
    منفصل عن delistOf عن قصد: خطط Pre Market بتقف على تحذير الشطب، ونصها بيقول «شطب». */
 const OF_KIND = {
   priced: ["طرح أسهم جديدة", "New share offering", "الشركة قدّمت لـ SEC نشرة بيع أسهم جديدة. عدد الأسهم بيزيد ونصيب كل سهم بيقل، والسعر كتير بيتشد ناحية سعر الطرح.", "The company filed a prospectus to sell new shares. The share count grows, each share owns less, and the price is often pulled towards the offering price."],
   private: ["بيع أسهم جديدة لمستثمرين", "New shares sold to investors", "الشركة أعلنت بيع أسهم جديدة، أو حقوق شراء أسهم، لمستثمرين معيّنين من غير طرح عام. عدد الأسهم بيزيد ونصيب كل سهم بيقل.", "The company announced a sale of new shares, or rights to buy shares, to chosen investors without a public offering. The share count grows and each share owns less."],
   atm: ["بيع أسهم جديدة على دفعات", "Selling new shares in steps", "الشركة عندها برنامج يسمح لها تبيع أسهم جديدة في السوق على دفعات بسعر السوق. ممكن تبيع في أي يوم من غير إعلان قبلها، وكتير بيحصل وقت ما السهم يطلع.", "The company has a programme to sell new shares into the market in steps at market prices. It can sell on any day without notice, often while the stock is rising."],
   filed: ["طرح أسهم لسه ما تمّش", "Share offering filed", "الشركة قدّمت لـ SEC طلب طرح أسهم. البيع لسه ما بدأش، والسعر والعدد ممكن يتغيروا أو الطلب يتسحب.", "The company filed with the SEC for a share offering. The sale hasn't started; price and size can change or the filing can be withdrawn."],
-  news: ["خبر عن طرح أسهم", "Share offering in the news", "عنوان خبر عن السهم بيتكلم عن طرح أسهم جديدة. افتح الخبر واتأكد.", "A headline about this stock mentions a new share offering. Open it to check."],
-  study: ["زيادة رأس مال بأسهم جديدة", "Capital increase planned", "فيه خبر عن زيادة رأس مال الشركة بأسهم جديدة، ولسه في مرحلة القرارات والموافقات. لو تمّت، عدد الأسهم هيزيد، واللي ما يكتتبش نصيبه بيقل.", "There is news of a capital increase with new shares, still going through decisions and approvals. If it goes ahead the share count grows, and holders who don't subscribe own less."],
-  open: ["اكتتاب في أسهم جديدة", "Rights issue", "الشركة بتزوّد رأس مالها باكتتاب في أسهم جديدة. سعر السهم بينزل حسابياً بعد آخر يوم لحق الاكتتاب، واللي ما يكتتبش ولا يبيع حقه نصيبه بيقل. راجع المواعيد في الخبر.", "The company is raising capital by selling new shares to holders. The price adjusts down after the last day that carries the right, and holders who neither subscribe nor sell the right own less. Check the dates in the story."],
-  done: ["زيادة رأس مال اتغطت", "Capital increase sold", "الأسهم الجديدة اتباعت أو في مرحلة القيد. بعد قيدها بتنزل التداول وعدد الأسهم المعروضة بيزيد.", "The new shares were sold or are being listed. Once listed they start trading and more shares are available."],
-  deal: ["أسهم جديدة مقابل استحواذ", "New shares for a deal", "الشركة بتصدر أسهم جديدة لصالح طرف في صفقة، مش بتبيعها للجمهور. عدد الأسهم بيزيد ونصيب المساهم الحالي بيقل.", "The company is issuing new shares to a party in a deal, not selling them to the public. The share count grows and current holders own less."] };
+  news: ["خبر عن طرح أسهم", "Share offering in the news", "عنوان خبر عن السهم بيتكلم عن طرح أسهم جديدة. افتح الخبر واتأكد.", "A headline about this stock mentions a new share offering. Open it to check."] };
 const OF_HEAD = /\b(?:public offering|registered direct|private placement|at[- ]the[- ]market|(?:share|stock) offering|offering of (?:[\w-]+ ){0,4}(?:shares|stock|ADSs?)|warrant inducement)\b/i;
 const OF_NOT = /\bnotes?\b|\bdebt|\bbonds?\b|preferred|initial public|\bIPO\b|selling (?:stock|share)holders?|secondary|withdraw|terminat|cancel/i;
 async function loadOffers() {
   const got = await Promise.allSettled([dataURL("data/api/offers.json"), "https://raw.githubusercontent.com/screenerlabs/screener/main/data/offers.json"]
     .map(u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })));
-  const at = (x, k) => Date.parse(x.checked?.[k] || "") || 0, out = { checked: {} };
-  for (const x of [state.offers, ...got.map(g => g.value)]) for (const k of ["us", "egx"])
-    if (x && x[k] && x.checked && (!out[k] || at(x, k) > at(out, k))) { out[k] = x[k]; out.checked[k] = x.checked[k]; }
-  state.offers = out;
+  const at = x => Date.parse(x?.checked?.us || "") || 0;
+  state.offers = [state.offers, ...got.map(g => g.value)].filter(x => x?.us).sort((a, b) => at(b) - at(a))[0] || null;
   document.querySelectorAll("#list .dls.offer,#list .dlbox.offer").forEach(e => e.remove()); offerMount();
 }
 function offerOf(t, mk) {
-  t = String(t || "").toUpperCase(); if (!t) return null;
-  const O = state.offers || {}, e = mk === "EGX" ? O.egx?.[t] : O.us?.[t] || O.us?.[t.replace(".", "-")];
+  t = String(t || "").toUpperCase(); if (!t || mk === "EGX") return null;
+  const O = state.offers || {}, e = O.us?.[t] || O.us?.[t.replace(".", "-")];
   const age = d => (Date.now() - Date.parse(d)) / 864e5;
-  if (e && OF_KIND[e.kind] && age(e.date) <= (mk === "EGX" ? 61 : 31)) return e;
-  if (mk === "EGX") return null;
+  if (e && OF_KIND[e.kind] && age(e.date) <= 31) return e;
   /* عنوان خبر أحدث من آخر قراية: البيان الصحفي ساعات بينزل قبل النشرة عند SEC */
   const nm = newsOf(t)?.name || stk(t)?.name || "", w1 = askTidy(nm).split(/[\s,.]+/).find(w => w.length > 2 && !/^the$/i.test(w));
   const about = h => new RegExp(`(^|[^A-Za-z0-9])(${[t, w1].filter(Boolean).map(x => x.replace(/[^A-Za-z0-9]/g, "\\$&")).join("|")})([^A-Za-z0-9]|$)`, "i").test(h);

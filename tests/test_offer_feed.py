@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-"""أخبار طرح الأسهم: إيه اللي يتحسب طرح أسهم جديدة، وإيه اللي لأ، ومراحل زيادة رأس المال المصرية."""
-import datetime as dt
+"""أخبار طرح الأسهم: إيه اللي يتحسب طرح أسهم جديدة، وإيه اللي لأ."""
 import os
 import sys
 import tempfile
@@ -45,41 +44,13 @@ class Current(unittest.TestCase):
         self.assertEqual(O.resolve([ev("priced", "2026-12-10"), ev("withdrawn", "2026-12-12")])["kind"], "priced")
 
 
-class Egypt(unittest.TestCase):
-    NAMES = {t: [D.norm(x) for x in v] for t, v in {"CCAP": ["القلعة"], "TAQA": ["طاقة عربية"], "ELEC": ["الكابلات الكهربائية المصرية"], "FWRY": ["فوري"], "POUL": ["القاهرة للدواجن"], "ELKA": ["القاهرة للاسكان"]}.items()}
-
-    def test_real_headlines(self):
-        for title, body, t, kind in (("اليوم.. نهاية حق اكتتاب زيادة رأسمال “القلعة” إلى 25 مليار جنيه", "", "CCAP", "open"),
-                                     ("عمومية “الكابلات الكهربائية” تُقر زيادة رأس المال المصدر 1.31 مليار جنيه", "عبر زيادة نقدية لقدامى المساهمين", "ELEC", "study"),
-                                     ("تغطية اكتتاب المرحلة الثانية لزيادة رأسمال “القلعة” 344 مرة", "", "CCAP", "done")):
-            self.assertEqual((O.egx_ticker(title, self.NAMES), O.egx_kind(title, body)), (t, kind), title)
-
-    def test_the_company_is_the_first_name_and_shared_names_are_dropped(self):
-        self.assertEqual(O.egx_ticker("عمومية “القلعة” تُقر زيادة رأسمالها ورفع حصتها بـ”طاقة عربية”", self.NAMES), "CCAP")
-        self.assertIsNone(O.egx_ticker("الرقابة تعتمد زيادة رأسمال “القاهرة”", self.NAMES))
-
-    def test_free_shares_staff_shares_and_funds_are_not_an_offering(self):
-        for title, body in (("“فوري” تقرر مضاعفة رأسمالها إلى 3.4 مليار جنيه عبر أسهم مجانية", ""),
-                            ("الرقابة المالية تعتمد مضاعفة رأسمال “فوري” إلى 3.4 مليار جنيه", "توزيع أسهم مجانية من الأرباح المرحلة"),
-                            ("البورصة تُقر زيادة رأسمال “بنيان” إلى 1.91 مليار جنيه", "تُسدد الزيادة نقدًا ومخصصة بالكامل لنظام إثابة وتحفيز العاملين"),
-                            ("“ممفيس” تقرر المساهمة في زيادة رأسمال “ميدى فود”", "نقدا"),
-                            ("عمومية “إيديتا” تُقر خفض رأسمالها عبر إعدام أسهم خزينة", "")):
-            self.assertIsNone(O.egx_kind(title, body), title)
-
-    def test_the_last_stage_wins_and_a_finished_one_leaves_after_a_month(self):
-        e = lambda kind, date: {"id": "egx:" + date, "t": "AAA", "kind": kind, "date": date, "url": "https://x", "src": "x"}
-        day = dt.date(2026, 12, 30)
-        self.assertEqual(O.egx_current([e("open", "2026-12-08"), e("study", "2026-11-10")], day)["AAA"]["kind"], "open")
-        self.assertEqual(O.egx_current([e("open", "2026-11-10"), e("done", "2026-11-20")], day), {})
-
-
 class Failure(unittest.TestCase):
     def test_a_source_that_fails_keeps_the_published_warnings_and_their_time(self):
         with tempfile.TemporaryDirectory() as d:
             out, lg = os.path.join(d, "offers.json"), os.path.join(d, "log.json")
-            was = {"checked": {"us": "2026-01-01T00:00:00Z", "egx": "2026-01-01T00:00:00Z"}, "us": {"AAA": {"kind": "atm"}}, "egx": {"BBB": {"kind": "study"}}}
+            was = {"checked": {"us": "2026-01-01T00:00:00Z"}, "us": {"AAA": {"kind": "atm"}}}
             D.save(out, was)
-            with mock.patch.multiple(O, OUT=out, LOG=lg, egx_events=mock.Mock(side_effect=OSError("503"))), mock.patch.object(D, "sec_get", side_effect=OSError("503")):
+            with mock.patch.multiple(O, OUT=out, LOG=lg), mock.patch.object(D, "sec_get", side_effect=OSError("503")):
                 self.assertEqual(O.main(), 0)
                 now = D.load(out)
             self.assertEqual({k: now[k] for k in was}, was)

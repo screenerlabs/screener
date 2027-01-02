@@ -54,7 +54,7 @@ jobs:
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python delist_feed.py
-      # أخبار طرح الأسهم وزيادة رأس المال، بنفس القاعدة
+      # أخبار طرح الأسهم الأمريكية، بنفس القاعدة
       - name: Share offering news
         continue-on-error: true
         timeout-minutes: 10

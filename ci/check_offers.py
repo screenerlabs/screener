@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import offer_feed as O  # noqa: E402
 
 args = [a for a in sys.argv[1:] if a.isdigit()]
-O.DAYS["us"] = int(args[0]) if args else 7
+O.DAYS = int(args[0]) if args else 7
 if "--dump" in sys.argv:
     O.DUMP = {}
 O.main()
