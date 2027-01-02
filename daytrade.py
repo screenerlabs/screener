@@ -20,6 +20,7 @@ import urllib.request
 
 import bh_session as S
 import day_levels
+import material_news
 import premarket as P
 import premarket_plan
 
@@ -32,7 +33,7 @@ RULES = {"cut": 6, "near": 5, "minPrice": 1, "liquid": 10e6, "fin": 70, "rel": 5
          "gain": {"chg": 10, "maxPrice": 20}, "active": {"chg": 3, "minPrice": 2, "dollar": 150e6, "rel": 1}, "ready": {"chg": 2},
          "stop": {"min": 0.02, "max": 0.08, "under": 0.998, "rMult": 2}, "start": 5}
 DEEP = 25                       # أكتر عدد أسهم بنراجع أخباره وإفصاحاته وشموعه في التشغيل الواحد
-NEWS_MIN = 40                   # الأخبار بتتراجع تاني بعد المدة دي
+NEWS_MIN = 15                   # خبر ينزل في نص الجلسة لازم يلحق التحديث اللي بعده. الأخبار بتتراجع تاني بعد المدة دي
 COLS = ["name", "description", "type", "typespecs", "close", "change", "open", "high", "low", "volume", "relative_volume_intraday|5",
         "average_volume_30d_calc", "time", "premarket_high", "premarket_time"]
 QUERY = {"filter": [{"left": "exchange", "operation": "in_range", "right": ["NASDAQ", "NYSE", "AMEX"]},
@@ -45,10 +46,11 @@ INDEX = {"symbols": {"tickers": ["AMEX:SPY"]}, "columns": ["name", "close", "cha
 OFFER_FORM = re.compile(r"^(424B[1-7]|S-1|S-3|F-1|F-3)", re.I)
 OFFER_HEAD = re.compile(r"\b(public offering|registered direct|private placement|at[- ]the[- ]market|share offering|stock offering|convertible notes? offering|pric(es|ing) (of )?.{0,40}offering|warrant inducement)\b", re.I)
 DEAD_HEAD = re.compile(r"\b(chapter 11|chapter 7|bankruptcy|insolven|going concern|delist)", re.I)
-# 439 جلسة، 3,365 سهم متداول دلوقتي، دخول واحد في اليوم للسهم، 500$ للصفقة وخسارة 25$ بالكتير، بعد 0.3% فرق سعر و0.70$ عمولة.
-# net = متوسط الصفقة بالدولار، later = نفس النقط بس الدخول بعد ساعتين من الفتح، near = اللي ناقصه نقطة، share = نسبة الجلسات اللي فيها سهم واحد على الأقل
-TEST = {"sessions": 439, "from": "2025-04-02", "to": "2026-12-31", "n": 138, "net": 2.59, "win": 54, "share": 21, "later": {"n": 145, "net": -2.24, "win": 39},
-        "near": {"n": 799, "net": -2.41}, "day": {"avg": 4.59, "lose": 40, "ten": 39, "run": 3}, "levels": {"real": 48.1, "random": 47.5}}
+# 439 جلسة، 3,365 سهم متداول دلوقتي، دخول واحد في اليوم للسهم أول ما يعدّي الحد (من 10:30 لـ 2:30 نيويورك)، 500$ للصفقة وخسارة 25$ بالكتير، بعد 0.3% فرق سعر و0.70$ عمولة.
+# نقطة الخبر في الاختبار من 8-K المؤثر بس (of_filing)، لأن بيانات الشركات القديمة مش متاحة.
+# net = متوسط الصفقة بالدولار، range = المدى المحتمل 95%، near = اللي ناقصه نقطة، share = نسبة الجلسات اللي فيها سهم واحد على الأقل
+TEST = {"sessions": 439, "from": "2025-04-02", "to": "2026-12-31", "n": 210, "net": 1.22, "range": [-1.6, 4.11], "win": 50, "share": 31,
+        "near": {"n": 1432, "net": -1.34}, "day": {"avg": 0.42, "lose": 52, "ten": 27}, "levels": {"real": 48.1, "random": 47.5}}
 
 
 def ask(body):
@@ -117,14 +119,11 @@ def blocked(s, rec, delisted):
     return "unsure" if rec.get("secFailed") else None
 
 
-def tone(s, rec, start):
-    """(pos|neg|other|none|unsure، العناوين، الإفصاحات). نقطة الخبر لخبر جديد مسمّي الشركة ومش سلبي."""
-    import us_screener
+def news_point(s, rec, start):
+    """(الخبر المؤثر أو None، العناوين، الإفصاحات). نقطة الخبر للخبر المؤثر بس (material_news.py)، والباقي بيتعرض من غير نقطة."""
     g = P.grade(s, rec, start)
-    if g["grade"] != "A":
-        return ("unsure" if g["grade"] is None else "none"), g["items"], g["sec"]
-    says = [us_screener.classify_news_item({"title": x["headline"]})[0] for x in g["items"][:g["fresh"]]]
-    return ("neg" if "negative" in says else "pos" if "positive" in says else "other"), g["items"], g["sec"]
+    fresh = [x for x in rec.get("items") or [] if P.is_news(s, x, start)]
+    return material_news.find(fresh, [x for x in rec.get("sec") or [] if P.is_filing(x, start)], s["t"], s["name"]), g["items"], g["sec"]
 
 
 def fin_of(t, board):
@@ -146,8 +145,8 @@ def finish(ps, recs, fins, delisted, start):
             out[why] = out.get(why, 0) + 1
             continue
         s["fin"] = fins.get(s["t"])
-        s["tone"], s["items"], s["sec"] = tone(s, rec, start)
-        have = s["pts"] + (["fin"] if (s["fin"] or 0) >= RULES["fin"] else []) + (["news"] if s["tone"] in ("pos", "other") else [])
+        s["mat"], s["items"], s["sec"] = news_point(s, rec, start)
+        have = s["pts"] + (["fin"] if (s["fin"] or 0) >= RULES["fin"] else []) + (["news"] if s["mat"] else [])
         s["pts"] = [k for k in POINTS if k in have]
         s["score"] = len(s["pts"])
         if s["score"] >= RULES["cut"]:
@@ -200,11 +199,14 @@ def build(rows, idx, now, ready=(), early=(), board=None, delisted=(), old=None,
         s["lv"], s["move"], s["plan"] = day_levels.of(b[0], b[1], now) if b else None, move_of(s, tday), plan_of(s)
         s["strong"] = s["t"] in early           # علامة Early Strength من getready.py، بنفس تعريفها
         s["bars"] = [[S.iso(x[0])] + [round(v, 4) for v in x[1:5]] for x in tday if x[0].hour * 60 + x[0].minute >= S.OPEN["US"]]
+    first = dict(old.get("first") or {}) if S.session_of(old, "US") == today else {}
+    for s in good:              # أول مرة السهم ظهر في قايمة النهارده، ولو خرج ورجع بتفضل زي ما هي
+        s["since"] = first.setdefault(s["t"], S.iso(now))
     d = now.astimezone(ET)
     shut = d.hour * 60 + d.minute >= S.close_min("US", d.date()) + DELAY
     return {"generated_at": S.iso(now), "asOf": d.strftime("%Y-%m-%d %H:%M") + " ET", "dataSession": S.block("US", today, "closed" if shut else "open", now - dt.timedelta(minutes=DELAY), now),
             "final": shut, "delayMin": DELAY, "rules": RULES, "test": TEST, "spy": spy and round(spy, 2), "seen": len(every), "read": read, "ready": list(ready), "early": list(early),
-            "unread": len(reach) - len(ps), "blocked": out, "weak": weak + len(every) - len(reach), "near": near, "stocks": good}
+            "unread": len(reach) - len(ps), "blocked": out, "weak": weak + len(every) - len(reach), "near": near, "first": first, "stocks": good}
 
 
 def due(old, now):
