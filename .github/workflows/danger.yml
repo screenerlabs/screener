@@ -1,0 +1,42 @@
+name: High-risk warning
+
+# تحذير «خطر عالي» (danger.py): مرة بعد كل إقفال. لو المصدر ناقص الملف القديم بيفضل والرن بيبان أحمر.
+on:
+  schedule:
+    - cron: "50 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: danger
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Count the risk signs
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python danger.py
+      - name: Commit
+        run: |
+          git config user.name screenerlabs
+          git config user.email 370407756+screenerlabs@users.noreply.github.com
+          git add data/danger.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "danger: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
