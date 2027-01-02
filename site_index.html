@@ -303,6 +303,9 @@ label{display:block;font-size:13px;color:#cfc7c3;margin-bottom:4px}
 .chip.news{background:var(--ink);color:var(--bg)}
 .dls{display:block;margin:6px 0 0 4px;padding:5px 9px;border-radius:8px;background:#b3161d;color:#fff;font-size:12.5px;line-height:1.5;font-weight:600}.dls.risk{background:#ffc53d;color:#2b1c00}
 .rks{display:block;margin:6px 0 0 4px;padding:5px 9px;border-radius:8px;border:1.5px solid #d8262e;background:color-mix(in srgb,#d8262e 12%,var(--card));color:var(--ink);font-size:12.5px;line-height:1.5;font-weight:600}.rks b{font-weight:800;color:var(--down)}summary .rks{flex-basis:100%;margin:6px 0 0}
+.fns{display:block;margin:4px 0 0 4px;font-size:11.5px;line-height:1.5;text-align:start}summary .fns{flex-basis:100%;margin:4px 0 0}.fns b{display:inline-block;padding:0 9px;border-radius:99px;border:1px solid var(--pl);background:var(--soft);font-weight:600;color:var(--mute)}
+.fns.g b{border-color:light-dark(#7cc792,#1c7d34);background:light-dark(#e3f6e8,#0b3315);color:var(--up)}.fns.y b{border-color:light-dark(#d9b24a,#7d5f12);background:light-dark(#fff6dc,#33270a);color:light-dark(#7a5600,#ffd470)}.fns.r b{border-color:light-dark(#e59a9e,#8e2830);background:light-dark(#fde8e9,#3a0f14);color:light-dark(#b3161f,#ffb3b3)}
+.fnbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.7}.fnbox p{margin:0 0 6px}.fnbox p:last-child{margin:0}.fnbox>summary{cursor:pointer;min-height:28px;display:flex;align-items:center;justify-content:space-between}.fnbox>summary::after{content:"▾";color:var(--mute)}.fnbox[open]>summary::after{content:"▴"}.fnbox[open]>summary{margin-bottom:6px}.fnbox .fns{margin:0;flex:none}.fnbox .fns b{font-size:14px;padding:1px 12px}
 .dls b{font-weight:800}summary .dls{flex-basis:100%;margin:6px 0 0}
 .dlbox{border:2px solid #d8262e;border-radius:12px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,#d8262e 10%,var(--card))}.dlbox.risk{border-color:#e0a100;background:color-mix(in srgb,#ffc53d 14%,var(--card))}
 .dropbox{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:10px 0;font-size:14px;line-height:1.7}.dropbox>summary{cursor:pointer;font-weight:800;font-size:15px;padding:10px 0;min-height:44px;box-sizing:border-box}.dropbox p{margin:0 0 6px}.dropbox .dpb{padding-bottom:8px;overflow-wrap:anywhere}.dropbox .dph{font-size:15px}
@@ -1516,7 +1519,7 @@ async function wakeUp() {
   _hiddenAt = 0;
   await pollBoard();                          /* لو فيه نسخة أحدث من الصفحة نفسها بيتنقل عليها */
   if (!busy) hydratePicks();
-  loadNews(); loadEvents(); loadDelist(); loadDanger();
+  loadNews(); loadEvents(); loadDelist(); loadDanger(); loadFins();
   render(); dayFreshen();                     /* الصفحة ممكن تكون نايمة من امبارح: قايمة الجاينرز القديمة تتشال وتتفحص تاني */
   if (away > 600000) requestRefresh(false);   /* غاب أكتر من 10 دقايق = فتحة جديدة: نطلب فحص زي أول فتح */
 }
@@ -2910,7 +2913,7 @@ function snapClean(html) {
   const t = document.createElement("template"); t.innerHTML = html;
   t.content.querySelectorAll(".keys input").forEach(i => { const b = document.createElement("span"); b.className = "num"; b.textContent = i.getAttribute("value") || "—"; i.replaceWith(b); });
   t.content.querySelectorAll("details.chw").forEach(d => { d.open = true; });
-  t.content.querySelectorAll(".q,.dlbox,.rkbox,.dropbox,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
+  t.content.querySelectorAll(".q,.dlbox,.rkbox,.fnbox,.dropbox,.askhawk,.dayform,.pacts,.acts,.spin,[data-egmine],script,style,link,meta,base,iframe,object,embed,form,input,textarea,select,button").forEach(e => e.remove());
   for (const e of t.content.querySelectorAll("*")) for (const a of [...e.attributes])
     if (/^(on|data-)/i.test(a.name) || (a.name === "id" && !e.closest("svg")) || (/^(href|src|xlink:href|action)$/i.test(a.name) && !/^(https?:|#)/i.test(a.value.trim()))) e.removeAttribute(a.name);
   return t.innerHTML;
@@ -6738,7 +6741,7 @@ async function loadDanger() {
   const got = await Promise.allSettled([dataURL("data/api/danger.json"), "https://raw.githubusercontent.com/screenerlabs/screener/main/data/danger.json"]
     .map(u => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })));
   state.danger = [state.danger, ...got.map(g => g.value)].filter(x => x && x.us && x.test && x.asOf).sort((a, b) => String(b.asOf).localeCompare(String(a.asOf)))[0] || null;
-  document.querySelectorAll("#list .rks,#list .rkbox").forEach(e => e.remove()); dangerMount();
+  document.querySelectorAll("#list .rks,#list .rkbox").forEach(e => e.remove()); finsClear(); dangerMount(); finsMount();
 }
 function dangerOf(t, mk) {
   const D = state.danger; t = String(t || "").toUpperCase();
@@ -6764,6 +6767,71 @@ function dangerMount() {
     const e = dangerOf(askTicker(el), cfg().mkt); if (!e) continue;
     if (row && !row.querySelector(".rks")) { const a = row.querySelector(":scope>.dls") || (card ? null : row.querySelector(":scope>.q1")); if (a) a.insertAdjacentHTML("afterend", rkStrip(e)); else row.insertAdjacentHTML("beforeend", rkStrip(e)); }
     if (body && !body.querySelector(":scope>.rkbox")) { const a = body.querySelector(":scope>.dlbox:not(.rkbox)") || (card ? null : body.querySelector(":scope>.top")) || q; if (a) a.insertAdjacentHTML("afterend", rkBox(e)); else body.insertAdjacentHTML("afterbegin", rkBox(e)); }
+  }
+}
+/* ---------- علامة الماليات: قوية / متوسطة / ضعيفة (fins.py، بعد كل إقفال) ----------
+   العلامة بس على الكارت المقفول، والأسباب بالأرقام جوه الكارت المفتوح. الشروط في fins.py، والصفحة بتعرض بس.
+   عن الشركة نفسها، مش عن اتجاه السهم. ملف أقدم من 10 أيام ما بيتعرضش. */
+async function loadFins() {
+  for (const u of [dataURL("data/api/fins.json"), "https://raw.githubusercontent.com/screenerlabs/screener/main/data/fins.json"]) {
+    try {
+      const r = await fetch(u + "?t=" + Math.floor(Date.now() / 36e5)), x = r.ok ? await r.json() : null;
+      if (x && x.us && Date.now() - Date.parse(x.at) < 10 * 864e5) { state.fins = x; break; }
+    } catch (e) {}
+  }
+  finsClear(); finsMount();
+}
+const finsClear = () => document.querySelectorAll("#list .fns,#list .fnbox").forEach(e => e.remove());
+function finsOf(t, mk) {
+  const D = state.fins; t = String(t || "").toUpperCase().replace("-", ".");
+  if (!D || !t || mk === "EGX" || !Object.hasOwn(D.us, t)) return null;
+  const e = D.us[t], old = e.m === "g" && !!dangerOf(t, mk)?.f.includes("loss");   /* التحذير الأحمر بيعدّ خسارة سنة أقدم: ما ينفعش جنبه «قوية» */
+  return { ...e, m: old ? "y" : /^[gyr]$/.test(e.m) ? e.m : null, old };
+}
+const fnTag = e => `<span class="fns ${e.m || ""}" dir="${LANG === "en" ? "ltr" : "rtl"}"><b>${{ g: L("ماليات قوية", "Strong financials"), y: L("ماليات متوسطة", "Mixed financials"), r: L("ماليات ضعيفة", "Weak financials") }[e.m] || L("الماليات مش متاحة", "Financials not available")}</b></span>`;
+const fnM = v => { const a = Math.abs(v), [x, u] = a >= 1000 ? [a / 1000, "B"] : a >= 1 ? [a, "M"] : [a * 1000, "K"]; return `<bdi dir="ltr">$${x >= 100 ? Math.round(x).toLocaleString("en-US") : +x.toFixed(1)}${u}</bdi>`; };
+/* كارت كامل من غير صف مقفول: العلامة بس ظاهرة، والأسباب بتفتح بدوسة */
+function fnBox(e, score, open) {
+  const pc = v => `<bdi dir="ltr">${Math.abs(v)}%</bdi>`, yr = e.p === "ttm" ? L("آخر 12 شهر", "the last 12 months") : L("آخر سنة مالية", "the last fiscal year"), out = [];
+  const ok = (g, t) => out.push(`<p><span class="${g ? "up" : "down"}">${g ? "✓" : "✗"}</span> ${t}</p>`), small = t => out.push(`<p class="small">${t}</p>`);
+  if (!e.m) out.push(`<p>${L("رقم أساسي من القوائم ناقص أو قديم، فمش هنقيّم الشركة بالتخمين.", "A key figure is missing or out of date, so the company isn't rated.")}</p>`);
+  else {
+    if (e.ni < 0) ok(false, L(`خسرت ${fnM(e.ni)} في ${yr}.`, `Lost ${fnM(e.ni)} in ${yr}.`));
+    else ok(e.fy == null, L(`كسبت ${fnM(e.ni)} في ${yr}${e.fy != null ? `، بس آخر سنة مالية كاملة كانت خسارة ${fnM(e.fy)}` : ""}.`, `Earned ${fnM(e.ni)} in ${yr}${e.fy != null ? `, but lost ${fnM(e.fy)} in its last full fiscal year` : ""}.`));
+    if (e.nr) ok(false, L("لسه من غير إيرادات تقريبًا.", "Almost no revenue yet."));
+    else if (e.g != null) {
+      const w = e.k === "b" ? L("أرباحها", "Profit") : L("إيراداتها", "Revenue");
+      ok(e.g > 0, e.g > 0 ? L(`${w} زادت ${pc(e.g)} عن السنة اللي قبلها.`, `${w} rose ${pc(e.g)} on the year before.`) : e.g < 0 ? L(`${w} قلّت ${pc(e.g)} عن السنة اللي قبلها.`, `${w} fell ${pc(e.g)} on the year before.`) : L(`${w} تقريبًا زي السنة اللي قبلها.`, `${w} was about flat on the year before.`));
+    }
+    if (e.roe != null) ok(e.roe >= 10, L(`العائد على حقوق الملكية ${pc(e.roe)} (الكويس 10% أو أكتر).`, `Return on equity is ${pc(e.roe)} (10% or more is good).`));
+    if (e.ocf != null && e.ocf >= 0) ok(e.ocf > 0, L(`شغلها دخّل كاش ${fnM(e.ocf)} في ${yr}.`, `Operations brought in ${fnM(e.ocf)} of cash in ${yr}.`));
+    else if (e.ocf != null) {
+      const left = e.cash > 0 ? e.cash / -e.ocf : null, mo = left && Math.max(1, Math.round(left * 12));
+      const t = left == null ? "" : left >= 10 ? L(" الكاش اللي معاها يكفي أكتر من 10 سنين بنفس السرعة.", " Its cash would last over 10 years at this pace.") : mo < 12 ? L(` الكاش اللي معاها يكفي حوالي ${mo} شهر بنفس السرعة.`, ` Its cash would last about ${mo} month${mo > 1 ? "s" : ""} at this pace.`) : L(` الكاش اللي معاها يكفي حوالي ${+left.toFixed(1)} سنة بنفس السرعة.`, ` Its cash would last about ${+left.toFixed(1)} year${+left.toFixed(1) === 1 ? "" : "s"} at this pace.`);
+      ok(false, L(`شغلها صرف كاش ${fnM(e.ocf)} في ${yr}.${t}`, `Operations used ${fnM(e.ocf)} of cash in ${yr}.${t}`));
+    }
+    if (e.d != null) {
+      const cov = e.k === "e" ? (e.d ? ["، والدين مش أكبر من حقوق الملكية", "; debt is no more than equity"] : ["، والدين أكبر من حقوق الملكية", "; debt is more than equity"])
+        : !e.d ? ["، والكاش مش مغطيها", ", not enough to cover it"] : e.cash >= e.debt ? ["، والكاش يغطيها", ", enough to cover it"] : ["، والباقي يتسدد من كاش شغلها في 3 سنين أو أقل", "; three years of operating cash or less would clear the rest"];
+      ok(!!e.d, !(e.debt > 0) ? L("مفيش عليها ديون.", "It has no debt.") : L(`عليها ديون ${fnM(e.debt)}${e.cash != null ? ` ومعاها كاش ${fnM(e.cash)}` : ""}${cov[0]}.`, `It owes ${fnM(e.debt)}${e.cash != null ? ` and holds ${fnM(e.cash)} in cash` : ""}${cov[1]}.`));
+    }
+    if (e.k === "b") small(L("بنك أو شركة مالية: الديون والكاش جزء من شغلها، فمش داخلين في العلامة.", "A bank or financial company: debt and cash are part of its business, so they aren't counted."));
+    if (e.old) small(L("مش «قوية» لأن تحذير الخطر العالي فوق حاسب عليها خسارة سنة كاملة.", "Not marked strong because the high-risk warning above counts a full-year loss."));
+    if (score != null && (e.m === "g" ? score < 50 : e.m === "r" && score >= 50)) small(L(`درجة القوة المالية <bdi dir="ltr">${score}</bdi> في الكارت حسبة تانية، بتدخّل اتجاه السعر وأرقام آخر سنة كاملة.`, `The financial score of ${score} on this card is a separate measure that also counts the price trend and full-year figures.`));
+  }
+  const end = e.end ? esc(e.end.slice(5) + "/" + e.end.slice(0, 4)) : "";
+  small(L("العلامة عن الشركة نفسها، مش عن اتجاه السهم.", "This is about the company, not where the stock is heading.") + (end ? " " + L(`الأرقام لحد <bdi dir="ltr">${end}</bdi>، من TradingView.`, `Figures to ${end}, from TradingView.`) : ""));
+  return `<details class="fnbox" dir="${LANG === "en" ? "ltr" : "rtl"}"${open ? " open" : ""}><summary>${fnTag(e)}</summary>${out.join("")}</details>`;
+}
+function finsMount() {
+  const list = $("list"); if (!list || state.tab === "acc" || !state.fins) return;
+  for (const el of list.querySelectorAll(".pick, details.card")) {
+    const card = el.matches("details.card"), q = el.querySelector(":scope>.q"), row = card ? el.querySelector(":scope>summary") : q, body = card ? el.querySelector(":scope>.body") : el;
+    if ((!row || row.querySelector(".fns")) && (!body || body.querySelector(":scope>.fnbox"))) continue;
+    if (el.closest("[data-snap]")) continue;      /* صفقة محفوظة: كارت يومها زي ما كان */
+    const t = askTicker(el), e = finsOf(t, cfg().mkt); if (!e) continue;
+    if (row && !row.querySelector(".fns")) { const a = card ? null : row.querySelector(":scope>.q1"); if (a) a.insertAdjacentHTML("afterend", fnTag(e)); else row.insertAdjacentHTML("beforeend", fnTag(e)); }
+    if (body && !body.querySelector(":scope>.fnbox")) { const a = [...body.querySelectorAll(":scope>.dlbox")].pop() || (card ? null : body.querySelector(":scope>.top")) || q, s = stk(t), h = fnBox(e, n(s?.fin ?? s?.score), card || !!q || el.classList.contains("qo")); if (a) a.insertAdjacentHTML("afterend", h); else body.insertAdjacentHTML("afterbegin", h); }
   }
 }
 /* ---------- ليه نزل من القمة؟ ملخص جوه تفاصيل السهم في كل المودات والسوقين ----------
@@ -6873,7 +6941,7 @@ function dropMount() {
     const sn = el.closest("[data-snap]"), z = sn && TR.find(y => y.id === sn.dataset.snap); if (sn && (!z || el.parentElement !== sn)) continue;
     const t = z ? z.t : askTicker(el); if (!t) continue;
     const key = `${z ? z.m : cfg().mkt}:${t}`, open = (card || el.classList.contains("qo")) && !DROP_SHUT.has(key);
-    const at = card ? null : body.querySelector(":scope>.rkbox") || body.querySelector(":scope>.dlbox") || body.querySelector(":scope>.top"), h = `<details class="dropbox" data-drop="${esc(key)}" dir="${LANG === "en" ? "ltr" : "rtl"}"${open ? " open" : ""}><summary>${L("ليه نزل من القمة؟", "Why did it fall from its high?")}</summary><div class="dpb"></div></details>`;
+    const at = card ? null : body.querySelector(":scope>.fnbox") || body.querySelector(":scope>.rkbox") || body.querySelector(":scope>.dlbox") || body.querySelector(":scope>.top"), h = `<details class="dropbox" data-drop="${esc(key)}" dir="${LANG === "en" ? "ltr" : "rtl"}"${open ? " open" : ""}><summary>${L("ليه نزل من القمة؟", "Why did it fall from its high?")}</summary><div class="dpb"></div></details>`;
     if (at) at.insertAdjacentHTML("afterend", h); else body.insertAdjacentHTML("afterbegin", h);
     const b = body.querySelector(":scope>.dropbox"); dropFill(b);
     if (open && (!card || el.open)) dropLoad(key);
@@ -7251,7 +7319,7 @@ $("sheet").addEventListener("click", e => {
 });
 $("sheet").addEventListener("input", e => { if (e.target.id === "clPx") closeCalc(); else if (/^pa(Px|Sh|St|Tg)$/.test(e.target.id)) paperCalc(); });
 $("sheet").addEventListener("submit", e => { e.preventDefault(); const b = e.target.querySelector("[data-tcloseok]"); if (b) closeOk(b.dataset.tcloseok); else if (e.target.querySelector("[data-paperok]")) paperOk(); });
-if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); dangerMount(); dropMount(); }).observe($("list"), { childList: true, subtree: true });
+if (window.MutationObserver) new MutationObserver(() => { rowMount(); askMount(); delistMount(); dangerMount(); finsMount(); dropMount(); }).observe($("list"), { childList: true, subtree: true });
 $("list").addEventListener("toggle", e => { if (e.target.matches?.(".askhawk")) askSt(e.target.dataset.ask).open = e.target.open; }, true);
 const askMark = e => { const i = e.target.closest?.("[data-askin],[data-askpeer]"); askFocus = i ? { el: i, t: i.closest(".askhawk").dataset.ask, sel: i.matches("[data-askin]") ? "[data-askin]" : "[data-askpeer]", at: i.selectionStart ?? i.value.length } : null; };
 document.addEventListener("focusin", askMark);
@@ -7442,7 +7510,7 @@ try { render(); } catch (e) { try { scanCrashed(e); } catch (x) {} }
 setTimeout(function () { hydratePicks(); }, 800);
 try { setTimeout(function () { loadEvents(); }, 1200); } catch (e) {}
 try { setTimeout(function () { loadNews(); }, 1600); } catch (e) {}
-try { setTimeout(function () { loadDelist(); loadDanger(); }, 900); } catch (e) {}
+try { setTimeout(function () { loadDelist(); loadDanger(); loadFins(); }, 900); } catch (e) {}
 try { $("mkt").addEventListener("change", function () { setTimeout(hydratePicks, 300); setTimeout(loadEvents, 600); setTimeout(loadNews, 900); }); } catch (e) {}
 setTimeout(function () { hydratePicks(); }, 3000);
 

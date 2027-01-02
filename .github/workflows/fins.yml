@@ -1,0 +1,38 @@
+name: Financial mark
+
+# علامة الماليات (fins.py): مرة بعد كل إقفال. لو المصدر ناقص الملف القديم بيفضل والرن بيبان أحمر.
+on:
+  schedule:
+    - cron: "20 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fins
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mark each company
+        run: python fins.py
+      - name: Commit
+        run: |
+          git config user.name screenerlabs
+          git config user.email 370407756+screenerlabs@users.noreply.github.com
+          git add data/fins.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "fins: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
